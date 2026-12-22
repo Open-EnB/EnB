@@ -233,8 +233,8 @@ AttributeDirectory::ModIterator AttributeDirectory::Detach_Mod(AttributeDirector
 	if (info == 0) {
 		return iter;
 	}
-	AttributeDirectory::Mod *mod = iter.Get_Mod();
-	AttributeDirectory::ModIterator next(iter);
+	AttributeDirectory::Mod *mod = iter.Get_Mod();  // NAME 2 builder
+	AttributeDirectory::ModIterator next(iter);  // NAME 2 builder
 	next.Lock_Next();
 	info->Detach_Mod(mod);
 	next.Iterator->Unlock();
@@ -505,7 +505,7 @@ AttributeInfo::~AttributeInfo()
 }
 
 // 0x4D6820 and its inline copy in 0x4D4810 select the upper limit by reference before copying the result.
-bool AttributeInfo::Attach_Mod(AttributeDirectory::Mod *mod)
+bool AttributeInfo::Attach_Mod(AttributeDirectory::Mod *mod)  // NAME 2 builder [mod 2]
 {
 	Mods.push_front(mod);
 	Apply_Mod(mod);
@@ -523,7 +523,7 @@ bool AttributeInfo::Attach_Mod(AttributeDirectory::Mod *mod)
 	return true;
 }
 
-bool AttributeInfo::Detach_Mod(AttributeDirectory::Mod *mod)
+bool AttributeInfo::Detach_Mod(AttributeDirectory::Mod *mod)  // NAME 2 builder [mod 2]
 {
 	ModList::iterator it = std::find(Mods.begin(), Mods.end(), mod);
 	if (it == Mods.end()) {
@@ -535,13 +535,13 @@ bool AttributeInfo::Detach_Mod(AttributeDirectory::Mod *mod)
 	return true;
 }
 
-bool AttributeInfo::Attach_Callback(AttributeDirectory::Callback *cb)
+bool AttributeInfo::Attach_Callback(AttributeDirectory::Callback *cb)  // NAME 2 builder [cb 2]
 {
 	Callbacks.push_front(cb);
 	return true;
 }
 
-bool AttributeInfo::Detach_Callback(AttributeDirectory::Callback *cb)
+bool AttributeInfo::Detach_Callback(AttributeDirectory::Callback *cb)  // NAME 2 builder [cb 2]
 {
 	CallbackList::iterator it = std::find(Callbacks.begin(), Callbacks.end(), cb);
 	if (it == Callbacks.end()) {
@@ -692,7 +692,7 @@ void AttributeInfo::Notify()
 {
 	float value = Value;
 	for (CallbackList::iterator it = Callbacks.begin(); it != Callbacks.end(); ) {
-		AttributeDirectory::Callback *cb = *it;
+		AttributeDirectory::Callback *cb = *it;  // NAME 2 builder
 		++it;
 		ActiveCallbackIterators.Push(&it);
 		cb->Value_Changed(Name.c_str(), value);
@@ -964,7 +964,7 @@ const char *AttributeDirectory::ModIterator::Get_Name()
 	return Iterator ? Iterator->Get_Name() : 0;
 }
 
-bool AttributeDirectory::ModIterator::Is_Done()
+bool AttributeDirectory::ModIterator::Is_Done()  // NAME 2 builder
 {
 	return Iterator ? Iterator->Is_Done() : true;
 }

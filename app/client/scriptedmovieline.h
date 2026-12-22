@@ -9,8 +9,8 @@
 class ScriptCommandClass	// NAME 5 thunk confirmed; was ScriptedMovieLineClass: (a class: clienttest's gen_stubs declares pointer parameters' types as classes)
 {
 public:
-	ScriptCommandClass();							// 0x7FFC50: all zero
-	~ScriptCommandClass();							// 0x7FFC70: the text freed
+	ScriptCommandClass();							// 0x7FFC50: all zero  // NAME 5 thunk confirmed
+	~ScriptCommandClass();							// 0x7FFC70: the text freed  // NAME 5 thunk confirmed
 	void Set_Text(const char *text);				// 0x7FFCB0: the text copied, upper case; the cursor at its start  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_7FFCB0: what the loader 0x8099B0 passes
 	bool Unknown_7FFD30(const char *name);				// 0x7FFD30: the line starts with the command name (any case): past it and its comma  // NAME 1 [name]: what the dispatcher 0x803310 passes
 	char *Unknown_7FFDC0();								// 0x7FFDC0: the next comma-separated parameter, trimmed and unquoted; NULL at the end

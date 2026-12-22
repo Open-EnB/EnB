@@ -14,7 +14,7 @@ class EnvironmentMapManagerClass;
 class DecalLibraryClass;
 
 // The packet's decals on the model, with the decal library (cpacket.cpp's DECAL 16, ui_shipcust.cpp's 0x621390)
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (cdecl)  // NAME 1 [model, decals, decal_ini]: as cpacket.cpp's
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (cdecl)  // NAME 1 neutral [model 1, decals 1, decal_ini 1]: as cpacket.cpp's
 // The colourization regions on the model (cpacket.cpp's COLORIZATION 17, ui_shipcust.cpp's 0x6211D0)
 void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (cdecl)  // NAME 1 neutral [model 1, regions 1, unknown 1]: as cpacket.cpp's
 

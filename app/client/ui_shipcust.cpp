@@ -233,14 +233,14 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 // @0x621390
 void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
-	std::vector<DecalPacketClass::DecalStruct> decals;
+	std::vector<DecalPacketClass::DecalStruct> decals;  // NAME 2 builder
 	G_ASSERT(decalmaterialmanager != NULL);/*@L237*/
 	int index = decal; if (decal > 0) {	// NAME 2 builder [index]: the decal number made zero-based (0 becomes 0x7FFFFFF)
 		index = decal - 1;
 	} else if (decal >= 0) {
 		index = 0x7FFFFFF;
 	}
-	DecalPacketClass::DecalStruct one;
+	DecalPacketClass::DecalStruct one;  // NAME 1 neutral: the use does not say what it is
 	one.Unknown00 = 1;
 	one.Unknown04 = index;
 	one.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);

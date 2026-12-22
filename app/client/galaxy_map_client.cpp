@@ -132,7 +132,7 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *client, LinearBuffer &buf
 // 0x7A4FC0
 void GalaxyMapClient::Add_System(LinearBuffer &buffer)
 {
-	RefCountPtr<GalaxyMapClass::SystemData> system = GalaxyMapClass::SystemData::Create();
+	RefCountPtr<GalaxyMapClass::SystemData> system = GalaxyMapClass::SystemData::Create();  // NAME 2 builder
 	system->Read(&buffer);
 	GalaxyMapClass::Add_System(system);
 
@@ -152,7 +152,7 @@ void GalaxyMapClient::Add_Sector(LinearBuffer &buffer)
 // 0x7A5180
 void GalaxyMapClient::Add_Gate(LinearBuffer &buffer)
 {
-	RefCountPtr<GalaxyMapClass::GateData> gate = GalaxyMapClass::GateData::Create();
+	RefCountPtr<GalaxyMapClass::GateData> gate = GalaxyMapClass::GateData::Create();  // NAME 2 builder
 	gate->Read(&buffer);
 	GalaxyMapClass::Add_Gate(gate);
 
@@ -191,7 +191,7 @@ void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 }
 
 // 0x7A5400
-bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapClass::SectorData> &sector)
+bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapClass::SectorData> &sector)  // NAME 1 neutral: the use does not say what it is
 {
 
 

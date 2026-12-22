@@ -46,7 +46,7 @@ public:
 
 // A number; vtable 0xAEBC1C (float).
 template <class T>
-class ExprMathConstantClass : public ExprMathEval<T>	// NAME 3 [ExprMathConstantClass]
+class ExprMathConstantClass : public ExprMathEval<T>	// NAME 2 builder [ExprMathConstantClass 2]
 {
 public:
 	ExprMathConstantClass(T value) : m_value(value) {}
@@ -59,7 +59,7 @@ protected:
 
 // A variable, looked up in the context; 0 when the context has none. Vtable 0xAEBC30 (float).
 template <class T>
-class ExprMathVariableClass : public ExprMathEval<T>	// NAME 3 [ExprMathVariableClass]
+class ExprMathVariableClass : public ExprMathEval<T>	// NAME 2 builder [ExprMathVariableClass 2]
 {
 public:
 	ExprMathVariableClass(const char *name) : m_name(NULL) { m_name = strdup(name); }
@@ -81,15 +81,15 @@ protected:
 
 // A binary operator's base: constant when both operands are. Vtable 0xAEBC44 (float).
 template <class T>
-class ExprMathEvalBinaryClass : public ExprMathEval<T>	// NAME 3 [ExprMathEvalBinaryClass]
+class ExprMathEvalBinaryClass : public ExprMathEval<T>	// NAME 2 builder [ExprMathEvalBinaryClass 2]
 {
 public:
-	ExprMathEvalBinaryClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : m_left(left), m_right(right) {}
+	ExprMathEvalBinaryClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : m_left(left), m_right(right) {}  // NAME 2 builder [left 2, right 2]
 	virtual bool Is_Constant() { return m_left->Is_Constant() && m_right->Is_Constant(); }
 
 protected:
-	RefCountPtr<ExprMathEval<T> > m_left;		// NAME 3 [m_left]
-	RefCountPtr<ExprMathEval<T> > m_right;		// NAME 3 [m_right]
+	RefCountPtr<ExprMathEval<T> > m_left;		// NAME 2 builder [m_left 2]
+	RefCountPtr<ExprMathEval<T> > m_right;		// NAME 2 builder [m_right 2]
 };
 
 // The constructor is an inline member: VC6 compiles it where it is first referenced. Float's
@@ -101,14 +101,14 @@ protected:
 
 // A prefix operator's base: constant when its operand is (no vtable of its own in the client).
 template <class T>
-class ExprMathEvalUnaryClass : public ExprMathEval<T>	// NAME 3 [ExprMathEvalUnaryClass]
+class ExprMathEvalUnaryClass : public ExprMathEval<T>	// NAME 2 builder [ExprMathEvalUnaryClass 2]
 {
 public:
-	ExprMathEvalUnaryClass(const RefCountPtr<ExprMathEval<T> > &child) : m_child(child) {}
+	ExprMathEvalUnaryClass(const RefCountPtr<ExprMathEval<T> > &child) : m_child(child) {}  // NAME 2 builder [child 2]
 	virtual bool Is_Constant() { return m_child->Is_Constant(); }
 
 protected:
-	RefCountPtr<ExprMathEval<T> > m_child;		// NAME 3 [m_child]
+	RefCountPtr<ExprMathEval<T> > m_child;		// NAME 2 builder [m_child 2]
 };
 
 // The arithmetic operators (flag 1).
@@ -144,7 +144,7 @@ template <class T>
 class ExprMathEvalAddClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathEvalAddClass]
 {
 public:
-	ExprMathEvalAddClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathEvalAddClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_left->Evaluate(context) + m_right->Evaluate(context); }
 };
 
@@ -152,7 +152,7 @@ template <class T>
 class ExprMathEvalSubtractClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathEvalSubtractClass]
 {
 public:
-	ExprMathEvalSubtractClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathEvalSubtractClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_left->Evaluate(context) - m_right->Evaluate(context); }
 };
 
@@ -160,7 +160,7 @@ template <class T>
 class ExprMathEvalMultiplyClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathEvalMultiplyClass]
 {
 public:
-	ExprMathEvalMultiplyClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathEvalMultiplyClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_left->Evaluate(context) * m_right->Evaluate(context); }
 };
 
@@ -168,7 +168,7 @@ template <class T>
 class ExprMathEvalDivideClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathEvalDivideClass]
 {
 public:
-	ExprMathEvalDivideClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathEvalDivideClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context)
 	{
 		T right = m_right->Evaluate(context);
@@ -183,7 +183,7 @@ template <class T>
 class ExprMathEvalIntDivideClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathEvalIntDivideClass]
 {
 public:
-	ExprMathEvalIntDivideClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathEvalIntDivideClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context)
 	{
 		T right = m_right->Evaluate(context);
@@ -198,7 +198,7 @@ class ExprMathEvalFunction2Class : public ExprMathEvalBinaryClass<T>	// NAME 3 [
 {
 public:
 	typedef T (*FunctionType)(const T &, const T &);	// NAME 3 [FunctionType]
-	ExprMathEvalFunction2Class(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right, FunctionType function) :
+	ExprMathEvalFunction2Class(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right, FunctionType function) :  // NAME 2 builder [left 2, right 2, function 2]
 		ExprMathEvalBinaryClass<T>(left, right), m_function(function) {}
 	virtual T Evaluate(ExprMathContextClass<T> *context)
 	{
@@ -217,7 +217,7 @@ class ExprMathEvalFunction1Class : public ExprMathEvalUnaryClass<T>	// NAME 3 [E
 {
 public:
 	typedef T (*FunctionType)(const T &);	// NAME 3 [FunctionType]
-	ExprMathEvalFunction1Class(const RefCountPtr<ExprMathEval<T> > &child, FunctionType function) :
+	ExprMathEvalFunction1Class(const RefCountPtr<ExprMathEval<T> > &child, FunctionType function) :  // NAME 2 builder [child 2, function 2]
 		ExprMathEvalUnaryClass<T>(child), m_function(function) {}
 	virtual T Evaluate(ExprMathContextClass<T> *context)
 	{
@@ -238,7 +238,7 @@ template <class T>
 class ExprMathEvalNegateClass : public ExprMathEvalUnaryClass<T>	// NAME 3 [ExprMathEvalNegateClass]
 {
 public:
-	ExprMathEvalNegateClass(const RefCountPtr<ExprMathEval<T> > &child) : ExprMathEvalUnaryClass<T>(child) {}
+	ExprMathEvalNegateClass(const RefCountPtr<ExprMathEval<T> > &child) : ExprMathEvalUnaryClass<T>(child) {}  // NAME 2 builder [child 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return -m_child->Evaluate(context); }
 };
 
@@ -246,7 +246,7 @@ template <class T>
 class ExprMathEvalPlusClass : public ExprMathEvalUnaryClass<T>	// NAME 3 [ExprMathEvalPlusClass]
 {
 public:
-	ExprMathEvalPlusClass(const RefCountPtr<ExprMathEval<T> > &child) : ExprMathEvalUnaryClass<T>(child) {}
+	ExprMathEvalPlusClass(const RefCountPtr<ExprMathEval<T> > &child) : ExprMathEvalUnaryClass<T>(child) {}  // NAME 2 builder [child 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_child->Evaluate(context); }
 };
 
@@ -280,7 +280,7 @@ template <class T>
 class ExprMathEvalOrClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathEvalOrClass]
 {
 public:
-	ExprMathEvalOrClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathEvalOrClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_left->Evaluate(context) != 0 || m_right->Evaluate(context) != 0; }
 };
 
@@ -288,7 +288,7 @@ template <class T>
 class ExprMathEvalNotClass : public ExprMathEvalUnaryClass<T>	// NAME 3 [ExprMathEvalNotClass]
 {
 public:
-	ExprMathEvalNotClass(const RefCountPtr<ExprMathEval<T> > &child) : ExprMathEvalUnaryClass<T>(child) {}
+	ExprMathEvalNotClass(const RefCountPtr<ExprMathEval<T> > &child) : ExprMathEvalUnaryClass<T>(child) {}  // NAME 2 builder [child 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_child->Evaluate(context) == 0; }
 };
 
@@ -297,7 +297,7 @@ template <class T>
 class ExprMathArithmeticOpsClass	// NAME 2 builder [ExprMathArithmeticOpsClass]: flag 1
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 	static PtrType Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 	{
 		if (name == "/") {
@@ -328,7 +328,7 @@ template <class T>
 class ExprMathFunctionOpsClass	// NAME 2 builder [ExprMathFunctionOpsClass]: flag 0x10
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 	static PtrType Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 	{
 		if (name == "min") {
@@ -353,7 +353,7 @@ template <class T>
 class ExprMathCompareOpsClass	// NAME 2 builder [ExprMathCompareOpsClass]: flag 2
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 	static PtrType Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 	{
 		if (name == "<=") {
@@ -381,7 +381,7 @@ template <class T>
 class ExprMathLogicOpsClass	// NAME 2 builder [ExprMathLogicOpsClass]: flag 8
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 	static PtrType Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 	{
 		if (name == "&&") {
@@ -421,7 +421,7 @@ template <class T>
 class ExprMathBitwiseOpsClass	// NAME 2 builder [ExprMathBitwiseOpsClass]: flag 4
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
 	static PtrType Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 	{
 		if (name == "&") {

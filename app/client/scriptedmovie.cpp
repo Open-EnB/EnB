@@ -315,7 +315,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 	G_ASSERT(ViewerSettings);
 	delete ViewerSettings;
 	ViewerSettings = NULL;
-	for (std::vector<ScriptCommandClass *>::iterator itor2 = Lines.begin(); itor2 != Lines.end(); itor2++) {
+	for (std::vector<ScriptCommandClass *>::iterator itor2 = Lines.begin(); itor2 != Lines.end(); itor2++) {  // NAME 2 builder
 
 
 
@@ -1137,7 +1137,7 @@ void ScriptedMovieViewClass::Unknown_802B20()
 {
 	unsigned int time = Unknown80 += WW3D::Get_Frame_Time();
 	Unknown_807520(time);
-	std::vector<ScriptCommandClass *>::iterator itor = Lines.begin();
+	std::vector<ScriptCommandClass *>::iterator itor = Lines.begin();  // NAME 2 builder
 	while (itor != Lines.end()) {
 		G_ASSERT(*itor);
 		if ((*itor)->Frame > time) {
@@ -1339,9 +1339,9 @@ int ScriptedMovieViewClass::Unknown_803180(RenderObjClass *robj, const char *bon
 
 
 // 0x803310: one script line run: its command (the line's first field, any case) to the member that takes the rest
-bool ScriptedMovieViewClass::Unknown_803310(ScriptCommandClass *line)
+bool ScriptedMovieViewClass::Unknown_803310(ScriptCommandClass *line)  // NAME 1 neutral: the use does not say what it is
 {
-	ScriptCommandClass *params = line;
+	ScriptCommandClass *params = line;  // NAME 2 builder
 	if (params->Unknown_7FFD30("CREATE_OBJECT")) return(Create_Object(params, false));
 	if (params->Unknown_7FFD30("CREATE_SHIP_OBJECT")) return(Create_Object(params, true));
 	if (params->Unknown_7FFD30("CREATE_SFX_ON_OBJECT")) return(Create_Special_Effect_On_Object(params));
@@ -1583,7 +1583,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptCommandClass *params)
 
 
 // 0x804A70: the star field in a scene of its own (the system's stars.ini, StarFieldClass's size argument)
-bool ScriptedMovieViewClass::Unknown_804A70(ScriptCommandClass *params)
+bool ScriptedMovieViewClass::Unknown_804A70(ScriptCommandClass *params)  // NAME 1 neutral: the use does not say what it is
 {
 	int system = 800;
 	const char *param = params->Unknown_7FFDC0();
@@ -1725,7 +1725,7 @@ bool ScriptedMovieViewClass::Play_Animation(ScriptCommandClass *params)
 
 
 // 0x8051B0: the slot's animation, held (its flag bit 1 set)
-bool ScriptedMovieViewClass::Unknown_8051B0(ScriptCommandClass *params)
+bool ScriptedMovieViewClass::Unknown_8051B0(ScriptCommandClass *params)  // NAME 1 neutral: the use does not say what it is
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Play_Animation: Need slot number") {return(false);}
@@ -3413,8 +3413,8 @@ bool ScriptedMovieViewClass::Add_Decal_To_Ship(ScriptCommandClass *params)
 			FAIL_IF((param == NULL) && "User error: Add_Decal_To_Ship: Need decal number") {return(false);}
 			int number = atoi(param);
 			G_ASSERT(DecalMaterialManager);
-			std::vector<DecalPacketClass::DecalStruct> decals;
-			DecalPacketClass::DecalStruct decal;
+			std::vector<DecalPacketClass::DecalStruct> decals;  // NAME 2 builder
+			DecalPacketClass::DecalStruct decal;  // NAME 2 builder
 			decal.Unknown00 = 1; decal.Unknown04 = number; decal.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);
 			decals.push_back(decal);
 			decal.Unknown00 = 2; decal.Unknown04 = number; decal.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);
@@ -3682,7 +3682,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 			continue;
 		}
 		if (strnicmp(p, "SOUNDTRACK", 10) == 0) {
-			ScriptCommandClass *soundtrack = new ScriptCommandClass;
+			ScriptCommandClass *soundtrack = new ScriptCommandClass;  // NAME 2 builder
 			soundtrack->Set_Text(p);
 			soundtrack->Unknown_7FFDC0();
 			Unknown174 = nstrdup(soundtrack->Unknown_7FFDC0());
@@ -3692,7 +3692,7 @@ void ScriptedMovieViewClass::Unknown_8099B0(const char *filename)
 		if (*p == 0) {
 			continue;
 		}
-		ScriptCommandClass *temp = NULL;
+		ScriptCommandClass *temp = NULL;  // NAME 1 neutral: the use does not say what it is
 		if (strnicmp(p, "CREATE_SFX", 10) == 0) {
 			temp = new ScriptCommandClass;
 			temp->Frame = 0;

@@ -57,7 +57,7 @@ unsigned int BuffDataClass::Get_Element_Count() const
 int BuffDataClass::Get_Active_Count() const
 {
 	int count = 0;
-	for (std::vector<BuffDataClass::ElementDataStruct>::const_iterator it = Elements.begin(); it != Elements.end(); ++it) {
+	for (std::vector<BuffDataClass::ElementDataStruct>::const_iterator it = Elements.begin(); it != Elements.end(); ++it) {  // NAME 2 builder
 		if (it->IsActive) {
 			count++;
 		}
@@ -243,7 +243,7 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 		Unknown_BC = 0;
 	}
 	int active = 0;
-	for (std::vector<BuffDataClass::ElementDataStruct>::const_iterator it = info.Elements.begin(); it != info.Elements.end(); ++it) {
+	for (std::vector<BuffDataClass::ElementDataStruct>::const_iterator it = info.Elements.begin(); it != info.Elements.end(); ++it) {  // NAME 2 builder
 		if (it->IsActive) {
 			active++;
 		}
@@ -312,7 +312,7 @@ void BuffGadgetClass::Unknown_666570()
 	}
 	unsigned int count = Info.Get_Element_Count();
 	for (unsigned int i = 0; i < count; i++) {
-		const BuffDataClass::ElementDataStruct &element = Info.Get_Element(i);
+		const BuffDataClass::ElementDataStruct &element = Info.Get_Element(i);  // NAME 2 builder
 		TooltipText += "\n ";
 		if (element.IsActive) {
 			TooltipText += '+';

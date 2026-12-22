@@ -222,7 +222,7 @@ class GalaxyMapRenderSectorClass;
 class GalaxyMapRenderSystemClass : public GalaxyMapRenderMeshClass  // NAME 1: what it holds
 {
 public:
-	GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyMapClass::SystemData> &data);	// 0x7AA420
+	GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyMapClass::SystemData> &data);	// 0x7AA420  // NAME 2 builder [data 2]
 	virtual ~GalaxyMapRenderSystemClass();					// 0x7AA660 (deleting 0x7AA630)
 	virtual void Release_Item();							// +0x08 0x7AA7E0
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AA600
@@ -246,7 +246,7 @@ class GalaxyMapRenderGateClass;
 class GalaxyMapRenderSectorClass : public GalaxyMapRenderMeshClass  // NAME 1: what it holds
 {
 public:
-	GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapClass::SectorData> &data);	// 0x7AAF20
+	GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapClass::SectorData> &data);	// 0x7AAF20  // NAME 2 builder [data 2]
 	virtual ~GalaxyMapRenderSectorClass();					// 0x7AB3A0 (deleting 0x7AB370)
 	virtual void Release_Item();							// +0x08 0x7AB5B0
 	virtual bool Needs_Update() { return(IsPlanet); }			// +0x14 0x7AB320
@@ -290,7 +290,7 @@ public:
 class GalaxyMapRenderGateClass : public GalaxyMapRenderLineClass  // NAME 1: what it holds
 {
 public:
-	GalaxyMapRenderGateClass(const RefCountPtr<GalaxyMapClass::GateData> &data);	// 0x7AC870
+	GalaxyMapRenderGateClass(const RefCountPtr<GalaxyMapClass::GateData> &data);	// 0x7AC870  // NAME 2 builder [data 2]
 	virtual ~GalaxyMapRenderGateClass() {}					// 0x7ACA00 (deleting 0x7AC9D0)
 	virtual void Release_Item();							// +0x08 0x7ACB20
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AC9A0

@@ -27,7 +27,7 @@
 class GuildMemberInfo	// NAME 5 thunk confirmed; was UIGuildMemberClass: 10 of 10 slots
 {
 public:
-	GuildMemberInfo() : Name(""), Location("") {}	// (inline: 0x81AEB0, 0x81C380)
+	GuildMemberInfo() : Name(""), Location("") {}	// (inline: 0x81AEB0, 0x81C380)  // NAME 5 thunk confirmed
 	~GuildMemberInfo();								// 0x81AD80 (deleting 0x81AD50)  // NAME 3 agree qwen+sonnet
 	std::string Name;									// +0x00 (the rows' 'name%02d_TSI35a')  // NAME 2: its style's
 	std::string Location;								// +0x10 ('LOCATION%02d_TSI35a'; '(offline)')  // NAME 3 agree qwen+sonnet: its style's
@@ -379,7 +379,7 @@ void GuildInterface::Update_Slots()
 // 0x81AC90
 void GuildInterface::Clear_Members()
 {
-	std::vector<GuildMemberInfo *>::iterator it;
+	std::vector<GuildMemberInfo *>::iterator it;  // NAME 2 builder
 	for (it = SortedMembers.begin(); it != SortedMembers.end(); it++) {
 		delete *it;
 	}
@@ -393,7 +393,7 @@ GuildMemberInfo::~GuildMemberInfo()
 // 0x81AE10
 void GuildInterface::Unknown_81AE10()
 {
-	std::list<GuildMemberInfo *>::iterator it;
+	std::list<GuildMemberInfo *>::iterator it;  // NAME 2 builder
 	for (it = Unknown0DC.begin(); it != Unknown0DC.end(); ++it) {
 		delete *it;
 	}
@@ -404,11 +404,11 @@ void GuildInterface::Unknown_81AE10()
 void GuildInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_81AEB0
 {
 	Clear_Members();
-	for (std::list<GuildMemberInfo *>::iterator node = Unknown0DC.begin(); node != Unknown0DC.end(); node++) {
-		GuildMemberInfo *info = *node;
-		std::vector<GuildMemberInfo *>::iterator pos;
+	for (std::list<GuildMemberInfo *>::iterator node = Unknown0DC.begin(); node != Unknown0DC.end(); node++) {  // NAME 2 builder
+		GuildMemberInfo *info = *node;  // NAME 2 builder
+		std::vector<GuildMemberInfo *>::iterator pos;  // NAME 2 builder
 		for (pos = SortedMembers.begin(); pos != SortedMembers.end(); pos++) {
-			GuildMemberInfo *other = *pos;
+			GuildMemberInfo *other = *pos;  // NAME 1 neutral: the use does not say what it is
 			bool offline = strstr(info->Location.c_str(), "(offline)") != NULL;
 			bool other_offline = strstr(other->Location.c_str(), "(offline)") != NULL;
 			if (offline == false && other_offline == true) {
@@ -421,7 +421,7 @@ void GuildInterface::Update_Players()	// NAME 5 thunk probable; was Unknown_81AE
 				break;
 			}
 		}
-		GuildMemberInfo *member = new GuildMemberInfo();
+		GuildMemberInfo *member = new GuildMemberInfo();  // NAME 2 builder
 		member->Name = info->Name;
 		member->Location = info->Location;
 		SortedMembers.insert(pos, member);
@@ -589,7 +589,7 @@ void GuildInterface::Unknown_81C380(std::vector<std::string> lines)
 {
 	Unknown_81AE10();
 	for (std::vector<std::string>::iterator it = lines.begin(); it != lines.end(); it++) {
-		GuildMemberInfo *member = new GuildMemberInfo;
+		GuildMemberInfo *member = new GuildMemberInfo;  // NAME 2 builder
 		Parse_Member_Line(*it, member->Name, member->Location);
 		Unknown0DC.push_back(member);
 	}
