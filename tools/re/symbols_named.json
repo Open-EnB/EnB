@@ -5012,7 +5012,7 @@
   "symbol": "??_7?$DynamicVectorClass@PAVHAnimComboDataClass@@@@6B@",
   "kind": "vtable",
   "evidence": "slots 0/2/3/4/5 are DynamicVectorClass<HAnimComboDataClass*>'s ??_G 0x9320A0, Resize, Clear and both ID (exact); HAnimComboClass's constructors 0x931630 / 0x931660 store it (SN, 2026-11-17)",
-  "replaces": "??_7?$DynamicVectorClass@PAUPlayingSoundStruct@@@@6B@"
+  "replaces": "??_7?$DynamicVectorClass@PAUFontAudioInstance@@@@6B@"
  },
  {
   "address": "0x6D4C40",
@@ -17600,9 +17600,9 @@
  },
  {
   "address": "0x6BD530",
-  "symbol": "?Remove_Sound@Unknown_6BCFB0Class@@QAEXPAUPlayingSoundStruct@@@Z",
+  "symbol": "?Remove_Sound@Unknown_6BCFB0Class@@QAEXPAUFontAudioInstance@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_6BCFB0Class::Remove",
-  "replaces": "?Remove@Unknown_6BCFB0Class@@QAEXPAUPlayingSoundStruct@@@Z"
+  "replaces": "?Remove@Unknown_6BCFB0Class@@QAEXPAUFontAudioInstance@@@Z"
  },
  {
   "address": "0x6FEC40",
