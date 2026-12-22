@@ -15,16 +15,16 @@ Everyone: `CLAUDE.md`; this file; `docs/workflow.md` §1-§2 (the fix loop) and 
 everyone); the newest log entry of `docs/progress.md`; your item's own section in
 `docs/milestones.md` or the brief the coordinator gave you. Then by kind:
 
-| Kind | Also read | About |
-|---|---|---|
-| **App code** (E&B's own files under `app/`) | workflow.md §2.1 (adding an app file), §3.1.1 (VC6: read first), §3.2 templates, §3.3.1 (app code: read first), §3.4 verify and pairs, §3.6 RE tools; conventions.md §1 | ~57 KB |
-| **Westwood library** (`ww3d2`, `wwlib`, ...) | workflow.md §3.1.1, §3.2 when templates are involved, §3.4, §3.5 build VMs, §3.6; `docs/library-matching.md` §3.6.1 (your library's rows) | ~45 KB |
-| **Harness, test or program** (`tests/`, `programs/`, `tools/tests/`; the shared harness is EnB-TestBench) | workflow.md §3.5, §3.7 programs and unattended runs, §3.8 hygiene; in `tools/tests/README.md` (or EnB-TestBench's `tools/harness/README.md`) the rows and quirks of the tools you use (its protocol notes only when you touch the wire format) | ~31 KB of workflow.md |
+| Kind | Also read |
+|---|---|
+| **App code** (`app/`) | workflow.md §3.1.1 (VC6) and §3.3.1 (app code); conventions.md §1 |
+| **`.bss` order** | `docs/data/bss-order.md`'s section for your object; `tools/re/bsskey.py`'s docstring |
+| **Names** | `docs/data/name-bounties.md`; `tools/re/thunknames/bounty.py`'s docstring; the `naming` skill |
+| **Westwood library** (`ww3d2`, `wwlib`, ...) | workflow.md §3.1.1; `docs/library-matching.md` §3.6.1 (your library's rows) |
+| **Harness, test or program** | workflow.md §3.7; the rows you need in `tools/tests/README.md` or EnB-TestBench's |
 
-Looked up, never read whole: workflow.md §3.1.2 (the symptom -> lever table and the lookup bullets under
-`explain.py`'s classes: `grep -n` the class or the symptom between `#### 3.1.2` and `### 3.2`), §3.3.2 (app-code
-forms by subsystem) and §3.9 (one `####` heading per file or library: grep the files you touch). Sizes measured
-2026-11-10 (D223); re-measure when a section grows by a third.
+That set stays under 40 KB (D333). Everything else in workflow.md §3 (verify and pairs §3.4, build VMs §3.5, RE tools §3.6,
+the symptom table §3.1.2, files by subsystem §3.3.2 and §3.9) is a reference: `grep -n` the symptom, the tool or the file.
 
 `grep -n '^#' docs/workflow.md` gives the section lines. Decisions cited by a section (D9, D20,
 D23-D25, D54, D56, D62, D66, D69, D292) are one table row each in progress.md §2; read those rows.
@@ -152,24 +152,14 @@ before placing (`docs/data/triage.md`).
    you touched or removed, and any other device added (layer, pragma, kept direct read): function, file:line, kind, what it
    holds; each kept or added one carries `// device (D302): ...` in the source.
 
-## 4. Which model runs what (D72, consolidated 2026-12-02)
+## 4. Which model runs what (D333, replacing D72's ladder and D315)
 
-| Role | Model | Why |
+| Work | Who | Why |
 |---|---|---|
-| Coordinator | Opus | the user's choice (D96, after D93's evaluation) |
-| Builders: verify loops, byte matching, RE, programs | **Opus** (default) | their tokens are mostly tool output; a stronger model doesn't cut the iteration count |
-| A stuck function (any residue class: D271 lifts D89's register / order bar), largest first: round one at medium effort, round two at high, each under D89's per-round limit as D273 / D274 count it (8 hypothesis batches a round as a checkpoint: go on while recent batches cut the residue or an evidence-backed lead remains, stop after three batches in a row that cut nothing; each hypothesis written first; a batch may compile any number of variants locally through a batch tool that returns a filtered summary); a round that raises the best score does not count; a step without progress moves it to the next: **Opus medium -> Opus high -> Fable high**, then it is parked with its attempts row until a new lever | Opus medium, Opus high, then Fable high (D72; the effort level set on the Agent call) | the user's effort ladder replaces a repeat of the same builder; Fable, about a third of Opus's pairs a point (week of 2026-11-10), only as the last step |
-| Read-only audits, cross-referencing, doc moves, log digging, generator reruns: anything a tool checks afterwards (verify, names.py, a diff); Explore agents | Sonnet | cheap, and the check catches mistakes |
-| Landing finished branches for the coordinator (`.claude/agents/lander.md`: `wt.py bring-over`, one line back per branch) | Sonnet (D223) | the tools decide; it never edits source, and the logs stay out of the coordinator's context |
-| The harness check (D182) and a client run or replay for the coordinator (`.claude/agents/checker.md`: one line back per program) | Sonnet (D226) | the programs decide; it never edits source, and the logs and the frame stay out of the coordinator's context |
-| Filing builders' traps and leftovers into workflow.md §3 and progress.md §4, and returning their calls and proposals to the coordinator (`.claude/agents/doc-filer.md`) | Sonnet (D226, D246) | it quotes the reports and docs_check checks it; the log entry, the decisions and §3 stay the coordinator's |
-| Grep-level searches, log triage | Haiku | never edits tree code |
-| Known-pattern new-file rows, files' untried functions, bounded triage items (30-60 min each; not a step of the stuck-function ladder), when the user's agy window has room (down to its floor) | Gemini 4 Hydrogen (high) through agy (D187, D263; `tools/agy/README.md`) | the user's Google subscription, outside the Claude windows (about 255 pairs in one session at no Claude cost); the coordinator verifies each landing and runs the client checks itself |
+| Coordinate; find a mechanism (why a class of places differs), write the rule or tool that settles it | the strongest model the user has allowed (Opus 5.6 today) | one mechanism settles many rows; this is where reasoning pays |
+| Apply a settled rule over the tree: proven renames, zero initialisers, device removals with a known form | Sonnet at its default effort, one item per worktree | the tools check every step |
+| Landings, client checks, filing reports (`.claude/agents/`) | Sonnet | the tools decide |
+| Searches of logs and code | Haiku or an Explore agent | never edits the tree |
 
-**Order of worth** (pairs per meter point, the week of 2026-11-10:
-[archive/week-2026-11-10-record.md](archive/week-2026-11-10-record.md)): crediting ~430, known-pattern new files
-~100, finishing ~33, harness ~19 (it also finds behaviour bugs byte matching cannot), levers and stuck functions
-~9; names alone ~1-2 (their pairs show up as crediting's). Coordinators order a run's launches by it.
-
-The plan log of each run (`.work/<run>/plan.md`) records model and tokens per builder, so this
-table gets evidence; a model change is the user's (D246 (d)).
+An item two serious attempts do not move is parked with its attempts row until there is new evidence: a fact, not another
+model. Codex and agy builders are used when the user asks for them. A child's report says which model wrote what (D71).
