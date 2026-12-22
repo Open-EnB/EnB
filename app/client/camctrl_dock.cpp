@@ -51,7 +51,7 @@ DockCameraControllerClass::~DockCameraControllerClass()
 // @0x792560
 void DockCameraControllerClass::Start()
 {
-	Unknown_792750();
+	Prepare_Path();
 	Unknown10 = Client->CurrentTime;
 }
 
@@ -120,7 +120,7 @@ void DockCameraControllerClass::Stop()
 
 
 // @0x792750
-void DockCameraControllerClass::Unknown_792750()
+void DockCameraControllerClass::Prepare_Path()
 {
 	int id = Client->DockTargetID;
 	ClientObjectClass *target = Client->Find_Object(id);
