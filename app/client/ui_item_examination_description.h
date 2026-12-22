@@ -19,7 +19,7 @@ public:
 	void Set_Description(const std::string &text);											// 0x5351D0 (a changed text shown)  // NAME 1 [Set_Description, text]: what it does
 
 protected:
-	RefCountPtr<DynamicWindowMultiLineTextClass> Text;										// +0x64 ('DETAILS00_IEI00', 150 x 60)  // NAME 3 agree qwen+sonnet: what it holds
+	RefCountPtr<MultiLineTextDynamicWindow> Text;										// +0x64 ('DETAILS00_IEI00', 150 x 60)  // NAME 3 agree qwen+sonnet: what it holds
 	std::string Description;																// +0x68  // NAME 3 agree qwen+sonnet: what it holds
 };
 
