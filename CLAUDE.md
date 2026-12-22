@@ -50,9 +50,9 @@ called them. Work is judged by the linked image, not by the number of functions 
 - **Find the mechanism first.** When several places fail alike, work out the rule that produces them, reading the compiler
   or linker itself if need be, before trying variants. The `.bss` key was measured from outside for a week; reading it
   out of `C1XX.DLL` took one sitting.
-- **One ladder** (D333). A strong model finds the mechanism and writes the rule or tool; a cheaper one applies it over the
-  tree; a tool checks the result. An item that two serious attempts do not move is parked with its notes
-  (`attempts.py record`) until there is new evidence.
+- **One ladder** (D333, builders.md §4). Builders start at Sonnet 5.6 medium, then Opus 5.6 medium, then Opus 5.6 extra high; an
+  item none of them moves is parked with its notes (`attempts.py record`) until there is new evidence. The coordinator
+  finds the mechanism, a builder applies it over the tree, a tool checks the result.
 - **Few and independent.** One or two investigations at a time, plus builders for work that is already understood. Unspent
   quota is not a problem to solve.
 - **Contributors first** (D334). Keep all three boards stocked with rows that have a clear end. Answer a PR before starting

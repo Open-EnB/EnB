@@ -190,7 +190,7 @@ record it (`attempts.py record ADDR ... --status parked --blocker register|order
 third attempt by anyone: VC6 collapses local rewrites into a few canonical outputs (Make_Screen_Shot 0x9182C0
 took ~110 forms to learn this; a two-value clamp swapped esi / edi / ebp under ~120 forms); the lever is
 function-wide or nowhere, and it waits for a lever proven on another function. An inline-budget, frame or
-shape residue climbs D72's ladder (builders.md §4: Opus medium -> Opus high -> Fable high), then
+shape residue climbs the ladder of builders.md §4, then
 a written explanation in attempts.csv and `LIMIT REACHED`; `attempts.py check` refuses a later retry
 unless `--lever` cites a new row of the table in §3.1.2.
 
@@ -2793,7 +2793,6 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
 * **A renamed function breaks clienttest silently when `clienttest.py`'s `#define` and the stub keep the old name:** the real code then runs without a D3D device and the run crashes partway (0xC0000005 after 64 of 102 after Unknown_80FF20 became Update_Name_Decal). After a rename `grep` the old name in `tests/clienttest/` and `clienttest.py`.
 
 * **A thunk window cannot separate two names in one bucket; sibling trees with the client's own words can.** Two candidate names that hash to the same 64-slot bucket both fit the slot, so the thunk order alone proves neither (a type test named by one hit sits in the same bucket as its neighbour's name). Separate them by the shape of the family (a nested set of ranges, each name a different test) and by the client's own strings (debug commands, editor lists) that name the members; a hit against the chance level of the whole name list is the evidence, not a single slot.
-* **Codex CLI builders (2026-12-12, FO2, CX1-CX3):** under Git Bash with `MSYS_NO_PATHCONV=1` pass Windows paths (`cygpath -w`) to `codex exec -o`; the launcher is `.work/coord/codex_launch.sh` and its default effort is low (the user's word). A shared ChatGPT usage limit stops every Codex builder at once (three at high effort lasted about 12 minutes, 08:05-08:17, reset 12:23): a builder cut off leaves no commit and a stale pool lease (release it), so check the stream for the limit text before relaunching, and keep Opus as the fallback for the same item.
 * **Renamed file statics can be spelled in tools/tests' generated sources (2026-12-16, udpbss):** tools/tests/udpreplay.py writes `Conn_Receive_Buffer` returning udpconn's buffer; grep tools/tests for the old name on every rename.
 * **A few-ulp texture-matrix difference with equal clock and world matrices is usually update history (2026-12-16, uvscroll):** LinearOffset mappers accumulate per Apply, so it is not arithmetic; check the draw history first.
 * **Runtime debugging (Frida 17, 32-bit cdb; user-approved 2026-12-16; EnB-TestBench tools/harness/README.md "Debuggers"):** attach only to harness-started clients. Frida injection changes a det client's object lifetimes: compare traced runs only with traced runs and hook only cold sites (partlife). Retail-mode det clients share the `enb_mutex_lock` mutex: another client outside the lock makes WinMain exit in about 1 s. `clientlock.py -- bash x.sh` runs WSL's bash: use python wrappers.
@@ -3066,7 +3065,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 
 #### cpacket.cpp
 
-* 0x73B150 stays at 218 after both Opus rounds, Neon and Fable (2026-11-26): the dead `size()` reads (D272, since marked) cut 272 -> 218 as a diagnostic; its case 4 writes `Unknown_74D990(3, buffer, 0)` in both branches (the lead).
+* 0x73B150 stays at 218 after four rounds (2026-11-26): the dead `size()` reads (D272, since marked) cut 272 -> 218 as a diagnostic; its case 4 writes `Unknown_74D990(3, buffer, 0)` in both branches (the lead).
 * Two exits testing the profile flag in bl are early returns; which Is_Valid_Float calls go out of line
   follows the inline budget (Orientation.W, Position.Z, Orientation.Z, ImpartedVelocity.Z in that order). A
   forward declaration on its own line shifted every later `__LINE__` (41 functions): use `class X *` inside
