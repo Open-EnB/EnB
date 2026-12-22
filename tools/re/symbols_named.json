@@ -2029,7 +2029,7 @@
  },
  {
   "address": "0x42B340",
-  "symbol": "??1?$hash_map@IPAUInputRecordStruct@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@PAUInputRecordStruct@@@3@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@IPAUInputActionRecord@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@PAUInputActionRecord@@@3@@std@@QAE@XZ",
   "evidence": "LoginUnknown0CClass::~LoginUnknown0CClass 0x429800 (inpdsp.cpp): unwind funclet 0xAA1C20 'mov ecx, dword ptr [ebp - 0x10]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x42B340 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
