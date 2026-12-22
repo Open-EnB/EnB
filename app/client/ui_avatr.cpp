@@ -1170,8 +1170,8 @@ void AvatarCreationInterface::Apply_Part_Color(int which, bool keep, bool stored
 			case 6: if (stored) uv = ColorOffsets[6]; else uv = avatar->Desc.Get_Pants_Secondary_Offset(); break;
 		}
 	} else {
-		uv.X = GlobalRandom(0, 100) * 0.01f;
-		uv.Y = GlobalRandom(0, 100) * 0.01f;
+		uv.X = GlobalRandom(0, 100) / 100.0f;
+		uv.Y = GlobalRandom(0, 100) / 100.0f;
 	}
 
 
@@ -1196,8 +1196,8 @@ void AvatarCreationInterface::Apply_Part_Color(int which, bool keep, bool stored
 void AvatarCreationInterface::Randomize_Body()
 {
 	Vector2 uv;
-	uv.X = GlobalRandom(0, 100) * 0.01f;
-	uv.Y = GlobalRandom(0, 100) * 0.01f;
+	uv.X = GlobalRandom(0, 100) / 100.0f;
+	uv.Y = GlobalRandom(0, 100) / 100.0f;
 	float body[5]; Unknown_5860B0(body, uv);
 	float face[5]; Unknown_5860B0(face, uv);
 	CharacterView->Peek_Unknown194()->Set_Head_Morph(body);
@@ -1219,8 +1219,8 @@ void AvatarCreationInterface::Randomize_Head()
 		Zoom_Tattoo(0);
 		return;
 	}
-	TattooOffset.X = GlobalRandom(0, 100) * 0.01f;
-	TattooOffset.Y = GlobalRandom(0, 100) * 0.01f;
+	TattooOffset.X = GlobalRandom(0, 100) / 100.0f;
+	TattooOffset.Y = GlobalRandom(0, 100) / 100.0f;
 	TattooOffset.Z = GlobalRandom(5, (int)(MaxZoom * 10.0f)) / 10.0f;
 	Zoom_Tattoo(0);
 }
@@ -1558,8 +1558,8 @@ void AvatarCreationInterface::Move_Pull(int which, bool random, float dx, float 
 	pull->Gadget->Get_Bounding_Box(box);
 	float top, left, width, height;
 	if (random) {
-		point.X = GlobalRandom(0, 100) * 0.01f;
-		point.Y = GlobalRandom(0, 100) * 0.01f;
+		point.X = GlobalRandom(0, 100) / 100.0f;
+		point.Y = GlobalRandom(0, 100) / 100.0f;
 	}
 	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
 	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;

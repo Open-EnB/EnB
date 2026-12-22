@@ -2342,12 +2342,12 @@ void MainViewClass::Update_Settings()
 		TextureReduction = Client->TextureReduction;
 	} else if (!GraphicsDefault && GraphicsChanged) {
 use_sliders:
-		Gamma = 1.0f + (GraphicsGamma * 0.01f) * (3.0f - 1.0f);
+		Gamma = 1.0f + (GraphicsGamma / 100.0f) * (3.0f - 1.0f);
 		sliders = true;
-		LandPolyBudget = (int)(8000.0f + (GraphicsLandPoly * 0.01f) * (40000.0f - 8000.0f));
-		LandLOD = (int)((GraphicsLandDetail * 0.01f) * 8.0f);
-		PolyBudget = (int)(8000.0f + (GraphicsSpacePoly * 0.01f) * (40000.0f - 8000.0f));
-		TextureReduction = (int)(((100.0f - GraphicsTextureSize) * 0.01f) * 3.0f);
+		LandPolyBudget = (int)(8000.0f + (GraphicsLandPoly / 100.0f) * (40000.0f - 8000.0f));
+		LandLOD = (int)((GraphicsLandDetail / 100.0f) * 8.0f);
+		PolyBudget = (int)(8000.0f + (GraphicsSpacePoly / 100.0f) * (40000.0f - 8000.0f));
+		TextureReduction = (int)(((100.0f - GraphicsTextureSize) / 100.0f) * 3.0f);
 	}
 	float gamma = WWMath::Clamp(Gamma, 1.0f, 3.0f);
 	Gamma = gamma;

@@ -271,7 +271,7 @@ int StarbaseViewClass::Render(bool on)
 	if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
 		budget = Client->PolyBudget;
 	} else {
-		budget = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") * 0.01f) * (40000.0f - 8000.0f));
+		budget = (int)(8000.0f + (OptionManagerClass::Instance->Get_Float("Graphics_Space_Poly") / 100.0f) * (40000.0f - 8000.0f));
 	}
 	PredictiveLODOptimizerClass::Optimize_LODs(budget * 0.67f);
 	if (ViewRObjs[2]) {

@@ -116,7 +116,7 @@ void ToolTipClass::Update() {
 		ShowTime = Get_Milliseconds();
 		int delay = (gadget->Is_Unknown2C_06() ? 30 : 1200) * 2;
 		if (!NoDelayScale) {
-			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
+			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay / 100.0f;
 		}
 		ShowTime += delay;
 	}
@@ -248,7 +248,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 		ShowTime = Get_Milliseconds();
 		int delay = gadget->Is_Unknown2C_06() ? 30 : 1200;
 		if (!NoDelayScale) {
-			delay = OptionManagerClass::Get_Instance()->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
+			delay = OptionManagerClass::Get_Instance()->Get_Float("Interface_Tooltip_Delay") * delay / 100.0f;
 		}
 		ShowTime += delay;
 		GadgetClass::Get_Gadget_Signals().Add(CurGadget, this, &ToolTipClass::On_Destroy_Gadget);

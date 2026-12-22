@@ -62,7 +62,7 @@ void AmbientSoundClass::Load_INI()
 		SectorMusicMap[sector] = track;
 		music++;
 	}
-	float volume = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") * 0.01F;	// NAME 2 builder
+	float volume = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") / 100.0f;	// NAME 2 builder
 	WWAudioClass::Get_Instance()->Set_Music_Volume(volume);
 }
 
@@ -79,7 +79,7 @@ void AmbientSoundClass::Play(int track, bool loop)	// NAME 2 builder [track 2, l
 	if (args.Find("-NOMUSIC") == NULL && Is_Active()) {
 		Stop();
 		if (track < Tracks.size()) {
-			float volume = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
+			float volume = OptionManagerClass::Instance->Get_Float("Sound_Music") / 100.0f;	// NAME 2 builder
 			WWAudioClass::Get_Instance()->Set_Music_Volume(volume);
 			Track = track;
 			Sound = WWAudioClass::Get_Instance()->Create_Sound_Effect(Tracks[track].c_str());
@@ -147,7 +147,7 @@ void AmbientSoundClass::Update(bool flag)
 				CurrentTrack = State;
 			} else {
 				volume = WWAudioClass::Get_Instance()->Get_Sound_Effects_Volume();
-				float target = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") * 0.01F;	// NAME 2 builder
+				float target = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") / 100.0f;	// NAME 2 builder
 				if (volume != target) {
 					WWAudioClass::Get_Instance()->Set_Music_Volume(target);
 				}
