@@ -88,10 +88,10 @@ SettingsStoreClass::SettingsStoreClass() :
 }
 
 // @0x7CA2D0
-SettingsStoreClass *Get_Settings_Instance()	// NAME 2 builder
+SettingsStoreClass *Settings_Accessor()	// NAME 2 builder
 {
-	static SettingsStoreClass store;
-	return &store;
+	static SettingsStoreClass Settings;	// NAME 2 builder: order-fit, provisional; was store (key 606 with the old function name; must sort 470..532)
+	return &Settings;
 }
 
 // @0x7CA340
@@ -311,7 +311,7 @@ bool SettingsStoreClass::Start_Check_Thread(int which)
 unsigned long __stdcall SettingsStoreClass::Check_Thread_Proc(void *store)
 {
 	SettingsStoreClass *self = (SettingsStoreClass *)store;
-	Get_Settings_Instance();
+	Settings_Accessor();
 	unsigned long result = 0;
 	std::string lkey = self->Get_String("lkey");
 	if (lkey.length() != 0) {
@@ -477,5 +477,5 @@ std::string SettingsStoreClass::Get_String(const char *key)
 **	thread's read loop runs on a flag (unrotated); 0x7CC1B0 needs one dead read after its last return (D130).
 **	0x7CB8F0 exact: `read` declared and zeroed once before the loop (its store ahead of the loop head).
 **	The other files (ui_login.cpp, ui_popupmsg.cpp, ui_popup_browser.cpp, ui_registration.cpp) reach 0x7CB2E0 / 0x7CB240
-**	through tsk_game.h's SettingsStoreClass and Get_Settings_Instance (their local stand-in classes went).
+**	through tsk_game.h's SettingsStoreClass and Settings_Accessor (their local stand-in classes went).
 */

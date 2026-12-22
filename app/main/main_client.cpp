@@ -579,7 +579,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		Unknown_764510(new StarbaseLightsManagerClass);
 		Debug_End_Step("ok");
 
-		Get_Settings_Instance();
+		Settings_Accessor();
 		DX8WebBrowser::Initialize();
 
 		if (!purchase) {
@@ -649,8 +649,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	WW3DAssetManager::Delete_This();
 	Debug_End_Step("ok");
 
-	Get_Settings_Instance()->Unknown_7CB3D0();
-	Get_Settings_Instance();
+	Settings_Accessor()->Unknown_7CB3D0();
+	Settings_Accessor();
 	DX8WebBrowser::Shutdown();
 
 	Unknown_Debug_Begin_Step("shutting down display handler");
