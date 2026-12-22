@@ -15,9 +15,9 @@
 static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
 std::hash_map<unsigned int, ControlKeysManager> ControlKeysRegistry::_Instances;  // 0xBE7BE0: hash_map() 0x71D2F0 and its destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)  // NAME 5 assert
 unsigned int ControlKeysManager::_NumKeyDefs = 0;
-std::vector<KeyMappingStruct> ControlKeysManager::_DefaultPSW;
-std::vector<KeyMappingStruct> ControlKeysManager::_DefaultSIM;
-std::vector<KeyMappingStruct> ControlKeysManager::DefaultUserKeys;
+std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::_DefaultPSW;
+std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::_DefaultSIM;
+std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::DefaultUserKeys;
 std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > ControlKeysManager::_KeyDefinitions;
 std::hash_map<std::string, KeyIdStruct> ControlKeysRegistry::_KeyIds;	// NAME 3 agree qwen+sonnet
 #include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
@@ -181,11 +181,11 @@ void ControlKeysManager::Initialize(SpaceClientClass *sclient)  // NAME 5 thunk 
 
 
 
-void ControlKeysManager::Find_Mappings(std::vector<KeyMappingStruct *> *vector, int context)
+void ControlKeysManager::Find_Mappings(std::vector<ControlKeysManager::KeyMappingClass *> *vector, int context)
 {
 	FAIL_IF(!vector) return;
 	vector->clear();
-	for (std::vector<KeyMappingStruct>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
 		if (it->Get_Context() == context) vector->push_back(&*it);
 	}
 }
@@ -194,7 +194,7 @@ void ControlKeysManager::Find_Mappings(std::vector<KeyMappingStruct *> *vector, 
 
 
 
-KeyMappingStruct *ControlKeysManager::Set_Key(KeyMappingStruct *entry, int set, const ControlKeyStruct &key, bool force)
+ControlKeysManager::KeyMappingClass *ControlKeysManager::Set_Key(ControlKeysManager::KeyMappingClass *entry, int set, const ControlKeyStruct &key, bool force)
 {
 	FAIL_IF((unsigned int)set > NUM_MAPPING_SETS) return NULL;
 	if (!key.Key) {
@@ -202,7 +202,7 @@ KeyMappingStruct *ControlKeysManager::Set_Key(KeyMappingStruct *entry, int set, 
 		entry->Keys[set].Modifiers = 0;
 		return NULL;
 	}
-	for (std::vector<KeyMappingStruct>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
 		for (int i = 0; i < NUM_MAPPING_SETS; i++) {
 			ControlKeyStruct &k = it->Keys[i];
 			if (k.Key == key.Key && k.Modifiers == key.Modifiers) {
@@ -217,7 +217,7 @@ KeyMappingStruct *ControlKeysManager::Set_Key(KeyMappingStruct *entry, int set, 
 }
 
 // 0x71A940 (no caller in the client: Add_Keys_To_List / Remove_Keys_From_List inline it)
-ControlKeyStruct &ControlKeysManager::Get_Key(KeyMappingStruct *entry, int set)
+ControlKeyStruct &ControlKeysManager::Get_Key(ControlKeysManager::KeyMappingClass *entry, int set)
 {
 	return entry->Keys[set];
 }
@@ -247,7 +247,7 @@ int ControlKeysManager::Add_Keys_To_List(ControlKeyListClass *keylist, const std
 	FAIL_IF(def->Get_Index() >= UserKeys.size()) return -1;
 
 	int count = 0;
-	KeyMappingStruct &mapping = UserKeys[def->Get_Index()];
+	ControlKeysManager::KeyMappingClass &mapping = UserKeys[def->Get_Index()];
 	for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 		KernelEventClass combo = Get_Key(&mapping, set);
 
@@ -276,7 +276,7 @@ int ControlKeysManager::Remove_Keys_From_List(ControlKeyListClass *keylist, cons
 	FAIL_IF(def->Get_Index() >= RestoreKeys.size()) return -1;
 
 	int count = 0;
-	KeyMappingStruct &mapping = RestoreKeys[def->Get_Index()];
+	ControlKeysManager::KeyMappingClass &mapping = RestoreKeys[def->Get_Index()];
 	for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 		KernelEventClass combo = Get_Key(&mapping, set);
 
@@ -347,7 +347,7 @@ const std::string &ControlKeysManager::Get_Key_Name(const ControlKeyValueStruct 
 void ControlKeysManager::Build_User_Keys_Map()
 {
 	UserKeysMap.clear();
-	for (std::vector<KeyMappingStruct>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = UserKeys.begin(); it != UserKeys.end(); ++it) {
 		for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 			unsigned int event = (it->Keys[set].Modifiers << 16) | it->Keys[set].Key;
 			if (event) {
@@ -432,7 +432,7 @@ void ControlKeysManager::Load_Key_Definitions()
 		ini.Get_String(section_name, "KEY", "", key_str, sizeof(key_str));
 		std::auto_ptr<ControlKeyDefStruct> def_ptr(new ControlKeyDefStruct(section_name, text_str, key_str, context, _NumKeyDefs));
 		_KeyDefinitions[def_ptr->Name] = def_ptr;
-		KeyMappingStruct &psw = _DefaultPSW[_NumKeyDefs]; KeyMappingStruct &sim = _DefaultSIM[_NumKeyDefs];	// NAME 2 builder [psw, sim]
+		ControlKeysManager::KeyMappingClass &psw = _DefaultPSW[_NumKeyDefs]; ControlKeysManager::KeyMappingClass &sim = _DefaultSIM[_NumKeyDefs];	// NAME 2 builder [psw, sim]
 		sim.DefPtr = &*def_ptr; psw.DefPtr = &*def_ptr;
 		if (!key_str[0]) {
 			psw.Keys[0] = Unknown_42A1A0(ini, section_name, "PSW_1");
@@ -462,7 +462,7 @@ void ControlKeysManager::Load_Key_Definitions()
 
 
 
-void ControlKeysManager::Load_Keys(std::vector<KeyMappingStruct> *keys, const char *section)
+void ControlKeysManager::Load_Keys(std::vector<ControlKeysManager::KeyMappingClass> *keys, const char *section)
 {
 	FAIL_IF(!keys) return;
 
@@ -522,7 +522,7 @@ void ControlKeysManager::Load_Keys(std::vector<KeyMappingStruct> *keys, const ch
 }
 
 
-void ControlKeysManager::Save_Keys_To_Ini(std::vector<KeyMappingStruct> *keys, const char *section)
+void ControlKeysManager::Save_Keys_To_Ini(std::vector<ControlKeysManager::KeyMappingClass> *keys, const char *section)
 {
 	FAIL_IF(!keys) return;
 	FAIL_IF(!section) return;
@@ -530,7 +530,7 @@ void ControlKeysManager::Save_Keys_To_Ini(std::vector<KeyMappingStruct> *keys, c
 	INIClass ini("keymap.ini");
 	ini.Clear(section);
 	ini.Put_String("Default", "User", section);
-	for (std::vector<KeyMappingStruct>::iterator it = keys->begin(); it != keys->end(); ++it) {
+	for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = keys->begin(); it != keys->end(); ++it) {
 		for (int set = 0; set < NUM_MAPPING_SETS; set++) {
 			char buffer[32];
 			sprintf(buffer, "%d_", set + 1);
@@ -549,7 +549,7 @@ void ControlKeysManager::Save_Keys_To_Ini(std::vector<KeyMappingStruct> *keys, c
 
 
 
-void ControlKeysManager::Copy_Keys(std::vector<KeyMappingStruct> *to, const std::vector<KeyMappingStruct> &from)
+void ControlKeysManager::Copy_Keys(std::vector<ControlKeysManager::KeyMappingClass> *to, const std::vector<ControlKeysManager::KeyMappingClass> &from)
 {
 	FAIL_IF(!to) return;
 	FAIL_IF(from.size() != _NumKeyDefs) return;
@@ -558,8 +558,8 @@ void ControlKeysManager::Copy_Keys(std::vector<KeyMappingStruct> *to, const std:
 		G_ASSERT(to->empty());
 		to->resize(_NumKeyDefs);
 	}
-	std::vector<KeyMappingStruct>::iterator d = to->begin();
-	std::vector<KeyMappingStruct>::const_iterator s = from.begin();
+	std::vector<ControlKeysManager::KeyMappingClass>::iterator d = to->begin();
+	std::vector<ControlKeysManager::KeyMappingClass>::const_iterator s = from.begin();
 	for (unsigned int i = 0; i < _NumKeyDefs; i++) *d++ = *s++;
 }
 
@@ -568,7 +568,7 @@ void ControlKeysManager::Copy_Keys(std::vector<KeyMappingStruct> *to, const std:
 
 
 // 0x71C710: exact with the definitions loop inside the resize branch, clear() (its erase 0x71E850 out of line) and the keys cleared per set from an empty key
-void ControlKeysManager::Reset_Keys(std::vector<KeyMappingStruct> *keys)
+void ControlKeysManager::Reset_Keys(std::vector<ControlKeysManager::KeyMappingClass> *keys)
 {
 	FAIL_IF(!_NumKeyDefs) return;
 
@@ -587,7 +587,7 @@ void ControlKeysManager::Reset_Keys(std::vector<KeyMappingStruct> *keys)
 		}
 	} else {
 		ControlKeyStruct empty;
-		for (std::vector<KeyMappingStruct>::iterator it = keys->begin(); it != keys->end(); ++it) { for (int set = 0; set < NUM_MAPPING_SETS; set++) it->Keys[set] = empty; }
+		for (std::vector<ControlKeysManager::KeyMappingClass>::iterator it = keys->begin(); it != keys->end(); ++it) { for (int set = 0; set < NUM_MAPPING_SETS; set++) it->Keys[set] = empty; }
 	}
 }
 
@@ -637,7 +637,7 @@ ControlKeyValueStruct::ControlKeyValueStruct(unsigned int value)
 
 
 // 0x71CAB0: exact once 0x42B7E0 takes inpkeys.h's KernelEventClass (FU1)
-std::string &KeyMappingStruct::Get_Key_Text(int set, std::string &out)
+std::string &ControlKeysManager::KeyMappingClass::Get_Key_Text(int set, std::string &out)
 {
 	FAIL_IF((unsigned int)set > NUM_MAPPING_SETS) {
 		out.erase();

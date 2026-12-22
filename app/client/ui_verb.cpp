@@ -34,7 +34,7 @@ inline VerbEnum Verb_Type(VerbEnum verb) { return((VerbEnum)(verb & 0xFFFF0000))
 struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 	UIVerbButtonMatchStruct(VerbEnum type) : Type(type) {}		// NAME 2 [type]: Verb_Type's
-	bool operator () (UIVerbButtonClass *vb) { return(Verb_Type(vb->Get_Verb()) == Type); }
+	bool operator () (VerbInterface::ButtonClass *vb) { return(Verb_Type(vb->Get_Verb()) == Type); }
 	VerbEnum Type;												// NAME 2: what it holds
 };
 
@@ -137,7 +137,7 @@ bool VerbInterface::Process_Input(int event)
 {
 	SpaceClientClass *client = View->Unknown_20()->Get_Client()->As_Space_Client();	// NAME 2 builder: what it holds
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
-	UIVerbButtonClass *vb = Find_Button((VerbEnum)event);
+	VerbInterface::ButtonClass *vb = Find_Button((VerbEnum)event);
 
 
 
@@ -342,9 +342,9 @@ void VerbInterface::Update_Verbs(const std::set<VerbEnum> &adds, const std::set<
 }
 
 
-UIVerbButtonClass *VerbInterface::Find_Button(VerbEnum verb)
+VerbInterface::ButtonClass *VerbInterface::Find_Button(VerbEnum verb)
 {
-	std::vector<UIVerbButtonClass *>::iterator it = std::find_if(Buttons.begin(), Buttons.end(), UIVerbButtonMatchStruct(Verb_Type(verb)));
+	std::vector<VerbInterface::ButtonClass *>::iterator it = std::find_if(Buttons.begin(), Buttons.end(), UIVerbButtonMatchStruct(Verb_Type(verb)));
 	if (it == Buttons.end()) {
 		return(NULL);
 	}
@@ -372,7 +372,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 
 
 	G_ASSERT(!Is_Active());
-	UIVerbButtonClass *vb = Find_Button(verb);
+	VerbInterface::ButtonClass *vb = Find_Button(verb);
 	if (vb == NULL) {
 		char name[128];
 		char text[64];
@@ -400,7 +400,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			}
 			scan_obj->Add_Sub_Object_To_Bone(robj, text);
 			Unknown_496AE0(robj, 0);
-			vb = new UIVerbButtonClass(verb, robj, Layer);
+			vb = new VerbInterface::ButtonClass(verb, robj, Layer);
 			Buttons.push_back(vb);
 			Get_Unknown64().Unknown_6870E0(vb, Verb_Type(verb), Get_View(), 1, 1);
 			vb->Unknown2C_06 = 0;
@@ -416,7 +416,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 
 void VerbInterface::Refresh_Verb(VerbEnum verb)  // NAME 5 thunk probable [verb 2]
 {
-	UIVerbButtonClass *vb = Find_Button(verb);
+	VerbInterface::ButtonClass *vb = Find_Button(verb);
 
 
 
@@ -441,7 +441,7 @@ void VerbInterface::Refresh_Verb(VerbEnum verb)  // NAME 5 thunk probable [verb 
 void VerbInterface::Clear_Buttons()
 {
 	if (!Buttons.empty()) {
-		for (std::vector<UIVerbButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
+		for (std::vector<VerbInterface::ButtonClass *>::iterator it = Buttons.begin(); it != Buttons.end(); it++) {
 			Mesh->Peek_Object()->Remove_Sub_Object((*it)->Peek_Render_Obj());
 			Unknown64.Remove_Gadget(*it);
 			GadgetClass::Destroy(*it);
@@ -454,7 +454,7 @@ void VerbInterface::Clear_Buttons()
 }
 
 
-UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, LayerClass &layer) :
+VerbInterface::ButtonClass::ButtonClass(VerbEnum verb, RenderObjClass *robj, LayerClass &layer) :
 	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3),
 	HasFlashed(false)
 {
@@ -462,12 +462,12 @@ UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, LayerC
 }
 
 
-UIVerbButtonClass::~UIVerbButtonClass()
+VerbInterface::ButtonClass::~ButtonClass()
 {
 }
 
 
-void UIVerbButtonClass::Set_Verb(VerbEnum verb)
+void VerbInterface::ButtonClass::Set_Verb(VerbEnum verb)
 {
 	Verb = verb;
 	if ((verb & 0xFFFF) == 0) {
@@ -480,13 +480,13 @@ void UIVerbButtonClass::Set_Verb(VerbEnum verb)
 }
 
 
-VerbEnum UIVerbButtonClass::Get_Verb()
+VerbEnum VerbInterface::ButtonClass::Get_Verb()
 {
 	return(Verb);
 }
 
 
-void UIVerbButtonClass::Start_Flash()
+void VerbInterface::ButtonClass::Start_Flash()
 {
 	if (Verb == VERB_LOOT && !HasFlashed) {
 		Start_Flashing(false, NULL);
@@ -495,7 +495,7 @@ void UIVerbButtonClass::Start_Flash()
 }
 
 
-void UIVerbButtonClass::Stop_Flash()
+void VerbInterface::ButtonClass::Stop_Flash()
 {
 	Stop_Flashing();
 }

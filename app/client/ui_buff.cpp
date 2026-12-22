@@ -204,7 +204,7 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffContainer *buff)	// NAM
 
 		G_ASSERT(source_object.empty() == (magnitude == 0));
 		if (source_object.empty()) { continue; }
-		BuffElementStruct element_info(source_entity, source_object, magnitude, element->ExpirationTime.Get_Value(), element->IsActive.Get_Value());	// NAME 1 [element_info]: neutral (D10)
+		BuffDataClass::ElementDataStruct element_info(source_entity, source_object, magnitude, element->ExpirationTime.Get_Value(), element->IsActive.Get_Value());	// NAME 1 [element_info]: neutral (D10)
 		info.Add_Element(element_info);
 	}
 	info.Sort_Elements();

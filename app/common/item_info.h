@@ -71,22 +71,11 @@ enum ItemInfoEnum  // NAME 3 agree qwen+sonnet: the asserts' ITEM_INFO_NONE / NU
 	NUM_ITEM_INFO = 38
 };
 
-// One field: which one, and its value by the field's type (_ItemField's table in item_info.cpp)
-struct ItemFieldStruct  // NAME 3 agree qwen+sonnet: the asserts' 'field->ItemInfo' and '_ItemField'
-{
-	ItemInfoEnum ItemInfo;																						// +0x00 (the client's 'field->ItemInfo')  // NAME 5 assert: the client's 'field->ItemInfo' (typed ItemInfoEnum, was int)
-	union {
-		int Int;																						// +0x04  // NAME 2: its type
-		float Float;																					// +0x04  // NAME 2: its type
-		char *String;																					// +0x04 (new[]: the info owns it)  // NAME 2: its type
-	};
-};
-
 // What ITEM_BASE's Info and an item's template info point at: 0x90 bytes, vtable 0xB08C34 over RefCountClass
 // (Delete_This, the destructor 0x83F550).
 class ItemInfoClass : public RefCountClass  // NAME 2: its file's name, D24 (ITEM_BASE's FAIL_IF '!Info'; D219 merged ItemTemplateInfoClass into it, D239 renamed it from ItemBaseInfoClass)
 {
-public:
+public: struct FieldStruct;
 	ItemInfoClass();																				// 0x83F490
 	ItemInfoClass(const ItemInfoClass &that);													// 0x83F710
 	virtual ~ItemInfoClass();																		// 0x83F580 (0x83F550)
@@ -113,19 +102,30 @@ public:
 	bool Get_Float(ItemInfoEnum iteminfo, float *val);															// 0x840AC0  // NAME 2: what it does
 	void Set_Activated_Effects(const ItemEffectDescriptionClass &effects);								// 0x840B60  // NAME 2: what it does; NAME 1 [effects]
 	void Set_Equip_Effects(const ItemEffectDescriptionClass &effects);									// 0x840DB0  // NAME 2: what it does
-	ItemFieldStruct *Add_Field(ItemInfoEnum iteminfo);															// 0x841000 (the field, added empty when missing)  // NAME 2: what it does
-	ItemFieldStruct *Find_Field(ItemInfoEnum iteminfo);															// 0x8410D0 (NULL: none)  // NAME 2: what it does
-	bool Field_To_String(const ItemFieldStruct *field, std::string &val);								// 0x841100 (does not use the info: its callers leave ecx as it is)  // NAME 2: what it does
+	FieldStruct *Add_Field(ItemInfoEnum iteminfo);															// 0x841000 (the field, added empty when missing)  // NAME 2: what it does
+	FieldStruct *Find_Field(ItemInfoEnum iteminfo);															// 0x8410D0 (NULL: none)  // NAME 2: what it does
+	bool Field_To_String(const FieldStruct *field, std::string &val);								// 0x841100 (does not use the info: its callers leave ecx as it is)  // NAME 2: what it does
 	std::string Get_Delta();																			// 0x841410 ('id:value' per field, the text Apply_Delta reads)  // NAME 2: what it returns
 	void Apply_Delta(const std::string &delta);															// 0x8417B0 (applies an encoded delta)  // NAME 2: what it does; NAME 1 [delta]
 
 	const ItemEffectDescriptionClass &Get_Activated_Effects() const { return(ActivatedEffects); }	// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x527F40 reads it)  // NAME 3 agree qwen+sonnet: its member
 	const ItemEffectDescriptionClass &Get_Equip_Effects() const { return(EquipEffects); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x527F40 reads it)  // NAME 2: its member
 
-	std::vector<ItemFieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')
+	std::vector<FieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')
 	unsigned char EnumMapping[NUM_ITEM_INFO];															// +0x18 (the client's 'EnumMapping[iteminfo]': the field's index in Fields, 0xFF: none)
 	ItemEffectDescriptionClass ActivatedEffects;														// +0x40  // NAME 3 agree qwen+sonnet: the instance's Get_Activated_Effect_Info delta is applied to it
 	ItemEffectDescriptionClass EquipEffects;															// +0x68  // NAME 2: the instance's Get_Equip_Effect_Info delta is applied to it
+};
+
+// One field: which one, and its value by the field's type (_ItemField's table in item_info.cpp)
+struct ItemInfoClass::FieldStruct	// NAME 5 thunk confirmed; was ItemFieldStruct: the asserts' 'field->ItemInfo' and '_ItemField'
+{
+	ItemInfoEnum ItemInfo;																						// +0x00 (the client's 'field->ItemInfo')  // NAME 5 assert: the client's 'field->ItemInfo' (typed ItemInfoEnum, was int)
+	union {
+		int Int;																						// +0x04  // NAME 2: its type
+		float Float;																					// +0x04  // NAME 2: its type
+		char *String;																					// +0x04 (new[]: the info owns it)  // NAME 2: its type
+	};
 };
 
 #endif

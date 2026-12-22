@@ -11,7 +11,7 @@ class FontSys;
 class GadgetSlider;
 class DialogBoxInterface;
 class KeyPressGadget;			// gd_key_press.h's (0x66A700, 0x48 bytes: the key pressed while it is on)
-struct KeyMappingStruct;		// control_keys_manager.h's
+#include "control_keys_manager.h"	// ControlKeysManager::KeyMappingClass (nested: no forward declaration)
 
 #define CONTROL_KEYS_ROWS	11	// NAME 1: neutral (D10): the rows the page shows ('LABEL_TEXT%02d_tsi31a' 00-10)
 
@@ -36,7 +36,7 @@ public:
 	bool Show_Dialog_Box(const char *dialog_name, const char *text);	// 0x5CBDE0 (FAIL_IF '!dialog_name', '!DialogBoxUI': the view's dialog box)  // NAME 2 builder [dialog_name]: the FAIL_IF's; NAME 1 [text]: 0x588A70's
 	void Set_Key_Text(GadgetClass *bttn, const std::string &text);	// 0x5CC030 (FAIL_IF '!bttn', '!font': the button's text)  // NAME 2 builder [bttn]: the FAIL_IF's; NAME 1 [text]: neutral
 
-	std::vector<KeyMappingStruct *> CurrentKeys;		// +0xA0 (ControlKeysManager::Find_Mappings)  // NAME 5 assert: ui_option_control_keys.cpp l.293
+	std::vector<ControlKeysManager::KeyMappingClass *> CurrentKeys;		// +0xA0 (ControlKeysManager::Find_Mappings)  // NAME 5 assert: ui_option_control_keys.cpp l.293
 	int Context;										// +0xB0 (the set shown: Find_Mappings' argument)  // NAME 3 agree qwen+sonnet: ControlKeyDefStruct's 'context'
 	GadgetSlider *Slider;								// +0xB4 (id 13)  // NAME 2: what it is
 	int TopRow;											// +0xB8 (the slider's position at the last Refresh)  // NAME 2: what it holds
@@ -45,7 +45,7 @@ public:
 	GadgetClass *Primary[CONTROL_KEYS_ROWS];			// +0x114 'Prime_Key%02d' (ids 15-25)  // NAME 2 builder: the FAIL_IF '!Primary[lp]'
 	GadgetClass *Secondary[CONTROL_KEYS_ROWS];			// +0x140 'Alt_Key%02d' (ids 26-36)  // NAME 2 builder: the FAIL_IF '!Secondary[lp]'
 	KeyPressGadget *KeyPress;							// +0x16C (id 14)  // NAME 2: its class
-	KeyMappingStruct *EditKey;							// +0x170 (the mapping whose key the gadget takes)  // NAME 2: what it holds
+	ControlKeysManager::KeyMappingClass *EditKey;							// +0x170 (the mapping whose key the gadget takes)  // NAME 2: what it holds
 	bool EditPrimary;									// +0x174 (true: its first key; false: its second)  // NAME 2: what it holds
 	RefCountPtr<DialogBoxInterface> DialogBoxUI;		// +0x178  // NAME 2 builder: the FAIL_IF '!DialogBoxUI'
 	const char *DialogBoxID;							// +0x17C  // NAME 2 builder: the FAIL_IF '!DialogBoxID'

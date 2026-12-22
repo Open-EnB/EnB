@@ -287,7 +287,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 
 
 
-	std::vector<KeyMappingStruct *>::iterator keys_it = CurrentKeys.begin();
+	std::vector<ControlKeysManager::KeyMappingClass *>::iterator keys_it = CurrentKeys.begin();
 	int count = (int)(Slider->Get_Value() + lp);		// NAME 1: neutral (D10)
 	while (count--) {
 		FAIL_IF(keys_it == CurrentKeys.end()) break;
@@ -363,7 +363,7 @@ void OptionControlKeysInterface::Update_Render()
 				}
 			} else {
 				ControlKeyValueStruct key_value(*(ControlKeyValueStruct *)&key_event);	// NAME 3 agree qwen+sonnet; was value: neutral (D10)
-				KeyMappingStruct *tied = key_manager->Set_Key(EditKey, set, *(ControlKeyStruct *)&key_value, false);	// NAME 1: neutral (D10)
+				ControlKeysManager::KeyMappingClass *tied = key_manager->Set_Key(EditKey, set, *(ControlKeyStruct *)&key_value, false);	// NAME 1: neutral (D10)
 				if (tied != NULL) {
 					std::string text;					// NAME 1: neutral (D10)
 					Unknown_42B7E0(KeyPress->Event, text);
@@ -503,7 +503,7 @@ void OptionControlKeysInterface::Set_Context(int context)
 // 0x5CB9D0
 void OptionControlKeysInterface::Refresh()
 {
-	std::vector<KeyMappingStruct *>::iterator keys_it = CurrentKeys.begin();
+	std::vector<ControlKeysManager::KeyMappingClass *>::iterator keys_it = CurrentKeys.begin();
 	TopRow = (int)Slider->Get_Value();
 	if (TopRow > 0) {
 		keys_it += TopRow;
