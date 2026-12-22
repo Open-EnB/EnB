@@ -51,7 +51,7 @@ GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 	EaseSpeed(-1.0f)
 {
 	Unknown_BE67BC->Load("fc_radar.ini");
-	Renderer = new GalaxyMapRendererClass(client->Get_Galaxy_Map());
+	Renderer = new GalaxyMapRender(client->Get_Galaxy_Map());
 	ArgvClass args(false, false);
 	if (args.Find("-GALAXY_MAP_DEBUG")) {
 		Debug = true;
