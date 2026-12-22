@@ -9,15 +9,15 @@
 class DynamicWindowInterface;
 
 // What MovableUIBackGadget moves for a dynamic window: the window's center (0xC bytes, table 0xAED610)
-class DynamicWindowMoveTargetClass : public Unknown_AFB794Class  // NAME 3 agree qwen+sonnet; was DynamicWindowMoveClass: (2 d24) / class-from-file (D24) for app\Client\dynamic_window_move.cpp
+class MovableDynamicWindowInterface : public Unknown_AFB794Class  // NAME 5 thunk confirmed: 4 of 9 slots, chance 3.6e-13; was DynamicWindowMoveTargetClass
 {
 public:
-	DynamicWindowMoveTargetClass(DynamicWindowInterface *window);				// 0x51A8C0  // NAME 1 [DynamicWindowMoveTargetClass 1, window 1]: neutral
-	virtual ~DynamicWindowMoveTargetClass();														// +0x04 0x51A920 (deleting 0x51A8F0)  // NAME 2 builder [~DynamicWindowMoveTargetClass]: out-of-class order
+	MovableDynamicWindowInterface(DynamicWindowInterface *window);				// 0x51A8C0  // NAME 1 [MovableDynamicWindowInterface 1, window 1]: neutral
+	virtual ~MovableDynamicWindowInterface();														// +0x04 0x51A920 (deleting 0x51A8F0)  // NAME 2 builder [~MovableDynamicWindowInterface]: out-of-class order
 	virtual void Set_Position(const Vector3 &position);										// +0x08 0x51A940 (the window's Set_Position)
 	virtual Vector3 Get_Position();															// +0x0C 0x51A980 (the window's Get_Center, z 0)
 	virtual RenderObjClass *Get_Render_Object() { return(0); }										// +0x10 0x51A8A0	// NAME 3 agree qwen+sonnet; was Peek_Object
-	static RefCountPtr<DynamicWindowMoveTargetClass> Create(DynamicWindowInterface *window);		// 0x51A820  // NAME 3 agree qwen+sonnet [window 2]: what it does
+	static RefCountPtr<MovableDynamicWindowInterface> Create(DynamicWindowInterface *window);		// 0x51A820  // NAME 3 agree qwen+sonnet [window 2]: what it does
 
 	DynamicWindowInterface *Window;															// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
