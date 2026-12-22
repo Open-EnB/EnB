@@ -2717,7 +2717,7 @@
  },
  {
   "address": "0x5296D0",
-  "symbol": "??1ItemEffectClass@@QAE@XZ",
+  "symbol": "??1EffectGeneratorSummary@@QAE@XZ",
   "evidence": "ItemEffectDescriptionClass::Read 0x83E040 (item_effect_description.cpp; not exact: paired by its whole unwind map, 5 states, found at no other client function): unwind funclet 0xAD75D0 'lea ecx, [ebp - 0x64]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x5296D0; FD2 2026-11-15 (C37)"
  },
  {
@@ -33908,10 +33908,10 @@
  },
  {
   "address": "0x834D60",
-  "symbol": "??0ItemEffectClass@@QAE@ABVEffectDescription@@W4EffectGeneratorUsageBF@@UItemEffectFlagsStruct@@@Z",
+  "symbol": "??0EffectGeneratorSummary@@QAE@ABVEffectDescription@@W4EffectGeneratorUsageBF@@UItemEffectFlagsStruct@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class EffectDescription (was EffectDescriptionClass) lands in 6 of 16 slots, chance 3.6e-11 (proven)",
   "kind": "function",
-  "replaces": "??0ItemEffectClass@@QAE@ABVEffectDescriptionClass@@W4EffectGeneratorUsageBF@@UItemEffectFlagsStruct@@@Z"
+  "replaces": "??0EffectGeneratorSummary@@QAE@ABVEffectDescriptionClass@@W4EffectGeneratorUsageBF@@UItemEffectFlagsStruct@@@Z"
  },
  {
   "address": "0x83C870",

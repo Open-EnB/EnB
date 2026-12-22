@@ -7,7 +7,7 @@
 **	An item's effects: what an item's info (item_info.h) holds twice, once for the effects the
 **	item has when activated and once for those it has when equipped (item_effect_description.cpp,
 **	client 0x83DB00-0x83E7C0). ItemEffectDescriptionClass moved here from client_item_property_builder.h,
-**	where it was declared for its first caller; ItemEffectClass is effect_description.h's.
+**	where it was declared for its first caller; EffectGeneratorSummary is effect_description.h's.
 */
 
 #if defined(_MSC_VER)
@@ -31,8 +31,8 @@ class ItemEffectDescriptionClass  // NAME 3 agree qwen+sonnet: item_effect_descr
 {
 public:
 	ItemEffectDescriptionClass();																		// 0x83DB00 (no effects, everything else 0)	// NAME 3 agree qwen+sonnet
-	ItemEffectDescriptionClass(const std::vector<ItemEffectClass> &effects, DurationClass duration, int unused, ItemEffectParameterClass *parameters);	// 0x83DB40 (no caller in the client)  // NAME 1 [unused, parameters]: what they are
-	const std::vector<ItemEffectClass> &Get_Effects() const { return(Effects); }	// NAME 3 agree qwen+sonnet: neutral
+	ItemEffectDescriptionClass(const std::vector<EffectGeneratorSummary> &effects, DurationClass duration, int unused, ItemEffectParameterClass *parameters);	// 0x83DB40 (no caller in the client)  // NAME 1 [unused, parameters, effects 2, duration 2]: what they are
+	const std::vector<EffectGeneratorSummary> &Get_Effects() const { return(Effects); }	// NAME 3 agree qwen+sonnet: neutral
 	void Clear_Effects();																				// 0x83DD40 (erases Effects)  // NAME 2: what it does
 	bool Has_Effects() const;																			// 0x83DE30 (no caller in the client)  // NAME 2: what it returns
 	int Get_Size();																						// 0x83DE70 (its bytes in a message)  // NAME 3 agree qwen+sonnet: what it returns
@@ -41,7 +41,7 @@ public:
 	std::string Get_Summary() const;																	// 0x83E3A0 (no caller in the client: each effect's summary and '#')  // NAME 3 agree qwen+sonnet: the client's 'summary_strings'
 	void Set_Summary(const std::string &summary);														// 0x83E5F0 (an instance's Get_Instance_..._Effect_Info)  // NAME 3 agree qwen+sonnet: the client's 'summary_strings'
 
-	std::vector<ItemEffectClass> Effects;																// +0x00  // NAME 3 agree qwen+sonnet: the client's 'Effects.size()'
+	std::vector<EffectGeneratorSummary> Effects;																// +0x00  // NAME 3 agree qwen+sonnet: the client's 'Effects.size()'
 	DurationClass Duration;																				// +0x10 (written as an int, 'Time > INT_MAX')  // NAME 3 agree qwen+sonnet: its type
 	float Unknown18;																					// +0x18 (Write 0x83DF10 sends it with PacketClass::Add(const float &))  // NAME 1: neutral
 	int Range;																							// +0x1C (0x83DB40: the parameters' "Range", rounded)  // NAME 3 agree qwen+sonnet: the client's string

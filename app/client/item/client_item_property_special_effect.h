@@ -20,12 +20,12 @@
 #include <string>
 #include <vector>
 
-class ItemEffectClass;
+class EffectGeneratorSummary;
 
 class ClientItemPropertySpecialEffectClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_effect.cpp, itself a NAME 2; table 0xAEDEDC, 0x34 bytes
 {
 public:
-	static RefCountPtr<ClientItemPropertySpecialEffectClass> Create(const ItemEffectClass &effect);	// 0x52B840  // NAME 3 agree qwen+sonnet [effect 1 neutral]: as the icon's / what the builder passes
+	static RefCountPtr<ClientItemPropertySpecialEffectClass> Create(const EffectGeneratorSummary &effect);	// 0x52B840  // NAME 3 agree qwen+sonnet [effect 1 neutral]: as the icon's / what the builder passes
 
 	ClientItemPropertySpecialEffectClass(const std::string &text, const std::string &tooltip);	// 0x52B9C0 (sort order 100)  // NAME 3 agree qwen+sonnet [text 1 neutral, tooltip 1 neutral]: the members they fill
 	virtual ~ClientItemPropertySpecialEffectClass();										// 0x52BBC0 (deleting 0x52BB90)

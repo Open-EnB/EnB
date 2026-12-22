@@ -1,7 +1,7 @@
 #include "client_item_property_special_effect.h"
 #include "..\..\common\item_info.h"	// ItemEffectClass (effect_description.h)
 
-RefCountPtr<ClientItemPropertySpecialEffectClass> ClientItemPropertySpecialEffectClass::Create(const ItemEffectClass &effect)
+RefCountPtr<ClientItemPropertySpecialEffectClass> ClientItemPropertySpecialEffectClass::Create(const EffectGeneratorSummary &effect)
 {
 	std::string text = effect.Get_Name_Text();
 	std::string tooltip = effect.Get_Description();
