@@ -1,0 +1,111 @@
+// 1. The plain form: hashtable::find 0x4FDE10 called and in the client's place; the one difference is erase(iterator) 0x4E2A00 inlined at 0x4FD69B
+const std::string &SymbolTableClass::Get_Value(const std::string &name) const  // NAME 5 thunk probable [name 2]
+{
+	std::hash_map<std::string, std::string>::const_iterator it = Symbols.find(name);
+	if (it == Symbols.end()) {
+		static std::string empty("");
+		return empty;
+	}
+	return it->second;
+}
+void SymbolTableClass::Clear_Table()
+{
+	Symbols.clear();
+}
+
+static size_t Find_Unescaped_Dollar(const std::string &str, size_t pos)	// NAME 3 agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches)
+{
+	size_t index = str.find('$', pos);
+	while (index != std::string::npos && index != 0 && str.at(index - 1) == '\\') {
+		index = str.find('$', index + 1);
+	}
+	return index;
+}
+// 0x4FD3B0
+bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
+{
+	std::string original(str);
+	size_t start;
+	size_t end;
+
+	while (true) {
+		start = Find_Unescaped_Dollar(str, 0);
+		if (start == std::string::npos) break;
+
+		end = Find_Unescaped_Dollar(str, start + 1);
+		if (end == std::string::npos) {
+			Message_Error("", "SymbolSubstitution", __FILE__, __LINE__, "Unmatched '%c' pair! Cannot perform string substitution on string \"%s\"", '$', original.c_str());
+			str = original;
+			return false;
+		}
+
+		size_t len = end - start + 1;
+		std::string name = str.substr(start + 1, len - 2);
+		const std::string &value = symbols.Get_Value(name);  // NAME 1 neutral
+		if (value.length() == 0) {
+			str.erase(start, len);
+		} else {
+			str.reserve(str.length() - len - 2 + value.length());
+			str.replace(start, len, value);
+		}
+	}
+
+	for (std::string::iterator it = str.begin(); it != str.end(); ++it) {
+		if (*it == '\\' && it + 1 != str.end() && it[1] == '$') {
+			it = str.erase(it);
+		}
+	}
+	return true;
+}
+
+
+// 2. Every call of the client's in its order, HT find included; but replace(P, N, S, N) 's address stands where the client calls replace(P, N, X, P, M)
+static bool Find_Unescaped_Dollar(const std::string &str, size_t pos, size_t &found)	// NAME 3 agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches)
+{
+	size_t index;
+	for (index = str.find('$', pos); index != std::string::npos; index = str.find('$', index + 1)) {
+		if (index == 0 || str.at(index - 1) != '\\') break;
+	}
+	found = index;
+	return index != std::string::npos;
+}
+static inline void Unescape_Symbols(std::string &str)
+{
+	for (std::string::iterator it = str.begin(); it != str.end(); ++it) {
+		if (*it == '\\' && it + 1 != str.end() && it[1] == '$') {
+			it = str.erase(it);
+		}
+	}
+}
+
+// 0x4FD3B0
+bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
+{
+	std::string original(str);
+	size_t start;
+	size_t end;
+
+	while (true) {
+		if (!Find_Unescaped_Dollar(str, 0, start)) break;
+
+		if (!Find_Unescaped_Dollar(str, start + 1, end)) {
+			Message_Error("", "SymbolSubstitution", __FILE__, __LINE__, "Unmatched '%c' pair! Cannot perform string substitution on string \"%s\"", '$', original.c_str());
+			str = original;
+			return false;
+		}
+
+		size_t len = end - start + 1;
+		std::string name = str.substr(start + 1, len - 2);
+		const std::string &value = symbols.Get_Value(name);  // NAME 1 neutral
+		if (value.length() == 0) {
+			str.erase(start, len);
+		} else {
+			str.reserve(str.length() - len - 2 + value.length());
+			str.replace(start, len, value.c_str(), value.length());
+		}
+	}
+
+	Unescape_Symbols(str);
+	return true;
+}
+
