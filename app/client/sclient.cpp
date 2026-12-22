@@ -5113,10 +5113,10 @@ void SpaceClientClass::Unknown_750210()	// NAME 1 neutral: a placeholder kept (s
 
 // 0x750260 (the main view's 0x50D520 and 0x6A1180 pass false while the debug display is on): the audio page (+0x14EC 2):
 // each 2D and 3D sample's file, a '*' before the last name seen in a slot that is free now; true resets the names
-static char Sample2DNames[16][32];	// 0xBE7D94  // NAME 2: what it holds
-static char Sample3DNames[16][32];	// 0xBE7F94  // NAME 2: what it holds
 void SpaceClientClass::Unknown_750260(bool reset)
 {
+	static char Sample2DNames[16][32];	// 0xBE7D94: a function static (bsskey: its key 620 and 3D's 667 stand between the guard and _PermStringInit; as a file static 872 and 333 did not)  // NAME 2: what it holds
+	static char Sample3DNames[16][32];	// 0xBE7F94: a function static, see above  // NAME 2: what it holds
 	if (reset) {
 		for (int i = 0; i < 16; i++) {
 			strcpy(Sample2DNames[i], "NONE");
