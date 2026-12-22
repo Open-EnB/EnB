@@ -15,11 +15,11 @@ class StringClass;
 // 0x50C690 makes it over its +0x24 scene and registers it). Every frame it smooths the rate, keeps its lowest and
 // highest, shows the memory statistics or the free texture memory as the client's display mode asks, and reports
 // 'Frame Rate = %4.0f' under 'Render'; its key (0x54, modifier 0x400) resets the lowest and highest.
-class FrameInterfaceClass : public InterfaceMemberClass	// NAME 2 d24: class-from-file (D24) for frameint.cpp, as backint.cpp's BackgroundInt
+class FrameTimerInt : public InterfaceMemberClass	// NAME 5 thunk probable: 7 of 9 thunk slots land under the name (docs/data/name-bounties.md); was FrameInterfaceClass
 {
 public:
-	FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *scene);	// 0x53E970  // NAME 1 [view, scene]: what 0x50C690 passes
-	virtual ~FrameInterfaceClass();						// 0x53EA70 (deleting 0x53EA40)
+	FrameTimerInt(UIViewClass *view, SimpleSceneClass *scene);	// 0x53E970  // NAME 5 thunk probable [view 1, scene 1]: the class name; the parameters are what 0x50C690 passes
+	virtual ~FrameTimerInt();						// 0x53EA70 (deleting 0x53EA40)  // NAME 5 thunk probable: the class name
 	virtual void One_Time();							// +0x54 0x53EAA0 (empty)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x53EAC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x53EAE0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

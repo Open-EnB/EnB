@@ -18,7 +18,7 @@
 // 0x94B910 (the textures' 'Frame: %d') is texture.h's TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame
 
 // 0x53E970
-FrameInterfaceClass::FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *scene) :
+FrameTimerInt::FrameTimerInt(UIViewClass *view, SimpleSceneClass *scene) :
 	InterfaceMemberClass(view, (SceneClass *)scene),
 	FrameRate(0.0f),
 	MinFrameRate(99.4f),
@@ -28,23 +28,23 @@ FrameInterfaceClass::FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *sc
 }
 
 // 0x53EA70
-FrameInterfaceClass::~FrameInterfaceClass()
+FrameTimerInt::~FrameTimerInt()	// NAME 5 thunk probable
 {
 }
 
 // 0x53EAA0
-void FrameInterfaceClass::One_Time()
+void FrameTimerInt::One_Time()
 {
 }
 
 // 0x53EAC0
-void FrameInterfaceClass::Activate()
+void FrameTimerInt::Activate()
 {
 	InterfaceMemberClass::Activate();
 }
 
 // 0x53EAE0
-void FrameInterfaceClass::Deactivate()
+void FrameTimerInt::Deactivate()
 {
 	InterfaceMemberClass::Deactivate();
 }
@@ -188,7 +188,7 @@ void FrameInterfaceClass::Deactivate()
 
 
 // inlined into slot +0x60 (no copy of its own in the client): the memory statistics page's text
-inline void FrameInterfaceClass::Build_Memory_Statistics(StringClass &text)
+inline void FrameTimerInt::Build_Memory_Statistics(StringClass &text)
 {
 	unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];	// NAME 2 builder: 'Frame: %d (%d)' second
 	unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];	// NAME 2 builder: 'Frame: %d (%d)' first
@@ -240,7 +240,7 @@ inline void FrameInterfaceClass::Build_Memory_Statistics(StringClass &text)
 }
 
 // 0x53EB00
-void FrameInterfaceClass::Update_Render()
+void FrameTimerInt::Update_Render()
 {
 	unsigned frame_time = WW3D::Get_Frame_Time();
 	if (frame_time <= 1) {
@@ -288,7 +288,7 @@ unsigned FastAllocatorGeneral::Get_Fast_Allocation_Count()
 
 
 // 0x53F2A0
-bool FrameInterfaceClass::Process_Input(int key)
+bool FrameTimerInt::Process_Input(int key)
 {
 	switch (key) {
 		case 0:
