@@ -14,7 +14,7 @@
 class GadgetClass;			// gadget.cpp's
 class GadgetSlider;			// gd_slider.h's
 class FontSys;				// fontmanager.h's
-class UIGuildMemberClass;	// ui_guild.cpp's: one member of the list
+class GuildMemberInfo;	// ui_guild.cpp's: one member of the list
 class GuildListInterface;		// ui_guild_list.h's: the guild list window (+0xBC)
 class StringEntryInterface;	// the text entry (ui_ptrade.cpp's credits entry)
 
@@ -59,8 +59,8 @@ public:
 	RefCountPtr<StringEntryInterface> LongEntry;		// +0xC0 the long text entry (ui_ptrade.cpp's credits entry: 2, 0xFE: the message, the guild name)	// NAME 3 agree qwen+sonnet; was Unknown0C0
 	RefCountPtr<StringEntryInterface> ShortEntry;		// +0xC4 the short one (1, 0x14: a member's name, the tag)	// NAME 3 agree qwen+sonnet; was Unknown0C4
 	int Unknown0C8;										// +0xC8 the key the entries answer (2, 7, 8, 13, 24)
-	std::vector<UIGuildMemberClass *> SortedMembers;		// +0xCC the members, sorted	// NAME 3 agree qwen+sonnet; was Unknown0CC
-	std::list<UIGuildMemberClass *> Unknown0DC;			// +0xDC the members as received
+	std::vector<GuildMemberInfo *> SortedMembers;		// +0xCC the members, sorted	// NAME 3 agree qwen+sonnet; was Unknown0CC
+	std::list<GuildMemberInfo *> Unknown0DC;			// +0xDC the members as received
 	GadgetClass *Buttons[13];						// +0xE8 the buttons	// NAME 3 agree qwen+sonnet; was Unknown0E8
 	GadgetClass *Unknown11C[7];							// +0x11C the rows
 	RefCountPtr<FontSys> NameFonts[7];					// +0x138 the rows' names ('name%02d_TSI35a')	// NAME 3 agree qwen+sonnet; was Unknown138

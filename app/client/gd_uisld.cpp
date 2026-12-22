@@ -9,7 +9,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 
-UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, const LayerClass *layer, bool horizontal, float extra) :
+UIMeshSliderClass::UIMeshSliderClass(RenderObjClass *screen, const char *pull, const char *bar, const LayerClass *layer, bool horizontal, float extra) :
 	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), *(LayerClass *)layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Pull(NULL),
 	Screen(screen),
@@ -47,7 +47,7 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 
 
 
-UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, bool horizontal, float extra) :
+UIMeshSliderClass::UIMeshSliderClass(RenderObjClass *screen, const char *pull, const char *bar, bool horizontal, float extra) :
 	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Pull(NULL),
 	Screen(screen),
@@ -85,7 +85,7 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 
 
 
-void UISliderGadget::Initialize(const char *pull, const char *bar, bool horizontal, float extra)
+void UIMeshSliderClass::Initialize(const char *pull, const char *bar, bool horizontal, float extra)
 {
 	RObj->Release_Ref();
 	Screen->Add_Ref();
@@ -134,7 +134,7 @@ void UISliderGadget::Initialize(const char *pull, const char *bar, bool horizont
 
 
 
-UISliderGadget::~UISliderGadget()
+UIMeshSliderClass::~UIMeshSliderClass()
 {
 	Screen->Control_Bone(PullBoneIndex, PullTransform, false);
 	Screen->Release_Bone(PullBoneIndex);
@@ -164,7 +164,7 @@ UISliderGadget::~UISliderGadget()
 
 
 
-void UISliderGadget::Enable(bool on)
+void UIMeshSliderClass::Enable(bool on)
 {
 	GadgetClass::Enable(on);
 }
@@ -191,7 +191,7 @@ void UISliderGadget::Enable(bool on)
 
 
 
-bool UISliderGadget::Is_Over(float x, float y)
+bool UIMeshSliderClass::Is_Over(float x, float y)
 {
 	Unknown0C8.X = x * 640.0f - 320.0f;
 	Unknown0C8.Y = (-480.0f * y) + 240.0f;
@@ -233,7 +233,7 @@ bool UISliderGadget::Is_Over(float x, float y)
 
 
 
-bool UISliderGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
+bool UIMeshSliderClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (!Is_Enabled()) {
 		return(false);
@@ -287,7 +287,7 @@ bool UISliderGadget::Action(KernelEventClass *event, float x, float y, unsigned 
 
 
 
-RenderObjClass *UISliderGadget::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *UIMeshSliderClass::Unknown_24(Vector3 *position, float *frame, bool indicator)
 {
 	RenderObjClass *retval = Unknown0BC ? Pull : RObj;
 	FAIL_IF(!retval) return(NULL);
@@ -295,7 +295,7 @@ RenderObjClass *UISliderGadget::Unknown_24(Vector3 *position, float *frame, bool
 	return(retval);
 }
 
-void UISliderGadget::Unknown_8C(bool on)
+void UIMeshSliderClass::Unknown_8C(bool on)
 {
 	RenderObjGadgetClass::Unknown_8C(on);
 	if (Pull != NULL) {
@@ -304,14 +304,14 @@ void UISliderGadget::Unknown_8C(bool on)
 	Unknown_A4(Unknown0B4);
 }
 
-void UISliderGadget::Set_Range(int count, int a, int b)
+void UIMeshSliderClass::Set_Range(int count, int a, int b)
 {
 	Unknown0AC = count;
 	Unknown0B0 = a;
 	Unknown_A4(b);
 }
 
-void UISliderGadget::Unknown_A4(int top)
+void UIMeshSliderClass::Unknown_A4(int top)
 {
 	if (Unknown0B4 != top) {
 		SoundLibrary::Play_2D_Sound("SR_rollover14b.wav", 2);
@@ -352,7 +352,7 @@ void UISliderGadget::Unknown_A4(int top)
 	}
 }
 
-void UISliderGadget::Unknown_675F00(Vector2 point)
+void UIMeshSliderClass::Unknown_675F00(Vector2 point)
 {
 	Vector3 pos = RObj->Get_Position();
 	float half = TrackLength * 0.5f;	// NAME 2 builder: half the track length
