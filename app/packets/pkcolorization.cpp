@@ -2,7 +2,7 @@
 #include "pkcolorization.h"
 #include <stdio.h>
 
-ColorizationPacketClass::ColorizationPacketClass(int game_id, const std::vector<ColorizationRegionStruct> &regions) :
+ColorizationPacketClass::ColorizationPacketClass(int game_id, const std::vector<RegionMaterialDefStruct> &regions) :	// NAME 1 neutral: neutral (D10); NAME 2 builder [game_id, regions]
 	GameID(game_id),
 	Regions(regions)
 {
@@ -16,7 +16,7 @@ ColorizationPacketClass::ColorizationPacketClass(PacketClass *raw)
 	raw->Get_Data(&count, sizeof(count));
 	Regions.reserve(count);
 	for (int i = 0; i < count; i++) {
-		ColorizationRegionStruct region;
+		RegionMaterialDefStruct region;	// NAME 2 builder [region]
 		raw->Get_Data(&region.Primary.Unknown00, sizeof(region.Primary.Unknown00));
 		raw->Get_Data(&region.Primary.Unknown04, sizeof(region.Primary.Unknown04));
 		raw->Get_Data(&region.Secondary.Unknown00, sizeof(region.Secondary.Unknown00));
@@ -31,7 +31,7 @@ PacketClass *ColorizationPacketClass::Encode()
 	raw->Add_Data(&GameID, sizeof(GameID));
 	int count = Regions.size();
 	raw->Add_Data(&count, sizeof(short));
-	for (std::vector<ColorizationRegionStruct>::iterator it = Regions.begin(); it != Regions.end(); ++it) {
+	for (std::vector<RegionMaterialDefStruct>::iterator it = Regions.begin(); it != Regions.end(); ++it) {	// NAME 2 builder [it]
 		raw->Add_Data(&it->Primary.Unknown00, sizeof(it->Primary.Unknown00));
 		raw->Add_Data(&it->Primary.Unknown04, sizeof(it->Primary.Unknown04));
 		raw->Add_Data(&it->Secondary.Unknown00, sizeof(it->Secondary.Unknown00));
@@ -42,7 +42,7 @@ PacketClass *ColorizationPacketClass::Encode()
 
 int ColorizationPacketClass::Get_Data_Size()
 {
-	return(sizeof(GameID) + sizeof(short) + Regions.size() * sizeof(ColorizationRegionStruct));
+	return(sizeof(GameID) + sizeof(short) + Regions.size() * sizeof(RegionMaterialDefStruct));
 }
 
 int ColorizationPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print

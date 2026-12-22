@@ -180,7 +180,7 @@ bool InvDataClass::Unknown_20()
 				show = true;
 			}
 			if (id != -1) {
-				ItemTemplateClass *item = Items.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
+				CItemTemplateClass *item = Items.Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 				if (Items.Status != 2 && item != NULL) {
 					unsigned int bit = (item->ItemType == -1) ? 0 : (1 << item->ItemType);	// NAME 2 builder: the item type's bit
 					seen |= bit;

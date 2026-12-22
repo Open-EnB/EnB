@@ -33,21 +33,21 @@ public:
 	bool Unknown_6A5440();										// the list's ChangeState > 1  // NAME 1: neutral (D10)
 	bool Unknown_6A5470(int skill);							// skill's ChangeState > 1  // NAME 1 neutral [skill 2]: neutral (D10)
 
-	int Level(int skill);									// 0x6A54B0  // NAME 5 thunk probable [skill 2] ; was Get_Level
-	DurationClass Get_Recycle_Time(int skill);				// 0x6A5520  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
-	DurationClass Get_Last_Activation(int skill);			// 0x6A55B0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
-	SkillLevelAvailabilityStruct &Get_Availability(int skill);	// 0x6A5640  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
-	std::string Get_Affiliations(int skill);				// 0x6A5730  // NAME 3 agree qwen+sonnet [skill 3 agree]: the client's field name (0xB913DC)
-	int Get_Quest_Only_Levels(int skill);					// 0x6A5970  // NAME 3 agree qwen+sonnet [skill 3 agree]: the client's field name (0xB913DC)
-	int Get_Max_Skill_Levels(int skill);					// 0x6A59E0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
+	int Level(int skill) const;									// 0x6A54B0  // NAME 5 thunk probable [skill 2] ; was Get_Level
+	DurationClass RecycleTime(int skill) const;	// 0x6A5520  // NAME 2 builder [skill 2]: the client's field name (0xB913DC), as its five siblings' thunks spell theirs; its own slot misses while DurationClass is not the return type's name; was Get_Recycle_Time
+	DurationClass LastActivation(int skill) const;	// 0x6A55B0  // NAME 2 builder [skill 2]: the client's field name (0xB913DC), as its five siblings' thunks spell theirs; its own slot misses while DurationClass is not the return type's name; was Get_Last_Activation
+	const SkillLevelAvailabilityStruct &Availability(int skill) const;	// 0x6A5640  // NAME 5 thunk confirmed [skill 2]: the client's field name (0xB913DC), five siblings land together (Level, Availability, Affiliations, QuestOnlyLevels, MaxSkillLevels; all const); was Get_Availability
+	std::string Affiliations(int skill) const;	// 0x6A5730  // NAME 5 thunk confirmed [skill 2]: the client's field name (0xB913DC), five siblings land together (Level, Availability, Affiliations, QuestOnlyLevels, MaxSkillLevels; all const); was Get_Affiliations
+	int QuestOnlyLevels(int skill) const;	// 0x6A5970  // NAME 5 thunk confirmed [skill 2]: the client's field name (0xB913DC), five siblings land together (Level, Availability, Affiliations, QuestOnlyLevels, MaxSkillLevels; all const); was Get_Quest_Only_Levels
+	int MaxSkillLevels(int skill) const;	// 0x6A59E0  // NAME 5 thunk confirmed [skill 2]: the client's field name (0xB913DC), five siblings land together (Level, Availability, Affiliations, QuestOnlyLevels, MaxSkillLevels; all const); was Get_Max_Skill_Levels
 
 protected:
-	DeltaContainer *Get_Skill(int skill);				// 0x6A5A50  // NAME 2: describes what it does
-	DeltaItem *Get_Field(int skill, int field);			// 0x6A5B10  // NAME 3 agree qwen+sonnet [skill 2, field 2]: describes what it does
+	DeltaContainer *Get_Skill(int skill) const;				// 0x6A5A50  // NAME 2 [skill 2]: describes what it does
+	DeltaItem *Get_Field(int skill, int field) const;			// 0x6A5B10  // NAME 3 agree qwen+sonnet [skill 2, field 2]: describes what it does
 	void Update_Fields();										// 0x6A5BD0  // NAME 2: describes what it does
 
 	// VC6 can't take a member template's explicit argument: the unused pointer names T
-	template<class T> T Peek_Value(int skill, int field, T *)  // NAME 2: describes what it does
+	template<class T> T Peek_Value(int skill, int field, T *) const  // NAME 2 [skill 2, field 2]: describes what it does
 	{
 		DeltaItem *d = Get_Field(skill, field);  // NAME 1 neutral [d]
 		if (d) {
@@ -146,7 +146,7 @@ protected:
 	DeltaContainer *List;	// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	unsigned int Count;			// +0x3C List's children  // NAME 2: describes what it does
 	int Fields[7];					// +0x40 each field's position in a skill, -1 if it has none  // NAME 2: describes what it does
-	int Status;						// +0x5C 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does
+	mutable int Status;						// +0x5C 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does
 };
 
 #endif //__SKILL_DATA_PEEK_H

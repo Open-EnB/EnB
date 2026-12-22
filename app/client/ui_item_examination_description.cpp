@@ -5,7 +5,7 @@ UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
 {
 	Vector2 size(150.0f, 60.0f);
 	unsigned int flags = 0x06;  // NAME 2 builder [flags]: fill both axes, then add the text alignment
-	Text = DynamicWindowMultiLineTextClass::Create("DETAILS00_IEI00", size, Or_Flags(flags, 0x50));
+	Text = MultiLineTextDynamicWindow::Create("DETAILS00_IEI00", size, Or_Flags(flags, 0x50));
 	Set_Contents(Text);
 }
 

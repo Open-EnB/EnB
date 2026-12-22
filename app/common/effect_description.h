@@ -22,12 +22,12 @@
 
 class PacketClass;
 
-// An effect's usage (ItemEffectClass::Usage) is an EffectGeneratorUsageBF (aux_roots.h; the client's
+// An effect's usage (EffectGeneratorSummary::Usage) is an EffectGeneratorUsageBF (aux_roots.h; the client's
 // Value_To_String 0x835590 names its values from item_effect.cpp's table: 0 'none', 1 'activated', 2 'permanent',
 // 4 'toggled')
 
 // An effect's texts and the values their '%value...%' tags show (0x50 bytes; the client has its implicit operator= out
-// of line, 0x83EE00, called where ItemEffectClass's own operator= 0x83EBF0 is inlined: the vector's insert 0x83E810)
+// of line, 0x83EE00, called where EffectGeneratorSummary's own operator= 0x83EBF0 is inlined: the vector's insert 0x83E810)
 class EffectDescription  // NAME 5 thunk confirmed; was EffectDescriptionClass: 6 of 16 slots land, chance 3.6e-11 (FS 2026-12-04)
 {
 public:
@@ -64,11 +64,11 @@ struct ItemEffectFlagsStruct  // NAME 1: what it is
 };
 
 // One effect of an item (0x58 bytes; its copy 0x5293B0 and destructors 0x5295C0 / 0x5296D0 are the implicit ones)
-class ItemEffectClass : public EffectDescription  // NAME 3 agree qwen+sonnet: neutral (D10)
+class EffectGeneratorSummary : public EffectDescription  // NAME 5 thunk confirmed: 14 of 22 slots, chance 2.7e-44; was ItemEffectClass
 {
 public:
-	ItemEffectClass();																					// 0x834D30
-	ItemEffectClass(const EffectDescription &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags);	// 0x834D60 (no caller in the client)
+	EffectGeneratorSummary();																					// 0x834D30
+	EffectGeneratorSummary(const EffectDescription &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags);	// 0x834D60 (no caller in the client)
 	int Get_Size();																						// 0x834F20 (its bytes in a message)  // NAME 2: as the packets'
 	void Write(PacketClass *raw);																	// 0x834F40  // NAME 2: as the packets'
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'

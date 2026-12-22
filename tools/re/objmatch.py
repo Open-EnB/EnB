@@ -124,7 +124,7 @@ that is not exact count as well when client.exe's bytes locate its FuncInfo (the
 with the parent's symbol from a proof other than an exact match, by its EH prologue's pushed stub; else the one
 client FuncInfo whose whole unwind map matches the object's), only its matching states; (2) USE_FUNCLET_FOLDED:
 several symbols proposed at one address, all COMDAT bodies with one body_sig, are a linker fold (D193 for
-non-short bodies: ~RefCountPtr<LegoClass> / <ClientLegoImplClass> 0x700BC0) and are all credited; (3)
+non-short bodies: ~RefCountPtr<ClientLegoInterface> / <ClientLegoImplClass> 0x700BC0) and are all credited; (3)
 USE_FUNCLET_OWN: a symbol reached at several addresses (a template with several client copies) takes, in one
 object, the one address that object's own funclets reach; (4) USE_FUNCLET_NAMED: among several reaches, one at
 an address symbols.json names with another function (a self name) is dropped (funclet_reach).

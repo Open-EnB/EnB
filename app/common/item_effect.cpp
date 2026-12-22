@@ -8,14 +8,14 @@
 #include "..\shared\unknown_4a1590.h"
 
 // 0x834D30
-ItemEffectClass::ItemEffectClass() :
+EffectGeneratorSummary::EffectGeneratorSummary() :
 	Usage(EFFECT_USAGE_NONE)
 {
 	*(int *)&Flags = 0;
 }
 
 // 0x834D60
-ItemEffectClass::ItemEffectClass(const EffectDescription &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags) :	// NAME 2 builder [description 2, usage 2, flags 2]: the members they fill
+EffectGeneratorSummary::EffectGeneratorSummary(const EffectDescription &description, EffectGeneratorUsageBF usage, ItemEffectFlagsStruct flags) :	// NAME 2 builder [description 2, usage 2, flags 2]: the members they fill
 	EffectDescription(description),
 	Usage(usage),
 	Flags(flags)
@@ -23,13 +23,13 @@ ItemEffectClass::ItemEffectClass(const EffectDescription &description, EffectGen
 }
 
 // 0x834F20
-int ItemEffectClass::Get_Size()
+int EffectGeneratorSummary::Get_Size()
 {
 	return(EffectDescription::Get_Size() + sizeof(Usage) + sizeof(Flags));
 }
 
 // 0x834F40
-void ItemEffectClass::Write(PacketClass *raw)
+void EffectGeneratorSummary::Write(PacketClass *raw)  // NAME 2 builder [raw 2]
 {
 	EffectDescription::Write(raw);
 	raw->Add_Data(&Usage, sizeof(Usage));
@@ -37,7 +37,7 @@ void ItemEffectClass::Write(PacketClass *raw)
 }
 
 // 0x834F80
-void ItemEffectClass::Read(PacketClass *raw)
+void EffectGeneratorSummary::Read(PacketClass *raw)  // NAME 2 builder [raw 2]
 {
 	EffectDescription::Read(raw);
 	raw->Get_Data(&Usage, sizeof(Usage));
@@ -45,13 +45,13 @@ void ItemEffectClass::Read(PacketClass *raw)
 }
 
 // 0x834FC0
-std::string ItemEffectClass::Get_Summary() const
+std::string EffectGeneratorSummary::Get_Summary() const
 {
 	return(EffectDescription::Get_Summary());
 }
 
 // 0x834FF0
-void ItemEffectClass::Set_Summary(const std::string &summary)
+void EffectGeneratorSummary::Set_Summary(const std::string &summary)  // NAME 2 builder [summary 2]
 {
 	EffectDescription::Set_Summary(summary);
 }
@@ -59,9 +59,9 @@ void ItemEffectClass::Set_Summary(const std::string &summary)
 /*
 **	Reconstruction notes
 **
-**	SG (run 2026-11-18): two objects by the CRT initialiser table: ItemEffectClass's members end with <string>'s guard
+**	SG (run 2026-11-18): two objects by the CRT initialiser table: EffectGeneratorSummary's members end with <string>'s guard
 **	0x835010 (entry 761); the usage names, converters and bit field below are unknown_835040.cpp (entries 762-764).
-**	A separate object from effect_description.cpp: ItemEffectClass's constructor 0x834D30 and Get_Size 0x834F20 call
+**	A separate object from effect_description.cpp: EffectGeneratorSummary's constructor 0x834D30 and Get_Size 0x834F20 call
 **	EffectDescription's constructor and Get_Size, which that object inlines into its own callers, and this object
 **	repeats <xlocale>'s guarded static initialiser (0x835010, as effect_description.cpp's 0x834CB0). Then the usage
 **	names' separator '|' and table (their initialisers 0x835040 / 0x835170, the entry's constructor 0x8351E0) and

@@ -2288,7 +2288,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 		LegoBoneNameClass id(part.Name);  // NAME 1 neutral
 		UnknownB8.push_back(id);
 		if (UnknownB4 && client) {
-			RefCountPtr<LegoClass> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); UnknownB4->Add(lego);
+			RefCountPtr<ClientLegoInterface> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); UnknownB4->Add(lego);  // NAME 2 builder [lego 2]
 		}
 	}
 	Unknown_6FCB70();

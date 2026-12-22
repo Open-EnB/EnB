@@ -25,3 +25,18 @@ ShipRecustomizationCostClass	ShipRecustomizationCost	LEAD 3/11	coordinator	2026-
 NLPClass	NLP	LEAD 3/10	coordinator	2026-12-21
 UIPTPplClass	combosearch hit ThousandsMercenaryEraInterface	miss (chance hit)	coordinator	2026-12-21
 UISliderGadget	UIMeshSliderClass	FOUND 6/17	combosearch, coordinator	2026-12-21
+DynamicWindowMoveTargetClass	MovableDynamicWindowInterface	FOUND 4/9	coordinator	2026-12-22
+LegoClass	ClientLegoInterface	FOUND 18/24	coordinator	2026-12-22
+ItemTemplateClass	CItemTemplateClass	FOUND 9/18	coordinator	2026-12-22
+DynamicWindowIconClass	IconDynamicWindow	FOUND 6/12	coordinator	2026-12-22
+NullMouseHandlerClass	DirectMouseHandlerClass	FOUND 4/11	coordinator	2026-12-22
+RelativePositionalStateClass	CRelativePositionalState	FOUND 7/10	coordinator	2026-12-22
+DynamicWindowMultiLineTextClass	MultiLineTextDynamicWindow	FOUND 17/37	nm	2026-12-22
+DynamicWindowMoveTargetClass	MoveTargetDynamicWindow	miss 0/9	nm	2026-12-22
+ItemEffectClass	EffectGeneratorSummary	FOUND 14/22	coordinator	2026-12-22
+LineDisplayStringStruct	LineDisplayFont	FOUND 11/18	coordinator	2026-12-22
+MeshSoundListClass	MeshSoundAnimClass	FOUND 9/15	coordinator	2026-12-22
+PlayingSoundStruct	FontAudioInstance	FOUND 12/15	coordinator	2026-12-22
+InputRecordStruct	InputActionRecord	FOUND 8/13	coordinator	2026-12-22
+ColorizationRegionStruct	RegionMaterialDefStruct	FOUND 7/11	coordinator	2026-12-22
+ProjectorReceiverCullClass	CullableProjectionTargetClass	FOUND 8/11	coordinator	2026-12-22

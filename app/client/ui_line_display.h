@@ -50,9 +50,9 @@ class LineDisplayInfo  // NAME 5 thunk A: binary.md 5.11
 };
 
 // One STR-n section of fc_line_display.ini (0x14 bytes)
-struct LineDisplayStringStruct  // NAME 2: what it holds (the ini's section name)
+struct LineDisplayFont  // NAME 5 thunk confirmed: 11 of 18 slots, chance 3.4e-33; was LineDisplayStringStruct
 {
-	LineDisplayStringStruct(const char *name);												// 0x5A52A0
+	LineDisplayFont(const char *name);												// 0x5A52A0  // NAME 2 builder [name 2]
 	void Show(int on);																		// 0x5A53E0  // NAME 2: describes what it does
 	std::string Get_Name() const { return Name; }											// 0x5A6380 (out of line in Load)  // NAME 3 agree qwen+sonnet: describes what it does
 	RefCountPtr<LineDisplayTextClass> Get_Text() const { return Text; }					// 0x5A80D0  // NAME 2: describes what it does
@@ -101,7 +101,7 @@ private:
 	int UnknownB4;																			// +0xB4
 	bool MissionsInitialized;																			// +0xB8	// NAME 3 agree qwen+sonnet; was UnknownB8
 	std::hash_map<std::string, LineDisplayInfo *> EphemeralMap;								// +0xBC  // NAME 3 agree qwen+sonnet; was Ephemerals: describes what it holds
-	std::hash_map<std::string, LineDisplayStringStruct *> Strings;							// +0xD4  // NAME 2: describes what it holds
+	std::hash_map<std::string, LineDisplayFont *> Strings;							// +0xD4  // NAME 2: describes what it holds
 	std::string Style;																		// +0xEC: "Simple", "MessageLine"  // NAME 2: describes what it holds
 	bool IsPersistent;																			// +0xFC	// NAME 3 agree qwen+sonnet; was UnknownFC
 };

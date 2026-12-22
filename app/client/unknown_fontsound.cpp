@@ -36,7 +36,7 @@ void Unknown_6BCFB0Class::Clear(void)
 void Unknown_6BCFB0Class::Play(FontSoundStruct entry)	// NAME 3 agree qwen+sonnet [entry]: what it holds
 {
 	if (strlen(entry.ID) != 0) {
-		PlayingSoundStruct * sound = new PlayingSoundStruct;
+		FontAudioInstance * sound = new FontAudioInstance;	// NAME 2 builder [sound]
 		if (sound != NULL) {
 			sound->Sound = WWAudioClass::Get_Instance()->Create_Sound_Effect(entry.ID);
 			if (sound->Sound != NULL) {
@@ -62,7 +62,7 @@ void Unknown_6BCFB0Class::Play(FontSoundStruct entry)	// NAME 3 agree qwen+sonne
 void Unknown_6BCFB0Class::Update(void)
 {
 	for (int index = Sounds.Count() - 1; index >= 0; index--) {
-		PlayingSoundStruct * sound = Sounds[index];
+		FontAudioInstance * sound = Sounds[index];	// NAME 2 builder [sound]
 		if (sound != NULL) {
 			unsigned long now = timeGetTime();
 			int elapsed = now - sound->Time;
@@ -77,7 +77,7 @@ void Unknown_6BCFB0Class::Update(void)
 	}
 }
 
-void Unknown_6BCFB0Class::Remove_Sound(PlayingSoundStruct * sound)
+void Unknown_6BCFB0Class::Remove_Sound(FontAudioInstance * sound)	// NAME 3 agree qwen+sonnet [sound 2]; was Remove
 {
 	if (sound != NULL) {
 		if (sound->Sound != NULL) {
@@ -95,7 +95,7 @@ void Unknown_6BCFB0Class::Remove_Sound(PlayingSoundStruct * sound)
 **
 **	The client's object 0x6BCFB0-0x6BDA3F between font32bit.cpp (asserts up to 0x6BCDE0, its inline members to
 **	0x6BCFA0) and fontdatabase.cpp (0x6BDA40); no __FILE__, so the file name is provisional (FNT1). The
-**	members, then DynamicVectorClass<PlayingSoundStruct *> / VectorClass<PlayingSoundStruct *>'s instances
+**	members, then DynamicVectorClass<FontAudioInstance *> / VectorClass<FontAudioInstance *>'s instances
 **	0x6BD5F0-0x6BD9E0 (vtables 0xAFEA18 / 0xAFEA34) and the <string> guard 0x6BDA10.
 */
 

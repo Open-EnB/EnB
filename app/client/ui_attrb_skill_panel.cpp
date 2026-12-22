@@ -157,9 +157,9 @@ public:
 void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, int index)  // NAME 1 neutral
 {
 	UnknownAC = skill;
-	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);  // NAME 2 builder: what it holds
+	const SkillLevelAvailabilityStruct *info = &list->Skills.Availability(skill);  // NAME 2 builder: what it holds
 	int level = list->Skills.Level(UnknownAC);  // NAME 2 builder: what it holds
-	int quest_only_levels = list->Skills.Get_Quest_Only_Levels(UnknownAC);  // NAME 2 builder: what it holds
+	int quest_only_levels = list->Skills.QuestOnlyLevels(UnknownAC);  // NAME 2 builder: what it holds
 	bool quest_only = (info->Qualification == CLASS_QUALIFICATION_QUEST_ONLY || level >= quest_only_levels);  // NAME 2 builder: what it holds
 	const char *category = SkillNamesDatabase::Get_Type(UnknownAC);  // NAME 2 builder
 	const char *name = SkillNamesDatabase::Unknown_818200(UnknownAC);
@@ -200,7 +200,7 @@ void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, in
 	} else {
 		UnknownBC->Unknown_6D0A70("WRAP_NEXT_LEVEL_DETAIL_ATT", SkillNamesDatabase::Unknown_8182A0(UnknownAC, level + 1));
 		if (info->Is_Affiliation_Only()) {
-			_snprintf(buffer, sizeof(buffer), "%s Only.", list->Skills.Get_Affiliations(UnknownAC).c_str());
+			_snprintf(buffer, sizeof(buffer), "%s Only.", list->Skills.Affiliations(UnknownAC).c_str());
 		} else if (quest_only) {
 			buffer[0] = 0;
 		} else if (info->Is_Upgrade_Requires_Level()) {

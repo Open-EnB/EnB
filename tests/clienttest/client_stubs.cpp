@@ -100,7 +100,7 @@ void ClientLegoRootClass::Unknown_732690() {}
 
 // ------------------------------------------------------------------------- ClientClass's members (client.h)
 
-// ItemTemplateClass (the item templates) is rebuilt in app\common\item_template.cpp (IT1): no stand-ins here
+// CItemTemplateClass (the item templates) is rebuilt in app\common\item_template.cpp (IT1): no stand-ins here
 
 // ------------------------------------------------------------------------- cpacket.cpp's callees in other files
 

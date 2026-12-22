@@ -35,7 +35,7 @@
 #include "..\shared\accel.h"
 #include "ref_ptr.h"
 #include "sphere.h"
-class ClientLegoRootClass;	// client_lego_root.h, which co.cpp includes after the aux data: co's object emits ~RefCountPtr<ClientLegoRootClass> 0x700A70 and ~vector<LegoBoneNameClass> 0x700AA0 as ClientObjectClass's members, ~RefCountPtr<LegoClass> 0x700BC0 after DeltaTemplate<int>'s
+class ClientLegoRootClass;	// client_lego_root.h, which co.cpp includes after the aux data: co's object emits ~RefCountPtr<ClientLegoRootClass> 0x700A70 and ~vector<LegoBoneNameClass> 0x700AA0 as ClientObjectClass's members, ~RefCountPtr<ClientLegoInterface> 0x700BC0 after DeltaTemplate<int>'s
 #include "..\shared\g_assert.h"
 
 class RenderObjClass;
@@ -296,7 +296,7 @@ public:
 	char UnknownB1[0xB4 - 0xB1];						// +0xB1
 	RefCountPtr<ClientLegoRootClass> UnknownB4;				// +0xB4 (the constructor assigns 0x731FA0's result)
 	std::vector<LegoBoneNameClass> UnknownB8;  // NAME 1 neutral: +0xB8 (constructed with a count of 0)
-	std::vector<ColorizationRegionStruct> Colorization;	// +0xC8 the model's colorization regions (cpacket.cpp's COLORIZATION 17 assigns them, 0x73F770 their operator=)  // NAME 2: what it holds
+	std::vector<RegionMaterialDefStruct> Colorization;	// +0xC8 the model's colorization regions (cpacket.cpp's COLORIZATION 17 assigns them, 0x73F770 their operator=)  // NAME 2: what it holds
 	std::string DecalName;								// +0xD8 (cpacket.cpp's NAME_DECAL 178 sets it through 0x736140)  // NAME 2: what NAME_DECAL stores in it
 	SphereClass Sphere;									// +0xE8 (center, radius): 0x6FED30 fills it from the model  // NAME 2: what it holds
 	int WarpState;										// +0xF8	// NAME 3 agree qwen+sonnet; was UnknownF8

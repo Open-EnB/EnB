@@ -2,7 +2,7 @@
 #include "client_item_property_builder.h"	// ItemTemplateClass (0x831840): client.h's item template, through inv_data.h
 #include "..\ui_item_examination_property_router.h"
 #include "..\..\shared\g_assert.h"
-ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot) :
+ClientItemPropertyBuilderClass::ClientItemPropertyBuilderClass(SpaceClientClass *space_client, CItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot) :
 	SpaceClient(space_client),
 	Item(item),
 	Data(data),
@@ -834,8 +834,8 @@ void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRou
 {
 	// 0x528460 and both loops in 0x527F40 move the base pointer forward by 0x58 and reload the end.
 	// VC6's reverse iterator postfix decrement keeps the conversions at 0x52803A and 0x528142 out of line.
-	const std::vector<ItemEffectClass> &items = effects.Get_Effects();  // NAME 2 builder: the effects being routed
-	for (std::vector<ItemEffectClass>::const_reverse_iterator it = items.rend(); it != items.rbegin(); it--) {  // NAME 2 builder [it]: base points to the current effect
+	const std::vector<EffectGeneratorSummary> &items = effects.Get_Effects();  // NAME 2 builder: the effects being routed
+	for (std::vector<EffectGeneratorSummary>::const_reverse_iterator it = items.rend(); it != items.rbegin(); it--) {  // NAME 2 builder [it]: base points to the current effect
 		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialEffectClass::Create(*it.base());  // NAME 2 builder: special property for this effect
 		router.Route(special);
 	}

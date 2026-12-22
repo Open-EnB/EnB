@@ -25,7 +25,7 @@
 
 
 
-RefCountPtr<DynamicWindowMultiLineTextClass> DynamicWindowMultiLineTextClass::Create(const std::string &font_name, const Vector2 &min_size, unsigned int flags)
+RefCountPtr<MultiLineTextDynamicWindow> MultiLineTextDynamicWindow::Create(const std::string &font_name, const Vector2 &min_size, unsigned int flags)  // NAME 2 builder [font_name 2, min_size 2, flags 2]
 {
 	FAIL_IF(font_name.empty()) return NULL;
 
@@ -33,14 +33,14 @@ RefCountPtr<DynamicWindowMultiLineTextClass> DynamicWindowMultiLineTextClass::Cr
 
 	FAIL_IF(!sample_font) return NULL;
 
-	return Create_NEW(new DynamicWindowMultiLineTextClass(font_name, sample_font, min_size, flags));
+	return Create_NEW(new MultiLineTextDynamicWindow(font_name, sample_font, min_size, flags));
 }
 
 
 
 
 
-DynamicWindowMultiLineTextClass::DynamicWindowMultiLineTextClass(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags) :
+MultiLineTextDynamicWindow::MultiLineTextDynamicWindow(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags) :
 	Dirty(false),
 	Parent(NULL),
 	Scene(NULL),
@@ -64,7 +64,7 @@ DynamicWindowMultiLineTextClass::DynamicWindowMultiLineTextClass(const std::stri
 	G_ASSERT(CharacterHeight > 0);
 }
 // 0x51B3A0
-DynamicWindowMultiLineTextClass::~DynamicWindowMultiLineTextClass()
+MultiLineTextDynamicWindow::~MultiLineTextDynamicWindow()  // NAME 2 builder
 {
 	Clear_Lines();
 }
@@ -75,21 +75,21 @@ DynamicWindowMultiLineTextClass::~DynamicWindowMultiLineTextClass()
 
 
 
-void DynamicWindowMultiLineTextClass::Set_Text(const std::string &text)
+void MultiLineTextDynamicWindow::Set_Text(const std::string &text)  // NAME 2 builder [text 2]
 {
 	Text = text;
 	Dirty = true;
 	Refresh();
 }
 
-void DynamicWindowMultiLineTextClass::Set_Desired_Size(const Vector2 &min_size)
+void MultiLineTextDynamicWindow::Set_Desired_Size(const Vector2 &min_size)
 {
 	MinSize = min_size;
 	Refresh();
 	Invalidate();
 }
 
-void DynamicWindowMultiLineTextClass::Set_Flags(unsigned int flags)
+void MultiLineTextDynamicWindow::Set_Flags(unsigned int flags)  // NAME 2 builder [flags 2]
 {
 	unsigned int old_flags = Flags;
 	unsigned int new_flags = Or_Flags(Flags, flags);
@@ -99,7 +99,7 @@ void DynamicWindowMultiLineTextClass::Set_Flags(unsigned int flags)
 	}
 }
 
-void DynamicWindowMultiLineTextClass::Clear_Flags(unsigned int flags)
+void MultiLineTextDynamicWindow::Clear_Flags(unsigned int flags)  // NAME 2 builder [flags 2]
 {
 	unsigned int old_flags = Flags;
 	Flags &= ~flags;
@@ -108,7 +108,7 @@ void DynamicWindowMultiLineTextClass::Clear_Flags(unsigned int flags)
 	}
 }
 
-void DynamicWindowMultiLineTextClass::Set_Alignment(unsigned int flags)
+void MultiLineTextDynamicWindow::Set_Alignment(unsigned int flags)  // NAME 2 builder [flags 2]
 {
 	unsigned int old_flags = Flags;
 	Flags &= ~0xF0;
@@ -118,7 +118,7 @@ void DynamicWindowMultiLineTextClass::Set_Alignment(unsigned int flags)
 	}
 }
 
-void DynamicWindowMultiLineTextClass::Invalidate()
+void MultiLineTextDynamicWindow::Invalidate()  // NAME 2 builder
 {
 	Dirty = true;
 	if (Parent != NULL) {
@@ -126,22 +126,22 @@ void DynamicWindowMultiLineTextClass::Invalidate()
 	}
 }
 
-bool DynamicWindowMultiLineTextClass::Is_Modified() const  // NAME 2 builder
+bool MultiLineTextDynamicWindow::Is_Modified() const  // NAME 2 builder
 {
 	return Dirty;
 }
 
-Vector2 DynamicWindowMultiLineTextClass::Get_Min_Size() const
+Vector2 MultiLineTextDynamicWindow::Get_Min_Size() const  // NAME 2 builder
 {
 	return MinSize;
 }
 
-bool DynamicWindowMultiLineTextClass::Has_Flags(unsigned int flags)
+bool MultiLineTextDynamicWindow::Has_Flags(unsigned int flags)  // NAME 2 builder [flags 2]
 {
 	return (Flags & flags) == flags;
 }
 
-void DynamicWindowMultiLineTextClass::Layout(const Vector2 &position, const Vector2 &size)
+void MultiLineTextDynamicWindow::Layout(const Vector2 &position, const Vector2 &size)  // NAME 2 builder [position 2, size 2]
 {
 	Size = size;
 	LayoutPosition = position;
@@ -163,12 +163,12 @@ void DynamicWindowMultiLineTextClass::Layout(const Vector2 &position, const Vect
 	Position_Lines();
 }
 
-Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size() const  // NAME 2 builder
+Vector2 MultiLineTextDynamicWindow::Get_Current_Size() const  // NAME 2 builder
 {
 	return Size;
 }
 
-void DynamicWindowMultiLineTextClass::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 builder [box 2]
+void MultiLineTextDynamicWindow::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 builder [box 2]
 {
 	box.Extent.X = Size.X * 0.5f;
 	box.Extent.Y = Size.Y * 0.5f;
@@ -185,7 +185,7 @@ void DynamicWindowMultiLineTextClass::Get_Bounding_Box(AABoxClass &box) const  /
 
 
 
-void DynamicWindowMultiLineTextClass::Set_Parent(DynamicWindowContainerClass *parent)
+void MultiLineTextDynamicWindow::Set_Parent(DynamicWindowContainerClass *parent)  // NAME 2 builder [parent 2]
 {
 	G_ASSERT(!Parent);
 	FAIL_IF(!parent) return;
@@ -194,19 +194,19 @@ void DynamicWindowMultiLineTextClass::Set_Parent(DynamicWindowContainerClass *pa
 }
 
 
-void DynamicWindowMultiLineTextClass::Clear_Parent()
+void MultiLineTextDynamicWindow::Clear_Parent()  // NAME 2 builder
 {
 	FAIL_IF(!Parent) return;
 	Invalidate();
 	Parent = NULL;
 }
 
-DynamicWindowContainerClass *DynamicWindowMultiLineTextClass::Get_Container()
+DynamicWindowContainerClass *MultiLineTextDynamicWindow::Get_Container()  // NAME 2 builder
 {
 	return NULL;
 }
 
-void DynamicWindowMultiLineTextClass::Add_Scene(SceneClass *scene)  // NAME 2 builder [scene 2]
+void MultiLineTextDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 2 builder [scene 2]
 {
 	if (Scene != NULL) {
 		Remove_Scene();
@@ -218,7 +218,7 @@ void DynamicWindowMultiLineTextClass::Add_Scene(SceneClass *scene)  // NAME 2 bu
 	}
 }
 
-void DynamicWindowMultiLineTextClass::Remove_Scene()  // NAME 2 builder
+void MultiLineTextDynamicWindow::Remove_Scene()  // NAME 2 builder
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {
 		(*it)->Remove_Scene();
@@ -226,12 +226,12 @@ void DynamicWindowMultiLineTextClass::Remove_Scene()  // NAME 2 builder
 	Scene = NULL;
 }
 
-SceneClass *DynamicWindowMultiLineTextClass::Peek_Scene() const
+SceneClass *MultiLineTextDynamicWindow::Peek_Scene() const  // NAME 2 builder
 {
 	return Scene;
 }
 
-void DynamicWindowMultiLineTextClass::Set_Sort_Level(int level)  // NAME 2 builder [level 2]
+void MultiLineTextDynamicWindow::Set_Sort_Level(int level)  // NAME 2 builder [level 2]
 {
 	Level = level;
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {
@@ -239,18 +239,18 @@ void DynamicWindowMultiLineTextClass::Set_Sort_Level(int level)  // NAME 2 build
 	}
 }
 
-int DynamicWindowMultiLineTextClass::Get_Sort_Level() const  // NAME 2 builder
+int MultiLineTextDynamicWindow::Get_Sort_Level() const  // NAME 2 builder
 {
 	return Level;
 }
 
-void DynamicWindowMultiLineTextClass::Set_Position(const Vector2 &position)
+void MultiLineTextDynamicWindow::Set_Position(const Vector2 &position)  // NAME 2 builder [position 2]
 {
 	Position = position;
 	Position_Lines();
 }
 
-void DynamicWindowMultiLineTextClass::On_Child_Modified(DynamicWindowElement &child)  // NAME 5 thunk probable [child 2]
+void MultiLineTextDynamicWindow::On_Child_Modified(DynamicWindowElement &child)  // NAME 5 thunk probable [child 2]
 {
 	Invalidate();
 }
@@ -269,7 +269,7 @@ void DynamicWindowMultiLineTextClass::On_Child_Modified(DynamicWindowElement &ch
 
 
 
-void DynamicWindowMultiLineTextClass::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]
+void MultiLineTextDynamicWindow::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]
 {
 	G_ASSERT(0);
 }
@@ -278,24 +278,24 @@ void DynamicWindowMultiLineTextClass::Remove_All(bool recursive)  // NAME 5 thun
 
 
 
-bool DynamicWindowMultiLineTextClass::Remove(const RefCountPtr<DynamicWindowElement> &child)  // NAME 2 builder [child 2]
+bool MultiLineTextDynamicWindow::Remove(const RefCountPtr<DynamicWindowElement> &child)  // NAME 2 builder [child 2]
 {
 	G_ASSERT(0);
 	return false;
 }
 
-void DynamicWindowMultiLineTextClass::Refresh()
+void MultiLineTextDynamicWindow::Refresh()  // NAME 2 builder
 {
 	Vector2 size = Get_Current_Size();  // NAME 2 builder
 	if (size.Y > 0) {
 		if (Size.X > 0) {
 			Split_Lines(Size.X);
 		}
-		DynamicWindowMultiLineTextClass::Invalidate();
+		MultiLineTextDynamicWindow::Invalidate();
 	}
 }
 
-void DynamicWindowMultiLineTextClass::Clear_Lines()
+void MultiLineTextDynamicWindow::Clear_Lines()  // NAME 2 builder
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {
 		(*it)->Remove_Scene();
@@ -306,7 +306,7 @@ void DynamicWindowMultiLineTextClass::Clear_Lines()
 	DisplayedLines = 0;
 }
 
-void DynamicWindowMultiLineTextClass::Split_Lines(float width)
+void MultiLineTextDynamicWindow::Split_Lines(float width)  // NAME 2 builder [width 2]
 {
 	Clear_Lines();
 
@@ -374,7 +374,7 @@ void DynamicWindowMultiLineTextClass::Split_Lines(float width)
 
 
 
-void DynamicWindowMultiLineTextClass::Scroll_Up()
+void MultiLineTextDynamicWindow::Scroll_Up()  // NAME 2 builder
 {
 	FAIL_IF(TopLineIndex <= 0) return;
 	TopLineIndex--;
@@ -393,7 +393,7 @@ void DynamicWindowMultiLineTextClass::Scroll_Up()
 
 
 
-void DynamicWindowMultiLineTextClass::Scroll_Down()
+void MultiLineTextDynamicWindow::Scroll_Down()  // NAME 2 builder
 {
 	FAIL_IF(Lines.size() > TopLineIndex + DisplayedLines) return;
 	Lines[TopLineIndex]->Remove_Scene();
@@ -402,7 +402,7 @@ void DynamicWindowMultiLineTextClass::Scroll_Down()
 	Position_Lines();
 }
 
-void DynamicWindowMultiLineTextClass::Position_Lines()
+void MultiLineTextDynamicWindow::Position_Lines()  // NAME 2 builder
 {
 	Vector2 position = Position;
 	position.Y += TopLineIndex * CharacterHeight;

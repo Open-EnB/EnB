@@ -12,7 +12,7 @@ struct FontSoundStruct;	// fontdatabase.h
 /*
 **	One playing sound (new'd, 0x10 bytes).
 */
-struct PlayingSoundStruct															// NAME 2 [PlayingSoundStruct]: a FontSys sound and its time left (fontdatabase.h's FontSoundStruct is the ini entry: ID / Vol / Dur, Play's arguments)
+struct FontAudioInstance  // NAME 5 thunk confirmed: 12 of 15 slots; was PlayingSoundStruct
 {
 	int Unknown00;																	// never written
 	AudibleSoundClass * Sound;														// NAME 3 agree qwen+sonnet: WWAudioClass::Create_Sound_Effect's result
@@ -32,10 +32,10 @@ class Unknown_6BCFB0Class															// NAME 1 [Unknown_6BCFB0Class]: neutral
 		void Clear(void);															// NAME 3 agree qwen+sonnet: 0x6BD190, no caller
 		void Play(FontSoundStruct entry);											// NAME 3 agree qwen+sonnet [entry, Play 2 builder]: 0x6BD270 (FontSys 0x6CD180 / 0x6CD6F0 / 0x6D60C0; the ini entry by value, as the callers copy it)
 		void Update(void);															// NAME 3 agree qwen+sonnet: 0x6BD420 (FontSys 0x6D64C0)
-		void Remove_Sound(PlayingSoundStruct * sound);										// NAME 3 agree qwen+sonnet; was Remove: 0x6BD530, no caller
+		void Remove_Sound(FontAudioInstance * sound);										// NAME 3 agree qwen+sonnet [sound 2]; was Remove: 0x6BD530, no caller
 
 	protected:
-		DynamicVectorClass<PlayingSoundStruct *> Sounds;								// NAME 2 [Sounds]
+		DynamicVectorClass<FontAudioInstance *> Sounds;								// NAME 2 builder: what it holds
 };
 
 extern Unknown_6BCFB0Class *TheFontSoundManager;	// 0xBE67B4 (unknown_fontsound.cpp): FontSys's sounds  // NAME 3 agree qwen+sonnet; was Unknown_BE67B4: neutral (D10)

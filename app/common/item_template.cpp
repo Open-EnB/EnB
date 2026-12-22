@@ -16,7 +16,7 @@
 #include "..\packets\pkitemba.h"
 #include "item_template.h"
 // 0x831340
-ItemTemplateClass::ItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
+CItemTemplateClass::CItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,  // NAME 2 builder [a 2, b 2, c 2, d 2, e 2, f 2, g 2, h 2, i 1, j 2, k 2, l 2]
 	const std::string &name, const std::string &m, const std::string &n) :
 	ItemTemplateID(a),
 	Category(b),
@@ -52,7 +52,7 @@ ItemTemplateClass::ItemTemplateClass(int a, int b, int c, const RefCountPtr<Item
 }
 
 // 0x8316D0
-ItemTemplateClass::~ItemTemplateClass()
+CItemTemplateClass::~CItemTemplateClass()  // NAME 2 builder
 {
 	if (Icon) {
 		Icon->Remove();
@@ -63,7 +63,7 @@ ItemTemplateClass::~ItemTemplateClass()
 }
 
 // 0x831840
-TextureClass *ItemTemplateClass::Get_Icon_Texture()
+TextureClass *CItemTemplateClass::Get_Icon_Texture()
 {
 	if (!Icon) {
 		return(0);
@@ -78,9 +78,9 @@ TextureClass *ItemTemplateClass::Get_Icon_Texture()
 }
 
 // 0x8318B0: ClientClass's item template list's Find, inlined
-ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client)	// NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF
+CItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client)	// NAME 3 agree qwen+sonnet [item_template_id 2 builder]; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF
 {
-	HashNodeClass<ItemTemplateClass *> *node = client->ItemTemplateList.Find(item_template_id);
+	HashNodeClass<CItemTemplateClass *> *node = client->ItemTemplateList.Find(item_template_id);  // NAME 2 builder [node 2]
 	if (node) {
 		return(node->Get_Record());
 	}
@@ -91,7 +91,7 @@ ItemTemplateClass *Find_Item_Template(int item_template_id, ClientClass *client)
 ** Notes (reconstruction)
 **
 ** The object after circbuff.cpp (0x830B60-0x830FA0 area), client 0x831340-0x831A6F: ClientClass's item templates
-** (client.h's ItemTemplateClass, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
+** (client.h's CItemTemplateClass, the entries ITEM_BASE 37 adds to ClientClass +0xC94 and the 'Null Item' client.cpp
 ** adds), their lookup 0x8318B0 (0x831950, cbasset.ini's Mount transform, is unknown_831950.cpp's). No __FILE__ or RTTI in the window: the
 ** file name is PROVISIONAL (D137). 0x831920 (after Find_Item_Template) is <string>'s guarded ctype<unsigned short>::id
 ** destructor registration, the object's last code. 0x8316B0 is the compiler's atexit destructor of the constructor's static
