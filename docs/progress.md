@@ -6,11 +6,10 @@ Newest first within each section. Dates are when the entry was written.
 
 ### 2026-12-22 (third session, morning; coordinator run on run/2026-12-22, PR #818, the user away): #703's displacement itemised and mostly closed; VC6's emission order read out of the compiler
 
-- **#703, still open:** the LOGIN buffer and `_ActiveUI` were 0x48 and 0x40 off, `Vector3Randomizer::Randomizer` 0x2E0; now 0x18, 0x18 and 0x30. The
-  first two stood at 0x8 until two errors stopped cancelling others: ui_shard's 4 bytes (fixed) and a chance fit in skill_data_peek
-  (undone by its proven names). `.bss` slides in seven places instead of about 30 (`bsskey.py steps`, new). Each is one named object: see §4 item 1.
-- **Image** (`no-thunk`, strict two-stage link): 7,972,936 -> 7,995,993 of 8,053,720 equal. Pairs: 0 lost, 2 gained.
-- **177 -> 203 of 216 objects have the client's order**, by seven builders. Most of the names are order-fit (NAME 2, provisional: they describe, they are
+- **#703, still open:** the LOGIN buffer and `_ActiveUI` were 0x48 and 0x40 off, `Vector3Randomizer::Randomizer` 0x2E0; now 0x8, 0x8 and 0x20.
+  `.bss` slides in seven places instead of about 30 (`bsskey.py steps`, new). Each is one named object: see §4 item 1.
+- **Image** (`no-thunk`, strict two-stage link): 7,972,936 -> 7,997,507 of 8,053,720 equal. Pairs: 0 lost, 1 gained.
+- **177 -> 204 of 216 objects have the client's order**, by seven builders. Most of the names are order-fit (NAME 2, provisional: they describe, they are
   not proven). version and unknown_screenfade stay out of order: names that only sort were refused (D319).
 - **Unreferenced `.bss`**, in the form htmlview and ui_mfd already had: gadget 8, sclient 4, dbgmgr 4, encode 4, name 2, unknown_7cef30 6,
   cordchannel 32 bytes, a packet object's 512; htmlview's block back to 260. Their owners are provisional (D137).
@@ -21,7 +20,8 @@ Newest first within each section. Dates are when the entry was written.
 - **Names:** two- and three-word searches over the bounties (planted controls found) and the galaxy map's nesting: 15 classes
   renamed beside it (ClientLegoInterface, RelationshipColorData, FontAudioInstance, ...), 198 slots from the galaxy map alone; FrameTimerInt is
   proven and waits on the board. Confirmed thunk slots 10,110 -> 10,434.
-  SkillDataPeekClass's accessors carry the client's field strings, all const (5 of 5 slots).
+  SkillDataPeekClass's accessors carry the client's field strings, all const (5 of 5 slots); its order then needed the field-name table as a
+  static member (provisional).
 - **Refuted:** a static member more in SpaceClientClass; one missing include edge, or one header short of members, as a common cause
   (scores at or below their nulls, twice); DurationTemplateClass (3 of 4 sibling slots miss; DurationClass itself still unknown after 6.6e8 forms).
 - **Calls:** CItemTemplateClass kept though item_template leaves its order (1,964 bytes; 9 of 18 slots prove the name). avatar_desc's
@@ -280,8 +280,8 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 Open work only. Figures come from the tools named; re-run them, do not copy them forward. The leads of the list this
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
-**The finish line** (D330; exact image of run/2026-12-22, `imagediff.py --exact`): 7,995,993 of 8,053,720 bytes equal outside
-the thunk table, 99.28 %. Beside it (D331): 10,434 of 19,983 thunk slots confirmed. How the rest splits (operands, displaced code,
+**The finish line** (D330; exact image of run/2026-12-22, `imagediff.py --exact`): 7,997,507 of 8,053,720 bytes equal outside
+the thunk table, 99.30 %. Beside it (D331): 10,434 of 19,983 thunk slots confirmed. How the rest splits (operands, displaced code,
 fill) was last measured on 2026-12-21: run `imageresidue.py` before choosing.
 
 1. **`.bss` order** ([data/bss-order.md](data/bss-order.md)). It is also behaviour: #703. `bsskey.py steps` lists what still
@@ -289,7 +289,8 @@ fill) was last measured on 2026-12-21: run `imageresidue.py` before choosing.
    * landdmap: +2, +3, +4 or +8 fits; mesh.h, enbassetmgr.h, hanim.h, textureloader.h, fontmanager.h give the order, the file uses none.
    * co: exactly +2 ahead of line 320 (Update_Radius' guard); about 20 headers give it, among them chat_filter.h and random.h.
    * nav_list_builder: 100 or more, ours 85. bandwidthaccounting: 100 or more, ours 31.
-   * skill_data_peek: with its proven names the guard needs +1 and Affiliations' static another scope or name (attempts.csv 0x6A5730).
+   `_ActiveUI` waits for landdmap alone; the LOGIN buffer for landdmap, co and nav_list_builder.
+   Provisional: SkillFieldNames as a static member of SkillDataPeekClass gives its +1, nothing else shows it.
    Also: item_template left its order with CItemTemplateClass (another part of `$S229`'s name is wrong); version, unknown_screenfade
    and skill_ability_names want real names; control_keys_manager is a contributor's (#810).
 2. **Emission order** (`tools/vc6/emitorder.py client UNIT` says which body moves and what the client's order asks for). Left:
