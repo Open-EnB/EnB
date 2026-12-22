@@ -1085,19 +1085,19 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			ChatPanel->Unknown_565F30(2);
 			return(true);
 		}
-		static std::string module("sclient");  // NAME 2 builder: the key module registered on first use
+		static std::string group_name("sclient");  // NAME 2 order-fit, provisional: the group the keys register under on first use; was module (bsskey: this static must sort in 667..750, key 1013 as module; of 117 names tried 14 fit)
 		static bool first = true;
 		if (first) {
 			first = false;
-			ControlKeysRegistry::Register_Key(module, "Screenshot", 0);
-			ControlKeysRegistry::Register_Key(module, "Toggle Auto Level", 1);
-			ControlKeysRegistry::Register_Key(module, "Restore Camera", 2);
-			ControlKeysRegistry::Register_Key(module, "First Person", 3);
-			ControlKeysRegistry::Register_Key(module, "Save Camera", 4);
-			ControlKeysRegistry::Register_Key(module, "Next Camera", 5);
-			ControlKeysRegistry::Register_Key(module, "Prev Camera", 6);
+			ControlKeysRegistry::Register_Key(group_name, "Screenshot", 0);
+			ControlKeysRegistry::Register_Key(group_name, "Toggle Auto Level", 1);
+			ControlKeysRegistry::Register_Key(group_name, "Restore Camera", 2);
+			ControlKeysRegistry::Register_Key(group_name, "First Person", 3);
+			ControlKeysRegistry::Register_Key(group_name, "Save Camera", 4);
+			ControlKeysRegistry::Register_Key(group_name, "Next Camera", 5);
+			ControlKeysRegistry::Register_Key(group_name, "Prev Camera", 6);
 		}
-		int key = ControlKeysRegistry::Get_Key_Id(this, module, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
+		int key = ControlKeysRegistry::Get_Key_Id(this, group_name, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
 		switch (key) {
 			case -1:
 				break;
