@@ -91,7 +91,7 @@ InterfaceMemberClass::InterfaceMemberClass(UIViewClass *view, SceneClass *scene)
 	} else {
 		Client = NULL;
 	}
-	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
+	GadgetClass::Get_Gadget_Signals().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
 }
 
 
@@ -109,7 +109,7 @@ InterfaceMemberClass::InterfaceMemberClass(ClientClass *client) :
 	PartialDeactivatedGadget(NULL)
 {
 	Unknown70 = new InterfaceKeyHandlerClass(this);
-	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
+	GadgetClass::Get_Gadget_Signals().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
 }
 
 
@@ -147,7 +147,7 @@ InterfaceMemberClass::~InterfaceMemberClass()
 		Scene->Release_Ref();
 		Scene = 0;
 	}
-	GadgetClass::Get_Signal_Map().Remove((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().Remove((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
 }
 
 

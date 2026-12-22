@@ -272,7 +272,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)	// NAME 2 
 		if (bridge) {
 			Mesh->Remove();
 		}
-		GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &BridgeInterface::On_Gadget_Flash, FlashingGadgetEvent(NULL));
+		GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &BridgeInterface::On_Gadget_Flash, FlashingGadgetEvent(NULL));
 	}
 	Scene = scene;
 	if (Scene && bridge) {
@@ -281,7 +281,7 @@ void BridgeInterface::Set_Scene(const RefCountPtr<SceneClass> &scene)	// NAME 2 
 		if (Avatar) {
 			bridge->Add_Sub_Object_To_Bone(Avatar.Peek(), "main_chair");
 		}
-		GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &BridgeInterface::On_Gadget_Flash, FlashingGadgetEvent(NULL));
+		GadgetClass::Get_Gadget_Signals().Add((GadgetClass *)NULL, this, &BridgeInterface::On_Gadget_Flash, FlashingGadgetEvent(NULL));
 	}
 	Mesh->Unknown_5B9930(-1);
 	ViewReached = View;

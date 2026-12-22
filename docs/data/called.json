@@ -3087,7 +3087,7 @@
 "data:?Glow_Colors@CharacterViewClass@@2PAVVector3@@A": [
 "0xBE6018"
 ],
-"data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
+"data:?GutterColors@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VRelationshipColorData@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VRelationshipColorData@@@2@@std@@A": [
 "0xBE70E8"
 ],
 "data:?Handlers@MessageHandlerListClass@@2V?$SList@UMessageHandlerData@@@@A": [
@@ -3158,6 +3158,9 @@
 ],
 "data:?LastOutPort@BandwidthAccountingClass@@2GA": [
 "0xBF40B8"
+],
+"data:?LastProcessedEvent@@3UKernelEventClass@@A": [
+"0xBE5EB0"
 ],
 "data:?LastRunTime@BandwidthAccountingClass@@2IA": [
 "0xBF4080"
@@ -3667,9 +3670,6 @@
 ],
 "data:?Unknown_BE56D8@@3PAY01VShipCustSettingsClass@@A": [
 "0xBE56D8"
-],
-"data:?Unknown_BE5EB0@@3UKernelEventClass@@A": [
-"0xBE5EB0"
 ],
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"

@@ -26,7 +26,7 @@
 
 #include "shortcut_range_gauge.h"	// ShortcutRangeGauge (0x6A3D60)
 // the zero 0x68E360 compares with: its destructor is the empty 0x68EAC0
-class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
+class DurationConstant : public DurationClass { public: DurationConstant(__int64 time = 0) : DurationClass(time) {} ~DurationConstant() {} };	// NAME 2 builder [DurationConstant, ~DurationConstant, time]; was ZeroDurationClass: order-fit, 20 class names x 31 variable names tried; a constant duration, its destructor the empty 0x68EAC0
 
 #include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
 // (money.cpp's free operators: money.h)	// operator!= (0x4F0640, money.cpp's inequality)
@@ -40,7 +40,7 @@ static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3 agree qwen+sonnet
 	" ", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"
 };
 
-static SecondsClass RefreshInterval(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was _Unknown_BE6588: added to the current time at 0x68C9AD
+static SecondsClass _RefreshInterval(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD
 
 class ItemPropertyVisitorBaseClass	// NAME 3 agree qwen+sonnet; was Unknown68C5D0Class: neutral (D10): table 0xAFCC74, the visitor with empty slots
 {
@@ -214,7 +214,7 @@ void InventoryRenderClass::Update_Render(bool force)
 			if (force || NextRefreshTime > now) {
 				RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());	// NAME 2 builder: the inventory data, held for the usable test
 				usable = Unknown_68C3E0(space_client, item, inv_data, slot);
-				NextRefreshTime = now + RefreshInterval;
+				NextRefreshTime = now + _RefreshInterval;
 			}
 		}
 	}
@@ -257,10 +257,10 @@ TextureClass *InventoryRenderClass::Unknown_34()
 
 // (0x68CCC0: the cases in the client's order 0, -1, 4, 0x40, 0x80: its tables 0x68D3B0 / 0x68D398; the Quality line tests structure as the client does)
 // 0x68CCC0
-const char *InventoryRenderClass::Unknown_28(std::string *string)
+const char *InventoryRenderClass::Get_Tooltip_String(std::string *string)
 {
 	FAIL_IF(!string) return(0);
-	SlotDataRenderClass::Unknown_28(string);
+	SlotDataRenderClass::Get_Tooltip_String(string);
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	int slot = Get_Slot();
 	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
@@ -632,9 +632,9 @@ void InvEquipRenderClass::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
 // 0x68E360
 void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 {
-	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
+	static DurationConstant zero;	// 0xBE65A8  // NAME 2 builder; was _Zero: order-fit, with DurationConstant; no time
 	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, wrong, sound]: neutral
-	ReadyTime = _Zero;
+	ReadyTime = zero;
 	Distance = -1.0f;
 	bool flag = false;
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
@@ -740,15 +740,15 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update]: neutral
 
-	if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {
-		ReadyTime = _Zero;
-		if (previous != _Zero) {
+	if (ReadyTime.Time <= now.Time || (ReadyTime == zero)) {
+		ReadyTime = zero;
+		if (previous != zero) {
 			update = true;
 		}
 		force = true;
 	} else {
 		ReadyTime -= now;
-		if (previous == _Zero) {
+		if (previous == zero) {
 			update = true;
 		}
 		force = false;
@@ -789,7 +789,7 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 		wrong = (Unknown80 & 2) != 0;
 	} else if (device) {
 		unsigned flags = data->Get_Effect_Validity(slot);	// NAME 1 [flags]: neutral
-		ready = (flags == 0 && ReadyTime == _Zero);
+		ready = (flags == 0 && ReadyTime == zero);
 		wrong = (flags & 0x70) != 0;
 	}
 	Set_Indicator(!ready, ValidityIndicator);
@@ -1013,22 +1013,22 @@ void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
 
 
 // 0x68F510
-const char *InvEquipRenderClass::Unknown_28(std::string *string)  // NAME 1 neutral [string 1]
+const char *InvEquipRenderClass::Get_Tooltip_String(std::string *string)
 {
-	static ZeroDurationClass _Zero;	// 0xBE65B8  // NAME 1: neutral (D10)
+	static DurationConstant zero;	// 0xBE65B8  // NAME 2 builder; was _Zero: order-fit, with DurationConstant; no time
 	FAIL_IF(!string) return(0);
-	InventoryRenderClass::Unknown_28(string);
+	InventoryRenderClass::Get_Tooltip_String(string);
 	char buffer[256];	// NAME 1 [buffer, seconds, whole, ms, hours, rest, minutes, s, m, h]: neutral
 	if (Distance > 0.0f) {
 		sprintf(buffer, "Range: %.2fk / %.2fk\n", Distance * 0.001f, Unknown70 * 0.001f);
 		*string += buffer;
 	}
-	if (ReadyTime != _Zero) {
-		static ZeroSecondsClass one_second(1);	// 0xBE6598  // NAME 3 agree qwen+sonnet; was _One: neutral (D10)
+	if (ReadyTime != zero) {
+		static ZeroSecondsClass minimum(1);	// 0xBE6598  // NAME 2 builder; was one_second: order-fit, 30 names tried; the shortest time the text shows
 		SecondsClass whole;	// NAME 2 builder: whole seconds of ReadyTime
 		const SecondsClass *seconds;	// NAME 2 builder: clamped to at least one second
-		if (static_cast<const MillisecondsClass &>(ReadyTime) < MillisecondsClass(one_second)) {
-			seconds = &one_second;
+		if (static_cast<const MillisecondsClass &>(ReadyTime) < MillisecondsClass(minimum)) {
+			seconds = &minimum;
 		} else {
 			whole = SecondsClass(ReadyTime);
 			seconds = &whole;
@@ -1123,7 +1123,7 @@ const char *Get_Roman_Numeral(int value)
 **	branches bypass that reload and the force block. Get_Roman_Numeral and Set_Indicator stay out of line.
 **	Accessors matter here: VC6's inline budget in the long functions moved to the client's only with Get_Slot, Get_Type, Get_Name (0x68CCC0)
 **	and Get_Filter (0x68EB10, exact): without them the early compares and appends inline where the client calls them.
-**	The statics with the empty destructors 0x68EAC0, 0x68FA10: ZeroDurationClass. 0x68FAA0 and 0x68FAE0 are another header's initialisers, not rebuilt
+**	The statics with the empty destructors 0x68EAC0, 0x68FA10: DurationConstant. 0x68FAA0 and 0x68FAE0 are another header's initialisers, not rebuilt
 **	(0x68FAE0 was credited by the range while 0x68FB60 / 0x68FC80 sat here; its loss is the user's (D209, P-IR3-1 (b)). Lead: the
 **	header of the enum statics 0xBE3B44 / 0xC416A8 / 0xC41658).
 */

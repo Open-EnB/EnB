@@ -603,7 +603,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	Apply_Insignia();
 	Update_Name_Color();
 	TheDX8MeshRenderer.Invalidate();
-	GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));	// The same event type as disconnect below and BridgeInterface::Set_Scene.
+	GadgetClass::Get_Gadget_Signals().Add((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));	// The same event type as disconnect below and BridgeInterface::Set_Scene.
 }
 
 // @0x622B90
@@ -638,7 +638,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 	}
 	DecalLibrary = NULL;
 	CharacterView->Unknown_67A9B0(0);
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));
 
 
 

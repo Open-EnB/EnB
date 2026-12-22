@@ -413,9 +413,9 @@ bool StarmapInterface::Process_Input(int key)
 		CurrentPip->Unknown_24(modified);
 		return(true);
 	case 9:
-		if (Unknown_BE5EB0.Key == 0x101) {
+		if (LastProcessedEvent.Key == 0x101) {
 			ZoomDirection++;
-		} else if (Unknown_BE5EB0.Key == 0x102) {
+		} else if (LastProcessedEvent.Key == 0x102) {
 			ZoomDirection--;
 		}
 		return(true);

@@ -137,7 +137,7 @@ void SlotDataGadget::Update_Tooltip(bool current)
 {
 	FAIL_IF(!SlotRender) return;
 	std::string text;
-	const char *entry = SlotRender->Unknown_28(&text);
+	const char *entry = SlotRender->Get_Tooltip_String(&text);	// NAME 2 builder: the entry of tooltip.ini's GD_SLOT_DATA section
 	if (entry) {
 		Set_Tooltip(this, "GD_SLOT_DATA", entry, text.c_str());
 	}
@@ -353,7 +353,7 @@ void SlotDataShortcutGadget::Unknown_84(GadgetClass *scut_gadg)	// NAME 1 neutra
 	Update_Render(0);
 	if (scut_gadg->Is_Unknown2C_08()) {
 		std::string text;
-		const char *entry = SlotRender->Unknown_28(&text);
+		const char *entry = SlotRender->Get_Tooltip_String(&text);	// NAME 2 builder: the entry of tooltip.ini's GD_SLOT_DATA section
 		if (entry) {
 			Set_Tooltip(scut_gadg, "GD_SLOT_DATA", entry, text.c_str());
 		}

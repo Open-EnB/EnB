@@ -31,7 +31,7 @@ public:
 	virtual void Unknown_0C(std::string &out);							// +0x0C 0x6A6A80  // NAME 3 agree qwen+sonnet [out]: neutral
 	virtual const char *Unknown_10(const char *serial_string);			// +0x10 0x6A6C00  // NAME 3 agree qwen+sonnet [serial_string]: as 0x6A90A0's assert
 	virtual SkillRenderClass *Unknown_20() { return(this); }			// +0x20 0x6A6020
-	virtual const char *Unknown_28(std::string *string);				// +0x28 0x6A7150  // NAME 3 agree qwen+sonnet [string]: its FAIL_IF
+	virtual const char *Get_Tooltip_String(std::string *string);				// +0x28 0x6A7150  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);								// +0x2C 0x6A6550  // NAME 5 thunk [force 3 agree]: neutral / thunk order confirmed, binary.md 5.11
 	virtual TextureClass *Unknown_34();									// +0x34 0x6A6EA0
 	virtual bool Unknown_38(Vector3 &color);							// +0x38 0x6A6EC0  // NAME 3 agree qwen+sonnet [color]: neutral

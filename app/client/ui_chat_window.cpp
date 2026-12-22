@@ -203,7 +203,7 @@ void ChatWindowInterface::Create_Windows(unsigned int count)
 	ChatHistory->Set_Level(count);
 	for (unsigned int index = 0; true; ) {
 
-		const Unknown67D430EntryStruct &entry = ChatHistory->Unknown_67D980(index++, &window);
+		const ChatHistoryClass &entry = ChatHistory->Get_Oldest_Line(index++, &window);	// NAME 2 builder
 		if (entry.Text.length() == 0) break;
 		if (window < 0) continue;
 		// VC6 vector iterators are pointers. The client guards the subtraction at 0x56FFC7
@@ -405,7 +405,7 @@ void ChatWindowInterface::Unknown_B0()
 {
 	FAIL_IF(!ChatHistory) return;
 	int window = 0;
-	const Unknown67D430EntryStruct &entry = ChatHistory->Unknown_67DA60(0, &window);
+	const ChatHistoryClass &entry = ChatHistory->Get_Newest_Line(0, &window);	// NAME 2 builder
 	if (window < 0) return;
 	ChatWindowClass *chat_win = Unknown_571810(window);
 
@@ -605,7 +605,7 @@ void ChatWindowInterface::Page_Down(int pages, unsigned int index)
 
 
 // 0x5719A0 (its callers 0x56FD30 / 0x570FF0 inline it; the colour goes into the caller's slot, as the client's)
-Vector3 &ChatWindowInterface::Get_Line_Color(Vector3 &color, const Unknown67D430EntryStruct &entry)
+Vector3 &ChatWindowInterface::Get_Line_Color(Vector3 &color, const ChatHistoryClass &entry)
 {
 	int type = entry.Get_Type();
 	color.Set(1.0f, 1.0f, 1.0f); ClientClass *client = Client;	// NAME 2 builder

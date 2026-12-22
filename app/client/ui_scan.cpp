@@ -331,8 +331,8 @@ bool ScannerInterface::Process_Input(int key)
 		case 1: next = false; plain = !modifier; break;
 		case 2: next = true; plain = !modifier; break;
 		default:
-			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !alt; }
-			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !alt; }
+			if (LastProcessedEvent.Key == 0x101) { next = true; plain = !alt; }
+			else if (LastProcessedEvent.Key == 0x102) { next = false; plain = !alt; }
 			else return(MFDInterface::Process_Input(key));
 	}
 
@@ -721,7 +721,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
-	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
+	RelationshipColorData colors = Unknown_70B0A0(sclient, object);	// NAME 2 builder
 	GutterColorStruct color = colors.Target;
 	ConFont->Change_Color(color.first);
 }

@@ -458,7 +458,7 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 	Destroy_Choosers();
 	TheFontManager->Remove(InterfaceMesh->Peek_Object());
 	Unknown_BE67BC->Unload("fa_buy_avatar00.ini");
-	GadgetClass::Get_Signal_Map().Remove((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().Remove((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
 }
 
 // The window made (slot +0x54, as ui_avatr.cpp's constructor 0x553AF0): the player's avatar, its look kept at +0xC0,
@@ -533,7 +533,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Initialize();
 	Change_View(Get_View(), true);
 	Select_Mode(CUST_MODE_BODY);
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::On_Button_Flash);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::On_Button_Flash);
 
 
 	FontSys *title = TheFontManager->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());

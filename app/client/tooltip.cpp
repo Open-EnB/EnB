@@ -227,7 +227,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 			}
 		}
 		Hide_Window();
-		GadgetClass::Get_Signal_Map().Remove(CurGadget, this, &ToolTipClass::On_Destroy_Gadget, DestroyGadgetEvent());
+		GadgetClass::Get_Gadget_Signals().Remove(CurGadget, this, &ToolTipClass::On_Destroy_Gadget, DestroyGadgetEvent());
 	}
 	Unknown0D = false;
 	Unknown0E = false;
@@ -251,7 +251,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 			delay = OptionManagerClass::Get_Instance()->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
 		}
 		ShowTime += delay;
-		GadgetClass::Get_Signal_Map().Add(CurGadget, this, &ToolTipClass::On_Destroy_Gadget);
+		GadgetClass::Get_Gadget_Signals().Add(CurGadget, this, &ToolTipClass::On_Destroy_Gadget);
 		if (Unknown_42EC60(0x12, 0)) {
 			if (CurGadget->Unknown24) {
 				UIViewClass *view = View->Unknown_20();	// NAME 2 builder: the client view, if available
