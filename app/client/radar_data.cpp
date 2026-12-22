@@ -72,8 +72,8 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 
 	G_ASSERT(co);
 	Update_Gutter_Colors();
-	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
-	Unknown_4F7EF0().Add(co, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
+	Get_Signal_Map_Instance().Add(co, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
+	Get_Signal_Map_Instance().Add(co, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
 	Update_Group_Member();
 	Update_Color();
 }
@@ -81,8 +81,8 @@ RadarDataClass::RadarDataClass(ClientObjectClass *co) :
 // @0x7BB450
 RadarDataClass::~RadarDataClass()
 {
-	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
-	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
+	Get_Signal_Map_Instance().Remove(ClientObject, this, &RadarDataClass::On_Relationship_Changed, PlayerObjectRelationshipChangeEvent());
+	Get_Signal_Map_Instance().Remove(ClientObject, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
 }
 
 // The switch only picks the colours; a bool local says which animation follows it (VC6 threads the flag away: each case jumps straight to its animation, and case 1's copy takes the registers that follow case 2's copy, not its modulo, as the client's does)

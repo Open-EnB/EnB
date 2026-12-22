@@ -27,7 +27,7 @@ enum {
 };
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
-#include "..\shared\unknown_signalbase.h"	// Unknown_4F7EF0
+#include "..\shared\unknown_signalbase.h"	// Get_Signal_Map_Instance
 
 // 0x6F2820 passes these sizes to MultiFixedPoolDecalSystemClass. The four size factors follow at 0xB93AD8.
 uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = {	// NAME 2 builder; was Unknown_B93ACC: the three sizes at 0xB93ACC
@@ -2264,7 +2264,7 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 {
 	PlayerObjectRelationshipChangeEvent event(this, Relationship, relationship);
 	Relationship = relationship;
-	Unknown_4F7EF0().emit(this, event);
+	Get_Signal_Map_Instance().emit(this, event);
 }
 #include "..\packets\pk_sub_parts.h"
 #include "client_lego_impl.h"	// the sub parts' legos (SUBPARTS 0x6FEF70)
