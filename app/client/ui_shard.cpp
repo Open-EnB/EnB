@@ -50,7 +50,7 @@ static const char *Unknown_B89048[11] = { "Galaxy00_fe02a", "Galaxy01_fe02a", "G
 static const char *Unknown_B89074[7] = { "Pop00_fe02a", "Pop01_fe02a", "Pop02_fe02a", "Pop03_fe02a", "Pop04_fe02a", "Pop05_fe02a", NULL };	// NAME 1: neutral (D10)
 static const char *Arrow_Names[3] = { "button_up", "button_down", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B89090: neutral (D10)
 static const char *Default_Name_Text = "Click to set Name";	// NAME 3 agree qwen+sonnet; was Unknown_B8909C: neutral (D10)
-static char Unknown_BDA908[1];						// 0xBDA908 (.bss: an empty row's text)  // NAME 1: neutral (D10)
+
 
 
 // The camera read through the inline CharacterViewClass::Peek_Camera: the client loads it into eax and copies it to
@@ -343,9 +343,9 @@ void ShardInterface::Unknown_616DA0()
 	if ((int)SortedGalaxies.size() <= FirstRow) {
 		for (row = 0; row < 6; row++) {
 			sprintf(name, "Galaxy%02d_fe02a", row);
-			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
+			TheFontManager->Set_Text(name, "", model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
-			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
+			TheFontManager->Set_Text(name, "", model, 0);
 			Buttons[row]->Stop_Flashing();
 			Buttons[row]->IsSelected = 0;
 		}
@@ -380,9 +380,9 @@ void ShardInterface::Unknown_616DA0()
 		int count = 6 - row;
 		do {
 			sprintf(name, "Galaxy%02d_fe02a", row);
-			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
+			TheFontManager->Set_Text(name, "", model, 0);
 			sprintf(name, "Pop%02d_fe02a", row);
-			TheFontManager->Set_Text(name, Unknown_BDA908, model, 0);
+			TheFontManager->Set_Text(name, "", model, 0);
 			Buttons[row]->Stop_Flashing();
 			Buttons[row]->IsSelected = 0;
 			row++;

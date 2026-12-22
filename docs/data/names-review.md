@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5876 | 25 |
 | 2 | one namer's description of what it is or does | 15850 | 2890 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15806 | 4015 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15805 | 4014 |
 
 ## For review (score 3 and below)
 
@@ -10494,7 +10494,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8901C` | `app/client/ui_shard.cpp:48` | neutral (D10) |
 | 1 | `Unknown_B89048` | `app/client/ui_shard.cpp:49` | neutral (D10) |
 | 1 | `Unknown_B89074` | `app/client/ui_shard.cpp:50` | neutral (D10) |
-| 1 | `Unknown_BDA908` | `app/client/ui_shard.cpp:53` | neutral (D10) |
 | 1 | `Unknown9E` | `app/client/ui_shard.cpp:71` | untagged neutral name |
 | 1 | `UnknownD0` | `app/client/ui_shard.cpp:72` | untagged neutral name |
 | 1 | `UnknownD4` | `app/client/ui_shard.cpp:76` | untagged neutral name |
