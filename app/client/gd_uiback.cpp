@@ -140,7 +140,7 @@ bool MovableUIBackGadget::Action(KernelEventClass *event, float x, float y, unsi
 			if (position != Unknown60->Get_Position()) {
 				Unknown64 = true;
 				Unknown60->Set_Position(position);
-				Get_Signal_Map().emit(this, MovableUIBackGadgetMoved());
+				Get_Gadget_Signals().emit(this, MovableUIBackGadgetMoved());
 				return(true);
 			}
 			Unknown64 = false;

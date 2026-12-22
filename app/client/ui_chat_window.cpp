@@ -203,7 +203,7 @@ void ChatWindowInterface::Create_Windows(unsigned int count)
 	ChatHistory->Set_Level(count);
 	for (unsigned int index = 0; true; ) {
 
-		const ChatHistoryClass &entry = ChatHistory->Get_Oldest_Line(index++, &window);
+		const ChatHistoryClass &entry = ChatHistory->Get_Oldest_Line(index++, &window);	// NAME 2 builder
 		if (entry.Text.length() == 0) break;
 		if (window < 0) continue;
 		// VC6 vector iterators are pointers. The client guards the subtraction at 0x56FFC7
@@ -405,7 +405,7 @@ void ChatWindowInterface::Unknown_B0()
 {
 	FAIL_IF(!ChatHistory) return;
 	int window = 0;
-	const ChatHistoryClass &entry = ChatHistory->Get_Newest_Line(0, &window);
+	const ChatHistoryClass &entry = ChatHistory->Get_Newest_Line(0, &window);	// NAME 2 builder
 	if (window < 0) return;
 	ChatWindowClass *chat_win = Unknown_571810(window);
 
