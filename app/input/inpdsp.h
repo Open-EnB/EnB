@@ -34,15 +34,15 @@ public:
 };
 
 // One entry of a key's stack (0x10 bytes, allocated by 0x429AF0)
-struct InputRecordStruct	// NAME 1 [InputRecordStruct]: neutral (D10): the client's asserts call one 'rec'
+struct InputActionRecord  // NAME 5 thunk confirmed: 8 of 13 slots; was InputRecordStruct
 {
-	InputRecordStruct(void *owner, int data, InputActionClass *action) : Owner(owner), Data(data), Action(action), Next(NULL) { action->Add_Ref(); }
-	~InputRecordStruct() { REF_PTR_RELEASE(Action); Next = NULL; }
+	InputActionRecord(void *owner, int data, InputActionClass *action) : Owner(owner), Data(data), Action(action), Next(NULL) { action->Add_Ref(); }
+	~InputActionRecord() { REF_PTR_RELEASE(Action); Next = NULL; }
 
 	void *Owner;						// +0x00: who pushed it (0x429D90 / 0x429E50 remove by it)  // NAME 3 agree qwen+sonnet: what it holds
 	int Data;							// +0x04: passed to the action  // NAME 2: what it holds
 	InputActionClass *Action;			// +0x08: the client's 'rec->Action' (counted reference)
-	InputRecordStruct *Next;			// +0x0C: the record below it  // NAME 2: what it holds
+	InputActionRecord *Next;			// +0x0C: the record below it  // NAME 2: what it holds
 };
 
 class InputDispatcherClass	// NAME 3 agree qwen+sonnet; was LoginUnknown0CClass: neutral (D10): what LoginTaskClass +0x0C points to (inpdsp.cpp)
@@ -55,13 +55,13 @@ public:
 	bool Unknown_429AF0(KernelEventClass *event, InputActionClass *action, int data, void *owner);	// 0x429AF0: pushes a record (false: the owner has one)  // NAME 1 [Unknown_429AF0]: neutral (D10)
 	bool Unknown_429D90(KernelEventClass *event, void *owner);							// 0x429D90: removes the owner's record of a key  // NAME 1 [Unknown_429D90]: neutral (D10)
 	int Unknown_429E50(void *owner);													// 0x429E50: removes the owner's records of every key  // NAME 1 [Unknown_429E50]: neutral (D10)
-	bool Unknown_429F60(InputRecordStruct *stack, unsigned int key, void *owner);		// 0x429F60: removes the owner's record from a stack  // NAME 1 [Unknown_429F60]: neutral (D10)
+	bool Unknown_429F60(InputActionRecord *stack, unsigned int key, void *owner);		// 0x429F60: removes the owner's record from a stack  // NAME 1 [Unknown_429F60]: neutral (D10)
 
 	unsigned int Get_Key(KernelEventClass *event) const;							// 0x42A170: the key of an event, (Flags << 16) | Key (inlined at every client call)  // NAME 3 agree qwen+sonnet; was Unknown_42A170: neutral (D10)
 
-	void Set_Stack(unsigned int key, InputRecordStruct *stack) { Stacks[key] = stack; }	// inline only: 0x429AF0's push onto a stack  // NAME 3 agree qwen+sonnet: describes what it does
+	void Set_Stack(unsigned int key, InputActionRecord *stack) { Stacks[key] = stack; }	// inline only: 0x429AF0's push onto a stack  // NAME 3 agree qwen+sonnet: describes what it does
 
-	std::hash_map<unsigned int, InputRecordStruct *> Stacks;							// +0x00: 100 buckets  // NAME 2: what it holds
+	std::hash_map<unsigned int, InputActionRecord *> Stacks;							// +0x00: 100 buckets  // NAME 2: what it holds
 };
 
 class INIClass;

@@ -26,12 +26,12 @@ InputDispatcherClass::InputDispatcherClass()
 
 InputDispatcherClass::~InputDispatcherClass()
 {
-	std::hash_map<unsigned int, InputRecordStruct *>::iterator i;
+	std::hash_map<unsigned int, InputActionRecord *>::iterator i;
 	for (i = Stacks.begin(); i != Stacks.end(); ++i) {
-		InputRecordStruct *stack = i->second;
+		InputActionRecord *stack = i->second;
 		G_ASSERT(stack);
 		while (stack) {
-			InputRecordStruct *next = stack->Next;
+			InputActionRecord *next = stack->Next;
 			delete stack;
 			stack = next;
 		}
@@ -42,11 +42,11 @@ InputDispatcherClass::~InputDispatcherClass()
 bool InputDispatcherClass::Process_Event(KernelEventClass *event)
 {
 	unsigned int key = Get_Key(event);
-	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);
+	std::hash_map<unsigned int, InputActionRecord *>::iterator i = Stacks.find(key);
 	if (i == Stacks.end()) {
 		return false;
 	}
-	InputRecordStruct *rec = i->second;
+	InputActionRecord *rec = i->second;
 	G_ASSERT(rec);
 	G_ASSERT(rec->Action);
 	return rec->Action->Unknown_08(rec->Data);
@@ -64,10 +64,10 @@ bool InputDispatcherClass::Process_Event(KernelEventClass *event)
 bool InputDispatcherClass::Unknown_429AF0(KernelEventClass *event, InputActionClass *action, int data, void *owner)
 {
 	unsigned int key = Get_Key(event);
-	InputRecordStruct *record = new InputRecordStruct(owner, data, action);
-	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);
+	InputActionRecord *record = new InputActionRecord(owner, data, action);
+	std::hash_map<unsigned int, InputActionRecord *>::iterator i = Stacks.find(key);
 	if (i != Stacks.end()) {
-		InputRecordStruct *rec = i->second;
+		InputActionRecord *rec = i->second;
 		G_ASSERT(rec);
 		while (rec) {
 			if (rec->Owner == owner) { delete record; return false; }
@@ -97,7 +97,7 @@ bool InputDispatcherClass::Unknown_429AF0(KernelEventClass *event, InputActionCl
 bool InputDispatcherClass::Unknown_429D90(KernelEventClass *event, void *owner)
 {
 	unsigned int key = Get_Key(event);
-	std::hash_map<unsigned int, InputRecordStruct *>::iterator i = Stacks.find(key);
+	std::hash_map<unsigned int, InputActionRecord *>::iterator i = Stacks.find(key);
 	if (i == Stacks.end()) {
 		return false;
 	}
@@ -114,9 +114,9 @@ bool InputDispatcherClass::Unknown_429D90(KernelEventClass *event, void *owner)
 int InputDispatcherClass::Unknown_429E50(void *owner)
 {
 	int count = 0;
-	std::hash_map<unsigned int, InputRecordStruct *>::iterator i;
+	std::hash_map<unsigned int, InputActionRecord *>::iterator i;
 	for (i = Stacks.begin(); i != Stacks.end(); ++i) {
-		InputRecordStruct *stack = i->second;
+		InputActionRecord *stack = i->second;
 		G_ASSERT(stack);
 		if (Unknown_429F60(stack, i->first, owner)) {
 			count++;
@@ -126,7 +126,7 @@ int InputDispatcherClass::Unknown_429E50(void *owner)
 }
 
 
-bool InputDispatcherClass::Unknown_429F60(InputRecordStruct *stack, unsigned int key, void *owner)
+bool InputDispatcherClass::Unknown_429F60(InputActionRecord *stack, unsigned int key, void *owner)
 {
 	if (stack->Owner == owner) {
 		Stacks[key] = stack->Next;
@@ -139,9 +139,9 @@ bool InputDispatcherClass::Unknown_429F60(InputRecordStruct *stack, unsigned int
 	while (stack->Next != NULL && stack->Next->Owner != owner) {
 		stack = stack->Next;
 	}
-	InputRecordStruct *found = stack->Next;
+	InputActionRecord *found = stack->Next;
 	if (found) {
-		InputRecordStruct *next = found->Next;
+		InputActionRecord *next = found->Next;
 		delete found;
 		stack->Next = next;
 		return true;
