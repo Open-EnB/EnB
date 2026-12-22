@@ -359,8 +359,8 @@ void AvatarDescriptionClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk 
 	visitor->Add_Pointer(0x3FF, "shirt_secondary_metal", &Shirt_Secondary_Metal);
 	visitor->Add_Pointer(0x3FF, "pants_primary_metal", &Pants_Primary_Metal);
 	visitor->Add_Pointer(0x3FF, "pants_secondary_metal", &Pants_Secondary_Metal);
-	((KVEncoderBaseClass *)visitor)->Add_String(0x3FF, "body_weight", Make_Array_Accessor(Body_Weight, 5, ','));
-	((KVEncoderBaseClass *)visitor)->Add_String(0x3FF, "head_weight", Make_Array_Accessor(Head_Weight, 5, ','));
+	((KVEncoderBaseClass *)visitor)->Add_String(0x3FF, "body_weight", Create_Array_Accessor(Body_Weight, 5, ','));
+	((KVEncoderBaseClass *)visitor)->Add_String(0x3FF, "head_weight", Create_Array_Accessor(Head_Weight, 5, ','));
 }
 
 // 0x4C0310
