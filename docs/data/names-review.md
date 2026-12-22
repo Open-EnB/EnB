@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5190 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5918 | 25 |
-| 2 | one namer's description of what it is or does | 15578 | 2897 |
+| 3 | two models agree, and the name follows the conventions | 5916 | 25 |
+| 2 | one namer's description of what it is or does | 15582 | 2898 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15900 | 4055 |
 
 ## For review (score 3 and below)
@@ -24,7 +24,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `level` | `app/audio/musicmanager.h:38` | neutral: parameter of Update |
 | 1 | `race` | `app/audio/musicmanager.h:38` | neutral: parameter of Update |
 | 1 | `theme_race` | `app/audio/musicmanager.h:38` | neutral: parameter of Update |
-| 1 | `_RawFileFactory` | `app/audio/soundlib.cpp:24` | neutral |
+| 1 | `RawFileFactory` | `app/audio/soundlib.cpp:24` | neutral; was _RawFileFactory (key 260): the client puts it after _SoundDefs (275), so its key is 275..990; 22 names tried, 15 fit, any one is as good |
 | 1 | `Unknown_442650` | `app/audio/soundlib.cpp:427` | untagged neutral name |
 | 1 | `Unknown_442870` | `app/audio/soundlib.cpp:449` | untagged neutral name |
 | 1 | `temp` | `app/audio/soundlib.cpp:490` | neutral: placeholder or filler name, not examined in the class rename |
@@ -28412,6 +28412,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HasWildcard` | `app/shared/auxdata/name.h:50` | after the asserts' Is_Wildcard |
 | 2 | `Hash` | `app/shared/auxdata/permstr.cpp:18` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/permstr.cpp:19` | describes what it does |
+| 2 | `s_Count` | `app/shared/auxdata/permstr.cpp:24` | builder; was s_Init_Count: the .bss order wants key 680..750 (after s_Table_Size, before the header's byte 750); of 64 names tried only s_Count (748) fits |
 | 2 | `Create_Table` | `app/shared/auxdata/permstr.cpp:60` | builder: makes the table on the first PermStringInit (the asserts on lines 63 / 76); inlined, no thunk |
 | 2 | `prime` | `app/shared/auxdata/permstr.cpp:67` | builder: no divisor found so far |
 | 2 | `for` | `app/shared/auxdata/permstr.cpp:68` | builder |
@@ -31085,9 +31086,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/unknown_4f5570.cpp:21` | what they hold |
 | 2 | `Flag` | `app/shared/unknown_4f5570.cpp:23` | what it holds |
 | 2 | `Name` | `app/shared/unknown_4f5570.cpp:24` | what it holds |
+| 2 | `ValidityRequirementBitFlagNames` | `app/shared/unknown_4f5570.cpp:28` | the names of ValidityRequirementBitFlag's values; the client orders it before the separator (key 628), so its key is 0..628: was ValidityRequirementNames (859); 29 names tried, 18 fit |
 | 2 | `bits` | `app/shared/unknown_4f5570.cpp:36` | builder: enum flag accumulation at 0x4F59B0 and 0x4F5B35 |
 | 2 | `value` | `app/shared/unknown_4f5570.cpp:36` | builder: parameter of bits |
 | 2 | `bits` | `app/shared/unknown_4f5570.cpp:36` | builder: parameter of bits |
+| 2 | `i` | `app/shared/unknown_4f5570.cpp:55` | builder |
+| 2 | `entry` | `app/shared/unknown_4f5570.cpp:56` | builder |
 | 2 | `s_map` | `app/shared/unknown_4f7ef0.cpp:12` | builder |
 | 2 | `s_list` | `app/shared/unknown_4f7ef0.cpp:19` | builder |
 | 2 | `String_Trim` | `app/shared/unknown_4fac20.h:29` | what it does |
@@ -36621,7 +36625,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PermStringEntryClass` | `app/shared/auxdata/permstr.cpp:14` | agree qwen+sonnet |
 | 3 | `String` | `app/shared/auxdata/permstr.cpp:17` | agree qwen+sonnet |
 | 3 | `s_Table_Size` | `app/shared/auxdata/permstr.cpp:23` | agree qwen+sonnet; was s_Size: after the asserts' s_Table |
-| 3 | `s_Init_Count` | `app/shared/auxdata/permstr.cpp:24` | agree qwen+sonnet; was s_Count: after the asserts' s_Table |
 | 3 | `Get_String` | `app/shared/auxdata/permstr.h:33` | agree qwen+sonnet: describes what it does |
 | 3 | `String` | `app/shared/auxdata/permstr.h:39` | agree qwen+sonnet: describes what it does |
 | 3 | `Update_State` | `app/shared/auxdata/policy.h:60` | agree qwen+sonnet; was Update: describes what it does |
@@ -37320,7 +37323,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Number_To_Words` | `app/shared/unknown_4f1e20.cpp:20` | agree qwen+sonnet: what it does |
 | 3 | `ValidityRequirementSeparator` | `app/shared/unknown_4f5570.cpp:15` | agree qwen+sonnet: what it is |
 | 3 | `ValidityRequirementNameStruct` | `app/shared/unknown_4f5570.cpp:18` | agree qwen+sonnet: what it is |
-| 3 | `ValidityRequirementNames` | `app/shared/unknown_4f5570.cpp:28` | agree qwen+sonnet: what it is |
 | 3 | `Add_Commas` | `app/shared/unknown_4fac20.h:34` | agree qwen+sonnet; was String_Insert_Commas: what it does (money.cpp's 0x4F00C0 calls it) |
 | 3 | `Count_Tokens` | `app/shared/unknown_4fac20.h:50` | agree qwen+sonnet; was String_Count_Tokens: what it does |
 | 3 | `Get_Quoted_String` | `app/shared/unknown_4fac20.h:53` | agree qwen+sonnet; was String_Get_Quoted: what it does |
