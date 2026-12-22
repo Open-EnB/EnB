@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5189 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5927 | 25 |
-| 2 | one namer's description of what it is or does | 15552 | 2899 |
+| 3 | two models agree, and the name follows the conventions | 5923 | 25 |
+| 2 | one namer's description of what it is or does | 15566 | 2899 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15900 | 4055 |
 
 ## For review (score 3 and below)
@@ -3228,7 +3228,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y1` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `x2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
-| 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1876` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
+| 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1874` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
 | 1 | `unknown` | `app/client/html/htmlview.h:43` | untagged neutral name |
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:51` | untagged neutral name |
@@ -17151,7 +17151,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `control_key_list.h` | `app/client/control_key_list.h:17` | d24: header name assumed from control_key_list.cpp (PROVISIONAL) |
 | 2 | `Add` | `app/client/control_key_list.h:33` | describes what it does |
 | 2 | `List` | `app/client/control_key_list.h:38` | builder |
-| 2 | `_Empty` | `app/client/control_keys_manager.cpp:15` | 0xBE7B80, what the accessors return without a definition |
+| 2 | `_Empty` | `app/client/control_keys_manager.cpp:16` | 0xBE7B80, what the accessors return without a definition |
 | 2 | `ControlKeysRegistry::Create` | `app/client/control_keys_manager.cpp:62` | builder |
 | 2 | `manager` | `app/client/control_keys_manager.cpp:68` | builder |
 | 2 | `ControlKeysRegistry::Destroy` | `app/client/control_keys_manager.cpp:76` | builder |
@@ -19067,6 +19067,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `alpha` | `app/client/html/htmlview.cpp:1582` | builder: parameter of HTMLViewer::Render_Line |
 | 2 | `draw` | `app/client/html/htmlview.cpp:1584` | the three depth-specific line renderers |
 | 2 | `depth` | `app/client/html/htmlview.cpp:1587` | bytes per pixel from surface slot +0x40 |
+| 2 | `Blend_Pixel_32` | `app/client/html/htmlview.cpp:1598` | builder: inline in the client too: its statics stand in <common> |
+| 2 | `dst` | `app/client/html/htmlview.cpp:1598` | builder: parameter of Blend_Pixel_32 |
+| 2 | `color` | `app/client/html/htmlview.cpp:1598` | builder: parameter of Blend_Pixel_32 |
+| 2 | `alpha` | `app/client/html/htmlview.cpp:1598` | builder: parameter of Blend_Pixel_32 |
+| 2 | `src_alpha` | `app/client/html/htmlview.cpp:1600` | builder: 0xC41550, the alpha & 0xFF (written, then read back by the products) |
+| 2 | `dst_alpha` | `app/client/html/htmlview.cpp:1601` | builder: 0xC41554, 0xFF - src_alpha (assigned first) |
+| 2 | `c` | `app/client/html/htmlview.cpp:1603` | builder: the pixel under the line |
+| 2 | `Blend_Pixel_16` | `app/client/html/htmlview.cpp:1694` | builder: the 555 form |
+| 2 | `dst` | `app/client/html/htmlview.cpp:1694` | builder: parameter of Blend_Pixel_16 |
+| 2 | `color` | `app/client/html/htmlview.cpp:1694` | builder: parameter of Blend_Pixel_16 |
+| 2 | `alpha` | `app/client/html/htmlview.cpp:1694` | builder: parameter of Blend_Pixel_16 |
+| 2 | `src_alpha` | `app/client/html/htmlview.cpp:1696` | builder: 0xC4153C, the alpha & 0xFF |
+| 2 | `dst_alpha` | `app/client/html/htmlview.cpp:1697` | builder: 0xC4154C, 0xFF - src_alpha (assigned first) |
+| 2 | `c` | `app/client/html/htmlview.cpp:1699` | builder: the pixel under the line |
 | 2 | `Data` | `app/client/html/htmlview.h:16` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:17` | 0x770860 compares it with its first argument |
 | 2 | `HtmlLinkStruct` | `app/client/html/htmlview.h:19` | builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data |
@@ -31929,7 +31943,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Remove` | `app/client/control_key_list.h:34` | agree qwen+sonnet: describes what it does |
 | 3 | `Activate` | `app/client/control_key_list.h:35` | agree qwen+sonnet; was Unknown_721F40: what intrface.cpp passes |
 | 3 | `Deactivate` | `app/client/control_key_list.h:36` | agree qwen+sonnet; was Unknown_721F80: what intrface.cpp passes |
-| 3 | `ControlKeysRegistry::_KeyIds` | `app/client/control_keys_manager.cpp:22` | agree qwen+sonnet |
+| 3 | `ControlKeysRegistry::_KeyIds` | `app/client/control_keys_manager.cpp:23` | agree qwen+sonnet |
 | 3 | `ControlKeysRegistry::Get_Key_Id` | `app/client/control_keys_manager.cpp:116` | agree qwen+sonnet |
 | 3 | `ControlKeysRegistry::Get_Key_Id` | `app/client/control_keys_manager.cpp:122` | agree qwen+sonnet |
 | 3 | `Get_Text` | `app/client/control_keys_manager.h:47` | agree qwen+sonnet; was Get_Unknown10: neutral (D10) |
@@ -32685,10 +32699,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RowDepth` | `app/client/html/htmlview.cpp:457` | agree qwen+sonnet: 0xBE83F4, the same for <tr> |
 | 3 | `CellDepth` | `app/client/html/htmlview.cpp:458` | agree qwen+sonnet: 0xBE83F8, the same for <td> |
 | 3 | `Get_Value` | `app/client/html/htmlview.cpp:460` | agree qwen+sonnet |
-| 3 | `Alpha32` | `app/client/html/htmlview.cpp:1598` | agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products) |
-| 3 | `InvAlpha32` | `app/client/html/htmlview.cpp:1599` | agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first) |
-| 3 | `Alpha16` | `app/client/html/htmlview.cpp:1695` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
-| 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1696` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
 | 3 | `MimeType` | `app/client/html/htmlview.h:18` | agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte) |
 | 3 | `Update` | `app/client/html/htmlview.h:36` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
 | 3 | `Set_Surface` | `app/client/html/htmlview.h:37` | agree qwen+sonnet: Surf = surface, then Layout |
