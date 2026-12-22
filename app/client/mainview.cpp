@@ -305,7 +305,7 @@ void MainViewClass::Init_Interface()
 	INIClass settings_ini;
 	settings_ini.Load("settings.ini");
 	G_ASSERT(settings_ini.Is_Loaded());
-	FrameInterfaceClass *object = new FrameInterfaceClass(this, Unknown24);
+	FrameTimerInt *object = new FrameTimerInt(this, Unknown24);	// NAME 2 builder
 	object->One_Time();
 	object->Activate();
 	Unknown_6B4940(object);

@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "RECONSTRUCTED from client.exe 0x53E970-0x53F338 (frameint.cpp's __FILE__ 0xB790A4, Message_Stat line 269, G_ASSERT line 299): FrameInterfaceClass, the frame rate and memory statistics interface the main view registers",
+ "description": "RECONSTRUCTED from client.exe 0x53E970-0x53F338 (frameint.cpp's __FILE__ 0xB790A4, Message_Stat line 269, G_ASSERT line 299): FrameTimerInt, the frame rate and memory statistics interface the main view registers",
  "expected": {},
  "in_tree": [
   "0x42B320",
