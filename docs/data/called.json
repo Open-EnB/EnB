@@ -2913,6 +2913,9 @@
 "data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@A": [
 "0xBE34E0"
 ],
+"data:?Allocator@?$AutoPoolClass@UNavNodeStruct@@$0BA@@@0V?$ObjectPoolClass@UNavNodeStruct@@$0BA@@@A": [
+"0xBE8738"
+],
 "data:?Allocator@?$AutoPoolClass@VCordChannel@@$0EAA@@@0V?$ObjectPoolClass@VCordChannel@@$0EAA@@@A": [
 "0xBF40D8"
 ],
@@ -2931,9 +2934,6 @@
 "data:?Allocator@?$AutoPoolClass@VItemListNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VItemListNodeClass@@$0BAA@@@A": [
 "0xBE3AE8"
 ],
-"data:?Allocator@?$AutoPoolClass@VNavNodeStruct@@$0BA@@@0V?$ObjectPoolClass@VNavNodeStruct@@$0BA@@@A": [
-"0xBE8738"
-],
 "data:?AreStaticSortListsEnabled@WW3D@@0_NA": [
 "0xBFAE50"
 ],
@@ -2948,6 +2948,9 @@
 ],
 "data:?AvatarDefinitions@AvatarDescriptionClass@@2VINIClass@@A": [
 "0xBE55D8"
+],
+"data:?BandwidthList@BandwidthAccountingClass@@0V?$DynamicVectorClass@UBandwidthStatsStruct@BandwidthAccountingClass@@@@A": [
+"0xBF4048"
 ],
 "data:?Borrow@?$Int@$0EA@@@2_NA": [
 "0xC1F255"
@@ -3044,9 +3047,6 @@
 ],
 "data:?Enabled@BandwidthAccountingClass@@2_NA": [
 "0xBF40A8"
-],
-"data:?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UBandwidthStatsStruct@BandwidthAccountingClass@@@@A": [
-"0xBF4048"
 ],
 "data:?Error@?$Int@$0EA@@@2HA": [
 "0xC1F250"

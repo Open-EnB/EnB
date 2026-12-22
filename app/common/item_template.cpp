@@ -34,17 +34,16 @@ CItemTemplateClass::CItemTemplateClass(int a, int b, int c, const RefCountPtr<It
 	Flags(l),
 	Info(d)
 {
-	if (!Info) {
+	if (!Info)
 		Info = Create_NEW(new ItemInfoClass);
-	}
 	if (f != -1) {
-		static INIClass asset_ini("basset.ini");	// NAME 2 builder; was ini: an order fit (bssorder: the client's guard 0xBF3270, _PermStringInit 0xBF3271, then this 0xBF3278; 5 of 19 names fit, a weak tiebreak)
+		static INIClass base_asset_ini("basset.ini");	// NAME 2 order-fit, provisional: basset.ini's BASE-n sections; with the unbraced if above (scope ?6?) the client's .bss order
 		char section[256];
 		sprintf(section, "BASE-%d", f);
-		char *file = asset_ini.Get_Alloc_String(section, "Icon", 0);	// NAME 2 builder
+		char *file = base_asset_ini.Get_Alloc_String(section, "Icon", 0);	// NAME 2 builder
 		if (file) {
-			int width = asset_ini.Get_Int(section, "Width", -1);	// NAME 3 agree qwen+sonnet: the INI key
-			int height = asset_ini.Get_Int(section, "Height", -1);	// NAME 3 agree qwen+sonnet: the INI key
+			int width = base_asset_ini.Get_Int(section, "Width", -1);	// NAME 3 agree qwen+sonnet: the INI key
+			int height = base_asset_ini.Get_Int(section, "Height", -1);	// NAME 3 agree qwen+sonnet: the INI key
 			Icon = new Bitmap2DObjClass(file, 0, 0, false, false, false, width, height, false);
 			free(file);
 		}

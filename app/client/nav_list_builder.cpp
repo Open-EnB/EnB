@@ -20,7 +20,7 @@ struct NavLinkStruct	// NAME 3 agree qwen+sonnet: neutral; the assert's 'link'
 };
 
 // A node of the search (0x24 bytes, pooled: 0x7B96A0, 0xBE8738)
-class NavNodeStruct : public AutoPoolClass<NavNodeStruct, 16>	// NAME 3 agree qwen+sonnet: neutral; the asserts' 'nav_points'
+struct NavNodeStruct : public AutoPoolClass<NavNodeStruct, 16>	// NAME 5 thunk confirmed: a struct (7 of 11 slots that name it, keyflip.py, 5.7e-18; as a class 0)
 {
 public:
 	NavNodeStruct(ClientObjectClass *co, float radius) : Object(co), Radius(radius), Distance(0), Previous(NULL) {}

@@ -16,7 +16,7 @@
 
 class SpaceClientClass;
 class ClientObjectClass;
-class NavNodeStruct;
+struct NavNodeStruct;
 
 // nav_list_builder.cpp's list (0x20 bytes): a navigation list that the builder fills
 class NavigationListBuilder : public NavigationListClass  // NAME 5 thunk confirmed
