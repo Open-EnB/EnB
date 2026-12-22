@@ -52,8 +52,8 @@ bool String_To_Value(const char *text, ValidityRequirementBitFlag *value)
 	Split_String(list, std::string(text), ValidityRequirementSeparator);
 	bool found = false;
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {
-		for (int i = 0; i < sizeof(ValidityRequirementBitFlagNames) / sizeof(ValidityRequirementBitFlagNames[0]); i++) {
-			const ValidityRequirementNameStruct &entry = ValidityRequirementBitFlagNames[i];
+		for (int i = 0; i < sizeof(ValidityRequirementBitFlagNames) / sizeof(ValidityRequirementBitFlagNames[0]); i++) {	// NAME 2 builder [i]
+			const ValidityRequirementNameStruct &entry = ValidityRequirementBitFlagNames[i];	// NAME 2 builder
 			if (stricmp(entry.Name.c_str(), it->c_str()) == 0) {	// the OLDNAMES spelling: LIBCMT pulls stricmp.obj at its first direct reference (client 0xA2A9A0: after ctime.obj)
 				*value |= entry.Flag;
 				found = true;
