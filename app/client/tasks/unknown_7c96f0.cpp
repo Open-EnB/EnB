@@ -7,7 +7,7 @@
 // @0x7C96F0
 STDMETHODIMP GameDispatch::get_AudioInfo(BSTR *pVal)	// NAME 5 string [pVal 5 string]: client TYPELIB 1 (was Unknown_0C)
 {
-	CComBSTR value(Unknown_7CA2D0()->Get_Dispatch_Text());
+	CComBSTR value(Get_Settings_Instance()->Get_Dispatch_Text());
 	*pVal = value.Copy();
 	return(S_OK);
 }

@@ -110,6 +110,6 @@ public:
 	std::map<std::string, std::string> Settings;		// +0x60: the settings (Set_String / Get_String's canonicalised keys and values)  // NAME 3 agree qwen+sonnet; was Unknown60: neutral (D10)
 };
 
-SettingsStoreClass *Unknown_7CA2D0();					// NAME 1 [Unknown_7CA2D0]: a function-static instance
+SettingsStoreClass *Get_Settings_Instance();					// NAME 2 order-fit, provisional: returns the function-static instance; was Unknown_7CA2D0 (bsskey: its guard $S88, key 109, must sort after ExitParams and below $S90: 614..828; 25 names x 10 variable names tried, 6 fit; the class name SettingsStoreClass is itself open (bounty))
 
 #endif
