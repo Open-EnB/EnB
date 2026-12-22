@@ -4,6 +4,7 @@
 #include "..\..\libs\wwonline\wlib\critsec.h"
 #include "..\packets\pk.h"
 #include "..\wwudp\cordcon.h"
+#include "..\wwudp\unknown_85bf30.h"	// CordStatsClass::Set_Rate_Limit
 #include "..\wwudp\cordmgr.h"
 #include "..\shared\g_assert.h"
 #include "wwprofile.h"
@@ -11,7 +12,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <winsock.h>
-
 // 0x82C5E0 (before the lock's definition: its initialiser 0x82C600 and atexit destructor 0x82C630 follow it)
 uint32 Channel_Hash(const UDPChannelKeyClass &key)  // NAME 2 builder [Channel_Hash, key]: channel hash
 {
