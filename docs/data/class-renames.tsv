@@ -5,11 +5,11 @@ AttributesPanelClass	AttributesInterface	11	11	1		prop	A	0	11	1	1e-33	keep
 AvatarDescClass	AvatarDescriptionClass	34	13	1	0.00024	t2fix	A	0	13	6	1.8e-28	keep
 AvatarDialogClass	AvatarDialogInterface	11	11	1		prop	A	0	11	1	2.9e-33	keep
 AvatarEmotePacketClass	ChatstreamPacketClass	11	10	1	6.6e-05	cs2fix	A	0	9	1860000	2.7e-19	keep
-AvatarPipClass	AvatarPIPClass	7	6	1	0.00012	contained0	A	0	6	233	1.9e-16	keep
+AvatarPipClass	AvatarPIPClass	7	6	1	0.00012	contained0	A	0	6	233	1.3e-16	keep
 BackInterfaceClass	BackgroundInt	9	9	1		prop	A	0	9	271	2.5e-26	keep
 BitSetClass	BitSet	11	10	1	0.0002	t1c	A	0	10	4	1.2e-28	keep
 BoolOperatorClass	BooleanOperatorClass	4	3	1	0.00024	contained0	A	0	3	449	2.6e-06	keep
-BoolOptionStruct	OptionBoolClass	4	4	1	0.00018	n5c2	A	0	3	495	2.9e-06	keep
+BoolOptionStruct	OptionBoolClass	4	4	1	0.00018	n5c2	A	0	4	495	8e-10	keep
 BuffDefStruct	BuffInfoClass	2	2	1	0.00027	r3	C	0	2	20	1.3e-05	keep
 BuffInfoStruct	BuffDataClass	9	5	1	0.00033	t2fix	A	0	5	15	6.7e-13	keep
 ButtonGadgetClass	UIMeshBttnClass	9	9	1	6.1e-05	n5c5	A	0	9	317	5.6e-26	keep
@@ -17,28 +17,29 @@ CTA_Request_PacketClass	CTARequestPacketClass	9	8	1	0.00033	r1	A	0	8	291000	9.8e
 CameraController00Class	NullCameraControllerClass	7	6	1	0.00018	n2c6	A	0	6	306	8.3e-16	keep
 CameraController02Class	WarpCameraControllerClass	5	5	1		prop	A	0	5	380	5.1e-13	keep
 CameraController03Class	StargateCameraControllerClass	7	6	1	0.00013	r3	A	0	6	20	2.2e-17	keep
-CameraController04Class	EnterSectorCameraControllerClass	5	5	1		prop	A	0	5	412	1e-12	keep
+CameraController04Class	EnterSectorCameraControllerClass	5	5	1		prop	A	0	5	412	3.9e-13	keep
 CameraController05Class	LandCameraControllerClass	8	6	1	0.00013	r3	A	0	6	20	3.9e-16	keep
 CameraController06Class	DockCameraControllerClass	8	6	1	0.00027	r3	A	0	6	20	9.1e-16	keep
 CameraController07Class	PLandCameraControllerClass	8	6	1	0.00024	n2c1	A	0	6	150	5.8e-15	keep
 CameraController08Class	TractorCameraControllerClass	6	6	1		prop	A	0	6	351	3.3e-16	keep
-CameraController09Class	TakeoffCameraControllerClass	8	6	1	6.6e-05	r3	A	0	6	20	5.3e-16	keep
-CameraController10Class	EmoteCameraControllerClass	8	7	1	0.00024	r3	A	0	7	20	1.2e-18	keep
+CameraController09Class	TakeoffCameraControllerClass	8	6	1	6.6e-05	r3	A	0	6	20	3.8e-16	keep
+CameraController10Class	EmoteCameraControllerClass	8	7	1	0.00024	r3	A	0	7	20	9.2e-19	keep
 CameraController11Class	RescueCameraControllerClass	5	5	1		prop	A	0	5	281	5.3e-13	keep
 CasterTexProjectClass	ShadowTexProjectClass	8	8	1	0.00012	n2c4	A	0	8	367	2.6e-24	keep
-CeilingLookupTableClass	CeilingLookupTable	5	5	1	0.00027	t1c	A	0	5	4	1.6e-15	keep
+CeilingLookupTableClass	CeilingLookupTable	5	5	1	0.00027	t1c	A	0	5	4	1.1e-15	keep
 CharacterCreatorClass	AvatarFileClass	3	2	1	6.6e-05	r3	C	0	2	20	8e-06	keep
-CharacterViewAvatarClass	AvatarClass	125	46	1	0.00018	r1	A	1	45	291000	1.2e-96	keep
+CharacterViewAvatarClass	AvatarClass	125	46	1	0.00018	r1	A	1	45	291000	4.6e-97	keep
 CharacterViewAvatarClass	CompositeRenderObjClass	1	1	0		prop	C	1	1	15	0.022	weak
 ChatFilterClass	ChatFilter	1	1	1		prop	C	0	1	262	0.19	weak
 ChatFontSys	ChatWindowFont	9	8	1	0.00012	contained0	A	0	8	282	2.3e-25	keep
-ChatLineClass	ChatLineData	3	3	1	0.00027	cs2fix	A	0	3	60	1.4e-07	keep
+ChatLineClass	ChatLineData	3	3	1	0.00027	cs2fix	A	0	3	60	7.1e-08	keep
 ChatWindowHistoryClass	ChatWindowHistory	14	6	1	0.00013	t1c	A	0	5	4	7.1e-11	keep
 CheckBoxGadgetClass	CheckGadgetClass	5	5	1		prop	A	0	5	210	1e-13	keep
 CircBuffClass	CircularBufferClass	12	9	1	6.1e-05	t2fix	A	0	9	10	2.1e-24	keep
 ClientItemPropertySpecialClass	ClientItemSpecialProperty	10	10	1	0.00012	n3c1	A	0	10	62	3.7e-36	keep
 ClientSoundPacketClass	SoundPacketClass	9	9	1	6.6e-05	r1	A	0	9	291000	3.2e-22	keep
 ClosestLookupTableClass	ClosestValueLookupTable	5	5	1	0.00018	local1	A	0	5	68	4.8e-14	keep
+ColorizationRegionStruct	RegionMaterialDefStruct	1	1	0	0.0018	t1222	C	0	1	407	0.75	weak
 ConfirmedActionOfferPacketClass	ConfirmedActionOfferPacket	9	8	1	0.00013	t1c	A	0	8	4	1.5e-22	keep
 ConfirmedActionResponsePacketClass	ConfirmedActionResponsePacket	9	9	1	0.00018	t1c	A	0	9	4	3.8e-27	keep
 ConfirmedActionTimeoutPacketClass	ConfirmedActionTimeoutPacket	9	8	1	0.00013	t1c	A	0	7	4	1.5e-19	keep
@@ -48,14 +49,14 @@ CordChannelClass	CordChannel	5	5	1	0.00024	t1c	A	0	5	4	2.1e-15	keep
 CordMessageClass	CordMessage	5	4	1	0.00033	t1c	A	0	4	4	2.2e-11	keep
 CordMgrTaskClass	CordMgrTask	9	9	1	0.00024	t1c	A	0	9	4	3.5e-28	keep
 CtrnGadgetClass	CameraTurnGadget	6	4	1	0.00024	n5c4	A	0	4	256	8.3e-09	keep
-DebrisInterfaceClass	DebrisInt	19	19	1		prop	A	0	19	1	1e-57	keep
-DeltaArrayClass	DeltaArray	11	11	1	0.00012	AXS3	A	0	11	1	4.2e-38	keep
+DebrisInterfaceClass	DebrisInt	19	19	1		prop	A	0	19	1	5.5e-58	keep
+DeltaArrayClass	DeltaArray	11	11	1	0.00012	AXS3	A	0	11	1	2.1e-38	keep
 DeltaBuffClass	DeltaBuffContainer	3	3	1	0.00024	AXS3	A	0	3	413	1.8e-07	keep
 DeltaCategoryClass	ItemCategoryData	3	3	1	0.00024	AXS3	A	0	3	353	9.4e-07	keep
-DeltaClass	DeltaItem	36	31	1	0.00018	contained0	A	0	31	212	2.3e-94	keep
-DeltaComponentClass	ComponentAuxDataClass	4	4	1	0.00018	AXS3	A	0	4	341	2.2e-10	keep
-DeltaCompoundClass	DeltaContainer	18	12	1	0.0002	r3	A	0	12	20	1.2e-31	keep
-DeltaDecorationClass	DecoAuxDataClass	4	4	1	0.00012	AXS3	A	0	4	227	4.1e-11	keep
+DeltaClass	DeltaItem	36	31	1	0.00018	contained0	A	0	31	212	2.9e-94	keep
+DeltaComponentClass	ComponentAuxDataClass	4	4	1	0.00018	AXS3	A	0	4	341	1.1e-10	keep
+DeltaCompoundClass	DeltaContainer	18	12	1	0.0002	r3	A	0	12	20	9.3e-32	keep
+DeltaDecorationClass	DecoAuxDataClass	4	4	1	0.00012	AXS3	A	0	4	227	3.3e-11	keep
 DeltaEffectClass	DeltaItemEffectContainer	3	3	1	0.00031	AXS3	A	0	3	171	2e-07	keep
 DeltaElementClass	DeltaBuffElementContainer	4	4	1	0.00012	AXS3	A	0	4	504	4.9e-10	keep
 DeltaFactionClass	DeltaFaction	2	2	1	0.00027	r3	C	0	2	20	5.4e-05	keep
@@ -66,20 +67,20 @@ DeltaHulkClass	HulkAuxDataClass	3	3	1	0.00037	AXS3	A	0	3	366	1.5e-06	keep
 DeltaHullClass	HullPreviewAuxDataClass	3	3	1	0.00031	AXS3	A	0	3	245	1.2e-06	keep
 DeltaInterpolatorClass	DeltaInterpolator	10	6	1	0.00013	t1c	A	0	6	4	3.9e-15	keep
 DeltaInterpolatorValueClass	ValueAccessor	4	4	1		prop	A	0	4	410	7.1e-10	keep
-DeltaItemArrayClass	DeltaItemVector	30	30	1	0.00012	n6c3	A	0	30	1	1.3e-106	keep
+DeltaItemArrayClass	DeltaItemVector	30	30	1	0.00012	n6c3	A	0	30	1	3.3e-107	keep
 DeltaItemClass	DeltaItemContainer	4	4	1	0.00031	AXS3	A	0	4	473	3.2e-10	keep
 DeltaKnownFormulaClass	KnownFormulaData	4	4	1	0.00031	t1d	A	0	4	296	2e-10	keep
-DeltaLightClass	LightAuxDataClass	4	4	1	0.00012	AXS3	A	0	4	299	2.4e-10	keep
+DeltaLightClass	LightAuxDataClass	4	4	1	0.00012	AXS3	A	0	4	299	1.9e-10	keep
 DeltaManufacturingLabClass	ManufacturingLabAuxData	4	4	1	0.00012	AXS3	A	0	4	337	1.1e-10	keep
 DeltaMissionClass	DeltaMission	4	4	1	0.00033	t1c	A	0	4	4	3.2e-12	keep
-DeltaMissionStageClass	DeltaMissionStage	3	3	1	0.00033	t1c	A	0	3	4	1.1e-08	keep
+DeltaMissionStageClass	DeltaMissionStage	3	3	1	0.00033	t1c	A	0	2	4	1.4e-05	keep
 DeltaPlanetClass	PlanetAuxDataClass	3	3	1	0.00012	AXS3	A	0	3	262	7.7e-08	keep
-DeltaPlayerClass	PlayerAuxDataClass	3	3	1	0.00024	AXS3	A	0	3	271	2.4e-07	keep
+DeltaPlayerClass	PlayerAuxDataClass	3	3	1	0.00024	AXS3	A	0	3	271	1.8e-07	keep
 DeltaRPGInfoClass	DeltaRPGContainer	3	3	1	0.00018	AXS3	A	0	3	439	1.3e-07	keep
-DeltaReputationClass	DeltaReputationContainer	3	3	1	0.00024	AXS3	A	0	3	341	5e-07	keep
+DeltaReputationClass	DeltaReputationContainer	3	3	1	0.00024	AXS3	A	0	3	341	2.5e-07	keep
 DeltaShakeClass	DeltaShakeContainer	3	3	1	0.00018	AXS3	A	0	3	323	7.1e-08	keep
 DeltaShipClass	ShipAuxDataClass	4	3	1	0.00037	AXS3	A	0	3	304	2.9e-06	keep
-DeltaSkillAbilityClass	DeltaSkillAbility	4	4	1	0.00027	t1c	A	0	4	4	3.5e-12	keep
+DeltaSkillAbilityClass	DeltaSkillAbility	4	4	1	0.00027	t1c	A	0	4	4	2.6e-12	keep
 DeltaSkillClass	DeltaSkill	4	4	1	0.00033	t1c	A	0	4	4	9.7e-13	keep
 DeltaStarbaseClass	StarBaseAuxDataClass	3	3	1	0.00024	AXS3	A	0	3	357	2.1e-07	keep
 DeltaStargateClass	GateAuxDataClass	3	3	1	0.00031	AXS3	A	0	3	321	5.7e-07	keep
@@ -90,14 +91,15 @@ DeltaTemplateClass	DeltaTemplate	63	63	1	6.1e-05	AXS3	A	0	63	1	5.2e-215	keep
 DirLockPacketClass	DirLockBasePacketClass	7	5	1	0.00018	n5c3	A	0	5	278	5.5e-12	keep
 DynObj	DynamicObjectClass	47	12	1	0.00012	t2fix	A	0	12	8	9.7e-24	keep
 DynamicElementGadgetClass	DynamicWindowElementGadgetClass	5	5	1		prop	A	0	5	1	1.9e-15	keep
-DynamicWindowBackgroundClass	BackgroundDynamicWindow	17	14	1	0.00018	n5c3	A	0	14	404	5.6e-36	keep
+DynamicWindowBackgroundClass	BackgroundDynamicWindow	17	14	1	0.00018	n5c3	A	0	14	404	3e-36	keep
 DynamicWindowElementClass	DynamicWindowElement	3	3	1	0.00033	t1c	A	0	3	4	5.9e-09	keep
-DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	17	1	0.00012	n2c6	A	0	17	254	8.1e-40	keep
-DynamicWindowRenderObjectClass	RenderObjectDynamicWindow	18	6	1	0.00012	c19	A	0	6	320	4.6e-12	keep
+DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	17	1	0.00012	n2c6	A	0	17	254	3.2e-40	keep
+DynamicWindowMultiLineTextClass	MultiLineTextDynamicWindow	34	21	1	0.00037	t1222	A	0	21	275	1.7e-50	keep
+DynamicWindowRenderObjectClass	RenderObjectDynamicWindow	18	6	1	0.00012	c19	A	0	6	320	2.3e-12	keep
 DynamicWindowVerticalClass	VerticalDynamicWindow	30	19	1	6.1e-05	n2c5	A	0	19	329	6.1e-47	keep
 EffectDescriptionClass	EffectDescription	8	8	1		prop	A	0	8	1	9.7e-25	keep
-EffectObjectClass	EffectClass	24	11	1	0.00018	r3	A	0	11	26	1.4e-25	keep
-EphemeralStruct	LineDisplayInfo	16	13	1	6.1e-05	n6c1	A	0	13	304	5.8e-43	keep
+EffectObjectClass	EffectClass	24	11	1	0.00018	r3	A	0	11	26	7.1e-26	keep
+EphemeralStruct	LineDisplayInfo	16	13	1	6.1e-05	n6c1	A	0	13	304	4.7e-43	keep
 EquipUsePacketClass	UseInventoryPacketClass	9	9	1	0.00018	t2s	A	0	9	15	1.2e-26	keep
 EventCallbackClass	CallbackImpl	11	11	1	6.1e-05	n6c3	A	0	11	1	5.1e-40	keep
 ExprLexerImplClass	ExprLexerImpl	11	10	1	0.0002	r1	A	0	10	291000	2.7e-23	keep
@@ -114,16 +116,16 @@ ExprMathTreeClass	ExprMathTreeNode	7	6	1	0.00033	cs2fix	A	0	6	60	6.1e-16	keep
 ExprMathUnaryClass	ExprMathTreeUnary	7	6	1	0.0002	r3	A	0	6	34	2.6e-16	keep
 FloatOptionStruct	OptionFloatClass	3	3	1	0.00012	n5c2	A	0	3	441	2.2e-07	keep
 FloorLookupTableClass	FloorLookupTable	5	5	1	6.6e-05	t1c	A	0	5	4	2e-16	keep
-Font32Class	Font32Bit	22	17	1	0.0002	t2s	A	0	17	15	7.1e-46	keep
+Font32Class	Font32Bit	22	17	1	0.0002	t2s	A	0	17	15	2.8e-46	keep
 FontManagerClass	FontManager	15	2	1	0.00027	t1c	C	0	2	4	0.00035	weak
 FontSplitStringClass	SplitStringFontClass	6	6	1		prop	A	0	6	369	3.2e-17	keep
 FontStringStruct	StringInfo	6	6	1	0.0002	r1	A	0	6	291000	3.4e-13	keep
 ForwardingConnectionClass	ConnectionAdapter	1	1	0		prop	C	0	1	360	0.79	weak
 FoundersWindowClass	IconChangeInterface	7	7	1		prop	A	0	7	1	7.9e-22	keep
 FullScreenGadgetClass	ScreenGadget	1	1	0		prop	C	0	1	1	0.00037	weak
-GClassRelationTableClass	IDManagerClass	9	5	1	0.00012	n5c1	A	0	5	289	3.2e-11	keep
+GClassRelationTableClass	IDManagerClass	9	5	1	0.00012	n5c1	A	0	5	289	1.3e-11	keep
 GMDestroyItemPacketClass	GMDestroyItemRequestPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	1.2e-25	keep
-GMInventoryWindowClass	GMEditInvInterfaceClass	19	19	1		prop	A	0	19	1	5.7e-56	keep
+GMInventoryWindowClass	GMEditInvInterfaceClass	19	19	1		prop	A	0	19	1	4.7e-56	keep
 GMResetMissionPacketClass	GMResetMissionRequestPacketClass	9	9	1	0.00027	t2fix	A	0	9	15	9.6e-26	keep
 GadgetGalaxyMapClass	GalaxyMapGadgetClass	4	4	1		prop	A	0	4	1	6.7e-13	keep
 GadgetListManagerClass	GadgetListManager	9	6	1	0.00012	t1c	A	0	6	4	3.2e-16	keep
@@ -133,17 +135,18 @@ GalaxyMapClientClass	GalaxyMapClient	14	8	1	0.0002	t1c	A	0	8	4	9.3e-21	keep
 GalaxyMapFocalPointClass	GalaxyMapFocalPoint	9	4	1	6.6e-05	t1c	A	0	4	4	2.7e-10	keep
 GalaxyMapLineRObjClass	GalaxyMapLineRObj	8	7	1	0.00027	t1c	A	0	7	4	1.6e-20	keep
 GalaxyMapPipClass	GalaxyMapPIPClass	18	5	1	0.00013	r3	A	0	5	20	1.7e-11	keep
-GalaxyMapRObjClass	GalaxyMapSystemRObj	15	10	1	0.00027	cs2fix	A	0	10	1860000	6.6e-21	keep
+GalaxyMapRObjClass	GalaxyMapSystemRObj	15	10	1	0.00027	cs2fix	A	0	10	1860000	3.3e-21	keep
+GalaxyMapRenderClass	GalaxyMapRender	13	3	1	0.00012	t1222lc1	A	0	3	4	6.7e-07	keep
 GalaxyMapRequestPacketClass	GalaxyMapInitPacketClass	9	7	1	6.1e-05	n5c3	A	0	7	332	3.2e-17	keep
 GameActionValidityClass	GameActionValidity	2	2	1		prop	C	0	2	1	8e-07	keep
 GaugeGadgetClass	GaugeGadget	5	5	1		prop	A	0	5	1	2.4e-16	keep
 GlobalLockPacketClass	GlobalLockBasePacketClass	7	6	1	0.00024	local1	A	0	6	94	1.4e-15	keep
 GpsRequestPacketClass	GPSRequestPacketClass	9	8	1	0.00027	t2fix	A	0	8	13	4.6e-22	keep
 GpsResponsePacketClass	GPSResponsePacketClass	9	8	1	6.6e-05	t2fix	A	0	8	15	1.5e-22	keep
-GroupServerEntryStruct	GroupMemberInfo	15	15	1	0.00012	n6c1	A	0	15	250	4.6e-51	keep
-GuildAdjustContribPacketClass	GuildAdjustContribPacket	9	8	1	0.00012	t1c	A	0	8	4	1e-22	keep
+GroupServerEntryStruct	GroupMemberInfo	15	15	1	0.00012	n6c1	A	0	15	250	3.7e-51	keep
+GuildAdjustContribPacketClass	GuildAdjustContribPacket	9	8	1	0.00012	t1c	A	0	8	4	6.7e-23	keep
 GuildBeginCreationPacketClass	GuildBeginCreationPacket	9	9	1	0.00027	t1c	A	0	9	4	5.8e-28	keep
-GuildDeductFeePacketClass	GuildDeductFeePacket	9	9	1	0.0002	r1	A	0	9	291000	1.2e-22	keep
+GuildDeductFeePacketClass	GuildDeductFeePacket	9	9	1	0.0002	r1	A	0	9	291000	9.3e-23	keep
 GuildDeletePlayerPacketClass	GuildDeletePlayerPacket	9	9	1	0.0002	t1c	A	0	9	4	4.3e-27	keep
 GuildGMRenameAcceptSectorPacketClass	GuildGMRenameAcceptSectorPacket	9	9	1	0.00033	t1c	A	0	9	4	1.2e-26	keep
 GuildGMRenameConfirmGuildPacketClass	GuildGMRenameConfirmGuildPacket	9	9	1	0.00013	t1c	A	0	9	4	6.8e-27	keep
@@ -154,39 +157,44 @@ GuildPermissionsPacketClass	GuildPermissionsPacket	9	8	1	0.00033	r1	A	0	8	291000
 GuildPlayerInfoDeletedPacketClass	GuildPlayerInfoDeletedPacket	9	9	1	0.00027	t1c	A	0	9	4	2.2e-27	keep
 GuildPlayerOnlinePacketClass	GuildPlayerOnlineSectorPacket	9	9	1	0.00012	local1	A	0	9	86	4.6e-25	keep
 GuildRankNamesGuildPacketClass	GuildRankNamesGuildPacket	9	9	1	0.0002	t1c	A	0	9	4	6.1e-26	keep
-GuildRankNamesRequestClientPacketClass	GuildRankNamesRequestClientPacket	9	9	1	0.00018	t1c	A	0	9	4	1.3e-26	keep
+GuildRankNamesRequestClientPacketClass	GuildRankNamesRequestClientPacket	9	9	1	0.00018	t1c	A	0	9	4	1e-26	keep
 GuildRankNamesRequestSectorPacketClass	GuildRankNamesRequestSectorPacket	9	9	1	0.00024	t1c	A	0	9	4	2.5e-26	keep
-GuildRecruitAcceptClientPacketClass	GuildRecruitAcceptClientPacket	9	9	1	0.00013	t1c	A	0	9	4	1.5e-26	keep
+GuildRecruitAcceptClientPacketClass	GuildRecruitAcceptClientPacket	9	9	1	0.00013	t1c	A	0	9	4	9.8e-27	keep
 GuildRecruitAcceptSectorPacketClass	GuildRecruitAcceptSectorPacket	9	9	1	0.00027	t1c	A	0	9	4	4.4e-27	keep
 GuildRecruitConfirmGuildPacketClass	GuildRecruitConfirmGuildPacket	9	9	1	0.00013	t1c	A	0	9	4	2.8e-27	keep
-GuildSimpleClientSectorPacketClass	GuildSimpleClientSectorPacket	9	8	1	0.00027	r1	A	0	8	291000	1.4e-18	keep
+GuildSimpleClientSectorPacketClass	GuildSimpleClientSectorPacket	9	8	1	0.00027	r1	A	0	8	291000	5.5e-19	keep
 GuildSimpleGuildSectorPacketClass	GuildSimpleGuildSectorPacket	9	7	1	0.0002	r1	A	0	7	291000	2.4e-14	keep
 GuildSimpleSectorGuildPacketClass	GuildSimpleSectorGuildPacket	9	8	1	0.00013	r1	A	0	8	291000	1.9e-17	keep
 GuildStatusUpdatePacketClass	GuildStatusUpdatePacket	9	8	1	0.00027	t1c	A	0	8	4	1.3e-22	keep
-HeightFieldClass	HeightMapClass	14	3	1	0.0002	t2fix2	A	0	3	15	7.2e-06	keep
+GutterColorSetStruct	RelationshipColorData	5	4	0	0.00037	t1222	B	0	4	319	1e-09	keep
+HeightFieldClass	HeightMapClass	14	3	1	0.0002	t2fix2	A	0	3	15	3.6e-06	keep
 HotKeysInterfaceClass	HotKeysInterface	7	7	1		prop	A	0	7	1	1.9e-23	keep
 HtmlAttributeStackClass	TagSet	4	4	1		prop	A	0	4	414	2.7e-10	keep
 HtmlViewClass	HTMLViewer	21	9	1	6.1e-05	local1	A	0	9	60	5e-22	keep
 INIManagerClass	INIManager	6	5	1	0.00027	t1c	A	0	5	4	5.1e-14	keep
 IncapacitanceDistressBeaconPacketClass	IncapacitanceDistressBeaconPacket	9	9	1	0.00027	t1c	A	0	9	4	7.7e-27	keep
-IncapacitanceRequestPacketClass	IncapacitanceDetailsRequestPacket	9	9	1	0.00024	t2fix	A	0	9	15	3.1e-26	keep
+IncapacitanceRequestPacketClass	IncapacitanceDetailsRequestPacket	9	9	1	0.00024	t2fix	A	0	9	15	2.6e-26	keep
+InputUnknownAE7134Class	DirectMouseHandlerClass	11	5	1	0.00092	t1222	A	0	5	476	1.4e-09	keep
 IntOptionStruct	OptionIntClass	4	4	1	0.00024	n5c2	A	0	4	537	1.1e-09	keep
 InterfaceClass	InterfaceMemberClass	25	18	1	0.00012	n6m1	A	0	18	287	1.4e-47	keep
-InterfaceKeyEntryStruct	KeyInfo	13	13	1	6.1e-05	n6c3	A	0	13	418	1.3e-45	keep
+InterfaceKeyEntryStruct	KeyInfo	13	13	1	6.1e-05	n6c3	A	0	13	418	5e-46	keep
 InterfaceSortClass	LocalInterfaceSort	7	6	1	0.00013	r1	A	0	6	291000	8.8e-14	keep
-InvManuRenderClass	InventoryManuRenderClass	11	7	1	0.0002	t2fix	A	0	7	15	2.4e-17	keep
-InvRenderClass	InventoryRenderClass	16	11	1	0.00012	t2fix	A	0	11	15	1.8e-28	keep
-InventoryMovePacketClass	InvPacketClass	9	9	1	0.00018	n2c2	A	0	9	224	6.1e-25	keep
-InventorySortPacketClass	InvSortPacketClass	9	9	1	0.00033	t2fix	A	0	9	15	5e-26	keep
+InvManuRenderClass	InventoryManuRenderClass	11	8	1	0.0002	t2fix	A	0	8	15	8.6e-21	keep
+InvRenderClass	InventoryRenderClass	16	12	1	0.00012	t2fix	A	0	12	15	8.2e-32	keep
+InventoryMovePacketClass	InvPacketClass	9	9	1	0.00018	n2c2	A	0	9	224	4.1e-25	keep
+InventorySortPacketClass	InvSortPacketClass	9	9	1	0.00033	t2fix	A	0	9	15	2e-26	keep
+ItemEffectClass	EffectGeneratorSummary	1	1	1	0.00018	t1222	C	0	1	241	0.044	weak
 ItemTimerGaugeClass	ItemTimerGauge	2	2	1		prop	C	0	2	1	2e-07	keep
 KVPairStringClass	KVStringPairClass	11	11	1	0.00024	t2fix	A	0	11	15	4.8e-32	keep
 KVPairTemplateClass	KVTemplatePairClass	231	231	1	6.1e-05	n6c2	A	0	231	1	0	keep
 KeyboardClass	KeyboardHandlerClass	3	3	1	0.0004	cs2fix	A	0	3	60	1.7e-07	keep
-LandDecorationStruct	DecorationInfoStruct	6	6	1	0.00018	n6c4	A	0	6	142	2.5e-20	keep
+LandDecorationStruct	DecorationInfoStruct	6	6	1	0.00018	n6c4	A	0	6	142	1.9e-20	keep
 LandPatchRecordClass	DecorationStruct	3	3	1	0.00027	r1	A	0	3	291000	0.00017	weak
 LandUnknown466BE0Class	DisplacementMapLandClass	19	5	1	0.00024	n2c6	A	0	5	306	3.4e-09	keep
+LegoClass	ClientLegoInterface	1	1	1	0.00037	t1222	C	1	1	741	0.27	weak
 LegoIdentifierClass	LegoBoneNameClass	14	9	1	0.00012	n5c3	A	0	9	403	1.9e-21	keep
-LinearBufferClass	LinearBuffer	20	16	1	0.0002	t1c	A	0	16	4	6.1e-43	keep
+LineDisplayStringStruct	LineDisplayFont	4	1	0	0.0011	t1222	C	0	1	247	1	weak
+LinearBufferClass	LinearBuffer	20	16	1	0.0002	t1c	A	0	16	4	4e-43	keep
 LogConnectionClass	DebugConnection	5	5	1		prop	A	1	5	1	3.6e-15	keep
 LoginCharacterClass	CharacterInfoClass	8	6	1	0.00024	contained0	A	0	6	433	2.2e-14	keep
 LoginGalaxyClass	GalaxyInfoClass	7	5	1	0.00012	t2fix2	A	0	5	15	3.1e-13	keep
@@ -194,7 +202,7 @@ LookupClass	DeltaLookup	3	3	0		prop	B	0	3	558	3e-06	keep
 LookupTableManagerClass	LookupTableClass	4	4	0	0.00027	r1	B	0	4	291000	1.6e-08	keep
 MainViewSceneClass	ENBSceneClass	10	8	1	0.0002	t2s	A	0	8	15	2.8e-22	keep
 ManagedFontClass	FontGroup	15	7	1	0.00012	n5c2	A	0	7	496	4.1e-15	keep
-ManufactureItemCatagoryPacketClass	ManufactureSetModePacketClass	9	8	1	0.00018	n5c3	A	0	7	232	1.1e-16	keep
+ManufactureItemCatagoryPacketClass	ManufactureSetModePacketClass	9	8	1	0.00018	n5c3	A	0	7	232	5.3e-17	keep
 ManufactureItemCatagoryPacket_122Class	ManufactureSetItemCategoryPacketClass	9	8	1	6.6e-05	r3	A	0	8	35	1.8e-22	keep
 ManufactureItemIdPacketClass	ManufactureSetItemIDPacketClass	9	9	1	0.00024	t2fix	A	0	9	15	1.1e-26	keep
 ManufactureTechLevelFilterPacketClass	ManufactureSetTechLevelFilterPacketClass	9	9	1	0.00013	r3	A	0	9	34	2e-26	keep
@@ -203,11 +211,11 @@ MenuTaskClass	MainMenuTaskClass	10	9	1	0.00027	t2s	A	0	9	15	1.3e-24	keep
 MessageFilterClass	Subscription	6	3	1	6.6e-05	r1	A	0	3	291000	0.00071	weak
 MessageHandlerStruct	MessageHandlerData	12	12	1	0.00012	n6c4	A	0	12	1	3.7e-44	keep
 MissionDismissalPacketClass	MissionDismissPacketClass	9	9	1	0.00024	t2fix	A	0	9	15	3.7e-26	keep
-MoneyClass	MoneyType	19	15	1	0.00018	contained0	A	0	15	392	3.1e-43	keep
+MoneyClass	MoneyType	19	15	1	0.00018	contained0	A	0	15	392	1.4e-43	keep
 MouseClass	MouseHandlerClass	3	3	1	0.00013	cs2fix	A	0	3	60	1.8e-08	keep
 MouseCursorStruct	MouseCursorEntry	3	3	1	0.00013	r3	A	0	3	20	2.9e-09	keep
 MouseTargetClass	MouseTargeting	4	3	1	0.00012	r3	A	0	3	20	3.1e-08	keep
-MovePacketClass	MovementPacketClass	10	10	1	0.00013	t2s	A	0	10	15	4.2e-29	keep
+MovePacketClass	MovementPacketClass	10	10	1	0.00013	t2s	A	0	10	15	2.8e-29	keep
 MsgServer	MessageServerClass	10	9	1	0.00013	r1	A	0	9	291000	1.3e-20	keep
 NLPLexiconClass	NLPLexicon	3	1	1	0.0004	t1c	C	0	1	4	0.011	weak
 NameClass	AuxDataName	11	9	0	0.00012	n2c2	A	0	9	172	2.7e-24	keep
@@ -215,48 +223,48 @@ NavListBuilderClass	NavigationListBuilder	12	6	1	0.00024	t2fix	A	0	6	15	7.2e-15	
 OptionClass	OptionManagerClass	20	5	1	0.00024	t2fix	A	0	5	15	2.9e-10	keep
 OrbitalManager	OrbitalManagerClass	3	3	1		prop	A	0	3	228	2.2e-08	keep
 OrbitalObject	OrbitalObjectClass	3	2	1	0.0002	cs2fix3	C	0	2	60	0.00018	weak
-PDAInterfaceClass	PDAInterface	23	14	1	0.00012	t1c	A	0	14	4	6.1e-36	keep
-PacketClass	VirtualPacketClass	11	11	1		prop	A	1	11	11	9.5e-31	keep
+PDAInterfaceClass	PDAInterface	23	14	1	0.00012	t1c	A	0	14	4	4.6e-36	keep
+PacketClass	VirtualPacketClass	11	11	1		prop	A	1	11	11	7.9e-31	keep
 Packet_003BClass	ServerReadyPacketClass	10	10	1	6.6e-05	t2s	A	0	10	15	3.3e-30	keep
-Packet_003DClass	ServerStopPacketClass	9	9	1	0.00027	t2fix	A	0	9	15	1.3e-27	keep
+Packet_003DClass	ServerStopPacketClass	9	9	1	0.00027	t2fix	A	0	9	15	8.5e-28	keep
 Packet_0045Class	RequestVersionPacketClass	10	10	1	0.00024	t2s	A	0	10	12	6e-29	keep
 Packet_0049Class	DeleteCharacterPacketClass	9	9	1	0.00013	t2fix	A	0	9	9	1.9e-26	keep
 Packet_004BClass	ModeRequestPacketClass	10	9	1	0.00012	t2s	A	0	9	10	1e-25	keep
-Packet_004DClass	RegistrationResultPacketClass	9	8	1	0.00024	t2fix	A	0	8	14	2e-22	keep
+Packet_004DClass	RegistrationResultPacketClass	9	8	1	0.00024	t2fix	A	0	8	14	9.8e-23	keep
 Packet_0063Class	BroadcastPacketClass	10	9	1	6.6e-05	r1	A	0	9	291000	6.2e-23	keep
 Packet_0068Class	RequestGadgetPacketClass	7	7	1	0.00018	t1d	A	1	7	1	6.4e-22	keep
-Packet_006CClass	NotePacketClass	9	9	1	0.00012	t1d	A	0	9	228	9.7e-25	keep
+Packet_006CClass	NotePacketClass	9	9	1	0.00012	t1d	A	0	9	228	7.8e-25	keep
 Packet_0073Class	GlobalHelloPacketClass	9	9	1	0.00013	t2s	A	0	9	15	4.3e-26	keep
 Packet_0074Class	GlobalPlayerStatusPacketClass	9	9	1	0.00024	t2s	A	0	9	10	5.1e-27	keep
 Packet_0077Class	GlobalSetReferrerPacketClass	9	9	1	6.6e-05	t2fix	A	0	9	9	1.4e-26	keep
 Packet_0078Class	GlobalSetReferrerResponsePacketClass	8	8	1	0.0002	r1	A	0	8	291000	7.2e-20	keep
-Packet_008FClass	IncapacitanceRequestRescuePacket	9	9	1	0.00012	n5c3	A	0	9	362	4.9e-25	keep
-Packet_00A7Class	ChatBasicRequestPacketClass	7	7	1	0.00013	t2fix	A	0	7	15	2.1e-21	keep
+Packet_008FClass	IncapacitanceRequestRescuePacket	9	9	1	0.00012	n5c3	A	0	9	362	4.1e-25	keep
+Packet_00A7Class	ChatBasicRequestPacketClass	7	7	1	0.00013	t2fix	A	0	7	15	2.6e-21	keep
 Packet_00A8Class	ChatProxyLoginPacketClass	9	9	1	0.00013	r1	A	0	9	291000	1.1e-22	keep
 Packet_00A9Class	ChatProxyRequestPacketClass	10	9	1	0.0002	r1	A	0	9	291000	3.5e-21	keep
 Packet_00AAClass	ChatProxyResponsePacketClass	9	8	1	0.00037	r1	A	0	8	291000	5.3e-18	keep
 Packet_00ABClass	ChatProxyResponseListPacketClass	11	9	1	6.6e-05	r1	A	0	9	291000	6.1e-21	keep
 Packet_00ACClass	ChatProxyEventPacketClass	10	10	1	6.6e-05	r1	A	0	10	291000	2.5e-25	keep
-Packet_00ADClass	GroupServerLoginPacketClass	8	8	1	0.00018	t1d	A	1	8	1	1e-24	keep
+Packet_00ADClass	GroupServerLoginPacketClass	8	8	1	0.00018	t1d	A	1	8	1	8.4e-25	keep
 Packet_00AEClass	GroupServerRequestPacketClass	9	8	1	0.00024	r1	A	0	8	291000	2.4e-18	keep
 Packet_00AFClass	GroupServerResponsePacketClass	9	8	1	0.00027	r1	A	0	8	291000	1.5e-18	keep
 Packet_00B0Class	GroupServerCreatePacketClass	10	8	1	0.0002	r1	A	0	8	291000	1.5e-17	keep
 Packet_00B1Class	GroupServerUpdatePacketClass	9	8	1	0.00024	r1	A	0	8	291000	5.5e-18	keep
 Packet_00B3Class	GlobalShipNamePacketClass	8	8	1	0.00012	n5c3	A	0	8	1	4.2e-24	keep
-Packet_00BBClass	LogoffEndConnectionPacketClass	10	10	1	0.00012	n5c5	A	0	10	430	1.5e-26	keep
-Packet_00E6Class	GlobalContainerRequestPacketClass	10	10	1	0.00013	t2s	A	0	10	11	1.9e-29	keep
+Packet_00BBClass	LogoffEndConnectionPacketClass	10	10	1	0.00012	n5c5	A	0	10	430	1.3e-26	keep
+Packet_00E6Class	GlobalContainerRequestPacketClass	10	10	1	0.00013	t2s	A	0	10	11	1.5e-29	keep
 Packet_00E7Class	GlobalContainerResponsePacketClass	10	10	1	0.0002	t2fix	A	0	9	9	1.8e-24	keep
-Packet_00E8Class	SpendReferralPointPacketClass	10	10	1	0.00018	t2s	A	0	10	15	3.7e-29	keep
+Packet_00E8Class	SpendReferralPointPacketClass	10	10	1	0.00018	t2s	A	0	10	15	1.5e-29	keep
 Packet_1388Class	TaskHelloPacketClass	10	10	1	0.00027	t2s	A	0	10	15	2e-28	keep
 Packet_1389Class	SectorHelloPacketClass	10	10	1	0.00012	t2s	A	0	10	12	7.5e-29	keep
 Packet_138AClass	TaskStartPacketClass	10	9	1	0.0002	t2s	A	0	9	15	1.2e-24	keep
 Packet_138BClass	TaskStopPacketClass	10	9	1	0.00027	t2s	A	0	9	15	9.2e-25	keep
-Packet_138CClass	TaskRequestPacketClass	8	7	1	0.0002	t2fix	A	0	7	15	1.4e-19	keep
+Packet_138CClass	TaskRequestPacketClass	8	7	1	0.0002	t2fix	A	0	7	15	6.8e-20	keep
 Packet_138DClass	TaskPingPacketClass	10	10	1	0.00013	t2s	A	0	10	15	4.7e-29	keep
 Packet_138EClass	TaskPongPacketClass	8	8	1	0.00033	t2fix	A	0	8	8	4.5e-24	keep
-Packet_1391Class	PlayerStatusPacketClass	10	9	1	0.0002	t2s	A	0	9	15	9.6e-25	keep
+Packet_1391Class	PlayerStatusPacketClass	10	9	1	0.0002	t2s	A	0	9	15	6.1e-25	keep
 Packet_1392Class	SectorListPacketClass	10	10	1	0.00018	t2fix	A	0	10	15	7e-29	keep
-Packet_1393Class	RequestSectorListPacket	10	10	1	0.00024	t2s	A	0	10	15	1.2e-28	keep
+Packet_1393Class	RequestSectorListPacket	10	10	1	0.00024	t2s	A	0	10	15	7e-29	keep
 Packet_7530Class	GameEditorLoginPacketClass	9	9	1	0.00013	t2fix	A	0	9	12	2.1e-26	keep
 Packet_7531Class	GameEditorLogoutPacketClass	8	8	1	0.0002	t2fix	A	0	8	15	2.1e-23	keep
 Packet_7532Class	GameEditorPositionalUpdatePacketClass	7	7	1	0.00024	t1d	A	1	7	1	3.3e-22	keep
@@ -268,19 +276,19 @@ Packet_7539Class	GameEditorDeletePacketClass	9	9	1	0.00013	t2fix	A	0	9	15	1e-27	
 Packet_753AClass	GameEditorMovePacketClass	9	9	1	0.00027	t2fix	A	0	9	12	9.6e-27	keep
 Packet_753BClass	GameEditorTemplateCategoriesPacketClass	9	9	1	0.00012	t2fix	A	0	8	15	4.1e-22	keep
 Packet_753CClass	GameEditorRequestTemplateListPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	4.1e-27	keep
-Packet_753DClass	GameEditorTemplateListPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	8.6e-26	keep
+Packet_753DClass	GameEditorTemplateListPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	5.7e-26	keep
 Packet_753EClass	GameEditorCreateEmptyPacketClass	9	9	1	0.00024	t2fix	A	0	9	15	3.1e-26	keep
 Packet_753FClass	GameEditorCreateCancelPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	4.9e-26	keep
 Packet_7540Class	GameEditorCreateFinalPacketClass	9	9	1	0.00013	t2fix	A	0	9	10	2.3e-26	keep
-Packet_7541Class	GameEditorRequestSpawnDefaultsPacketClass	9	8	1	0.0002	t2fix	A	0	8	12	3.6e-22	keep
-Packet_7542Class	GameEditorSpawnDefaultsPacketClass	9	9	1	0.00013	t2fix	A	0	9	12	7.7e-26	keep
-Packet_7543Class	GameEditorProtocolVersionPacketClass	9	9	1	0.0002	t2fix	A	0	9	15	3.8e-26	keep
+Packet_7541Class	GameEditorRequestSpawnDefaultsPacketClass	9	8	1	0.0002	t2fix	A	0	8	12	1.5e-22	keep
+Packet_7542Class	GameEditorSpawnDefaultsPacketClass	9	9	1	0.00013	t2fix	A	0	9	12	6.1e-26	keep
+Packet_7543Class	GameEditorProtocolVersionPacketClass	9	9	1	0.0002	t2fix	A	0	9	15	1.5e-26	keep
 Packet_7544Class	GameEditorAssetMappingPacketClass	9	9	1	0.00027	t2fix	A	0	9	14	8.6e-26	keep
-Packet_7545Class	GameEditorClonePacketClass	9	9	1	0.00024	t2fix	A	0	9	14	2e-25	keep
+Packet_7545Class	GameEditorClonePacketClass	9	9	1	0.00024	t2fix	A	0	9	14	1.3e-25	keep
 Packet_7546Class	GameEditorCloneResponsePacketClass	9	9	1	0.00024	t2fix	A	0	9	15	1.7e-25	keep
 Packet_7548Class	GameEditorPlanetUnitTypesPacketClass	9	9	1	0.00027	t2fix	A	0	9	12	6.6e-26	keep
 Packet_7549Class	GameEditorRequestPlanetUnitDetailsPacketClass	9	8	1	0.00024	t2fix	A	0	9	15	6.1e-27	keep
-Packet_754AClass	GameEditorPlanetUnitDetailsPacketClass	9	9	1	0.00027	t2fix	A	0	9	10	1.9e-26	keep
+Packet_754AClass	GameEditorPlanetUnitDetailsPacketClass	9	9	1	0.00027	t2fix	A	0	9	10	1.6e-26	keep
 PeekConnectionClass	BufferedConnectionClass	7	7	1	0.0002	t2fix	A	0	7	15	6.4e-20	keep
 PermStringInitClass	PermStringInit	2	2	1	0.00033	t1c	C	0	2	4	2.7e-06	keep
 PetitionStuckPacketClass	PetitionPacketClass	9	8	1	0.00027	r3	A	0	8	28	5.1e-21	keep
@@ -288,10 +296,10 @@ PipSceneClass	PIPSceneClass	7	6	1	0.00024	r3	A	0	6	20	7.3e-17	keep
 PolicyConditionClass	AuxDataRuleContext	1	1	1		prop	C	0	1	665	0.24	weak
 PolicyIncludeAllClass	IncludeRuleSet	2	2	1		prop	C	0	2	424	0.00034	weak
 ProjSceneClass	ProjectionSceneClass	18	9	1	0.00027	t2s	A	0	9	15	1.2e-21	keep
-ProjectorCasterClass	ProjectionSourceClass	7	6	1	0.0002	r3	A	0	6	35	1.4e-16	keep
+ProjectorCasterClass	ProjectionSourceClass	7	6	1	0.0002	r3	A	0	6	35	1.1e-16	keep
 ProjectorManagerClass	ProjectionManagerClass	23	20	1	0.00018	r1	A	0	20	291000	3.1e-50	keep
-ProjectorReceiverClass	ProjectionTargetClass	4	4	1	0.00013	r1	A	0	3	291000	0.0023	weak
-ProxyRObj	ProxyRenderObjClass	52	51	1	0.00013	t2	A	0	51	10	4.4e-147	keep
+ProjectorReceiverClass	ProjectionTargetClass	4	4	1	0.00013	r1	A	0	4	291000	5.2e-07	keep
+ProxyRObj	ProxyRenderObjClass	52	51	1	0.00013	t2	A	0	51	10	1.1e-147	keep
 PxAccurateCallback	PxCallbackAccurate	13	7	1	0.00024	t2fix	A	0	7	16	4.7e-17	keep
 PxOwnerList	PxBoxOwnerList	7	5	1	0.0002	t2fix	A	0	5	15	2e-12	keep
 PxProcessClass	PxProcessList	6	6	1	0.00027	t2s	A	0	6	60	1.6e-16	keep
@@ -301,15 +309,15 @@ RawPacketClass	PacketClass	22	18	1	0.00027	t2s	A	0	18	13	4.6e-50	keep
 Rect3DClass	Rectangle3DClass	13	12	1	0.00013	t2s	A	0	12	12	4.2e-35	keep
 RectangleGadgetClass	Gadget2DClass	6	6	1	0.00024	n5c4	A	0	6	279	1.9e-15	keep
 RefineryItemIdPacketClass	RefinerySetItemIDPacketClass	9	8	1	0.00027	t2fix	A	0	9	15	3.4e-26	keep
-RequestTargetsTargetPacketClass	RequestTargetTargetPacketClass	10	10	1	0.00027	t2s	A	0	10	15	2.8e-28	keep
+RequestTargetsTargetPacketClass	RequestTargetTargetPacketClass	10	10	1	0.00027	t2s	A	0	10	15	2.2e-28	keep
 ResizeGadgetClass	ResizeGadget	7	5	1	0.00013	cs2fix	A	0	5	60	1.9e-12	keep
-RsTrackClass	RenderStateTrackerClass	72	72	1		prop	A	0	72	745	2.8e-208	keep
+RsTrackClass	RenderStateTrackerClass	72	72	1		prop	A	0	72	745	1e-208	keep
 SBaseViewClass	StarbaseViewClass	54	9	1	6.6e-05	t2fix	A	0	9	10	1.1e-16	keep
 SClient	SpaceClientClass	72	19	1	0.00012	r1	A	0	19	291000	4.9e-33	keep
 SOptionsClass	SpaceClientOptionsClass	6	3	1	6.1e-05	r3	A	0	3	20	9.8e-09	keep
 SafePtrBaseClass	SafePtrBase	2	2	1		prop	C	0	2	1	1.3e-07	keep
 ScriptedMovieLineClass	ScriptCommandClass	1	1	1		prop	C	1	1	363	0.4	weak
-SelectGadgetClass	SelectionGadgetClass	5	5	1		prop	A	0	5	1	9.5e-16	keep
+SelectGadgetClass	SelectionGadgetClass	5	5	1		prop	A	0	5	1	7.1e-16	keep
 ServerRedirectPacketClass	ClientRedirectPacketClass	8	8	1	0.00033	t2fix	A	0	8	15	4.7e-24	keep
 ShipCustDescClass	ShipCustomizationDesc	14	6	0	0.00012	contained0	A	0	6	193	2.9e-13	keep
 ShipPipClass	ShipPIPClass	21	4	1	0.00012	r3	A	0	4	20	1.4e-07	keep
@@ -318,68 +326,68 @@ SkillInfoInterfaceClass	SkillInfoInterface	8	8	1		prop	A	0	8	1	2.6e-24	keep
 SkillPacket_88Class	SkillAbilityPacketClass	9	8	1	0.00013	t2fix	A	0	8	15	1.4e-22	keep
 SkillStringRqPacketClass	RequestInfoPacketClass	9	8	1	0.00012	n5c1	A	0	8	332	1.3e-20	keep
 SkillsInterfaceClass	SkillsInterface	6	6	1		prop	A	0	6	1	4.8e-20	keep
-SlotDataGadgetClass	SlotDataGadget	19	13	1	0.00012	t2fix	A	0	13	15	3.2e-33	keep
+SlotDataGadgetClass	SlotDataGadget	19	13	1	0.00012	t2fix	A	0	13	15	1.6e-33	keep
 SlotDataShortcutGadgetClass	SlotDataShortcutGadget	10	6	1	0.00018	local1	A	0	6	62	5.7e-15	keep
 SlotDragClass	DragSlotDataClass	5	5	1		prop	A	0	5	1	4.1e-15	keep
-SlotInfoInterfaceClass	SlotInfoInterface	4	4	1		prop	A	0	4	1	3.1e-12	keep
+SlotInfoInterfaceClass	SlotInfoInterface	4	4	1		prop	A	0	4	1	2.2e-12	keep
 SoundDefClass	SoundDefinition	5	2	1	0.00013	t2fix3	C	0	2	15	6e-05	keep
 SoundINIClass	VectorINIClass	3	3	1	0.00024	n5c2	A	0	3	497	1.4e-06	keep
 SoundLibraryClass	SoundLibrary	21	10	0	0.00024	t1c	A	0	10	4	2.2e-26	keep
 SplineFloatArrayClass	LerpClass	1	1	0		prop	C	0	1	511	0.37	weak
-StarLayerClass	StarClass	3	3	1		prop	A	0	3	364	1.4e-07	keep
+StarLayerClass	StarClass	3	3	1		prop	A	0	3	364	7.2e-08	keep
 StarbaseRequestPacketClass	StarbaseReqPacketClass	8	8	1	0.00012	t2fix	A	0	8	14	4.9e-24	keep
 Starbase_Room_ChangePacketClass	StarbaseAvatarRoomChangePacketClass	9	8	1	0.00013	r3	A	0	8	20	8.9e-23	keep
 StarmapMeshClass	StarmapRenderObject	3	3	1	0.00024	n2c2	A	0	3	177	5.2e-07	keep
 StarmapPipClass	StarmapPIPClass	25	7	1	0.00018	t2fix	A	0	7	6	7.6e-15	keep
 StarmapPipSupportClass	StarmapIndicatorLineClass	8	6	1	6.1e-05	n5c3	A	0	6	251	3.4e-16	keep
-StatsConnectionClass	PacketStatsConnection	6	6	1	0.00018	local1	A	0	6	74	2.4e-16	keep
+StatsConnectionClass	PacketStatsConnection	6	6	1	0.00018	local1	A	0	6	74	9.6e-17	keep
 StrEditClass	StringEditClass	8	6	1	0.00031	t2fix	A	0	6	15	3.6e-16	keep
-StringOptionStruct	OptionStringClass	4	4	1	0.00012	n5c2	A	0	4	315	4.1e-10	keep
-StringValueClass	KVStringAccessorClass	5	5	1	0.00012	n3c1	A	0	5	385	7.6e-13	keep
-SubjectClass	ObserverSubjectClass	4	3	1	6.6e-05	r3	A	0	3	20	1.6e-08	keep
+StringOptionStruct	OptionStringClass	4	4	1	0.00012	n5c2	A	0	4	315	3.4e-10	keep
+StringValueClass	KVStringAccessorClass	5	5	1	0.00012	n3c1	A	0	5	385	6.1e-13	keep
+SubjectClass	ObserverSubjectClass	4	3	1	6.6e-05	r3	A	0	3	20	7.9e-09	keep
 SymbolSubstitutionClass	SymbolTableClass	5	5	1	0.00012	t2fix	A	0	5	15	1.6e-14	keep
-TCPConnection	TCPConnectionClass	15	11	1	0.00024	r1	A	0	11	291000	1e-24	keep
+TCPConnection	TCPConnectionClass	15	11	1	0.00024	r1	A	0	11	291000	6.8e-25	keep
 TargetSummaryText	TargetSummaryStrings	2	2	1	0.0002	r3	C	0	2	20	4e-06	keep
-TargetingClass	TargetSelectClass	10	6	1	0.00013	t2fix	A	0	6	15	1.1e-14	keep
-TaskClass	KernelTaskClass	20	14	1	0.00013	r3	A	0	14	35	7.8e-34	keep
+TargetingClass	TargetSelectClass	10	6	1	0.00013	t2fix	A	0	6	15	9.1e-15	keep
+TaskClass	KernelTaskClass	20	14	1	0.00013	r3	A	0	14	35	4.4e-34	keep
 TextBaseGadgetClass	TextGadgetClass	13	8	1	0.00012	t2fix	A	0	8	15	4.5e-20	keep
-TextCursorClass	FontSysCursor	9	6	1	0.00018	local1	A	0	6	74	2.7e-16	keep
+TextCursorClass	FontSysCursor	9	6	1	0.00018	local1	A	0	6	74	1.3e-16	keep
 TextEditorGadgetClass	TextEditorGadget	26	15	1	0.00012	t1c	A	0	14	4	4.5e-35	keep
 TextGadgetClass	FontSysEditGadget	5	5	1		prop	A	1	5	1	1.8e-15	keep
 TextTextureClass	TCPQueue	1	1	0		prop	C	0	1	406	0.3	weak
-TicketClass	CharacterTicketClass	5	5	1		prop	A	0	5	646	3.1e-13	keep
+TicketClass	CharacterTicketClass	5	5	1		prop	A	0	5	646	2.3e-13	keep
 TimerManager	TimerManagerClass	3	3	1		prop	A	0	3	1	7.4e-10	keep
-TradeInterfaceClass	TradeInterface	12	12	1		prop	A	0	12	1	5e-37	keep
+TradeInterfaceClass	TradeInterface	12	12	1		prop	A	0	12	1	5.9e-37	keep
 TrailGaugeGadgetClass	DelayGaugeGadget	4	4	1		prop	A	0	4	1	2.7e-13	keep
-TutorialLineStruct	TutorialActionClass	7	7	1	0.00012	n6c7	A	0	7	1	4.1e-26	keep
-UDPConnection	UDPConnectionClass	19	14	1	0.00012	r1	A	0	14	291000	1.2e-30	keep
+TutorialLineStruct	TutorialActionClass	7	7	1	0.00012	n6c7	A	0	7	1	3.1e-26	keep
+UDPConnection	UDPConnectionClass	19	14	1	0.00012	r1	A	0	14	291000	9.6e-31	keep
 UIAnalyzeClass	AnalyzeDismantleInterface	10	10	1	0.00012	n5c1	A	1	9	1	2.7e-26	keep
 UIAttrbSkillsClass	AttributeSkillsInterface	25	11	1	0.00013	t2fix	A	0	11	15	2e-26	keep
 UIBioClass	BioInterface	11	11	1	0.0002	t2fix	A	0	11	15	1.2e-32	keep
 UIBuffClass	BuffInterface	13	11	1	0.0002	t2fix	A	0	11	15	9.5e-32	keep
 UIChatReplyListClass	ChatReplyInterface	8	8	1		prop	A	0	8	1	5.7e-25	keep
-UIChatWindowSplitClass	ChatWindowSplitInterface	12	9	1	0.00013	t2fix	A	0	9	12	2.4e-23	keep
+UIChatWindowSplitClass	ChatWindowSplitInterface	12	9	1	0.00013	t2fix	A	0	9	12	9.6e-24	keep
 UICinfoClass	CharacterInfoInterface	14	12	1	6.6e-05	r3	A	0	12	35	7.1e-34	keep
 UIComboBoxClass	ComboboxInterface	1	1	0		prop	C	0	1	557	0.82	weak
 UICommandsClass	CommandsInterface	16	16	1		prop	A	0	16	1	1.7e-49	keep
 UICpitClass	CockpitInterface	28	13	1	0.00024	t2fix	A	0	13	9	6.5e-30	keep
-UICpitInvClass	CockpitInventoryInterface	9	9	1		prop	A	0	9	1	1.4e-27	keep
+UICpitInvClass	CockpitInventoryInterface	9	9	1		prop	A	0	9	1	7.7e-28	keep
 UIDynamicWindowClass	DynamicWindowInterface	2	2	0		prop	C	0	2	347	0.00028	weak
 UIFactionClass	FactionInterface	13	12	1	0.00024	t2fix	A	0	12	15	5.4e-34	keep
 UIFactionPanelClass	FactionPanelInterface	2	2	1	0.00031	n3c1	C	0	2	49	1.1e-06	keep
-UIFriendsClass	FriendsInterface	11	11	0		prop	A	0	11	392	7.2e-31	keep
+UIFriendsClass	FriendsInterface	11	11	0		prop	A	0	11	392	5.4e-31	keep
 UIFriendsPlayerInfoClass	FriendsInfoClass	3	3	1	0.0002	r3	A	0	3	20	1.2e-09	keep
 UIGroupClass	GroupInterface	37	24	1	6.6e-05	r1	A	0	24	291000	3.8e-56	keep
 UIGroupFindClass	FindMembersInterface	16	16	1		prop	A	0	16	1	7.6e-49	keep
 UIGroupMemberClass	GroupMemberInfoClass	5	5	1	0.00012	contained0	A	0	5	200	2e-16	keep
-UIGroupOptClass	GroupOptionsInterface	11	11	1		prop	A	0	11	1	4.6e-33	keep
+UIGroupOptClass	GroupOptionsInterface	11	11	1		prop	A	0	11	1	3.7e-33	keep
 UIGuildClass	GuildInterface	18	18	1		prop	A	0	18	1	5.6e-54	keep
-UIGuildListClass	GuildListInterface	13	13	1		prop	A	0	13	140	1.7e-37	keep
+UIGuildListClass	GuildListInterface	13	13	1		prop	A	0	13	140	8.6e-38	keep
 UIInvClass	InventoryInterface	6	6	1		prop	A	0	6	274	2.4e-16	keep
 UIItemExaminationClass	ItemExaminationInterface	15	14	1	0.00024	t2fix	A	0	14	15	7.6e-40	keep
 UIJobsClass	JobsInterface	16	16	1		prop	A	0	16	225	6.1e-47	keep
-UILineDisplayClass	LineDisplayInterface	24	14	1	0.00018	t2fix	A	0	14	15	1.6e-35	keep
-UILogClass	LogEntryInterface	10	10	1		prop	A	0	10	1	4.7e-31	keep
+UILineDisplayClass	LineDisplayInterface	24	14	1	0.00018	t2fix	A	0	14	15	1.2e-35	keep
+UILogClass	LogEntryInterface	10	10	1		prop	A	0	10	1	3.9e-31	keep
 UIMFDClass	MFDInterface	31	11	1	0.00027	t2fix	A	0	11	10	4.3e-26	keep
 UIManuClass	ManufacturingInterface	33	14	1	0.00031	contained0	A	0	14	308	3.4e-30	keep
 UIMissnClass	MissionInterface	17	13	1	0.00018	t2fix	A	0	13	15	2e-35	keep
@@ -388,35 +396,35 @@ UIOptionAccountClass	OptionAccountInterface	8	8	1		prop	A	0	8	1	3.1e-25	keep
 UIOptionChannelClass	OptionChannelInterface	9	9	1		prop	A	0	9	1	3.8e-28	keep
 UIOptionCheckClass	OptionCheckInterface	7	7	1		prop	A	0	7	1	4.2e-22	keep
 UIOptionControlKeysClass	OptionControlKeysInterface	10	10	1		prop	A	0	10	1	1.2e-30	keep
-UIOptionMainClass	OptionMainInterface	8	8	1		prop	A	0	8	1	7.5e-25	keep
-UIOptionQuitClass	OptionQuitInterface	10	10	1		prop	A	0	10	1	5.8e-31	keep
+UIOptionMainClass	OptionMainInterface	8	8	1		prop	A	0	8	1	6.2e-25	keep
+UIOptionQuitClass	OptionQuitInterface	10	10	1		prop	A	0	10	1	3.1e-31	keep
 UIOptionSliderClass	OptionSliderInterface	9	9	1		prop	A	0	9	1	1.4e-28	keep
-UIPTradeClass	PlayerTradeInterface	21	13	1	0.00024	t2fix	A	0	12	15	1.6e-29	keep
-UIPdaCargoClass	PDACargoInterface	2	2	1	0.00024	n3c2	C	0	2	169	1e-05	keep
+UIPTradeClass	PlayerTradeInterface	21	13	1	0.00024	t2fix	A	0	12	15	6.8e-30	keep
+UIPdaCargoClass	PDACargoInterface	2	2	1	0.00024	n3c2	C	0	2	169	5e-06	keep
 UIPdaEquipClass	PDAEquipInterface	10	10	1		prop	A	0	10	258	2.7e-29	keep
 UIPetitionAvatarPipClass	PetitionAvatarPIPInterface	9	9	1		prop	A	0	9	1	2e-28	keep
 UIPetitionClass	PetitionInterface	9	9	1		prop	A	0	9	1	5.1e-29	keep
 UIPetitionEntryClass	PetitionEntryInterface	10	10	1		prop	A	0	10	1	1.1e-32	keep
 UIPetitionPlayerClass	PetitionPlayerInterface	11	11	1		prop	A	0	11	1	1.3e-34	keep
-UIPetitionPlayerEntryClass	PetitionPlayerEntryInterface	9	9	1		prop	A	0	9	1	6.4e-28	keep
+UIPetitionPlayerEntryClass	PetitionPlayerEntryInterface	9	9	1		prop	A	0	9	1	4.3e-28	keep
 UIPetitionStuckClass	PetitionStuckInterface	3	3	1		prop	A	0	3	1	3.9e-10	keep
-UIPingClass	PingInterface	12	11	1	0.00012	t2fix	A	0	11	13	1.3e-32	keep
+UIPingClass	PingInterface	12	11	1	0.00012	t2fix	A	0	11	13	6.6e-33	keep
 UIPlayerOptClass	PlayerOptionsInterface	29	22	1	6.1e-05	t2fix	A	0	22	10	3.5e-59	keep
 UIPopupBrowserClass	PopupBrowserInterface	10	10	1	0.00027	t2fix	A	0	10	15	2.3e-29	keep
 UIPowerGaugeClass	PowerGaugeClass	3	3	1		prop	A	0	3	1	2e-10	keep
 UIProc5DCD20Class	UIAnimProcessClass	9	4	1	0.00027	t2fix	A	0	4	15	2e-09	keep
 UIProcClass	UIProcessClass	8	3	1	0.0002	r3	A	0	3	20	5.5e-07	keep
-UIRadioAdminClass	RadioAdminInterface	17	17	1		prop	A	0	17	1	3e-52	keep
-UIRadioEntryClass	RadioEntryInterface	9	9	1		prop	A	0	8	1	5.2e-23	keep
-UIRadioJoinClass	RadioSelectInterface	9	9	1		prop	A	0	9	1	1.5e-27	keep
-UIRadioListClass	RadioListInterface	18	18	1		prop	A	0	18	1	1.3e-54	keep
+UIRadioAdminClass	RadioAdminInterface	17	17	1		prop	A	0	17	1	1.5e-52	keep
+UIRadioEntryClass	RadioEntryInterface	9	9	1		prop	A	0	9	1	4.1e-27	keep
+UIRadioJoinClass	RadioSelectInterface	9	9	1		prop	A	0	9	1	9e-28	keep
+UIRadioListClass	RadioListInterface	18	18	1		prop	A	0	18	1	8.1e-55	keep
 UIRadioMainClass	RadioMainInterface	10	10	1		prop	A	0	10	1	6.7e-31	keep
 UIRefineryClass	RefineryInterface	15	15	1		prop	A	0	15	1	8.3e-46	keep
-UIScanClass	ScannerInterface	17	12	1	0.00013	r1	A	0	12	291000	4.8e-28	keep
+UIScanClass	ScannerInterface	17	12	1	0.00013	r1	A	0	12	291000	2.9e-28	keep
 UIScutBankGadgetClass	GroupSwitchGadget	5	5	1	0.00012	n6c1	A	0	5	311	6.1e-13	keep
-UIScutClass	ShortcutInterface	17	11	1	0.00013	t2fix	A	0	11	15	3.4e-29	keep
+UIScutClass	ShortcutInterface	17	11	1	0.00013	t2fix	A	0	11	15	2.3e-29	keep
 UIScutGadgetsClass	ShortcutGadgetsInterface	19	7	1	0.00013	t2fix	A	0	7	15	3.8e-16	keep
-UISpaceLightsClass	DebugLightInterface	9	9	1		prop	A	0	9	1	1.7e-27	keep
+UISpaceLightsClass	DebugLightInterface	9	9	1		prop	A	0	9	1	1.4e-27	keep
 UIStarbaseClass	StarbaseInterface	24	11	1	0.0002	t2fix	A	0	11	15	3.2e-27	keep
 UIStarbaseLightsClass	StarbaseLightInterface	18	11	1	0.00013	t2fix	A	0	11	12	2.1e-28	keep
 UIStarbaseUnknown1F8Class	StarbaseActionInterface	8	8	1		prop	A	0	8	1	2.4e-24	keep
@@ -424,37 +432,38 @@ UIStarmapClass	StarmapInterface	20	14	1	6.1e-05	t2fix	A	0	13	15	2.4e-34	keep
 UIStringEntryClass	StringEntryInterface	9	9	1		prop	A	0	9	1	1.2e-27	keep
 UIStringListClass	StringListInterfaceClass	9	9	1		prop	A	0	9	1	6.8e-28	keep
 UISymbolChatClass	SymbolChatInterface	10	10	1		prop	A	0	10	125	1.2e-28	keep
-UITalkTreeClass	TalkTreeInterface	30	14	1	0.00018	t2fix	A	0	14	10	6.5e-33	keep
-UITalkTreeSpaceClass	SpaceTalkTreeInterface	11	11	1	0.00024	t2fix	A	0	11	15	5.1e-32	keep
+UITalkTreeClass	TalkTreeInterface	30	14	1	0.00018	t2fix	A	0	14	10	5.4e-33	keep
+UITalkTreeSpaceClass	SpaceTalkTreeInterface	11	11	1	0.00024	t2fix	A	0	11	15	3.1e-32	keep
 UITestClass	TestInterfaceClass	10	10	1		prop	A	0	10	1	1.4e-32	keep
 UITreeMClass	TreeMenuInterface	8	8	1		prop	A	0	8	1	6.9e-25	keep
 UIVaultClass	VaultInterface	2	2	1	0.00024	n3c1	C	0	2	72	3.2e-06	keep
-UIVerbClass	VerbInterface	20	16	1	6.1e-05	t2fix	A	0	16	15	4.8e-43	keep
+UIVerbClass	VerbInterface	20	16	1	6.1e-05	t2fix	A	0	16	15	6e-43	keep
 UIViewUnknown30Class	ToolTipClass	8	7	1	0.00012	contained0	A	0	7	383	1e-18	keep
 UiTriggerPacketClass	UITriggerPacketClass	9	8	1	0.00027	t2fix	A	0	8	15	9.4e-23	keep
 Unknown1388Struct	PacketTaskInfo	3	2	0	0.00024	n6c7	C	0	2	517	0.001	weak
 Unknown1389Struct	PacketSectorInfo	5	4	0	0.00012	n6c7	B	0	4	710	4.8e-10	keep
-Unknown458710Class	RenderStateBoneClass	11	10	1	0.00037	r3	A	0	10	35	9.7e-28	keep
+Unknown458710Class	RenderStateBoneClass	11	10	1	0.00037	r3	A	0	10	35	1.2e-27	keep
 Unknown458C10Class	RenderStateEffectPassClass	12	12	1	0.00024	t1d	A	0	12	419	5.1e-34	keep
 Unknown4596A0Class	RenderStateHAnimClass	15	9	1	0.0002	t2fix	A	0	9	15	5.6e-23	keep
 Unknown45A090Class	RenderStateLinkClass	8	8	1		prop	A	0	8	408	1.9e-21	keep
 Unknown45D840Class	RenderStateMessageClass	5	5	1		prop	A	0	5	487	8.1e-13	keep
 Unknown45E850Class	RenderStateRenderObjClass	16	13	1	0.0002	t2fix	A	0	13	15	1.2e-36	keep
-Unknown45F390Class	RenderStateSoundClass	15	11	1	0.00018	t2fix	A	0	11	15	2.2e-28	keep
+Unknown45F390Class	RenderStateSoundClass	15	11	1	0.00018	t2fix	A	0	11	15	1.5e-28	keep
 Unknown514CC0ViewClass	MenuViewClass	6	4	1	0.00018	local1	A	0	4	72	1.7e-09	keep
 Unknown548D60Class	SkillInfoPanelInterface	7	7	1		prop	A	0	7	548	1.8e-19	keep
 Unknown5BB320Class	MeshInterfaceClass	4	4	0		prop	B	0	4	812	8.8e-10	keep
-Unknown5BE4F0Class	PlayerMFDInterface	6	6	1		prop	A	0	6	465	1.8e-17	keep
-Unknown5BE980Class	TargetMFDInterface	6	6	1		prop	A	0	6	559	2.4e-16	keep
+Unknown5BE4F0Class	PlayerMFDInterface	6	6	1		prop	A	0	6	465	1.2e-17	keep
+Unknown5BE980Class	TargetMFDInterface	6	6	1		prop	A	0	6	559	1.8e-16	keep
 Unknown5DD960Class	PlayerShipInterface	9	9	1		prop	A	0	9	1	8.9e-28	keep
 Unknown615A50InterfaceClass	ShardInterface	20	13	1	0.00013	t2fix	A	0	13	10	7.6e-34	keep
 Unknown65A020Class	WebInterface	10	10	1		prop	A	0	10	292	5.5e-28	keep
 Unknown65B810ViewClass	UIClientViewClass	7	4	1	0.00018	n5c4	A	0	4	462	1.4e-08	keep
 Unknown664500Class	AttributeSkillsGadget	17	5	1	0.00013	r3	A	0	5	30	3.9e-11	keep
-Unknown67D430Class	ChatHistoryManager	2	2	1		prop	C	0	2	297	8e-05	keep
+Unknown67D430Class	ChatHistoryManager	7	4	1	0.00037	t1222	A	0	4	297	1.5e-09	keep
+Unknown67D430EntryStruct	ChatHistoryClass	3	3	1	0.00037	t1222	A	0	3	858	4.2e-07	keep
 Unknown68D870Class	InvItemRenderClass	8	7	1	0.00013	r3	A	0	7	20	2.7e-19	keep
-Unknown68DC20Class	InvEquipRenderClass	8	6	1	0.00012	n5c3	A	0	6	410	5e-15	keep
-Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	6.5e-57	keep
+Unknown68DC20Class	InvEquipRenderClass	8	7	1	0.00012	n5c3	A	0	7	410	2.6e-19	keep
+Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	5.5e-57	keep
 Unknown70DBC0Class	ClientProximityObjectClass	29	11	1	0.00024	r1	A	0	11	291000	1.4e-21	keep
 Unknown70E2E0Class	ClientSurfaceObjectClass	12	6	1	0.00018	n5c3	A	0	6	562	5.2e-14	keep
 Unknown70E5A0Class	ClientTurretClass	9	7	1	0.00018	n5c5	A	0	6	683	5.5e-14	keep
@@ -464,25 +473,26 @@ Unknown710030Class	SimState	4	4	1		prop	A	0	4	559	8e-10	keep
 Unknown710110Class	ShipNode	6	6	1		prop	A	0	5	360	1e-12	keep
 Unknown710530Class	ShipState	11	11	1		prop	A	0	11	591	9.7e-30	keep
 Unknown7119B0Class	HermiteNode	7	7	1		prop	A	0	7	225	2.1e-20	keep
-Unknown7125F0Class	LerpNode	8	8	1		prop	A	0	8	269	8.8e-22	keep
+Unknown7125F0Class	LerpNode	8	8	1		prop	A	0	8	269	6.6e-22	keep
 Unknown712DB0Class	StaticLerpNode	9	8	1	0.00012	n5c3	A	0	8	268	5.9e-21	keep
 Unknown713520Class	PlanetNode	4	4	1		prop	A	0	4	391	1.3e-10	keep
 Unknown713B00Class	DelayNode	4	4	1		prop	A	0	4	243	7.6e-10	keep
 Unknown713C80Class	ComponentNode	4	4	1	0.00018	n2c2	A	0	4	208	2.2e-10	keep
 Unknown713D70Class	ComponentState	9	9	1		prop	A	0	9	583	1.8e-24	keep
 Unknown714340Class	FormationNode	6	6	1	0.00024	n2c4	A	0	6	327	9.5e-16	keep
-Unknown714B50Class	ConstantPositionalStateClass	10	9	1	0.00013	t2fix	A	0	9	15	1.5e-25	keep
+Unknown714B50Class	ConstantPositionalStateClass	10	9	1	0.00013	t2fix	A	0	9	15	2.6e-26	keep
+Unknown715270Class	CRelativePositionalState	10	8	1	0.00037	t1222	A	0	8	455	3.6e-20	keep
 Unknown715AB0Class	ItemPositionalStateClass	6	5	1	0.00018	n5c3	A	0	5	308	3.5e-12	keep
-Unknown715CF0Class	PlanetPositionalStateClass	6	5	1	0.00027	r3	A	0	5	32	3.2e-13	keep
+Unknown715CF0Class	PlanetPositionalStateClass	6	5	1	0.00027	r3	A	0	5	32	2.4e-13	keep
 Unknown715EF0Class	ShipPositionalStateClass	21	12	1	0.00012	n2ko	A	0	12	384	4.3e-28	keep
 Unknown717010Class	AvatarPositionalStateClass	4	4	1		prop	A	0	4	406	5.5e-10	keep
 Unknown718160Class	ClientSideLinearPositionalStateClass	10	10	1		prop	A	0	10	401	8.5e-28	keep
 Unknown718510Class	ClientSideHermitePositionalStateClass	11	11	1		prop	A	0	11	317	3.6e-32	keep
-Unknown718D70Class	ClientSideProceduralPositionalStateClass	11	11	1		prop	A	0	11	435	1.8e-30	keep
+Unknown718D70Class	ClientSideProceduralPositionalStateClass	11	11	1		prop	A	0	11	435	2.1e-30	keep
 Unknown761C80Class	LightSceneClass	7	7	1		prop	A	0	7	1	1.1e-21	keep
 Unknown8155B0Struct	SkillAbilitiesStruct	2	2	1		prop	C	0	2	619	0.00021	weak
 UnknownB00060EffectClass	UnaryEffectClass	12	6	1	0.00027	r3	A	0	6	20	2.7e-13	keep
-UnknownB0009CEffectClass	BinaryEffectClass	17	7	1	0.00013	r1	A	0	7	291000	3e-12	keep
+UnknownB0009CEffectClass	BinaryEffectClass	17	7	1	0.00013	r1	A	0	7	291000	7.5e-13	keep
 UnknownB000F0EffectClass	SoundEffectClass	5	5	1	0.00012	n5c2	A	0	5	486	1.3e-13	keep
 UnknownB006B8Class	IdentityPositionalStateClass	6	6	1		prop	A	0	6	366	3.7e-16	keep
 UnknownB027A0Class	TreePositionalStateClass	11	11	1	0.00012	n5c3	A	0	11	363	1.3e-29	keep
@@ -493,7 +503,7 @@ Unknown_675120Class	UIMeshGadgetClass	9	9	1	0.0002	r3	A	0	9	20	1.8e-26	keep
 Unknown_685E80Class	IconClass	5	5	1		prop	A	0	4	1	3.6e-12	keep
 Unknown_78F700Class	PersonalityClass	14	11	0	0.00012	r3	A	0	11	35	8.7e-28	keep
 Unknown_790260Class	PersonalityEntry	2	2	1		prop	C	0	2	589	0.00012	weak
-Unknown_B0A794PacketClass	GroupServerBasePacketClass	9	4	1	0.00012	n6s2	A	0	4	269	1.2e-08	keep
+Unknown_B0A794PacketClass	GroupServerBasePacketClass	9	5	1	0.00012	n6s2	A	0	5	269	2.2e-11	keep
 Unknown_ChatStreamClass	ChatEditStream	3	3	1		prop	A	0	3	169	5e-07	keep
 ViewButtonClass	ViewButton	3	3	1		prop	A	0	3	1	2e-10	keep
-ViewUnknown34Class	DialogBoxInterface	8	8	1		prop	A	0	8	482	1.5e-22	keep
+ViewUnknown34Class	DialogBoxInterface	8	8	1		prop	A	0	8	482	1.2e-22	keep
