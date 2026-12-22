@@ -15566,8 +15566,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `last` | `app/shared/symbol_substitution.cpp:23` | neutral: map iterators |
 | 1 | `index` | `app/shared/symbol_substitution.cpp:74` | neutral: a string position |
 | 1 | `value` | `app/shared/symbol_substitution.cpp:119` | neutral |
-| 1 | `Unknown_BE39F4` | `app/shared/timer_manager.cpp:6` | neutral (D10) |
-| 1 | `Unknown_4A0F90` | `app/shared/timer_manager.cpp:79` | neutral (D10) |
 | 1 | `timer_manager.h` | `app/shared/timer_manager.h:4` | the .cpp's name (D137) |
 | 1 | `TimerClientClass` | `app/shared/timer_manager.h:11` | neutral (D10) |
 | 1 | `Timer_Expired` | `app/shared/timer_manager.h:14` | what it does |
@@ -15792,6 +15790,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SignalHashMap` | `app/shared/unknown_signalbase.h:82` | neutral (D10); the client's hashtable<pair<const unsigned int, list<SignalBaseClass::Callback *> >, ...>::find_or_insert 0x4F8F00 |
 | 1 | `Map` | `app/shared/unknown_signalbase.h:83` | what it holds |
 | 1 | `unknown_strconv.cpp` | `app/shared/unknown_strconv.cpp:2` | INTERIM file name (D137): the object 0x4A30A0-0x4A3640 has no assert and no __FILE__ |
+| 1 | `Unknown_BE39F4` | `app/shared/uvcontrl.cpp:9` | neutral (D10) |
+| 1 | `Unknown_4A0F90` | `app/shared/uvcontrl.cpp:10` | neutral (D10) |
 | 1 | `Unknown4A0FB0Class` | `app/shared/uvcontrl.cpp:11` | untagged neutral name |
 | 1 | `Unknown_4A10D0` | `app/shared/uvcontrl.cpp:15` | untagged neutral name |
 | 1 | `Unknown4A13F0Class` | `app/shared/uvcontrl.cpp:156` | untagged neutral name |
@@ -19694,7 +19694,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ZeroSecondsClass` | `app/client/inv_render.cpp:33` | builder: SecondsClass static with empty atexit dtor (0x68F9F0) |
 | 2 | `~ZeroSecondsClass` | `app/client/inv_render.cpp:33` | builder: SecondsClass static with empty atexit dtor (0x68F9F0) |
 | 2 | `time` | `app/client/inv_render.cpp:33` | builder: parameter of ZeroSecondsClass |
-| 2 | `_RefreshInterval` | `app/client/inv_render.cpp:43` | builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD |
 | 2 | `Visit` | `app/client/inv_render.cpp:48` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20 |
 | 2 | `property` | `app/client/inv_render.cpp:48` | builder: parameter of Visit |
 | 2 | `Visit` | `app/client/inv_render.cpp:49` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C |
@@ -19715,6 +19714,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `property` | `app/client/inv_render.cpp:56` | builder: parameter of Visit |
 | 2 | `Visit` | `app/client/inv_render.cpp:65` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_04 |
 | 2 | `property` | `app/client/inv_render.cpp:65` | builder: parameter of Visit |
+| 2 | `_RefreshInterval` | `app/client/inv_render.cpp:80` | builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD |
 | 2 | `property` | `app/client/inv_render.cpp:172` | builder: parameter of Unknown68C5A0Class::Visit |
 | 2 | `count` | `app/client/inv_render.cpp:185` | builder: the stack count |
 | 2 | `usable` | `app/client/inv_render.cpp:186` | builder: the visitor result |
