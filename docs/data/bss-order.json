@@ -1,5 +1,5 @@
 {
- "right": 203,
+ "right": 204,
  "total": 216,
  "objects": [
   {
@@ -279,65 +279,6 @@
       1023
      ]
     }
-   ]
-  },
-  {
-   "name": "skill_data_peek",
-   "lib": "app",
-   "variables": [
-    {
-     "client": "0xBE6640",
-     "symbol": "_?$S39@?6??Affiliations@SkillDataPeekClass@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z@4EA",
-     "key": 964,
-     "tail": false,
-     "window": [
-      0,
-      524
-     ],
-     "function_proven": false
-    },
-    {
-     "client": "0xBE6648",
-     "symbol": "_?empty@?1??Availability@SkillDataPeekClass@@QBEABUSkillLevelAvailabilityStruct@@H@Z@4UUnknownEmptyAvailability@@A",
-     "key": 524,
-     "tail": false,
-     "window": null,
-     "function_proven": false
-    },
-    {
-     "client": "0xBE6658",
-     "symbol": "__PermStringInit",
-     "key": 750,
-     "tail": false,
-     "window": [
-      524,
-      632
-     ]
-    },
-    {
-     "client": "0xBE6659",
-     "symbol": "_?$S36@?1??Availability@SkillDataPeekClass@@QBEABUSkillLevelAvailabilityStruct@@H@Z@4EA",
-     "key": 632,
-     "tail": false,
-     "window": null,
-     "function_proven": false
-    },
-    {
-     "client": "0xBE6660",
-     "symbol": "_?empty@?6??Affiliations@SkillDataPeekClass@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z@4V34@A",
-     "key": 71,
-     "tail": false,
-     "window": [
-      632,
-      1023
-     ],
-     "function_proven": false
-    }
-   ],
-   "size": 35,
-   "client_size": [
-    48,
-    50
    ]
   },
   {
