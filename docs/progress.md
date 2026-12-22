@@ -4,6 +4,25 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-22 (second session, coordinator): `.bss` sizes read from the client's spacing; the board stops offering impossible fixes
+
+- **Sizes** (`bsskey.py sizes`): LINK gives S bytes a slot of S + S/5, so the spacing of the client's objects tells each
+  object's `.bss` size to about 4 bytes, no name needed. 212 of 238 readable objects have it. The 616-byte hole at 0xBF4174 is
+  the slot of 512 bytes: one of the 67 packet objects between pkeffect and msgserv has a buffer nothing reads.
+- **Guard classes** (`bsskey.py classes`): `_$S1`-`_$S99` have keys 953-994, `_$S100` and up 15-211, so a plain guard's place
+  tells its size class, no name needed. Four objects are in the wrong class: control_keys_manager (odds 10^7.5), skillnam
+  (10^2.4; its size agrees), nav_list_builder and bandwidthaccounting (10^1.2 each: a lead; the first one's size agrees).
+- **htmlview:** its four blend variables stand in `<common>`, so they are statics of inline functions, not file statics beside a
+  macro. All four land on the client's slots; from 0xC403FC to its end `.bss` is off by one constant, 0x2E0, the whole shortfall.
+- **control_keys_manager:** sclient.h went to the top with the other includes ($S34 -> $S99; the client's is 100 or more).
+- **Measured:** pairs 0 gained, 0 lost; objects in order 176 -> 177; no-thunk unequal 80,523 -> 80,809 bytes (same directory):
+  the 16 bytes that left htmlview had hidden part of an earlier gap. Kept as the client's form (D332).
+- **Corrected:** `bsskey.py guards` crashed on every object since #811. The board named a zero initialiser for variables with
+  constructors and let placeholders bound windows; both fixed. Only 9 of 82 function guards sit in functions with a proven
+  name, so "guard numbers first" was the wrong plan for the rest: their key hashes a name we made up.
+- **Refused:** one shared header short of static members as the cause of all (best score 15.8, shuffled objects reach 16.6 in
+  5 %). No `$E` initialiser has a thunk, so the thunk table does not tell the counter.
+
 ### 2026-12-22 (coordinator session with the user): the 22 proven class names in the source, 258 more thunk slots confirmed
 
 - **Names** (a Sonnet 5.6 builder, wt/names1221; checked by the coordinator on a clean master in the same directory): pairs 0
@@ -229,9 +248,11 @@ replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 | Code bytes of functions, all in displaced bodies | 18,356 | 2 |
 | Everything else (fill, tail, `.reloc`, `.rdata`, `.data`) | about 14,800 | 3 |
 
-1. **`.bss` order** ([data/bss-order.md](data/bss-order.md), 40 of 216 objects). It is also behaviour: #703. Next: the guard
-   numbers (`bsskey.py guards`), solved together for objects that share headers; then the names whose windows are narrow.
-   Unreferenced globals (0x2E0 bytes in all, 616 of them at 0xBF4174) stay open until the order is right.
+1. **`.bss` order** ([data/bss-order.md](data/bss-order.md), 39 of 216 objects). It is also behaviour: #703. Work it in address order: a region is right only
+   once every size step before it is (`bsskey.py sizes`). First the plain guards of the wrong class (`bsskey.py classes`:
+   which header do skillnam and bandwidthaccounting include that ours do not?), then variables with narrow windows, then
+   guards in functions whose names are proven. Missing data by size: the 512-byte buffer among the packets, 0x22 bytes in
+   cordchannel, 0x14 in main (a stand-in file), about 0xB in sclient, 0x10 in htmlview.
 2. **Emission order** (182 functions; ten files hold 80 %: spln_db, unknown_79d250, enbassetmgr, avatar_desc, sclient,
    cordcon, symbol_substitution, tcpconn, px, skillnam). `lagmodel.py`'s 13 rules were measured from outside; read the
    order out of C1XX.DLL / C2.DLL as was done for the `.bss` key. Predict two files it was not fitted on before using it.

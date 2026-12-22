@@ -1595,24 +1595,23 @@ void HTMLViewer::Render_Line(int x1, int y1, int x2, int y2, int clipx, int clip
 }
 
 
-static unsigned int Alpha32;  // NAME 3 agree qwen+sonnet: 0xC41550, the 32-bit blend's alpha & 0xFF (written, then read back by the products)
-static unsigned int InvAlpha32;  // NAME 3 agree qwen+sonnet: 0xC41554, 0xFF - Alpha32 (assigned first)
+inline void Blend_Pixel_32(unsigned int *dst, unsigned int color, unsigned int alpha)  // NAME 2 builder [dst 2, color 2, alpha 2]: inline in the client too: its statics stand in <common>
+{
+	static unsigned int src_alpha;	// NAME 2 builder: 0xC41550, the alpha & 0xFF (written, then read back by the products)
+	static unsigned int dst_alpha;	// NAME 2 builder: 0xC41554, 0xFF - src_alpha (assigned first)
 
-#define BLEND32(dst, col, alph) \
-	{ \
-		c = *(dst); \
-		InvAlpha32 = 0xFF - ((alph) & 0xFF); \
-		Alpha32 = (alph) & 0xFF; \
-		*(dst) = ((((c & 0xFF0000) * InvAlpha32 + ((col) & 0xFF0000) * Alpha32) & 0xFF0000FF) | \
-			(((c & 0xFF00) * InvAlpha32 + ((col) & 0xFF00) * Alpha32) & 0xFF0000) | \
-			((c & 0xFF) * InvAlpha32 + ((col) & 0xFF) * Alpha32)) >> 8; \
-	}
+	unsigned int c = *dst;  // NAME 2 builder: the pixel under the line
+	dst_alpha = 0xFF - (alpha & 0xFF);
+	src_alpha = alpha & 0xFF;
+	*dst = ((((c & 0xFF0000) * dst_alpha + (color & 0xFF0000) * src_alpha) & 0xFF0000FF) |
+		(((c & 0xFF00) * dst_alpha + (color & 0xFF00) * src_alpha) & 0xFF0000) |
+		((c & 0xFF) * dst_alpha + (color & 0xFF) * src_alpha)) >> 8;
+}
 
 void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha)
 {
 	int count, right, bottom, pitch, dx, dy, sx, sy, err;
 	unsigned int *buffer, *p;
-	unsigned int c;
 
 	count = 0;
 	right = clipx + clipw;
@@ -1644,7 +1643,7 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 		while (x1 != x2) {
 			if (count == 1) {
 				if (x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-					BLEND32(p, color, alpha);
+					Blend_Pixel_32(p, color, alpha);
 				}
 				count = 0;
 			}
@@ -1659,14 +1658,14 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 			p += sx;
 		}
 		if (count == 1 && x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-			BLEND32(p, color, alpha);
+			Blend_Pixel_32(p, color, alpha);
 		}
 	} else {
 		err = dy >> 1;
 		while (y1 != y2) {
 			if (count == 1) {
 				if (x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-					BLEND32(p, color, alpha);
+					Blend_Pixel_32(p, color, alpha);
 				}
 				count = 0;
 			}
@@ -1681,7 +1680,7 @@ void HTMLViewer::Draw_Line_32(int x1, int y1, int x2, int y2, int clipx, int cli
 			p += sy * pitch;
 		}
 		if (count == 1 && x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-			BLEND32(p, color, alpha);
+			Blend_Pixel_32(p, color, alpha);
 		}
 	}
 
@@ -1692,24 +1691,23 @@ void HTMLViewer::Render_Line_24(int, int, int, int, int, int, int, int, int, int
 {
 }
 
-static unsigned int Alpha16;  // NAME 3 agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF
-static unsigned int InvAlpha16;  // NAME 3 agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first)
+inline void Blend_Pixel_16(unsigned short *dst, unsigned int color, unsigned int alpha)  // NAME 2 builder [dst 2, color 2, alpha 2]: the 555 form
+{
+	static unsigned int src_alpha;	// NAME 2 builder: 0xC4153C, the alpha & 0xFF
+	static unsigned int dst_alpha;	// NAME 2 builder: 0xC4154C, 0xFF - src_alpha (assigned first)
 
-#define BLEND16(dst, col, alph) \
-	{ \
-		c = *(dst); \
-		InvAlpha16 = 0xFF - ((alph) & 0xFF); \
-		Alpha16 = (alph) & 0xFF; \
-		*(dst) = (unsigned short)((((((unsigned short)c & 0x3E0) * InvAlpha16 + ((col) & 0x3E0) * Alpha16) >> 8) & 0x3E0) | \
-			((((c & 0x7C00) * InvAlpha16 + ((col) & 0x7C00) * Alpha16) >> 8) & 0x7C00) | \
-			(((c & 0x1F) * InvAlpha16 + ((col) & 0x1F) * Alpha16) >> 8)); \
-	}
+	unsigned int c = *dst;  // NAME 2 builder: the pixel under the line
+	dst_alpha = 0xFF - (alpha & 0xFF);
+	src_alpha = alpha & 0xFF;
+	*dst = (unsigned short)((((((unsigned short)c & 0x3E0) * dst_alpha + (color & 0x3E0) * src_alpha) >> 8) & 0x3E0) |
+		((((c & 0x7C00) * dst_alpha + (color & 0x7C00) * src_alpha) >> 8) & 0x7C00) |
+		(((c & 0x1F) * dst_alpha + (color & 0x1F) * src_alpha) >> 8));
+}
 
 void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int clipy, int clipw, int cliph, int color, int alpha)
 {
 	int count, right, bottom, pitch, dx, dy, sx, sy, err;
 	unsigned short *buffer, *p;
-	unsigned int c;
 
 	count = 0;
 	right = clipx + clipw;
@@ -1741,7 +1739,7 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 		while (x1 != x2) {
 			if (count == 1) {
 				if (x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-					BLEND16(p, (unsigned int)color, alpha);
+					Blend_Pixel_16(p, color, alpha);
 				}
 				count = 0;
 			}
@@ -1756,14 +1754,14 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 			p += sx;
 		}
 		if (count == 1 && x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-			BLEND16(p, (unsigned int)color, alpha);
+			Blend_Pixel_16(p, color, alpha);
 		}
 	} else {
 		err = dy >> 1;
 		while (y1 != y2) {
 			if (count == 1) {
 				if (x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-					BLEND16(p, (unsigned int)color, alpha);
+					Blend_Pixel_16(p, color, alpha);
 				}
 				count = 0;
 			}
@@ -1778,7 +1776,7 @@ void HTMLViewer::Draw_Line_16(int x1, int y1, int x2, int y2, int clipx, int cli
 			p += sy * pitch;
 		}
 		if (count == 1 && x1 >= clipx && x1 < right && y1 >= clipy && y1 < bottom) {
-			BLEND16(p, (unsigned int)color, alpha);
+			Blend_Pixel_16(p, color, alpha);
 		}
 	}
 
@@ -1834,7 +1832,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  wwlib Surface: Get_Width / Get_Height size Layout's block). Draw_Line_32 0x7778E0 / Draw_Line_16
 **	  0x777EE0 (B2, 2026-11-25): a dotted Bresenham (every second pixel) clipped to clipx..clipx + clipw,
 **	  alpha-blended into the locked surface (32-bit: 8:8:8, the alpha byte cleared; 16-bit: 555 masks).
-**	  Both exact once the blend assigns InvAlpha before Alpha (else alpha stays cached in a register and
+**	  Both exact once the blend assigns dst_alpha before src_alpha (else alpha stays cached in a register and
 **	  the whole function's allocation rotates); the 16-bit one also needs its 0x3E0 term's pixel read as
 **	  (unsigned short)c, which alone puts that term first (an unsigned short c instead adds and 0xffff).
 **	* HtmlBlockClass's inline getters (Get_X / Get_Y / Get_Width / Get_Height) are why the client reads a

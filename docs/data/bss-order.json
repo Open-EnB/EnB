@@ -1,5 +1,5 @@
 {
- "right": 176,
+ "right": 177,
  "total": 216,
  "objects": [
   {
@@ -11,28 +11,36 @@
      "symbol": "_?empty@?7??Unknown_42B6A0@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z@4V23@A",
      "key": 978,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBDA920",
      "symbol": "_?$S25@?7??Unknown_42B6A0@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z@4EA",
      "key": 1017,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBDA928",
      "symbol": "_KeyCodeToNameMap",
      "key": 221,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      1017,
+      1023
+     ]
     },
     {
      "client": "0xBDA940",
      "symbol": "_KeyNameToCodeMap",
      "key": 121,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      1017,
+      1023
+     ]
     },
     {
      "client": "0xBDA958",
@@ -41,6 +49,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 73,
+   "client_size": [
+    71,
+    74
    ]
   },
   {
@@ -113,6 +126,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 53,
+   "client_size": [
+    55,
+    57
    ]
   },
   {
@@ -147,6 +165,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 8,
+   "client_size": [
+    28,
+    34
    ]
   },
   {
@@ -158,50 +181,64 @@
      "symbol": "_Unknown_BDBE70",
      "key": 587,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      266
+     ]
     },
     {
      "client": "0xBDBE78",
      "symbol": "_Client_Version",
      "key": 266,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBDBE80",
      "symbol": "_Unknown_BDBE80",
      "key": 591,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      266,
+      320
+     ]
     },
     {
      "client": "0xBDBE88",
      "symbol": "_Unknown_BDBE88",
      "key": 631,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      266,
+      320
+     ]
     },
     {
      "client": "0xBDBE90",
      "symbol": "_Time_String",
      "key": 320,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBDBF10",
      "symbol": "_Date_String",
      "key": 481,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBDBF90",
      "symbol": "_User_String",
      "key": 562,
-     "tail": true,
+     "tail": false,
      "window": null
     }
+   ],
+   "size": 416,
+   "client_size": [
+    415,
+    417
    ]
   },
   {
@@ -216,14 +253,16 @@
      "window": [
       0,
       491
-     ]
+     ],
+     "function_proven": true
     },
     {
      "client": "0xBDC0C8",
      "symbol": "_?consts@?4??Render@DisplacementMapLandClass@@QAEXAAVRenderInfoClass@@@Z@4ULandDMapConstantStruct@@A",
      "key": 491,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": true
     },
     {
      "client": "0xBDC0D8",
@@ -232,6 +271,11 @@
      "tail": false,
      "window": null
     }
+   ],
+   "size": 21,
+   "client_size": [
+    28,
+    34
    ]
   },
   {
@@ -310,9 +354,17 @@
      "client": "0xBE3B00",
      "symbol": "?TreeCodec@@3PAVTreeCodecClass@@A",
      "key": 334,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      963,
+      1023
+     ]
     }
+   ],
+   "size": 88,
+   "client_size": [
+    88,
+    90
    ]
   },
   {
@@ -324,15 +376,23 @@
      "symbol": "_ValidityRequirementNames",
      "key": 859,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      628
+     ]
     },
     {
      "client": "0xBE56B8",
      "symbol": "_ValidityRequirementSeparator",
      "key": 628,
-     "tail": true,
+     "tail": false,
      "window": null
     }
+   ],
+   "size": 76,
+   "client_size": [
+    75,
+    80
    ]
   },
   {
@@ -344,7 +404,8 @@
      "symbol": "_?s_map@?1??Unknown_4F7EF0@@YAAAVSignalMap@@XZ@4V2@A",
      "key": 374,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE57E8",
@@ -354,22 +415,30 @@
      "window": [
       374,
       626
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE57F0",
      "symbol": "_?s_list@?1??Unknown_4F7F60@@YAAAVSignalList@@XZ@4V2@A",
      "key": 626,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5818",
      "symbol": "_?$S16@?1??Unknown_4F7F60@@YAAAVSignalList@@XZ@4EA",
      "key": 788,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 82,
+   "client_size": [
+    88,
+    94
    ]
   },
   {
@@ -381,14 +450,16 @@
      "symbol": "_?$S14@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0FCGFMAA@@@@Z@4EA",
      "key": 54,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5849",
      "symbol": "_?$S20@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0DOI@@@@Z@4EA",
      "key": 483,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5850",
@@ -398,28 +469,32 @@
      "window": [
       483,
       488
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE5888",
      "symbol": "_?$S18@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0OKGA@@@@Z@4EA",
      "key": 488,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5890",
      "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0OKGA@@@@Z@4VTimeStringFormatClass@@A",
      "key": 720,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE58C8",
      "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0FCGFMAA@@@@Z@4VTimeStringFormatClass@@A",
      "key": 864,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5900",
@@ -429,14 +504,16 @@
      "window": [
       864,
       925
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE5908",
      "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0DOI@@@@Z@4VTimeStringFormatClass@@A",
      "key": 925,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
    ]
   },
@@ -449,7 +526,8 @@
      "symbol": "_?$S300@?1??Unknown_510440@MainViewClass@@QAEXXZ@4EA",
      "key": 566,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE59D9",
@@ -463,7 +541,8 @@
      "symbol": "_?working_string@?1??Unknown_510440@MainViewClass@@QAEXXZ@4VStringClass@@A",
      "key": 804,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE59E0",
@@ -473,22 +552,30 @@
      "window": [
       804,
       1023
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE59E4",
      "symbol": "_?was_under@?BP@??Update@MainViewClass@@QAEXPAVCameraClass@@_N@Z@4_NA",
      "key": 767,
      "tail": true,
-     "window": null
+     "window": null,
+     "function_proven": true
     },
     {
      "client": "0xBE59E8",
      "symbol": "_?last_time@?3??Unknown_510440@MainViewClass@@QAEXXZ@4IA",
      "key": 457,
      "tail": true,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 20,
+   "client_size": [
+    18,
+    20
    ]
   },
   {
@@ -517,15 +604,22 @@
      "symbol": "_?$S282@?1??Get_Manufacture_Target_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4EA",
      "key": 343,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5C30",
      "symbol": "_?unknown_item@?1??Get_Manufacture_Target_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4V23@A",
      "key": 731,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 33,
+   "client_size": [
+    31,
+    34
    ]
   },
   {
@@ -540,7 +634,8 @@
      "window": [
       0,
       750
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE5D89",
@@ -554,8 +649,14 @@
      "symbol": "_?unknown_name@?1??Get_Target_Item_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4V23@A",
      "key": 928,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 25,
+   "client_size": [
+    21,
+    24
    ]
   },
   {
@@ -567,119 +668,170 @@
      "symbol": "_Unknown_BE5DA4",
      "key": 902,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DA8",
      "symbol": "_Unknown_BE5DA8",
      "key": 906,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DAC",
      "symbol": "_Unknown_BE5DAC",
      "key": 949,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DB0",
      "symbol": "_Unknown_BE5DB0",
      "key": 902,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DB4",
      "symbol": "_Unknown_BE5DB4",
      "key": 906,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DB8",
      "symbol": "_Unknown_BE5DB8",
      "key": 910,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DBC",
      "symbol": "_Unknown_BE5DBC",
      "key": 953,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DC0",
      "symbol": "_Unknown_BE5DC0",
      "key": 906,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DC4",
      "symbol": "_Unknown_BE5DC4",
      "key": 910,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DC8",
      "symbol": "_Unknown_BE5DC8",
      "key": 946,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DCC",
      "symbol": "_Unknown_BE5DCC",
      "key": 957,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DD0",
      "symbol": "_Unknown_BE5DD0",
      "key": 910,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DD4",
      "symbol": "_Unknown_BE5DD4",
      "key": 946,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DD8",
      "symbol": "_Unknown_BE5DD8",
      "key": 950,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DDC",
      "symbol": "_Unknown_BE5DDC",
      "key": 929,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DE0",
      "symbol": "_Unknown_BE5DE0",
      "key": 946,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE5DE4",
      "symbol": "_Unknown_BE5DE4",
      "key": 950,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     }
    ]
   },
@@ -695,7 +847,8 @@
      "window": [
       0,
       329
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE5E98",
@@ -705,7 +858,8 @@
      "window": [
       0,
       329
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE5EA8",
@@ -715,7 +869,8 @@
      "window": [
       0,
       329
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE5EB0",
@@ -732,7 +887,8 @@
      "symbol": "_?$S140@?L@??Set_Tooltip@GadgetClass@@SAXPAV2@PBD1ZZ@4EA",
      "key": 329,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5EC4",
@@ -746,20 +902,22 @@
      "symbol": "_?_map@?1??Get_Signal_Map@GadgetClass@@SAAAVSignalMap@@XZ@4V3@A",
      "key": 531,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5F10",
      "symbol": "_?_ini@?L@??Set_Tooltip@GadgetClass@@SAXPAV2@PBD1ZZ@4VINIClass@@A",
      "key": 677,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE5F20",
      "symbol": "?Unknown_BE5F20@@3PAVSpaceClientClass@@A",
      "key": 998,
-     "tail": false,
+     "tail": true,
      "window": null
     },
     {
@@ -804,6 +962,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 164,
+   "client_size": [
+    178,
+    180
    ]
   },
   {
@@ -818,7 +981,8 @@
      "window": [
       0,
       267
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6050",
@@ -828,7 +992,8 @@
      "window": [
       0,
       267
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6068",
@@ -838,15 +1003,22 @@
      "window": [
       0,
       267
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE607C",
      "symbol": "_?$S16@?1??Unknown_67D980@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z@4EA",
      "key": 267,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 53,
+   "client_size": [
+    51,
+    54
    ]
   },
   {
@@ -871,21 +1043,24 @@
      "window": [
       0,
       203
-     ]
+     ],
+     "function_proven": true
     },
     {
      "client": "0xBE6598",
      "symbol": "_?one_second@?9??Unknown_28@InvEquipRenderClass@@UAEPBDPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4VZeroSecondsClass@@A",
      "key": 203,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE65A0",
      "symbol": "_?$S271@?1??Unknown_28@InvEquipRenderClass@@UAEPBDPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4EA",
      "key": 674,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE65A8",
@@ -895,7 +1070,8 @@
      "window": [
       674,
       737
-     ]
+     ],
+     "function_proven": true
     },
     {
      "client": "0xBE65B0",
@@ -912,8 +1088,14 @@
      "symbol": "_?_Zero@?1??Unknown_28@InvEquipRenderClass@@UAEPBDPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4VZeroDurationClass@@A",
      "key": 737,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 49,
+   "client_size": [
+    55,
+    57
    ]
   },
   {
@@ -928,14 +1110,16 @@
      "window": [
       0,
       436
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6648",
      "symbol": "_?empty@?1??Get_Availability@SkillDataPeekClass@@QAEAAUSkillLevelAvailabilityStruct@@H@Z@4UUnknownEmptyAvailability@@A",
      "key": 436,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6658",
@@ -949,7 +1133,8 @@
      "symbol": "_?$S36@?1??Get_Availability@SkillDataPeekClass@@QAEAAUSkillLevelAvailabilityStruct@@H@Z@4EA",
      "key": 1021,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6660",
@@ -959,8 +1144,14 @@
      "window": [
       1021,
       1023
-     ]
+     ],
+     "function_proven": false
     }
+   ],
+   "size": 42,
+   "client_size": [
+    48,
+    50
    ]
   },
   {
@@ -975,15 +1166,22 @@
      "window": [
       0,
       275
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6CB0",
      "symbol": "_?ini@?1??Unknown_6EA550@@YAPAVINIClass@@XZ@4V2@A",
      "key": 275,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 17,
+   "client_size": [
+    21,
+    27
    ]
   },
   {
@@ -995,14 +1193,16 @@
      "symbol": "_?ini@?1??Unknown_6F51D0@@YAPAVRenderObjClass@@HPAVClientClass@@MABVVector3@@@Z@4VINIClass@@A",
      "key": 126,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6CF0",
      "symbol": "_?ini@?4??Update_Radius@ClientObjectClass@@UAEXXZ@4VINIClass@@A",
      "key": 504,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6D00",
@@ -1019,15 +1219,22 @@
      "window": [
       750,
       932
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6D02",
      "symbol": "_?$S202@?1??Unknown_6F51D0@@YAPAVRenderObjClass@@HPAVClientClass@@MABVVector3@@@Z@4EA",
      "key": 932,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 42,
+   "client_size": [
+    35,
+    40
    ]
   },
   {
@@ -1042,14 +1249,16 @@
      "window": [
       0,
       8
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6D70",
      "symbol": "_?friendly@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
      "key": 8,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6DD0",
@@ -1059,7 +1268,8 @@
      "window": [
       8,
       102
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6E30",
@@ -1069,14 +1279,16 @@
      "window": [
       8,
       102
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6E90",
      "symbol": "_?adore@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
      "key": 102,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6EF0",
@@ -1086,7 +1298,8 @@
      "window": [
       102,
       488
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6EF1",
@@ -1096,21 +1309,24 @@
      "window": [
       102,
       488
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE6EF8",
      "symbol": "_?pvp_attackable@?4??Unknown_70BF90@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
      "key": 488,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6F58",
      "symbol": "_?group@?4??Unknown_70BC30@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
      "key": 639,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE6FB8",
@@ -1120,7 +1336,8 @@
      "window": [
       639,
       750
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE7018",
@@ -1130,7 +1347,8 @@
      "window": [
       639,
       750
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE7078",
@@ -1147,14 +1365,16 @@
      "window": [
       750,
       821
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE70E0",
      "symbol": "_?$S114@?3??Unknown_70C2A0@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
      "key": 821,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE70E8",
@@ -1174,7 +1394,8 @@
      "window": [
       821,
       1023
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE7101",
@@ -1184,7 +1405,8 @@
      "window": [
       821,
       1023
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE7102",
@@ -1194,7 +1416,8 @@
      "window": [
       821,
       1023
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE7103",
@@ -1204,8 +1427,14 @@
      "window": [
       821,
       1023
-     ]
+     ],
+     "function_proven": false
     }
+   ],
+   "size": 1024,
+   "client_size": [
+    1011,
+    1014
    ]
   },
   {
@@ -1217,14 +1446,20 @@
      "symbol": "__Empty",
      "key": 257,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      20
+     ]
     },
     {
      "client": "0xBE7B90",
-     "symbol": "_$S34",
-     "key": 965,
+     "symbol": "_$S99",
+     "key": 994,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      20
+     ]
     },
     {
      "client": "0xBE7B98",
@@ -1232,33 +1467,30 @@
      "key": 185,
      "tail": false,
      "window": [
-      965,
-      965
+      0,
+      20
      ]
     },
     {
      "client": "0xBE7BB0",
-     "symbol": "_$S40",
-     "key": 965,
+     "symbol": "_$S105",
+     "key": 20,
      "tail": false,
      "window": null
     },
     {
      "client": "0xBE7BB1",
-     "symbol": "_$S61",
-     "key": 974,
+     "symbol": "_$S126",
+     "key": 29,
      "tail": false,
      "window": null
     },
     {
      "client": "0xBE7BB8",
-     "symbol": "?_DefaultPSW@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A",
-     "key": 543,
+     "symbol": "?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 211,
      "tail": false,
-     "window": [
-      974,
-      1023
-     ]
+     "window": null
     },
     {
      "client": "0xBE7BC8",
@@ -1266,8 +1498,8 @@
      "key": 889,
      "tail": false,
      "window": [
-      974,
-      1023
+      211,
+      422
      ]
     },
     {
@@ -1275,19 +1507,16 @@
      "symbol": "?_Instances@ControlKeysRegistry@@2V?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@A",
      "key": 422,
      "tail": false,
-     "window": [
-      974,
-      1023
-     ]
+     "window": null
     },
     {
      "client": "0xBE7BF8",
-     "symbol": "?DefaultUserKeys@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A",
-     "key": 769,
+     "symbol": "?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 71,
      "tail": false,
      "window": [
-      974,
-      1023
+      422,
+      629
      ]
     },
     {
@@ -1295,20 +1524,15 @@
      "symbol": "_?signal_map@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4V3@A",
      "key": 629,
      "tail": false,
-     "window": [
-      974,
-      1023
-     ]
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE7C30",
-     "symbol": "?_DefaultSIM@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A",
-     "key": 13,
+     "symbol": "?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 762,
      "tail": false,
-     "window": [
-      974,
-      1023
-     ]
+     "window": null
     },
     {
      "client": "0xBE7C40",
@@ -1316,9 +1540,10 @@
      "key": 602,
      "tail": false,
      "window": [
-      974,
+      762,
       1023
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE7C44",
@@ -1327,6 +1552,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 200,
+   "client_size": [
+    198,
+    200
    ]
   },
   {
@@ -1338,14 +1568,18 @@
      "symbol": "_Unknown_BE7D80",
      "key": 127,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      501
+     ]
     },
     {
      "client": "0xBE7D90",
      "symbol": "_?$S357@?7??Unknown_7436A0@SpaceClientClass@@QAE_NUKernelEventClass@@@Z@4EA",
      "key": 501,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE7D94",
@@ -1369,21 +1603,28 @@
      "symbol": "_?module@?7??Unknown_7436A0@SpaceClientClass@@QAE_NUKernelEventClass@@@Z@4V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
      "key": 1013,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE81A8",
      "symbol": "__PermStringInit",
      "key": 750,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      1013,
+      1023
+     ]
     },
     {
      "client": "0xBE81B0",
      "symbol": "_Unknown_BE81B0",
      "key": 816,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      1013,
+      1023
+     ]
     },
     {
      "client": "0xBE81C0",
@@ -1392,68 +1633,11 @@
      "tail": true,
      "window": null
     }
-   ]
-  },
-  {
-   "name": "htmlview",
-   "lib": "app",
-   "variables": [
-    {
-     "client": "0xBE82F0",
-     "symbol": "_?href@?1??Click@HTMLViewer@@QAEPADHHH@Z@4PADA",
-     "key": 485,
-     "tail": false,
-     "window": null
-    },
-    {
-     "client": "0xBE83F0",
-     "symbol": "_TableDepth",
-     "key": 699,
-     "tail": false,
-     "window": null
-    },
-    {
-     "client": "0xBE83F4",
-     "symbol": "_RowDepth",
-     "key": 927,
-     "tail": false,
-     "window": null
-    },
-    {
-     "client": "0xBE83F8",
-     "symbol": "_CellDepth",
-     "key": 973,
-     "tail": false,
-     "window": null
-    },
-    {
-     "client": "0xC4153C",
-     "symbol": "_Alpha16",
-     "key": 303,
-     "tail": true,
-     "window": null
-    },
-    {
-     "client": "0xC4154C",
-     "symbol": "_InvAlpha16",
-     "key": 917,
-     "tail": true,
-     "window": null
-    },
-    {
-     "client": "0xC41550",
-     "symbol": "_Alpha32",
-     "key": 299,
-     "tail": true,
-     "window": null
-    },
-    {
-     "client": "0xC41554",
-     "symbol": "_InvAlpha32",
-     "key": 921,
-     "tail": true,
-     "window": null
-    }
+   ],
+   "size": 1084,
+   "client_size": [
+    1095,
+    1097
    ]
   },
   {
@@ -1468,15 +1652,22 @@
      "window": [
       0,
       176
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8680",
      "symbol": "_?$S86@?BP@??Unknown_792750@DockCameraControllerClass@@QAEXXZ@4EA",
      "key": 176,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 24,
+   "client_size": [
+    15,
+    20
    ]
   },
   {
@@ -1491,29 +1682,38 @@
      "window": [
       0,
       133
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8704",
      "symbol": "_?none@?6??Find_Gate_To@GalaxyMapRenderSectorClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@ABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z@4V3@A",
      "key": 133,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE8708",
      "symbol": "_?sphere@?1??Unknown_7AAB60@GalaxyMapRenderSystemClass@@QAEABVSphereClass@@PAVGalaxyMapClient@@@Z@4V3@A",
      "key": 183,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE8718",
      "symbol": "_?$S222@?1??Unknown_7AAB60@GalaxyMapRenderSystemClass@@QAEABVSphereClass@@PAVGalaxyMapClient@@@Z@4EA",
      "key": 536,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 26,
+   "client_size": [
+    25,
+    27
    ]
   },
   {
@@ -1537,6 +1737,11 @@
      "tail": false,
      "window": null
     }
+   ],
+   "size": 21,
+   "client_size": [
+    28,
+    30
    ]
   },
   {
@@ -1551,15 +1756,22 @@
      "window": [
       0,
       397
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8764",
      "symbol": "_?$S113@?4??Get_Color@RadarIconDataClass@@QAEABVVector3@@XZ@4EA",
      "key": 397,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 20,
+   "client_size": [
+    11,
+    14
    ]
   },
   {
@@ -1571,36 +1783,50 @@
      "symbol": "_TargetCoordsColor",
      "key": 862,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      141
+     ]
     },
     {
      "client": "0xBE87A0",
      "symbol": "_CoordsColor",
      "key": 649,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      141
+     ]
     },
     {
      "client": "0xBE87B0",
      "symbol": "_PointerCoordsColor",
      "key": 141,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBE87BC",
      "symbol": "__PermStringInit",
      "key": 750,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBE87C0",
      "symbol": "_HoverCoordsColor",
      "key": 64,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      750,
+      1023
+     ]
     }
+   ],
+   "size": 60,
+   "client_size": [
+    58,
+    60
    ]
   },
   {
@@ -1615,7 +1841,8 @@
      "window": [
       0,
       109
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8900",
@@ -1635,7 +1862,8 @@
      "window": [
       0,
       109
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8A08",
@@ -1652,14 +1880,16 @@
      "symbol": "_?$S88@?1??Unknown_7CA2D0@@YAPAVSettingsStoreClass@@XZ@4EA",
      "key": 109,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE8A45",
      "symbol": "_?$S90@?1??Get_Dispatch_Text@SettingsStoreClass@@QAEPBDXZ@4EA",
      "key": 828,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
    ]
   },
@@ -1698,6 +1928,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 52,
+   "client_size": [
+    48,
+    50
    ]
   },
   {
@@ -1709,49 +1944,61 @@
      "symbol": "_UnknownBE8B40",
      "key": 688,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      323
+     ]
     },
     {
      "client": "0xBE8B50",
      "symbol": "_Green",
      "key": 464,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      323
+     ]
     },
     {
      "client": "0xBE8B60",
      "symbol": "_Opacity",
      "key": 323,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBE8B70",
      "symbol": "_Blue",
      "key": 635,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBE8B80",
      "symbol": "_Red",
      "key": 839,
-     "tail": true,
+     "tail": false,
      "window": null
     },
     {
      "client": "0xBE8B90",
      "symbol": "_Letterbox",
      "key": 610,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      839,
+      1023
+     ]
     },
     {
      "client": "0xBE8BA0",
      "symbol": "_UnknownBE8BA0",
      "key": 381,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      839,
+      1023
+     ]
     },
     {
      "client": "0xBE8BAC",
@@ -1760,6 +2007,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 112,
+   "client_size": [
+    108,
+    114
    ]
   },
   {
@@ -1771,71 +2023,106 @@
      "symbol": "_Unknown_BE8BC8",
      "key": 213,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8BF0",
      "symbol": "_Unknown_BE8BF0",
      "key": 217,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8C18",
      "symbol": "_Unknown_BE8C18",
      "key": 28,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8C28",
      "symbol": "_Unknown_BE8C28",
      "key": 0,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8C38",
      "symbol": "_Unknown_BE8C38",
      "key": 4,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8C60",
      "symbol": "_Unknown_BE8C60",
      "key": 8,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8C70",
      "symbol": "_Unknown_BE8C70",
      "key": 12,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8C98",
      "symbol": "_Unknown_BE8C98",
      "key": 60,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8CA8",
      "symbol": "_Unknown_BE8CA8",
      "key": 221,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     },
     {
      "client": "0xBE8CD0",
      "symbol": "_Unknown_BE8CD0",
      "key": 193,
-     "tail": true,
-     "window": null
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
     }
+   ],
+   "size": 300,
+   "client_size": [
+    295,
+    300
    ]
   },
   {
@@ -1850,7 +2137,8 @@
      "window": [
       0,
       78
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8DA0",
@@ -1860,7 +2148,8 @@
      "window": [
       0,
       78
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8DA8",
@@ -1894,7 +2183,8 @@
      "symbol": "_?empty@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4U3@A",
      "key": 433,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBE8DF4",
@@ -1904,7 +2194,8 @@
      "window": [
       433,
       961
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBE8DF5",
@@ -1920,6 +2211,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 156,
+   "client_size": [
+    155,
+    160
    ]
   },
   {
@@ -1950,6 +2246,11 @@
      "tail": false,
      "window": null
     }
+   ],
+   "size": 41,
+   "client_size": [
+    48,
+    54
    ]
   },
   {
@@ -1958,10 +2259,14 @@
    "variables": [
     {
      "client": "0xBF336C",
-     "symbol": "_?$S19@?1??Get_System@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapSystemClass@@@@H@Z@4EA",
-     "key": 265,
+     "symbol": "_?$S19@?1??Get_System@GalaxyMapClass@@QAEABV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@H@Z@4EA",
+     "key": 748,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      209
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBF336D",
@@ -1969,58 +2274,73 @@
      "key": 744,
      "tail": false,
      "window": [
-      265,
-      429
-     ]
+      0,
+      209
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBF3370",
      "symbol": "_?null_data@?4??Get_Data@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapDataClass@@@@I@Z@4V3@A",
      "key": 429,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      209
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBF3374",
-     "symbol": "_?null_starbase@?1??Get_Starbase@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@H@Z@4V3@A",
-     "key": 696,
+     "symbol": "_?null_starbase@?1??Get_Starbase@GalaxyMapClass@@QAEABV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@H@Z@4V3@A",
+     "key": 251,
      "tail": false,
      "window": [
-      429,
-      466
-     ]
+      0,
+      209
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBF3378",
-     "symbol": "_?$S23@?1??Get_Starbase@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapStarbaseClass@@@@H@Z@4EA",
-     "key": 466,
+     "symbol": "_?$S23@?1??Get_Starbase@GalaxyMapClass@@QAEABV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@H@Z@4EA",
+     "key": 209,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBF337C",
-     "symbol": "_?null_system@?1??Get_System@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapSystemClass@@@@H@Z@4V3@A",
-     "key": 705,
+     "symbol": "_?null_system@?1??Get_System@GalaxyMapClass@@QAEABV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@H@Z@4V3@A",
+     "key": 590,
      "tail": false,
-     "window": null
+     "window": [
+      209,
+      371
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBF3380",
-     "symbol": "_?null_sector@?1??Get_Sector@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapSectorClass@@@@H@Z@4V3@A",
-     "key": 1,
+     "symbol": "_?null_sector@?1??Get_Sector@GalaxyMapClass@@QAEABV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@H@Z@4V3@A",
+     "key": 371,
      "tail": false,
-     "window": [
-      705,
-      1023
-     ]
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xBF3384",
-     "symbol": "_?$S21@?1??Get_Sector@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapSectorClass@@@@H@Z@4EA",
-     "key": 1023,
+     "symbol": "_?$S21@?1??Get_Sector@GalaxyMapClass@@QAEABV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@H@Z@4EA",
+     "key": 377,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 26,
+   "client_size": [
+    25,
+    30
    ]
   },
   {
@@ -2177,6 +2497,11 @@
      "tail": true,
      "window": null
     }
+   ],
+   "size": 118,
+   "client_size": [
+    121,
+    127
    ]
   },
   {
@@ -2191,15 +2516,22 @@
      "window": [
       0,
       339
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xBF4144",
      "symbol": "_?$S15@?4??Get@SubPartsPacket@@QAEABUSubPartStruct@@I@Z@4EA",
      "key": 339,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
+   ],
+   "size": 28,
+   "client_size": [
+    21,
+    27
    ]
   },
   {
@@ -2211,13 +2543,16 @@
      "symbol": "_DefaultHSVShift",
      "key": 887,
      "tail": false,
-     "window": null
+     "window": [
+      0,
+      161
+     ]
     },
     {
      "client": "0xBF4160",
      "symbol": "_DefaultTargetOffset",
      "key": 161,
-     "tail": true,
+     "tail": false,
      "window": null
     }
    ]
@@ -2241,14 +2576,16 @@
      "window": [
       36,
       361
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xC0BA88",
      "symbol": "_?uvs@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@VVector2@@@@A",
      "key": 361,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xC0BAA0",
@@ -2258,7 +2595,8 @@
      "window": [
       361,
       803
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xC0BAA8",
@@ -2275,7 +2613,8 @@
      "window": [
       803,
       1023
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xC0BAD8",
@@ -2295,7 +2634,8 @@
      "symbol": "_?offset_a@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
      "key": 261,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xC07664",
@@ -2305,21 +2645,24 @@
      "window": [
       261,
       519
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xC07668",
      "symbol": "_?offset_b@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
      "key": 519,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xC07678",
      "symbol": "_?offset_c@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
      "key": 672,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     },
     {
      "client": "0xC07688",
@@ -2329,14 +2672,16 @@
      "window": [
       672,
       919
-     ]
+     ],
+     "function_proven": false
     },
     {
      "client": "0xC076C8",
      "symbol": "_?$S203@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4EA",
      "key": 919,
      "tail": false,
-     "window": null
+     "window": null,
+     "function_proven": false
     }
    ]
   }

@@ -11,6 +11,7 @@
 #include "..\input\inpdsp.h"	// 0x42A1A0 / 0x42A410: a key event read from and written to an ini entry
 
 #include "..\input\inpkeys.h"	// 0x42B7E0, the key's text: it takes the kernel's event (its mangled name)
+#include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
 
 static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
 std::hash_map<unsigned int, ControlKeysManager> ControlKeysRegistry::_Instances;  // 0xBE7BE0: hash_map() 0x71D2F0 and its destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)  // NAME 5 assert
@@ -20,7 +21,6 @@ std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::_DefaultSIM
 std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::DefaultUserKeys;
 std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > ControlKeysManager::_KeyDefinitions;
 std::hash_map<std::string, KeyIdStruct> ControlKeysRegistry::_KeyIds;	// NAME 3 agree qwen+sonnet
-#include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
 
 
 

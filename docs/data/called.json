@@ -4019,6 +4019,12 @@
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
 "0xC404D8"
 ],
+"data:?dst_alpha@?1??Blend_Pixel_16@@YAXPAGII@Z@4IA": [
+"0xC4154C"
+],
+"data:?dst_alpha@?1??Blend_Pixel_32@@YAXPAIII@Z@4IA": [
+"0xC41554"
+],
 "data:?fontDatabase@@3PAVFontDatabaseClass@@A": [
 "0xBE67B8"
 ],
@@ -4069,6 +4075,12 @@
 ],
 "data:?scale@?1??Edge_Horizon_Scale@@YAMXZ@4MB": [
 "0xAE9ACC"
+],
+"data:?src_alpha@?1??Blend_Pixel_16@@YAXPAGII@Z@4IA": [
+"0xC4153C"
+],
+"data:?src_alpha@?1??Blend_Pixel_32@@YAXPAIII@Z@4IA": [
+"0xC41550"
 ],
 "data:?zero@?1??Get@DurationAccessorClass@@UBEABIXZ@4VDurationClass@@A": [
 "0xC416E8"

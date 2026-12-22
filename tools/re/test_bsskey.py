@@ -46,6 +46,42 @@ class Fit(unittest.TestCase):
         n, keep = bsskey.fit(syms, [bsskey.symbol_key(s) for s in syms])
         self.assertEqual((n, keep), (2, [0, 1]))
 
+    def test_guard_fits(self):
+        # a guard between two plain statics: every shift named must land in the window, and 0 stands for "right already"
+        lo, hi = '_?a@?1??fn@@YAHH@Z@4HA', '_?b@?1??fn@@YAHH@Z@4HA'
+        lo, hi = sorted((lo, hi), key=bsskey.symbol_key)
+        guard = '_?$S13@?1??fn@@YAHH@Z@4EA'
+        (row,), uniform = bsskey.guard_fits([lo, guard, hi], 40)
+        self.assertEqual(row[:2], (1, (bsskey.symbol_key(lo), bsskey.symbol_key(hi))))
+        self.assertEqual(row[2], uniform)
+        for d in range(-12, 41):
+            inside = row[1][0] <= bsskey.symbol_key(f'_?$S{13 + d}@?1??fn@@YAHH@Z@4EA') <= row[1][1]
+            self.assertEqual(d in row[2], inside)
+        self.assertIsNone(bsskey.shifted(guard, -13))
+
+    def test_dynamic_is_never_tail(self):
+        syms = ['_B', '_A']         # keys 66, 65: out of order unless _A is the tail
+        keys = [bsskey.symbol_key(s) for s in syms]
+        self.assertEqual(bsskey.fit(syms, keys)[0], 1)
+        self.assertEqual(bsskey.fit(syms, keys, {'_A'})[0], 2)
+
+    def test_placeholder_bounds_nothing(self):
+        syms = ['_A', '_Unknown_BE8C28', '_B']
+        n, keep = bsskey.fit(syms, [65, 0, 66], set(syms))
+        self.assertEqual((n, keep), (3, [0, 2]))
+        self.assertEqual(bsskey.windows([65, 0, 66], keep), {1: (65, 66)})
+
+    def test_sizes_that_fit(self):
+        # 512 bytes get a slot of 616; four sizes share a slot, and an alignment of 8 widens that
+        lo, hi = bsskey.sizes_that_fit(0x1000, 0x1000 + 616, 4)
+        self.assertTrue(lo <= 512 <= hi and hi - lo <= 4, (lo, hi))
+        self.assertIsNone(bsskey.sizes_that_fit(0x1000, 0x1002, 4))
+
+    def test_owner_function(self):
+        self.assertEqual(bsskey.owner_function('_?$S13@?1??fn@@YAHH@Z@4EA'), '?fn@@YAHH@Z')
+        self.assertEqual(bsskey.owner_function('_?x@?BP@??fn@C@@QAEXXZ@4HA'), '?fn@C@@QAEXXZ')
+        self.assertIsNone(bsskey.owner_function('_$S13'))
+
 
 if __name__ == '__main__':
     unittest.main()
