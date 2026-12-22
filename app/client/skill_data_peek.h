@@ -147,6 +147,8 @@ protected:
 	unsigned int Count;			// +0x3C List's children  // NAME 2: describes what it does
 	int Fields[7];					// +0x40 each field's position in a skill, -1 if it has none  // NAME 2: describes what it does
 	mutable int Status;						// +0x5C 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does
+
+	static const char *SkillFieldNames[7];	// 0xB913DC  // NAME 2: describes what it does; provisional as a member: the client numbers one static member more before Availability's guard than a file static gives
 };
 
 #endif //__SKILL_DATA_PEEK_H
