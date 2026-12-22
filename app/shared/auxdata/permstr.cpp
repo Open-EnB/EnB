@@ -21,7 +21,7 @@ public:
 
 static PermStringEntryClass **s_Table;		// 0xBE3B30 (the asserts' name)  // NAME 5 assert
 static int s_Table_Size;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
-static int s_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; the .bss order wants key 680..750 after s_Table_Size, before the header's byte (750): of 64 names tried only s_Count (748) fits; was s_Init_Count (57)
+static int s_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 2 builder; was s_Init_Count: the .bss order wants key 680..750 (after s_Table_Size, before the header's byte 750); of 64 names tried only s_Count (748) fits
 
 
 
