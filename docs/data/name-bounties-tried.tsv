@@ -41,3 +41,4 @@ InputRecordStruct	InputActionRecord	FOUND 8/13	coordinator	2026-12-22
 ColorizationRegionStruct	RegionMaterialDefStruct	FOUND 7/11	coordinator	2026-12-22
 ProjectorReceiverCullClass	CullableProjectionTargetClass	FOUND 8/11	coordinator	2026-12-22
 FrameInterfaceClass	FrameTimerInt	FOUND 7/9	coordinator	2026-12-22
+Unknown815320Struct	1-3 words of 50 (Skill, Ability, Name, Info, ..), alone and nested in 16 owners	miss (2.6M)	coordinator	2026-12-22
