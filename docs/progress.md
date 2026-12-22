@@ -20,14 +20,16 @@ Newest first within each section. Dates are when the entry was written.
   functions misplaced (nulls 3,935 and 22,209). C1XX's parse order: 600 of 600 synthetic programs, not proven on whole units.
 - **Names:** two- and three-word searches over the bounties (planted controls found) and the galaxy map's nesting: 15 classes
   renamed beside it (ClientLegoInterface, RelationshipColorData, FontAudioInstance, ...), 198 slots from the galaxy map alone; FrameTimerInt is
-  proven and waits on the board.
+  proven and waits on the board. Confirmed thunk slots 10,110 -> 10,434.
   SkillDataPeekClass's accessors carry the client's field strings, all const (5 of 5 slots).
 - **Refuted:** a static member more in SpaceClientClass; one missing include edge, or one header short of members, as a common cause
   (scores at or below their nulls, twice); DurationTemplateClass (3 of 4 sibling slots miss; DurationClass itself still unknown after 6.6e8 forms).
 - **Calls:** CItemTemplateClass kept though item_template leaves its order (1,964 bytes; 9 of 18 slots prove the name). avatar_desc's
   member-template constructor not landed (two forms fit, wt/e1 4eb943331). No include without evidence of the header: a trial of four
   likely ones moved code and data elsewhere (65.8 % equal).
-- **Behaviour audit** (D328): nothing new since 2026-12-16 at 15c87d3e8. Harness check at 8aa815042: clienttest 106 of 106, udpreplay clean, handshake 54 of 54. Not run: the client, the test bed.
+- **Behaviour audit** (D328): nothing new since 2026-12-16 at 15c87d3e8. Harness check at 8aa815042: clienttest 106 of 106, udpreplay clean, handshake 54 of 54. 
+  One client run of that image (replay: login, character select, world, navigation map, options, chat; 181 s) ended clean, no log error that
+  the run of 2026-12-15 lacks; not compared with retail frame by frame. Not run: the test bed.
 - **Stage 1:** the updated stand-ins are on the local branch stage1/2026-12-22 (worktree S1, not pushed). Once #818 is on master: merge
   master into it and push it as build/2004-02-05. Until then the strict link needs `ENB_STAGE1_REF=stage1/2026-12-22`.
 
@@ -279,7 +281,7 @@ Open work only. Figures come from the tools named; re-run them, do not copy them
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
 **The finish line** (D330; exact image of run/2026-12-22, `imagediff.py --exact`): 7,995,993 of 8,053,720 bytes equal outside
-the thunk table, 99.28 %. Beside it (D331): 10,308 of 19,983 thunk slots confirmed. How the rest splits (operands, displaced code,
+the thunk table, 99.28 %. Beside it (D331): 10,434 of 19,983 thunk slots confirmed. How the rest splits (operands, displaced code,
 fill) was last measured on 2026-12-21: run `imageresidue.py` before choosing.
 
 1. **`.bss` order** ([data/bss-order.md](data/bss-order.md)). It is also behaviour: #703. `bsskey.py steps` lists what still
@@ -299,7 +301,7 @@ fill) was last measured on 2026-12-21: run `imageresidue.py` before choosing.
    `...Interface` / `...DynamicWindow` / `C...` forms, nesting, unsigned keys, const getters, a field's own string as its accessor's name.
    DurationClass (61 slots) resists: test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0), whose names are otherwise known.
 5. **Budget devices** ([data/budget-devices.md](data/budget-devices.md), 168 rows): the contributors' main line.
-6. **Checks owed:** the test bed's default set and one client run on the exact image after run 2026-12-22; pad-held.json re-measured
+6. **Checks owed:** the test bed's default set on the exact image after run 2026-12-22; pad-held.json re-measured
    once the headers settle.
 7. **Stage 1:** once #818 is on master, merge master into stage1/2026-12-22 and push it as build/2004-02-05.
 8. **Tools:** the image comparison in `vc6-verify` (D332): report only at first, then a gate for maintainers' runs.
