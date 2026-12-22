@@ -83,10 +83,10 @@ public:
 	template<class T>
 	bool Has(const KEY &key, const DataBinderType<T> &type) const  // NAME 2: what it does
 	{
+		std::hash_map<KEY, T *, pointer_hash>::const_iterator last;  // NAME 2 builder: end iterator converted separately at 0x79E3DE
 		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);  // NAME 2 builder
 		if (value_map == 0) return(false);
 		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);  // NAME 2 builder
-		std::hash_map<KEY, T *, pointer_hash>::const_iterator last;  // NAME 2 builder: end iterator converted separately at 0x79E3DE
 		last = value_map->end();
 		return(it != last);
 	}

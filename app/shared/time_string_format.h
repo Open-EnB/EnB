@@ -41,10 +41,10 @@ private:
 };
 
 std::string Time_String(const MillisecondsClass &time, const MillisecondsClass &largest, const MillisecondsClass &smallest, const MillisecondsClass &minimum);  // NAME 2: what it does
-std::string Time_String(const DaysClass &time);
-std::string Time_String(const HoursClass &time);
-std::string Time_String(const MinutesClass &time);
-std::string Time_String(const SecondsClass &time);
+std::string Simple_Time_To_Text(const DaysClass &time);  // NAME 2 builder [time 2]; was Time_String: order-fit (D319); about 280,000 pairs with the static's name tried
+std::string Simple_Time_To_Text(const HoursClass &time);  // NAME 2 builder [time 2]; was Time_String: order-fit (D319); about 280,000 pairs with the static's name tried
+std::string Simple_Time_To_Text(const MinutesClass &time);  // NAME 2 builder [time 2]; was Time_String: order-fit (D319); about 280,000 pairs with the static's name tried
+std::string Simple_Time_To_Text(const SecondsClass &time);  // NAME 2 builder [time 2]; was Time_String: order-fit (D319); about 280,000 pairs with the static's name tried
 std::string Time_String(const MillisecondsClass &time);
 
 #endif //__TIME_STRING_FORMAT_H

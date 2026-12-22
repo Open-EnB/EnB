@@ -28,7 +28,7 @@ public:
 	SignalHashMap Map;													// +0x10 (0x18 bytes), by the address of the event's type_info  // NAME 1: what it holds
 };
 
-SignalList &Unknown_4F7F60();	// NAME 1 neutral: 0x4F7F60, the one SignalList (its function-local static 0xBE57F0); unknown_4f7ef0.cpp
+SignalList &Get_Signal_List_Instance();	// NAME 2 builder; was Unknown_4F7F60: order-fit (D319); 0x4F7F60, the one SignalList (its function-local static 0xBE57F0); unknown_4f7ef0.cpp
 
 
 // The callbacks by the sender: the signal map the events are emitted on (0x28 bytes: GClass's +0x10..+0x38; the
@@ -83,6 +83,6 @@ public:
 	SignalHashMap Map;													// +0x10 (0x18 bytes: GClass's +0x20..+0x38), by the sender  // NAME 1: what it holds
 };
 
-SignalMap &Unknown_4F7EF0();	// NAME 1 neutral: 0x4F7EF0, the one SignalMap (its function-local static 0xBE57C0); unknown_4f7ef0.cpp
+SignalMap &Get_Signal_Map_Instance();	// NAME 2 builder; was Unknown_4F7EF0: order-fit (D319); 0x4F7EF0, the one SignalMap (its function-local static 0xBE57C0); unknown_4f7ef0.cpp
 
 #endif

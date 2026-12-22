@@ -73,7 +73,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	Toggle = ToggleButtonDynamicWindow::Create(textures, icon_size, listener, 0);
 	Toggle->Set_Desired_Size(min_size);
 	Toggle->Set_State(option->Unknown_14() ? 1 : 0);
-	Unknown_4F7EF0().Add(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
+	Get_Signal_Map_Instance().Add(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
 	Add_Element(Toggle);
 	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("OPTION00_IEI00", option->Label, 0x12);
 	Add_Element(label);
@@ -88,7 +88,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 
 ItemOptionObject::~ItemOptionObject()
 {
-	Unknown_4F7EF0().disconnect(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
+	Get_Signal_Map_Instance().disconnect(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
 	if (Gadget != NULL) {
 		Listener->Unknown84_0C(Gadget);
 		GadgetClass::Destroy(Gadget);

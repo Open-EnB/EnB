@@ -68,33 +68,33 @@ const char *Get_Build_Type()	// NAME 5 thunk confirmed; was Unknown_445610: the 
 	return Build_Type;
 }
 
-static VersionStruct Client_Version(42);		// 0xBDBE78 (initialiser 0x445630)  // NAME 3 agree qwen+sonnet; was Unknown_BDBE78: neutral (D10)
-static VersionStruct Unknown_BDBE80;			// 0xBDBE80 (0x445660)  // NAME 1 [Unknown_BDBE80]: neutral (D10)
-static VersionStruct Unknown_BDBE88;			// 0xBDBE88 (0x445680)  // NAME 1 [Unknown_BDBE88]: neutral (D10)
-static VersionStruct Unknown_BDBE70;			// 0xBDBE70 (0x4456A0)  // NAME 1 [Unknown_BDBE70]: neutral (D10)
+static VersionClass Client_Version(42);		// 0xBDBE78 (initialiser 0x445630)  // NAME 3 agree qwen+sonnet; was Unknown_BDBE78: neutral (D10)
+static VersionClass Server_Version;			// 0xBDBE80 (0x445660)  // NAME 2 builder: Get_Server_Version's; its .bss key 284 lies in the client's window 266..320; was Unknown_BDBE80
+static VersionClass Unknown_BDBE88;		// 0xBDBE88 (0x445680)  // NAME 1 neutral: only its initialiser and an uncalled accessor touch it
+static VersionClass Unknown_BDBE70;		// 0xBDBE70 (0x4456A0)  // NAME 1 neutral: only its initialiser and an uncalled accessor touch it
 
 // 0x4456C0
-VersionStruct *Unknown_4456C0()
+const VersionClass &Get_Client_Version()  // NAME 5 thunk confirmed
 {
-	return &Client_Version;
+	return Client_Version;
 }
 
 // 0x4456E0
-VersionStruct *Unknown_4456E0()
+const VersionClass &Get_Server_Version()	// NAME 5 thunk confirmed; was Unknown_4456E0: the header's
 {
-	return &Unknown_BDBE80;
+	return Server_Version;
 }
 
 // 0x445700
-VersionStruct *Unknown_445700()
+const VersionClass &Unknown_445700()	// NAME 1 neutral: no caller; about 280,000 names of the form Get_<X>_<Y>_Version miss its thunk slot
 {
-	return &Unknown_BDBE88;
+	return Unknown_BDBE88;
 }
 
 // 0x445720
-VersionStruct *Unknown_445720()
+const VersionClass &Unknown_445720()	// NAME 1 neutral: no caller; as Unknown_445700
 {
-	return &Unknown_BDBE70;
+	return Unknown_BDBE70;
 }
 
 

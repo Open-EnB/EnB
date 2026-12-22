@@ -281,7 +281,7 @@ void ScannerInterface::Create_Mesh()
 ScannerInterface::~ScannerInterface()
 {
 	if (Object != NULL) {
-		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+		Get_Signal_Map_Instance().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 	}
 	REF_PTR_RELEASE(Verb);
 	delete InterruptInfo;
@@ -505,12 +505,12 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 	if (object != old) {
 		Partial_Deactivate();
 		if (old != NULL) {
-			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+			Get_Signal_Map_Instance().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 			InterruptInfo->Unknown_60FEE0();
 		}
 		MFDInterface::Unknown_88(object);
 		if (object != NULL) {
-			Unknown_4F7EF0().Add(object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+			Get_Signal_Map_Instance().Add(object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 		}
 		Unknown_60EFE0(object);
 		Verb->Set_Client_Object(Object);

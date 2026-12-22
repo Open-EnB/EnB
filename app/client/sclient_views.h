@@ -547,7 +547,7 @@ public:
 	protected: void Render_Main_Scene(float znear, float zfar); public:		// 0x50D310 (renders the +0x10C scene)	// NAME 5 thunk probable [znear 2, zfar 2]; was Unknown_50D310
 	protected: void Render_Dazzles(float znear, float zfar); public:		// 0x50D430 (renders the dazzle layer)  // NAME 5 thunk probable [znear 2, zfar 2]: Set_Clip_Planes's
 	void Render_Overlays();								// 0x50D520 (the 2-D overlays, 'PB=%d SB=%d LB=%d LOD=%d')	// NAME 3 agree qwen+sonnet; was Unknown_50D520
-	void Unknown_510440();								// 0x510440 (0x50D520 with the options' +0x05: the profile text)
+	void Draw_Profile_Results();						// 0x510440 (0x50D520 with the options' +0x05: the profile text)  // NAME 2 builder; was Unknown_510440: order-fit (D319); draws WWProfile's results, refreshed every 1/4 s; about 66,000 names' keys computed (1 in 39 fits), the thunk slot does not confirm it
 	void Profile_Child(int index);						// 0x5103F0 (the profile iterator into child index unless it is -1; no caller found)  // NAME 5 thunk probable [index 2] ; was Unknown_5103F0
 	void Profile_Enter_Parent();								// 0x510420 (the profile iterator to its parent; no caller found)	// NAME 3 agree qwen+sonnet; was Unknown_510420
 	WW3DErrorType Render_Initializing();				// 0x50DA00  // NAME 2: its profile label 'MainView::Render_Initializing'

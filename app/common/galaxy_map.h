@@ -23,7 +23,7 @@
 #include "..\shared\auxdata\linearbu.h"
 
 class LinearBuffer;
-class GalaxyMapDataClass;
+
 
 
 
@@ -115,7 +115,7 @@ enum GalaxyMapMessageType	// NAME 2 builder: what it holds
 class GalaxyMapClass	// NAME 2: holds AllData and the Systems / Sectors / Gates / Starbases of galaxy_map.cpp's asserts
 {
 public:
-	// The data objects, defined below (the thunk order: nested in the map)
+	class BaseData;		// NAME 5 thunk confirmed; was GalaxyMapDataClass
 	class SystemData;	// NAME 5 thunk confirmed; was GalaxyMapSystemClass
 	class SectorData;	// NAME 5 thunk confirmed; was GalaxyMapSectorClass
 	class GateData;		// NAME 5 thunk confirmed; was GalaxyMapGateClass
@@ -133,30 +133,30 @@ public:
 	void Add_Gate(const RefCountPtr<GateData> &gate);						// 0x8373F0  // NAME 3 agree qwen+sonnet [gate 2]: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()'
 	void Add_Starbase(const RefCountPtr<StarbaseData> &starbase);			// 0x837650  // NAME 3 agree qwen+sonnet [starbase 2]: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()'
 	void Remove_Data(unsigned int id);											// 0x836B70 (galaxy_map_client.cpp's 0x7A5260)  // NAME 2 builder [id 2]: FAIL_IF 'id >= AllData.size()', then the four maps' erase
-	void Add_Data(const RefCountPtr<GalaxyMapDataClass> &data);						// 0x836960  // NAME 2 builder [data 2]: Add_System's first call, before Systems[]
+private:	void Add_Data(const RefCountPtr<BaseData> &data);						// 0x836960  // NAME 5 thunk confirmed [data 2]: private by its slot; Add_System's first call, before Systems[]
 
-	const RefCountPtr<GalaxyMapDataClass> &Get_Data(unsigned int id);				// 0x8378B0 (galaxy_map_client.cpp's 0x7A4C50)  // NAME 2 builder [id 2]: returns AllData[id]
-	const RefCountPtr<SystemData> &Get_System(int hash_id);				// 0x837970  // NAME 2 builder [hash_id 2]: Systems.find
-	const RefCountPtr<SectorData> &Get_Sector(int hash_id);				// 0x837A50  // NAME 3 agree qwen+sonnet [hash_id 2]: Sectors.find
-	const RefCountPtr<StarbaseData> &Get_Starbase(int hash_id);			// 0x837B30  // NAME 3 agree qwen+sonnet [hash_id 2]: Starbases.find
+public:	const RefCountPtr<BaseData> &Get_Data(unsigned int id) const;				// 0x8378B0 (galaxy_map_client.cpp's 0x7A4C50)  // NAME 5 thunk confirmed [id 2]: const by its slot; returns AllData[id]
+	const RefCountPtr<SystemData> &Get_System(unsigned int hash_id) const;				// 0x837970  // NAME 5 thunk confirmed [hash_id 2]: unsigned and const by the three slots; Systems.find
+	const RefCountPtr<SectorData> &Get_Sector(unsigned int hash_id) const;				// 0x837A50  // NAME 5 thunk confirmed [hash_id 2]: unsigned and const by the three slots; Sectors.find
+	const RefCountPtr<StarbaseData> &Get_Starbase(unsigned int hash_id) const;			// 0x837B30  // NAME 5 thunk confirmed [hash_id 2]: unsigned and const by the three slots; Starbases.find
 
-	std::vector<RefCountPtr<GalaxyMapDataClass> > AllData;							// +0x04  // NAME 5 assert: galaxy_map.cpp l.106
-	std::hash_map<int, RefCountPtr<SystemData> > Systems;					// +0x14  // NAME 2 builder: the asserts'
-	std::hash_map<int, RefCountPtr<SectorData> > Sectors;					// +0x2C  // NAME 2 builder: the asserts'
-	std::hash_map<int, RefCountPtr<GateData> > Gates;						// +0x44  // NAME 2 builder: the asserts'
-	std::hash_map<int, RefCountPtr<StarbaseData> > Starbases;				// +0x5C  // NAME 2 builder: the asserts'
+	std::vector<RefCountPtr<BaseData> > AllData;							// +0x04  // NAME 5 assert: galaxy_map.cpp l.106
+	std::hash_map<unsigned int, RefCountPtr<SystemData> > Systems;					// +0x14  // NAME 2 builder: the asserts'
+	std::hash_map<unsigned int, RefCountPtr<SectorData> > Sectors;					// +0x2C  // NAME 2 builder: the asserts'
+	std::hash_map<unsigned int, RefCountPtr<GateData> > Gates;						// +0x44  // NAME 2 builder: the asserts'
+	std::hash_map<unsigned int, RefCountPtr<StarbaseData> > Starbases;				// +0x5C  // NAME 2 builder: the asserts'
 	int MaxDataObjects;																// +0x74  // NAME 5 assert: galaxy_map.cpp l.98
 };
 
 
 // The base of the map's data objects (vtable 0xB08B74; destructor 0x837D50, deleting 0x837E70)
-class GalaxyMapDataClass : public RefCountClass	// NAME 2: the map's 'AllData' (galaxy_map.h's asserts) holds them
+class GalaxyMapClass::BaseData : public RefCountClass	// NAME 5 thunk confirmed; was GalaxyMapDataClass: 11 slots at once out of 152,000 names tried; the map's 'AllData' holds them
 {
 public:
 	enum { NOT_IN_GALAXY_MAP = -1 };	// NAME 2 builder: the asserts' 'GalaxyMapID != NOT_IN_GALAXY_MAP'
 
-	GalaxyMapDataClass() : GalaxyMapID(NOT_IN_GALAXY_MAP) {}	// (inline: 0x837C70)
-	virtual ~GalaxyMapDataClass()
+	BaseData() : GalaxyMapID(NOT_IN_GALAXY_MAP) {}	// (inline: 0x837C70)  // NAME 5 thunk confirmed
+	virtual ~BaseData()  // NAME 5 thunk confirmed
 	{
 		G_ASSERT(!Is_In_Galaxy_Map());
 	}
@@ -167,7 +167,7 @@ public:
 	virtual GalaxyMapClass::SectorData *As_Sector() { return(NULL); }				// +0x18 0x837E10  // NAME 2: Remove_Data 0x836B70 calls the sector's Get_Hash_ID through it (Sectors)
 	virtual GalaxyMapClass::GateData *As_Gate() { return(NULL); }					// +0x1C 0x837E30  // NAME 2: Remove_Data's Gates branch
 	virtual GalaxyMapClass::StarbaseData *As_Starbase() { return(NULL); }			// +0x20 0x837E50  // NAME 2: Remove_Data's Starbases branch
-	virtual int Get_Hash_ID() = 0;												// +0x24 _purecall  // NAME 2 builder: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())'
+	virtual unsigned int Get_Hash_ID() const = 0;												// +0x24 _purecall  // NAME 5 assert: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())'; unsigned and const by the thunk order (0x838CD0, 0x838A20)
 
 	bool Is_In_Galaxy_Map() { return(GalaxyMapID != NOT_IN_GALAXY_MAP); }	// NAME 2 builder: the destructor's G_ASSERT
 
@@ -186,7 +186,7 @@ public:
 };
 
 // A system (vtable 0xB08B44, 0x40 bytes; destructor 0x837F80, deleting 0x837F50)
-class GalaxyMapClass::SystemData : public GalaxyMapDataClass	// NAME 5 thunk confirmed; was GalaxyMapSystemClass: 0x7A4FC0 hands it to the map's Add_System 0x836F30 (FAIL_IF '!system')
+class GalaxyMapClass::SystemData : public GalaxyMapClass::BaseData	// NAME 5 thunk confirmed; was GalaxyMapSystemClass: 0x7A4FC0 hands it to the map's Add_System 0x836F30 (FAIL_IF '!system')
 {
 public:
 	// Where the system's name stands beside its quad: GalaxyMapSystemRObj's two switches (0x7B2B30 justifies, 0x7B3770 offsets)
@@ -197,13 +197,13 @@ public:
 		NAME_BELOW				// at min Y, centred (the constructor's)  // NAME 2 builder: as NAME_LEFT
 	};
 
-	SystemData();	// 0x837F00  // NAME 2: galaxy_map
-	virtual ~SystemData();	// 0x837F80  // NAME 2: galaxy_map
-	virtual int Get_Type();										// +0x08 0x837EC0  // NAME 1: the base's
+private:	SystemData();	// 0x837F00  // NAME 2: galaxy_map
+	virtual ~SystemData();	// (private by its slot, as the constructor) 0x837F80  // NAME 2: galaxy_map
+public:	virtual int Get_Type();										// +0x08 0x837EC0  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x8381B0
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x838320
 	virtual GalaxyMapClass::SystemData *As_System();				// +0x14 0x837EE0  // NAME 2: what it returns
-	virtual int Get_Hash_ID();								// +0x24 0x837EA0  // NAME 2: what it returns
+	virtual unsigned int Get_Hash_ID() const;								// +0x24 0x837EA0  // NAME 2: what it returns
 	int Get_Name_Placement() { return(NamePlacement); }									// inline: GalaxyMapSystemRObj's constructor 0x7B2B30 reads it (the client's eax)  // NAME 2 builder: what it returns; was Get_Unknown3C
 
 	void Set(int hash_id, const std::string &name, const Vector3 &color, const Vector3 &position, float scale, int name_placement);	// 0x838050 (no caller)  // NAME 1 [Set, hash_id, name, color, position, scale, name_placement]: stores the members Read carries
@@ -218,16 +218,16 @@ public:
 };
 
 // A sector (vtable 0xB08BA4, 0x34 bytes; destructor 0x838520, deleting 0x8384F0)
-class GalaxyMapClass::SectorData : public GalaxyMapDataClass	// NAME 5 thunk confirmed; was GalaxyMapSectorClass: galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())'
+class GalaxyMapClass::SectorData : public GalaxyMapClass::BaseData	// NAME 5 thunk confirmed; was GalaxyMapSectorClass: galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())'
 {
 public:
-	SectorData();	// 0x8384A0  // NAME 2: galaxy_map
-	virtual ~SectorData();	// 0x838520  // NAME 2: galaxy_map
-	virtual int Get_Type();								// +0x08 0x838480  // NAME 1: the base's
+private:	SectorData();	// 0x8384A0  // NAME 2: galaxy_map
+	virtual ~SectorData();	// (private by its slot, as the constructor) 0x838520  // NAME 2: galaxy_map
+public:	virtual int Get_Type();								// +0x08 0x838480  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x838780
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x8388E0
 	virtual GalaxyMapClass::SectorData *As_Sector();				// +0x18 0x838440  // NAME 2: what it returns
-	virtual int Get_Hash_ID();								// +0x24 0x838460  // NAME 2: what it returns
+	virtual unsigned int Get_Hash_ID() const;								// +0x24 0x838460  // NAME 2: what it returns
 	int Get_System_ID() { return(SystemID); }									// inline: 0x7AB6D0 finds the sector's system by it (the find's key copy is the client's only with the accessor)  // NAME 2 builder: the key into the render map's systems
 	void Set(int hash_id, int system_id, const std::string &name, int type, const Vector3 &position, int unused);	// 0x8385F0 (no caller; ret 0x18: a sixth argument it never reads)  // NAME 1 [Set, hash_id, system_id, name, type, position, unused]: as the system's
 	static RefCountPtr<GalaxyMapClass::SectorData> Create();						// 0x8383B0 (galaxy_map_client.cpp's 0x7A50A0)  // NAME 2: as the system's
@@ -240,15 +240,15 @@ public:
 };
 
 // A gate (vtable 0xB08BD4, 0x18 bytes; destructor 0x838AD0 (implicit), deleting 0x838AA0)
-class GalaxyMapClass::GateData : public GalaxyMapDataClass	// NAME 5 thunk confirmed; was GalaxyMapGateClass: galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())'
+class GalaxyMapClass::GateData : public GalaxyMapClass::BaseData	// NAME 5 thunk confirmed; was GalaxyMapGateClass: galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())'
 {
 public:
-	GateData();														// 0x838A60 (galaxy_map.cpp; Create 0x838970 inlines it)  // NAME 5 thunk confirmed
-	virtual int Get_Type();										// +0x08 0x838A40  // NAME 1: the base's
+private:	GateData();														// 0x838A60 (galaxy_map.cpp; Create 0x838970 inlines it)  // NAME 5 thunk confirmed
+public:	virtual int Get_Type();										// +0x08 0x838A40  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x838B80
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x838BD0
 	virtual GalaxyMapClass::GateData *As_Gate();					// +0x1C 0x838A00  // NAME 2: what it returns
-	virtual int Get_Hash_ID();							// +0x24 0x838A20 (the map id: a gate has no hash id of its own)  // NAME 2: what it returns
+	virtual unsigned int Get_Hash_ID() const;							// +0x24 0x838A20 (the map id: a gate has no hash id of its own)  // NAME 2: what it returns
 
 	int Get_From_Sector_ID() { return(FromSectorID); }							// inline: Link_Sectors finds the two sectors by them, as Attach_To_System the system by Get_System_ID  // NAME 2 builder: the key of the gate's From
 	int Get_To_Sector_ID() { return(ToSectorID); }								// inline, as Get_From_Sector_ID  // NAME 2 builder: the key of the gate's To
@@ -261,16 +261,16 @@ public:
 };
 
 // A starbase (vtable 0xB08C04, 0x28 bytes; destructor 0x838D80, deleting 0x838D50)
-class GalaxyMapClass::StarbaseData : public GalaxyMapDataClass	// NAME 5 thunk confirmed; was GalaxyMapStarbaseClass: galaxy_map.cpp's 'starbase_it == Starbases.end()'
+class GalaxyMapClass::StarbaseData : public GalaxyMapClass::BaseData	// NAME 5 thunk confirmed; was GalaxyMapStarbaseClass: galaxy_map.cpp's 'starbase_it == Starbases.end()'
 {
 public:
-	StarbaseData();	// 0x838D10  // NAME 2: galaxy_map
-	virtual ~StarbaseData();	// 0x838D80  // NAME 2: galaxy_map
-	virtual int Get_Type();										// +0x08 0x838CF0  // NAME 1: the base's
+private:	StarbaseData();	// 0x838D10  // NAME 2: galaxy_map
+	virtual ~StarbaseData();	// (private by its slot, as the constructor) 0x838D80  // NAME 2: galaxy_map
+public:	virtual int Get_Type();										// +0x08 0x838CF0  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x838F80
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x8390C0
 	virtual GalaxyMapClass::StarbaseData *As_Starbase();			// +0x20 0x838CB0  // NAME 2: what it returns
-	virtual int Get_Hash_ID();								// +0x24 0x838CD0  // NAME 2: what it returns
+	virtual unsigned int Get_Hash_ID() const;								// +0x24 0x838CD0  // NAME 2: what it returns
 
 	void Set(int hash_id, int unknown10, const char *name, int unknown24);		// 0x838E50 (no caller)  // NAME 1 [Set, hash_id, name]: as the system's
 	static RefCountPtr<GalaxyMapClass::StarbaseData> Create();						// 0x838C20  // NAME 2: as the system's
@@ -322,7 +322,7 @@ public:
 	void Reset() { It = Map->Systems.begin(); if (It == Map->Systems.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
 	const RefCountPtr<GalaxyMapClass::SystemData> &Get_Current() const { return(Current); }	// NAME 2 builder: iterator's current item accessor
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
-	std::hash_map<int, RefCountPtr<GalaxyMapClass::SystemData> >::const_iterator It;				// +0x04  // NAME 1: the position
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SystemData> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapClass::SystemData> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
 };
 
@@ -336,7 +336,7 @@ public:
 	void Reset() { It = Map->Sectors.begin(); if (It == Map->Sectors.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
 	const RefCountPtr<GalaxyMapClass::SectorData> &Get_Current() const { return(Current); }	// NAME 2 builder: iterator's current item accessor
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
-	std::hash_map<int, RefCountPtr<GalaxyMapClass::SectorData> >::const_iterator It;				// +0x04  // NAME 1: the position
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SectorData> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapClass::SectorData> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
 };
 
@@ -350,7 +350,7 @@ public:
 	void Reset() { It = Map->Gates.begin(); if (It == Map->Gates.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
 	const RefCountPtr<GalaxyMapClass::GateData> &Get_Current() const { return(Current); }	// NAME 2 builder: iterator's current item accessor
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
-	std::hash_map<int, RefCountPtr<GalaxyMapClass::GateData> >::const_iterator It;				// +0x04  // NAME 1: the position
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::GateData> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapClass::GateData> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
 };
 
@@ -364,7 +364,7 @@ public:
 	void Reset() { It = Map->Starbases.begin(); if (It == Map->Starbases.end()) { Current = NULL; } else { Current = (*It).second; } }	// (the constructor's: inline, it calls begin out of line)  // NAME 2: what it does
 
 	GalaxyMapClass *Map;																// +0x00  // NAME 2: what it walks
-	std::hash_map<int, RefCountPtr<GalaxyMapClass::StarbaseData> >::const_iterator It;				// +0x04  // NAME 1: the position
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::StarbaseData> >::const_iterator It;				// +0x04  // NAME 1: the position
 	RefCountPtr<GalaxyMapClass::StarbaseData> Current;										// +0x0C  // NAME 1: the entry at It, NULL at the end
 };
 
