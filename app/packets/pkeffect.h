@@ -42,7 +42,7 @@ public:
 	short Duration;	// +0x18 (flag 2; -1 for a negative one)  // NAME 2 gen: the client's Print text 'Duration='
 	short EffectDescID;	// +0x1A  // NAME 2 gen: the client's Print text 'EffectDescID='
 	float Scale;	// +0x1C (flag 3; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x20 (flags 4, 5, 6; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
+	Vector3 HSVShift;	// +0x20 (flags 4, 5, 6; Default_HSV_Shift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
 	int Channel;	// +0x2C (VirtualPacketClass::Get_Object_Channel of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
@@ -92,9 +92,9 @@ public:
 	short Unknown34;	// +0x34 (flag 3; not printed)
 	short Unknown36;	// +0x36 (flag 4; not printed)
 	bool OutsideTargetRadius;	// +0x38 (flag 5, no data)  // NAME 2 gen: the client's Print text 'OutsideTargetRadius='
-	Vector3 TargetOffset;	// +0x3C (flag 6; DefaultTargetOffset by default)  // NAME 2 gen: the client's Print text 'TargetOffset='
+	Vector3 TargetOffset;	// +0x3C (flag 6; Default_Target_Offset by default)  // NAME 2 gen: the client's Print text 'TargetOffset='
 	float Scale;	// +0x48 (flag 7; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
-	Vector3 HSVShift;	// +0x4C (flags 8, 9, 10; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
+	Vector3 HSVShift;	// +0x4C (flags 8, 9, 10; Default_HSV_Shift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x58 (flag 11; 1 by default)  // NAME 2 gen: the client's Print text 'Speedup='
 	int Channel;	// +0x5C (VirtualPacketClass::Get_Object_Channel of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };

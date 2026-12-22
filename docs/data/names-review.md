@@ -9,8 +9,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5190 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5922 | 25 |
-| 2 | one namer's description of what it is or does | 15565 | 2899 |
+| 3 | two models agree, and the name follows the conventions | 5918 | 25 |
+| 2 | one namer's description of what it is or does | 15569 | 2899 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15900 | 4055 |
 
 ## For review (score 3 and below)
@@ -26249,6 +26249,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkdirlock.h:87` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkdirlock.h:103` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkdirlock.h:103` | builder: parameter of Get_Debug_String |
+| 2 | `Default_Scale` | `app/packets/pkeffect.cpp:5` | builder: what it holds; was DefaultScale (the family's style, camctrl_dock's Default_Speed) |
+| 2 | `Default_HSV_Shift` | `app/packets/pkeffect.cpp:6` | builder: order-fit (bssorder), what it holds; was DefaultHSVShift (key 887: the client puts it before Default_Target_Offset, 161). One style tried first (Default_ words, as camctrl_dock.cpp): key 431 < 669; about 20 styles looked at, 14 fit: a coin flip, no evidence beyond the order |
+| 2 | `Default_Target_Offset` | `app/packets/pkeffect.cpp:7` | builder: order-fit (bssorder), what it holds; was DefaultTargetOffset (161) |
+| 2 | `Default_Speedup` | `app/packets/pkeffect.cpp:8` | builder: what it holds; was DefaultSpeedup |
 | 2 | `buffer` | `app/packets/pkeffect.cpp:102` | builder: parameter of ObjectEffectPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkeffect.cpp:151` | builder: parameter of PointEffectPacketClass::Get_Debug_String |
 | 2 | `ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass` | `app/packets/pkeffect.cpp:157` | builder |
@@ -36160,10 +36164,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DirLockReleasePacketClass` | `app/packets/pkdirlock.h:94` | agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRelease' |
 | 3 | `DirLockReleasePacketClass` | `app/packets/pkdirlock.h:97` | agree qwen+sonnet |
 | 3 | `DirLockReleasePacketClass` | `app/packets/pkdirlock.h:99` | agree qwen+sonnet |
-| 3 | `DefaultScale` | `app/packets/pkeffect.cpp:5` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultHSVShift` | `app/packets/pkeffect.cpp:6` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultTargetOffset` | `app/packets/pkeffect.cpp:7` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultSpeedup` | `app/packets/pkeffect.cpp:8` | agree qwen+sonnet: what it holds |
 | 3 | `GameID` | `app/packets/pkeffect.h:41` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Location` | `app/packets/pkeffect.h:62` | agree qwen+sonnet: (2 gen) / the client's Print text 'Location=' |
 | 3 | `TargetPoint` | `app/packets/pkeffect.h:146` | agree qwen+sonnet: (2 gen) / the client's Print text 'TargetPoint=' |
