@@ -129,10 +129,10 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 			ini.Get_String(entry_section, "Anim", "1", anims, 255);
 			for (char *token = strtok(anims, ", 	"); token != NULL; token = strtok(NULL, ", 	")) {	// NAME 2 builder
 				int id = atoi(token);	// NAME 2 builder: the animation id
-				MeshSoundListClass *list = Get_Sound_List(id);	// NAME 2 builder
+				MeshSoundAnimClass *list = Get_Sound_List(id);	// NAME 2 builder
 
 				if (list == NULL) {
-					list = new MeshSoundListClass;
+					list = new MeshSoundAnimClass;
 					Add(list, id);
 				}
 				char key[256];	// NAME 2 builder: the per-id key ("Time%d", "Duration%d")
@@ -166,10 +166,10 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 // 0x7EE340
 Movie3DSoundClass::~Movie3DSoundClass()
 {
-	HashNodeClass<MeshSoundListClass *> *node = First_Valid();
+	HashNodeClass<MeshSoundAnimClass *> *node = First_Valid();  // NAME 2 builder [node 2]
 	while (node != NULL) {
-		MeshSoundListClass *sounds = node->Get_Record();
-		HashNodeClass<MeshSoundListClass *> *next = node->Next_Valid();
+		MeshSoundAnimClass *sounds = node->Get_Record();  // NAME 2 builder [sounds 2]
+		HashNodeClass<MeshSoundAnimClass *> *next = node->Next_Valid();  // NAME 2 builder [next 2]
 		Remove(node);
 		delete sounds;
 		node = next;
@@ -179,7 +179,7 @@ Movie3DSoundClass::~Movie3DSoundClass()
 // 0x7EE690
 void Movie3DSoundClass::Unknown_7EE690(int id, int frame, RenderObjClass *mesh)
 {
-	MeshSoundListClass *list = Get_Sound_List(id);	// NAME 2 builder
+	MeshSoundAnimClass *list = Get_Sound_List(id);	// NAME 2 builder
 	if (list != NULL) {
 		list->Unknown_7EDAD0(frame, mesh);
 	}
@@ -188,7 +188,7 @@ void Movie3DSoundClass::Unknown_7EE690(int id, int frame, RenderObjClass *mesh)
 // 0x7EE700
 void Movie3DSoundClass::Unknown_7EE700(int id)
 {
-	HashNodeClass<MeshSoundListClass *> *node = Find(id);
+	HashNodeClass<MeshSoundAnimClass *> *node = Find(id);  // NAME 2 builder [node 2]
 	if (node != NULL && node->Get_Record() != NULL) {
 		node->Get_Record()->Unknown_7EDB60();
 	}
@@ -197,7 +197,7 @@ void Movie3DSoundClass::Unknown_7EE700(int id)
 // 0x7EE770
 void Movie3DSoundClass::Set_Frame(int id, int frame)
 {
-	MeshSoundListClass *list = Get_Sound_List(id);	// NAME 2 builder
+	MeshSoundAnimClass *list = Get_Sound_List(id);	// NAME 2 builder
 	if (list != NULL) {
 		list->Frame = frame;
 	}
@@ -206,15 +206,15 @@ void Movie3DSoundClass::Set_Frame(int id, int frame)
 // 0x7EE7E0
 void Movie3DSoundClass::Update_Sounds(unsigned int ms)
 {
-	for (HashNodeClass<MeshSoundListClass *> *node = First_Valid(); node != NULL; node = node->Next_Valid()) {
+	for (HashNodeClass<MeshSoundAnimClass *> *node = First_Valid(); node != NULL; node = node->Next_Valid()) {  // NAME 2 builder [node 2]
 		node->Get_Record()->Update(ms);
 	}
 }
 
 // 0x7EE830
-MeshSoundListClass *Movie3DSoundClass::Get_Sound_List(int id)
+MeshSoundAnimClass *Movie3DSoundClass::Get_Sound_List(int id)
 {
-	HashNodeClass<MeshSoundListClass *> *node = Find(id);
+	HashNodeClass<MeshSoundAnimClass *> *node = Find(id);  // NAME 2 builder [node 2]
 	if (node != NULL) {
 		return(node->Get_Record());
 	}
@@ -226,7 +226,7 @@ MeshSoundListClass *Movie3DSoundClass::Get_Sound_List(int id)
 **	Notes (M1, run 2026-11-11b)
 **
 **	The object runs 0x7EDCB0-0x7EEF50; mv3dview.cpp's starts at 0x7EEF60. 0x7EE5C0 .. 0x7EEE00 are the template
-**	copies the hash list of MeshSoundListClass pointers (7 buckets) and the lists bring: HashListClass's destructor
+**	copies the hash list of MeshSoundAnimClass pointers (7 buckets) and the lists bring: HashListClass's destructor
 **	(0x7EE8A0), Find (0x7EEBD0), Remove (0x7EEC20), the node's constructor (0x7EED40), Add (0x7EEE00) and the List
 **	tables 0xB079F4 / 0xB079F8. Whether the hash list is Movie3DSoundClass's base or its first member the bytes do
 **	not tell (both forms compile every function the same); the base is kept. asserts.txt's 'movie3d.ini' for this

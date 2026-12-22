@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\meshsnd.cpp, the sound on a model's bone (MeshSoundClass) and the
-// sounds of one animation (MeshSoundListClass), 0x7ED150-0x7EDCA0. The assert sits on the client's line. Notes at the
+// sounds of one animation (MeshSoundAnimClass), 0x7ED150-0x7EDCA0. The assert sits on the client's line. Notes at the
 // end of the file.
 #include <stdio.h>
 #include <stdarg.h>
@@ -238,7 +238,7 @@ bool MeshSoundClass::Unknown_7EDA60(const char *name)
 }
 
 // 0x7EDAD0
-void MeshSoundListClass::Unknown_7EDAD0(int frame, RenderObjClass *mesh)
+void MeshSoundAnimClass::Unknown_7EDAD0(int frame, RenderObjClass *mesh)
 {
 	for (DataNode<MeshSoundClass *> *node = Sounds.First_Valid(); node != NULL; node = node->Next_Valid()) {
 		node->Get()->Start(mesh);
@@ -248,7 +248,7 @@ void MeshSoundListClass::Unknown_7EDAD0(int frame, RenderObjClass *mesh)
 }
 
 // 0x7EDB60
-void MeshSoundListClass::Unknown_7EDB60()
+void MeshSoundAnimClass::Unknown_7EDB60()
 {
 	if (Started) {
 		DataNode<MeshSoundClass *> *next;
@@ -263,7 +263,7 @@ void MeshSoundListClass::Unknown_7EDB60()
 }
 
 // 0x7EDBE0
-void MeshSoundListClass::Update(unsigned int ms)
+void MeshSoundAnimClass::Update(unsigned int ms)
 {
 	if (Started) {
 		for (DataNode<MeshSoundClass *> *node = Sounds.First_Valid(); node != NULL; node = node->Next_Valid()) {

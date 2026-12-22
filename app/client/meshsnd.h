@@ -54,11 +54,11 @@ public:
 };
 
 // The sounds of one animation (0x24 bytes; meshsnd.cpp's 0x7EDAD0 / 0x7EDB60 / 0x7EDBE0; table 0xB079F4 is the list's)
-class MeshSoundListClass	// NAME 1: after MeshSoundClass
+class MeshSoundAnimClass  // NAME 5 thunk confirmed: 9 of 15 slots, chance 4.5e-28; was MeshSoundListClass
 {
 public:
-	MeshSoundListClass() : Frame(0), Started(false) {}	// (inline in 0x7EDCB0)  // NAME 1 neutral: constructor of MeshSoundListClass
-	~MeshSoundListClass() { while (Sounds.First_Valid()) delete Sounds.First_Valid()->Get(); }	// (inline in 0x7EE340)  // NAME 1 neutral: destructor of MeshSoundListClass
+	MeshSoundAnimClass() : Frame(0), Started(false) {}	// (inline in 0x7EDCB0)  // NAME 1 neutral: constructor of MeshSoundAnimClass
+	~MeshSoundAnimClass() { while (Sounds.First_Valid()) delete Sounds.First_Valid()->Get(); }	// (inline in 0x7EE340)  // NAME 1 neutral: destructor of MeshSoundAnimClass
 	void Unknown_7EDAD0(int frame, RenderObjClass *mesh);	// 0x7EDAD0: every sound made on the model; started at frame  // NAME 1 neutral [frame 1 neutral, mesh 1 neutral]: what 0x7EE690 passes
 	void Unknown_7EDB60();								// 0x7EDB60: when started, every sound deleted  // NAME 1 neutral: neutral (D10)
 	void Update(unsigned int ms);				// 0x7EDBE0: when started, a frame of every sound  // NAME 3 agree qwen+sonnet [ms 1 neutral]; was Unknown_7EDBE0: what 0x7EE7E0 passes
