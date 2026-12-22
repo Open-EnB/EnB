@@ -21,7 +21,7 @@
 
 
 #include "..\client\option.h"				// OptionClass, option.cpp's object at 0xBE8B38 (D107)
-static RawFileFactoryClass _RawFileFactory;	// 0xBDAC60, never referenced: its initialiser 0x43D320 (ctor 0x43D390, atexit 0x43D350 -> 0x43D370) is the first of the file's .CRT$XCU entries  // NAME 1: neutral
+static RawFileFactoryClass RawFileFactory;	// 0xBDAC60, never referenced: its initialiser 0x43D320 (ctor 0x43D390, atexit 0x43D350 -> 0x43D370) is the first of the file's .CRT$XCU entries  // NAME 1: neutral; was _RawFileFactory (key 260): the client puts it after _SoundDefs (275), so its key is 275..990; 22 names tried, 15 fit, any one is as good
 // Empty space preserving __LINE__ (explicit hashtable specialization removed)
 
 
