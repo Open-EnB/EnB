@@ -1919,7 +1919,7 @@
  },
  {
   "address": "0x51C690",
-  "symbol": "??1?$RefCountPtr@VDynamicWindowMultiLineTextClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VMultiLineTextDynamicWindow@@@@QAE@XZ",
   "evidence": "DynamicWindowMultiLineTextClass::Create 0x51AFA0 (also 0x534F80) (dynamic_window_multi_line_text.cpp): unwind funclet 0xAAB3B0 'mov eax, dword ptr [ebp - 0x14]; and eax, 1; test eax, eax; je 0xaab3c6; mov ecx, dword ptr [ebp + 4]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x51C690 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
