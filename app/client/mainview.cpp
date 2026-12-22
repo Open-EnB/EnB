@@ -575,7 +575,7 @@ void MainViewClass::Render_Overlays()
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	if (Get_Client()->Unknown05) {
 		sclient->Unknown_750260(0);
-		Unknown_510440();
+		Draw_Profile_Results();
 		if (sclient->Unknown14EC == 1) {
 			StringClass text;
 			text.Format("PB=%d SB=%d LB=%d LOD=%d\n", PolyBudget, Get_Client()->StarBudget, LandPolyBudget, LandLOD);
@@ -1142,7 +1142,7 @@ void MainViewClass::Profile_Enter_Parent()
 // 0xBFAE3C is WW3D::SyncTime (WW3D::Sync 0x918200 writes it): read inline through WW3D::Get_Sync_Time (ww3d.h above)
 // Renegade's console.cpp profile display (Commando, CConsoleClass's profile text), as
 // the client has it: SpaceClientClass's Unknown14EC == 3 shows it, every 250 ms rebuilt from the profile iterator (+0x1E8)
-void MainViewClass::Unknown_510440()
+void MainViewClass::Draw_Profile_Results()
 {
 	static StringClass profile_string(1024, true);
 	static StringClass working_string(255, true);
