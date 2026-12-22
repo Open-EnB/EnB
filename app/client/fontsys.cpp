@@ -492,11 +492,11 @@ void FontSys::Update_Text(int unknown)
 			}
 		}
 		if (Unknown4E6) {
-			float a = (float)WW3D::Get_Frame_Time() * 0.001f;
-			a = a + a + color[3];
-			color[3] = a;
-			if (a > 1.0f) {
-				color[3] = a - 1.0f;
+			float alpha = (float)WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
+			alpha = alpha + alpha + color[3];
+			color[3] = alpha;
+			if (alpha > 1.0f) {
+				color[3] = alpha - 1.0f;
 			}
 		}
 		int elapsed = Unknown270 - Unknown274[0];

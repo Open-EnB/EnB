@@ -1164,9 +1164,9 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 		color = &DefaultPositionColor;
 	}
 	if (show) {
-		XPos->Set_Text(0, "X: %5.2f", pos.X * 0.001f);
-		YPos->Set_Text(0, "Y: %5.2f", pos.Y * 0.001f);
-		ZPos->Set_Text(0, "Z: %5.2f", pos.Z * 0.001f);
+		XPos->Set_Text(0, "X: %5.2f", pos.X / 1000.0f);
+		YPos->Set_Text(0, "Y: %5.2f", pos.Y / 1000.0f);
+		ZPos->Set_Text(0, "Z: %5.2f", pos.Z / 1000.0f);
 		XPos->Change_Color(*color);
 		YPos->Change_Color(*color);
 		ZPos->Change_Color(*color);

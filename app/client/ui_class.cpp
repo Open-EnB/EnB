@@ -613,7 +613,7 @@ void ClassSelectInterface::Unknown_576A80()
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
-	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
+	float frame = (float)((float)WW3D::Get_Frame_Time() / 1000.0f);	// NAME 2 builder
 	Matrix3D tm;  // NAME 2 builder: the planet bone transform
 	tm.Make_Identity();
 	RenderObjClass *planet = CharacterView->ViewRObjs[1];  // NAME 2 builder: the object with the planet bone

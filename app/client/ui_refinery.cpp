@@ -240,7 +240,7 @@ void RefineryInterface::Update_Render()
 
 	Unknown_5EDFD0();
 	if (Unknown0AF4 != 0.0f) {
-		Unknown0AF4 -= (float)(__int64)(WW3D::Get_Frame_Time()) * 0.001f;
+		Unknown0AF4 -= (float)(__int64)(WW3D::Get_Frame_Time()) / 1000.0f;
 		if (Unknown0AF4 >= 0.0f) {
 			goto slider;
 		}
