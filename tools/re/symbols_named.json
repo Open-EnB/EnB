@@ -1501,17 +1501,17 @@
  {
   "address": "0x7EE5C0",
   "symbol": "??1?$List@PAV?$DataNode@PAVMeshSoundClass@@@@@@UAE@XZ",
-  "evidence": "mv3dsnd.obj's List<DataNode<MeshSoundClass *> *> destructor (MeshSoundListClass's Sounds, +0x08, mv3dview.h): ~Movie3DSoundClass 0x7EE340 unwinds the list's Sounds through it (funclet 0xAD3A68 `mov ecx, [ebp-0x10]; add ecx, 8; jmp`), and 0x7EEAA0 (its ??_G, table 0xB079F4 the constructor 0x7EDCB0 stores at 0x7EDFFC) calls it. Byte-identical to 0x45C0E0 / 0x45CA30 / 0x489EE0 (O5 2026-11-12)"
+  "evidence": "mv3dsnd.obj's List<DataNode<MeshSoundClass *> *> destructor (MeshSoundAnimClass's Sounds, +0x08, mv3dview.h): ~Movie3DSoundClass 0x7EE340 unwinds the list's Sounds through it (funclet 0xAD3A68 `mov ecx, [ebp-0x10]; add ecx, 8; jmp`), and 0x7EEAA0 (its ??_G, table 0xB079F4 the constructor 0x7EDCB0 stores at 0x7EDFFC) calls it. Byte-identical to 0x45C0E0 / 0x45CA30 / 0x489EE0 (O5 2026-11-12)"
  },
  {
   "address": "0x7EEAA0",
   "symbol": "??_G?$List@PAV?$DataNode@PAVMeshSoundClass@@@@@@UAEPAXI@Z",
-  "evidence": "the deleting destructor in table 0xB079F4 (stored at 0x7EDFFC by 0x7EDCB0 for MeshSoundListClass's Sounds); it calls 0x7EE5C0 (O5 2026-11-12)"
+  "evidence": "the deleting destructor in table 0xB079F4 (stored at 0x7EDFFC by 0x7EDCB0 for MeshSoundAnimClass's Sounds); it calls 0x7EE5C0 (O5 2026-11-12)"
  },
  {
   "address": "0x7EEAD0",
   "symbol": "??1?$List@PAV?$DataNode@PAVMeshSoundAnimClass@@@@@@UAE@XZ",
-  "evidence": "mv3dsnd.obj's List<DataNode<MeshSoundListClass *> *> destructor (HashListClass's List, hashlist.h): ~Movie3DSoundClass 0x7EE340's funclet 0xAD3A73 and ~HashListClass 0x7EE8A0's funclet 0xAD3A90 jump to it (`mov ecx, [ebp-N]; jmp`), and 0x7EEBA0 (its ??_G, table 0xB079F8 stored at 0x7EDCE8) calls it (O5 2026-11-12)"
+  "evidence": "mv3dsnd.obj's List<DataNode<MeshSoundAnimClass *> *> destructor (HashListClass's List, hashlist.h): ~Movie3DSoundClass 0x7EE340's funclet 0xAD3A73 and ~HashListClass 0x7EE8A0's funclet 0xAD3A90 jump to it (`mov ecx, [ebp-N]; jmp`), and 0x7EEBA0 (its ??_G, table 0xB079F8 stored at 0x7EDCE8) calls it (O5 2026-11-12)"
  },
  {
   "address": "0x7EEBA0",
@@ -1526,7 +1526,7 @@
  {
   "address": "0x7EEDB0",
   "symbol": "??1?$HashNodeClass@PAVMeshSoundAnimClass@@VHashDefaultUserClass@@@@UAE@XZ",
-  "evidence": "HashNodeClass<MeshSoundListClass *, HashDefaultUserClass>'s destructor: its only caller is 0x7EED80, the deleting destructor of the node table 0xB079FC that 0x7EED40 stores (O5 2026-11-12)"
+  "evidence": "HashNodeClass<MeshSoundAnimClass *, HashDefaultUserClass>'s destructor: its only caller is 0x7EED80, the deleting destructor of the node table 0xB079FC that 0x7EED40 stores (O5 2026-11-12)"
  },
  {
   "address": "0x50AAC0",
@@ -1920,7 +1920,7 @@
  {
   "address": "0x51C690",
   "symbol": "??1?$RefCountPtr@VMultiLineTextDynamicWindow@@@@QAE@XZ",
-  "evidence": "DynamicWindowMultiLineTextClass::Create 0x51AFA0 (also 0x534F80) (dynamic_window_multi_line_text.cpp): unwind funclet 0xAAB3B0 'mov eax, dword ptr [ebp - 0x14]; and eax, 1; test eax, eax; je 0xaab3c6; mov ecx, dword ptr [ebp + 4]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x51C690 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "evidence": "MultiLineTextDynamicWindow::Create 0x51AFA0 (also 0x534F80) (dynamic_window_multi_line_text.cpp): unwind funclet 0xAAB3B0 'mov eax, dword ptr [ebp - 0x14]; and eax, 1; test eax, eax; je 0xaab3c6; mov ecx, dword ptr [ebp + 4]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x51C690 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x51D730",
@@ -16194,7 +16194,7 @@
  },
  {
   "address": "0xB02764",
-  "symbol": "??_7RelativePositionalStateClass@@6B@",
+  "symbol": "??_7CRelativePositionalState@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown715270Class@@6B@",
   "replaces": "??_7Unknown715270Class@@6B@",
   "kind": "vtable"
@@ -20376,7 +20376,7 @@
  },
  {
   "address": "0xAE7134",
-  "symbol": "??_7NullMouseHandlerClass@@6B@",
+  "symbol": "??_7DirectMouseHandlerClass@@6B@",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7InputUnknownAE7134Class@@6B@",
   "replaces": "??_7InputUnknownAE7134Class@@6B@",
   "kind": "vtable"
@@ -37877,289 +37877,289 @@
  {
   "address": "0x72A1A0",
   "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x72A270",
   "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x72C040",
   "symbol": "??0LegoChildStruct@ClientLegoImplClass@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??0LegoChildStruct@@QAE@XZ"
  },
  {
   "address": "0x72C060",
   "symbol": "??1LegoChildStruct@ClientLegoImplClass@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1LegoChildStruct@@QAE@XZ"
  },
  {
   "address": "0x72C100",
   "symbol": "??_GLegoOrphanDataClass@ClientLegoImplClass@@UAEPAXI@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??_GLegoOrphanDataClass@@UAEPAXI@Z"
  },
  {
   "address": "0x72C130",
   "symbol": "??1LegoOrphanDataClass@ClientLegoImplClass@@UAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1LegoOrphanDataClass@@UAE@XZ"
  },
  {
   "address": "0x72E280",
   "symbol": "??A?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEAAV?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??A?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAEAAV?$RefCountPtr@VLegoOrphanDataClass@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z"
  },
  {
   "address": "0x72E430",
   "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@PAVLegoOrphanDataClass@ClientLegoImplClass@@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VLegoOrphanDataClass@@@@PAVLegoOrphanDataClass@@@Z"
  },
  {
   "address": "0x72E460",
   "symbol": "??4?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@QAEABV0@ABV0@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??4?$RefCountPtr@VLegoOrphanDataClass@@@@QAEABV0@ABV0@@Z"
  },
  {
   "address": "0x72E4A0",
   "symbol": "??1?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$RefCountPtr@VLegoOrphanDataClass@@@@QAE@XZ"
  },
  {
   "address": "0x72E740",
   "symbol": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@QAE@XZ"
  },
  {
   "address": "0x72E820",
   "symbol": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@QAE@XZ"
  },
  {
   "address": "0x72E990",
   "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@2@XZ"
  },
  {
   "address": "0x72EA00",
   "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x72EAD0",
   "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x72EBA0",
   "symbol": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABULegoChildStruct@ClientLegoImplClass@@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABULegoChildStruct@@@Z"
  },
  {
   "address": "0x72ECD0",
   "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x72EF90",
   "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@2@XZ"
  },
  {
   "address": "0x72F000",
   "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x72F0D0",
   "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
  },
  {
   "address": "0x72F1A0",
   "symbol": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$RefCountPtr@VLegoOrphanDataClass@@@@@Z"
  },
  {
   "address": "0x72F2C0",
   "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x72F5C0",
   "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@AAEXI@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@AAEXI@Z"
  },
  {
   "address": "0x72F900",
   "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@QBEIXZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x72F930",
   "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@0@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@0@Z"
  },
  {
   "address": "0x72FCC0",
   "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@AAEXI@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@AAEXI@Z"
  },
  {
   "address": "0x730000",
   "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@QBEIXZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@@2@@std@@QBEIXZ"
  },
  {
   "address": "0x730030",
   "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@0@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@0@Z"
  },
  {
   "address": "0x730090",
   "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x7302A0",
   "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z"
  },
  {
   "address": "0x730B10",
   "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@PBQAU32@0PAPAU32@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@PBQAU32@0PAPAU32@@Z"
  },
  {
   "address": "0x730B50",
   "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@IABQAU32@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x730B90",
   "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@PBQAU32@0PAPAU32@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@PBQAU32@0PAPAU32@@Z"
  },
  {
   "address": "0x730BD0",
   "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@IABQAU32@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@IABQAU32@@Z"
  },
  {
   "address": "0x730C10",
   "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@2@ABU32@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@2@ABU32@@Z"
  },
  {
   "address": "0x730D40",
   "symbol": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@2@@Z"
  },
  {
   "address": "0x730E00",
   "symbol": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEXXZ",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAEXXZ"
  },
  {
   "address": "0x730E80",
   "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@ABU32@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@ABU32@@Z"
  },
  {
   "address": "0x730FB0",
   "symbol": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@2@@Z"
  },
  {
   "address": "0x7313D0",
   "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x731400",
   "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@1@ABQAU21@@Z"
  },
  {
   "address": "0x731510",
   "symbol": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@@Z"
  },
  {
   "address": "0x731540",
   "symbol": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@@Z"
  },
  {
   "address": "0x731570",
   "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEXI@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@@@2@@std@@QAEXI@Z"
  },
  {
   "address": "0x731750",
   "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEXI@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@@@@@2@@std@@QAEXI@Z"
  },
  {
   "address": "0x731CE0",
   "symbol": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@1@ABU21@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@@@1@ABU21@@Z"
  },
  {
   "address": "0x731D80",
   "symbol": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@1@ABU21@@Z",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@@@@@1@ABU21@@Z"
  },
  {
   "address": "0xB02FE8",
   "symbol": "??_7LegoOrphanDataClass@ClientLegoImplClass@@6B@",
-  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
+  "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<ClientLegoInterface> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??_7LegoOrphanDataClass@@6B@",
   "kind": "vtable"
  },
