@@ -421,7 +421,7 @@ void FontSysEditGadget::Update()
 				bool windowed;
 				WW3D::Get_Device_Resolution(width, height, bits, windowed);
 				float text_width = font->Get_Text_Width(print, (float)width);
-				float max_width = (Box.Extent.X * 2.0f - Unknown78 * 2.0f) * (width / 640.0f);
+				float max_width = (Box.Extent.X * 2.0f - Unknown78 * 2.0f) * (width * (1.0f / 640.0f));	// NAME 2 builder
 				if (text_width >= max_width) {
 					char *p = print;
 					do {

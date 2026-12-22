@@ -318,7 +318,7 @@ void AvatarPIPClass::Update_Camera(bool force)
 	Vector2 p(pos.X - Unknown014.X * 0.5f, pos.Y + Unknown014.Y * 0.5f);
 	p.X = p.X + 320.0f;
 	p.Y = 240.0f - p.Y;
-	Camera->Set_Viewport(Vector2(p.X * (1.0f / 640.0f), p.Y * (1.0f / 480.0f)), Vector2((p.X + Unknown014.X) * (1.0f / 640.0f), (p.Y + Unknown014.Y) * (1.0f / 480.0f)));
+	Camera->Set_Viewport(Vector2(p.X / 640.0f, p.Y / 480.0f), Vector2((p.X + Unknown014.X) / 640.0f, (p.Y + Unknown014.Y) / 480.0f));
 	float a = 0.5 / Unknown014.Y * Unknown014.X;
 	Camera->Set_View_Plane(Vector2(-a, -0.5f), Vector2(a, 0.5f));
 }

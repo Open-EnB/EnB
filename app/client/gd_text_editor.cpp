@@ -189,7 +189,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		const AABoxClass &box = object->Get_Bounding_Box();
 		int rows = box.Extent[1] * 2 / height;	// NAME 2 [rows 2]: visible rows from box height and line height at 0x671E3E
 		Width = box.Extent[0] * 2;
-		height /= 480.0f;
+		height *= (1.0f / 480.0f);
 		float y = 0;
 		first->Set_Offset(0, 0);
 		for (rows--; rows > 0; rows--) {
