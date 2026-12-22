@@ -1085,7 +1085,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			ChatPanel->Unknown_565F30(2);
 			return(true);
 		}
-		static std::string group_name("sclient");  // NAME 2 order-fit, provisional: the group the keys register under on first use; was module (bsskey: this static must sort in 667..750, key 1013 as module; of 117 names tried 14 fit)
+		static std::string group_name("sclient");  // NAME 2 builder: order-fit, provisional: the group the keys register under on first use; was module (bsskey: this static must sort in 667..750, key 1013 as module; of 117 names tried 14 fit)
 		static bool first = true;
 		if (first) {
 			first = false;

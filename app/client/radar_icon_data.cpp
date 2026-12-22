@@ -128,7 +128,7 @@ bool RadarIconDataClass::Is_In_Scene()
 }
 
 // @0x7BC5E0
-const Vector3 &RadarIconDataClass::Update_Icon_Color()
+const Vector3 &RadarIconDataClass::Update_Icon_Color()	// NAME 2 builder
 {
 	RadarDataClass *rdata = Get_Radar_Data(Peek_Client_Object(), false);
 

@@ -415,7 +415,7 @@ void GutterDataClass::Update_Labels()
 
 
 	FAIL_IF(!rdata_co) return;
-	const Vector3 &color = Update_Icon_Color();
+	const Vector3 &color = Update_Icon_Color();	// NAME 2 builder [color]
 	Update_Name(rdata_co);
 	Update_Guild_Label(rdata_co);
 	if ((rdata->State != 1) && (rdata->State != 2) && ((rdata_co->Type != OBJECT_TYPE_PC) || !OnScreen)) {

@@ -38,8 +38,8 @@ public:
 
 	RefCountPtr<RenderObjClass> &Get_Icon_RObj();			// 0x7BC6D0 (the FAIL_IF's name '!Get_Icon_RObj()')
 	SceneClass *Peek_Scene();								// 0x7BC2E0  // NAME 5 thunk confirmed; was Get_Scene
-	bool Is_In_Scene();										// 0x7BC5C0  // NAME 2 order-fit, thunk NEAR: provisional; was Get_Color (bsskey: static black must sort before its guard $S113; of 1,639 names tried 3 hit the thunk slot, this one describes the Set_Emissive it does; starmap_data.cpp calls it for that alone)
-	const Vector3 &Update_Icon_Color();								// 0x7BC5E0: the radar data's, through the icon's material  // NAME 2 order-fit, thunk NEAR: provisional; was Get_Color (bsskey: static black must sort before its guard $S113; of 1,639 names tried 3 hit the thunk slot, this one describes the Set_Emissive it does; starmap_data.cpp calls it for that alone)
+	bool Is_In_Scene();										// 0x7BC5C0  // NAME 3 agree qwen+sonnet: what it returns
+	const Vector3 &Update_Icon_Color();								// 0x7BC5E0: the radar data's, through the icon's material  // NAME 2 builder; was Get_Color: order-fit, provisional (bsskey: black must sort before its guard $S113; 1,639 names tried, 3 hit the thunk slot, this one describes the Set_Emissive it does)
 
 	Vector2 Position;										// +0x08: 0..1 of the screen  // NAME 2: mouse_targeting.cpp's 0x7B7880 compares it with the mouse
 	RefCountPtr<RenderObjClass> IconRObj;					// +0x10 (the FAIL_IF's name)

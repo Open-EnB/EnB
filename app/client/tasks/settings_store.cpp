@@ -16,8 +16,8 @@
 #include "wwstring.h"
 
 CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
-static char ExitURL[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 2 order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is _Module, store, this, driver, ExitParams, the guards; 968 stood after them)
-static SHELLEXECUTEINFOA ExitParams;				// 0xBE8A08  // NAME 2 order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664)
+static char ExitURL[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 2 builder: order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is _Module, store, this, driver, ExitParams, the guards; 968 stood after them)
+static SHELLEXECUTEINFOA ExitParams;				// 0xBE8A08  // NAME 2 builder: order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664)
 #include "tsk_game.h"	// BROWSER_*; settings_store.h itself includes no tsk_game.h
 // @0x7CAB30
 inline BrowserInfoStruct::BrowserInfoStruct() :
@@ -88,7 +88,7 @@ SettingsStoreClass::SettingsStoreClass() :
 }
 
 // @0x7CA2D0
-SettingsStoreClass *Get_Settings_Instance()
+SettingsStoreClass *Get_Settings_Instance()	// NAME 2 builder
 {
 	static SettingsStoreClass store;
 	return &store;
@@ -221,7 +221,7 @@ void SettingsStoreClass::Unknown_7CB3D0()
 // @0x7CB4E0
 const char *SettingsStoreClass::Get_Dispatch_Text()
 {
-	static StringClass driver;	// NAME 2 order-fit, provisional: the 3D driver's name; was name (key 951; must sort 532..614)
+	static StringClass driver;	// NAME 2 builder: order-fit, provisional: the 3D driver's name; was name (key 951; must sort 532..614)
 	driver = WWAudioClass::Get_Instance()->Get_3D_Driver_Name();
 	return(driver);
 }
