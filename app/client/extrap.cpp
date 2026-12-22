@@ -1824,10 +1824,10 @@ ComponentState::ComponentState(ComponentPositionalUpdatePacketClass *packet, Cli
 	Transform = Build_Matrix3D(packet->Orientation);
 	Transform.Set_Translation(packet->Position);
 	float speed = packet->TractorSpeed;	// NAME 2 builder: tractor speed before scaling to one tick
-	TractorSpeed = (float)(speed * 0.1f);
-	Velocity = packet->Velocity * 0.1f;
+	TractorSpeed = (float)(speed / 10.0f);
+	Velocity = packet->Velocity / 10.0f;
 	float decay = packet->ImpartedDecay;	// NAME 2 builder: imparted decay before scaling to one tick
-	ImpartedDecay = (float)(decay * 0.1f);
+	ImpartedDecay = (float)(decay / 10.0f);
 	TractorID = packet->TractorID;
 	Client = client;
 }

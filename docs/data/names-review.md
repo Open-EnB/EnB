@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5264 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16151 | 2887 |
+| 2 | one namer's description of what it is or does | 16152 | 2887 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -21701,6 +21701,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
 | 2 | `flags` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
 | 2 | `chars` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
+| 2 | `max_width` | `app/client/textgadg.cpp:424` | builder |
 | 2 | `FontSysEditGadget::Get_Bounding_Box` | `app/client/textgadg.cpp:461` | builder |
 | 2 | `box` | `app/client/textgadg.cpp:461` | builder: parameter of FontSysEditGadget::Get_Bounding_Box |
 | 2 | `textgadg.h` | `app/client/textgadg.h:20` | d24: header name assumed from the client's textgadg.cpp |

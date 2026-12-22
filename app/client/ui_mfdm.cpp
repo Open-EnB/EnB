@@ -188,7 +188,7 @@ void UIMFDPIPItemClass::Unknown_08()
 	Vector2 p(pos.X - half_width, pos.Y + half_height);  // NAME 2 builder: corner before screen conversion
 	p.X = p.X + 320.0f;
 	p.Y = 240.0f - p.Y;
-	Camera->Set_Viewport(Vector2(p.X * (1.0f / 640.0f), p.Y * (1.0f / 480.0f)), Vector2((p.X + Size.X) * (1.0f / 640.0f), (p.Y + Size.Y) * (1.0f / 480.0f)));
+	Camera->Set_Viewport(Vector2(p.X / 640.0f, p.Y / 480.0f), Vector2((p.X + Size.X) / 640.0f, (p.Y + Size.Y) / 480.0f));
 	float a = (float)(0.5 / Size.Y * Size.X);  // NAME 2 builder: view plane half-width
 	Camera->Set_View_Plane(Vector2(-a, -0.5f), Vector2(a, 0.5f));
 	MainViewClass *view = Owner->Client->As_Space_Client()->MainView;  // NAME 2 builder: main view at +0x1354 (0x5C27BA)
