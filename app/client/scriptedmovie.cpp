@@ -3413,8 +3413,8 @@ bool ScriptedMovieViewClass::Add_Decal_To_Ship(ScriptCommandClass *params)
 			FAIL_IF((param == NULL) && "User error: Add_Decal_To_Ship: Need decal number") {return(false);}
 			int number = atoi(param);
 			G_ASSERT(DecalMaterialManager);
-			std::vector<DecalStruct> decals;
-			DecalStruct decal;
+			std::vector<DecalPacketClass::DecalStruct> decals;
+			DecalPacketClass::DecalStruct decal;
 			decal.Unknown00 = 1; decal.Unknown04 = number; decal.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);
 			decals.push_back(decal);
 			decal.Unknown00 = 2; decal.Unknown04 = number; decal.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);

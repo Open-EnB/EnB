@@ -33,7 +33,7 @@ PetitionPlayerEntryInterface::~PetitionPlayerEntryInterface()
 void PetitionPlayerEntryInterface::One_Time()
 {
 	PetitionEntryInterface::One_Time();
-	PlayerName = Create_NEW(new UIPetitionPlayerNameClass(Client->As_Space_Client()));
+	PlayerName = Create_NEW(new PetitionPlayerEntryInterface::NameInterface(Client->As_Space_Client()));
 	PlayerName->Set_Parent(this);
 	PlayerName->One_Time();
 	PlayerName->NameEditor->Next = SubjectEditor;
@@ -259,14 +259,14 @@ bool PetitionPlayerEntryInterface::Has_Text(bool warn)
 
 
 // 0x5D6AA0
-UIPetitionPlayerNameClass::UIPetitionPlayerNameClass(SpaceClientClass *client) :
+PetitionPlayerEntryInterface::NameInterface::NameInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	NameEditor(NULL)
 {
 }
 
 // 0x5D6B20
-UIPetitionPlayerNameClass::~UIPetitionPlayerNameClass()
+PetitionPlayerEntryInterface::NameInterface::~NameInterface()
 {
 	GadgetClass::Destroy(NameEditor);
 	NameEditor = NULL;
@@ -274,7 +274,7 @@ UIPetitionPlayerNameClass::~UIPetitionPlayerNameClass()
 
 // (the name box's +0x3B / +0x58 / +0x38 through textgadg.h's setters: +0x58 and +0x38 through one load, as the client)
 // 0x5D6BC0
-void UIPetitionPlayerNameClass::One_Time()
+void PetitionPlayerEntryInterface::NameInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi03a", "fa_hsi03a.ini")) {
 		GadgetClass *button = Add_Button(1, "exit_Import", NULL);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -293,7 +293,7 @@ void UIPetitionPlayerNameClass::One_Time()
 }
 
 // 0x5D6DC0
-void UIPetitionPlayerNameClass::Update_Render()
+void PetitionPlayerEntryInterface::NameInterface::Update_Render()
 {
 	FAIL_IF(!NameEditor) return;
 	if (NameEditor->Active) NameEditor->Set_String(Unknown_4BE9D0(NameEditor->Get_String()).c_str(), 0);
@@ -302,7 +302,7 @@ void UIPetitionPlayerNameClass::Update_Render()
 
 
 // 0x5D6EE0
-bool UIPetitionPlayerNameClass::Process_Input(int key)
+bool PetitionPlayerEntryInterface::NameInterface::Process_Input(int key)
 {
 	FAIL_IF(!NameEditor) return(false);
 	switch (key) {
@@ -339,7 +339,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 }
 
 // 0x5D7150
-bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
+bool PetitionPlayerEntryInterface::NameInterface::Get_Names(std::string &names)
 {
 	if (!NameEditor->TextChanged) return(false);
 	names = NameEditor->Get_String();
@@ -351,7 +351,7 @@ bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 
 /*
 **	Notes.
-**	Object 0x5D6080-0x5D736F: 0x5D7290 is Create_NEW<UIPetitionPlayerNameClass> (out of line), 0x5D72C0 the
+**	Object 0x5D6080-0x5D736F: 0x5D7290 is Create_NEW<PetitionPlayerEntryInterface::NameInterface> (out of line), 0x5D72C0 the
 **	RefCountPtr's destructor (the unwinds'), 0x5D7330-0x5D7360 the adjustor thunks of both classes' second and third
 **	tables; ui_petition_stuck.cpp's 0x5D7370 follows. The name box's constructor and Get_Names have no callers: the
 **	page inlines them (0x5D61E0, 0x5D6550, 0x5D6890).

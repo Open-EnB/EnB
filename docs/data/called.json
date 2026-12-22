@@ -3009,7 +3009,7 @@
 "data:?DefaultNativeScreenSize@WW3D@@0MA": [
 "0xBB964C"
 ],
-"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7BF8"
 ],
 "data:?Default_Palette@@3PADA": [
@@ -3746,13 +3746,13 @@
 "data:?_DefaultMaxVolRadius@SoundLibrary@@2MA": [
 "0xB6F400"
 ],
-"data:?_DefaultPSW@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"data:?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7BB8"
 ],
 "data:?_DefaultPriority@SoundLibrary@@2MA": [
 "0xB6F404"
 ],
-"data:?_DefaultSIM@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"data:?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7C30"
 ],
 "data:?_DefaultVolume@SoundLibrary@@2MA": [

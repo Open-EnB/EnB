@@ -42,7 +42,7 @@ void BuffDataClass::Set_Buff_Removal_Time(const DurationClass &time)
 }
 
 // 0x665390
-void BuffDataClass::Add_Element(const BuffElementStruct &element)
+void BuffDataClass::Add_Element(const BuffDataClass::ElementDataStruct &element)
 {
 	Elements.push_back(element);
 }
@@ -57,7 +57,7 @@ unsigned int BuffDataClass::Get_Element_Count() const
 int BuffDataClass::Get_Active_Count() const
 {
 	int count = 0;
-	for (std::vector<BuffElementStruct>::const_iterator it = Elements.begin(); it != Elements.end(); ++it) {
+	for (std::vector<BuffDataClass::ElementDataStruct>::const_iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (it->IsActive) {
 			count++;
 		}
@@ -89,17 +89,17 @@ int BuffDataClass::Get_Active_Count() const
 
 // (exact since 0x665940's expiry goes through DurationClass(__int64): the static element's zero expiry stores ebx twice)
 // 0x6656A0
-const BuffElementStruct &BuffDataClass::Get_Element(unsigned int index) const
+const BuffDataClass::ElementDataStruct &BuffDataClass::Get_Element(unsigned int index) const
 {
 	FAIL_IF(index >= Elements.size()) {
-		static BuffElementStruct empty_element("", "", 0, 0, false);  // NAME 2 builder; was empty: order-fit (bssorder: the client puts it and Pulse_Time before its guard, 3 variables; a weak tiebreak)
+		static BuffDataClass::ElementDataStruct empty_element("", "", 0, 0, false);  // NAME 2 builder; was empty: order-fit (bssorder: the client puts it and Pulse_Time before its guard, 3 variables; a weak tiebreak)
 		return empty_element;
 	}
 	return Elements[index];
 }
 
 // 0x665940: copy both names and initialize the expiration from its signed millisecond count
-BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active) :
+BuffDataClass::ElementDataStruct::ElementDataStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active) :
 	SourceEntity(source_entity), SourceObject(source_object), ExpirationTime(expiration_time.Time), Magnitude(magnitude), IsActive(is_active)
 {
 
@@ -108,7 +108,7 @@ BuffElementStruct::BuffElementStruct(const std::string &source_entity, const std
 // The elements' order (0x667950): the active first, then the larger magnitude, the later expiry, the names
 struct BuffElementSortClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
-	bool operator()(const BuffElementStruct &first_element, const BuffElementStruct &second_element) const // NAME 2 builder [first_element 2, second_element 2]
+	bool operator()(const BuffDataClass::ElementDataStruct &first_element, const BuffDataClass::ElementDataStruct &second_element) const // NAME 2 builder [first_element 2, second_element 2]
 	{
 		if (first_element.IsActive != second_element.IsActive) {
 			return first_element.IsActive;
@@ -243,7 +243,7 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 		Unknown_BC = 0;
 	}
 	int active = 0;
-	for (std::vector<BuffElementStruct>::const_iterator it = info.Elements.begin(); it != info.Elements.end(); ++it) {
+	for (std::vector<BuffDataClass::ElementDataStruct>::const_iterator it = info.Elements.begin(); it != info.Elements.end(); ++it) {
 		if (it->IsActive) {
 			active++;
 		}
@@ -312,7 +312,7 @@ void BuffGadgetClass::Unknown_666570()
 	}
 	unsigned int count = Info.Get_Element_Count();
 	for (unsigned int i = 0; i < count; i++) {
-		const BuffElementStruct &element = Info.Get_Element(i);
+		const BuffDataClass::ElementDataStruct &element = Info.Get_Element(i);
 		TooltipText += "\n ";
 		if (element.IsActive) {
 			TooltipText += '+';
@@ -341,7 +341,7 @@ void BuffGadgetClass::Unknown_666570()
 **	alternative tooltip) and 0x666570 (the tooltip text: the BuffInfoClass's tool tip, '(type)', then a line per element),
 **	then the template instances. The COMDATs this file brings that match: Get_Scrub_Type_Name 0x6669D0, the info's vector
 **	constructor / operator= 0x666B50 / 0x666B80, the element vector's _Ufill / _Ucopy / fill / copy_backward / _Destroy
-**	(0x666EE0 / 0x666E90 / 0x666F20 / 0x6670A0 / 0x561BD0), BuffElementStruct::operator= 0x667300, std::sort's _Sort_0 /
+**	(0x666EE0 / 0x666E90 / 0x666F20 / 0x6670A0 / 0x561BD0), BuffDataClass::ElementDataStruct::operator= 0x667300, std::sort's _Sort_0 /
 **	_Sort / _Unguarded_insert 0x667540 / 0x667B60 / 0x667D20 and the order BuffElementSortClass 0x667950.
 **
 **	The order compares MillisecondsClass::Time. At 0x6661F0 the client computes 'grew' before comparing the new

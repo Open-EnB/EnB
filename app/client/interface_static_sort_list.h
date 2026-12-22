@@ -15,7 +15,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -39,7 +38,7 @@ class RenderObjClass;
 class SimpleSceneClass;
 class SceneClass;
 class CameraClass;
-struct PIPSceneStruct;
+
 // InterfaceRenderClass: InterfaceStaticSortListClass's (nested, the thunk order)
 
 __STL_BEGIN_NAMESPACE
@@ -52,10 +51,10 @@ __STL_END_NAMESPACE
 // ahead of InterfaceRenderClass's destructor 0x6DAD10 and its PIPScenes vector (0x6DD0F0, 0x6DDC70)
 class InterfaceStaticSortListClass : public StaticSortListClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\interface_static_sort_list.cpp
 {
-public: class InterfaceRenderClass;
+public: class PIPSceneClass; class InterfaceRenderClass;
 	typedef std::hash_map<InterfaceMemberClass *, RefCountPtr<InterfaceRenderClass> > InterfaceMapType;	// NAME 3 agree qwen+sonnet: neutral
 	typedef std::hash_map<RenderObjClass *, RefCountPtr<InterfaceRenderClass> > RenderObjMapType;	// NAME 3 agree qwen+sonnet: neutral
-	typedef std::hash_map<SimpleSceneClass *, PIPSceneStruct *> PIPSceneMapType;					// NAME 3 agree qwen+sonnet: neutral
+	typedef std::hash_map<SimpleSceneClass *, PIPSceneClass *> PIPSceneMapType;					// NAME 3 agree qwen+sonnet: neutral
 
 	InterfaceStaticSortListClass();							// 0x6DA930  // NAME 5 thunk confirmed
 	virtual ~InterfaceStaticSortListClass();				// 0x6DB010 (scalar deleting 0x6DADB0)  // NAME 2 builder
@@ -103,11 +102,11 @@ public:
 		virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DC8B0 (the levels used)  // NAME 2 builder [robj 2, sort_level 2]
 
 		void Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DC8F0 (the levels used, around the PIP scenes; 0x6DB330 passes its scene reference through)  // NAME 1 neutral [scene 2, camera 2]: the method name misses the thunk order in either scene type
-		void Add_PIP(PIPSceneStruct *ps);						// 0x6DCAD0 (FAIL_IF '!ps', by the sort level)  // NAME 3 agree qwen+sonnet [ps 2]: neutral
-		void Remove_PIP(PIPSceneStruct *ps);					// 0x6DCD50 (FAIL_IF '!ps', 'find == PIPScenes.end()')  // NAME 3 agree qwen+sonnet [ps 2]: neutral
+		void Add_PIP(PIPSceneClass *ps);						// 0x6DCAD0 (FAIL_IF '!ps', by the sort level)  // NAME 3 agree qwen+sonnet [ps 2]: neutral
+		void Remove_PIP(PIPSceneClass *ps);					// 0x6DCD50 (FAIL_IF '!ps', 'find == PIPScenes.end()')  // NAME 3 agree qwen+sonnet [ps 2]: neutral
 
 		InterfaceMemberClass *Interface;								// +0x32C (the key of InterfaceMap)  // NAME 3 agree qwen+sonnet: neutral
-		std::vector<PIPSceneStruct *> PIPScenes;				// +0x330 (by the sort level, highest first)  // NAME 2: the asserts' 'find == PIPScenes.end()'
+		std::vector<PIPSceneClass *> PIPScenes;				// +0x330 (by the sort level, highest first)  // NAME 2: the asserts' 'find == PIPScenes.end()'
 		int Index;												// +0x340 (the place in InterfaceVector)  // NAME 3 agree qwen+sonnet: neutral
 		unsigned int MinSortLevel;								// +0x344 (the lowest level added since the last render)  // NAME 3 agree qwen+sonnet: neutral
 		unsigned int MaxSortLevel;								// +0x348 (the highest)  // NAME 3 agree qwen+sonnet: neutral
@@ -115,9 +114,9 @@ public:
 };
 
 // A picture-in-picture scene (the asserts' 'pip_scene', 'ps'; 0x14 bytes)
-struct PIPSceneStruct  // NAME 2: the asserts' pip_scene
-{
-	PIPSceneStruct(RefCountPtr<InterfaceStaticSortListClass::InterfaceRenderClass> owner, const RefCountPtr<SimpleSceneClass> &scene,	// 0x6DC2F0  // NAME 2 builder [owner 1, scene 1]: the parameters neutral
+class InterfaceStaticSortListClass::PIPSceneClass	// NAME 5 thunk confirmed; was PIPSceneStruct: the asserts' pip_scene
+{ public:
+	PIPSceneClass(RefCountPtr<InterfaceStaticSortListClass::InterfaceRenderClass> owner, const RefCountPtr<SimpleSceneClass> &scene,	// 0x6DC2F0  // NAME 2 builder [owner 1, scene 1]: the parameters neutral
 		const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level) :	// NAME 1 [camera, poly_budget, sort_level]: neutral
 		Owner(owner),
 		Scene(scene),
@@ -135,5 +134,6 @@ struct PIPSceneStruct  // NAME 2: the asserts' pip_scene
 	float PolyBudget;										// +0x0C (summed in PIPPolyBudget)  // NAME 3 agree qwen+sonnet: neutral
 	unsigned int SortLevel;									// +0x10  // NAME 3 agree qwen+sonnet: neutral
 };
+
 
 #endif

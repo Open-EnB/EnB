@@ -366,7 +366,7 @@
  },
  {
   "address": "0x6DAF80",
-  "symbol": "??1?$hash_map@PAVSimpleSceneClass@@PAUPIPSceneStruct@@U?$hash@PAVSimpleSceneClass@@@std@@U?$equal_to@PAVSimpleSceneClass@@@4@V?$allocator@PAUPIPSceneStruct@@@4@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@PAVSimpleSceneClass@@PAVPIPSceneClass@InterfaceStaticSortListClass@@U?$hash@PAVSimpleSceneClass@@@std@@U?$equal_to@PAVSimpleSceneClass@@@5@V?$allocator@PAVPIPSceneClass@InterfaceStaticSortListClass@@@5@@std@@QAE@XZ",
   "evidence": "the static sort list's constructor 0x6DA930 unwinds its PIPScenes (+0x58, interface_static_sort_list.h) through it: the funclets 0xAC39CB / 0xAC3ADB are `mov ecx, [ebp-N]; add ecx, 0x58; jmp` to it (IS 2026-11-01)"
  },
  {
@@ -1475,7 +1475,7 @@
  },
  {
   "address": "0x841F60",
-  "symbol": "??1?$vector@UItemFieldStruct@@V?$allocator@UItemFieldStruct@@@std@@@std@@QAE@XZ",
+  "symbol": "??1?$vector@UFieldStruct@ItemInfoClass@@V?$allocator@UFieldStruct@ItemInfoClass@@@std@@@std@@QAE@XZ",
   "evidence": "ItemInfoClass's constructors 0x83F490 / 0x83F710 and destructor 0x83F580 unwind its Fields (+0x08, item_info.h) through it: the funclets 0xAD7668 / 0xAD76A8 are `mov ecx, [ebp-N]; add ecx, 8; jmp` to it (C5 2026-11-12)"
  },
  {
@@ -13872,7 +13872,7 @@
  },
  {
   "address": "0x71CAB0",
-  "symbol": "?Get_Key_Text@KeyMappingStruct@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HAAV23@@Z",
+  "symbol": "?Get_Key_Text@KeyMappingClass@ControlKeysManager@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HAAV34@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was KeyMappingStruct::Get_Key_String",
   "replaces": "?Get_Key_String@KeyMappingStruct@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HAAV23@@Z"
  },
@@ -20619,7 +20619,7 @@
  },
  {
   "address": "0x80E8C0",
-  "symbol": "?Unknown_80E8C0@@YAXPAVRenderObjClass@@AAV?$vector@UDecalStruct@@V?$allocator@UDecalStruct@@@std@@@std@@PAVDecalLibraryClass@@@Z",
+  "symbol": "?Unknown_80E8C0@@YAXPAVRenderObjClass@@AAV?$vector@UDecalStruct@DecalPacketClass@@V?$allocator@UDecalStruct@DecalPacketClass@@@std@@@std@@PAVDecalLibraryClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80E8C0",
   "replaces": "?Unknown_80E8C0@@YAXPAVRenderObjClass@@AAV?$vector@UDecalStruct@@V?$allocator@UDecalStruct@@@std@@@std@@PAVSClientUnknown1334Class@@@Z"
  },
@@ -33278,14 +33278,14 @@
  },
  {
   "address": "0x5D6BC0",
-  "symbol": "?One_Time@UIPetitionPlayerNameClass@@UAEXXZ",
+  "symbol": "?One_Time@NameInterface@PetitionPlayerEntryInterface@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
   "kind": "function",
   "replaces": "?Unknown_54@UIPetitionPlayerNameClass@@UAEXXZ"
  },
  {
   "address": "0x5D6DC0",
-  "symbol": "?Update_Render@UIPetitionPlayerNameClass@@UAEXXZ",
+  "symbol": "?Update_Render@NameInterface@PetitionPlayerEntryInterface@@UAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
   "kind": "function",
   "replaces": "?Unknown_60@UIPetitionPlayerNameClass@@UAEXXZ"
@@ -38980,7 +38980,7 @@
  },
  {
   "address": "0x6DC7C0",
-  "symbol": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
+  "symbol": "?Render@PIPSceneClass@InterfaceStaticSortListClass@@QAEXABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z",
   "evidence": "0x6DC8F0 passes its scene reference straight through as 0x6DB330 does; the method name is not on the thunk order in either type (TO1 2026-12-11)",
   "kind": "function",
   "replaces": "?Render@PIPSceneStruct@@QAEXABV?$RefCountPtr@VSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@@Z"
@@ -41388,7 +41388,7 @@
  },
  {
   "address": "0x6DC2F0",
-  "symbol": "??0PIPSceneStruct@@QAE@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@ABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z",
+  "symbol": "??0PIPSceneClass@InterfaceStaticSortListClass@@QAE@V?$RefCountPtr@VInterfaceRenderClass@InterfaceStaticSortListClass@@@@ABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z",
   "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
   "kind": "function",
   "replaces": "??0PIPSceneStruct@@QAE@V?$RefCountPtr@VInterfaceRenderClass@@@@ABV?$RefCountPtr@VSimpleSceneClass@@@@ABV?$RefCountPtr@VCameraClass@@@@MI@Z"
@@ -41402,14 +41402,14 @@
  },
  {
   "address": "0x6DCAD0",
-  "symbol": "?Add_PIP@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXPAUPIPSceneStruct@@@Z",
+  "symbol": "?Add_PIP@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXPAVPIPSceneClass@2@@Z",
   "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
   "kind": "function",
   "replaces": "?Add_PIP@InterfaceRenderClass@@QAEXPAUPIPSceneStruct@@@Z"
  },
  {
   "address": "0x6DCD50",
-  "symbol": "?Remove_PIP@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXPAUPIPSceneStruct@@@Z",
+  "symbol": "?Remove_PIP@InterfaceRenderClass@InterfaceStaticSortListClass@@QAEXPAVPIPSceneClass@2@@Z",
   "evidence": "IM8 (run 2026-12-13): InterfaceRenderClass@@ is nested in the client (InterfaceRenderClass@InterfaceStaticSortListClass@, the thunk order); the name from our object",
   "kind": "function",
   "replaces": "?Remove_PIP@InterfaceRenderClass@@QAEXPAUPIPSceneStruct@@@Z"

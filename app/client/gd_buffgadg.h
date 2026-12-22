@@ -5,7 +5,7 @@
 **	0xB8CEF0 the client holds; the client holds no string of this header)
 **
 **	The buff gadget of ui_buff.cpp's display (table 0xAF9E70, 0xD8 bytes): one buff's icon with its count text
-**	('BuffCount'), its values (BuffDataClass: the ship's BuffArray.N) and their elements (BuffElementStruct: its
+**	('BuffCount'), its values (BuffDataClass: the ship's BuffArray.N) and their elements (BuffDataClass::ElementDataStruct: its
 **	Elements.N), over the 0x80-byte gadget of constructor 0x671300 (table 0xAFB278) over the button gadget.
 */
 #if defined(_MSC_VER)
@@ -24,10 +24,30 @@ class FontSys;
 class Vector2;
 class BuffInfoClass;  // NAME 5 thunk confirmed: a class (stl30k)
 
+// One buff's values (0x30 bytes; the ship's BuffArray.N)
+struct BuffDataClass  // NAME 5 thunk confirmed
+{ struct ElementDataStruct;
+	BuffDataClass();									// 0x665180
+	void Set_Scrub_Type_Name(const std::string &name);	// 0x6651C0  // NAME 1 [Set_Scrub_Type_Name, name]: the member it sets
+	std::string Get_Scrub_Type_Name() const { return ScrubTypeName; }	// 0x6669D0 (out of line in 0x666570)  // NAME 3 agree qwen+sonnet: the member it answers
+	void Set_Is_Permanent(bool permanent);				// 0x665340  // NAME 1 [Set_Is_Permanent, permanent]: the member it sets
+	void Set_Buff_Removal_Time(const DurationClass &time);	// 0x665360  // NAME 1 [Set_Buff_Removal_Time, time]: the member it sets
+	void Add_Element(const ElementDataStruct &element);	// 0x665390 (push_back)  // NAME 1 [Add_Element, element]: what it does
+	unsigned int Get_Element_Count() const;				// 0x665630  // NAME 3 agree qwen+sonnet: what it answers
+	int Get_Active_Count() const;						// 0x665670 (the elements with IsActive)  // NAME 3 agree qwen+sonnet: what it answers
+	const ElementDataStruct &Get_Element(unsigned int index) const;	// 0x6656A0 (FAIL_IF 'index >= Elements.size()': a static empty element)  // NAME 1 [Get_Element]: what it does; NAME 2 builder [index]: the FAIL_IF's
+	void Sort_Elements();								// 0x665A10 (std::sort: active first, the larger magnitude, the later expiry, the names)  // NAME 3 agree qwen+sonnet: what it does
+
+	std::string ScrubTypeName;							// +0x00  // NAME 3 agree qwen+sonnet: the aux field's
+	bool IsPermanent;									// +0x10  // NAME 3 agree qwen+sonnet: the aux field's
+	DurationClass RemovalTime;						// +0x18  // NAME 3 agree qwen+sonnet; was BuffRemovalTime: the aux field's
+	std::vector<ElementDataStruct> Elements;			// +0x20  // NAME 5 assert: gd_buffgadg.cpp l.94
+};
+
 // One buff element's values (0x30 bytes; the ship's BuffArray.N.Elements.N)
-struct BuffElementStruct	// NAME 2 builder: one element of a buff and its expiry
+struct BuffDataClass::ElementDataStruct	// NAME 5 thunk confirmed; was BuffElementStruct: one element of a buff and its expiry
 {
-	BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active);	// 0x665940  // NAME 2 builder [source_entity 2, source_object 2, magnitude 2, expiration_time 2, is_active 2]: values from the auxiliary element
+	ElementDataStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active);	// 0x665940  // NAME 2 builder [source_entity 2, source_object 2, magnitude 2, expiration_time 2, is_active 2]: values from the auxiliary element
 
 	// The copy constructor is implicit (0x667A60): the client emits it after BuffElementSortClass::operator() 0x667950, where VC6 puts an implicit member created at its first use (a user-declared one comes with its class)
 
@@ -36,26 +56,6 @@ struct BuffElementStruct	// NAME 2 builder: one element of a buff and its expiry
 	MillisecondsClass ExpirationTime;						// +0x20  // NAME 3 agree qwen+sonnet: the aux field's
 	int Magnitude;										// +0x28  // NAME 3 agree qwen+sonnet: the aux field's
 	bool IsActive;										// +0x2C  // NAME 3 agree qwen+sonnet: the aux field's
-};
-
-// One buff's values (0x30 bytes; the ship's BuffArray.N)
-struct BuffDataClass  // NAME 5 thunk confirmed
-{
-	BuffDataClass();									// 0x665180
-	void Set_Scrub_Type_Name(const std::string &name);	// 0x6651C0  // NAME 1 [Set_Scrub_Type_Name, name]: the member it sets
-	std::string Get_Scrub_Type_Name() const { return ScrubTypeName; }	// 0x6669D0 (out of line in 0x666570)  // NAME 3 agree qwen+sonnet: the member it answers
-	void Set_Is_Permanent(bool permanent);				// 0x665340  // NAME 1 [Set_Is_Permanent, permanent]: the member it sets
-	void Set_Buff_Removal_Time(const DurationClass &time);	// 0x665360  // NAME 1 [Set_Buff_Removal_Time, time]: the member it sets
-	void Add_Element(const BuffElementStruct &element);	// 0x665390 (push_back)  // NAME 1 [Add_Element, element]: what it does
-	unsigned int Get_Element_Count() const;				// 0x665630  // NAME 3 agree qwen+sonnet: what it answers
-	int Get_Active_Count() const;						// 0x665670 (the elements with IsActive)  // NAME 3 agree qwen+sonnet: what it answers
-	const BuffElementStruct &Get_Element(unsigned int index) const;	// 0x6656A0 (FAIL_IF 'index >= Elements.size()': a static empty element)  // NAME 1 [Get_Element]: what it does; NAME 2 builder [index]: the FAIL_IF's
-	void Sort_Elements();								// 0x665A10 (std::sort: active first, the larger magnitude, the later expiry, the names)  // NAME 3 agree qwen+sonnet: what it does
-
-	std::string ScrubTypeName;							// +0x00  // NAME 3 agree qwen+sonnet: the aux field's
-	bool IsPermanent;									// +0x10  // NAME 3 agree qwen+sonnet: the aux field's
-	DurationClass RemovalTime;						// +0x18  // NAME 3 agree qwen+sonnet; was BuffRemovalTime: the aux field's
-	std::vector<BuffElementStruct> Elements;			// +0x20  // NAME 5 assert: gd_buffgadg.cpp l.94
 };
 
 // The buff gadget (0xD8 bytes, table 0xAF9E70)
