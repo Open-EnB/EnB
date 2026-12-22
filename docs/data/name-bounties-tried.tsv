@@ -40,3 +40,4 @@ PlayingSoundStruct	FontAudioInstance	FOUND 12/15	coordinator	2026-12-22
 InputRecordStruct	InputActionRecord	FOUND 8/13	coordinator	2026-12-22
 ColorizationRegionStruct	RegionMaterialDefStruct	FOUND 7/11	coordinator	2026-12-22
 ProjectorReceiverCullClass	CullableProjectionTargetClass	FOUND 8/11	coordinator	2026-12-22
+FrameInterfaceClass	FrameTimerInt	FOUND 7/9	coordinator	2026-12-22

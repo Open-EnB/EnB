@@ -4,6 +4,33 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-22 (third session, morning; coordinator run on run/2026-12-22, PR #818, the user away): #703's displacement itemised and mostly closed; VC6's emission order read out of the compiler
+
+- **#703, still open:** the LOGIN buffer and `_ActiveUI` were 0x48 and 0x40 off, `Vector3Randomizer::Randomizer` 0x2E0; now 0x18, 0x18 and 0x30. The
+  first two stood at 0x8 until two errors stopped cancelling others: ui_shard's 4 bytes (fixed) and a chance fit in skill_data_peek
+  (undone by its proven names). `.bss` slides in seven places instead of about 30 (`bsskey.py steps`, new). Each is one named object: see §4 item 1.
+- **Image** (`no-thunk`, strict two-stage link): 7,972,936 -> 7,995,993 of 8,053,720 equal. Pairs: 0 lost, 2 gained.
+- **177 -> 203 of 216 objects have the client's order**, by seven builders. Most of the names are order-fit (NAME 2, provisional: they describe, they are
+  not proven). version and unknown_screenfade stay out of order: names that only sort were refused (D319).
+- **Unreferenced `.bss`**, in the form htmlview and ui_mfd already had: gadget 8, sclient 4, dbgmgr 4, encode 4, name 2, unknown_7cef30 6,
+  cordchannel 32 bytes, a packet object's 512; htmlview's block back to 260. Their owners are provisional (D137).
+- **Includes found by two oracles:** skillnam.cpp needs fontmanager.h (guard number, size and function order: 1 of 98 headers);
+  CordStatsClass has a header of its own, ahead of cordcon.h (function order; handlePacket stays exact).
+- **Emission order** (`tools/vc6/emitorder.py`, Opus 5.6): C2 emits the first needed body by its offset in the IL; 6 of 29,720
+  functions misplaced (nulls 3,935 and 22,209). C1XX's parse order: 600 of 600 synthetic programs, not proven on whole units.
+- **Names:** two- and three-word searches over the bounties (planted controls found) and the galaxy map's nesting: 15 classes
+  renamed beside it (ClientLegoInterface, RelationshipColorData, FontAudioInstance, ...), 198 slots from the galaxy map alone; FrameTimerInt is
+  proven and waits on the board.
+  SkillDataPeekClass's accessors carry the client's field strings, all const (5 of 5 slots).
+- **Refuted:** a static member more in SpaceClientClass; one missing include edge, or one header short of members, as a common cause
+  (scores at or below their nulls, twice); DurationTemplateClass (3 of 4 sibling slots miss; DurationClass itself still unknown after 6.6e8 forms).
+- **Calls:** CItemTemplateClass kept though item_template leaves its order (1,964 bytes; 9 of 18 slots prove the name). avatar_desc's
+  member-template constructor not landed (two forms fit, wt/e1 4eb943331). No include without evidence of the header: a trial of four
+  likely ones moved code and data elsewhere (65.8 % equal).
+- **Behaviour audit** (D328): nothing new since 2026-12-16 at 15c87d3e8. Harness check at 8aa815042: clienttest 106 of 106, udpreplay clean, handshake 54 of 54. Not run: the client, the test bed.
+- **Stage 1:** the updated stand-ins are on the local branch stage1/2026-12-22 (worktree S1, not pushed). Once #818 is on master: merge
+  master into it and push it as build/2004-02-05. Until then the strict link needs `ENB_STAGE1_REF=stage1/2026-12-22`.
+
 ### 2026-12-22 (second session, coordinator): `.bss` sizes read from the client's spacing; the board stops offering impossible fixes
 
 - **Sizes** (`bsskey.py sizes`): LINK gives S bytes a slot of S + S/5, so the spacing of the client's objects tells each
@@ -237,6 +264,7 @@ The rules in force. Rows consolidated or archived on 2026-12-02 (merged stubs, o
 | D332 | 2026-12-21 | the user (direction), coordinator (form): **a layout change is judged by the linked image, per function, beside the pairs.** For a contributor's PR the image comparison is information, never a refusal, and the maintainer's side carries any stage-1 stand-in; for a maintainer's run an unexplained rise in differing bytes stops the landing | pairs mask relocations and order; #691, #692 and #797 left the exact image unlinkable for five days unseen |
 | D333 | 2026-12-21 | the user: **one model ladder and small runs** (builders.md §4). Builders: Sonnet 5.6 medium -> Opus 5.6 medium -> Opus 5.6 extra high -> parked. agy: Gemini 4 Neon, medium. Replaces every earlier model rule and the aim of spending the quota | several ladders disagreed |
 | D334 | 2026-12-21 | the user (direction): **contributors first.** Three boards of claimable rows, each with a clear end; a tried and recorded miss is a finished claim | one contributor landed most of the week's work |
+| D335 | 2026-12-22 | coordinator (D246): **an include enters the source only when a second oracle names the header.** A guard number or a `.bss` size proves that one is missing, not which; function order (`emitorder.py`), a type the file uses or an assert line has to pick it. Until then the object stays on §4 with its shortlist | dozens of headers fit one guard; a trial of four likely ones moved code and data elsewhere (image 65.8 % equal) |
 
 ## 3. Open decisions
 
@@ -250,27 +278,28 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 Open work only. Figures come from the tools named; re-run them, do not copy them forward. The leads of the list this
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
-**The finish line** (D330; exact image at wt/bss2, 2026-12-21, `imagediff.py --exact`, `imageresidue.py`): 7,972,911 of
-8,053,720 bytes equal outside the thunk table, 99.00 %. Beside it (D331): 10,110 of 19,983 thunk slots confirmed, 50.6 % (2026-12-22).
+**The finish line** (D330; exact image of run/2026-12-22, `imagediff.py --exact`): 7,995,993 of 8,053,720 bytes equal outside
+the thunk table, 99.28 %. Beside it (D331): 10,308 of 19,983 thunk slots confirmed. How the rest splits (operands, displaced code,
+fill) was last measured on 2026-12-21: run `imageresidue.py` before choosing.
 
-| What differs, outside thunk references | Bytes | Work |
-|---|---|---|
-| Address operands in functions, nearly all `.bss` | 40,852 | 1 |
-| Code bytes of functions, all in displaced bodies | 18,782 | 2 |
-| Everything else (fill, tail, `.reloc`, `.rdata`, `.data`) | about 14,900 | 3 |
-
-1. **`.bss` order** ([data/bss-order.md](data/bss-order.md), 39 of 216 objects). It is also behaviour: #703. Work it in address order: a region is right only
-   once every size step before it is (`bsskey.py sizes`). First the plain guards of the wrong class (`bsskey.py classes`:
-   which header do skillnam and bandwidthaccounting include that ours do not?), then variables with narrow windows, then
-   guards in functions whose names are proven. Missing data by size: the 512-byte buffer among the packets, 0x22 bytes in
-   cordchannel, 0x14 in main (a stand-in file), about 0xB in sclient, 0x10 in htmlview.
-2. **Emission order** (182 functions; ten files hold 80 %: spln_db, unknown_79d250, enbassetmgr, avatar_desc, sclient,
-   cordcon, symbol_substitution, tcpconn, px, skillnam). `lagmodel.py`'s 13 rules were measured from outside; read the
-   order out of C1XX.DLL / C2.DLL as was done for the `.bss` key. Predict two files it was not fitted on before using it.
+1. **`.bss` order** ([data/bss-order.md](data/bss-order.md)). It is also behaviour: #703. `bsskey.py steps` lists what still
+   slides, 8 bytes each. Four objects lack an include whose guard number shows it but no second oracle names (D335):
+   * landdmap: +2, +3, +4 or +8 fits; mesh.h, enbassetmgr.h, hanim.h, textureloader.h, fontmanager.h give the order, the file uses none.
+   * co: exactly +2 ahead of line 320 (Update_Radius' guard); about 20 headers give it, among them chat_filter.h and random.h.
+   * nav_list_builder: 100 or more, ours 85. bandwidthaccounting: 100 or more, ours 31.
+   * skill_data_peek: with its proven names the guard needs +1 and Affiliations' static another scope or name (attempts.csv 0x6A5730).
+   Also: item_template left its order with CItemTemplateClass (another part of `$S229`'s name is wrong); version, unknown_screenfade
+   and skill_ability_names want real names; control_keys_manager is a contributor's (#810).
+2. **Emission order** (`tools/vc6/emitorder.py client UNIT` says which body moves and what the client's order asks for). Left:
+   spln_db (22,817 to 35,658 more bytes of IL ahead of GenericNode), enbassetmgr (at least 173 more bytes inside wwstring.h: look for
+   E&B additions there), px (as a /YX unit), avatar_desc (two forms fit; one is on wt/e1), sclient, tcpconn and symbol_substitution (the
+   right order costs the function: attempts.csv). C1XX's half of the rule is not proven on whole units.
 3. **The rest of the image**, after 1 and 2: re-measure first, most of it follows them.
-4. **Names** ([data/name-bounties.md](data/name-bounties.md)): land the proven ones, regenerate the board (each landing
-   narrows its neighbours' windows), search again.
+4. **Names** ([data/name-bounties.md](data/name-bounties.md)): search again after each landing. What worked: two and three words,
+   `...Interface` / `...DynamicWindow` / `C...` forms, nesting, unsigned keys, const getters, a field's own string as its accessor's name.
+   DurationClass (61 slots) resists: test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0), whose names are otherwise known.
 5. **Budget devices** ([data/budget-devices.md](data/budget-devices.md), 168 rows): the contributors' main line.
-6. **Checks owed:** `behaudit.py all` over app and the libraries for the landings since 2026-12-16 (D328); the test bed's
-   default set on the exact image; pad-held.json re-measured once the headers settle.
-7. **Tools:** the image comparison in `vc6-verify` (D332): report only at first, then a gate for maintainers' runs.
+6. **Checks owed:** the test bed's default set and one client run on the exact image after run 2026-12-22; pad-held.json re-measured
+   once the headers settle.
+7. **Stage 1:** once #818 is on master, merge master into stage1/2026-12-22 and push it as build/2004-02-05.
+8. **Tools:** the image comparison in `vc6-verify` (D332): report only at first, then a gate for maintainers' runs.
