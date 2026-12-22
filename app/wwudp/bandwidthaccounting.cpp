@@ -73,7 +73,7 @@ public:
 	static void Record_Out(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D510  // NAME 2: what it does
 	static void Compute_Rates(unsigned int msec);														// 0x84D730  // NAME 2: what it does
 
-	private: static DynamicVectorClass<BandwidthStatsStruct> BandwidthList; public:	// NAME 2 order-fit, provisional; was Entries: 0xBF4048, private as its Sort_Stats / Reset_Stats
+	private: static DynamicVectorClass<BandwidthStatsStruct> BandwidthList; public:	// NAME 2 builder: order-fit, provisional; was Entries: 0xBF4048, private as its Sort_Stats / Reset_Stats
 	static unsigned int BytesOut;			// NAME 3 agree qwen+sonnet: 0xBF4060
 	static unsigned int BytesIn;			// NAME 3 agree qwen+sonnet: 0xBF4064
 	static unsigned int PacketsOut;			// NAME 3 agree qwen+sonnet: 0xBF4068
@@ -100,7 +100,7 @@ public:
 	static int LastOutIndex;				// NAME 3 agree qwen+sonnet: 0xBB13F4
 };
 
-DynamicVectorClass<BandwidthAccountingClass::BandwidthStatsStruct> BandwidthAccountingClass::BandwidthList;
+DynamicVectorClass<BandwidthAccountingClass::BandwidthStatsStruct> BandwidthAccountingClass::BandwidthList;	// NAME 2 builder: order-fit, provisional; was Entries
 unsigned int BandwidthAccountingClass::BytesOut = 0;	// NAME 3 agree qwen+sonnet
 unsigned int BandwidthAccountingClass::BytesIn = 0;	// NAME 3 agree qwen+sonnet
 unsigned int BandwidthAccountingClass::PacketsOut = 0;	// NAME 3 agree qwen+sonnet
@@ -196,7 +196,7 @@ void BandwidthAccountingClass::Run()
 	Sizes[2] = 0;
 	Sizes[3] = 0;
 	Sizes[4] = 0;
-	for (int i = BandwidthList.Count() - 1; i >= 0; i--) {
+	for (int i = BandwidthList.Count() - 1; i >= 0; i--) {	// NAME 2 builder: an index into the list
 		BandwidthList[i].Idle++;
 		if (BandwidthList[i].Idle > 10) {
 			BandwidthList.Delete(i);
@@ -273,11 +273,11 @@ void BandwidthAccountingClass::Print_Address(int index, int row)
 {
 	in_addr ip;
 	ip.s_addr = htonl(BandwidthList[index].Ip);
-	int port = BandwidthList[index].Port;
-	unsigned int bw_out = BandwidthList[index].BwOut;
-	unsigned int bw_in = BandwidthList[index].BwIn;
-	unsigned int pps_out = BandwidthList[index].PpsOut;
-	unsigned int pps_in = BandwidthList[index].PpsIn;
+	int port = BandwidthList[index].Port;	// NAME 2 builder: the entry's
+	unsigned int bw_out = BandwidthList[index].BwOut;	// NAME 2 builder: the entry's
+	unsigned int bw_in = BandwidthList[index].BwIn;	// NAME 2 builder: the entry's
+	unsigned int pps_out = BandwidthList[index].PpsOut;	// NAME 2 builder: the entry's
+	unsigned int pps_in = BandwidthList[index].PpsIn;	// NAME 2 builder: the entry's
 	Message_Stat(WINDOW_IP, "", __FILE__, __LINE__, 0, row, "%s : %d      ", inet_ntoa(ip), port);
 	Message_Stat(WINDOW_IP, "", __FILE__, __LINE__, 26, row, "%05d     %05d    %03d        %03d", bw_out, bw_in, pps_out, pps_in);
 }
@@ -394,7 +394,7 @@ void BandwidthAccountingClass::Sort_Stats()
 // 0x84D1C0
 void BandwidthAccountingClass::Reset_Stats()
 {
-	int size = BandwidthList.Length();
+	int size = BandwidthList.Length();	// NAME 2 builder: the list's length, kept over the reset
 	((VectorClass<BandwidthStatsStruct> &)BandwidthList).Clear();		// virtual calls in the client
 	((VectorClass<BandwidthStatsStruct> &)BandwidthList).Resize(size);
 	InCacheInvalid = true;
@@ -409,7 +409,7 @@ void BandwidthAccountingClass::Reset_Stats()
 // 0x84D240: the address's index; with add, a new entry when it has none (-1 without).
 int BandwidthAccountingClass::Find(unsigned int ip, unsigned short port, bool add)
 {
-	for (int i = 0; i < BandwidthList.Count(); i++) {
+	for (int i = 0; i < BandwidthList.Count(); i++) {	// NAME 2 builder: an index into the list
 		if (ip == BandwidthList[i].Ip && port == BandwidthList[i].Port) {
 			return i;
 		}
@@ -509,7 +509,7 @@ sizes:
 void BandwidthAccountingClass::Compute_Rates(unsigned int msec)
 {
 	if (msec != 0) {
-		for (int i = 0; i < BandwidthList.Count(); i++) {
+		for (int i = 0; i < BandwidthList.Count(); i++) {	// NAME 2 builder: an index into the list
 			BandwidthStatsStruct &e = BandwidthList[i];	// NAME 2 builder
 			if (e.ExtraOut != 0) {
 				e.ExtraBwOut = (unsigned int)((float)(e.ExtraOut * 8000) / (float)msec);

@@ -118,7 +118,7 @@ protected:
 	// E&B (names not known): Render's transform setup, index fill and vertex fill
 	void						Unknown_Fill_Indices(DynamicIBAccessClass * iba);
 	void						Unknown_Fill_Vertices(DynamicVBAccessClass * vba, const Vector3 * offset);
-	void						Set_Line_Transforms(const Matrix4x4 & view, const Matrix3D & transform, Vector3 * offset);	// NAME 2 order-fit, provisional; was Unknown_Set_Transforms: its static identity (0xC07688) and guard (0xC07664) take the client's .bss order
+	void						Set_Line_Transforms(const Matrix4x4 & view, const Matrix3D & transform, Vector3 * offset);	// NAME 2 builder: order-fit, provisional; was Unknown_Set_Transforms: its static identity (0xC07688) and guard (0xC07664) take the client's .bss order
 
 
 	ShareBufferClass<Vector3> *			StartLineLoc;	// World/cameraspace point locs

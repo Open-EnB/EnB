@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5263 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5264 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5870 | 25 |
-| 2 | one namer's description of what it is or does | 16095 | 2888 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15826 | 4022 |
+| 3 | two models agree, and the name follows the conventions | 5869 | 25 |
+| 2 | one namer's description of what it is or does | 16116 | 2887 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
 
@@ -1041,11 +1041,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F4F30` | `app/client/co.cpp:776` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:787` | neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown |
 | 1 | `ClientObjectClass::Unknown_6F5090` | `app/client/co.cpp:793` | neutral: the +0x8C list |
-| 1 | `Unknown_6F51D0` | `app/client/co.cpp:860` | neutral: a placeholder kept; the parameters are 0x6F5140's |
 | 1 | `ClientObjectClass::Unknown_1C` | `app/client/co.cpp:863` | neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown |
 | 1 | `Unknown_6F5140` | `app/client/co.cpp:871` | untagged neutral name |
 | 1 | `Get_Unknown1320` | `app/client/co.cpp:875` | untagged neutral name |
-| 1 | `Unknown_6F51D0` | `app/client/co.cpp:885` | neutral: a placeholder kept (the prototype above scores the parameters) |
 | 1 | `Unknown_764030` | `app/client/co.cpp:910` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/client/co.cpp:917` | untagged neutral name |
 | 1 | `robj` | `app/client/co.cpp:926` | neutral: a filler kept (the model the asset manager made) |
@@ -8517,12 +8515,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_line_display.cpp:688` | untagged neutral name |
 | 1 | `i` | `app/client/ui_line_display.cpp:770` | neutral: parameter of i |
 | 1 | `LineDisplayTextClass` | `app/client/ui_line_display.h:35` | neutral (D10): what the line display keeps per STR-n |
-| 1 | `arg` | `app/client/ui_line_display.h:79` | neutral: parameter of Change_View |
-| 1 | `Add_Line_7` | `app/client/ui_line_display.h:83` | neutral (D10): Add_Line at priority 7 |
-| 1 | `Add_Line_3` | `app/client/ui_line_display.h:84` | neutral (D10): Add_Line at priority 3 |
-| 1 | `UnknownAD` | `app/client/ui_line_display.h:99` | untagged neutral name |
-| 1 | `UnknownB0` | `app/client/ui_line_display.h:100` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/ui_line_display.h:101` | untagged neutral name |
+| 1 | `arg` | `app/client/ui_line_display.h:80` | neutral: parameter of Change_View |
+| 1 | `Add_Line_7` | `app/client/ui_line_display.h:84` | neutral (D10): Add_Line at priority 7 |
+| 1 | `Add_Line_3` | `app/client/ui_line_display.h:85` | neutral (D10): Add_Line at priority 3 |
+| 1 | `UnknownAD` | `app/client/ui_line_display.h:100` | untagged neutral name |
+| 1 | `UnknownB0` | `app/client/ui_line_display.h:101` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/ui_line_display.h:102` | untagged neutral name |
 | 1 | `Unknown0C9` | `app/client/ui_log.cpp:76` | untagged neutral name |
 | 1 | `Unknown_B08C98` | `app/client/ui_log.cpp:118` | untagged neutral name |
 | 1 | `Unknown_B08CA8` | `app/client/ui_log.cpp:118` | untagged neutral name |
@@ -16931,6 +16929,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `object` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `bone_name` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
+| 2 | `ini` | `app/client/co.cpp:323` | builder: cbasset.ini |
+| 2 | `section` | `app/client/co.cpp:327` | builder: the ini's section, BASE-n |
+| 2 | `radius` | `app/client/co.cpp:329` | builder: the ini key |
 | 2 | `rotation` | `app/client/co.cpp:427` | builder; was v: angular velocity from slot +0x14 |
 | 2 | `tilt` | `app/client/co.cpp:428` | builder; was x: the scaled Z component |
 | 2 | `scale` | `app/client/co.cpp:429` | builder; was k: the multiplier for the object's type |
@@ -16949,11 +16950,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `y` | `app/client/co.cpp:624` | builder: whether Y was clamped |
 | 2 | `pos` | `app/client/co.cpp:741` | builder: the position now |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
-| 2 | `base_asset` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
-| 2 | `client` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
-| 2 | `scale` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
-| 2 | `hsv_shift` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
+| 2 | `Make_Render_Obj` | `app/client/co.cpp:860` | builder: order-fit, provisional; was Unknown_6F51D0: it makes the model of a BASE-n section; the parameters are 0x6F5140's |
+| 2 | `base_asset` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
+| 2 | `client` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
+| 2 | `scale` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
+| 2 | `hsv_shift` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
 | 2 | `sclient` | `app/client/co.cpp:873` | builder: the client as its space client, NULL without one |
+| 2 | `robj` | `app/client/co.cpp:878` | builder: the model made |
+| 2 | `Make_Render_Obj` | `app/client/co.cpp:885` | builder: as the prototype |
+| 2 | `base_asset` | `app/client/co.cpp:885` | builder: parameter of Make_Render_Obj |
+| 2 | `client` | `app/client/co.cpp:885` | builder: parameter of Make_Render_Obj |
+| 2 | `scale` | `app/client/co.cpp:885` | builder: parameter of Make_Render_Obj |
+| 2 | `hsv_shift` | `app/client/co.cpp:885` | builder: parameter of Make_Render_Obj |
 | 2 | `ini` | `app/client/co.cpp:887` | builder: basset.ini's sections |
 | 2 | `list` | `app/client/co.cpp:910` | builder: the render-state list of the RSLID section and the track model made of it |
 | 2 | `track` | `app/client/co.cpp:910` | builder: the render-state list of the RSLID section and the track model made of it |
@@ -22934,32 +22942,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Text` | `app/client/ui_line_display.h:46` | the ini key |
 | 2 | `FontType` | `app/client/ui_line_display.h:47` | the ini key |
 | 2 | `Chance` | `app/client/ui_line_display.h:48` | the ini key |
-| 2 | `LineDisplayFont` | `app/client/ui_line_display.h:55` | builder |
-| 2 | `name` | `app/client/ui_line_display.h:55` | builder: parameter of LineDisplayFont |
-| 2 | `Show` | `app/client/ui_line_display.h:56` | describes what it does |
-| 2 | `Get_Text` | `app/client/ui_line_display.h:58` | describes what it does |
-| 2 | `Name` | `app/client/ui_line_display.h:60` | the ini key |
-| 2 | `Text` | `app/client/ui_line_display.h:61` | describes what it holds |
-| 2 | `client` | `app/client/ui_line_display.h:70` | builder: parameter of LineDisplayInterface |
-| 2 | `Activate` | `app/client/ui_line_display.h:73` | d24: override of the NAME 5 virtual |
-| 2 | `Process_Input` | `app/client/ui_line_display.h:76` | d24: override of the NAME 5 virtual |
-| 2 | `manager` | `app/client/ui_line_display.h:77` | builder: parameter of Install_Control_Keys |
-| 2 | `view` | `app/client/ui_line_display.h:79` | builder: parameter of Change_View |
-| 2 | `Format_Line` | `app/client/ui_line_display.h:81` | describes what it does |
-| 2 | `Add_Line` | `app/client/ui_line_display.h:82` | describes what it does |
-| 2 | `Show_Ephemeral` | `app/client/ui_line_display.h:85` | describes what it does |
-| 2 | `Flush_Lines` | `app/client/ui_line_display.h:86` | describes what it does |
-| 2 | `Clear` | `app/client/ui_line_display.h:87` | describes what it does |
-| 2 | `Skip` | `app/client/ui_line_display.h:88` | describes what it does |
-| 2 | `type` | `app/client/ui_line_display.h:90` | builder: parameter of Find_Ephemeral |
-| 2 | `Find_Text` | `app/client/ui_line_display.h:91` | describes what it does |
-| 2 | `Current` | `app/client/ui_line_display.h:94` | builder |
-| 2 | `HistoryMode` | `app/client/ui_line_display.h:98` | describes what it holds |
-| 2 | `Strings` | `app/client/ui_line_display.h:104` | describes what it holds |
-| 2 | `Style` | `app/client/ui_line_display.h:105` | describes what it holds |
-| 2 | `Text` | `app/client/ui_line_display.h:112` | describes what it holds |
-| 2 | `Font` | `app/client/ui_line_display.h:113` | describes what it holds |
-| 2 | `DisplayTimeMS` | `app/client/ui_line_display.h:114` | builder |
+| 2 | `LineDisplayFont` | `app/client/ui_line_display.h:56` | builder |
+| 2 | `name` | `app/client/ui_line_display.h:56` | builder: parameter of LineDisplayFont |
+| 2 | `Show` | `app/client/ui_line_display.h:57` | describes what it does |
+| 2 | `Get_Text` | `app/client/ui_line_display.h:59` | describes what it does |
+| 2 | `Name` | `app/client/ui_line_display.h:61` | the ini key |
+| 2 | `Text` | `app/client/ui_line_display.h:62` | describes what it holds |
+| 2 | `client` | `app/client/ui_line_display.h:71` | builder: parameter of LineDisplayInterface |
+| 2 | `Activate` | `app/client/ui_line_display.h:74` | d24: override of the NAME 5 virtual |
+| 2 | `Process_Input` | `app/client/ui_line_display.h:77` | d24: override of the NAME 5 virtual |
+| 2 | `manager` | `app/client/ui_line_display.h:78` | builder: parameter of Install_Control_Keys |
+| 2 | `view` | `app/client/ui_line_display.h:80` | builder: parameter of Change_View |
+| 2 | `Format_Line` | `app/client/ui_line_display.h:82` | describes what it does |
+| 2 | `Add_Line` | `app/client/ui_line_display.h:83` | describes what it does |
+| 2 | `Show_Ephemeral` | `app/client/ui_line_display.h:86` | describes what it does |
+| 2 | `Flush_Lines` | `app/client/ui_line_display.h:87` | describes what it does |
+| 2 | `Clear` | `app/client/ui_line_display.h:88` | describes what it does |
+| 2 | `Skip` | `app/client/ui_line_display.h:89` | describes what it does |
+| 2 | `type` | `app/client/ui_line_display.h:91` | builder: parameter of Find_Ephemeral |
+| 2 | `Find_Text` | `app/client/ui_line_display.h:92` | describes what it does |
+| 2 | `Current` | `app/client/ui_line_display.h:95` | builder |
+| 2 | `HistoryMode` | `app/client/ui_line_display.h:99` | describes what it holds |
+| 2 | `Strings` | `app/client/ui_line_display.h:105` | describes what it holds |
+| 2 | `Style` | `app/client/ui_line_display.h:106` | describes what it holds |
+| 2 | `Text` | `app/client/ui_line_display.h:113` | describes what it holds |
+| 2 | `Font` | `app/client/ui_line_display.h:114` | describes what it holds |
+| 2 | `DisplayTimeMS` | `app/client/ui_line_display.h:115` | builder |
 | 2 | `LogEntryButtonNames` | `app/client/ui_log.cpp:66` | builder: what it holds; was Unknown_B80F58  // PLACEMENT: provisional (D137): both tables ui_log.cpp's by .data position alone (0xB80F54, 0xB80F70) |
 | 2 | `LogEntryTextNames` | `app/client/ui_log.cpp:67` | builder: what it holds; was Unknown_B80F74 |
 | 2 | `space_client` | `app/client/ui_log.cpp:114` | builder: the client assigned to the log editor |
@@ -25398,12 +25406,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `j` | `app/common/item_template.cpp:19` | builder: parameter of CItemTemplateClass::CItemTemplateClass |
 | 2 | `k` | `app/common/item_template.cpp:19` | builder: parameter of CItemTemplateClass::CItemTemplateClass |
 | 2 | `l` | `app/common/item_template.cpp:19` | builder: parameter of CItemTemplateClass::CItemTemplateClass |
-| 2 | `asset_ini` | `app/common/item_template.cpp:41` | builder; was ini: an order fit (bssorder: the client's guard 0xBF3270, _PermStringInit 0xBF3271, then this 0xBF3278; 5 of 19 names fit, a weak tiebreak) |
-| 2 | `file` | `app/common/item_template.cpp:44` | builder |
-| 2 | `CItemTemplateClass::~CItemTemplateClass` | `app/common/item_template.cpp:55` | builder |
-| 2 | `item_template_id` | `app/common/item_template.cpp:81` | builder: parameter of Find_Item_Template |
-| 2 | `node` | `app/common/item_template.cpp:83` | builder |
-| 2 | `node` | `app/common/item_template.cpp:83` | builder: parameter of node |
+| 2 | `base_asset_ini` | `app/common/item_template.cpp:40` | builder: order-fit, provisional: basset.ini's BASE-n sections; with the unbraced if above (scope ?6?) the client's .bss order |
+| 2 | `file` | `app/common/item_template.cpp:43` | builder |
+| 2 | `CItemTemplateClass::~CItemTemplateClass` | `app/common/item_template.cpp:54` | builder |
+| 2 | `item_template_id` | `app/common/item_template.cpp:80` | builder: parameter of Find_Item_Template |
+| 2 | `node` | `app/common/item_template.cpp:82` | builder |
+| 2 | `node` | `app/common/item_template.cpp:82` | builder: parameter of node |
 | 2 | `item_template.h` | `app/common/item_template.h:4` | builder: named after item_template.cpp, the file that defines these |
 | 2 | `item_template_id` | `app/common/item_template.h:11` | builder: parameter of Find_Item_Template |
 | 2 | `client` | `app/common/item_template.h:11` | builder: parameter of Find_Item_Template |
@@ -29819,6 +29827,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UpdateMin` | `app/shared/land.h:288` | the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70) |
 | 2 | `NormalTable` | `app/shared/land.h:300` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
+| 2 | `vs_consts` | `app/shared/landdmap.cpp:206` | builder: order-fit, provisional: vertex shader constant 11; with the unbraced return above (scope ?3?) the client's .bss order |
 | 2 | `registry` | `app/shared/landdmap.cpp:437` | builder |
 | 2 | `v` | `app/shared/landdmap.cpp:468` | builder |
 | 2 | `verts` | `app/shared/landdmap.cpp:525` | builder |
@@ -31584,15 +31593,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Record_In` | `app/wwudp/bandwidthaccounting.cpp:72` | what it does |
 | 2 | `Record_Out` | `app/wwudp/bandwidthaccounting.cpp:73` | what it does |
 | 2 | `Compute_Rates` | `app/wwudp/bandwidthaccounting.cpp:74` | what it does |
-| 2 | `Entries` | `app/wwudp/bandwidthaccounting.cpp:76` | 0xBF4048 |
+| 2 | `public:` | `app/wwudp/bandwidthaccounting.cpp:76` | builder: order-fit, provisional; was Entries: 0xBF4048, private as its Sort_Stats / Reset_Stats |
 | 2 | `BwIn` | `app/wwudp/bandwidthaccounting.cpp:82` | 0xBF4074 |
 | 2 | `PpsOut` | `app/wwudp/bandwidthaccounting.cpp:83` | 0xBF4078 |
 | 2 | `PpsIn` | `app/wwudp/bandwidthaccounting.cpp:84` | 0xBF407C |
 | 2 | `Sizes` | `app/wwudp/bandwidthaccounting.cpp:90` | 0xBF4094 datagrams out by size: <= 50, < 100, < 250, < 576, larger |
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
+| 2 | `BandwidthAccountingClass::BandwidthList` | `app/wwudp/bandwidthaccounting.cpp:103` | builder: order-fit, provisional; was Entries |
+| 2 | `for` | `app/wwudp/bandwidthaccounting.cpp:199` | builder: an index into the list |
+| 2 | `port` | `app/wwudp/bandwidthaccounting.cpp:276` | builder: the entry's |
+| 2 | `bw_out` | `app/wwudp/bandwidthaccounting.cpp:277` | builder: the entry's |
+| 2 | `bw_in` | `app/wwudp/bandwidthaccounting.cpp:278` | builder: the entry's |
+| 2 | `pps_out` | `app/wwudp/bandwidthaccounting.cpp:279` | builder: the entry's |
+| 2 | `pps_in` | `app/wwudp/bandwidthaccounting.cpp:280` | builder: the entry's |
 | 2 | `x` | `app/wwudp/bandwidthaccounting.cpp:376` | builder |
 | 2 | `y` | `app/wwudp/bandwidthaccounting.cpp:377` | builder |
+| 2 | `size` | `app/wwudp/bandwidthaccounting.cpp:397` | builder: the list's length, kept over the reset |
+| 2 | `for` | `app/wwudp/bandwidthaccounting.cpp:412` | builder: an index into the list |
 | 2 | `e` | `app/wwudp/bandwidthaccounting.cpp:418` | builder |
+| 2 | `for` | `app/wwudp/bandwidthaccounting.cpp:512` | builder: an index into the list |
 | 2 | `e` | `app/wwudp/bandwidthaccounting.cpp:513` | builder |
 | 2 | `BandwidthAccountingClass::BandwidthStatsStruct::operator` | `app/wwudp/bandwidthaccounting.cpp:561` | builder |
 | 2 | `other` | `app/wwudp/bandwidthaccounting.cpp:561` | builder: parameter of BandwidthAccountingClass::BandwidthStatsStruct::operator |
@@ -33617,7 +33636,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `EntryName` | `app/client/mv3dview.h:71` | agree qwen+sonnet: what the INI calls take it as |
 | 3 | `NavLinkStruct` | `app/client/nav_list_builder.cpp:14` | agree qwen+sonnet: neutral; the assert's 'link' |
 | 3 | `Distance` | `app/client/nav_list_builder.cpp:19` | agree qwen+sonnet: what it holds |
-| 3 | `NavNodeStruct` | `app/client/nav_list_builder.cpp:23` | agree qwen+sonnet: neutral; the asserts' 'nav_points' |
 | 3 | `Object` | `app/client/nav_list_builder.cpp:28` | agree qwen+sonnet: what it holds |
 | 3 | `Radius` | `app/client/nav_list_builder.cpp:29` | agree qwen+sonnet: what it holds |
 | 3 | `Links` | `app/client/nav_list_builder.cpp:30` | agree qwen+sonnet: what it holds |
@@ -34880,17 +34898,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Pick_Font` | `app/client/ui_line_display.h:41` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Type` | `app/client/ui_line_display.h:42` | agree qwen+sonnet: describes what it does |
 | 3 | `TotalChance` | `app/client/ui_line_display.h:49` | agree qwen+sonnet: describes what it holds |
-| 3 | `Get_Name` | `app/client/ui_line_display.h:57` | agree qwen+sonnet: describes what it does |
-| 3 | `Install_Control_Keys` | `app/client/ui_line_display.h:77` | agree qwen+sonnet; was Unknown_70 |
-| 3 | `Update_Mission_Messages` | `app/client/ui_line_display.h:89` | agree qwen+sonnet; was Unknown_5A8350 |
-| 3 | `Find_Ephemeral` | `app/client/ui_line_display.h:90` | agree qwen+sonnet: describes what it does |
-| 3 | `Queue` | `app/client/ui_line_display.h:95` | agree qwen+sonnet; was Lines: describes what it holds |
-| 3 | `History` | `app/client/ui_line_display.h:96` | agree qwen+sonnet: describes what it holds |
-| 3 | `HistoryIndex` | `app/client/ui_line_display.h:97` | agree qwen+sonnet: describes what it holds |
-| 3 | `MissionsInitialized` | `app/client/ui_line_display.h:102` | agree qwen+sonnet; was UnknownB8 |
-| 3 | `EphemeralMap` | `app/client/ui_line_display.h:103` | agree qwen+sonnet; was Ephemerals: describes what it holds |
-| 3 | `IsPersistent` | `app/client/ui_line_display.h:106` | agree qwen+sonnet; was UnknownFC |
-| 3 | `Priority` | `app/client/ui_line_display.h:115` | agree qwen+sonnet: describes what it holds |
+| 3 | `Get_Name` | `app/client/ui_line_display.h:58` | agree qwen+sonnet: describes what it does |
+| 3 | `Install_Control_Keys` | `app/client/ui_line_display.h:78` | agree qwen+sonnet; was Unknown_70 |
+| 3 | `Update_Mission_Messages` | `app/client/ui_line_display.h:90` | agree qwen+sonnet; was Unknown_5A8350 |
+| 3 | `Find_Ephemeral` | `app/client/ui_line_display.h:91` | agree qwen+sonnet: describes what it does |
+| 3 | `Queue` | `app/client/ui_line_display.h:96` | agree qwen+sonnet; was Lines: describes what it holds |
+| 3 | `History` | `app/client/ui_line_display.h:97` | agree qwen+sonnet: describes what it holds |
+| 3 | `HistoryIndex` | `app/client/ui_line_display.h:98` | agree qwen+sonnet: describes what it holds |
+| 3 | `MissionsInitialized` | `app/client/ui_line_display.h:103` | agree qwen+sonnet; was UnknownB8 |
+| 3 | `EphemeralMap` | `app/client/ui_line_display.h:104` | agree qwen+sonnet; was Ephemerals: describes what it holds |
+| 3 | `IsPersistent` | `app/client/ui_line_display.h:107` | agree qwen+sonnet; was UnknownFC |
+| 3 | `Priority` | `app/client/ui_line_display.h:116` | agree qwen+sonnet: describes what it holds |
 | 3 | `client` | `app/client/ui_log.h:19` | agree qwen+sonnet: ChatPanelUIBase's |
 | 3 | `Previous_Page` | `app/client/ui_log.h:25` | agree qwen+sonnet: what it does |
 | 3 | `Next_Page` | `app/client/ui_log.h:26` | agree qwen+sonnet: what it does |
@@ -36207,11 +36225,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Activated_Effects` | `app/common/item_info.h:111` | agree qwen+sonnet: its member |
 | 3 | `ActivatedEffects` | `app/common/item_info.h:116` | agree qwen+sonnet: the instance's Get_Activated_Effect_Info delta is applied to it |
 | 3 | `Get_Item_State_Message` | `app/common/item_state.cpp:83` | agree qwen+sonnet; was Item_State_Message: what it does (no caller found in the client) |
-| 3 | `width` | `app/common/item_template.cpp:46` | agree qwen+sonnet: the INI key |
-| 3 | `height` | `app/common/item_template.cpp:47` | agree qwen+sonnet: the INI key |
-| 3 | `material_info` | `app/common/item_template.cpp:71` | agree qwen+sonnet; was material: what it holds |
-| 3 | `texture` | `app/common/item_template.cpp:72` | agree qwen+sonnet: what it holds |
-| 3 | `Find_Item_Template` | `app/common/item_template.cpp:81` | agree qwen+sonnet; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF |
+| 3 | `width` | `app/common/item_template.cpp:45` | agree qwen+sonnet: the INI key |
+| 3 | `height` | `app/common/item_template.cpp:46` | agree qwen+sonnet: the INI key |
+| 3 | `material_info` | `app/common/item_template.cpp:70` | agree qwen+sonnet; was material: what it holds |
+| 3 | `texture` | `app/common/item_template.cpp:71` | agree qwen+sonnet: what it holds |
+| 3 | `Find_Item_Template` | `app/common/item_template.cpp:80` | agree qwen+sonnet; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF |
 | 3 | `Find_Item_Template` | `app/common/item_template.h:11` | agree qwen+sonnet; was Unknown_8318B0: neutral (D10) / ui_manu.cpp's FAIL_IF |
 | 3 | `Parse_Matrix` | `app/common/item_template.h:12` | agree qwen+sonnet; was Unknown_831950: what 0x7251C0 passes |
 | 3 | `Get_Mount_Type_Name` | `app/common/itemtype.h:21` | agree qwen+sonnet; was Unknown_843440: neutral (D10) / what it is given |
@@ -37825,7 +37843,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2936 |
+| thunk confirmed | 2937 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
@@ -37912,7 +37930,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | `AuxDataRuleContext` | `app/shared/auxdata/policy.h:43` |
 | confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
 | confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
-| confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:70` |
+| confirmed builder | `LineDisplayInterface` | `app/client/ui_line_display.h:71` |
 | confirmed builder | `PingInterface` | `app/client/ui_ping.h:22` |
 | probable | `AAE` | `app/client/starmap_pip.h:103` |
 | probable | `AAE` | `app/client/ui_registration.h:228` |

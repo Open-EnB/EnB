@@ -320,13 +320,13 @@ void ClientObjectClass::Unknown_6F3810(RenderObjClass *model)
 void ClientObjectClass::Update_Radius()
 {
 	if (!RenderObject) return;
-	static INIClass ini;
+	static INIClass ini;	// NAME 2 builder: cbasset.ini
 	if (!ini.Is_Loaded()) {
 		ini.Load("cbasset.ini");
 	}
-	char section[64];
+	char section[64];	// NAME 2 builder: the ini's section, BASE-n
 	_snprintf(section, sizeof(section), "BASE-%d", BaseAsset);
-	float radius = ini.Get_Float(section, "Radius");
+	float radius = ini.Get_Float(section, "Radius");	// NAME 2 builder: the ini key
 	RadiusAdjust = ini.Get_Float(section, "RadiusAdjust");
 	FAIL_IF(Scale <= 0.0f) {
 		Scale = 1.0f;
@@ -857,7 +857,7 @@ ReportList *ClientObjectClass::Unknown_6F5090()  // NAME 1 neutral: the +0x8C li
 #include "..\shared\segline_create.h"
 
 #include "..\shared\message.h"	// Message_Error 0x4BC260
-static RenderObjClass *Make_Render_Obj(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift);	// NAME 2 order-fit, provisional; was Unknown_6F51D0 [base_asset 2, client 2, scale 2, hsv_shift 2]: a placeholder kept; the parameters are 0x6F5140's
+static RenderObjClass *Make_Render_Obj(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift);	// NAME 2 builder [base_asset 2, client 2, scale 2, hsv_shift 2]: order-fit, provisional; was Unknown_6F51D0: it makes the model of a BASE-n section; the parameters are 0x6F5140's
 
 // 0x6F5120
 void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown
@@ -875,14 +875,14 @@ RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *c
 	if (sclient && sclient->Get_Unknown1320()) {
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 	}
-	RenderObjClass *robj = Make_Render_Obj(base_asset, client, scale, hsv);
+	RenderObjClass *robj = Make_Render_Obj(base_asset, client, scale, hsv);	// NAME 2 builder: the model made
 	WW3D::Enable_Overbright_Modify_On_Load(false);
 	WW3DAssetManager::Get_Instance()->Set_Activate_Fog_On_Load(true);
 	return(robj);
 }
 // (basset.ini: 0x6F51D0's guarded static, its guard 0xBE6D02 tested at 0x6F51DE)
 // 0x6F51D0
-static RenderObjClass *Make_Render_Obj(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift)	// NAME 2: (the prototype above scores the parameters)
+static RenderObjClass *Make_Render_Obj(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift)	// NAME 2 builder [base_asset 2, client 2, scale 2, hsv_shift 2]: as the prototype
 {
 	static INIClass ini; if (!ini.Is_Loaded()) { ini.Load("basset.ini"); }	// NAME 2 builder: basset.ini's sections
 	

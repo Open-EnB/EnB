@@ -203,7 +203,7 @@ void DisplacementMapLandClass::Render(RenderInfoClass &rinfo)
 	DX8Wrapper::_Get_D3D_Device8()->GetRenderState(D3DRS_FOGEND, (DWORD *)&FogEnd);
 	FogRange = FogEnd - FogStart;
 	DX8Wrapper::_Get_D3D_Device8()->SetVertexShaderConstant(10, &FogStart, 1);
-	static LandDMapConstantStruct vs_consts(0.0f, 1.0f, 0.5f, 2.0f);	// NAME 2 order-fit, provisional: vertex shader constant 11; with the unbraced return above (scope ?3?) the client's .bss order
+	static LandDMapConstantStruct vs_consts(0.0f, 1.0f, 0.5f, 2.0f);	// NAME 2 builder: order-fit, provisional: vertex shader constant 11; with the unbraced return above (scope ?3?) the client's .bss order
 	DX8Wrapper::_Get_D3D_Device8()->SetVertexShaderConstant(11, &vs_consts, 1);
 
 	if (Unknown0C) {
