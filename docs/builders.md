@@ -85,8 +85,12 @@ partial|parked|blocked`, with the forms tried and `explain.py`'s class as `--blo
 but byte-identical to the client (objdiff 0 rows) gets an exact row (D99). Before a register residue is marked
 LIMIT REACHED, its second round includes a tryv2 sweep of loop forms in the inlined helpers it calls (D98).
 
-**Build VMs (D30, D31).** Lease from the pool (`python tools/vc6/pool.py lease ...`, or
-`verify.py --pool K`); release everything you leased before you finish. Never use the
+**Build VMs (D30, D31).** You are one of several builders, so compile on the pool: `verify.py --lib X --pool 1`; the exact image
+by `build.py build --pool 1 --allow-dirty` and `build.py link --program client-exact --pool 1`, then `imagediff.py --exact`
+(compare with a base measured on a VM too: tools/vc6/README.md, "One difference"). Do
+not set `ENB_VC6_LOCAL=1` unless your brief says you are the only one compiling: the workstation runs one job at a time for
+everybody (`imageloop.py` and `build.py --incremental` are local only). Several commands on one VM: lease it
+(`python tools/vc6/pool.py lease ...`); release everything you leased before you finish. Never use the
 base image. VMs are addressed by IP (clones share a computer name).
 
 **Client instances.** Every test runs the two-stage exact image (D326): `build.py link --program client-exact` (stage 1's
