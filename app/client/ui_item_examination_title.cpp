@@ -8,7 +8,7 @@ UIItemExaminationTitleClass::UIItemExaminationTitleClass() :  // NAME 5 thunk co
 	HorizontalDynamicWindow(6)
 {
 	std::string icon_name = Unknown_7EA190(100);	// NAME 1 [icon_name]: neutral
-	Icon = DynamicWindowIconClass::Create(icon_name, IconSize, 0);
+	Icon = IconDynamicWindow::Create(icon_name, IconSize, 0);
 	Icon->Clear_Flags(6);
 	RefCountPtr<VerticalDynamicWindow> column = Create_NEW(new VerticalDynamicWindow(6));	// NAME 1 [column]: neutral
 	Text = DynamicWindowTextClass::Create("TITLE_IEI00", "", 6);
