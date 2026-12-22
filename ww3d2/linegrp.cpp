@@ -283,7 +283,7 @@ void	LineGroupClass::Render(RenderInfoClass &rinfo, const Matrix3D &transform)
 	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
 
 	// Set the world and view transforms, and bring the offsets into the lines' space
-	Unknown_Set_Transforms(view, transform, offset);
+	Set_Line_Transforms(view, transform, offset);
 	
 	int num_tris=0;
 	int num_indices=0;
@@ -492,8 +492,8 @@ void LineGroupClass::Unknown_Fill_Vertices(DynamicVBAccessClass * vba, const Vec
 
 // E&B: sets the world and view transforms for Render and, when the lines are in world space,
 // turns the view-space offsets by the inverse of the view and object rotations
-// (0x97C900; name not known)
-void LineGroupClass::Unknown_Set_Transforms(const Matrix4x4 & view, const Matrix3D & transform, Vector3 * offset)
+// (0x97C900)
+void LineGroupClass::Set_Line_Transforms(const Matrix4x4 & view, const Matrix3D & transform, Vector3 * offset)
 {
 	static Matrix4x4 identity(true);
 
