@@ -221,7 +221,7 @@ bool ItemExaminationInterface::Unknown_94()
 	FAIL_IF(State != UI_CLOSED) return(false);
 	InvDataPeekClass *holder = Item->Unknown_688830();	// NAME 1 [holder, slot, entry]: neutral
 	int slot = UnknownAC;
-	ItemTemplateClass *entry = holder->Get_Item(slot, false);
+	CItemTemplateClass *entry = holder->Get_Item(slot, false);
 	if (entry == NULL || entry->ItemTemplateID == -1 || entry->ItemTemplateID == -2) {
 		return(false);
 	}

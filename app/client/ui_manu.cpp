@@ -1525,7 +1525,7 @@ static std::string Get_Selected_Item_Name(AuxDataClass *auxdata, ClientClass *cl
 	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
+	CItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);  // NAME 2 builder [item_template 2]
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }

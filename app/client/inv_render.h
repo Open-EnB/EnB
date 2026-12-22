@@ -22,7 +22,7 @@
 class FontSys;
 class InvDataClass;
 class ShortcutRangeGauge;	// shortcut_range_gauge.h
-class ItemTemplateClass;	// client.h's item template
+class CItemTemplateClass;	// client.h's item template
 class SlotDataInterface;
 
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5 thunk confirmed
@@ -43,7 +43,7 @@ public:
 	protected: void Set_Level(int value); public:											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
 	protected: void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj); public:	// 0x68EAE0 (onto or off the container)  // NAME 5 thunk probable [Set_Indicator, on 1, robj 1]; was Unknown_68EAE0
-	void Unknown_68EB10(ItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
+	void Unknown_68EB10(CItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
 
 	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template
 	FontSys *CountFont;														// +0x30 ('INVENTORY_COUNT')  // NAME 3 agree qwen+sonnet; was CountText: its string template

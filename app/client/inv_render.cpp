@@ -121,7 +121,7 @@ bool InventoryRenderClass::Init(SlotDataClass *sd, RenderObjClass *robj)
 }
 
 // 0x68C3E0
-bool Unknown_68C3E0(SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot)	// NAME 1 neutral [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: neutral (D10) / neutral
+bool Unknown_68C3E0(SpaceClientClass *space_client, CItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot)	// NAME 1 neutral [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: neutral (D10) / neutral
 {
 	Unknown68C5A0Class visitor;	// NAME 1 [visitor]: neutral
 	ClientItemPropertyBuilderClass info(space_client, item, data, slot);	// NAME 1 [info]: neutral
@@ -184,7 +184,7 @@ void InventoryRenderClass::Update_Render(bool force)
 	int slot = Get_Slot();
 	int count = 0;	// NAME 2 builder: the stack count
 	bool usable = true;	// NAME 2 builder: the visitor result
-	ItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
+	CItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;	// NAME 2 builder: the item's tech level
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
@@ -198,7 +198,7 @@ void InventoryRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			ItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 2 builder: the other list's item template
+			CItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 2 builder: the other list's item template
 			if (!data->Status) {
 				force = true;
 			}
@@ -235,7 +235,7 @@ TextureClass *InventoryRenderClass::Unknown_34()
 	int slot = Unknown20;
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();  // NAME 2 builder: what it holds
-		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
+		CItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 		if (item) {
 			return(item->Get_Icon_Texture());
 		}
@@ -263,7 +263,7 @@ const char *InventoryRenderClass::Get_Tooltip_String(std::string *string)
 	SlotDataRenderClass::Get_Tooltip_String(string);
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
 	int slot = Get_Slot();
-	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
+	CItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
 		*string += item->Get_Name();
 		*string += "\n";
@@ -393,7 +393,7 @@ void InventoryRenderClass::Set_Count(int count)
 int InventoryRenderClass::Unknown_68D7E0(int slot)
 {
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds
-	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
+	CItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet
 	if (item) {
 		return(item->MaxStack);
 	}
@@ -666,7 +666,7 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	unsigned state = data->Get_Item_State(slot);
 	unsigned moved = data->Get_Effect_Validity(slot);
 	unsigned kind = data->Get_Effect_Targets(slot);
-	ItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 3 agree qwen+sonnet
+	CItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 3 agree qwen+sonnet
 	int type = item ? item->ItemType : -1;	// NAME 2 builder: the item type
 	bool weapon = false;
 	bool device = false;
@@ -807,7 +807,7 @@ void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjCla
 }
 
 // 0x68EB10
-void InventoryRenderClass::Unknown_68EB10(ItemTemplateClass *item)
+void InventoryRenderClass::Unknown_68EB10(CItemTemplateClass *item)
 {
 	int type = -1;	// NAME 1 [type, texture, group, kind, sub_kind, name]: neutral
 	if (item) {

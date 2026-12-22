@@ -312,7 +312,7 @@ void TradeInterface::Update_Render()
 	bool can_buy = false;
 	bool can_buy_stack = false;
 	if (slot >= 0) {
-		ItemTemplateClass *item = Unknown_59FE10()->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
+		CItemTemplateClass *item = Unknown_59FE10()->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 		if (item) {
 			can_buy = true;
 			if (item->MaxStack > 1) can_buy_stack = true;
@@ -829,7 +829,7 @@ bool TradeInterface::Unknown_652EB0()
 		if (slot == -1) return(false);
 		InvDataClass *inv = cargo->Unknown_59FE10();
 		InvDataPeekClass *peek = inv->Unknown_688830();
-		ItemTemplateClass *item = peek->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
+		CItemTemplateClass *item = peek->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 		if (item == NULL) return(false);
 	}
 	return(true);
@@ -922,14 +922,14 @@ void TradeInterface::Unknown_653450()
 		int slot = SlotData->Unknown_6A7A00(i);	// NAME 2 builder: slot: the slot to place
 		MoneyType price = peek->Get_Price(slot);	// NAME 2 builder
 		std::string name("");
-		ItemTemplateClass *item = peek->Get_Item(slot, true);	// NAME 2 builder: the slot's item template
+		CItemTemplateClass *item = peek->Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 		if (item) name = item->Name;
 		std::vector<int>::iterator it;	// NAME 2 builder: it: the insertion point
 		for (it = ShownSlots.begin(); it != ShownSlots.end(); it++) {
 			int other_slot = *it;
 			if (by_name) {
 				std::string other("");
-				ItemTemplateClass *other_item = peek->Get_Item(other_slot, true);	// NAME 2 builder: the other slot's item template
+				CItemTemplateClass *other_item = peek->Get_Item(other_slot, true);	// NAME 2 builder: the other slot's item template
 				if (other_item) other = other_item->Name;
 				if (name.compare(other) < 0) { ShownSlots.insert(it, slot); goto inserted; }
 			} else {
