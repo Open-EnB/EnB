@@ -1,15 +1,8 @@
 """VC6's order of an object's .bss and the client's: an oracle for names (coordinator call C16, run 2026-12-13).
 
-What decides the order (measured on synthetic VC6 objects, .work/IM1/syn, 2026-12-13):
-  - not the source order: `int A; int AA; ... int AAAAAA;` emits AAAAAA first;
-  - only the identifiers: the same names give the same order whatever their types, linkage (static or not) or
-    decoration, and whatever other declarations come before them (typedefs of any length);
-  - a key per identifier, ascending, ties in reverse definition order (a hash table with head insertion): every
-    two-character name orders as 4 * c0 + c1 (3,335 names, all ties reversed), three characters as 16 c0 + 4 c1 + c2
-    reduced into the same range (AAA ties with Ap and Q0 at 372); longer ones wrap; the reduction is not a plain
-    modulus (no N fits, nor LINK's lhash, nor common string hashes), and a class's static member or a function's
-    local static keys differently from a global of the same long name (the scope enters it; short names agree).
-So the oracle does not model the key: it asks VC6. `check` compiles the unit verify's way (keyshift.py's faithful
+The key is known in closed form since 2026-12-21 (bsskey.py: C1XX's identifier hash folded to 10 bits, ascending, ties
+in reverse definition order; class statics and function statics by their decorated name). bsskey.py finds the names and
+guard numbers that fit without a compile; this tool confirms a form by asking VC6. `check` compiles the unit verify's way (keyshift.py's faithful
 preprocessed text: the real compile's flags, defines, includes and __FILE__), with candidate renames applied to
 the text, and compares the object's .bss order with the client's.
 
