@@ -160,7 +160,7 @@ Vector3 SteeringClass::Separation(const SteeringVehicleStruct &vehicle, PxWrappe
 		float radius = proxim->Owner->Unknown04;
 		float gap = distance - radius - obj->Unknown04;
 		if (gap <= SeparationRadius) {
-			float strength = (1.0f - gap * 0.01f) * MaxSpeed;
+			float strength = (1.0f - gap / 100.0f) * MaxSpeed;	// NAME 2 builder
 			away *= (strength + strength) / distance;
 			sum += away;
 		}
