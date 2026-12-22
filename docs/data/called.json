@@ -3782,7 +3782,7 @@
 "data:?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A": [
 "0xBE5980"
 ],
-"data:?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@A": [
+"data:?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionTextData@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionTextData@FactionDatabaseClass@@@2@@std@@A": [
 "0xBE8B08"
 ],
 "data:?_Fpz@std@@3_JB": [

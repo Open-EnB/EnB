@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5190 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5914 | 25 |
-| 2 | one namer's description of what it is or does | 15599 | 2897 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15883 | 4053 |
+| 2 | one namer's description of what it is or does | 15603 | 2897 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15887 | 4053 |
 
 ## For review (score 3 and below)
 
@@ -1764,7 +1764,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E9190` | `app/client/eff_o.cpp:871` | untagged neutral name |
 | 1 | `id` | `app/client/eff_o.cpp:878` | neutral: parameter of SoundEffectClass::SoundEffectClass |
 | 1 | `unknown` | `app/client/eff_o.cpp:948` | untagged neutral name |
-| 1 | `Unknown_6EA550` | `app/client/eff_o.cpp:952` | untagged neutral name |
 | 1 | `Unknown_6EA5E0` | `app/client/eff_o.cpp:1231` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6F5140` | `app/client/eff_o.cpp:1234` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/eff_o.cpp:1242` | untagged neutral name |
@@ -1863,7 +1862,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `client .. cycle_time` | `app/client/eff_o.h:190` | the base's |
 | 1 | `id` | `app/client/eff_o.h:190` | neutral: parameter of client .. cycle_time |
 | 1 | `Unknown_6E6A90` | `app/client/eff_o.h:194` | neutral (D10) |
-| 1 | `Unknown_6EA550` | `app/client/eff_o.h:195` | untagged neutral name |
 | 1 | `Unknown_6EC950` | `app/client/eff_o.h:196` | neutral: a placeholder kept; the parameters are what the factory passes |
 | 1 | `Unknown_6EA5E0` | `app/client/eff_o.h:197` | neutral: a placeholder kept; the parameters are what the factory passes |
 | 1 | `Unknown_6EA830` | `app/client/eff_o.h:198` | neutral: a placeholder kept; the parameters are what the factory passes |
@@ -2335,6 +2333,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4960C0` | `app/client/gadget.cpp:1058` | untagged neutral name |
 | 1 | `Unknown_6B3F50` | `app/client/gadget.cpp:1073` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/gadget.cpp:1075` | untagged neutral name |
+| 1 | `Unknown_BE5F3C` | `app/client/gadget.cpp:1124` | neutral: unreferenced, nothing shows its use; client 0xBE5F3C in gadget.obj's .bss slot 0xBE5E90-0xBE5F68 (S 178-180). PLACEMENT: provisional (D137): gadget or an object without .bss of ours before gd_attrb_skills could own it |
 | 1 | `GadgetFlashStruct` | `app/client/gadget.h:48` | neutral (D10) |
 | 1 | `Unknown0C` | `app/client/gadget.h:50` | untagged neutral name |
 | 1 | `Clone` | `app/client/gadget.h:54` | neutral (D10) |
@@ -3226,7 +3225,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `y1` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `x2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
 | 1 | `y2` | `app/client/html/htmlview.cpp:1582` | neutral: parameter of HTMLViewer::Render_Line |
-| 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1874` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
+| 1 | `Unknown_BE83FC` | `app/client/html/htmlview.cpp:1874` | neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches). PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:14` | element of the view's +0x14 list |
 | 1 | `unknown` | `app/client/html/htmlview.h:43` | untagged neutral name |
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:51` | untagged neutral name |
@@ -5063,7 +5062,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Speedup` | `app/client/sclient.cpp:4367` | what 0x750C20 does with them |
 | 1 | `Delay` | `app/client/sclient.cpp:4367` | what 0x750C20 does with them |
 | 1 | `Name` | `app/client/sclient.cpp:4368` | what 0x750C20 prints |
-| 1 | `Unknown_6EA550` | `app/client/sclient.cpp:4380` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_74D730` | `app/client/sclient.cpp:4497` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_70BAC0` | `app/client/sclient.cpp:4528` | untagged neutral name |
 | 1 | `Unknown_74D8B0` | `app/client/sclient.cpp:4549` | untagged neutral name |
@@ -5109,6 +5107,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SpaceClientClass::Unknown_751850` | `app/client/sclient.cpp:5438` | neutral: the placeholder kept (IM8 renamed only its type) |
 | 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5491` | neutral (D10) |
 | 1 | `Unknown_0C` | `app/client/sclient.cpp:5495` | untagged neutral name |
+| 1 | `Unknown_BE81C4` | `app/client/sclient.cpp:5901` | neutral: unreferenced, nothing shows its use; client 0xBE81C4 in sclient.obj's .bss slot 0xBE7D80-0xBE82A4 (S 1095-1097). PLACEMENT: provisional (D137): sclient or an object without .bss of ours before sound_manager could own it |
 | 1 | `Unknown764FD0Class` | `app/client/sclient.h:28` | neutral (D10) |
 | 1 | `index` | `app/client/sclient.h:33` | neutral |
 | 1 | `Unknown_765DF0` | `app/client/sclient.h:33` | untagged neutral name |
@@ -12166,106 +12165,107 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_28` | `app/client/unknown_79c8e0.cpp:35` | untagged neutral name |
 | 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.cpp:11` | neutral: the callback (0x7CEF30 stores its last argument) |
 | 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.cpp:12` | neutral: the Sub14C object, use not named |
-| 1 | `Unknown_7CF190` | `app/client/unknown_7cef30.cpp:23` | untagged neutral name |
-| 1 | `RegistrationUnknown3C4Struct` | `app/client/unknown_7cef30.cpp:31` | untagged neutral name |
-| 1 | `Unknown54` | `app/client/unknown_7cef30.cpp:37` | untagged neutral name |
-| 1 | `Unknown94` | `app/client/unknown_7cef30.cpp:52` | untagged neutral name |
-| 1 | `RegistrationUnknown478Struct` | `app/client/unknown_7cef30.cpp:56` | untagged neutral name |
-| 1 | `Unknown00` | `app/client/unknown_7cef30.cpp:61` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/unknown_7cef30.cpp:62` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/unknown_7cef30.cpp:63` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/unknown_7cef30.cpp:64` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/unknown_7cef30.cpp:65` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/unknown_7cef30.cpp:66` | untagged neutral name |
-| 1 | `UnknownA8` | `app/client/unknown_7cef30.cpp:72` | untagged neutral name |
-| 1 | `RegistrationUnknown578Struct` | `app/client/unknown_7cef30.cpp:80` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/unknown_7cef30.cpp:86` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/unknown_7cef30.cpp:87` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/unknown_7cef30.cpp:91` | untagged neutral name |
-| 1 | `RegistrationUnknown568Struct` | `app/client/unknown_7cef30.cpp:159` | untagged neutral name |
-| 1 | `RegistrationUnknown5A8Struct` | `app/client/unknown_7cef30.cpp:196` | untagged neutral name |
-| 1 | `Unknown_7D1AC0` | `app/client/unknown_7cef30.cpp:205` | untagged neutral name |
-| 1 | `Unknown_7D21C0` | `app/client/unknown_7cef30.cpp:229` | untagged neutral name |
-| 1 | `Unknown_7D28B0` | `app/client/unknown_7cef30.cpp:242` | untagged neutral name |
-| 1 | `Unknown_7D33D0` | `app/client/unknown_7cef30.cpp:256` | untagged neutral name |
-| 1 | `Unknown_7D3570` | `app/client/unknown_7cef30.cpp:264` | untagged neutral name |
-| 1 | `Unknown_7D3960` | `app/client/unknown_7cef30.cpp:291` | untagged neutral name |
-| 1 | `Unknown_7D3CC0` | `app/client/unknown_7cef30.cpp:323` | untagged neutral name |
-| 1 | `Unknown_7D4530` | `app/client/unknown_7cef30.cpp:339` | untagged neutral name |
-| 1 | `SubsInterfaceClass::Unknown_7D47F0` | `app/client/unknown_7cef30.cpp:356` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:356` | neutral: parameter of SubsInterfaceClass::Unknown_7D47F0 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:356` | neutral: parameter of SubsInterfaceClass::Unknown_7D47F0 |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:356` | neutral: parameter of SubsInterfaceClass::Unknown_7D47F0 |
-| 1 | `SubsInterfaceClass::Unknown_7D4E30` | `app/client/unknown_7cef30.cpp:373` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:373` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:373` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 1 | `info` | `app/client/unknown_7cef30.cpp:373` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:373` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:373` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 1 | `e` | `app/client/unknown_7cef30.cpp:373` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 1 | `SubsInterfaceClass::Unknown_7D5600` | `app/client/unknown_7cef30.cpp:401` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:401` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:401` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
-| 1 | `info` | `app/client/unknown_7cef30.cpp:401` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:401` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
-| 1 | `SubsInterfaceClass::Unknown_7D5CE0` | `app/client/unknown_7cef30.cpp:424` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:424` | neutral: parameter of SubsInterfaceClass::Unknown_7D5CE0 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:424` | neutral: parameter of SubsInterfaceClass::Unknown_7D5CE0 |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:436` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:436` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
-| 1 | `info` | `app/client/unknown_7cef30.cpp:436` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:436` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:470` | neutral: parameter of SubsInterfaceClass::Change_Password |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:470` | neutral: parameter of SubsInterfaceClass::Change_Password |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:470` | neutral: parameter of SubsInterfaceClass::Change_Password |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:470` | neutral: parameter of SubsInterfaceClass::Change_Password |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:485` | neutral: parameter of SubsInterfaceClass::Send_Password |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:497` | neutral: parameter of SubsInterfaceClass::Send_Screenname |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:509` | neutral: parameter of SubsInterfaceClass::Auth_AOL_Screen_Name |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:509` | neutral: parameter of SubsInterfaceClass::Auth_AOL_Screen_Name |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:522` | neutral: parameter of SubsInterfaceClass::Login |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:522` | neutral: parameter of SubsInterfaceClass::Login |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:522` | neutral: parameter of SubsInterfaceClass::Login |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:538` | neutral: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:538` | neutral: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:538` | neutral: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:552` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selection |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:564` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:564` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:564` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:578` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Code |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:578` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Code |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `payment_type` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `code` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `gt_pricing` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `gt_code` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `send_email` | `app/client/unknown_7cef30.cpp:591` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 1 | `SubsInterfaceClass::Unknown_7D9E20` | `app/client/unknown_7cef30.cpp:616` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:616` | neutral: parameter of SubsInterfaceClass::Unknown_7D9E20 |
-| 1 | `SubsInterfaceClass::Unknown_7DA2C0` | `app/client/unknown_7cef30.cpp:628` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:628` | neutral: parameter of SubsInterfaceClass::Unknown_7DA2C0 |
-| 1 | `SubsInterfaceClass::Unknown_7DA760` | `app/client/unknown_7cef30.cpp:640` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:640` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:640` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:640` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:640` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:659` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:659` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:659` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:659` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
-| 1 | `SubsInterfaceClass::Unknown_7DB2D0` | `app/client/unknown_7cef30.cpp:674` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:674` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:674` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:674` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
-| 1 | `d` | `app/client/unknown_7cef30.cpp:674` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
-| 1 | `SubsInterfaceClass::Unknown_7DB850` | `app/client/unknown_7cef30.cpp:689` | neutral |
-| 1 | `a` | `app/client/unknown_7cef30.cpp:689` | neutral: parameter of SubsInterfaceClass::Unknown_7DB850 |
-| 1 | `b` | `app/client/unknown_7cef30.cpp:689` | neutral: parameter of SubsInterfaceClass::Unknown_7DB850 |
-| 1 | `c` | `app/client/unknown_7cef30.cpp:689` | neutral: parameter of SubsInterfaceClass::Unknown_7DB850 |
-| 1 | `Unknown05` | `app/client/unknown_7cef30.cpp:711` | untagged neutral name |
+| 1 | `Unknown_BE8ADC` | `app/client/unknown_7cef30.cpp:13` | neutral: unreferenced, nothing shows its use; client 0xBE8ADC in unknown_7cef30.obj's .bss slot 0xBE8AA0-0xBE8AF0 (S 65-67). PLACEMENT: provisional (D137): unknown_7cef30 or an object without .bss of ours before avatar_pip could own it |
+| 1 | `Unknown_7CF190` | `app/client/unknown_7cef30.cpp:24` | untagged neutral name |
+| 1 | `RegistrationUnknown3C4Struct` | `app/client/unknown_7cef30.cpp:32` | untagged neutral name |
+| 1 | `Unknown54` | `app/client/unknown_7cef30.cpp:38` | untagged neutral name |
+| 1 | `Unknown94` | `app/client/unknown_7cef30.cpp:53` | untagged neutral name |
+| 1 | `RegistrationUnknown478Struct` | `app/client/unknown_7cef30.cpp:57` | untagged neutral name |
+| 1 | `Unknown00` | `app/client/unknown_7cef30.cpp:62` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/unknown_7cef30.cpp:63` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/unknown_7cef30.cpp:64` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/unknown_7cef30.cpp:65` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/unknown_7cef30.cpp:66` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/unknown_7cef30.cpp:67` | untagged neutral name |
+| 1 | `UnknownA8` | `app/client/unknown_7cef30.cpp:73` | untagged neutral name |
+| 1 | `RegistrationUnknown578Struct` | `app/client/unknown_7cef30.cpp:81` | untagged neutral name |
+| 1 | `Unknown10` | `app/client/unknown_7cef30.cpp:87` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/unknown_7cef30.cpp:88` | untagged neutral name |
+| 1 | `Unknown48` | `app/client/unknown_7cef30.cpp:92` | untagged neutral name |
+| 1 | `RegistrationUnknown568Struct` | `app/client/unknown_7cef30.cpp:160` | untagged neutral name |
+| 1 | `RegistrationUnknown5A8Struct` | `app/client/unknown_7cef30.cpp:197` | untagged neutral name |
+| 1 | `Unknown_7D1AC0` | `app/client/unknown_7cef30.cpp:206` | untagged neutral name |
+| 1 | `Unknown_7D21C0` | `app/client/unknown_7cef30.cpp:230` | untagged neutral name |
+| 1 | `Unknown_7D28B0` | `app/client/unknown_7cef30.cpp:243` | untagged neutral name |
+| 1 | `Unknown_7D33D0` | `app/client/unknown_7cef30.cpp:257` | untagged neutral name |
+| 1 | `Unknown_7D3570` | `app/client/unknown_7cef30.cpp:265` | untagged neutral name |
+| 1 | `Unknown_7D3960` | `app/client/unknown_7cef30.cpp:292` | untagged neutral name |
+| 1 | `Unknown_7D3CC0` | `app/client/unknown_7cef30.cpp:324` | untagged neutral name |
+| 1 | `Unknown_7D4530` | `app/client/unknown_7cef30.cpp:340` | untagged neutral name |
+| 1 | `SubsInterfaceClass::Unknown_7D47F0` | `app/client/unknown_7cef30.cpp:357` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:357` | neutral: parameter of SubsInterfaceClass::Unknown_7D47F0 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:357` | neutral: parameter of SubsInterfaceClass::Unknown_7D47F0 |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:357` | neutral: parameter of SubsInterfaceClass::Unknown_7D47F0 |
+| 1 | `SubsInterfaceClass::Unknown_7D4E30` | `app/client/unknown_7cef30.cpp:374` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:374` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:374` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 1 | `info` | `app/client/unknown_7cef30.cpp:374` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:374` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:374` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 1 | `e` | `app/client/unknown_7cef30.cpp:374` | neutral: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 1 | `SubsInterfaceClass::Unknown_7D5600` | `app/client/unknown_7cef30.cpp:402` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:402` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:402` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
+| 1 | `info` | `app/client/unknown_7cef30.cpp:402` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:402` | neutral: parameter of SubsInterfaceClass::Unknown_7D5600 |
+| 1 | `SubsInterfaceClass::Unknown_7D5CE0` | `app/client/unknown_7cef30.cpp:425` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:425` | neutral: parameter of SubsInterfaceClass::Unknown_7D5CE0 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:425` | neutral: parameter of SubsInterfaceClass::Unknown_7D5CE0 |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:437` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:437` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
+| 1 | `info` | `app/client/unknown_7cef30.cpp:437` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:437` | neutral: parameter of SubsInterfaceClass::Update_Billing_Info |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:471` | neutral: parameter of SubsInterfaceClass::Change_Password |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:471` | neutral: parameter of SubsInterfaceClass::Change_Password |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:471` | neutral: parameter of SubsInterfaceClass::Change_Password |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:471` | neutral: parameter of SubsInterfaceClass::Change_Password |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:486` | neutral: parameter of SubsInterfaceClass::Send_Password |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:498` | neutral: parameter of SubsInterfaceClass::Send_Screenname |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:510` | neutral: parameter of SubsInterfaceClass::Auth_AOL_Screen_Name |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:510` | neutral: parameter of SubsInterfaceClass::Auth_AOL_Screen_Name |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:523` | neutral: parameter of SubsInterfaceClass::Login |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:523` | neutral: parameter of SubsInterfaceClass::Login |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:523` | neutral: parameter of SubsInterfaceClass::Login |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:539` | neutral: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:539` | neutral: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:539` | neutral: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:553` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selection |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:565` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:565` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:565` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:579` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Code |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:579` | neutral: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Code |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `payment_type` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `code` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `gt_pricing` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `gt_code` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `send_email` | `app/client/unknown_7cef30.cpp:592` | neutral: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 1 | `SubsInterfaceClass::Unknown_7D9E20` | `app/client/unknown_7cef30.cpp:617` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:617` | neutral: parameter of SubsInterfaceClass::Unknown_7D9E20 |
+| 1 | `SubsInterfaceClass::Unknown_7DA2C0` | `app/client/unknown_7cef30.cpp:629` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:629` | neutral: parameter of SubsInterfaceClass::Unknown_7DA2C0 |
+| 1 | `SubsInterfaceClass::Unknown_7DA760` | `app/client/unknown_7cef30.cpp:641` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:641` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:641` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:641` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:641` | neutral: parameter of SubsInterfaceClass::Unknown_7DA760 |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:660` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:660` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:660` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:660` | neutral: parameter of SubsInterfaceClass::Suspend_Entitlement |
+| 1 | `SubsInterfaceClass::Unknown_7DB2D0` | `app/client/unknown_7cef30.cpp:675` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:675` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:675` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:675` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
+| 1 | `d` | `app/client/unknown_7cef30.cpp:675` | neutral: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
+| 1 | `SubsInterfaceClass::Unknown_7DB850` | `app/client/unknown_7cef30.cpp:690` | neutral |
+| 1 | `a` | `app/client/unknown_7cef30.cpp:690` | neutral: parameter of SubsInterfaceClass::Unknown_7DB850 |
+| 1 | `b` | `app/client/unknown_7cef30.cpp:690` | neutral: parameter of SubsInterfaceClass::Unknown_7DB850 |
+| 1 | `c` | `app/client/unknown_7cef30.cpp:690` | neutral: parameter of SubsInterfaceClass::Unknown_7DB850 |
+| 1 | `Unknown05` | `app/client/unknown_7cef30.cpp:712` | untagged neutral name |
 | 1 | `unknown_7cef30.h` | `app/client/unknown_7cef30.h:3` | PROVISIONAL (D137) |
 | 1 | `Sub14CClass` | `app/client/unknown_7cef30.h:12` | vtable 0xAF7130 (0x5F03B0, _purecall, the shared 0x5F0170 / 0x5F0280 / 0x5F02A0) |
 | 1 | `Slot3` | `app/client/unknown_7cef30.h:17` | slot 0x0C, the reply value at path[index]/name (0x7CF3E0's 'user-status'; 0x7E01B0) |
@@ -13054,6 +13054,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_509EB0` | `app/dbgmgr/dbgmgr.cpp:126` | untagged neutral name |
 | 1 | `Unknown_Debug_Begin_Step` | `app/dbgmgr/dbgmgr.cpp:140` | untagged neutral name |
 | 1 | `Unknown_50A540` | `app/dbgmgr/dbgmgr.cpp:175` | neutral: empty, no caller, no data reference (its own thunk 0x4153E3; 168 thunk-order candidates miss) |
+| 1 | `Unknown_BE59C8` | `app/dbgmgr/dbgmgr.cpp:201` | neutral: unreferenced, nothing shows its use; client 0xBE59C8 in dbgmgr.obj's .bss slot 0xBE5990-0xBE59D8 (S 58-60). PLACEMENT: provisional (D137): dbgmgr or an object without .bss of ours before mainview could own it |
 | 1 | `Unknown_509C40` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
 | 1 | `type` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
 | 1 | `buf` | `app/dbgmgr/dbgmgr.h:7` | neutral (D10) |
@@ -13703,6 +13704,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown36` | `app/packets/pkeffect.h:106` | neutral: parameter of ObjectToEffectEffectPacketClass |
 | 1 | `unknown34` | `app/packets/pkeffect.h:159` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
 | 1 | `unknown36` | `app/packets/pkeffect.h:159` | neutral: parameter of ObjectToObjectDurationLinkedEffectPacketClass |
+| 1 | `Unknown_BF4174` | `app/packets/pkemote.cpp:91` | neutral: unreferenced, nothing shows its use; client 0xBF4174 in pkemote.obj's .bss slot 0xBF4174-0xBF43DC (S 512). PLACEMENT: provisional (D137): any of the packet objects from pkemote to pkuseinventory could own it: none of them has .bss of ours |
 | 1 | `unknown00` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
 | 1 | `unknown04` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
 | 1 | `unknown08` | `app/packets/pkfindmember.cpp:11` | untagged neutral name |
@@ -14479,6 +14481,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `i` | `app/shared/auxdata/lookup.h:41` | neutral: parameter of Find_Entry |
 | 1 | `Unknown10` | `app/shared/auxdata/lookup.h:46` | neutral |
 | 1 | `wildcard` | `app/shared/auxdata/name.cpp:101` | neutral |
+| 1 | `Unknown_BE3B2C` | `app/shared/auxdata/name.cpp:222` | neutral: unreferenced, nothing shows its use; client 0xBE3B2C in name.obj's .bss slot 0xBE3B24-0xBE3B30 (S 8-10). PLACEMENT: provisional (D137): name or an object without .bss of ours before permstr could own it |
 | 1 | `Unknown_Debug_Printf` | `app/shared/auxdata/permstr.cpp:171` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/policy.cpp:187` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/policy.cpp:227` | untagged neutral name |
@@ -15868,6 +15871,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ExtraOut` | `app/wwudp/bandwidthaccounting.cpp:47` | +0x14 |
 | 1 | `ExtraBwIn` | `app/wwudp/bandwidthaccounting.cpp:50` | +0x20 |
 | 1 | `ExtraBwOut` | `app/wwudp/bandwidthaccounting.cpp:51` | +0x24 |
+| 1 | `Unknown_BF40F0` | `app/wwudp/cordchannel.cpp:115` | neutral: unreferenced, nothing shows its use; client 0xBF40F0 in cordchannel.obj's .bss slot 0xBF40D8-0xBF411C (S 55-57). PLACEMENT: provisional (D137): cordchannel, cordcon, cordmgr or cordmsg (the objects before unknown_85bf30) could own it |
 | 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
 | 1 | `Unknown14` | `app/wwudp/cordcon.cpp:153` | untagged neutral name |
 | 1 | `Unknown18` | `app/wwudp/cordcon.cpp:154` | untagged neutral name |
@@ -17703,6 +17707,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `start_time` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `duration` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `cycle_time` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
+| 2 | `ini` | `app/client/eff_o.cpp:952` | builder: effect.ini |
+| 2 | `Get_Effect_INI` | `app/client/eff_o.cpp:1216` | builder: order-fit, provisional; was Unknown_6EA550 (eff_o.h has the grounds) |
 | 2 | `eff_o.h` | `app/client/eff_o.h:23` | d24: header name assumed from the client's eff_o.cpp |
 | 2 | `position` | `app/client/eff_o.h:53` | builder: parameter of Get_Closest_Position |
 | 2 | `scene` | `app/client/eff_o.h:62` | builder: parameter of Set_Scene |
@@ -17729,6 +17735,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `cycle_time` | `app/client/eff_o.h:190` | builder: parameter of client .. cycle_time |
 | 2 | `position` | `app/client/eff_o.h:191` | builder: parameter of Get_Closest_Position |
 | 2 | `effect` | `app/client/eff_o.h:194` | builder: parameter of Unknown_6E6A90 |
+| 2 | `Get_Effect_INI` | `app/client/eff_o.h:195` | builder: order-fit, provisional; was Unknown_6EA550: effect.ini, loaded once; 13 names tried, 7 put its guard before the INI as the client's .bss does; its thunk slot 0x40605F refutes it as the original |
 | 2 | `ini` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
 | 2 | `section` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
 | 2 | `id` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
@@ -20553,6 +20560,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder |
 | 2 | `it` | `app/client/sclient.cpp:4305` | builder: the read-only lookup by GameID inlined at 0x74C8FE |
 | 2 | `TestEffectStruct` | `app/client/sclient.cpp:4363` | testeffects.ini's record |
+| 2 | `effects` | `app/client/sclient.cpp:4380` | builder: effect.ini |
 | 2 | `group` | `app/client/sclient.cpp:4479` | builder: the set GroupInfo field |
 | 2 | `name` | `app/client/sclient.cpp:4482` | builder |
 | 2 | `group` | `app/client/sclient.cpp:4492` | builder: the set GroupInfo field |
@@ -24264,48 +24272,48 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `removed` | `app/client/unknown_79d250.cpp:70` | builder |
 | 2 | `removed` | `app/client/unknown_79d250.cpp:86` | builder |
 | 2 | `removed` | `app/client/unknown_79d250.cpp:102` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:356` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:361` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:373` | builder: parameter of SubsInterfaceClass::Unknown_7D4E30 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:378` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:401` | builder: parameter of SubsInterfaceClass::Unknown_7D5600 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:406` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:424` | builder: parameter of SubsInterfaceClass::Unknown_7D5CE0 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:429` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:436` | builder: parameter of SubsInterfaceClass::Update_Billing_Info |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:441` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:470` | builder: parameter of SubsInterfaceClass::Change_Password |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:475` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:485` | builder: parameter of SubsInterfaceClass::Send_Password |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:490` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:497` | builder: parameter of SubsInterfaceClass::Send_Screenname |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:502` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:509` | builder: parameter of SubsInterfaceClass::Auth_AOL_Screen_Name |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:514` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:522` | builder: parameter of SubsInterfaceClass::Login |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:527` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:538` | builder: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:543` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:552` | builder: parameter of SubsInterfaceClass::Get_Pricing_Selection |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:557` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:564` | builder: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:569` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:578` | builder: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Code |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:583` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:591` | builder: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:596` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:616` | builder: parameter of SubsInterfaceClass::Unknown_7D9E20 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:621` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:628` | builder: parameter of SubsInterfaceClass::Unknown_7DA2C0 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:633` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:640` | builder: parameter of SubsInterfaceClass::Unknown_7DA760 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:645` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:659` | builder: parameter of SubsInterfaceClass::Suspend_Entitlement |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:664` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:674` | builder: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:679` | builder |
-| 2 | `callback` | `app/client/unknown_7cef30.cpp:689` | builder: parameter of SubsInterfaceClass::Unknown_7DB850 |
-| 2 | `request` | `app/client/unknown_7cef30.cpp:694` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:357` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:362` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:374` | builder: parameter of SubsInterfaceClass::Unknown_7D4E30 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:379` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:402` | builder: parameter of SubsInterfaceClass::Unknown_7D5600 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:407` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:425` | builder: parameter of SubsInterfaceClass::Unknown_7D5CE0 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:430` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:437` | builder: parameter of SubsInterfaceClass::Update_Billing_Info |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:442` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:471` | builder: parameter of SubsInterfaceClass::Change_Password |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:476` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:486` | builder: parameter of SubsInterfaceClass::Send_Password |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:491` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:498` | builder: parameter of SubsInterfaceClass::Send_Screenname |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:503` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:510` | builder: parameter of SubsInterfaceClass::Auth_AOL_Screen_Name |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:515` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:523` | builder: parameter of SubsInterfaceClass::Login |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:528` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:539` | builder: parameter of SubsInterfaceClass::Is_Paying_Subscriber |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:544` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:553` | builder: parameter of SubsInterfaceClass::Get_Pricing_Selection |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:558` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:565` | builder: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Bundle |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:570` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:579` | builder: parameter of SubsInterfaceClass::Get_Pricing_Selections_By_Code |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:584` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:592` | builder: parameter of SubsInterfaceClass::Apply_Pricing_Selection |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:597` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:617` | builder: parameter of SubsInterfaceClass::Unknown_7D9E20 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:622` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:629` | builder: parameter of SubsInterfaceClass::Unknown_7DA2C0 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:634` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:641` | builder: parameter of SubsInterfaceClass::Unknown_7DA760 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:646` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:660` | builder: parameter of SubsInterfaceClass::Suspend_Entitlement |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:665` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:675` | builder: parameter of SubsInterfaceClass::Unknown_7DB2D0 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:680` | builder |
+| 2 | `callback` | `app/client/unknown_7cef30.cpp:690` | builder: parameter of SubsInterfaceClass::Unknown_7DB850 |
+| 2 | `request` | `app/client/unknown_7cef30.cpp:695` | builder |
 | 2 | `callback` | `app/client/unknown_7cef30.h:27` | builder: parameter of Slot13 |
 | 2 | `PaymentTypeEnum` | `app/client/unknown_7cef30.h:53` | builder: the 'payment-type' ids (ui_registration.cpp's PaymentTypeNames[2], [3], [5]); the vectors holding them are not vector<int> in the client (their members 0x603E90-0x60BF10 are off the order as int) |
 | 2 | `PAYMENT_CREDIT_CARD` | `app/client/unknown_7cef30.h:54` | builder |
@@ -35541,18 +35549,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `IdleTimer` | `app/client/unknown_78a910.h:74` | agree qwen+sonnet; was Unknown3D4 |
 | 3 | `IdleModel` | `app/client/unknown_78a910.h:76` | agree qwen+sonnet; was Unknown3DC |
 | 3 | `IdleAnim` | `app/client/unknown_78a910.h:77` | agree qwen+sonnet; was Unknown3E0 |
-| 3 | `SubsInterfaceClass::Update_Billing_Info` | `app/client/unknown_7cef30.cpp:436` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Change_Password` | `app/client/unknown_7cef30.cpp:470` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Send_Password` | `app/client/unknown_7cef30.cpp:485` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Send_Screenname` | `app/client/unknown_7cef30.cpp:497` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Auth_AOL_Screen_Name` | `app/client/unknown_7cef30.cpp:509` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Login` | `app/client/unknown_7cef30.cpp:522` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Is_Paying_Subscriber` | `app/client/unknown_7cef30.cpp:538` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Get_Pricing_Selection` | `app/client/unknown_7cef30.cpp:552` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Get_Pricing_Selections_By_Bundle` | `app/client/unknown_7cef30.cpp:564` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Get_Pricing_Selections_By_Code` | `app/client/unknown_7cef30.cpp:578` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Apply_Pricing_Selection` | `app/client/unknown_7cef30.cpp:591` | agree qwen+sonnet: the header's |
-| 3 | `SubsInterfaceClass::Suspend_Entitlement` | `app/client/unknown_7cef30.cpp:659` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Update_Billing_Info` | `app/client/unknown_7cef30.cpp:437` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Change_Password` | `app/client/unknown_7cef30.cpp:471` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Send_Password` | `app/client/unknown_7cef30.cpp:486` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Send_Screenname` | `app/client/unknown_7cef30.cpp:498` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Auth_AOL_Screen_Name` | `app/client/unknown_7cef30.cpp:510` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Login` | `app/client/unknown_7cef30.cpp:523` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Is_Paying_Subscriber` | `app/client/unknown_7cef30.cpp:539` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Get_Pricing_Selection` | `app/client/unknown_7cef30.cpp:553` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Get_Pricing_Selections_By_Bundle` | `app/client/unknown_7cef30.cpp:565` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Get_Pricing_Selections_By_Code` | `app/client/unknown_7cef30.cpp:579` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Apply_Pricing_Selection` | `app/client/unknown_7cef30.cpp:592` | agree qwen+sonnet: the header's |
+| 3 | `SubsInterfaceClass::Suspend_Entitlement` | `app/client/unknown_7cef30.cpp:660` | agree qwen+sonnet: the header's |
 | 3 | `Get_Int` | `app/client/unknown_7cef30.h:18` | agree qwen+sonnet; was Slot4: slot 0x10, the reply value at path[index]/name as a number (0x7CFEA0's 'pricing-selection-type'; 0x7E0960) |
 | 3 | `Get_Float` | `app/client/unknown_7cef30.h:19` | agree qwen+sonnet; was Slot5: slot 0x14, the reply value at path[index]/name as a float (0x7D0BE0's 'pricing-option-price'; 0x7E09F0) |
 | 3 | `Get_Node_Count` | `app/client/unknown_7cef30.h:20` | agree qwen+sonnet; was Slot6: slot 0x18, how many nodes path has (0x7D3570; 0x7E0A80) |
