@@ -201,7 +201,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 
 
 
-// (0x65ECE0: gadget.h's GadgetClass::Get_Signal_Map; FlashingGadgetEvent: gadget.h)
+// (0x65ECE0: gadget.h's GadgetClass::Get_Gadget_Signals; FlashingGadgetEvent: gadget.h)
 
 
 
@@ -365,7 +365,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 	InputFlags.Unknown0CA = true;
 	Disable_Buttons();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100000, true);
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0);
 	if (WWAudioClass::Get_Instance()) {
 		WWAudioClass::Get_Instance()->Unknown_Resume_All();
 	}
@@ -392,7 +392,7 @@ LoginInterface::~LoginInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe01a.ini");
 	CharacterView->Unknown_67A9B0(0);
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0, FlashingGadgetEvent(NULL));
 }
 
 

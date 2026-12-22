@@ -230,7 +230,7 @@ typedef SignalBaseClass::Callback UIAvselCallbackBaseClass;	// NAME 1 [UIAvselCa
 
 
 
-// (0x65ECE0: gadget.h's GadgetClass::Get_Signal_Map)
+// (0x65ECE0: gadget.h's GadgetClass::Get_Gadget_Signals)
 
 // The asset manager (*0xBFAEE0)
 #include "assetmgr.h"	// WW3DAssetManager: 0xBFAEE0 is WW3DAssetManager::TheInstance (its constructor 0x91C2C0 stores it)
@@ -353,7 +353,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	Unknown0FC = true;
 	Disable_Buttons();
 	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100001, true);
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash);
 
 
 }
@@ -387,7 +387,7 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("FA_FE12A.ini");
 	CharacterView->Unknown_67A9B0(0);
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
 
 
 

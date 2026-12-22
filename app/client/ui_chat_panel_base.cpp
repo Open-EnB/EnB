@@ -34,7 +34,7 @@ ChatPanelUIBase::ChatPanelUIBase(SpaceClientClass *client) :
 ChatPanelUIBase::~ChatPanelUIBase()
 {
 	if (MovableBackGadget != NULL) {
-		GadgetClass::Get_Signal_Map().disconnect(MovableBackGadget, this, &ChatPanelUIBase::On_Back_Gadget_Moved, MovableUIBackGadgetMoved());
+		GadgetClass::Get_Gadget_Signals().disconnect(MovableBackGadget, this, &ChatPanelUIBase::On_Back_Gadget_Moved, MovableUIBackGadgetMoved());
 	}
 	const char *name = FontIniName.c_str();
 	if (name != NULL) {
@@ -143,7 +143,7 @@ UIBackGadget *ChatPanelUIBase::Add_Back_Gadget(bool movable, const Vector3 &offs
 	if (movable) {
 		gadget = MovableBackGadget = new MovableUIBackGadget(InterfaceMesh, offset);
 		if (MovableBackGadget) {
-			GadgetClass::Get_Signal_Map().connect(MovableBackGadget, this, &ChatPanelUIBase::On_Back_Gadget_Moved);
+			GadgetClass::Get_Gadget_Signals().connect(MovableBackGadget, this, &ChatPanelUIBase::On_Back_Gadget_Moved);
 		}
 	} else {
 		gadget = new UIBackGadget(InterfaceMesh);

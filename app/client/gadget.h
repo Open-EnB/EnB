@@ -109,7 +109,7 @@ public:
 	protected: virtual void Clear_Sticky(); public:											// +0x70 0x6602C0 (both held gadgets' slot +0x6C)  // NAME 5 thunk probable; was Delete
 
 	static void Destroy(GadgetClass *del_me);							// 0x65EED0 (FAIL_IF '!del_me': DestroyGadgetEvent, slot +0x40 off, 'Destroyed', slot +0x04, deleted)  // NAME 2: describes what it does; NAME 2 [del_me]: the FAIL_IF's
-	static SignalMap &Get_Signal_Map();									// 0x65ECE0: the function-local static 0xBE5EE8 (DestroyGadgetEvent, FlashingGadgetEvent)  // NAME 3 agree qwen+sonnet: as ControlKeysManager's
+	static SignalMap &Get_Gadget_Signals();									// 0x65ECE0: the function-local static 0xBE5EE8 (DestroyGadgetEvent, FlashingGadgetEvent)  // NAME 2 builder; was Get_Signal_Map: order-fit, 36 names tried; the old name is refused by its thunk slot 0x40A993
 	static void Set_Tooltip(GadgetClass *gadget, const char *section, const char *entry, ...);	// 0x65EFB0 (tooltip.ini; ui_group.cpp: "UI_FORMATION", "HELP")  // NAME 3 agree qwen+sonnet [gadget 1 neutral, section 1 neutral, entry 1 neutral]: describes what it does / INIClass's
 	void Set_ToolTip(const char *text);								// 0x65F2D0 (the tooltip's text; ui_chat_panel.cpp passes NULL)  // NAME 5 thunk probable [text 2] ; was Set_Unknown14
 	const char *Get_Tooltip_Text();										// 0x65F320  // NAME 3 agree qwen+sonnet; was Get_Unknown14: neutral (D10): the member it returns
@@ -202,7 +202,7 @@ extern GadgetClass *LeftStuckOn;										// 0xBE5F24 (held by the first button:
 extern GadgetClass *RightStuckOn;										// 0xBE5F28 (held by the second button)  // NAME 2 builder (RA's StuckOn); was Unknown_BE5F28
 inline bool GadgetClass::Is_Held() { return(LeftStuckOn == this || RightStuckOn == this); }	// NAME 2 builder
 
-extern KernelEventClass Unknown_BE5EB0;	// 0xBE5EB0 (gadget.cpp's 0x65F780: the last input event)  // NAME 1 [Unknown_BE5EB0]: neutral (D10)
+extern KernelEventClass LastProcessedEvent;	// 0xBE5EB0 (gadget.cpp's 0x65F780: the last input event)  // NAME 2 builder; was Unknown_BE5EB0: order-fit, 25 names tried
 extern unsigned int Unknown_BE5F34;	// 0xBE5F34 (gadget.cpp's: the event mask; slot +0x2C, the key modifiers)  // NAME 1 [Unknown_BE5F34]: neutral (D10)
 
 #endif // __GADGET_H

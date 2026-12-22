@@ -51,7 +51,7 @@ void ChatHistoryManager::Set_Level(int level)
 ChatHistoryClass &ChatHistoryManager::Unknown_67D780(int type, const std::string &text)
 {
 	unsigned int index = Count++ % Capacity;
-	ChatHistoryClass &entry = Entries[index];
+	ChatHistoryClass &entry = Entries[index];	// NAME 2 builder
 	entry.Type = type;
 	entry.Text = text;
 	return Entries[index];
@@ -59,7 +59,7 @@ ChatHistoryClass &ChatHistoryManager::Unknown_67D780(int type, const std::string
 
 const ChatHistoryClass &ChatHistoryManager::Get_Oldest_Line(unsigned int index, int *color) const
 {
-	static ChatHistoryClass empty;	// NAME 2 order-fit (45 names tried; both functions' .bss keys fit with it): the line of an index past the end; was null_entry
+	static ChatHistoryClass empty;	// NAME 2 builder; was null_entry: order-fit, 45 names tried; both functions' .bss keys fit with it; the line of an index past the end
 	int &out = color ? *color : *(int *)&color;
 	unsigned int count = Capacity < Count ? Capacity : Count;
 	if (index >= count) {
@@ -69,21 +69,21 @@ const ChatHistoryClass &ChatHistoryManager::Get_Oldest_Line(unsigned int index, 
 	if (Count >= Capacity) {
 		index += Count - Capacity;
 	}
-	const ChatHistoryClass *entry = &Entries[index % Capacity];
+	const ChatHistoryClass *entry = &Entries[index % Capacity];	// NAME 2 builder
 	out = Unknown_67DB40(entry->Get_Type());
 	return *entry;
 }
 
 const ChatHistoryClass &ChatHistoryManager::Get_Newest_Line(unsigned int index, int *color) const
 {
-	static ChatHistoryClass empty;	// NAME 2 order-fit (45 names tried; both functions' .bss keys fit with it): the line of an index past the end; was null_entry
+	static ChatHistoryClass empty;	// NAME 2 builder; was null_entry: order-fit, 45 names tried; both functions' .bss keys fit with it; the line of an index past the end
 	int &out = color ? *color : *(int *)&color;
 	unsigned int count = Capacity < Count ? Capacity : Count;
 	if (index >= count) {
 		out = -1;
 		return empty;
 	}
-	const ChatHistoryClass *entry = &Entries[(Count - index - 1) % Capacity];
+	const ChatHistoryClass *entry = &Entries[(Count - index - 1) % Capacity];	// NAME 2 builder
 	out = Unknown_67DB40(entry->Get_Type());
 	return *entry;
 }
