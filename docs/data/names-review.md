@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5245 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5249 | 205 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5884 | 25 |
-| 2 | one namer's description of what it is or does | 15813 | 2890 |
+| 3 | two models agree, and the name follows the conventions | 5876 | 25 |
+| 2 | one namer's description of what it is or does | 15826 | 2890 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15805 | 4014 |
 
 ## For review (score 3 and below)
@@ -21097,6 +21097,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `end` | `app/client/skill_data.cpp:101` | builder |
 | 2 | `now` | `app/client/skill_data.cpp:102` | builder: the client clock now |
 | 2 | `for` | `app/client/skill_data.cpp:156` | builder |
+| 2 | `available` | `app/client/skill_data.cpp:157` | builder: the skill level availability read |
 | 2 | `index` | `app/client/skill_data.cpp:158` | builder |
 | 2 | `SkillDataClass` | `app/client/skill_data.h:22` | d24: by convention (D24) from the client's file skill_data.cpp |
 | 2 | `Get_Skill_Powerup_Start` | `app/client/skill_data.h:34` | the client's field name 'RPGInfo.SkillPowerupStart' |
@@ -21117,11 +21118,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Attach` | `app/client/skill_data_peek.h:31` | describes what it does |
 | 2 | `skill` | `app/client/skill_data_peek.h:34` | builder: parameter of Unknown_6A5470 |
 | 2 | `skill` | `app/client/skill_data_peek.h:36` | builder: parameter of Level |
+| 2 | `RecycleTime` | `app/client/skill_data_peek.h:37` | builder: the client's field name (0xB913DC), as its five siblings' thunks spell theirs; its own slot misses while DurationClass is not the return type's name; was Get_Recycle_Time |
+| 2 | `skill` | `app/client/skill_data_peek.h:37` | builder: parameter of RecycleTime |
+| 2 | `LastActivation` | `app/client/skill_data_peek.h:38` | builder: the client's field name (0xB913DC), as its five siblings' thunks spell theirs; its own slot misses while DurationClass is not the return type's name; was Get_Last_Activation |
+| 2 | `skill` | `app/client/skill_data_peek.h:38` | builder: parameter of LastActivation |
+| 2 | `skill` | `app/client/skill_data_peek.h:39` | builder: parameter of Availability |
+| 2 | `skill` | `app/client/skill_data_peek.h:40` | builder: parameter of Affiliations |
+| 2 | `skill` | `app/client/skill_data_peek.h:41` | builder: parameter of QuestOnlyLevels |
+| 2 | `skill` | `app/client/skill_data_peek.h:42` | builder: parameter of MaxSkillLevels |
 | 2 | `Get_Skill` | `app/client/skill_data_peek.h:45` | describes what it does |
+| 2 | `skill` | `app/client/skill_data_peek.h:45` | builder: parameter of Get_Skill |
 | 2 | `skill` | `app/client/skill_data_peek.h:46` | builder: parameter of Get_Field |
 | 2 | `field` | `app/client/skill_data_peek.h:46` | builder: parameter of Get_Field |
 | 2 | `Update_Fields` | `app/client/skill_data_peek.h:47` | describes what it does |
 | 2 | `Peek_Value` | `app/client/skill_data_peek.h:50` | describes what it does |
+| 2 | `skill` | `app/client/skill_data_peek.h:50` | builder: parameter of Peek_Value |
+| 2 | `field` | `app/client/skill_data_peek.h:50` | builder: parameter of Peek_Value |
 | 2 | `Name` | `app/client/skill_data_peek.h:145` | describes what it does |
 | 2 | `List` | `app/client/skill_data_peek.h:146` | describes what it does |
 | 2 | `Count` | `app/client/skill_data_peek.h:147` | describes what it does |
@@ -21134,6 +21146,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `flags` | `app/client/skill_render.cpp:225` | builder |
 | 2 | `flags2` | `app/client/skill_render.cpp:226` | builder |
 | 2 | `range` | `app/client/skill_render.cpp:227` | builder |
+| 2 | `ready` | `app/client/skill_render.cpp:234` | builder: the last activation plus the recycle time has passed |
 | 2 | `slot` | `app/client/skill_render.cpp:290` | builder |
 | 2 | `ability` | `app/client/skill_render.cpp:419` | builder: parameter of SkillRenderClass::Set_Ability_Index |
 | 2 | `update` | `app/client/skill_render.cpp:419` | builder: parameter of SkillRenderClass::Set_Ability_Index |
@@ -33692,14 +33705,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Skill_Points` | `app/client/skill_data.h:33` | agree qwen+sonnet: the client's field name 'RPGInfo.SkillPoints' |
 | 3 | `Get_Skill_Powerup_Ability_Number` | `app/client/skill_data.h:36` | agree qwen+sonnet: the client's field name 'RPGInfo.SkillPowerupAbilityNumber' |
 | 3 | `SkillAbilities` | `app/client/skill_data.h:41` | agree qwen+sonnet; was Abilities: what it views |
-| 3 | `Get_Recycle_Time` | `app/client/skill_data_peek.h:37` | agree qwen+sonnet: the client's field name (0xB913DC) |
-| 3 | `Get_Last_Activation` | `app/client/skill_data_peek.h:38` | agree qwen+sonnet: the client's field name (0xB913DC) |
-| 3 | `Get_Availability` | `app/client/skill_data_peek.h:39` | agree qwen+sonnet: the client's field name (0xB913DC) |
-| 3 | `Get_Affiliations` | `app/client/skill_data_peek.h:40` | agree qwen+sonnet: the client's field name (0xB913DC) |
-| 3 | `skill` | `app/client/skill_data_peek.h:40` | agree: parameter of Get_Affiliations |
-| 3 | `Get_Quest_Only_Levels` | `app/client/skill_data_peek.h:41` | agree qwen+sonnet: the client's field name (0xB913DC) |
-| 3 | `skill` | `app/client/skill_data_peek.h:41` | agree: parameter of Get_Quest_Only_Levels |
-| 3 | `Get_Max_Skill_Levels` | `app/client/skill_data_peek.h:42` | agree qwen+sonnet: the client's field name (0xB913DC) |
 | 3 | `Get_Field` | `app/client/skill_data_peek.h:46` | agree qwen+sonnet: describes what it does |
 | 3 | `Owner` | `app/client/skill_data_peek.h:144` | agree qwen+sonnet: describes what it does |
 | 3 | `string` | `app/client/skill_render.cpp:249` | agree qwen+sonnet |
@@ -37536,7 +37541,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2918 |
+| thunk confirmed | 2922 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
