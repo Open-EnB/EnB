@@ -115,7 +115,7 @@ template <class T> KVArrayAccessor<T> *Create_Array_Accessor(T *array, unsigned 
 **	0x4C39B0); the last token needs a trailing separator, which Get always writes. Make_Array_Accessor
 **	is called out of line by the visitor (0x4BFED0).
 **
-**	The form (run 2026-12-22, about 1,400 variants through emitorder.py) is the one that meets these facts of the client:
+**	The form (run 2026-12-22, about 2,700 variants through emitorder.py) is the one that meets these facts of the client:
 **	 * the thunk order takes the names KVArrayAccessor<float> (Get, Set and Clone, three slots) and Create_Array_Accessor
 **	   returning KVArrayAccessor<float> *; with KVArrayAccessorClass every slot misses;
 **	 * the functions' order is Create_Array_Accessor, Get, Set, Clone, substr, ??_G, the destructor, then
