@@ -17,8 +17,8 @@ void Unknown_4914C0()	// NAME 1 neutral: a filler kept (the name reaches symbols
 
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
 	if ((float)width > 0.0f && (float)height > 0.0f) {
-		Unknown_B721A0 = (float)width / 640.0f;
-		Unknown_B721A4 = (float)height / 480.0f;
+		Unknown_B721A0 = (float)width * (1.0f / 640.0f);
+		Unknown_B721A4 = (float)height * (1.0f / 480.0f);
 	}
 }
 
