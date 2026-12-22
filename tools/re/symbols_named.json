@@ -4998,13 +4998,13 @@
  },
  {
   "address": "0x4CD270",
-  "symbol": "?Create_Binary@?$ExprMathCompareOpsClass@H@@SA?AV?$RefCountPtr@V?$ExprMathEvalClass@H@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV2@1@Z",
+  "symbol": "?Create_Binary@?$ExprMathCompareOpsClass@H@@SA?AV?$RefCountPtr@V?$ExprMathEval@H@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV2@1@Z",
   "evidence": "calls ExprMathEvalBinaryClass<int>'s constructor and stores the <int> compare vtables 0xAEBF74-0xAEBFD8 (SN, 2026-11-17)",
-  "replaces": "?Create_Binary@?$ExprMathCompareOpsClass@M@@SA?AV?$RefCountPtr@V?$ExprMathEvalClass@M@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV2@1@Z"
+  "replaces": "?Create_Binary@?$ExprMathCompareOpsClass@M@@SA?AV?$RefCountPtr@V?$ExprMathEval@M@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV2@1@Z"
  },
  {
   "address": "0x4C9010",
-  "symbol": "?Create_Binary@?$ExprMathCompareOpsClass@M@@SA?AV?$RefCountPtr@V?$ExprMathEvalClass@M@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV2@1@Z",
+  "symbol": "?Create_Binary@?$ExprMathCompareOpsClass@M@@SA?AV?$RefCountPtr@V?$ExprMathEval@M@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV2@1@Z",
   "evidence": "stores the <float> compare vtables 0xAEBD20-0xAEBD84 (slot 1 the named ??_G<float> 0x4CA070-0x4CA160); the <int> twin is 0x4CD270 (SN, 2026-11-17)"
  },
  {

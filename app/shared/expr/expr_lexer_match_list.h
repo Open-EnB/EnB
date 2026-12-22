@@ -17,24 +17,13 @@
 #include <hash_map.h>
 #include "expr_math_lexer.h"
 
-// The token tree's node: 0x1C bytes, a flag and the children by character (an SGI hash_map of 100 buckets).
-struct ExprLexerMatchNodeStruct	// NAME 3 [ExprLexerMatchNodeStruct]
-{
-	ExprLexerMatchNodeStruct() :
-		Terminal(false)
-	{
-	}
-
-	~ExprLexerMatchNodeStruct();		// 0x4C65D0  // NAME 3 [~ExprLexerMatchNodeStruct, ExprLexerMatchNodeStruct]: dtor
-
-	bool Terminal;														// +0  // NAME 2 builder [Terminal]: a listed token ends here
-	std::hash_map<char, ExprLexerMatchNodeStruct *> Children;			// +4  // NAME 3 [Children]
-};
-
 // 8 bytes, vtable 0xAEBBD0.
 class ExprLexerMatchList : public ExprLexerMatch  // NAME 5 thunk confirmed: class-from-file (D24)
 {
 public:
+	// The token tree's node, defined below (the thunk order: nested in the list)
+	struct Node;	// NAME 5 thunk confirmed; was ExprLexerMatchNodeStruct
+
 	ExprLexerMatchList();									// 0x4C5930
 	ExprLexerMatchList(const char *tokens);				// 0x4C5C20: 'tokens' from Add's assert
 	virtual ~ExprLexerMatchList();							// 0x4C5EC0
@@ -44,7 +33,21 @@ public:
 	void Add_Token(const char *token);							// 0x4C62C0  // NAME 2 builder [Add_Token]: 'token' from the assert
 
 protected:
-	ExprLexerMatchNodeStruct *Begin;							// +4  // NAME 5 assert: expr_lexer_match_list.cpp l.13
+	Node *Begin;							// +4  // NAME 5 assert: expr_lexer_match_list.cpp l.13
+};
+
+// The token tree's node: 0x1C bytes, a flag and the children by character (an SGI hash_map of 100 buckets).
+struct ExprLexerMatchList::Node	// NAME 5 thunk confirmed; was ExprLexerMatchNodeStruct
+{
+	Node() :
+		Terminal(false)
+	{
+	}
+
+	~Node();		// 0x4C65D0  // NAME 3 [~Node, Node]: dtor
+
+	bool Terminal;														// +0  // NAME 2 builder [Terminal]: a listed token ends here
+	std::hash_map<char, ExprLexerMatchList::Node *> Children;			// +4  // NAME 3 [Children]
 };
 
 #endif
