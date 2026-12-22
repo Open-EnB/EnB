@@ -949,7 +949,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 {
 	FAIL_IF(speedup <= 0.0f) speedup = 1.0f;
 	float inv_speedup = 1.0f / speedup;
-	INIClass *ini = Unknown_6EA550();
+	INIClass *ini = Get_Effect_INI();	// NAME 2 builder: effect.ini
 	char section[256];
 	sprintf(section, "EFFECT-%d", desc_id);
 	if (!ini->Find_Section(section) || !ini->Is_Present(section, "EffectClass")) {
@@ -1213,7 +1213,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 }
 
 // 0x6EA550
-INIClass *Unknown_6EA550()
+INIClass *Get_Effect_INI()	// NAME 2 builder: order-fit, provisional; was Unknown_6EA550 (eff_o.h has the grounds)
 {
 	static INIClass ini;
 	if (!ini.Is_Loaded()) {

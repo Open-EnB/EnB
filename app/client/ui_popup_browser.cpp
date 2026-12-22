@@ -49,7 +49,7 @@ PopupBrowserInterface::PopupBrowserInterface(SpaceClientClass *client, int brows
 PopupBrowserInterface::~PopupBrowserInterface()
 {
 	if (Active) {
-		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
+		Settings_Accessor()->Unknown_7CB240(BrowserID);
 		InterfaceMemberClass::Deactivate();
 		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
@@ -105,7 +105,7 @@ void PopupBrowserInterface::Activate()
 void PopupBrowserInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
+		Settings_Accessor()->Unknown_7CB240(BrowserID);
 		InterfaceMemberClass::Deactivate();
 		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
@@ -131,9 +131,9 @@ void PopupBrowserInterface::Update_Render()
 	if (UnknownA4 && --UnknownA4 == 0) {
 		RenderObjClass *browser = InterfaceMesh->Get_Sub_Object_By_Name("BROWSER");
 		if (Url.length()) {
-			Unknown_7CA2D0()->Open_Browser(BrowserID, browser, Url.c_str());
+			Settings_Accessor()->Open_Browser(BrowserID, browser, Url.c_str());
 		} else {
-			Unknown_7CA2D0()->Open_Browser(BrowserID, browser, NULL);
+			Settings_Accessor()->Open_Browser(BrowserID, browser, NULL);
 		}
 		browser->Release_Ref();
 	}

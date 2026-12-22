@@ -355,11 +355,11 @@ static void Spawn_And_Damage()
 		std::vector<ColorizationRegionStruct> regions(2, ColorizationRegionStruct(half, half));
 		ColorizationPacketClass colors(PLAYER_ID, regions);
 		Send(colors);
-		DecalStruct decal;
+		DecalPacketClass::DecalStruct decal;
 		decal.Unknown00 = 1;
 		decal.Unknown04 = 13;
 		decal.Unknown08 = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
-		DecalPacketClass decals(PLAYER_ID, std::vector<DecalStruct>(1, decal));
+		DecalPacketClass decals(PLAYER_ID, std::vector<DecalPacketClass::DecalStruct>(1, decal));
 		Send(decals);
 		NameDecalPacketClass name_decal(PLAYER_ID, "Heidl", Vector3(1.0f, 1.0f, 1.0f));
 		Send(name_decal);
@@ -539,7 +539,7 @@ static void Spawn_And_Damage()
 class OtherShipRuleSetClass : public PolicyConditionalSetClass
 {
 public:
-	OtherShipRuleSetClass() : PolicyConditionalSetClass(Create_NEW((PolicyConditionClass *)new AlwaysTrueConditionClass))
+	OtherShipRuleSetClass() : PolicyConditionalSetClass(Create_NEW((AuxDataRuleContext *)new IncludeRuleSet::Context))
 	{
 		static const char *const FIELDS[] = {
 			"*.Name", "*.Owner", "*.Title", "*.Rank", "*.HullPoints", "*.MaxHullPoints", "*.IsCloaked", "*.IsCountermeasureActive",
@@ -557,7 +557,7 @@ public:
 class TargetedShipRuleSetClass : public PolicyConditionalSetClass
 {
 public:
-	TargetedShipRuleSetClass(PolicySwitchClass *targeted) : PolicyConditionalSetClass(Create_NEW((PolicyConditionClass *)targeted))
+	TargetedShipRuleSetClass(PolicySwitchClass *targeted) : PolicyConditionalSetClass(Create_NEW((AuxDataRuleContext *)targeted))
 	{
 		static const char *const FIELDS[] = {
 			"*.ShieldPercent", "*.MaxShieldPower", "*.InterruptibleAbilityName", "*.InterruptState", "*.InterruptibleActivationTime",

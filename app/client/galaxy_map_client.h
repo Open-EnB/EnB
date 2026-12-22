@@ -36,7 +36,7 @@ public:
 	void Add_Gate(LinearBuffer &buffer);									// 0x7A5180 (type 9: a gate)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
 	void Remove_Data(LinearBuffer &buffer);									// 0x7A5260 (type 2: ids to remove)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
 	void Unknown_7A52F0(LinearBuffer &buffer);									// 0x7A52F0 (type 3: the explored bits)  // NAME 3 agree qwen+sonnet [buffer]: the packet's data
-	bool Unknown_7A5400(const RefCountPtr<GalaxyMapSectorClass> &sector);			// 0x7A5400 (0x7A8B70)  // NAME 3 agree qwen+sonnet [sector]: the assert's '!sector'
+	bool Unknown_7A5400(const RefCountPtr<GalaxyMapClass::SectorData> &sector);			// 0x7A5400 (0x7A8B70)  // NAME 3 agree qwen+sonnet [sector]: the assert's '!sector'
 	Vector3 Unknown_7A5470(const Vector3 &position);								// 0x7A5470 (0x7AAB60: SystemPosScale, GalaxyShift)  // NAME 3 agree qwen+sonnet [position]: what it scales
 	Vector3 Unknown_7A54F0(const Vector3 &position);								// 0x7A54F0 (SectorPosScale)  // NAME 3 agree qwen+sonnet [position]: what it scales
 	bool Toggle_Show_All(SpaceClientClass *client);												// 0x7A5540 (galaxy_map_pip.cpp's 0x5408B0: toggles ShowAll)  // NAME 3 agree qwen+sonnet [client 3 agree]; was Unknown_7A5540: the assert's '!client'

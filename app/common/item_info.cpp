@@ -145,7 +145,7 @@ void ItemInfoClass::Reset()
 // 0x83F940: the strings are the info's own
 void ItemInfoClass::Reset_Fields()
 {
-	for (std::vector<ItemFieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {
+	for (std::vector<ItemInfoClass::FieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {  // NAME 2 builder
 		if (_ItemField.Is_String(field->ItemInfo)) {
 			delete [] field->String;
 			field->String = NULL;
@@ -164,7 +164,7 @@ void ItemInfoClass::Reset_Effects()
 // 0x83FA10: every field of that which has a value replaces ours; the effects are copied
 void ItemInfoClass::Merge(const ItemInfoClass &that)
 {
-	for (std::vector<ItemFieldStruct>::const_iterator field = that.Fields.begin(); field != that.Fields.end(); ++field) {
+	for (std::vector<ItemInfoClass::FieldStruct>::const_iterator field = that.Fields.begin(); field != that.Fields.end(); ++field) {  // NAME 2 builder
 		if (_ItemField.Is_String(field->ItemInfo)) {
 			Set_String(field->ItemInfo, field->String);
 		} else if (_ItemField.Is_Float(field->ItemInfo)) {
@@ -240,7 +240,7 @@ unsigned int ItemInfoClass::Get_Field_Count()
 int ItemInfoClass::Get_Size()
 {
 	int size = sizeof(unsigned char);
-	for (std::vector<ItemFieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {
+	for (std::vector<ItemInfoClass::FieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {  // NAME 2 builder
 		size += sizeof(int);
 		if (_ItemField.Is_Int(field->ItemInfo)) {
 			size += sizeof(int);
@@ -270,7 +270,7 @@ void ItemInfoClass::Write(PacketClass *raw)
 {
 	unsigned char count = Fields.size();
 	raw->Add_Data(&count, sizeof(count));
-	for (std::vector<ItemFieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {
+	for (std::vector<ItemInfoClass::FieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {  // NAME 2 builder
 		raw->Add_Data(&field->ItemInfo, sizeof(field->ItemInfo));
 		if (_ItemField.Is_Int(field->ItemInfo)) {
 			raw->Add_Data(&field->Int, sizeof(field->Int));
@@ -302,7 +302,7 @@ void ItemInfoClass::Read(PacketClass *raw)
 	raw->Get_Data(&count, sizeof(count));
 	Fields.reserve(count);
 	for (int i = 0; i < count; i++) {
-		ItemFieldStruct field;
+		ItemInfoClass::FieldStruct field;  // NAME 2 builder
 		raw->Get_Data(&field.ItemInfo, sizeof(field.ItemInfo));
 		if (_ItemField.Is_Int(field.ItemInfo)) {
 			raw->Get_Data(&field.Int, sizeof(field.Int));
@@ -356,7 +356,7 @@ void ItemInfoClass::Set_String(ItemInfoEnum iteminfo, const char *val)
 		return;
 	}
 	FAIL_IF(!_ItemField.Is_String(iteminfo)) return;
-	ItemFieldStruct *field = Add_Field(iteminfo);
+	ItemInfoClass::FieldStruct *field = Add_Field(iteminfo);  // NAME 2 builder
 	field->String = new char[strlen(val) + 1];
 	strcpy(field->String, val);
 }
@@ -391,7 +391,7 @@ bool ItemInfoClass::Get_String(ItemInfoEnum iteminfo, std::string &val)	// 0x840
 bool ItemInfoClass::Get_Int(ItemInfoEnum iteminfo, int *val)	// 0x840A20
 {
 	FAIL_IF(!val) return(false);
-	const ItemFieldStruct *field = Find_Field(iteminfo);
+	const ItemInfoClass::FieldStruct *field = Find_Field(iteminfo);  // NAME 2 builder
 	if (field == NULL) {
 		return(false);
 	}
@@ -404,7 +404,7 @@ bool ItemInfoClass::Get_Int(ItemInfoEnum iteminfo, int *val)	// 0x840A20
 bool ItemInfoClass::Get_Float(ItemInfoEnum iteminfo, float *val)
 {
 	FAIL_IF(!val) return(false);
-	const ItemFieldStruct *field = Find_Field(iteminfo);
+	const ItemInfoClass::FieldStruct *field = Find_Field(iteminfo);  // NAME 2 builder
 	if (field == NULL) {
 		return(false);
 	}
@@ -426,10 +426,10 @@ void ItemInfoClass::Set_Equip_Effects(const ItemEffectDescriptionClass &effects)
 }
 
 // 0x841000: the field, added with a zero value when the info has none
-ItemFieldStruct *ItemInfoClass::Add_Field(ItemInfoEnum iteminfo)
+ItemInfoClass::FieldStruct *ItemInfoClass::Add_Field(ItemInfoEnum iteminfo)  // NAME 2 builder [iteminfo 2]
 {
 	if (!Has_Field(iteminfo)) {
-		ItemFieldStruct field;
+		ItemInfoClass::FieldStruct field;  // NAME 2 builder
 		field.ItemInfo = iteminfo;
 		field.Int = 0;
 		EnumMapping[iteminfo] = Fields.size();
@@ -439,7 +439,7 @@ ItemFieldStruct *ItemInfoClass::Add_Field(ItemInfoEnum iteminfo)
 }
 
 // 0x8410D0
-ItemFieldStruct *ItemInfoClass::Find_Field(ItemInfoEnum iteminfo)
+ItemInfoClass::FieldStruct *ItemInfoClass::Find_Field(ItemInfoEnum iteminfo)  // NAME 2 builder [iteminfo 2]
 {
 	int index = Get_Enum_Mapping(iteminfo);
 	if (index == 0xFF) {
@@ -449,7 +449,7 @@ ItemFieldStruct *ItemInfoClass::Find_Field(ItemInfoEnum iteminfo)
 }
 
 // 0x841100: the field's value as text (field 19, a float, in thousands: '%.2fk'); false and an empty val without a field
-bool ItemInfoClass::Field_To_String(const ItemFieldStruct *field, std::string &val)
+bool ItemInfoClass::Field_To_String(const ItemInfoClass::FieldStruct *field, std::string &val)  // NAME 2 builder [field 2, val 2]
 {
 	if (field == NULL) {
 		val.erase();
@@ -488,7 +488,7 @@ bool ItemInfoClass::Field_To_String(const ItemFieldStruct *field, std::string &v
 std::string ItemInfoClass::Get_Delta()
 {
 	std::string delta;
-	for (std::vector<ItemFieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {
+	for (std::vector<ItemInfoClass::FieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {  // NAME 2 builder
 		if (field->ItemInfo != ITEM_INFO_NONE) {
 			char id[64];
 			_snprintf(id, sizeof(id), "%d:", field->ItemInfo);
@@ -577,7 +577,7 @@ void ItemInfoClass::Apply_Delta(const std::string &delta)
 /*
 **	Reconstruction notes
 **
-**	The object: std::vector<ItemEffectClass>'s and std::vector<ItemFieldStruct>'s instances (0x83E7C0-0x83F2B0 and
+**	The object: std::vector<ItemEffectClass>'s and std::vector<ItemInfoClass::FieldStruct>'s instances (0x83E7C0-0x83F2B0 and
 **	0x841C50-0x8428D0), <string>'s guarded static 0x83F2F0, _ItemField's static initialiser 0x83F320 (its G_ASSERT on
 **	line 103), then ItemInfoClass in source order 0x83F490-0x8417B0. The names Fields, EnumMapping, ItemInfo,
 **	_ItemField, FieldTypes, FT_NONE, lp, iteminfo, val, field, field_separator, item_info, ITEM_INFO_NONE and

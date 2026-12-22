@@ -163,7 +163,7 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 			IsUnknownIcon = true;
 		}
 	}
-	Get_Color();
+	Update_Icon_Color();
 	return(changed);
 }
 

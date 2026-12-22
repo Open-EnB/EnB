@@ -10,7 +10,7 @@
 
 static bool Unknown_BE67E0;  // 0xBE67E0 (.bss, never written: every render object to the front list)  // NAME 1: neutral
 
-#include "..\shared\ro_proxy.h"	// ProxyRenderObjClass (Class_ID 0x10002): PIPSceneStruct::Render restores its proxied object's transform
+#include "..\shared\ro_proxy.h"	// ProxyRenderObjClass (Class_ID 0x10002): InterfaceStaticSortListClass::PIPSceneClass::Render restores its proxied object's transform
 // (the class's lines are kept blank: the asserts below sit on the client's lines)
 
 
@@ -546,7 +546,7 @@ void InterfaceStaticSortListClass::Remove_Render_Object(RenderObjClass *robj)
 bool InterfaceStaticSortListClass::Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
 {
 	FAIL_IF(!CurrentInterface) return false;
-	PIPSceneStruct *ps = new PIPSceneStruct(CurrentInterface, scene, camera, poly_budget, sort_level);
+	InterfaceStaticSortListClass::PIPSceneClass *ps = new InterfaceStaticSortListClass::PIPSceneClass(CurrentInterface, scene, camera, poly_budget, sort_level);  // NAME 2 builder
 	PIPScenes[scene.Peek()] = ps;
 	CurrentInterface->Add_PIP(ps);
 	PIPPolyBudget += poly_budget;
@@ -578,7 +578,7 @@ bool InterfaceStaticSortListClass::Remove_PIP_Scene(const RefCountPtr<SimpleScen
 	PIPSceneMapType::iterator pip_it = PIPScenes.find(scene.Peek());
 	FAIL_IF(pip_it == PIPScenes.end()) return false;
 
-	PIPSceneStruct *pip_scene = (*pip_it).second;
+	InterfaceStaticSortListClass::PIPSceneClass *pip_scene = (*pip_it).second;  // NAME 2 builder
 	PIPScenes.erase(pip_it);
 
 
@@ -649,7 +649,7 @@ InterfaceMemberClass *InterfaceStaticSortListClass::Find_Interface(RenderObjClas
 
 
 
-void PIPSceneStruct::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)	// NAME 1 neutral [scene 2, camera 2] (interface_static_sort_list.h)
+void InterfaceStaticSortListClass::PIPSceneClass::Render(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera)	// NAME 1 neutral [scene 2, camera 2] (interface_static_sort_list.h)
 {
 	PredictiveLODOptimizerClass::Clear();
 	Scene->Visibility_Check(Camera.Peek());
@@ -685,8 +685,8 @@ void InterfaceStaticSortListClass::InterfaceRenderClass::Render(const RefCountPt
 {
 	if (!PIPScenes.empty()) {
 		int max_sort = MaxSortLevel;
-		std::vector<PIPSceneStruct *>::iterator it = PIPScenes.begin();
-		PIPSceneStruct *ps = *it;
+		std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator it = PIPScenes.begin();  // NAME 2 builder
+		InterfaceStaticSortListClass::PIPSceneClass *ps = *it;  // NAME 2 builder
 		int min_sort = ps->SortLevel;
 		for (;;) {
 			if (max_sort > min_sort) {
@@ -785,10 +785,10 @@ void InterfaceStaticSortListClass::InterfaceRenderClass::Render(const RefCountPt
 
 
 // 0x6DCAD0
-void InterfaceStaticSortListClass::InterfaceRenderClass::Add_PIP(PIPSceneStruct *ps)
+void InterfaceStaticSortListClass::InterfaceRenderClass::Add_PIP(InterfaceStaticSortListClass::PIPSceneClass *ps)
 {
 	FAIL_IF(!ps) return;
-	for (std::vector<PIPSceneStruct *>::iterator it = PIPScenes.begin(); it != PIPScenes.end(); ++it) {
+	for (std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator it = PIPScenes.begin(); it != PIPScenes.end(); ++it) {  // NAME 2 builder
 		if (ps->SortLevel >= (*it)->SortLevel) {
 			PIPScenes.insert(it, ps);
 			return;
@@ -799,10 +799,10 @@ void InterfaceStaticSortListClass::InterfaceRenderClass::Add_PIP(PIPSceneStruct 
 
 
 
-void InterfaceStaticSortListClass::InterfaceRenderClass::Remove_PIP(PIPSceneStruct *ps)
+void InterfaceStaticSortListClass::InterfaceRenderClass::Remove_PIP(InterfaceStaticSortListClass::PIPSceneClass *ps)
 {
 	FAIL_IF(!ps) return;
-	std::vector<PIPSceneStruct *>::iterator find = std::find(PIPScenes.begin(), PIPScenes.end(), ps);
+	std::vector<InterfaceStaticSortListClass::PIPSceneClass *>::iterator find = std::find(PIPScenes.begin(), PIPScenes.end(), ps);  // NAME 2 builder
 
 	FAIL_IF(find == PIPScenes.end()) return;
 	PIPScenes.erase(find);

@@ -34,7 +34,7 @@ protected:
 	unsigned int m_flags;	// NAME 3 [m_flags]
 };
 
-RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const char *s);								// 0x4C7BA0  // NAME 3 [Expr_Math_Float]
-RefCountPtr<ExprMathEvalClass<float> > Expr_Math_Float(unsigned int flags, const char *s, std::vector<std::string> *names);	// 0x4C7BE0
+RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s);								// 0x4C7BA0  // NAME 2 builder [Expr_Math_Float 2]
+RefCountPtr<ExprMathEval<float> > Expr_Math_Float(unsigned int flags, const char *s, std::vector<std::string> *names);	// 0x4C7BE0  // NAME 2 builder [flags 2, s 1, names 2]
 
 #endif

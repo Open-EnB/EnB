@@ -21,7 +21,7 @@ class UIMeshClass;
 class UIViewClass;
 class LayerClass;
 class FontSys;
-class UISliderGadget;
+class UIMeshSliderClass;
 
 // One entry of the list (8 bytes)
 struct UIStringListItemStruct  // NAME 1: neutral (D10)
@@ -64,7 +64,7 @@ public:
 	int Unknown0B8;										// +0xB8
 	bool OwnsStrings;									// +0xBC  // NAME 3 agree qwen+sonnet: neutral
 	bool Dirty;											// +0xBD  // NAME 3 agree qwen+sonnet: neutral
-	UISliderGadget *ScrollBar;				// +0xC0 ('pull_cargo01', 'bar_cargo01')  // NAME 3 agree qwen+sonnet: neutral
+	UIMeshSliderClass *ScrollBar;				// +0xC0 ('pull_cargo01', 'bar_cargo01')  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0C4;										// +0xC4
 	int Unknown0C8;										// +0xC8
 	UIStringListItemStruct *Selected;					// +0xCC  // NAME 3 agree qwen+sonnet: neutral

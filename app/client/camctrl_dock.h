@@ -17,7 +17,9 @@ public:
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x792590
 	virtual void Stop();							// +0x0C 0x7926B0  // NAME 5 thunk confirmed
 	virtual bool Unknown_14() { return(true); }			// +0x14 0x792490
-	void Unknown_792750();								// 0x792750 (reads dock.ini, places the module and moves the ship)
+protected:
+	void Prepare_Path();								// 0x792750 (reads dock.ini, places the module and moves the ship)  // NAME 2 builder: order-fit, thunk NEAR, provisional: was Unknown_792750 (bsskey: its static ini and guard $S86 must sort ini first, 0..176 gave the client; of 2,837 names tried 3 hit the thunk slot as a protected member, all 3 also order ini first)
+public:
 
 	WarpCameraModuleClass *Unknown0C;					// +0x0C (0x79C8E0's module)
 	unsigned Unknown10;									// +0x10 (the client clock +0x10BC at the start)

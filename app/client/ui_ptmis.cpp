@@ -70,7 +70,7 @@ UIPTMisClass::UIPTMisClass(UIViewClass *view, LayerClass *layer) :
 {
 	ListScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI03A"); G_ASSERT(ListScreen);
 	DescScreen = WW3DAssetManager::Get_Instance()->Create_Render_Obj("TLI06A"); G_ASSERT(DescScreen);
-	ScrollBar = new UISliderGadget(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
+	ScrollBar = new UIMeshSliderClass(ListScreen, "pull_cargo02", "bar_cargo03", &Layer, 0, 0);
 	Unknown64.Unknown_6870E0(ScrollBar, 1, View, 1, 1);
 	Unknown0B4 = new Unknown696320Class;
 }
@@ -260,6 +260,6 @@ void UIPTMisClass::Unknown_5DF410()
 **	'<= -1'; the count clamp reads Count() twice.
 **
 **	pt_data.cpp's missions list (0x696320) comes from pt_data.h (included where its local declaration stood,
-**	so no assert moves); the scroll bar 0x675370 is gd_uisld.h's UISliderGadget (included where gd_uimesh.h
+**	so no assert moves); the scroll bar 0x675370 is gd_uisld.h's UIMeshSliderClass (included where gd_uimesh.h
 **	stood, its local declaration's lines left blank). The class is declared in ui_ptmis.h (PROVISIONAL name, D137).
 */

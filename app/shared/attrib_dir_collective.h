@@ -88,7 +88,7 @@ public:
 };
 
 // A mod whose value is a value function's (vtable 0xAEC330, 0x10 bytes)
-class AttribFunctionModClass : public AttribModClass  // NAME 2: what it is
+class AttribFunctionModClass : public AttributeDirectory::Mod  // NAME 2: what it is
 {
 public:
 	AttribFunctionModClass(const RefCountPtr<AttribValueFunctionClass> &function, int type, void *owner);	// 0x4DB990
@@ -117,7 +117,7 @@ public:
 	};
 
 	// Told when a member's attribute changes (vtable 0xAEC344, 0x0C bytes)
-	class MemberCallbackClass : public AttribCallbackClass  // NAME 2: what it is
+	class MemberCallbackClass : public AttributeDirectory::Callback  // NAME 2: what it is
 	{
 	public:
 		MemberCallbackClass(AttribDirCollective &parent, AttributeDirectory *member);		// 0x4DCD10

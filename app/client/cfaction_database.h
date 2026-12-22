@@ -29,14 +29,14 @@ public:
 	static const std::string &Get_Name(const std::string &faction);					// 0x7E5040  // NAME 3 agree qwen+sonnet: describes what it does
 	static const std::string &Get_Description(const std::string &faction);		// 0x7E50D0 (line 98)  // NAME 2: describes what it does
 
-	struct FactionStruct  // NAME 2: describes what it holds
+	struct FactionTextData  // NAME 2 builder: order-fit, provisional: holds the two texts the ini gives a faction; was FactionStruct (bsskey: _Factions must sort in 865..958, its key hashes this name, 1006 with the old one; of about 160 forms tried 6 fit)
 	{
 		std::string Name;																	// +0x00, the ini's Name  // NAME 2: the ini key
 		std::string Description;														// +0x10, the ini's Description  // NAME 3 agree qwen+sonnet: the ini key
 	};
 
 private:
-	static std::hash_map<std::string, FactionStruct> _Factions;					// 0xBE8B08
+	static std::hash_map<std::string, FactionTextData> _Factions;					// 0xBE8B08	// NAME 2 builder
 	static int UseCount;																		// 0xBE8B24  // NAME 2: describes what it does
 };
 

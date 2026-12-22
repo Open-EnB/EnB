@@ -178,7 +178,7 @@ LineDisplayInterface::~LineDisplayInterface()
 {
 	Unknown_BE67BC->Unload("fc_line_display.ini");
 	Clear();
-	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
+	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {  // NAME 2 builder
 		delete *line;
 	}
 	Queue.clear();
@@ -485,14 +485,14 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 		if (!count) {
 			return;
 		}
-		std::vector<LineDisplayLineStruct *>::iterator pos = Queue.begin();
+		std::vector<LineDisplayInterface::LineStruct *>::iterator pos = Queue.begin();  // NAME 2 builder
 		while (pos != Queue.end() && (*pos)->Priority <= priority) {
 			pos++;
 		}
 		for (int index = count - 1; index >= 0; index--) {
 			const char *line_text = wrap->Get(index);
 			if (line_text) {
-				LineDisplayLineStruct *line = new LineDisplayLineStruct;
+				LineDisplayInterface::LineStruct *line = new LineDisplayInterface::LineStruct;  // NAME 2 builder
 				line->Font = font;
 				line->Text = Format_Line(line_text, count, index);
 				line->DisplayTimeMS = display_time;
@@ -531,7 +531,7 @@ void LineDisplayInterface::Show_Ephemeral(const char *type)
 
 void LineDisplayInterface::Flush_Lines()
 {
-	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
+	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {  // NAME 2 builder
 		History.push_back(*line);
 	}
 	Queue.clear();
@@ -796,7 +796,7 @@ RefCountPtr<LineDisplayTextClass> LineDisplayInterface::Find_Text(const char *na
 **	free, D302); Unknown_Strip_Tags is ui_missn.cpp's 0x5C69D0.
 **
 **	Layout (the constructor's stores, in initialiser-list order before the vtables): +0x84 Current, +0x88
-**	and +0x98 two std::vector<LineDisplayLineStruct *>, +0xA8 -1, +0xAC false, +0xAD true, +0xB8 false
+**	and +0x98 two std::vector<LineDisplayInterface::LineStruct *>, +0xA8 -1, +0xAC false, +0xAD true, +0xB8 false
 **	(+0xB0 / +0xB4 are not set), +0xBC and +0xD4 the two hash_maps (their constructors inlined: next_prime(100),
 **	reserve, insert), +0xEC a std::string from "" and +0xFC true; 0x100 bytes. The base's three tables
 **	(+0x00, +0x04, +0x38 RefCountClass) give the derived destructor two adjustor thunks.

@@ -16,8 +16,8 @@
 #include "wwstring.h"
 
 CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
-static char Exit_Url_Buffer[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 3 agree qwen+sonnet; was Unknown_BE8900: neutral (D10)
-static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10)
+static char ExitURL[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 2 builder: order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is _Module, store, this, driver, ExitParams, the guards; 968 stood after them)
+static SHELLEXECUTEINFOA ExitParams;				// 0xBE8A08  // NAME 2 builder: order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664)
 #include "tsk_game.h"	// BROWSER_*; settings_store.h itself includes no tsk_game.h
 // @0x7CAB30
 inline BrowserInfoStruct::BrowserInfoStruct() :
@@ -88,10 +88,10 @@ SettingsStoreClass::SettingsStoreClass() :
 }
 
 // @0x7CA2D0
-SettingsStoreClass *Unknown_7CA2D0()
+SettingsStoreClass *Settings_Accessor()	// NAME 2 builder
 {
-	static SettingsStoreClass store;
-	return &store;
+	static SettingsStoreClass Settings;	// NAME 2 builder: order-fit, provisional; was store (key 606 with the old function name; must sort 470..532)
+	return &Settings;
 }
 
 // @0x7CA340
@@ -203,17 +203,17 @@ void SettingsStoreClass::Unknown_7CB2E0(const char *url, bool force)
 void SettingsStoreClass::Unknown_7CB3D0()
 {
 	if (Unknown24.length() != 0) {
-		strcpy(Exit_Url_Buffer, Unknown24.c_str());
-		memset(&Unknown_BE8A08, 0, sizeof(Unknown_BE8A08));
-		Unknown_BE8A08.cbSize = sizeof(Unknown_BE8A08);
-		Unknown_BE8A08.fMask = SEE_MASK_FLAG_NO_UI | SEE_MASK_FLAG_DDEWAIT;
-		Unknown_BE8A08.hwnd = GetDesktopWindow();
-		Unknown_BE8A08.lpFile = Exit_Url_Buffer;
-		Unknown_BE8A08.nShow = SW_SHOWMAXIMIZED;
-		if (!ShellExecuteExA(&Unknown_BE8A08)) {
+		strcpy(ExitURL, Unknown24.c_str());
+		memset(&ExitParams, 0, sizeof(ExitParams));
+		ExitParams.cbSize = sizeof(ExitParams);
+		ExitParams.fMask = SEE_MASK_FLAG_NO_UI | SEE_MASK_FLAG_DDEWAIT;
+		ExitParams.hwnd = GetDesktopWindow();
+		ExitParams.lpFile = ExitURL;
+		ExitParams.nShow = SW_SHOWMAXIMIZED;
+		if (!ShellExecuteExA(&ExitParams)) {
 			char text[1024];
 			_snprintf(text, sizeof(text), "ShellExecute Error: %X", GetLastError());
-			MessageBoxA(Unknown_BE8A08.hwnd, text, "Error", MB_ICONEXCLAMATION);
+			MessageBoxA(ExitParams.hwnd, text, "Error", MB_ICONEXCLAMATION);
 		}
 	}
 }
@@ -221,9 +221,9 @@ void SettingsStoreClass::Unknown_7CB3D0()
 // @0x7CB4E0
 const char *SettingsStoreClass::Get_Dispatch_Text()
 {
-	static StringClass name;
-	name = WWAudioClass::Get_Instance()->Get_3D_Driver_Name();
-	return(name);
+	static StringClass driver;	// NAME 2 builder: order-fit, provisional: the 3D driver's name; was name (key 951; must sort 532..614)
+	driver = WWAudioClass::Get_Instance()->Get_3D_Driver_Name();
+	return(driver);
 }
 
 // @0x7CB610
@@ -311,7 +311,7 @@ bool SettingsStoreClass::Start_Check_Thread(int which)
 unsigned long __stdcall SettingsStoreClass::Check_Thread_Proc(void *store)
 {
 	SettingsStoreClass *self = (SettingsStoreClass *)store;
-	Unknown_7CA2D0();
+	Settings_Accessor();
 	unsigned long result = 0;
 	std::string lkey = self->Get_String("lkey");
 	if (lkey.length() != 0) {
@@ -477,5 +477,5 @@ std::string SettingsStoreClass::Get_String(const char *key)
 **	thread's read loop runs on a flag (unrotated); 0x7CC1B0 needs one dead read after its last return (D130).
 **	0x7CB8F0 exact: `read` declared and zeroed once before the loop (its store ahead of the loop head).
 **	The other files (ui_login.cpp, ui_popupmsg.cpp, ui_popup_browser.cpp, ui_registration.cpp) reach 0x7CB2E0 / 0x7CB240
-**	through tsk_game.h's SettingsStoreClass and Unknown_7CA2D0 (their local stand-in classes went).
+**	through tsk_game.h's SettingsStoreClass and Settings_Accessor (their local stand-in classes went).
 */

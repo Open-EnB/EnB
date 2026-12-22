@@ -35,7 +35,7 @@ void SignalBaseClass::Emit_To(CallbackList &list, void *sender, const void *even
 {
 	CallbackList::iterator position = list.begin();
 	while (position != list.end()) {
-		CallbackClass *callback = *position;
+		SignalBaseClass::Callback *callback = *position;  // NAME 2 builder
 		if (callback->Get_Event_Type() == event_type) {
 			++position;
 			ActiveIterators.push_back(&position);
@@ -51,7 +51,7 @@ void SignalBaseClass::Emit_To(CallbackList &list, void *sender, const void *even
 
 
 // @0x4F7B80
-bool SignalBaseClass::Remove_From(CallbackList &list, const CallbackClass &callback)
+bool SignalBaseClass::Remove_From(CallbackList &list, const SignalBaseClass::Callback &callback)
 {
 	for (CallbackList::iterator position = list.begin(); position != list.end(); ++position) {
 		if (callback.Is_Equal(**position)) {

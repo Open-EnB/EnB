@@ -336,7 +336,7 @@ public:
 	// the states' types: the value each state class's Get_Type returns, and the cases 0-11 of emote_data.cpp's 0x7E7780
 	enum
 	{
-		UNKNOWN_0 = 0,	// NAME 1 neutral: the default state's, co.h's UnknownB006B8Class
+		UNKNOWN_0 = 0,	// NAME 1 neutral: the default state's, co.h's IdentityPositionalStateClass
 		CONSTANT,	// NAME 2 builder: its class
 		UNKNOWN_2,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
 		SIMPLE,	// NAME 2 builder: its class
@@ -367,7 +367,7 @@ public:
 };
 
 // The default state co.cpp's constructor news (4 bytes, vtable 0xB006B8): type 0, no motion
-class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
+class IdentityPositionalStateClass : public PositionalStateClass	// NAME 5 thunk confirmed; was UnknownB006B8Class: 3 of 4 slots, chance 1.6e-8
 {
 public:
 	virtual int Get_Type() { return(UNKNOWN_0); }										// +0x04 0x6F2E30  // NAME 5 assert: the base's

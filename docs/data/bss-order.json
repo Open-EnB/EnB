@@ -1,0 +1,2689 @@
+{
+ "right": 177,
+ "total": 216,
+ "objects": [
+  {
+   "name": "inpkeys",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDA910",
+     "symbol": "_?empty@?7??Unknown_42B6A0@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z@4V23@A",
+     "key": 978,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBDA920",
+     "symbol": "_?$S25@?7??Unknown_42B6A0@@YAABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z@4EA",
+     "key": 1017,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBDA928",
+     "symbol": "_KeyCodeToNameMap",
+     "key": 221,
+     "tail": false,
+     "window": [
+      1017,
+      1023
+     ]
+    },
+    {
+     "client": "0xBDA940",
+     "symbol": "_KeyNameToCodeMap",
+     "key": 121,
+     "tail": false,
+     "window": [
+      1017,
+      1023
+     ]
+    },
+    {
+     "client": "0xBDA958",
+     "symbol": "_KeyNamesReady",
+     "key": 468,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 73,
+   "client_size": [
+    71,
+    74
+   ]
+  },
+  {
+   "name": "soundlib",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDAC40",
+     "symbol": "_TheSoundLibraryBridge",
+     "key": 209,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDAC48",
+     "symbol": "?_SoundDefs@SoundLibrary@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVSoundDefinition@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVSoundDefinition@@@2@@std@@A",
+     "key": 275,
+     "tail": false,
+     "window": [
+      209,
+      260
+     ]
+    },
+    {
+     "client": "0xBDAC60",
+     "symbol": "__RawFileFactory",
+     "key": 260,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDAC64",
+     "symbol": "_$S95",
+     "key": 990,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDAC68",
+     "symbol": "?AudioInstance@SoundLibrary@@2PAVWWAudioClass@@A",
+     "key": 727,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBDAC6C",
+     "symbol": "?_CurrentDialog@SoundLibrary@@2PAVAudibleSoundClass@@A",
+     "key": 801,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBDAC70",
+     "symbol": "?_NextDialogDef@SoundLibrary@@2PAVSoundDefinition@@A",
+     "key": 241,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBDAC74",
+     "symbol": "?_NextDialogName@SoundLibrary@@2PADA",
+     "key": 440,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBDAC78",
+     "symbol": "?_PlayUndefined@SoundLibrary@@2_NA",
+     "key": 633,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 53,
+   "client_size": [
+    55,
+    57
+   ]
+  },
+  {
+   "name": "main",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDBE48",
+     "symbol": "__Wios_init",
+     "key": 58,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBE49",
+     "symbol": "__Ios_init",
+     "key": 841,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBE4C",
+     "symbol": "?StartupTickCount@@3KA",
+     "key": 951,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBE50",
+     "symbol": "_InException",
+     "key": 600,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 8,
+   "client_size": [
+    28,
+    34
+   ]
+  },
+  {
+   "name": "version",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDBE70",
+     "symbol": "_Unknown_BDBE70",
+     "key": 587,
+     "tail": false,
+     "window": [
+      0,
+      266
+     ]
+    },
+    {
+     "client": "0xBDBE78",
+     "symbol": "_Client_Version",
+     "key": 266,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBE80",
+     "symbol": "_Unknown_BDBE80",
+     "key": 591,
+     "tail": false,
+     "window": [
+      266,
+      320
+     ]
+    },
+    {
+     "client": "0xBDBE88",
+     "symbol": "_Unknown_BDBE88",
+     "key": 631,
+     "tail": false,
+     "window": [
+      266,
+      320
+     ]
+    },
+    {
+     "client": "0xBDBE90",
+     "symbol": "_Time_String",
+     "key": 320,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBF10",
+     "symbol": "_Date_String",
+     "key": 481,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBF90",
+     "symbol": "_User_String",
+     "key": 562,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 416,
+   "client_size": [
+    415,
+    417
+   ]
+  },
+  {
+   "name": "landdmap",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDC0C0",
+     "symbol": "_?$S214@?4??Render@DisplacementMapLandClass@@QAEXAAVRenderInfoClass@@@Z@4EA",
+     "key": 1015,
+     "tail": false,
+     "window": [
+      0,
+      491
+     ],
+     "function_proven": true
+    },
+    {
+     "client": "0xBDC0C8",
+     "symbol": "_?consts@?4??Render@DisplacementMapLandClass@@QAEXAAVRenderInfoClass@@@Z@4ULandDMapConstantStruct@@A",
+     "key": 491,
+     "tail": false,
+     "window": null,
+     "function_proven": true
+    },
+    {
+     "client": "0xBDC0D8",
+     "symbol": "?DisplacementMapLand@@3PAVDisplacementMapLandClass@@A",
+     "key": 601,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 21,
+   "client_size": [
+    28,
+    34
+   ]
+  },
+  {
+   "name": "encode",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE3AB0",
+     "symbol": "?Holder@TreeCodecHolderClass@@2V1@A",
+     "key": 145,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE3AB4",
+     "symbol": "?TheRecordCodec@@3VRecordCodecClass@@A",
+     "key": 789,
+     "tail": false,
+     "window": [
+      145,
+      155
+     ]
+    },
+    {
+     "client": "0xBE3AB8",
+     "symbol": "?Allocator@?$AutoPoolClass@VCompoundRecordClass@@$0IA@@@0V?$ObjectPoolClass@VCompoundRecordClass@@$0IA@@@A",
+     "key": 986,
+     "tail": false,
+     "window": [
+      145,
+      155
+     ]
+    },
+    {
+     "client": "0xBE3ACC",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": [
+      145,
+      155
+     ]
+    },
+    {
+     "client": "0xBE3AD0",
+     "symbol": "?Allocator@?$AutoPoolClass@VLeafRecordClass@@$0IA@@@0V?$ObjectPoolClass@VLeafRecordClass@@$0IA@@@A",
+     "key": 334,
+     "tail": false,
+     "window": [
+      145,
+      155
+     ]
+    },
+    {
+     "client": "0xBE3AE8",
+     "symbol": "?Allocator@?$AutoPoolClass@VDeltaListNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VDeltaListNodeClass@@$0BAA@@@A",
+     "key": 155,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE3AFC",
+     "symbol": "_$S17",
+     "key": 960,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE3AFD",
+     "symbol": "_$S26",
+     "key": 963,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE3B00",
+     "symbol": "?TreeCodec@@3PAVTreeCodecClass@@A",
+     "key": 334,
+     "tail": false,
+     "window": [
+      963,
+      1023
+     ]
+    }
+   ],
+   "size": 88,
+   "client_size": [
+    88,
+    90
+   ]
+  },
+  {
+   "name": "unknown_4f5570",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5678",
+     "symbol": "_ValidityRequirementNames",
+     "key": 859,
+     "tail": false,
+     "window": [
+      0,
+      628
+     ]
+    },
+    {
+     "client": "0xBE56B8",
+     "symbol": "_ValidityRequirementSeparator",
+     "key": 628,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 76,
+   "client_size": [
+    75,
+    80
+   ]
+  },
+  {
+   "name": "unknown_4f7ef0",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE57C0",
+     "symbol": "_?s_map@?1??Unknown_4F7EF0@@YAAAVSignalMap@@XZ@4V2@A",
+     "key": 374,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE57E8",
+     "symbol": "_?$S14@?1??Unknown_4F7EF0@@YAAAVSignalMap@@XZ@4EA",
+     "key": 842,
+     "tail": false,
+     "window": [
+      374,
+      626
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE57F0",
+     "symbol": "_?s_list@?1??Unknown_4F7F60@@YAAAVSignalList@@XZ@4V2@A",
+     "key": 626,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5818",
+     "symbol": "_?$S16@?1??Unknown_4F7F60@@YAAAVSignalList@@XZ@4EA",
+     "key": 788,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 82,
+   "client_size": [
+    88,
+    94
+   ]
+  },
+  {
+   "name": "time_string_format",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5848",
+     "symbol": "_?$S14@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0FCGFMAA@@@@Z@4EA",
+     "key": 54,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5849",
+     "symbol": "_?$S20@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0DOI@@@@Z@4EA",
+     "key": 483,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5850",
+     "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0DGOOIA@@@@Z@4VTimeStringFormatClass@@A",
+     "key": 576,
+     "tail": false,
+     "window": [
+      483,
+      488
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5888",
+     "symbol": "_?$S18@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0OKGA@@@@Z@4EA",
+     "key": 488,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5890",
+     "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0OKGA@@@@Z@4VTimeStringFormatClass@@A",
+     "key": 720,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE58C8",
+     "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0FCGFMAA@@@@Z@4VTimeStringFormatClass@@A",
+     "key": 864,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5900",
+     "symbol": "_?$S16@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0DGOOIA@@@@Z@4EA",
+     "key": 308,
+     "tail": false,
+     "window": [
+      864,
+      925
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5908",
+     "symbol": "_?format@?1??Time_String@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$DurationTemplateClass@$0DOI@@@@Z@4VTimeStringFormatClass@@A",
+     "key": 925,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ]
+  },
+  {
+   "name": "mainview",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE59D8",
+     "symbol": "_?$S300@?1??Unknown_510440@MainViewClass@@QAEXXZ@4EA",
+     "key": 566,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE59D9",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE59DC",
+     "symbol": "_?working_string@?1??Unknown_510440@MainViewClass@@QAEXXZ@4VStringClass@@A",
+     "key": 804,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE59E0",
+     "symbol": "_?profile_string@?1??Unknown_510440@MainViewClass@@QAEXXZ@4VStringClass@@A",
+     "key": 83,
+     "tail": false,
+     "window": [
+      804,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE59E4",
+     "symbol": "_?was_under@?BP@??Update@MainViewClass@@QAEXPAVCameraClass@@_N@Z@4_NA",
+     "key": 767,
+     "tail": true,
+     "window": null,
+     "function_proven": true
+    },
+    {
+     "client": "0xBE59E8",
+     "symbol": "_?last_time@?3??Unknown_510440@MainViewClass@@QAEXXZ@4IA",
+     "key": 457,
+     "tail": true,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 20,
+   "client_size": [
+    18,
+    20
+   ]
+  },
+  {
+   "name": "ui_manu",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5C20",
+     "symbol": "_FilterDelay",
+     "key": 126,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE5C28",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": [
+      126,
+      343
+     ]
+    },
+    {
+     "client": "0xBE5C29",
+     "symbol": "_?$S282@?1??Get_Manufacture_Target_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4EA",
+     "key": 343,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5C30",
+     "symbol": "_?unknown_item@?1??Get_Manufacture_Target_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4V23@A",
+     "key": 731,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 33,
+   "client_size": [
+    31,
+    34
+   ]
+  },
+  {
+   "name": "ui_refinery",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5D88",
+     "symbol": "_?$S283@?1??Get_Target_Item_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4EA",
+     "key": 1016,
+     "tail": false,
+     "window": [
+      0,
+      750
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5D89",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE5D90",
+     "symbol": "_?unknown_name@?1??Get_Target_Item_Name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAuxDataClass@@PAVClientClass@@@Z@4V23@A",
+     "key": 928,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 25,
+   "client_size": [
+    21,
+    24
+   ]
+  },
+  {
+   "name": "ui_registration",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5DA4",
+     "symbol": "_Unknown_BE5DA4",
+     "key": 902,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DA8",
+     "symbol": "_Unknown_BE5DA8",
+     "key": 906,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DAC",
+     "symbol": "_Unknown_BE5DAC",
+     "key": 949,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DB0",
+     "symbol": "_Unknown_BE5DB0",
+     "key": 902,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DB4",
+     "symbol": "_Unknown_BE5DB4",
+     "key": 906,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DB8",
+     "symbol": "_Unknown_BE5DB8",
+     "key": 910,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DBC",
+     "symbol": "_Unknown_BE5DBC",
+     "key": 953,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DC0",
+     "symbol": "_Unknown_BE5DC0",
+     "key": 906,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DC4",
+     "symbol": "_Unknown_BE5DC4",
+     "key": 910,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DC8",
+     "symbol": "_Unknown_BE5DC8",
+     "key": 946,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DCC",
+     "symbol": "_Unknown_BE5DCC",
+     "key": 957,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DD0",
+     "symbol": "_Unknown_BE5DD0",
+     "key": 910,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DD4",
+     "symbol": "_Unknown_BE5DD4",
+     "key": 946,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DD8",
+     "symbol": "_Unknown_BE5DD8",
+     "key": 950,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DDC",
+     "symbol": "_Unknown_BE5DDC",
+     "key": 929,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DE0",
+     "symbol": "_Unknown_BE5DE0",
+     "key": 946,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DE4",
+     "symbol": "_Unknown_BE5DE4",
+     "key": 950,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    }
+   ]
+  },
+  {
+   "name": "gadget",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5E90",
+     "symbol": "_?$S142@?FC@??Process_Input@GadgetClass@@SA?AUKernelEventClass@@PAVGadgetListManager@@@Z@4EA",
+     "key": 918,
+     "tail": false,
+     "window": [
+      0,
+      329
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5E98",
+     "symbol": "_?_under@?FC@??Process_Input@GadgetClass@@SA?AUKernelEventClass@@PAVGadgetListManager@@@Z@4V?$vector@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@A",
+     "key": 755,
+     "tail": false,
+     "window": [
+      0,
+      329
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5EA8",
+     "symbol": "_?$S138@?1??Get_Signal_Map@GadgetClass@@SAAAVSignalMap@@XZ@4EA",
+     "key": 474,
+     "tail": false,
+     "window": [
+      0,
+      329
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5EB0",
+     "symbol": "?Unknown_BE5EB0@@3UKernelEventClass@@A",
+     "key": 950,
+     "tail": false,
+     "window": [
+      0,
+      329
+     ]
+    },
+    {
+     "client": "0xBE5EC0",
+     "symbol": "_?$S140@?L@??Set_Tooltip@GadgetClass@@SAXPAV2@PBD1ZZ@4EA",
+     "key": 329,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5EC4",
+     "symbol": "_LastTooltipName",
+     "key": 410,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE5EE8",
+     "symbol": "_?_map@?1??Get_Signal_Map@GadgetClass@@SAAAVSignalMap@@XZ@4V3@A",
+     "key": 531,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5F10",
+     "symbol": "_?_ini@?L@??Set_Tooltip@GadgetClass@@SAXPAV2@PBD1ZZ@4VINIClass@@A",
+     "key": 677,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE5F20",
+     "symbol": "?Unknown_BE5F20@@3PAVSpaceClientClass@@A",
+     "key": 998,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBE5F24",
+     "symbol": "?LeftStuckOn@@3PAVGadgetClass@@A",
+     "key": 268,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBE5F28",
+     "symbol": "?RightStuckOn@@3PAVGadgetClass@@A",
+     "key": 279,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBE5F2C",
+     "symbol": "?LastEventGadget@@3PAVGadgetClass@@A",
+     "key": 118,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBE5F30",
+     "symbol": "?Unknown_BE5F30@@3PAVGadgetClass@@A",
+     "key": 1002,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBE5F34",
+     "symbol": "?Unknown_BE5F34@@3IA",
+     "key": 1006,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBE5F38",
+     "symbol": "_Unknown_BE5F38",
+     "key": 914,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 164,
+   "client_size": [
+    178,
+    180
+   ]
+  },
+  {
+   "name": "unknown_67d430",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6048",
+     "symbol": "_?$S18@?1??Unknown_67DA60@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z@4EA",
+     "key": 895,
+     "tail": false,
+     "window": [
+      0,
+      267
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6050",
+     "symbol": "_?null_entry@?1??Unknown_67DA60@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z@4U3@A",
+     "key": 752,
+     "tail": false,
+     "window": [
+      0,
+      267
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6068",
+     "symbol": "_?null_entry@?1??Unknown_67D980@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z@4U3@A",
+     "key": 733,
+     "tail": false,
+     "window": [
+      0,
+      267
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE607C",
+     "symbol": "_?$S16@?1??Unknown_67D980@ChatHistoryManager@@QAEABUUnknown67D430EntryStruct@@IPAH@Z@4EA",
+     "key": 267,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 53,
+   "client_size": [
+    51,
+    54
+   ]
+  },
+  {
+   "name": "inv_render",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6588",
+     "symbol": "_RefreshInterval",
+     "key": 270,
+     "tail": false,
+     "window": [
+      0,
+      203
+     ]
+    },
+    {
+     "client": "0xBE6590",
+     "symbol": "_?$S269@?1??Update_Render@InvEquipRenderClass@@UAEX_N@Z@4EA",
+     "key": 230,
+     "tail": false,
+     "window": [
+      0,
+      203
+     ],
+     "function_proven": true
+    },
+    {
+     "client": "0xBE6598",
+     "symbol": "_?one_second@?9??Unknown_28@InvEquipRenderClass@@UAEPBDPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4VZeroSecondsClass@@A",
+     "key": 203,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE65A0",
+     "symbol": "_?$S271@?1??Unknown_28@InvEquipRenderClass@@UAEPBDPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4EA",
+     "key": 674,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE65A8",
+     "symbol": "_?_Zero@?1??Update_Render@InvEquipRenderClass@@UAEX_N@Z@4VZeroDurationClass@@A",
+     "key": 40,
+     "tail": false,
+     "window": [
+      674,
+      737
+     ],
+     "function_proven": true
+    },
+    {
+     "client": "0xBE65B0",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": [
+      674,
+      737
+     ]
+    },
+    {
+     "client": "0xBE65B8",
+     "symbol": "_?_Zero@?1??Unknown_28@InvEquipRenderClass@@UAEPBDPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4VZeroDurationClass@@A",
+     "key": 737,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 49,
+   "client_size": [
+    55,
+    57
+   ]
+  },
+  {
+   "name": "skill_data_peek",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6640",
+     "symbol": "_?$S39@?6??Get_Affiliations@SkillDataPeekClass@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z@4EA",
+     "key": 548,
+     "tail": false,
+     "window": [
+      0,
+      436
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6648",
+     "symbol": "_?empty@?1??Get_Availability@SkillDataPeekClass@@QAEAAUSkillLevelAvailabilityStruct@@H@Z@4UUnknownEmptyAvailability@@A",
+     "key": 436,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6658",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE6659",
+     "symbol": "_?$S36@?1??Get_Availability@SkillDataPeekClass@@QAEAAUSkillLevelAvailabilityStruct@@H@Z@4EA",
+     "key": 1021,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6660",
+     "symbol": "_?empty@?6??Get_Affiliations@SkillDataPeekClass@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z@4V34@A",
+     "key": 664,
+     "tail": false,
+     "window": [
+      1021,
+      1023
+     ],
+     "function_proven": false
+    }
+   ],
+   "size": 42,
+   "client_size": [
+    48,
+    50
+   ]
+  },
+  {
+   "name": "eff_o",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6CA8",
+     "symbol": "_?$S106@?1??Unknown_6EA550@@YAPAVINIClass@@XZ@4EA",
+     "key": 1009,
+     "tail": false,
+     "window": [
+      0,
+      275
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6CB0",
+     "symbol": "_?ini@?1??Unknown_6EA550@@YAPAVINIClass@@XZ@4V2@A",
+     "key": 275,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 17,
+   "client_size": [
+    21,
+    27
+   ]
+  },
+  {
+   "name": "co",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6CE0",
+     "symbol": "_?ini@?1??Unknown_6F51D0@@YAPAVRenderObjClass@@HPAVClientClass@@MABVVector3@@@Z@4VINIClass@@A",
+     "key": 126,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6CF0",
+     "symbol": "_?ini@?4??Update_Radius@ClientObjectClass@@UAEXXZ@4VINIClass@@A",
+     "key": 504,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6D00",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE6D01",
+     "symbol": "_?$S141@?4??Update_Radius@ClientObjectClass@@UAEXXZ@4EA",
+     "key": 344,
+     "tail": false,
+     "window": [
+      750,
+      932
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6D02",
+     "symbol": "_?$S202@?1??Unknown_6F51D0@@YAPAVRenderObjClass@@HPAVClientClass@@MABVVector3@@@Z@4EA",
+     "key": 932,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 42,
+   "client_size": [
+    35,
+    40
+   ]
+  },
+  {
+   "name": "co_player_relationship",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6D10",
+     "symbol": "_?default_colors@?1??Unknown_70A540@@YA?AUGutterColorsClass@@XZ@4U2@A",
+     "key": 795,
+     "tail": false,
+     "window": [
+      0,
+      8
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6D70",
+     "symbol": "_?friendly@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 8,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6DD0",
+     "symbol": "_?shun@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 810,
+     "tail": false,
+     "window": [
+      8,
+      102
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6E30",
+     "symbol": "_?neutral@?4??Unknown_70B450@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 841,
+     "tail": false,
+     "window": [
+      8,
+      102
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6E90",
+     "symbol": "_?adore@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 102,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6EF0",
+     "symbol": "_?$S110@?4??Unknown_70BC30@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
+     "key": 753,
+     "tail": false,
+     "window": [
+      102,
+      488
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6EF1",
+     "symbol": "_?$S116@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
+     "key": 640,
+     "tail": false,
+     "window": [
+      102,
+      488
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6EF8",
+     "symbol": "_?pvp_attackable@?4??Unknown_70BF90@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 488,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6F58",
+     "symbol": "_?group@?4??Unknown_70BC30@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 639,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6FB8",
+     "symbol": "_?attacking@?3??Unknown_70B790@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 363,
+     "tail": false,
+     "window": [
+      639,
+      750
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7018",
+     "symbol": "_?kos@?1??Unknown_70C5D0@@YAXPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 305,
+     "tail": false,
+     "window": [
+      639,
+      750
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7078",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7080",
+     "symbol": "_?player@?3??Unknown_70C2A0@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4U4@A",
+     "key": 16,
+     "tail": false,
+     "window": [
+      750,
+      821
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE70E0",
+     "symbol": "_?$S114@?3??Unknown_70C2A0@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
+     "key": 821,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE70E8",
+     "symbol": "?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A",
+     "key": 507,
+     "tail": false,
+     "window": [
+      821,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE7100",
+     "symbol": "_?$S104@?1??Unknown_70A540@@YA?AUGutterColorsClass@@XZ@4EA",
+     "key": 137,
+     "tail": false,
+     "window": [
+      821,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7101",
+     "symbol": "_?$S106@?4??Unknown_70B450@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
+     "key": 404,
+     "tail": false,
+     "window": [
+      821,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7102",
+     "symbol": "_?$S112@?4??Unknown_70BF90@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
+     "key": 84,
+     "tail": false,
+     "window": [
+      821,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7103",
+     "symbol": "_?$S108@?3??Unknown_70B790@@YA_NPAVSpaceClientClass@@PAVClientObjectClass@@AAUGutterColorsClass@@@Z@4EA",
+     "key": 253,
+     "tail": false,
+     "window": [
+      821,
+      1023
+     ],
+     "function_proven": false
+    }
+   ],
+   "size": 1024,
+   "client_size": [
+    1011,
+    1014
+   ]
+  },
+  {
+   "name": "control_keys_manager",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE7B80",
+     "symbol": "__Empty",
+     "key": 257,
+     "tail": false,
+     "window": [
+      0,
+      20
+     ]
+    },
+    {
+     "client": "0xBE7B90",
+     "symbol": "_$S99",
+     "key": 994,
+     "tail": false,
+     "window": [
+      0,
+      20
+     ]
+    },
+    {
+     "client": "0xBE7B98",
+     "symbol": "?_KeyIds@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@A",
+     "key": 185,
+     "tail": false,
+     "window": [
+      0,
+      20
+     ]
+    },
+    {
+     "client": "0xBE7BB0",
+     "symbol": "_$S105",
+     "key": 20,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BB1",
+     "symbol": "_$S126",
+     "key": 29,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BB8",
+     "symbol": "?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 211,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BC8",
+     "symbol": "?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@A",
+     "key": 889,
+     "tail": false,
+     "window": [
+      211,
+      422
+     ]
+    },
+    {
+     "client": "0xBE7BE0",
+     "symbol": "?_Instances@ControlKeysRegistry@@2V?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@A",
+     "key": 422,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BF8",
+     "symbol": "?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 71,
+     "tail": false,
+     "window": [
+      422,
+      629
+     ]
+    },
+    {
+     "client": "0xBE7C08",
+     "symbol": "_?signal_map@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4V3@A",
+     "key": 629,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7C30",
+     "symbol": "?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 762,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7C40",
+     "symbol": "_?$S130@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4EA",
+     "key": 602,
+     "tail": false,
+     "window": [
+      762,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7C44",
+     "symbol": "?_NumKeyDefs@ControlKeysManager@@2IA",
+     "key": 113,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 200,
+   "client_size": [
+    198,
+    200
+   ]
+  },
+  {
+   "name": "sclient",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE7D80",
+     "symbol": "_Unknown_BE7D80",
+     "key": 127,
+     "tail": false,
+     "window": [
+      0,
+      501
+     ]
+    },
+    {
+     "client": "0xBE7D90",
+     "symbol": "_?$S357@?7??Unknown_7436A0@SpaceClientClass@@QAE_NUKernelEventClass@@@Z@4EA",
+     "key": 501,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7D94",
+     "symbol": "_Sample2DNames",
+     "key": 872,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7F94",
+     "symbol": "_Sample3DNames",
+     "key": 333,
+     "tail": false,
+     "window": [
+      872,
+      1013
+     ]
+    },
+    {
+     "client": "0xBE8198",
+     "symbol": "_?module@?7??Unknown_7436A0@SpaceClientClass@@QAE_NUKernelEventClass@@@Z@4V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A",
+     "key": 1013,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE81A8",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": [
+      1013,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE81B0",
+     "symbol": "_Unknown_BE81B0",
+     "key": 816,
+     "tail": false,
+     "window": [
+      1013,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE81C0",
+     "symbol": "_INIUsers",
+     "key": 510,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 1084,
+   "client_size": [
+    1095,
+    1097
+   ]
+  },
+  {
+   "name": "camctrl_dock",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8670",
+     "symbol": "_?ini@?BP@??Unknown_792750@DockCameraControllerClass@@QAEXXZ@4VINIClass@@A",
+     "key": 598,
+     "tail": false,
+     "window": [
+      0,
+      176
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8680",
+     "symbol": "_?$S86@?BP@??Unknown_792750@DockCameraControllerClass@@QAEXXZ@4EA",
+     "key": 176,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 24,
+   "client_size": [
+    15,
+    20
+   ]
+  },
+  {
+   "name": "galaxy_map_render",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8700",
+     "symbol": "_?$S224@?6??Find_Gate_To@GalaxyMapRenderSectorClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@ABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z@4EA",
+     "key": 922,
+     "tail": false,
+     "window": [
+      0,
+      133
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8704",
+     "symbol": "_?none@?6??Find_Gate_To@GalaxyMapRenderSectorClass@@QAEABV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@ABV?$RefCountPtr@VGalaxyMapRenderSectorClass@@@@@Z@4V3@A",
+     "key": 133,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8708",
+     "symbol": "_?sphere@?1??Unknown_7AAB60@GalaxyMapRenderSystemClass@@QAEABVSphereClass@@PAVGalaxyMapClient@@@Z@4V3@A",
+     "key": 183,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8718",
+     "symbol": "_?$S222@?1??Unknown_7AAB60@GalaxyMapRenderSystemClass@@QAEABVSphereClass@@PAVGalaxyMapClient@@@Z@4EA",
+     "key": 536,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 26,
+   "client_size": [
+    25,
+    27
+   ]
+  },
+  {
+   "name": "nav_list_builder",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8730",
+     "symbol": "_$S85",
+     "key": 986,
+     "tail": false,
+     "window": [
+      0,
+      184
+     ]
+    },
+    {
+     "client": "0xBE8738",
+     "symbol": "?Allocator@?$AutoPoolClass@VNavNodeStruct@@$0BA@@@0V?$ObjectPoolClass@VNavNodeStruct@@$0BA@@@A",
+     "key": 184,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 21,
+   "client_size": [
+    28,
+    30
+   ]
+  },
+  {
+   "name": "radar_icon_data",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8758",
+     "symbol": "_?black@?4??Get_Color@RadarIconDataClass@@QAEABVVector3@@XZ@4V3@A",
+     "key": 402,
+     "tail": false,
+     "window": [
+      0,
+      397
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8764",
+     "symbol": "_?$S113@?4??Get_Color@RadarIconDataClass@@QAEABVVector3@@XZ@4EA",
+     "key": 397,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 20,
+   "client_size": [
+    11,
+    14
+   ]
+  },
+  {
+   "name": "starmap_pip",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8790",
+     "symbol": "_TargetCoordsColor",
+     "key": 862,
+     "tail": false,
+     "window": [
+      0,
+      141
+     ]
+    },
+    {
+     "client": "0xBE87A0",
+     "symbol": "_CoordsColor",
+     "key": 649,
+     "tail": false,
+     "window": [
+      0,
+      141
+     ]
+    },
+    {
+     "client": "0xBE87B0",
+     "symbol": "_PointerCoordsColor",
+     "key": 141,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE87BC",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE87C0",
+     "symbol": "_HoverCoordsColor",
+     "key": 64,
+     "tail": false,
+     "window": [
+      750,
+      1023
+     ]
+    }
+   ],
+   "size": 60,
+   "client_size": [
+    58,
+    60
+   ]
+  },
+  {
+   "name": "settings_store",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8890",
+     "symbol": "_?store@?1??Unknown_7CA2D0@@YAPAVSettingsStoreClass@@XZ@4V2@A",
+     "key": 606,
+     "tail": false,
+     "window": [
+      0,
+      109
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8900",
+     "symbol": "_Exit_Url_Buffer",
+     "key": 968,
+     "tail": false,
+     "window": [
+      0,
+      109
+     ]
+    },
+    {
+     "client": "0xBE8A04",
+     "symbol": "_?name@?1??Get_Dispatch_Text@SettingsStoreClass@@QAEPBDXZ@4VStringClass@@A",
+     "key": 951,
+     "tail": false,
+     "window": [
+      0,
+      109
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8A08",
+     "symbol": "_Unknown_BE8A08",
+     "key": 119,
+     "tail": false,
+     "window": [
+      0,
+      109
+     ]
+    },
+    {
+     "client": "0xBE8A44",
+     "symbol": "_?$S88@?1??Unknown_7CA2D0@@YAPAVSettingsStoreClass@@XZ@4EA",
+     "key": 109,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8A45",
+     "symbol": "_?$S90@?1??Get_Dispatch_Text@SettingsStoreClass@@QAEPBDXZ@4EA",
+     "key": 828,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ]
+  },
+  {
+   "name": "cfaction_database",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8AF8",
+     "symbol": "_Empty",
+     "key": 865,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B08",
+     "symbol": "?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@A",
+     "key": 1006,
+     "tail": false,
+     "window": [
+      865,
+      958
+     ]
+    },
+    {
+     "client": "0xBE8B20",
+     "symbol": "_$S21",
+     "key": 958,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B24",
+     "symbol": "?UseCount@FactionDatabaseClass@@0HA",
+     "key": 445,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 52,
+   "client_size": [
+    48,
+    50
+   ]
+  },
+  {
+   "name": "unknown_screenfade",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8B40",
+     "symbol": "_UnknownBE8B40",
+     "key": 688,
+     "tail": false,
+     "window": [
+      0,
+      323
+     ]
+    },
+    {
+     "client": "0xBE8B50",
+     "symbol": "_Green",
+     "key": 464,
+     "tail": false,
+     "window": [
+      0,
+      323
+     ]
+    },
+    {
+     "client": "0xBE8B60",
+     "symbol": "_Opacity",
+     "key": 323,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B70",
+     "symbol": "_Blue",
+     "key": 635,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B80",
+     "symbol": "_Red",
+     "key": 839,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B90",
+     "symbol": "_Letterbox",
+     "key": 610,
+     "tail": false,
+     "window": [
+      839,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8BA0",
+     "symbol": "_UnknownBE8BA0",
+     "key": 381,
+     "tail": false,
+     "window": [
+      839,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8BAC",
+     "symbol": "_Renderer",
+     "key": 496,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 112,
+   "client_size": [
+    108,
+    114
+   ]
+  },
+  {
+   "name": "ship_pip",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8BC8",
+     "symbol": "_Unknown_BE8BC8",
+     "key": 213,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8BF0",
+     "symbol": "_Unknown_BE8BF0",
+     "key": 217,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8C18",
+     "symbol": "_Unknown_BE8C18",
+     "key": 28,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8C28",
+     "symbol": "_Unknown_BE8C28",
+     "key": 0,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8C38",
+     "symbol": "_Unknown_BE8C38",
+     "key": 4,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8C60",
+     "symbol": "_Unknown_BE8C60",
+     "key": 8,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8C70",
+     "symbol": "_Unknown_BE8C70",
+     "key": 12,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8C98",
+     "symbol": "_Unknown_BE8C98",
+     "key": 60,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8CA8",
+     "symbol": "_Unknown_BE8CA8",
+     "key": 221,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE8CD0",
+     "symbol": "_Unknown_BE8CD0",
+     "key": 193,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    }
+   ],
+   "size": 300,
+   "client_size": [
+    295,
+    300
+   ]
+  },
+  {
+   "name": "skill_ability_names",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8D60",
+     "symbol": "_?null_ability@?1??Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z@4U3@A",
+     "key": 989,
+     "tail": false,
+     "window": [
+      0,
+      78
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DA0",
+     "symbol": "_?$S38@?1??Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z@4EA",
+     "key": 856,
+     "tail": false,
+     "window": [
+      0,
+      78
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DA8",
+     "symbol": "?_AllAbilities@SkillAbilityNamesDatabase@@0V?$vector@PAUUnknown815320Struct@@V?$allocator@PAUUnknown815320Struct@@@std@@@std@@A",
+     "key": 349,
+     "tail": false,
+     "window": [
+      0,
+      78
+     ]
+    },
+    {
+     "client": "0xBE8DB8",
+     "symbol": "?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A",
+     "key": 78,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8DC8",
+     "symbol": "?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A",
+     "key": 957,
+     "tail": false,
+     "window": [
+      78,
+      433
+     ]
+    },
+    {
+     "client": "0xBE8DE0",
+     "symbol": "_?empty@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4U3@A",
+     "key": 433,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DF4",
+     "symbol": "_?$S40@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4EA",
+     "key": 962,
+     "tail": false,
+     "window": [
+      433,
+      961
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DF5",
+     "symbol": "_$S24",
+     "key": 961,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8DF8",
+     "symbol": "?_NumActivated@SkillAbilityNamesDatabase@@0HA",
+     "key": 416,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 156,
+   "client_size": [
+    155,
+    160
+   ]
+  },
+  {
+   "name": "skillnam",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8E20",
+     "symbol": "_$S31",
+     "key": 962,
+     "tail": false,
+     "window": [
+      0,
+      674
+     ]
+    },
+    {
+     "client": "0xBE8E28",
+     "symbol": "?_AllSkills@SkillNamesDatabase@@0V?$vector@PAVSkillNameClass@@V?$allocator@PAVSkillNameClass@@@std@@@std@@A",
+     "key": 674,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8E38",
+     "symbol": "?_SkillIndex@SkillNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@A",
+     "key": 793,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 41,
+   "client_size": [
+    48,
+    54
+   ]
+  },
+  {
+   "name": "galaxy_map",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBF336C",
+     "symbol": "_?$S19@?1??Get_System@GalaxyMapClass@@QAEABV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@H@Z@4EA",
+     "key": 748,
+     "tail": false,
+     "window": [
+      0,
+      209
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF336D",
+     "symbol": "_?$S17@?4??Get_Data@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapDataClass@@@@I@Z@4EA",
+     "key": 744,
+     "tail": false,
+     "window": [
+      0,
+      209
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF3370",
+     "symbol": "_?null_data@?4??Get_Data@GalaxyMapClass@@QAEABV?$RefCountPtr@VGalaxyMapDataClass@@@@I@Z@4V3@A",
+     "key": 429,
+     "tail": false,
+     "window": [
+      0,
+      209
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF3374",
+     "symbol": "_?null_starbase@?1??Get_Starbase@GalaxyMapClass@@QAEABV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@H@Z@4V3@A",
+     "key": 251,
+     "tail": false,
+     "window": [
+      0,
+      209
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF3378",
+     "symbol": "_?$S23@?1??Get_Starbase@GalaxyMapClass@@QAEABV?$RefCountPtr@VStarbaseData@GalaxyMapClass@@@@H@Z@4EA",
+     "key": 209,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBF337C",
+     "symbol": "_?null_system@?1??Get_System@GalaxyMapClass@@QAEABV?$RefCountPtr@VSystemData@GalaxyMapClass@@@@H@Z@4V3@A",
+     "key": 590,
+     "tail": false,
+     "window": [
+      209,
+      371
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF3380",
+     "symbol": "_?null_sector@?1??Get_Sector@GalaxyMapClass@@QAEABV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@H@Z@4V3@A",
+     "key": 371,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBF3384",
+     "symbol": "_?$S21@?1??Get_Sector@GalaxyMapClass@@QAEABV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@H@Z@4EA",
+     "key": 377,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 26,
+   "client_size": [
+    25,
+    30
+   ]
+  },
+  {
+   "name": "bandwidthaccounting",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBF4040",
+     "symbol": "_$S31",
+     "key": 962,
+     "tail": false,
+     "window": [
+      0,
+      691
+     ]
+    },
+    {
+     "client": "0xBF4048",
+     "symbol": "?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UBandwidthStatsStruct@BandwidthAccountingClass@@@@A",
+     "key": 691,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBF4060",
+     "symbol": "?BytesOut@BandwidthAccountingClass@@2IA",
+     "key": 566,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4064",
+     "symbol": "?BytesIn@BandwidthAccountingClass@@2IA",
+     "key": 535,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4068",
+     "symbol": "?PacketsOut@BandwidthAccountingClass@@2IA",
+     "key": 839,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF406C",
+     "symbol": "?PacketsIn@BandwidthAccountingClass@@2IA",
+     "key": 860,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4070",
+     "symbol": "?BwOut@BandwidthAccountingClass@@2IA",
+     "key": 954,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4074",
+     "symbol": "?BwIn@BandwidthAccountingClass@@2IA",
+     "key": 978,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4078",
+     "symbol": "?PpsOut@BandwidthAccountingClass@@2IA",
+     "key": 682,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF407C",
+     "symbol": "?PpsIn@BandwidthAccountingClass@@2IA",
+     "key": 294,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4080",
+     "symbol": "?LastRunTime@BandwidthAccountingClass@@2IA",
+     "key": 542,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4084",
+     "symbol": "?PeakBwOut@BandwidthAccountingClass@@2HA",
+     "key": 416,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4088",
+     "symbol": "?PeakOutPerAddr@BandwidthAccountingClass@@2IA",
+     "key": 810,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF408C",
+     "symbol": "?PeakBwIn@BandwidthAccountingClass@@2HA",
+     "key": 483,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4090",
+     "symbol": "?PeakInPerAddr@BandwidthAccountingClass@@2IA",
+     "key": 688,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4094",
+     "symbol": "?Sizes@BandwidthAccountingClass@@2PAHA",
+     "key": 557,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40A8",
+     "symbol": "?Enabled@BandwidthAccountingClass@@2_NA",
+     "key": 590,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40AC",
+     "symbol": "?LastInIp@BandwidthAccountingClass@@2IA",
+     "key": 350,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40B0",
+     "symbol": "?LastInPort@BandwidthAccountingClass@@2GA",
+     "key": 124,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40B4",
+     "symbol": "?LastOutIp@BandwidthAccountingClass@@2IA",
+     "key": 275,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40B8",
+     "symbol": "?LastOutPort@BandwidthAccountingClass@@2GA",
+     "key": 837,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 118,
+   "client_size": [
+    121,
+    127
+   ]
+  },
+  {
+   "name": "pk_sub_parts",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBF4130",
+     "symbol": "_?empty@?4??Get@SubPartsPacket@@QAEABUSubPartStruct@@I@Z@4U3@A",
+     "key": 741,
+     "tail": false,
+     "window": [
+      0,
+      339
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF4144",
+     "symbol": "_?$S15@?4??Get@SubPartsPacket@@QAEABUSubPartStruct@@I@Z@4EA",
+     "key": 339,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 28,
+   "client_size": [
+    21,
+    27
+   ]
+  },
+  {
+   "name": "pkeffect",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBF4150",
+     "symbol": "_DefaultHSVShift",
+     "key": 887,
+     "tail": false,
+     "window": [
+      0,
+      161
+     ]
+    },
+    {
+     "client": "0xBF4160",
+     "symbol": "_DefaultTargetOffset",
+     "key": 161,
+     "tail": false,
+     "window": null
+    }
+   ]
+  },
+  {
+   "name": "unknown_distortion",
+   "lib": "ww3d2",
+   "variables": [
+    {
+     "client": "0xC0BA68",
+     "symbol": "_$S205",
+     "key": 36,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xC0BA70",
+     "symbol": "_?verts@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@VVector3@@@@A",
+     "key": 908,
+     "tail": false,
+     "window": [
+      36,
+      361
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BA88",
+     "symbol": "_?uvs@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@VVector2@@@@A",
+     "key": 361,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BAA0",
+     "symbol": "_?$S209@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4EA",
+     "key": 839,
+     "tail": false,
+     "window": [
+      361,
+      803
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BAA8",
+     "symbol": "?DistortionList@UnknownDistortionClass@@2V?$DynamicVectorClass@PAVUnknownDistortionClass@@@@A",
+     "key": 803,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xC0BAC0",
+     "symbol": "_?indices@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@G@@A",
+     "key": 97,
+     "tail": false,
+     "window": [
+      803,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BAD8",
+     "symbol": "_DistortionEnabled",
+     "key": 61,
+     "tail": true,
+     "window": null
+    }
+   ]
+  },
+  {
+   "name": "linegrp",
+   "lib": "ww3d2",
+   "variables": [
+    {
+     "client": "0xC07658",
+     "symbol": "_?offset_a@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
+     "key": 261,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC07664",
+     "symbol": "_?$S207@?1??Unknown_Set_Transforms@LineGroupClass@@IAEXABVMatrix4x4@@ABVMatrix3D@@PAVVector3@@@Z@4EA",
+     "key": 786,
+     "tail": false,
+     "window": [
+      261,
+      519
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC07668",
+     "symbol": "_?offset_b@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
+     "key": 519,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC07678",
+     "symbol": "_?offset_c@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
+     "key": 672,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC07688",
+     "symbol": "_?identity@?1??Unknown_Set_Transforms@LineGroupClass@@IAEXABVMatrix4x4@@ABVMatrix3D@@PAVVector3@@@Z@4V3@A",
+     "key": 92,
+     "tail": false,
+     "window": [
+      672,
+      919
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC076C8",
+     "symbol": "_?$S203@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4EA",
+     "key": 919,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ]
+  }
+ ]
+}

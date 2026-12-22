@@ -1878,7 +1878,7 @@ void StarbaseInterface::Unknown_639630()
 	bool busy = false;
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel) {
-		if (Unknown_7CA2D0()->Unknown34) busy = true;
+		if (Settings_Accessor()->Unknown34) busy = true;
 		else {
 			busy = false;
 			if (panel->UnknownEC) busy = true;
@@ -2005,7 +2005,7 @@ void StarbaseInterface::Unknown_63A100()
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	bool busy = false;
 	if (panel) {
-		busy = Unknown_7CA2D0()->Unknown34 || panel->UnknownEC;
+		busy = Settings_Accessor()->Unknown34 || panel->UnknownEC;
 
 	}
 	if (!Unknown_42EC60(2, 0)) {
@@ -2385,7 +2385,7 @@ void StarbaseInterface::Unknown_63B5A0()
 	bool busy = false;
 	ChatPanelInterface *panel = client->ChatPanel.Peek();
 	if (panel) {
-		if (Unknown_7CA2D0()->Unknown34 || panel->UnknownEC) {
+		if (Settings_Accessor()->Unknown34 || panel->UnknownEC) {
 			busy = true;
 		}
 	}
@@ -2415,7 +2415,7 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 			Unknown_63E2B0();
 			break;
 		case 0x11:
-			if (RoomInfo->Find_Facility(index)->Type == StarbaseFacilityClass::BROWSER && Unknown_7CA2D0()->Unknown34) {
+			if (RoomInfo->Find_Facility(index)->Type == StarbaseFacilityClass::BROWSER && Settings_Accessor()->Unknown34) {
 				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Cannot activate web terminal while using the embedded browser feature", 0);
 				Unknown_63B5A0();
 				return;

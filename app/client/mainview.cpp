@@ -961,7 +961,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			((ENBSceneClass *)Scene)->Unknown_75F700(sun * 0.5f);
 			const LandLightingStruct &lighting = Lighting;
 
-			static bool was_under;		// the client's 0xBE59E4
+			static bool was_under = false;		// the client's 0xBE59E4
 			if (Land->Has_Sea()) {
 				if (was_under != under) {
 					Land->Update_Lightmap_Full(lighting);
@@ -1149,7 +1149,7 @@ void MainViewClass::Unknown_510440()
 	if (Client->As_Space_Client()->Unknown14EC != 3) return;
 	Client->As_Space_Client()->Text->Draw_Text(profile_string, 0xFF00FF00);
 	// Only update every 1/4 second
-	static unsigned int last_time;
+	static unsigned int last_time = 0;
 	if (WW3D::Get_Sync_Time() - last_time < 250) return;
 	last_time = WW3D::Get_Sync_Time();
 	profile_string = "";

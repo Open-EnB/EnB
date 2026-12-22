@@ -49,13 +49,15 @@ class Keys(unittest.TestCase):
         # two functions' `verts` and two templates' `Allocator` (boxrobj, aabtreecull, 2026-12-16)
         ks = B.keys([self.RENDER, self.VIS, self.POOL_A, self.POOL_B, '?IsInitted@BoxRenderObjClass@@1_NA'])
         self.assertEqual(len(set(ks)), 5)
-        self.assertEqual(ks[4], 'IsInitted')
+        self.assertEqual(B.label(ks[4]), 'IsInitted')
         self.assertEqual(B.label(ks[0]), 'verts@render_box')
         self.assertEqual(B.label(ks[2]), 'Allocator')
 
     def test_guards(self):
         # a function's guard keys without its number (the counter moves it); unscoped ones by rank
         self.assertEqual(B.key(self.GUARD), B.key(self.GUARD.replace('$S219', '$S223')))
+        self.assertNotEqual(B.key('?Queue@KeyboardHandlerClass@@2PAVKeyQueueClass@@A'),
+                            B.key('?Queue@MouseHandlerClass@@2PAVKeyQueueClass@@A'))
         self.assertEqual(B.label(B.key(self.GUARD)), '$S@render_box')
         self.assertEqual(B.keys(['_$S227', '_$S221', '_$S233', '_Pixel_Shader']), ['$S#1', '$S#0', '$S#2', 'Pixel_Shader'])
 

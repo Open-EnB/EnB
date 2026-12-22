@@ -222,7 +222,7 @@
 // the deleting destructor 0x560390)
 #include "..\shared\unknown_signalbase.h"
 
-typedef SignalBaseClass::CallbackClass UIAvselCallbackBaseClass;	// NAME 1 [UIAvselCallbackBaseClass]: neutral (D10)
+typedef SignalBaseClass::Callback UIAvselCallbackBaseClass;	// NAME 1 [UIAvselCallbackBaseClass]: neutral (D10)
 
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
 

@@ -1076,7 +1076,8 @@ def stage1_objects(out, stage1):
 # file our tree changed since the merge base (or a patch that no longer applies to ours) stops the link: the stand-in
 # on build/2004-02-05 needs updating; --allow-stale links anyway (diagnosis only).
 STAGE1_BRANCH = 'build/2004-02-05'
-STAGE1_REF = 'origin/' + STAGE1_BRANCH
+STAGE1_REF = os.environ.get('ENB_STAGE1_REF') or 'origin/' + STAGE1_BRANCH    # ENB_STAGE1_REF: a local ref, to
+# link a run branch against stand-ins that already carry it (origin's branch can follow only once the run is on master)
 STAGE1_DIR = 's1dir'
 STAGE1_PATCHED = ('tools/',)          # a branch change under these is a patch on our file, any other a whole file
 

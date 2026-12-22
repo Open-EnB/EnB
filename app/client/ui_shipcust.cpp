@@ -4,7 +4,7 @@
 #include <vector>
 #include <map>
 #include <string>
-#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
+#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalPacketClass::DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
 #include "ui_shipcust.h"
 #include "sclient.h"
 #include "tasks\tsk_login.h"
@@ -233,14 +233,14 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 // @0x621390
 void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
-	std::vector<DecalStruct> decals;
+	std::vector<DecalPacketClass::DecalStruct> decals;  // NAME 2 builder
 	G_ASSERT(decalmaterialmanager != NULL);/*@L237*/
 	int index = decal; if (decal > 0) {	// NAME 2 builder [index]: the decal number made zero-based (0 becomes 0x7FFFFFF)
 		index = decal - 1;
 	} else if (decal >= 0) {
 		index = 0x7FFFFFF;
 	}
-	DecalStruct one;
+	DecalPacketClass::DecalStruct one;  // NAME 1 neutral
 	one.Unknown00 = 1;
 	one.Unknown04 = index;
 	one.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);

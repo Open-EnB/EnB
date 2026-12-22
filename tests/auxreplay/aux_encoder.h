@@ -17,7 +17,7 @@
 class HarnessIncludeFieldsClass : public PolicyConditionalSetClass
 {
 public:
-	HarnessIncludeFieldsClass() : PolicyConditionalSetClass(Create_NEW((PolicyConditionClass *)new AlwaysTrueConditionClass))
+	HarnessIncludeFieldsClass() : PolicyConditionalSetClass(Create_NEW((AuxDataRuleContext *)new IncludeRuleSet::Context))
 	{
 		Add_Rule(AuxDataName("*.*"), INCLUDE, 1);
 		Add_Rule(AuxDataName("*"), INCLUDE, -1);
