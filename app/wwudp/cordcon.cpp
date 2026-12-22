@@ -14,6 +14,7 @@
 // E&B built its own code with WWLib's profiler on (every CordCon function opens a sample:
 // WWProfileManager::Start_Profile 0x9EA930 under the flag 0xC40488).
 #define ENABLE_WWPROFILE
+#include "unknown_85bf30.h"	// before cordcon.h, by the client's function order (its header comment)
 #include "cordcon.h"
 #include "udp.h"
 #include "..\..\libs\wwonline\wlib\wdebug.h"	// E&B's INFMSG (MsgManager::infoStream 0x8B5B90)
@@ -29,7 +30,6 @@
 #include <utility>
 // CordChannel and its pool (0x84DF30-0x84F640) are the client's object before this one:
 // cordchannel.cpp (its notes give the evidence).
-
 
 
 

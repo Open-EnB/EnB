@@ -1,5 +1,6 @@
 // Earth & Beyond client (reconstruction): app\wwudp\unknown_85bf30.cpp, PROVISIONAL file name (D137). Notes at the end of the file.
-#include "cordcon.h"
+#include "cordcon.h"	// CORD_FRAGMENT_SIZE
+#include "unknown_85bf30.h"
 #include <time.h>
 #include <string>	// the client object ends with <string>'s guard 0x85C5C0 (CRT entry 794)
 
