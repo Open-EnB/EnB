@@ -69,7 +69,7 @@ bool DeltaContainer::Decode(LinearBuffer &buf, const DurationClass &base)
 	buf.Read(&encoding, 1);
 	DeltaCodecClass *codec;
 	if (encoding == 0) {
-		codec = &TheRecordCodec;
+		codec = &RecordCodec;
 	} else {
 		codec = Get_Tree_Codec();
 	}
