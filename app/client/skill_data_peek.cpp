@@ -4,7 +4,7 @@
 #include "skill_data_peek.h"
 #include "shared/auxdata/aux_skill.h"
 
-static const char *SkillFieldNames[7] = {	// 0xB913DC  // NAME 2: describes what it does
+const char *SkillDataPeekClass::SkillFieldNames[7] = {	// 0xB913DC  // NAME 2: describes what it does
 	"Level", "RecycleTime", "LastActivation", "Availability", "Affiliations", "QuestOnlyLevels", "MaxSkillLevels"
 };
 
@@ -156,8 +156,8 @@ std::string SkillDataPeekClass::Affiliations(int skill) const
 		G_ASSERT(false);
 	}
 	Status = 2;
-	static std::string empty("");
-	return(empty);
+	static std::string empty_text("");	// 0xBE6660  // NAME 2 builder; was empty: order-fit (D319), provisional; the text of a skill without the field
+	return(empty_text);
 }
 
 // 0x6A5970

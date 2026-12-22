@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5263 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5870 | 25 |
-| 2 | one namer's description of what it is or does | 16093 | 2887 |
+| 2 | one namer's description of what it is or does | 16095 | 2888 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15826 | 4022 |
 
 ## For review (score 3 and below)
@@ -21281,11 +21281,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Skill_Powerup_Start` | `app/client/skill_data.h:34` | the client's field name 'RPGInfo.SkillPowerupStart' |
 | 2 | `Get_Level` | `app/client/skill_data.h:37` | builder: what it forwards to |
 | 2 | `Skills` | `app/client/skill_data.h:40` | what it views |
-| 2 | `SkillFieldNames` | `app/client/skill_data_peek.cpp:7` | describes what it does |
+| 2 | `SkillDataPeekClass::SkillFieldNames` | `app/client/skill_data_peek.cpp:7` | describes what it does |
 | 2 | `UnknownEmptyAvailability` | `app/client/skill_data_peek.cpp:12` | describes what it does |
 | 2 | `lookup` | `app/client/skill_data_peek.cpp:41` | builder |
 | 2 | `skill` | `app/client/skill_data_peek.cpp:73` | builder: parameter of SkillDataPeekClass::Level |
 | 2 | `affiliations` | `app/client/skill_data_peek.cpp:153` | builder; was d |
+| 2 | `empty_text` | `app/client/skill_data_peek.cpp:159` | builder; was empty: order-fit (D319), provisional; the text of a skill without the field |
 | 2 | `dskill` | `app/client/skill_data_peek.cpp:182` | builder |
 | 2 | `skill` | `app/client/skill_data_peek.cpp:197` | builder |
 | 2 | `field` | `app/client/skill_data_peek.cpp:197` | builder |
@@ -21317,6 +21318,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Count` | `app/client/skill_data_peek.h:147` | describes what it does |
 | 2 | `Fields` | `app/client/skill_data_peek.h:148` | describes what it does |
 | 2 | `Status` | `app/client/skill_data_peek.h:149` | describes what it does |
+| 2 | `SkillFieldNames` | `app/client/skill_data_peek.h:151` | describes what it does; provisional as a member: the client numbers one static member more before Availability's guard than a file static gives |
 | 2 | `UnknownDurationSum` | `app/client/skill_render.cpp:17` | describes what it does |
 | 2 | `sclient` | `app/client/skill_render.cpp:202` | builder: what it holds |
 | 2 | `skill` | `app/client/skill_render.cpp:222` | builder: what it holds |
