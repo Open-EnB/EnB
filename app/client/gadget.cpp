@@ -1121,3 +1121,4 @@ void Gadget2DClass::Get_Bounding_Box(AABoxClass &box) const
 **	Set_Tooltip_Name's buffer is 36 bytes (the client's frame), 31 of them used. The flash's RenderObjClass slots, as
 **	the client calls them: +0x9C Set_Animation, +0xA4 Peek_Animation, +0xF0 Get_Bounding_Sphere, +0x184 Set_Hidden.
 */
+static int Unknown_BE5F3C[2] = {0};  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE5F3C in gadget.obj's .bss slot 0xBE5E90-0xBE5F68 (S 178-180). PLACEMENT: provisional (D137): gadget or an object without .bss of ours before gd_attrb_skills could own it

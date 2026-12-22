@@ -1871,4 +1871,4 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  Clear and Open, as the client (0x770430); the implicit one is emitted after Add_Data. Its key makes 0x7772C0
 **	  exact (+1; a prototype with an out-of-line definition gives the same order but +3, and misses it).
 */
-static int Unknown_BE83FC[61];  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches); 244 here, as the four blend statics the client holds as commons (0xC4153C-0xC41557) are still this slot's. PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it
+static int Unknown_BE83FC[65];  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE83FC-0xBE856C in htmlview.obj's .bss slot 0xBE82F0-0xBE856C (636: S 528-530, with href, the three depths and 260 bytes no fixup reaches). PLACEMENT: provisional (D137): htmlview, unknown_htmlattrib, avatar ... (the objects before unknown_personality_manager) could own it

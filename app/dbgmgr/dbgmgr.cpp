@@ -198,3 +198,4 @@ void Unknown_50A540()  // NAME 1 neutral: empty, no caller, no data reference (i
 ** WWMemoryLogClass::Release_Log: E&B's code probably sat in a WWMemoryLogClass-derived scope. The forwarders above
 ** give the same text and code without changing wwmemlog.h (an interim form, D137).
 */
+static int Unknown_BE59C8 = 0;  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE59C8 in dbgmgr.obj's .bss slot 0xBE5990-0xBE59D8 (S 58-60). PLACEMENT: provisional (D137): dbgmgr or an object without .bss of ours before mainview could own it

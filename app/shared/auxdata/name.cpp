@@ -219,3 +219,4 @@ PermString AuxDataName::Rest() const
 **	update in the loop): with more than one part the later parts land past the copied ones.
 **	Not rebuilt: this object's initialisers before 0x4AD380 (0x4AD240-0x4AD300: atexit, permstr).
 */
+static char Unknown_BE3B2C[2] = {0};  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE3B2C in name.obj's .bss slot 0xBE3B24-0xBE3B30 (S 8-10). PLACEMENT: provisional (D137): name or an object without .bss of ours before permstr could own it

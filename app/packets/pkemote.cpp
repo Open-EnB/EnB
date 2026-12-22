@@ -88,3 +88,4 @@ int NotifyEmotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk
 **	* Print reads EmoteNames 0xBB4450, this object's copy of the header's static table (binary.md 5.10:
 **	  retail holds 9 copies of the names and the sounds, one per includer of pkemote.h).
 */
+char Unknown_BF4174[512];  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBF4174 in pkemote.obj's .bss slot 0xBF4174-0xBF43DC (S 512). PLACEMENT: provisional (D137): any of the packet objects from pkemote to pkuseinventory could own it: none of them has .bss of ours

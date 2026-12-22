@@ -5898,3 +5898,4 @@ void SpaceClientClass::Unknown_755600()
 
 
 
+static int Unknown_BE81C4 = 0;  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE81C4 in sclient.obj's .bss slot 0xBE7D80-0xBE82A4 (S 1095-1097). PLACEMENT: provisional (D137): sclient or an object without .bss of ours before sound_manager could own it
