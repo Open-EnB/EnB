@@ -140,17 +140,17 @@ ShipPIPClass::~ShipPIPClass()
 	Unknown_80();
 }
 
-// The lights' colours and directions (dynamic initializers 0x80B6F0-0x80BA30, in this order)
-static Vector3 Unknown_BE8C60(1.0f, -1.0f, -1.0f);						// type 0: the first light's direction
-static Vector3 Unknown_BE8C28(-1.0f, 1.0f, 1.0f);						// type 0: the second light's direction
-static Vector3 Unknown_BE8CA8[3] = { Vector3(1.0f, 1.0f, 1.0f), Vector3(1.0f, 1.0f, 1.0f), Vector3(1.0f, 1.0f, 1.0f) };	// type 0: the first light's diffuse by race
-static Vector3 Unknown_BE8CD0[3] = { Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f) };	// type 0: the first light's ambient by race
-static Vector3 Unknown_BE8C38[3] = { Vector3(0.06f, 0.42f, 0.83f), Vector3(0.06f, 0.42f, 0.83f), Vector3(0.06f, 0.42f, 0.83f) };	// type 0: the second light's diffuse by race
-static Vector3 Unknown_BE8C18(0.5f, -1.0f, -2.0f);						// type 1: the first light's direction
-static Vector3 Unknown_BE8C98(-0.75f, 1.0f, 1.0f);						// type 1: the second light's direction
-static Vector3 Unknown_BE8BF0[3] = { Vector3(0.9f, 0.9f, 0.75f), Vector3(0.9f, 0.8f, 0.85f), Vector3(0.9f, 0.8f, 0.85f) };	// type 1: the first light's diffuse by race
-static Vector3 Unknown_BE8BC8[3] = { Vector3(0.15f, 0.1f, 0.09f), Vector3(0.15f, 0.1f, 0.1f), Vector3(0.15f, 0.1f, 0.1f) };	// type 1: the first light's ambient by race
-static Vector3 Unknown_BE8C70[3] = { Vector3(0.5f, 0.0f, 0.0f), Vector3(0.5f, 0.4f, 0.1f), Vector3(0.1f, 0.45f, 0.45f) };	// type 1: the second light's diffuse by race
+// The lights' colours and directions (dynamic initializers 0x80B6F0-0x80BA30, in this order); type 0 is the ship customization's view, type 1 the avatar screens'. The names say view, light and property; which wording was chosen by the client's .bss order out of about 6.5e8 (it proves nothing: 168 fit, chance gives as many)
+static Vector3 s_CustomizationView_Light_LightDirection(1.0f, -1.0f, -1.0f);						// type 0: the first light's direction  // NAME 2 builder; was Unknown_BE8C60: order-fit (D319)
+static Vector3 s_CustomizationView_SecondLight_LightDirection(-1.0f, 1.0f, 1.0f);						// type 0: the second light's direction  // NAME 2 builder; was Unknown_BE8C28: order-fit (D319)
+static Vector3 s_CustomizationView_Light_ColorByRace[3] = { Vector3(1.0f, 1.0f, 1.0f), Vector3(1.0f, 1.0f, 1.0f), Vector3(1.0f, 1.0f, 1.0f) };	// type 0: the first light's diffuse by race  // NAME 2 builder; was Unknown_BE8CA8: order-fit (D319)
+static Vector3 s_CustomizationView_Light_AmbientByRace[3] = { Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f) };	// type 0: the first light's ambient by race  // NAME 2 builder; was Unknown_BE8CD0: order-fit (D319)
+static Vector3 s_CustomizationView_SecondLight_ColorByRace[3] = { Vector3(0.06f, 0.42f, 0.83f), Vector3(0.06f, 0.42f, 0.83f), Vector3(0.06f, 0.42f, 0.83f) };	// type 0: the second light's diffuse by race  // NAME 2 builder; was Unknown_BE8C38: order-fit (D319)
+static Vector3 s_AvatarView_Light_LightDirection(0.5f, -1.0f, -2.0f);						// type 1: the first light's direction  // NAME 2 builder; was Unknown_BE8C18: order-fit (D319)
+static Vector3 s_AvatarView_SecondLight_LightDirection(-0.75f, 1.0f, 1.0f);						// type 1: the second light's direction  // NAME 2 builder; was Unknown_BE8C98: order-fit (D319)
+static Vector3 s_AvatarView_Light_ColorByRace[3] = { Vector3(0.9f, 0.9f, 0.75f), Vector3(0.9f, 0.8f, 0.85f), Vector3(0.9f, 0.8f, 0.85f) };	// type 1: the first light's diffuse by race  // NAME 2 builder; was Unknown_BE8BF0: order-fit (D319)
+static Vector3 s_AvatarView_Light_AmbientByRace[3] = { Vector3(0.15f, 0.1f, 0.09f), Vector3(0.15f, 0.1f, 0.1f), Vector3(0.15f, 0.1f, 0.1f) };	// type 1: the first light's ambient by race  // NAME 2 builder; was Unknown_BE8BC8: order-fit (D319)
+static Vector3 s_AvatarView_SecondLight_ColorByRace[3] = { Vector3(0.5f, 0.0f, 0.0f), Vector3(0.5f, 0.4f, 0.1f), Vector3(0.1f, 0.45f, 0.45f) };	// type 1: the second light's diffuse by race  // NAME 2 builder; was Unknown_BE8C70: order-fit (D319)
 
 // @0x80BAB0
 void ShipPIPClass::Unknown_74(int race)
@@ -160,39 +160,39 @@ void ShipPIPClass::Unknown_74(int race)
 		Unknown04C->Set_Intensity(3.0f);
 		Unknown04C->Set_Force_Visible(true);
 		Unknown04C->Set_Far_Attenuation_Range(1000000.0, 1000000.0);
-		Unknown04C->Set_Ambient(Unknown_BE8CD0[race]);
+		Unknown04C->Set_Ambient(s_CustomizationView_Light_AmbientByRace[race]);
 		Unknown04C->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown04C->Set_Diffuse(Unknown_BE8CA8[race]);
+		Unknown04C->Set_Diffuse(s_CustomizationView_Light_ColorByRace[race]);
 		Unknown04C->Set_Transform(Matrix3D::Identity);
-		Unknown04C->Set_Spot_Direction(Unknown_BE8C60);
+		Unknown04C->Set_Spot_Direction(s_CustomizationView_Light_LightDirection);
 		Unknown050 = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
 		Unknown050->Set_Intensity(1.3f);
 		Unknown050->Set_Force_Visible(true);
 		Unknown050->Set_Far_Attenuation_Range(1000000.0, 1000000.0);
 		Unknown050->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
 		Unknown050->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown050->Set_Diffuse(Unknown_BE8C38[race]);
+		Unknown050->Set_Diffuse(s_CustomizationView_SecondLight_ColorByRace[race]);
 		Unknown050->Set_Transform(Matrix3D::Identity);
-		Unknown050->Set_Spot_Direction(Unknown_BE8C28);
+		Unknown050->Set_Spot_Direction(s_CustomizationView_SecondLight_LightDirection);
 	} else if (Type == 1) {
 		Unknown04C = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
 		Unknown04C->Set_Intensity(1.0f);
 		Unknown04C->Set_Force_Visible(true);
 		Unknown04C->Set_Far_Attenuation_Range(1000000.0, 1000000.0);
-		Unknown04C->Set_Ambient(Unknown_BE8BC8[race]);
+		Unknown04C->Set_Ambient(s_AvatarView_Light_AmbientByRace[race]);
 		Unknown04C->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown04C->Set_Diffuse(Unknown_BE8BF0[race]);
+		Unknown04C->Set_Diffuse(s_AvatarView_Light_ColorByRace[race]);
 		Unknown04C->Set_Transform(Matrix3D::Identity);
-		Unknown04C->Set_Spot_Direction(Unknown_BE8C18);
+		Unknown04C->Set_Spot_Direction(s_AvatarView_Light_LightDirection);
 		Unknown050 = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
 		Unknown050->Set_Intensity(1.0f);
 		Unknown050->Set_Force_Visible(true);
 		Unknown050->Set_Far_Attenuation_Range(1000000.0, 1000000.0);
 		Unknown050->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
 		Unknown050->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
-		Unknown050->Set_Diffuse(Unknown_BE8C70[race]);
+		Unknown050->Set_Diffuse(s_AvatarView_SecondLight_ColorByRace[race]);
 		Unknown050->Set_Transform(Matrix3D::Identity);
-		Unknown050->Set_Spot_Direction(Unknown_BE8C98);
+		Unknown050->Set_Spot_Direction(s_AvatarView_SecondLight_LightDirection);
 	}
 }
 
@@ -662,11 +662,11 @@ void ShipPIPClass::Unknown_90()
 	tm.Set_Translation(Unknown06C.Get_Translation() + xv + yv);
 	Camera->Set_Transform(tm);
 	if (Type == 0) {
-		Unknown04C->Set_Spot_Direction(tm.Rotate_Vector(Unknown_BE8C60));
-		Unknown050->Set_Spot_Direction(tm.Rotate_Vector(Unknown_BE8C28));
+		Unknown04C->Set_Spot_Direction(tm.Rotate_Vector(s_CustomizationView_Light_LightDirection));
+		Unknown050->Set_Spot_Direction(tm.Rotate_Vector(s_CustomizationView_SecondLight_LightDirection));
 	} else {
-		Unknown04C->Set_Spot_Direction(tm.Rotate_Vector(Unknown_BE8C18));
-		Unknown050->Set_Spot_Direction(tm.Rotate_Vector(Unknown_BE8C98));
+		Unknown04C->Set_Spot_Direction(tm.Rotate_Vector(s_AvatarView_Light_LightDirection));
+		Unknown050->Set_Spot_Direction(tm.Rotate_Vector(s_AvatarView_SecondLight_LightDirection));
 	}
 }
 
