@@ -15779,57 +15779,57 @@
  },
  {
   "address": "0x715270",
-  "symbol": "??0RelativePositionalStateClass@@QAE@PAVClientClass@@HABVVector3@@ABVQuaternion@@@Z",
+  "symbol": "??0CRelativePositionalState@@QAE@PAVClientClass@@HABVVector3@@ABVQuaternion@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown715270Class",
   "replaces": "??0Unknown715270Class@@QAE@PAVClientClass@@HABVVector3@@ABVQuaternion@@@Z"
  },
  {
   "address": "0x7152F0",
-  "symbol": "?Get_Type@RelativePositionalStateClass@@UAEHXZ",
+  "symbol": "?Get_Type@CRelativePositionalState@@UAEHXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Get_Type",
   "replaces": "?Get_Type@Unknown715270Class@@UAEHXZ"
  },
  {
   "address": "0x715310",
-  "symbol": "??_GRelativePositionalStateClass@@UAEPAXI@Z",
+  "symbol": "??_GCRelativePositionalState@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::scalar deleting dtor",
   "replaces": "??_GUnknown715270Class@@UAEPAXI@Z"
  },
  {
   "address": "0x715340",
-  "symbol": "??1RelativePositionalStateClass@@UAE@XZ",
+  "symbol": "??1CRelativePositionalState@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::~Unknown715270Class",
   "replaces": "??1Unknown715270Class@@UAE@XZ"
  },
  {
   "address": "0x715360",
-  "symbol": "?Unknown_715360@RelativePositionalStateClass@@QAEPAVPositionalStateClass@@XZ",
+  "symbol": "?Unknown_715360@CRelativePositionalState@@QAEPAVPositionalStateClass@@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_715360",
   "replaces": "?Unknown_715360@Unknown715270Class@@QAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x715390",
-  "symbol": "?Get_Current_Position@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "symbol": "?Get_Current_Position@CRelativePositionalState@@UAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_0C",
-  "replaces": "?Unknown_0C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
+  "replaces": "?Unknown_0C@CRelativePositionalState@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715450",
-  "symbol": "?Get_Current_Transform@RelativePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "symbol": "?Get_Current_Transform@CRelativePositionalState@@UAE?AVMatrix3D@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_08",
-  "replaces": "?Unknown_08@RelativePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
+  "replaces": "?Unknown_08@CRelativePositionalState@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x715510",
-  "symbol": "?Get_Current_Velocity@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "symbol": "?Get_Current_Velocity@CRelativePositionalState@@UAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_10",
-  "replaces": "?Unknown_10@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
+  "replaces": "?Unknown_10@CRelativePositionalState@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715580",
-  "symbol": "?Predict_Position@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "symbol": "?Predict_Position@CRelativePositionalState@@UAE?AVVector3@@I@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_1C",
-  "replaces": "?Unknown_1C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
+  "replaces": "?Unknown_1C@CRelativePositionalState@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715AB0",
