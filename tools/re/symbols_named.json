@@ -38438,16 +38438,16 @@
  },
  {
   "address": "0x7313D0",
-  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
   "kind": "function",
-  "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
+  "replaces": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
   "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
  },
  {
   "address": "0x731400",
-  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
+  "symbol": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
   "kind": "function",
-  "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
+  "replaces": "?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
   "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
  },
  {
@@ -38480,16 +38480,16 @@
  },
  {
   "address": "0x731CE0",
-  "symbol": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@1@ABU21@@Z",
+  "symbol": "?__construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@1@ABU21@@Z",
   "kind": "function",
-  "replaces": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@1@ABU21@@Z",
+  "replaces": "?__construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@1@ABU21@@Z",
   "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
  },
  {
   "address": "0x731D80",
-  "symbol": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@1@ABU21@@Z",
+  "symbol": "?__construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@1@ABU21@@Z",
   "kind": "function",
-  "replaces": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@1@ABU21@@Z",
+  "replaces": "?__construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@1@ABU21@@Z",
   "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
  },
  {
