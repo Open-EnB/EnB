@@ -111,7 +111,7 @@ void InvTradeRenderClass::Update_Render(bool force)
 
 
 
-			ItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 2 builder
+			CItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 2 builder
 			G_ASSERT(item); name = item ? item->Name : std::string("Item Unknown");
 			DescriptionGroup->Unknown_6D0A70(DescriptionTextName.c_str(), name.c_str());
 			DescriptionGroup->Unknown_6D0A70(DescriptionBodyName.c_str(), " ");

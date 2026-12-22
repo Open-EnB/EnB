@@ -279,13 +279,13 @@ std::string InvDataPeekClass::Get_Builder_Name(int slot)
 
 
 // 0x68AAA0
-ItemTemplateClass *InvDataPeekClass::Get_Item(int slot, bool flag)	// NAME 2 builder [slot 2, flag 1]: what it returns; flag lets the Null Item (-1) through
+CItemTemplateClass *InvDataPeekClass::Get_Item(int slot, bool flag)	// NAME 2 builder [slot 2, flag 1]: what it returns; flag lets the Null Item (-1) through
 {
 	int id = Get_Field_Value(slot, 0, -2);
 	if (Status == 2) return(0);
 	if (id == -2) return(0);
 	if (id == -1 && !flag) return(0);
-	ItemTemplateClass *item = Find_Item_Template(id, Client);	// NAME 2 builder
+	CItemTemplateClass *item = Find_Item_Template(id, Client);	// NAME 2 builder
 	if (item) return(item);
 	G_ASSERT(false);
 	return(Find_Item_Template(-1, Client));
