@@ -1,0 +1,44 @@
+The /YX units' joint bounds on the shared headers (builder hdrs, 2026-12-22, tree bbf6fbea4, emitorder.py's windows, host VC6).
+A window "lo .. hi" is the bytes of IL the client's .pch has more ahead of the body. Nothing below is in the source.
+
+WHAT IL IS MADE OF (read from the "ex" stream): an empty .pch 1,012 bytes; each #include'd header about 14; <windows.h> 1,399 (2,211 more
+without WIN32_LEAN_AND_MEAN); every statement a line record, 3 bytes up to line 127 and 5 from line 128 on. So a file's line layout is
+worth up to 2 bytes a record (px.cpp's first five functions 120, w32mouse.cpp 342, input.cpp 392), and the main part's lines count
+against the .pch's. EA's licence block (18 lines) in 413 library headers is worth 0 to 110 bytes and closes no window.
+
+OPEN WINDOWS
+  winmsg.cpp         0x42FCF0 ~LockClass (mutex.h)               18 .. 741
+  enbassetmgr.cpp    0x48CA70 StringClass::operator=             331 .. 794;  0x48E910 Store_Length 826 .. 2948
+  rs_list.cpp        0x45CC10 / 0x45CC30 (refcount.h)            1155 .. 1950 together
+  unknown_445740.cpp 0x447C40 WWMath::Inv_Sqrt                   524 .. 895 (only always.h, visualc.h, <math.h>, <float.h>, <assert.h> and wwmath.h ahead)
+  inpkeys.cpp        0x42DB00 hash<string>                       2737 .. 5093
+  input.cpp          0x42ED50 KernelEventClass::KernelEventClass -12472 .. -12351
+  unknown_431e30.cpp 0x4334D0 __stl_next_prime                   15315 .. 49453
+
+ROOM: the most one change in a header may add before a placed body leaves its place (a probe body at the header's top and end,
+90 headers of wwlib, wwmath, wwdebug, wwsaveload, all 48 units)
+  always.h, visualc.h, bool.h, wwmath.h ahead of Is_Valid_Float      38  (px.cpp 0x44C2B0; without px.cpp 166, rs.cpp 0x457FA0)
+  mutex.h, thread.h, vector.h, wwdebug.h, bittype.h, win.h, trim.h  653  (enbassetmgr.cpp 0x48C500)
+  everything from wwstring.h to proto.h, wwmath.h's end             845  (enbassetmgr.cpp 0x48F6F0)
+  ini.h                                                            1542  (rs_list.cpp 0x45CA00)
+CONCLUSIONS
+  No single change in one header closes more than two windows. The one joint window: 331 .. 653 bytes in mutex.h (ahead of
+  LockClass), thread.h, vector.h or wwdebug.h close winmsg and operator= together.
+  Inv_Sqrt's 524 cannot come from always.h; in wwmath.h they stand behind Is_Valid_Float, or the unit includes a header we do not know.
+  rs_list, inpkeys and unknown_431e30 want more than any shared header has room for: includes of their own.
+  input.cpp's .pch has no <list> (nor another STL header) ahead of KernelEventClass. With kernel.h's <list> below the struct
+  the window is 3125 .. 3246 (up to 392 more by the file's line layout); many header sets have that size, none is evidenced.
+
+TRIED AND REFUTED
+  Each of the 90 headers in Renegade's, Generals' and Zero Hour's version where it differs from ours: no window closes without a
+    contradiction. Renegade's mutex.h (Thread_Safe_Set_Flag's body in the class, 400 bytes) closes winmsg and operator= and breaks
+    nothing, but the client's one copy 0x9CEFF0 is mutex.obj's: no app object emitted it. Zero Hour's always.h breaks rs.cpp, px.cpp.
+  WWASSERT, assert or both keeping their expression: ((void)0), ((void)(expr)), if (!(expr)) ;, ?: (WWASSERT alone also (expr), {} ,
+    ||, do-while, sizeof): no window closes. winmsg has no assert ahead of its body and moves the wrong way (18 -> 36..42);
+    Inv_Sqrt 524 -> 334 at best, Store_Length 826 -> 596, rs_list 1155 -> 909.
+  Zero Hour's Is_Power_Of_2 + Float_As_Int in wwmath.h (191): too little for Inv_Sqrt, too much for px.cpp.
+  Fast_Inv_Sin / Fast_Inv_Cos with their `#if 0` halves on (+877): Inv_Sqrt fits, ??_GPrototypeClass and w32mouse.cpp break, and
+    Renegade's and Zero Hour's wwmath.h both have them off: a fit by size alone.
+  windows.h without WIN32_LEAN_AND_MEAN in the whole app: inpdsp.cpp breaks, winmsg wants 1,993 fewer.
+  input.h's five classes in every order (30): only the mouse base ahead of the keyboard base places w32mouse.cpp (landed).
+  0x42F200 ~DirectMouseHandlerClass (after ??_GInputQueueClass, before ??_H): eight placements of the constructors and the destructor, none.
