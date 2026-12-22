@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5270 | 209 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16124 | 2884 |
+| 2 | one namer's description of what it is or does | 16125 | 2883 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -13248,18 +13248,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `width` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
 | 1 | `height` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
 | 1 | `topmost` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
-| 1 | `Unknown_42F940` | `app/input/winmsg.cpp:24` | untagged neutral name |
-| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:43` | untagged neutral name |
+| 1 | `Unknown_42F940` | `app/input/winmsg.cpp:15` | untagged neutral name |
+| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:34` | untagged neutral name |
 | 1 | `winmsg.h` | `app/input/winmsg.h:17` | provisional file name (D10) |
-| 1 | `Unknown_42F940` | `app/input/winmsg.h:20` | as main_client.cpp |
-| 1 | `message` | `app/input/winmsg.h:20` | as main_client.cpp |
-| 1 | `handler` | `app/input/winmsg.h:20` | as main_client.cpp |
-| 1 | `message` | `app/input/winmsg.h:21` | neutral: parameter of Remove_Message_Handler |
-| 1 | `handler` | `app/input/winmsg.h:21` | neutral: parameter of Remove_Message_Handler |
-| 1 | `Unknown_42FBA0` | `app/input/winmsg.h:22` | neutral (D10) |
-| 1 | `message` | `app/input/winmsg.h:22` | neutral (D10) |
-| 1 | `wparam` | `app/input/winmsg.h:22` | neutral (D10) |
-| 1 | `lparam` | `app/input/winmsg.h:22` | neutral (D10) |
+| 1 | `Unknown_42F940` | `app/input/winmsg.h:29` | as main_client.cpp |
+| 1 | `message` | `app/input/winmsg.h:29` | as main_client.cpp |
+| 1 | `handler` | `app/input/winmsg.h:29` | as main_client.cpp |
+| 1 | `message` | `app/input/winmsg.h:30` | neutral: parameter of Remove_Message_Handler |
+| 1 | `handler` | `app/input/winmsg.h:30` | neutral: parameter of Remove_Message_Handler |
+| 1 | `Unknown_42FBA0` | `app/input/winmsg.h:31` | neutral (D10) |
+| 1 | `message` | `app/input/winmsg.h:31` | neutral (D10) |
+| 1 | `wparam` | `app/input/winmsg.h:31` | neutral (D10) |
+| 1 | `lparam` | `app/input/winmsg.h:31` | neutral (D10) |
 | 1 | `Unknown_Restore_Device` | `app/kernel/kernel.cpp:317` | untagged neutral name |
 | 1 | `Unknown_443D70` | `app/kernel/kernel.cpp:488` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/kernel/kernel.cpp:497` | untagged neutral name |
@@ -26058,15 +26058,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MouseWheelDelta` | `app/input/w32mouse.cpp:19` | builder; was WheelDelta: order-fit (bssorder: the client puts CursorVisible 0xBDAC2C before it, 0xBDAC30; 2 variables, a weak tiebreak); (NAME 3), Unknown_BDAC30 |
 | 2 | `w32mouse.h` | `app/input/w32mouse.h:18` | d24: header name assumed from the client's w32mouse.cpp |
 | 2 | `w32window.h` | `app/input/w32window.h:3` | builder: named after w32window.cpp, the file that defines it |
-| 2 | `message` | `app/input/winmsg.cpp:9` | builder: parameter of MessageHandlerData |
-| 2 | `handler` | `app/input/winmsg.cpp:9` | builder: parameter of MessageHandlerData |
-| 2 | `lParam` | `app/input/winmsg.cpp:12` | what it holds |
-| 2 | `MessageHandlerListClass` | `app/input/winmsg.cpp:16` | builder: the holder of the handler list; the client has no name for it |
-| 2 | `Handlers` | `app/input/winmsg.cpp:19` | builder; was Unknown_BDAAD8 |
-| 2 | `head` | `app/input/winmsg.cpp:32` | builder |
-| 2 | `for` | `app/input/winmsg.cpp:33` | builder |
-| 2 | `entry` | `app/input/winmsg.cpp:34` | builder |
-| 2 | `for` | `app/input/winmsg.cpp:46` | builder |
+| 2 | `MessageHandlerListClass` | `app/input/winmsg.cpp:7` | builder: the holder of the handler list; the client has no name for it |
+| 2 | `Handlers` | `app/input/winmsg.cpp:10` | builder; was Unknown_BDAAD8 |
+| 2 | `head` | `app/input/winmsg.cpp:23` | builder |
+| 2 | `for` | `app/input/winmsg.cpp:24` | builder |
+| 2 | `entry` | `app/input/winmsg.cpp:25` | builder |
+| 2 | `for` | `app/input/winmsg.cpp:37` | builder |
+| 2 | `message` | `app/input/winmsg.h:23` | builder: parameter of MessageHandlerData |
+| 2 | `handler` | `app/input/winmsg.h:23` | builder: parameter of MessageHandlerData |
+| 2 | `lParam` | `app/input/winmsg.h:26` | builder: what it holds |
+| 2 | `Handler` | `app/input/winmsg.h:26` | builder: parameter of lParam |
 | 2 | `AssetManager` | `app/kernel/kernel.cpp:95` | builder: 0xBDADC0 (.bss between display.cpp's 0xBDADB8 and main.cpp's 0xBDADC8), scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `wait` | `app/kernel/kernel.cpp:293` | builder |
 | 2 | `kernel.h` | `app/kernel/kernel.h:18` | d24: header name assumed from the client's kernel.cpp |
@@ -36440,8 +36441,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `enable` | `app/input/w32kbd.h:31` | agree: parameter of Set_Key_Repeat |
 | 3 | `CursorVisible` | `app/input/w32mouse.cpp:18` | agree qwen+sonnet; was Unknown_BDAC2C: neutral (D10) |
 | 3 | `On_Move` | `app/input/w32mouse.cpp:22` | agree qwen+sonnet; was Unknown_431470: neutral (D10) |
-| 3 | `Message` | `app/input/winmsg.cpp:11` | agree qwen+sonnet: what it holds |
-| 3 | `Remove_Message_Handler` | `app/input/winmsg.h:21` | agree qwen+sonnet; was Unknown_42FAC0: as main_client.cpp |
+| 3 | `Message` | `app/input/winmsg.h:25` | agree qwen+sonnet: what it holds |
+| 3 | `Remove_Message_Handler` | `app/input/winmsg.h:30` | agree qwen+sonnet; was Unknown_42FAC0: as main_client.cpp |
 | 3 | `Shift` | `app/kernel/kernel.h:35` | agree qwen+sonnet: what Process_Key does with it |
 | 3 | `Alt` | `app/kernel/kernel.h:37` | agree qwen+sonnet: the third of stredit.cpp's 0x700 bits |
 | 3 | `Is_Shift` | `app/kernel/kernel.h:44` | agree qwen+sonnet: what it returns |
