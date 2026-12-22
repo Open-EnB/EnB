@@ -33,7 +33,7 @@ static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 3 agree qwen+sonn
 static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
-#include "..\..\main\version.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
+#include "..\..\main\version.h"	// VersionClass, Get_Client_Version (the version 0xBDBE78)
 #include "settings_store.h"
 #include "..\time_mgr.h"
 
@@ -853,7 +853,7 @@ bool LoginTaskClass::Unknown_64()
 					CharacterView->Unknown34->Deactivate();
 				}
 				Connected = true;
-				VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+				const VersionClass &version = Get_Client_Version(); int minor = version.Minor; int major = version.Major;  // NAME 2 builder [version 2, minor 2, major 2]
 				GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 			}
 			return true;
@@ -894,7 +894,7 @@ bool LoginTaskClass::Unknown_64()
 		G_ASSERT(GlobalConnection);
 		if (GlobalConnection && GlobalConnection->Is_Connected()) {
 			Connected = true;
-			VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+			const VersionClass &version = Get_Client_Version(); int minor = version.Minor; int major = version.Major;  // NAME 2 builder [version 2, minor 2, major 2]
 			GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 		} else {
 			Show_Message("Couldn't connect to the server, try again later.");
