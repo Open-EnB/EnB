@@ -11,7 +11,6 @@ The name is known; the work is the rename in the source (claim it: `python tools
 
 | Our name | The original | Slots hit | Payout | Declared in |
 |---|---|---|---|---|
-| `FrameInterfaceClass` | `FrameTimerInt` | 7/9 | 9 | app/client/frameint.h:18 |
 
 ## Open bounties
 
@@ -27,7 +26,7 @@ client.exe's thunk table, and testing one takes seconds and needs neither the cl
 them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass::SectorData`). Record a FOUND with
 `--record --by YOU` and send the row, or the rename itself, as a pull request.
 
-149 names here, of 394 open ones with enough slots to prove.
+150 names here, of 394 open ones with enough slots to prove.
 
 | # | Our name | Payout | Slots | Groups | Tried | Declared in |
 |---|---|---|---|---|---|---|
@@ -128,7 +127,7 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 95 | `SkillAbilityNamesDatabase` | 9 | 10 | 10 |  | app/client/skill_ability_names.h:61 |
 | 96 | `SubsCouponStruct` | 9 | 10 | 9 |  | app/client/unknown_7cef30.h:145 |
 | 97 | `UIItemExaminationSpecialsClass` | 9 | 10 | 9 |  | app/client/ui_item_examination_specials.h:42 |
-| 98 | `Unknown815320Struct` | 9 | 10 | 10 |  | app/client/skill_ability_names.h:27 |
+| 98 | `Unknown815320Struct` | 9 | 10 | 10 | 1 | app/client/skill_ability_names.h:27 |
 | 99 | `AttribLinkModClass` | 9 | 9 | 8 |  | app/shared/unknown_4dfbf0.h:26 |
 | 100 | `ClientItemPropertyAttributeFloatClass` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_float.h:22 |
 | 101 | `ClientItemPropertyAttributePercentClass` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_percent.h:22 |
@@ -136,47 +135,48 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 103 | `CompositeListenerClass` | 9 | 9 | 8 |  | app/common/connect.h:142 |
 | 104 | `Curve1DClass` | 9 | 9 | 9 |  |  |
 | 105 | `DynamicWindowContainerClass` | 9 | 9 | 9 |  | app/client/dynamic_window_render_object.h:37 |
-| 106 | `GMEditPlayerInventoryPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmeditplayerinventory.h:22 |
-| 107 | `GMViewMissionLogPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmviewmissionlog.h:22 |
-| 108 | `LoopingSound3DStruct` | 9 | 9 | 9 |  | app/audio/ambientsoundmanager.h:41 |
-| 109 | `MovableDynamicWindowInterface` | 9 | 9 | 8 |  |  |
-| 110 | `Packet_007DClass` | 9 | 9 | 7 |  | app/packets/pkmanufactureitemcatagorypacket.h:84 |
-| 111 | `Packet_7535Class` | 9 | 9 | 7 |  | app/packets/gameedit/pkgekv.h:22 |
-| 112 | `Packet_7536Class` | 9 | 9 | 7 |  | app/packets/gameedit/pkgekv.h:41 |
-| 113 | `PxAccurateActiveStruct` | 9 | 9 | 8 |  |  |
-| 114 | `RenderObjTargetClass` | 9 | 9 | 8 |  |  |
-| 115 | `ScriptedMovieCameraStruct` | 9 | 9 | 9 |  | app/client/scriptedmovie.h:50 |
-| 116 | `Starbase_Avatar_ChangePacketClass` | 9 | 9 | 7 |  | app/packets/pksbaseavatar.h:23 |
-| 117 | `UDPListenerClass` | 9 | 9 | 8 |  | app/common/udpconn.h:106 |
-| 118 | `UIMFDPIPItemClass` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:22 |
-| 119 | `UIMFDPositionItemClass` | 9 | 9 | 8 |  |  |
-| 120 | `Unknown5C2CD0Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:44 |
-| 121 | `Unknown5C3030Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:59 |
-| 122 | `Unknown5DB670InterfaceClass` | 9 | 9 | 8 |  | app/client/ui_popupmsg.h:29 |
-| 123 | `UnknownGadgetBase00Class` | 9 | 9 | 7 |  | app/shared/gclass.h:42 |
-| 124 | `Unknown_8B4900Class` | 9 | 9 | 8 |  | libs/wwonline/wlib/unknown_8b45b0.h:20 |
-| 125 | `VerbManagerClass` | 9 | 9 | 9 |  | app/client/verbmanager.h:19 |
-| 126 | `DeltaChangeTableClass` | 8 | 13 | 11 |  |  |
-| 127 | `CameraEffectsClass` | 8 | 12 | 11 |  |  |
-| 128 | `Unknown620D20Class` | 8 | 11 | 10 |  | app/client/ui_shipcust.h:27 |
-| 129 | `ClientItemPropertySpecialEffectClass` | 8 | 10 | 9 |  |  |
-| 130 | `ExprMathConstantClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:49 |
-| 131 | `ExprMathVariableClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:62 |
-| 132 | `UIItemExaminationAttributesClass` | 8 | 10 | 9 |  | app/client/ui_item_examination_attributes.h:42 |
-| 133 | `UIItemExaminationOptionsClass` | 8 | 10 | 9 |  | app/client/ui_item_examination_options.h:33 |
-| 134 | `AttribDirModIteratorClass` | 8 | 9 | 9 |  | app/shared/attrib_dir.h:203 |
-| 135 | `AverageValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 136 | `ClientItemPropertySpecialProfessionRequirementClass` | 8 | 9 | 8 |  |  |
-| 137 | `ClientItemPropertySpecialRaceRequirementClass` | 8 | 9 | 8 |  |  |
-| 138 | `DefinitionManagerClass` | 8 | 9 | 8 |  | app/shared/definition_manager.h:42 |
-| 139 | `MaxValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 140 | `MessageRecordClass` | 8 | 9 | 8 |  | app/shared/message.h:34 |
-| 141 | `MinValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 142 | `RateConnectionClass` | 8 | 9 | 7 |  | app/common/dbgconn.h:85 |
-| 143 | `SubsRequestClass` | 8 | 9 | 5 |  | app/client/unknown_7cef30.h:215 |
-| 144 | `UIItemExaminationDescriptionClass` | 8 | 9 | 8 |  | app/client/ui_item_examination_description.h:12 |
-| 145 | `Unknown45DC80Class` | 8 | 9 | 8 |  | app/shared/rs_proj_sup.h:36 |
-| 146 | `BridgeSoundManagerClass` | 8 | 8 | 8 |  | app/audio/bridgesounds.h:12 |
-| 147 | `BuddyRewardStruct` | 8 | 8 | 8 |  | app/shared/referral.h:11 |
-| 148 | `CameraModeStruct` | 8 | 8 | 6 |  | app/client/soptions.h:26 |
-| 149 | `ChatFilterTreeClass` | 8 | 8 | 7 |  |  |
+| 106 | `FrameTimerInt` | 9 | 9 | 8 |  |  |
+| 107 | `GMEditPlayerInventoryPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmeditplayerinventory.h:22 |
+| 108 | `GMViewMissionLogPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmviewmissionlog.h:22 |
+| 109 | `LoopingSound3DStruct` | 9 | 9 | 9 |  | app/audio/ambientsoundmanager.h:41 |
+| 110 | `MovableDynamicWindowInterface` | 9 | 9 | 8 |  |  |
+| 111 | `Packet_007DClass` | 9 | 9 | 7 |  | app/packets/pkmanufactureitemcatagorypacket.h:84 |
+| 112 | `Packet_7535Class` | 9 | 9 | 7 |  | app/packets/gameedit/pkgekv.h:22 |
+| 113 | `Packet_7536Class` | 9 | 9 | 7 |  | app/packets/gameedit/pkgekv.h:41 |
+| 114 | `PxAccurateActiveStruct` | 9 | 9 | 8 |  |  |
+| 115 | `RenderObjTargetClass` | 9 | 9 | 8 |  |  |
+| 116 | `ScriptedMovieCameraStruct` | 9 | 9 | 9 |  | app/client/scriptedmovie.h:50 |
+| 117 | `Starbase_Avatar_ChangePacketClass` | 9 | 9 | 7 |  | app/packets/pksbaseavatar.h:23 |
+| 118 | `UDPListenerClass` | 9 | 9 | 8 |  | app/common/udpconn.h:106 |
+| 119 | `UIMFDPIPItemClass` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:22 |
+| 120 | `UIMFDPositionItemClass` | 9 | 9 | 8 |  |  |
+| 121 | `Unknown5C2CD0Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:44 |
+| 122 | `Unknown5C3030Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:59 |
+| 123 | `Unknown5DB670InterfaceClass` | 9 | 9 | 8 |  | app/client/ui_popupmsg.h:29 |
+| 124 | `UnknownGadgetBase00Class` | 9 | 9 | 7 |  | app/shared/gclass.h:42 |
+| 125 | `Unknown_8B4900Class` | 9 | 9 | 8 |  | libs/wwonline/wlib/unknown_8b45b0.h:20 |
+| 126 | `VerbManagerClass` | 9 | 9 | 9 |  | app/client/verbmanager.h:19 |
+| 127 | `DeltaChangeTableClass` | 8 | 13 | 11 |  |  |
+| 128 | `CameraEffectsClass` | 8 | 12 | 11 |  |  |
+| 129 | `Unknown620D20Class` | 8 | 11 | 10 |  | app/client/ui_shipcust.h:27 |
+| 130 | `ClientItemPropertySpecialEffectClass` | 8 | 10 | 9 |  |  |
+| 131 | `ExprMathConstantClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:49 |
+| 132 | `ExprMathVariableClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:62 |
+| 133 | `UIItemExaminationAttributesClass` | 8 | 10 | 9 |  | app/client/ui_item_examination_attributes.h:42 |
+| 134 | `UIItemExaminationOptionsClass` | 8 | 10 | 9 |  | app/client/ui_item_examination_options.h:33 |
+| 135 | `AttribDirModIteratorClass` | 8 | 9 | 9 |  | app/shared/attrib_dir.h:203 |
+| 136 | `AverageValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 137 | `ClientItemPropertySpecialProfessionRequirementClass` | 8 | 9 | 8 |  |  |
+| 138 | `ClientItemPropertySpecialRaceRequirementClass` | 8 | 9 | 8 |  |  |
+| 139 | `DefinitionManagerClass` | 8 | 9 | 8 |  | app/shared/definition_manager.h:42 |
+| 140 | `MaxValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 141 | `MessageRecordClass` | 8 | 9 | 8 |  | app/shared/message.h:34 |
+| 142 | `MinValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 143 | `RateConnectionClass` | 8 | 9 | 7 |  | app/common/dbgconn.h:85 |
+| 144 | `SubsRequestClass` | 8 | 9 | 5 |  | app/client/unknown_7cef30.h:215 |
+| 145 | `UIItemExaminationDescriptionClass` | 8 | 9 | 8 |  | app/client/ui_item_examination_description.h:12 |
+| 146 | `Unknown45DC80Class` | 8 | 9 | 8 |  | app/shared/rs_proj_sup.h:36 |
+| 147 | `BridgeSoundManagerClass` | 8 | 8 | 8 |  | app/audio/bridgesounds.h:12 |
+| 148 | `BuddyRewardStruct` | 8 | 8 | 8 |  | app/shared/referral.h:11 |
+| 149 | `CameraModeStruct` | 8 | 8 | 6 |  | app/client/soptions.h:26 |
+| 150 | `ChatFilterTreeClass` | 8 | 8 | 7 |  |  |

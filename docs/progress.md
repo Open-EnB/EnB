@@ -4,6 +4,29 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2026-12-22 (fourth session, afternoon; coordinator run on run/2026-12-22-afternoon, PR #819, the user away): #703 fixed; `.bss` slides nowhere; the emission order of 14 units closed
+
+- **#703 fixed:** the LOGIN buffer (0xBE96B8), `_ActiveUI` (0xBE66C0) and `Vector3Randomizer::Randomizer` (0xC40B10) stand at the client's addresses.
+  Test bed at 73a6efd5c, default set, deterministic: 26 of 26 SAME (23 before), LOGIN byte 128 equal.
+- **Image** (`no-thunk`, strict two-stage link, local): 99.30 % -> 99.88 % (8,043,819 of 8,053,720). Outside every thunk reference `imageresidue.py` counts 3,604 bytes left (15,316 at 13:45). Pairs: 1 gained (0x65F780), 0 lost outright; sbaseview 0x6A1180 is pad-held (D279), not a loss.
+- **The four "missing includes" did not exist.** nav_list_builder: `NavNodeStruct` is a struct (`thunknames/keyflip.py`, new: 2 of 2,283 types had
+  the wrong class key; null). landdmap, co, item_template: an `if` without braces changes the scope number a static's `.bss` key hashes.
+  bandwidthaccounting, linegrp, unknown_distortion: our own names. D335 stands, but names come first (workflow.md).
+- **Emission order:** the client's ".pch has N more bytes" also reads "our .cpp has N too many". That placed winmsg (a struct belongs in its header),
+  enbassetmgr (EA's own forms: 0 of 57 out), unknown_445740 and rs_list (one-statement ifs without braces); spln_db by its include order; px (a /YX unit) and
+  w32mouse; avatar_desc (`KVArrayAccessor<T>` and its maker, by the thunk order and the literals' order), tcpconn, sclient;
+  timer_manager, inv_render; input (KernelEventClass above `<list>`, no device needed) and unknown_431e30 (include order).
+- **Data:** VC6 names a float constant after its folded value, so `x / 1000.0f` and `x * 0.001f` are told apart by the symbol the client loads:
+  1/1000, 1/255, 1/100, 1/640, 1/480, 0.1 corrected. `FrameTimerInt` landed. 17 registration flags and two fade controllers named (order-fit).
+- **Refuted:** WWASSERT keeping its expression; EA's other header versions; removing includes; G_ASSERT's IL; `Get_X_Version` and 2.6 million names for the ability struct.
+- **Calls:** all names marked order-fit are provisional; uvcontrl.cpp as the home of 0x4A0F90 (D137); px.cpp is a /YX unit; input.h's class order; hlod.h, surfaceclass.h,
+  textureloader.h, ww3dformat.h enter enbassetmgr.cpp because EA's own file has them (D335's second oracle); its two `Munge_` helpers, now on the device board, are EA's too, not devices; xstraw / straw left: their order follows a symbol count.
+- **Not run:** the client on the final head (the test bed ran before the emission-order landings, which change no function's bytes but tcpconn's, sclient's
+  and avatar_desc's rewritten sources, all exact); planet land and approaching an object were in no run.
+- **Stage 1:** the updated stand-ins are on the local branch stage1/2026-12-22 (worktree S1, not pushed). Once #819 is on master: merge master into it and push it
+  as build/2004-02-05. Until then the strict link needs `ENB_STAGE1_REF=stage1/2026-12-22`.
+- **Host:** other projects' compilers filled the memory about 15:30-16:20 and slowed every landing; a landing that ran while another one finished was refused and rerun.
+
 ### 2026-12-22 (third session, morning; coordinator run on run/2026-12-22, PR #818, the user away): #703's displacement itemised and mostly closed; VC6's emission order read out of the compiler
 
 - **#703, still open:** the LOGIN buffer and `_ActiveUI` were 0x48 and 0x40 off, `Vector3Randomizer::Randomizer` 0x2E0; now 0x8, 0x8 and 0x20.
@@ -280,29 +303,22 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 Open work only. Figures come from the tools named; re-run them, do not copy them forward. The leads of the list this
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
-**The finish line** (D330; exact image of run/2026-12-22, `imagediff.py --exact`): 7,997,507 of 8,053,720 bytes equal outside
-the thunk table, 99.30 %. Beside it (D331): 10,434 of 19,983 thunk slots confirmed. How the rest splits (operands, displaced code,
-fill) was last measured on 2026-12-21: run `imageresidue.py` before choosing.
+**The finish line** (D330; exact image of run/2026-12-22-afternoon, `imagediff.py --exact`, local link): 8,043,819 of 8,053,720 bytes equal outside
+the thunk table, 99.88 %. Beside it (D331): 10450 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 3,604 bytes left.
 
-1. **`.bss` order** ([data/bss-order.md](data/bss-order.md)). It is also behaviour: #703. `bsskey.py steps` lists what still
-   slides, 8 bytes each. Four objects lack an include whose guard number shows it but no second oracle names (D335):
-   * landdmap: +2, +3, +4 or +8 fits; mesh.h, enbassetmgr.h, hanim.h, textureloader.h, fontmanager.h give the order, the file uses none.
-   * co: exactly +2 ahead of line 320 (Update_Radius' guard); about 20 headers give it, among them chat_filter.h and random.h.
-   * nav_list_builder: 100 or more, ours 85. bandwidthaccounting: 100 or more, ours 31.
-   `_ActiveUI` waits for landdmap alone; the LOGIN buffer for landdmap, co and nav_list_builder.
-   Provisional: SkillFieldNames as a static member of SkillDataPeekClass gives its +1, nothing else shows it.
-   Also: item_template left its order with CItemTemplateClass (another part of `$S229`'s name is wrong); version, unknown_screenfade
-   and skill_ability_names want real names; control_keys_manager is a contributor's (#810).
-2. **Emission order** (`tools/vc6/emitorder.py client UNIT` says which body moves and what the client's order asks for). Left:
-   spln_db (22,817 to 35,658 more bytes of IL ahead of GenericNode), enbassetmgr (at least 173 more bytes inside wwstring.h: look for
-   E&B additions there), px (as a /YX unit), avatar_desc (two forms fit; one is on wt/e1), sclient, tcpconn and symbol_substitution (the
-   right order costs the function: attempts.csv). C1XX's half of the rule is not proven on whole units.
-3. **The rest of the image**, after 1 and 2: re-measure first, most of it follows them.
+1. **Order inside `.bss`** ([data/bss-order.md](data/bss-order.md)): nothing slides any more. Left: version, skill_ability_names (the struct's name; 2.6 million tried),
+   control_keys_manager (a contributor's, #810), settings_store (the client has the browser map's `_Nil` / `_Nilrefs` ahead of `Settings`), `TypeID` of
+   `DeltaTemplate<HullPreviewStatusEnum>` (0xBDA90C, not in `<common>`), ui_manu's -1.0f. Names marked order-fit are provisional.
+2. **Emission order** (`tools/vc6/emitorder.py client UNIT`). Left: inpkeys (0x42DB00: a header with 2,737 to 5,093 bytes of inline
+   code and no `new[]`, named by some other evidence; bounds: attempts/447C40/header_bounds.txt), symbol_substitution (0x4FDE10; two near forms in attempts/4FDE10),
+   expr_math_float / _int (what names `~ExprMathEval<T>` early?), encode, auxdata, ui_buff's Find, xstraw ahead of straw (follows vertmaterial's symbol count).
+3. **The rest of the image:** re-measure after 1 and 2. A VM's link still orders the import table differently from a local one (tools/vc6/README.md); cause not looked for.
 4. **Names** ([data/name-bounties.md](data/name-bounties.md)): search again after each landing. What worked: two and three words,
    `...Interface` / `...DynamicWindow` / `C...` forms, nesting, unsigned keys, const getters, a field's own string as its accessor's name.
-   DurationClass (61 slots) resists: test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0), whose names are otherwise known.
-5. **Budget devices** ([data/budget-devices.md](data/budget-devices.md), 168 rows): the contributors' main line.
-6. **Checks owed:** the test bed's default set on the exact image after run 2026-12-22; pad-held.json re-measured
-   once the headers settle.
-7. **Stage 1:** once #818 is on master, merge master into stage1/2026-12-22 and push it as build/2004-02-05.
+   Run `keyflip.py run` after a class rename. DurationClass (61 slots) resists: test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0), whose names are otherwise known.
+5. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): the contributors' main line. New lever (tcpconn, avatar_desc): exits inside the loop
+   instead of `goto`, the class's own accessors, one-statement ifs without braces.
+6. **Checks owed:** the test bed and one client run on the final head of run 2026-12-22-afternoon, with planet land in view and an object approached; pad-held.json
+   re-measured (stale since 2026-12-13; the headers have settled).
+7. **Stage 1:** once #819 is on master, merge master into stage1/2026-12-22 and push it as build/2004-02-05.
 8. **Tools:** the image comparison in `vc6-verify` (D332): report only at first, then a gate for maintainers' runs.
