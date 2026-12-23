@@ -76,7 +76,7 @@ void Unknown_671300Class::Unknown_A8()	// NAME 1 neutral: stops the texture scro
 void Unknown_671300Class::On_Frame_Update()
 {
 	if (UVController && IsScrolling) {
-		ScrollTime += WW3D::Get_Frame_Time() * 0.001f;
+		ScrollTime += WW3D::Get_Frame_Time() / 1000.0f;
 		float offset = ScrollTime * Unknown70;	// NAME 2 builder
 		UVController->Set_UV_Offset(Vector2(Unknown78 * offset, ScrollV * offset));
 	}

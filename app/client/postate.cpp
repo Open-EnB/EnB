@@ -933,7 +933,7 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 
 		const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxTurnRate");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t) {
-			turn_rate_value = -(t->Get_Value() * *turn); turn_rate_value *= 0.001f;
+			turn_rate_value = -(t->Get_Value() * *turn); turn_rate_value /= 1000.0f;
 			turn_rate = &turn_rate_value;
 			count = 1;
 		}
@@ -942,7 +942,7 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 
 		const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t) {
-			tilt_rate_value = -(t->Get_Value() * *tilt); tilt_rate_value *= 0.001f;
+			tilt_rate_value = -(t->Get_Value() * *tilt); tilt_rate_value /= 1000.0f;
 			tilt_rate = &tilt_rate_value;
 			count++;
 		}
@@ -956,7 +956,7 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 
 				const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 				if (t) {
-					speed_value = t->Get_Value() * 0.001f; speed = &speed_value;
+					speed_value = t->Get_Value() / 1000.0f; speed = &speed_value;
 				} else {
 					
 				}
@@ -968,7 +968,7 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 
 				const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MinSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 				if (t) {
-					speed_value = t->Get_Value() * 0.001f; speed = &speed_value;
+					speed_value = t->Get_Value() / 1000.0f; speed = &speed_value;
 				} else {
 					
 				}
@@ -1021,7 +1021,7 @@ void AvatarPositionalStateClass::Unknown_7179A0(Vector2 *zband, AuxDataClass *au
 
 			const DeltaTemplate<float> *r = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the rate field the aux lookup found
 			if (r) {
-				tilt_rate = r->Get_Value() * 0.001f;
+				tilt_rate = r->Get_Value() / 1000.0f;
 			}
 		}
 	}

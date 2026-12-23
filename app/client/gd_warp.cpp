@@ -35,7 +35,7 @@ void WarpGadgetClass::Set_State(int state, unsigned int end_time)
 	if (state == 1 || state == 4) {
 		Unknown70 = 0.0f;
 		if (end_time < 0x80000000 && end_time > now) {
-			Duration = (end_time - now) * 0.001f;
+			Duration = (end_time - now) / 1000.0f;
 		} else {
 			State = 0;
 		}
@@ -54,7 +54,7 @@ void WarpGadgetClass::Set_State(int state, unsigned int end_time)
 // 0x6762B0: the two colour calls in if / else (one shared return temporary, the call merged), not a ?: (D252)
 void WarpGadgetClass::On_Frame_Update()
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;  // NAME 2 builder
+	float time = WW3D::Get_Frame_Time() / 1000.0f;  // NAME 2 builder
 	if (Flash > 0.0f) {
 		float fade = 1.0f - Flash;  // NAME 2 builder
 		Set_Emissive(1.0f, fade, fade);

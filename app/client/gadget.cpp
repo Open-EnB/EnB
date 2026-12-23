@@ -312,7 +312,7 @@ bool GadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned
 {
 	mask &= Flags;
 	if (Unknown28 > 0.0f) {
-		Unknown28 -= WW3D::Get_Frame_Time() * 0.001f;
+		Unknown28 -= WW3D::Get_Frame_Time() / 1000.0f;
 		Unknown28 = (0.0f > Unknown28) ? 0.0f : Unknown28;
 	}
 	if (mask & LEFTPRESS) {
@@ -1049,7 +1049,7 @@ void GadgetClass::Update_Flash()
 			}
 			Stop_Flashing(); return;
 		}
-		float t = (float)(Get_Milliseconds() % 1000) * 0.001f - 0.5f;
+		float t = (float)(Get_Milliseconds() % 1000) / 1000.0f - 0.5f;	// NAME 2 builder
 		alpha = (t < 0.0f) ? (t * -2.0f) : (t + t);
 	}
 	float frame = 0.0f;

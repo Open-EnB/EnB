@@ -410,7 +410,7 @@ void ClientObjectClass::Unknown_20()
 		Unknown_6FF1D0();
 	}
 	if (MaskTimer > 0.0f) {
-		MaskTimer -= (float)WW3D::Get_Frame_Time() * 0.001f;
+		MaskTimer -= (float)WW3D::Get_Frame_Time() / 1000.0f;
 		if (MaskTimer < 0.0f) {
 			MaskTimer = 0.0f;
 		}

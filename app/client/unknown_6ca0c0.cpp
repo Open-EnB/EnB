@@ -341,7 +341,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		style->IsComplete = false;
 		int amount;
 		if (effect->EffectType == FONT_EFFECT_WIPE) {
-			int value = (int)((float)style->Unknown270 * effect->Speed * 0.01f);
+			int value = (int)((float)style->Unknown270 * effect->Speed / 100.0f);	// NAME 2 builder
 			amount = max(1, value);
 		} else {
 			int length = style->Info.Text.Get_Length();
@@ -504,7 +504,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		// toward the second color
 		style->Unknown4C5 = false;
 		const ColorInfo *second = style->Colors[1];	// NAME 2 builder
-		float step = (float)delta * effect->Speed * 0.01f;
+		float step = (float)delta * effect->Speed / 100.0f;	// NAME 2 builder
 		style->TargetColor.Color.X = Approach(style->TargetColor.Color.X, (float)second->RGB.X * 0.00392156f, step);
 		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
 		style->TargetColor.Color.Z = Approach(style->TargetColor.Color.Z, (float)second->RGB.Z * 0.00392156f, step);
@@ -526,7 +526,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_REVERT: {
 		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
-		float step = (float)delta * effect->Speed * 0.001f;
+		float step = (float)delta * effect->Speed / 1000.0f;	// NAME 2 builder
 		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
 			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);
@@ -564,7 +564,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_SCROLL_REVERT: {
 		// as REVERT, the vertical position only
-		float step = (float)delta * effect->Speed * 0.001f;
+		float step = (float)delta * effect->Speed / 1000.0f;	// NAME 2 builder
 		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
 			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);

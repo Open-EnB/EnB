@@ -511,7 +511,7 @@ bool AttributeInfo::Attach_Mod(AttributeDirectory::Mod *mod)  // NAME 2 builder 
 	Apply_Mod(mod);
 	const float old_value = Value;  // NAME 2 builder [old_value, value, adjustment]: as in Recalculate and Compute_Value
 	float value = Get_Base();
-	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;
+	const float adjustment = value * Sums.Percent / 100.0f + Sums.Add;
 	value += adjustment;
 	value = std::_cpp_max(Sums.Min, value);
 	const float &bound = value < Sums.Max ? value : Sums.Max;  // NAME 2 builder [bound]: the selected upper bound
@@ -659,7 +659,7 @@ float AttributeInfo::Get_Base()
 float AttributeInfo::Compute_Value()
 {
 	float value = Get_Base();  // NAME 2 builder: clamped attribute value
-	const float adjustment = value * Sums.Percent * 0.01f + Sums.Add;  // NAME 2 builder: percentage and flat modifiers
+	const float adjustment = value * Sums.Percent / 100.0f + Sums.Add;  // NAME 2 builder: percentage and flat modifiers
 	value += adjustment;
 	value = std::_cpp_max(Sums.Min, value);
 	value = std::_cpp_min(Sums.Max, value);

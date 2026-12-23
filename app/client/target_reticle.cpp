@@ -284,7 +284,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 		char text[128];
 		text[0] = 0;
 		if (distance >= 1.0f) {
-			sprintf(text + strlen(text), "%.2fk ", distance * 0.001f);
+			sprintf(text + strlen(text), "%.2fk ", distance / 1000.0f);
 		}
 		if (shield >= 0.0f) {
 			sprintf(text + strlen(text), "(%d%%) ", (int)(shield * 100.0f));

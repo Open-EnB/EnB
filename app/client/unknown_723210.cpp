@@ -198,7 +198,7 @@ bool TurnActionClass::Execute(SpaceClientClass *client)
 		turn = 0;
 	}
 	if (turn != Turn) {
-		float intensity = (float)((rand() % 1001) * turn) * 0.001f;
+		float intensity = (float)((rand() % 1001) * turn) / 1000.0f;	// NAME 2 builder
 		client->Send_Packet(&TurnPacketClass(client->Get_Avatar_ID(), intensity));
 		client->Unknown_745B90((float)turn);
 		Turn = turn;
@@ -216,7 +216,7 @@ bool TiltActionClass::Execute(SpaceClientClass *client)
 		tilt = 0;
 	}
 	if (tilt != Tilt) {
-		float intensity = (float)((rand() % 1001) * tilt) * 0.001f;
+		float intensity = (float)((rand() % 1001) * tilt) / 1000.0f;	// NAME 2 builder
 		client->Send_Packet(&TiltPacketClass(client->Get_Avatar_ID(), intensity));
 		client->Unknown_745C70((float)tilt);
 		Tilt = tilt;

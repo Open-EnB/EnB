@@ -168,7 +168,7 @@ void AvatarAmbientClass::Unknown_78B660()
 {
 	if (IsIdle && !Unknown3B8) {
 		Unknown_78BEA0();
-		IdleTimer += (float)WW3D::Get_Frame_Time() * 0.001f;
+		IdleTimer += (float)WW3D::Get_Frame_Time() / 1000.0f;
 		if (IdleTimer > Unknown3D8) {
 			int roll = GlobalRandom(0, RelocateChance + ActionChance);  // NAME 2 builder
 			if (roll > RelocateChance && (!Unknown3BB || RelocateChance <= 0)) {

@@ -401,7 +401,7 @@ void AvatarSelectionInterface::Update_Render()
 	if (ReferralEditBox) {
 		ReferralEditBox->Update();
 	}
-	float elapsed = (WW3D::Get_Frame_Time()) * 0.001f;
+	float elapsed = (WW3D::Get_Frame_Time()) / 1000.0f;	// NAME 2 builder
 	if (CooldownTimer > 0.0f && (CooldownTimer -= elapsed) < 0.0f) {
 		CooldownTimer = 0.0f;
 		if (!Unknown0F9) {

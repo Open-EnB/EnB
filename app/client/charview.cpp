@@ -371,7 +371,7 @@ int CharacterViewClass::Render(bool on)
 	SoundLibrary::Set_Listener_Transform(tm);
 	WWAudioClass::Get_Instance()->On_Frame_Update(0);
 
-	float time = (float)WW3D::Get_Frame_Time() * 0.001f;
+	float time = (float)WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	PlatformAngle += time / 5.0f;
 	if (ViewRObjs[4]) {
 		Unknown_Inline_Platform();

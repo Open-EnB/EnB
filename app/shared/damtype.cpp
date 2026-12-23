@@ -190,7 +190,7 @@ float Get_Volatility_Multiplier(int dam_type)
 	if (GlobalRandom() % 2) {
 		range = -range;
 	}
-	float volatility_multiplier = 1.0f + range * 0.01f;
+	float volatility_multiplier = 1.0f + range / 100.0f;	// NAME 2 builder
 	FAIL_IF(volatility_multiplier < 0.0f) return 1.0f;
 	return volatility_multiplier;
 }
