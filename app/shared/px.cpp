@@ -8,6 +8,120 @@
 #include <vector>
 #include <algorithm>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 0x44B760
 PxEnd::PxEnd(PxBox *box, EndType type) :	// NAME 2 builder [box 2, type 2]: the header's
 	Box(box),
@@ -19,12 +133,12 @@ PxEnd::PxEnd(PxBox *box, EndType type) :	// NAME 2 builder [box 2, type 2]: the 
 }
 
 // 0x44B7B0
-PxEnd::~PxEnd()
+PxEnd::~PxEnd()  // NAME 2 builder: the class's
 {
 }
 
 // 0x44B7D0
-PxBox::PxBox(void *owner) :
+PxBox::PxBox(void *owner) :	// NAME 2 builder [owner 2]: the header's
 	List(NULL),
 	Owner(owner),
 	High(NULL),
@@ -38,7 +152,7 @@ PxBox::PxBox(void *owner) :
 }
 
 // 0x44B930
-PxBox::PxBox(void *owner, const PxBox &src) :
+PxBox::PxBox(void *owner, const PxBox &src) :	// NAME 2 builder [owner 2, src 2]: the header's
 	List(NULL),
 	Owner(owner),
 	High(NULL),
@@ -52,127 +166,13 @@ PxBox::PxBox(void *owner, const PxBox &src) :
 }
 
 // 0x44BA20
-PxBox::~PxBox()
+PxBox::~PxBox()  // NAME 2 builder: the class's
 {
 	delete High;
 	delete Low;
 	Low = NULL;
 	High = NULL;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // 0x44BA70
 void PxBox::Get_Corners(Vector3 *low, Vector3 *high) const
@@ -802,6 +802,10 @@ bool PxList::Is_Sorted()
 ** member names other than List and the header name are provisional (the dump's labels name Box, Self, Test, Mask,
 ** Pos and the LOW / HIGH type).
 **
+** The file creates its own .pch (/YX), and its first five functions stand at lines 126-176, right ahead of the first
+** asserted one (line 180), not at the top: line numbers from 128 on take two bytes more of IL each, and only with
+** them is WWMath::Is_Valid_Float 0x44C2B0 (wwmath.h) parsed ahead of PxList::Remove 0x44C2E0, as in the client
+** (tools/vc6/emitorder.py: 38 bytes to spare; 82 short with the functions at lines 11-61). What filled lines 1-125 is not known.
 ** A sweep and prune: PxList is the sentinel of three sorted, doubly linked lists of box ends (one per axis). Insert
 ** links a box's two ends into each axis, then reports every overlapping box along x; Remove reports the overlaps
 ** ending and unlinks it. Set_Corners moves each end past its neighbours one axis at a time: a low end moving down

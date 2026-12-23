@@ -25,6 +25,23 @@
 #define INPUT_KEY_COUNT	0x103	// NAME 1 [INPUT_KEY_COUNT]: neutral (D10): the key tables' size (input.cpp, w32kbd.cpp)
 class KeyQueueClass;	// below the handlers: the client emits DirectMouseHandlerClass's members before the queues' (0x42F190, 0x42F1C0)
 
+// The mouse handler's base (vtable 0xAE71A8, 4 bytes); ahead of the keyboard's: w32mouse.cpp's .pch has 921-1494 bytes of IL fewer before its destructor 0x431A80 than with it third (emitorder.py)
+class MouseHandlerClass  // NAME 5 thunk confirmed [MouseHandlerClass 1]: neutral (D10)
+{
+public:
+	MouseHandlerClass(KeyQueueClass *queue) { Queue = queue; }  // NAME 2 builder [queue 2]: what it stores
+	virtual ~MouseHandlerClass() {}														// 0x42F220 (scalar deleting)  // NAME 2 builder: the class's
+	virtual void Unknown_04() = 0;	// NAME 1 [Unknown_04]: neutral (D10)
+	virtual void Unknown_08() = 0;	// NAME 1 [Unknown_08]: neutral (D10)
+	virtual void Get_Pixel_Pos(int *x, int *y) = 0;	// +0x0C: in the client area  // NAME 1 [Get_Pixel_Pos, x, y]: what 0x431900 does
+	virtual void Get_Position(float *x, float *y) = 0;		// +0x10: 0..1 of the window  // NAME 1 [Get_Position, x, y]: what 0x42ECF0's callers do with it
+	virtual void Set_Pixel_Position(int x, int y) = 0;		// +0x14  // NAME 1 [Set_Pixel_Position, x, y]: what 0x431C30 does
+	virtual void Set_Pos(float x, float y) = 0;		// +0x18: 0x42ED80 centres it (0.5, 0.5)  // NAME 1 [Set_Pos, x, y]: what 0x42ED80 does with it
+	virtual void Confine_Mouse() = 0;								// +0x1C: 0x42EDB0, once a frame  // NAME 1 [Confine_Mouse]: what its callers do with it
+
+	static KeyQueueClass *Queue;	// 0xBDAAC8  // NAME 2: what it holds
+};
+
 // The keyboard handler's base (vtable 0xAE7190, 4 bytes)
 class KeyboardHandlerClass  // NAME 5 thunk confirmed [KeyboardHandlerClass 1]: neutral (D10)
 {
@@ -48,23 +65,6 @@ public:
 	virtual void Unknown_08() {}													// 0x42EFB0
 	virtual bool Unknown_0C(int unknown1, int unknown2) { return false; }			// 0x42EFD0  // NAME 1 [unknown1, unknown2]: neutral (D10)
 	virtual bool Set_Key_Repeat(bool enable) { return false; }							// 0x42EFF0	// NAME 5 thunk probable [enable 1]; was Set_Repeat: override of the slot the rows name (0x403094)
-};
-
-// The mouse handler's base (vtable 0xAE71A8, 4 bytes)
-class MouseHandlerClass  // NAME 5 thunk confirmed [MouseHandlerClass 1]: neutral (D10)
-{
-public:
-	MouseHandlerClass(KeyQueueClass *queue) { Queue = queue; }
-	virtual ~MouseHandlerClass() {}														// 0x42F220 (scalar deleting)
-	virtual void Unknown_04() = 0;	// NAME 1 [Unknown_04]: neutral (D10)
-	virtual void Unknown_08() = 0;	// NAME 1 [Unknown_08]: neutral (D10)
-	virtual void Get_Pixel_Pos(int *x, int *y) = 0;	// +0x0C: in the client area  // NAME 1 [Get_Pixel_Pos, x, y]: what 0x431900 does
-	virtual void Get_Position(float *x, float *y) = 0;		// +0x10: 0..1 of the window  // NAME 1 [Get_Position, x, y]: what 0x42ECF0's callers do with it
-	virtual void Set_Pixel_Position(int x, int y) = 0;		// +0x14  // NAME 1 [Set_Pixel_Position, x, y]: what 0x431C30 does
-	virtual void Set_Pos(float x, float y) = 0;		// +0x18: 0x42ED80 centres it (0.5, 0.5)  // NAME 1 [Set_Pos, x, y]: what 0x42ED80 does with it
-	virtual void Confine_Mouse() = 0;								// +0x1C: 0x42EDB0, once a frame  // NAME 1 [Confine_Mouse]: what its callers do with it
-
-	static KeyQueueClass *Queue;	// 0xBDAAC8  // NAME 2: what it holds
 };
 
 // The mouse for DIRECTX_MOUSE=T (vtable 0xAE7134, one virtual more than the base): it does nothing

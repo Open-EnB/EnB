@@ -1,11 +1,7 @@
 // Earth & Beyond client (reconstruction): app\shared\spln_db.cpp. Notes at the end of the file.
 
-#include "curve.h"
-#include "hermitespline.h"
-#include "catmullromspline.h"
-#include "spln_db.h"
-#include "chunkio.h"
 #include "ffactory.h"
+#include "chunkio.h"
 #include "crc.h"
 #include "wwfile.h"
 #include <windows.h>
@@ -13,6 +9,10 @@
 #include <time.h>
 #include "g_assert.h"
 #include "spline.h"
+#include "curve.h"
+#include "hermitespline.h"
+#include "catmullromspline.h"
+#include "spln_db.h"
 // NAME 2: chunk 0x800 (version 0x100, entry count, 0, 0), read by Load_Header (0xBE34A8)
 struct SplineFileHeaderStruct	// NAME 3 agree qwen+sonnet
 {

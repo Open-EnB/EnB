@@ -1,9 +1,9 @@
-// Earth & Beyond client (reconstruction): app\shared\timer_manager.cpp, TimerManagerClass (client 0x4A0C40-0x4A0F9B). Notes at the end.
+// Earth & Beyond client (reconstruction): app\shared\timer_manager.cpp, TimerManagerClass (client 0x4A0C40-0x4A0F8F). Notes at the end.
 #include <windows.h>
 #include <mmsystem.h>
 #include "timer_manager.h"
 #include "g_assert.h"
-static unsigned int Unknown_BE39F4;	// 0xBE39F4 (.bss, just before uvcontrl.cpp's)  // NAME 1: neutral (D10)
+
 
 
 
@@ -75,12 +75,6 @@ void TimerManagerClass::Process()
 	}
 }
 
-// 0x4A0F90: the bytes are exact; its place is not (the client has it after the template and inline copies, before uvcontrl.cpp's object 0x4A0FB0)
-unsigned int Unknown_4A0F90()	// NAME 1: neutral (D10)
-{
-	return(++Unknown_BE39F4);
-}
-
 /*
 **	Reconstruction notes
 **
@@ -89,9 +83,9 @@ unsigned int Unknown_4A0F90()	// NAME 1: neutral (D10)
 **	template and inline copies (New_Member_Callback 0x4A0E60, CallbackClass's Delete_When_Removed 0x4A0EB0 and
 **	scalar deleting destructor 0x4A0ED0 with its table 0xAEAA08, MemberCallbackClass's Execute 0x4A0F00, scalar
 **	deleting destructor 0x4A0F30, destructor 0x4A0F60 and table 0xAEA9F8, the vcall thunk 0x4A0F80 for
-**	&TimerClientClass::Timer_Expired), then the counter 0x4A0F90 (its .bss 0xBE39F4 sits just before uvcontrl.cpp's
-**	0xBE39F8). The asserts sit on the client's lines 25 and 32 ('Callbacks'), 50 and 65 ('!t'). Every function is
-**	byte-exact (appfile.py match, 2026-11-13); Get_Time 0x4A0D30 (jmp [timeGetTime]), the counter and the vcall
+**	&TimerClientClass::Timer_Expired). The counter 0x4A0F90 behind them cannot be this object's (a plain function is
+**	emitted ahead of the template copies), so it stands at the head of uvcontrl.cpp (provisional, D137). The asserts sit on the client's lines 25 and 32 ('Callbacks'), 50 and 65 ('!t'). Every function is
+**	byte-exact (appfile.py match, 2026-11-13); Get_Time 0x4A0D30 (jmp [timeGetTime]) and the vcall
 **	thunk are too short to search for and match at their markers only. Nothing in the client calls any of them
 **	(each has an incremental-link thunk, no thunk is referenced): TimerManagerClass is linked but unused.
 **
@@ -100,5 +94,5 @@ unsigned int Unknown_4A0F90()	// NAME 1: neutral (D10)
 **
 **	The forms the bytes asked for: the constructor clears Callbacks before the new (the initializer list); Execute
 **	returns the member function's bool and has no return on the other path (eax keeps this there: C4715, a warning,
-**	where a void member function gives C4716, an error); the counter returns the new value (mov / inc / mov).
+**	where a void member function gives C4716, an error).
 */

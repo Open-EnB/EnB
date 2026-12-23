@@ -6,8 +6,8 @@
 #include "..\..\ww3d2\vertmaterial.h"
 #include "..\..\ww3d2\mapper.h"
 #include "..\..\wwmath\vector2.h"
-
-
+static unsigned int Unknown_BE39F4;	// 0xBE39F4  // NAME 1: neutral (D10)
+unsigned int Unknown_4A0F90() { return(++Unknown_BE39F4); }	// PLACEMENT: provisional (D137); NAME 1: neutral (D10)
 Unknown4A0FB0Class::Unknown4A0FB0Class(RenderObjClass *robj, int index, int stage, int mapper_id) :
 	RObj(NULL),
 	Mapper(NULL)
@@ -199,4 +199,7 @@ char *Safe_Strncpy(char *buffer, int size, const char *string)
 **	the static initialiser 0x4A15E0 (a List<DataNode<UnknownGadgetBase00Class *> > at 0xBE39F8, gclass.cpp's side).
 **	No string names its file; it is placed here as an interim (D137, P-M1-5). The pointer it advances is the buffer
 **	parameter itself and the returned value a copy made first (mov edx, buffer; mov eax, edx).
+**
+**	Unknown_4A0F90 (0x4A0F90, counter 0xBE39F4) stands first here: its place in the image is behind timer_manager.cpp's
+**	template copies, so it is no function of that object; uvcontrl.cpp or a file of its own between the two (D137).
 */

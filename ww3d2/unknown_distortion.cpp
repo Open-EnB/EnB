@@ -31,14 +31,14 @@
 ** 0xC0BA68 (VC6's form for a class's static data member; a global's or a file static's has no guard).
 ** As a file static, VC6 loads the inlined Add's vtable before the growth sum (0x995E20, 0x996180 differ).
 */
-DynamicVectorClass<UnknownDistortionClass *>			UnknownDistortionClass::DistortionList;
+DynamicVectorClass<ScreenDistortionClass *>			ScreenDistortionClass::DistortionList;
 static bool														DistortionEnabled = false;
 
 
 // Called when a render device is set (0x995DC0): the back buffer must fit in a texture
 void Unknown_Reset_Distortion_List(void)
 {
-	UnknownDistortionClass::DistortionList.Reset_Active();
+	ScreenDistortionClass::DistortionList.Reset_Active();
 	DistortionEnabled = false;
 
 	const DX8Caps * caps = DX8Wrapper::Get_Current_Caps();
@@ -54,56 +54,56 @@ void Unknown_Reset_Distortion_List(void)
 }
 
 // 0x995E20
-void Unknown_Add_To_Distortion_List(UnknownDistortionClass * obj)
+void Unknown_Add_To_Distortion_List(ScreenDistortionClass * obj)
 {
-	UnknownDistortionClass::DistortionList.Add(obj);
+	ScreenDistortionClass::DistortionList.Add(obj);
 }
 
 // Draws this frame's objects and empties the list (0x995E80)
 void Unknown_Render_Distortion_List(CameraClass & camera)
 {
 	if (DistortionEnabled) {
-		for (int i = 0; i < UnknownDistortionClass::DistortionList.Count(); i++) {
-			UnknownDistortionClass::DistortionList[i]->Unknown_Render_Distortion(camera);
+		for (int i = 0; i < ScreenDistortionClass::DistortionList.Count(); i++) {
+			ScreenDistortionClass::DistortionList[i]->Apply_Distortion(camera);
 		}
 	}
-	UnknownDistortionClass::DistortionList.Reset_Active();
+	ScreenDistortionClass::DistortionList.Reset_Active();
 }
 
 
 /*
-** UnknownDistortionClass
+** ScreenDistortionClass
 */
-UnknownDistortionClass::UnknownDistortionClass(void) :
+ScreenDistortionClass::ScreenDistortionClass(void) :
 	Unknown90(1.0f)
 {
 }
 
-UnknownDistortionClass::UnknownDistortionClass(const UnknownDistortionClass & src) :
+ScreenDistortionClass::ScreenDistortionClass(const ScreenDistortionClass & src) :
 	RenderObjClass(src)
 {
 	Unknown90 = src.Unknown90;
 	Unknown8C = src.Unknown8C;
 }
 
-UnknownDistortionClass::~UnknownDistortionClass(void)
+ScreenDistortionClass::~ScreenDistortionClass(void)
 {
 	Unknown8C = NULL;
 }
 
-RenderObjClass * UnknownDistortionClass::Clone(void) const
+RenderObjClass * ScreenDistortionClass::Clone(void) const
 {
-	return NEW_REF(UnknownDistortionClass, (*this));
+	return NEW_REF(ScreenDistortionClass, (*this));
 }
 
-void UnknownDistortionClass::Render(RenderInfoClass & rinfo)
+void ScreenDistortionClass::Render(RenderInfoClass & rinfo)
 {
 	Unknown_Add_To_Distortion_List(this);
 }
 
 // Copies the back buffer under the object's screen square to a texture and draws it back through a
-// grid of 8-pixel cells whose texture coordinates the distortion function displaces (0x9961E0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (nothing calls UnknownDistortionClass's two constructors, so DistortionList stays empty).
-void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
+// grid of 8-pixel cells whose texture coordinates the distortion function displaces (0x9961E0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (nothing calls ScreenDistortionClass's two constructors, so DistortionList stays empty).
+void ScreenDistortionClass::Apply_Distortion(CameraClass & camera)
 {
 	if (!Unknown8C) return;
 
@@ -277,13 +277,13 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 	back_buffer->Release_Ref();
 }
 
-void UnknownDistortionClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
+void ScreenDistortionClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
 {
 	sphere.Center.Set(0, 0, 0);
 	sphere.Radius = Unknown90;
 }
 
-void UnknownDistortionClass::Get_Obj_Space_Bounding_Box(AABoxClass & box) const
+void ScreenDistortionClass::Get_Obj_Space_Bounding_Box(AABoxClass & box) const
 {
 	box.Center.Set(0, 0, 0);
 	box.Extent.Set(Unknown90, Unknown90, Unknown90);
@@ -308,7 +308,7 @@ UnknownRippleClass::UnknownRippleClass(float decay, float speed, float amplitude
 {
 }
 
-void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass * owner)
+void UnknownRippleClass::Unknown_Distort(Vector2 & uv, ScreenDistortionClass * owner)
 {
 	float dy = uv.Y - 0.5f;
 	float dx = uv.X - 0.5f;
@@ -324,7 +324,7 @@ void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass * 
 // EnB: written from the client (RECONSTRUCTED): E&B's screen-distortion module (D19; client 0x995D20-0x998200, between
 //       dx8texman.cpp and boxrobj.cpp), written from the client: the per-frame list, the distortion render object and
 //       the ripple function; names neutral (D10)
-// EnB: Unknown_Render_Distortion (0x9961E0, exact since run 2026-12-13 FO2 on FA4's and FB1's form): the index loop's third and fourth Add
+// EnB: Apply_Distortion (0x9961E0, exact since run 2026-12-13 FO2 on FA4's and FB1's form): the index loop's third and fourth Add
 //       take a named int (next = j * nx + i + 1: VC6 re-materialises it at each store, lea ecx, [ebx + ebp] twice
 //       after the grow check, and keeps the row base it strength-reduces in ebp); index_count after the three
 //       Reset_Active (the client's store order at 0x99729A); uv0 / uv1 are built in place and divided with /= (the

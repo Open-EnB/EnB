@@ -40,7 +40,7 @@ static const char *_RomanNumerals[] = {	// 0xB90138  // NAME 3 agree qwen+sonnet
 	" ", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"
 };
 
-static SecondsClass _RefreshInterval(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD
+
 
 class ItemPropertyVisitorBaseClass	// NAME 3 agree qwen+sonnet; was Unknown68C5D0Class: neutral (D10): table 0xAFCC74, the visitor with empty slots
 {
@@ -77,7 +77,7 @@ InventoryRenderClass::InventoryRenderClass(bool arg) :
 	if (arg) LevelFont = new FontSys("INVENTORY_LEVEL", 0, 0);
 	CountFont = new FontSys("INVENTORY_COUNT", 0, 0);
 }
-
+static SecondsClass _RefreshInterval(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD
 // 0x68C190
 InventoryRenderClass::~InventoryRenderClass()
 {

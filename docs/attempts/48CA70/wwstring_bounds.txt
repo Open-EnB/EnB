@@ -1,0 +1,39 @@
+enbassetmgr.cpp (0x48CA70, 0x48E910, 0x48E940, 0x48E620): the IL our .pch lacks, measured 2026-12-22 with
+emitorder.py client (host VC6). All figures are bytes of IL against the tree at 73a6efd5c. Nothing below is in the source.
+
+WINDOWS (the unit's client order)
+  ahead of StringClass::operator=(const char *) 0x48CA70            331 .. 794
+  ahead of StringClass::Store_Length 0x48E910                       826 .. 2948
+  ahead of ??_GPrototypeClass 0x48F6F0 (proto.h, behind both)       at most 845 (pads: 719 more with a 126-byte block in place)
+So, if nothing else differs between the two headers, 826 .. 845 bytes are missing ahead of Store_Length, 331 .. 794 of
+them ahead of operator= and at least 32 between the two, which is inside wwstring.h.
+CONTROL: pads (inline functions nobody calls; measurement only, D302) ahead of the class and ahead of Get_Allocated_Length:
+  340 + 488 = 828   the unit entirely in order (0 of 57 out), rs_list.cpp one body better, no other /YX unit changed
+  340 + 546 = 886, 630 + 285 = 915, 456 + 430 = 886   (nulls, over 845) StringClass fits, ??_GPrototypeClass is too late
+
+OTHER UNITS THAT WANT BYTES AHEAD OF THE SAME HEADERS
+  winmsg.cpp          18 .. 741   ahead of FastCriticalSectionClass::LockClass's destructor 0x42FCF0 (mutex.h)
+  unknown_445740.cpp  524 .. 895  ahead of WWMath::Inv_Sqrt 0x447C40 (wwmath.h; no wwstring.h or mutex.h ahead of it)
+  rs_list.cpp         1155 .. 2325 ahead of RefCountClass::Delete_This 0x45CC10
+  rs.cpp              always.h has room for at most 166 (??_GGenericNode 0x457FA0)
+331 .. 741 bytes in mutex.h, thread.h, vector.h or wwdebug.h would serve winmsg and operator= together.
+
+REFUTED
+  Zero Hour's always.h block _OPERATOR_NEW_DEFINED_ (operator new[] / delete[] and their placement forms, 126 bytes): it
+    puts winmsg.cpp in order, but costs 42 addresses: with operator delete[] declared, delete [] calls ??_V. The client
+    calls ??3 (0x48FF70, 0x483600) and ??2 (0x947310), and its operator new[] 0x4E9CE0 has no caller. The placement
+    pair alone does not compile (C2660 in vector.h: it hides the default operators).
+  Zero Hour's W3DMPO class in always.h (399 bytes): rs.cpp leaves its order.
+  Renegade's mutex.h with Thread_Safe_Set_Flag's body (400 bytes): operator= and winmsg.cpp fit, Store_Length still lacks
+    426; and no app object has the function (the one copy 0x9CEFF0 is mutex.obj's), so the header had no such body.
+  Zero Hour's mutex.h (65), Zero Hour's and Generals' vector.h, Generals' hashtemplate.h, Renegade's wwdebug.h: no fit.
+  Zero Hour's wwstring.h differs from ours in no body's size; Generals' (revision 30) lacks bodies the client has.
+  WWASSERT as ((void)0) (+50 inside) or ((void)(expr)) (+166 inside): neither fits alone.
+  _MBCS in the unit (tchar.h's inlines): 3,313 too many. windows.h without WIN32_LEAN_AND_MEAN: 1,859 too many.
+  More symbols alone (index width grows past 32,767 symbols): from about 17,000 more, StringClass's bodies fit, but
+    PrototypeClass is then 7,300 too late.
+  /Z7, /Zi: one body more out of place. /Zd /Gy /Gi /GF /EHa /Zp8 /W4 /Gs /G6 /Op /Oy- /GR _WIN32_WINNT WINVER: no change.
+  Any one include first, alone, with Renegade's mutex.h, or with 20,000 more symbols: none puts the unit in order.
+NOT TRIED: every pair of moved includes. No order of includes can add the 32 bytes inside wwstring.h.
+LEAD (inferred only): an E&B wwdebug.h whose WWASSERT keeps its expression (+166 inside) and that has 660 .. 679 bytes of
+  inline functions of its own would meet winmsg's and this unit's windows. No client evidence for either half.

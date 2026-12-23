@@ -50,8 +50,9 @@ class LineDisplayInfo  // NAME 5 thunk A: binary.md 5.11
 };
 
 // One STR-n section of fc_line_display.ini (0x14 bytes)
-struct LineDisplayFont  // NAME 5 thunk confirmed: 11 of 18 slots, chance 3.4e-33; was LineDisplayStringStruct
+class LineDisplayFont  // NAME 5 thunk confirmed: 11 of 18 slots, chance 3.4e-33, a class by 8 of 14 more (keyflip.py, 4.4e-23); was LineDisplayStringStruct
 {
+public:
 	LineDisplayFont(const char *name);												// 0x5A52A0  // NAME 2 builder [name 2]
 	void Show(int on);																		// 0x5A53E0  // NAME 2: describes what it does
 	std::string Get_Name() const { return Name; }											// 0x5A6380 (out of line in Load)  // NAME 3 agree qwen+sonnet: describes what it does

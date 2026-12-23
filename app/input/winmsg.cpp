@@ -3,15 +3,6 @@
 #include <windows.h>
 #include "..\..\wwlib\slist.h"
 
-// One handler of a message (8 bytes)
-struct MessageHandlerData  // NAME 5 thunk A: binary.md 5.11
-{
-	MessageHandlerData(int message, int (*handler)(int, int)) : Message(message), Handler(handler) {}  // NAME 5 thunk confirmed [message 2, handler 2]
-
-	int Message;					// +0x00  // NAME 3 agree qwen+sonnet: what it holds
-	int (*Handler)(int, int);		// +0x04: called with (message, wParam, lParam)  // NAME 2: what it holds
-};
-
 // The list is a class's static member: the client destroys it through a guarded atexit function (0x42F8C0, guard 0xBDAAE4)
 class MessageHandlerListClass	// NAME 2 builder: the holder of the handler list; the client has no name for it
 {
@@ -62,6 +53,8 @@ int Unknown_42FBA0(int message, int wparam, int lparam)
 **	tests and sets it, the initializer 0x42F880 does not, VC6's form for a class's static data member (IMB,
 **	run 2026-12-09: a file static gave an unguarded destructor 16 bytes of slot shorter). The handlers are called with (message,
 **	wParam, lParam) through the two-argument type the callers declare.
+**	MessageHandlerData stands in winmsg.h (2026-12-22): its constructor's 146 bytes of IL then belong to the precompiled header,
+**	which puts ~LockClass 0x42FCF0 behind Add_Head as the client has it (emitorder.py: 18 to 741 bytes were asked for).
 **	Forms that matched: 0x42F940 with the entry's constructor in the Add_Head call (new's null test
 **	and Add_Head's merge; assigning the members after new keeps Add_Head out of line).
 **	<windows.h> ahead of slist.h (builder YX3): the file is in the input /YX stretch and creates its
