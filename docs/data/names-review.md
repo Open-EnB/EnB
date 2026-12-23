@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5270 | 209 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5277 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16125 | 2883 |
+| 2 | one namer's description of what it is or does | 16248 | 2883 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15824 | 4022 |
 
 ## For review (score 3 and below)
@@ -14617,12 +14617,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `low` | `app/shared/dynamic_obj.h:85` | PxWrapper 0x456900's FAIL_IFs |
 | 1 | `high` | `app/shared/dynamic_obj.h:85` | PxWrapper 0x456900's FAIL_IFs |
 | 1 | `Unknown04` | `app/shared/dynamic_obj.h:88` | untagged neutral name |
-| 1 | `Unknown_48E9D0` | `app/shared/enbassetmgr.cpp:29` | neutral (D10) |
-| 1 | `robj` | `app/shared/enbassetmgr.cpp:29` | neutral (D10) |
-| 1 | `robj` | `app/shared/enbassetmgr.cpp:30` | neutral: parameter of Remove_Plt_Meshes |
-| 1 | `robj` | `app/shared/enbassetmgr.cpp:548` | neutral: parameter of Remove_Plt_Meshes |
-| 1 | `Unknown_48E9D0` | `app/shared/enbassetmgr.cpp:604` | neutral: Post_Process' recursive walk (D10) |
-| 1 | `robj` | `app/shared/enbassetmgr.cpp:604` | neutral: parameter of Unknown_48E9D0 |
+| 1 | `Unknown_48E9D0` | `app/shared/enbassetmgr.cpp:70` | neutral (D10) |
+| 1 | `robj` | `app/shared/enbassetmgr.cpp:70` | neutral (D10) |
+| 1 | `robj` | `app/shared/enbassetmgr.cpp:71` | neutral: parameter of Remove_Plt_Meshes |
+| 1 | `robj` | `app/shared/enbassetmgr.cpp:534` | neutral: parameter of Remove_Plt_Meshes |
+| 1 | `Unknown_48E9D0` | `app/shared/enbassetmgr.cpp:606` | neutral: Post_Process' recursive walk (D10) |
+| 1 | `robj` | `app/shared/enbassetmgr.cpp:606` | neutral: parameter of Unknown_48E9D0 |
 | 1 | `it` | `app/shared/event.cpp:54` | neutral |
 | 1 | `s` | `app/shared/event.cpp:63` | neutral: parameter of EventListenerClass::Is_Subject |
 | 1 | `s` | `app/shared/event.cpp:75` | neutral: parameter of EventListenerClass::Remove_Subject |
@@ -15241,21 +15241,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_48` | `app/shared/rs_hanim.h:31` | untagged neutral name |
 | 1 | `Unknown58` | `app/shared/rs_hanim.h:42` | neutral (D10) |
 | 1 | `Unknown45C430Class` | `app/shared/rs_list.cpp:19` | untagged neutral name |
-| 1 | `Unknown_45A340` | `app/shared/rs_list.cpp:34` | untagged neutral name |
-| 1 | `Unknown_10` | `app/shared/rs_list.cpp:132` | untagged neutral name |
+| 1 | `RenderStateListClass::Unknown_45A340` | `app/shared/rs_list.cpp:31` | neutral: as in the header |
+| 1 | `Unknown_10` | `app/shared/rs_list.cpp:114` | untagged neutral name |
 | 1 | `Unknown_45A870` | `app/shared/rs_list.cpp:195` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs_list.cpp:199` | untagged neutral name |
-| 1 | `Unknown_45A9F0` | `app/shared/rs_list.cpp:232` | untagged neutral name |
-| 1 | `Unknown_38` | `app/shared/rs_list.cpp:235` | untagged neutral name |
-| 1 | `Unknown_458540` | `app/shared/rs_list.cpp:276` | untagged neutral name |
-| 1 | `Unknown_Debug_Print` | `app/shared/rs_list.cpp:593` | untagged neutral name |
-| 1 | `Unknown_00` | `app/shared/rs_list.cpp:737` | untagged neutral name |
-| 1 | `Unknown_45C8B0` | `app/shared/rs_list.cpp:804` | untagged neutral name |
-| 1 | `Unknown_45C8E0` | `app/shared/rs_list.cpp:812` | untagged neutral name |
-| 1 | `Unknown_45C920` | `app/shared/rs_list.cpp:821` | untagged neutral name |
-| 1 | `Unknown_45C950` | `app/shared/rs_list.cpp:829` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/rs_list.cpp:838` | untagged neutral name |
-| 1 | `Unknown_40` | `app/shared/rs_list.cpp:844` | untagged neutral name |
+| 1 | `Unknown_45A9F0` | `app/shared/rs_list.cpp:231` | untagged neutral name |
+| 1 | `Unknown_38` | `app/shared/rs_list.cpp:233` | untagged neutral name |
+| 1 | `Unknown_458540` | `app/shared/rs_list.cpp:264` | untagged neutral name |
+| 1 | `Unknown_Debug_Print` | `app/shared/rs_list.cpp:596` | untagged neutral name |
+| 1 | `Unknown45C430Class::Unknown_00` | `app/shared/rs_list.cpp:753` | neutral: as in the header |
+| 1 | `Unknown_45C8B0` | `app/shared/rs_list.cpp:787` | untagged neutral name |
+| 1 | `RenderStateListClass::Unknown_45C8E0` | `app/shared/rs_list.cpp:792` | neutral: as in the header |
+| 1 | `RenderStateListClass::Unknown_45C920` | `app/shared/rs_list.cpp:798` | neutral: as in the header |
+| 1 | `RenderStateListClass::Unknown_45C950` | `app/shared/rs_list.cpp:803` | neutral: as in the header |
+| 1 | `Unknown_04` | `app/shared/rs_list.cpp:809` | untagged neutral name |
+| 1 | `Unknown_40` | `app/shared/rs_list.cpp:815` | untagged neutral name |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_proj_sup.cpp:44` | untagged neutral name |
 | 1 | `Unknown_45DFC0` | `app/shared/rs_proj_sup.cpp:69` | untagged neutral name |
 | 1 | `Unknown_45E030` | `app/shared/rs_proj_sup.cpp:80` | untagged neutral name |
@@ -15576,9 +15576,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `New_Member_Callback` | `app/shared/timer_manager.h:40` | what it does |
 | 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.cpp:5` | untagged neutral name |
 | 1 | `Unknown_AECC44` | `app/shared/unique_design_id_lookup.h:25` | neutral: what the other two mean is not shown; was UniqueDesignIDLookupClass::INVALID_ID |
-| 1 | `Unknown_4568E0` | `app/shared/unknown_445740.cpp:94` | untagged neutral name |
-| 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:106` | untagged neutral name |
-| 1 | `Unknown04` | `app/shared/unknown_445740.cpp:112` | untagged neutral name |
+| 1 | `Unknown_4568E0` | `app/shared/unknown_445740.cpp:79` | untagged neutral name |
+| 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:87` | untagged neutral name |
+| 1 | `Unknown04` | `app/shared/unknown_445740.cpp:91` | untagged neutral name |
 | 1 | `unknown_445740.h` | `app/shared/unknown_445740.h:6` | provisional header name (D137: the client names neither file) |
 | 1 | `SteeringVehicleStruct` | `app/shared/unknown_445740.h:17` | what the behaviours read of it |
 | 1 | `Transform` | `app/shared/unknown_445740.h:19` | its type |
@@ -25799,8 +25799,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `size` | `app/common/target_generator_summary.h:20` | builder: parameter of Value_To_String |
 | 2 | `TCPListenerClass::Listeners` | `app/common/tcpconn.cpp:11` | what it holds |
 | 2 | `WriteBuffer` | `app/common/tcpconn.cpp:12` | what it holds |
-| 2 | `for` | `app/common/tcpconn.cpp:210` | builder: the loop iterator |
-| 2 | `key` | `app/common/tcpconn.cpp:245` | builder |
+| 2 | `TCPConnectionClass::Key_Exchange` | `app/common/tcpconn.cpp:279` | builder: as declared |
+| 2 | `wait` | `app/common/tcpconn.cpp:279` | builder: parameter of TCPConnectionClass::Key_Exchange |
+| 2 | `error` | `app/common/tcpconn.cpp:279` | builder: parameter of TCPConnectionClass::Key_Exchange |
+| 2 | `data` | `app/common/tcpconn.cpp:284` | builder: the bytes received so far |
+| 2 | `nbytes` | `app/common/tcpconn.cpp:285` | builder: n's bytes |
+| 2 | `ebytes` | `app/common/tcpconn.cpp:286` | builder: e's bytes |
+| 2 | `available` | `app/common/tcpconn.cpp:289` | builder: how many bytes have come |
+| 2 | `buffer` | `app/common/tcpconn.cpp:302` | builder: the server's message, then the reply |
+| 2 | `n` | `app/common/tcpconn.cpp:304` | builder: the server's modulus |
+| 2 | `e` | `app/common/tcpconn.cpp:305` | builder: the server's exponent |
+| 2 | `offset` | `app/common/tcpconn.cpp:306` | builder: where the next number is read |
+| 2 | `len` | `app/common/tcpconn.cpp:307` | builder: the number's bytes |
+| 2 | `random` | `app/common/tcpconn.cpp:312` | builder: the random source |
+| 2 | `zero` | `app/common/tcpconn.cpp:321` | builder: 0, to compare with |
+| 2 | `c` | `app/common/tcpconn.cpp:322` | builder: the encrypted session key (Decrypt's c) |
+| 2 | `key` | `app/common/tcpconn.cpp:324` | builder |
+| 2 | `m` | `app/common/tcpconn.cpp:327` | builder: the message to encrypt: the session key, random bits above it |
+| 2 | `mask` | `app/common/tcpconn.cpp:328` | builder: the key bit tested |
+| 2 | `for` | `app/common/tcpconn.cpp:329` | builder: the bit set in m |
+| 2 | `random` | `app/common/tcpconn.cpp:335` | builder: the random source |
+| 2 | `encoded` | `app/common/tcpconn.cpp:345` | builder: c as bytes |
+| 2 | `clen` | `app/common/tcpconn.cpp:346` | builder: encoded's bytes |
+| 2 | `key` | `app/common/tcpconn.cpp:349` | builder: Key, kept while the reply goes out in the clear |
+| 2 | `for` | `app/common/tcpconn.cpp:369` | builder: the loop iterator |
 | 2 | `connection` | `app/common/tcpconn.cpp:788` | builder: parameter of TCPListenerClass::Send_Public_Key |
 | 2 | `key` | `app/common/tcpconn.cpp:792` | builder |
 | 2 | `for` | `app/common/tcpconn.cpp:811` | builder: the loop iterator |
@@ -29163,27 +29185,46 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DynamicObjectClass::Set_Avoidance` | `app/shared/dynamic_obj.cpp:133` | builder |
 | 2 | `Get_Proximity_Object` | `app/shared/dynamic_obj.h:86` | builder: what it returns |
 | 2 | `AABoxClass` | `app/shared/dynamic_obj.h:89` | builder: 6 dwords returned by value; type a guess |
-| 2 | `scale_tolerance` | `app/shared/enbassetmgr.cpp:34` | builder |
-| 2 | `hue_tolerance` | `app/shared/enbassetmgr.cpp:34` | builder |
-| 2 | `saturation_tolerance` | `app/shared/enbassetmgr.cpp:34` | builder |
-| 2 | `value_tolerance` | `app/shared/enbassetmgr.cpp:34` | builder |
-| 2 | `scale` | `app/shared/enbassetmgr.cpp:112` | builder |
-| 2 | `hsv_shift` | `app/shared/enbassetmgr.cpp:113` | builder |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:184` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:186` | builder |
-| 2 | `tex` | `app/shared/enbassetmgr.cpp:189` | builder |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:307` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:348` | builder |
-| 2 | `newname` | `app/shared/enbassetmgr.cpp:349` | builder |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:353` | builder |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:451` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:480` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:508` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:548` | builder: removes the plt meshes |
+| 2 | `scale_tolerance` | `app/shared/enbassetmgr.cpp:75` | builder |
+| 2 | `hue_tolerance` | `app/shared/enbassetmgr.cpp:75` | builder |
+| 2 | `saturation_tolerance` | `app/shared/enbassetmgr.cpp:75` | builder |
+| 2 | `value_tolerance` | `app/shared/enbassetmgr.cpp:75` | builder |
+| 2 | `Munge_Render_Obj_Name` | `app/shared/enbassetmgr.cpp:150` | builder: EA's W3DAssetManager.cpp (Zero Hour) |
+| 2 | `newname` | `app/shared/enbassetmgr.cpp:150` | builder: parameter of Munge_Render_Obj_Name |
+| 2 | `oldname` | `app/shared/enbassetmgr.cpp:150` | builder: parameter of Munge_Render_Obj_Name |
+| 2 | `scale` | `app/shared/enbassetmgr.cpp:150` | builder: parameter of Munge_Render_Obj_Name |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.cpp:150` | builder: parameter of Munge_Render_Obj_Name |
+| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:152` | builder: as above |
+| 2 | `Munge_Texture_Name` | `app/shared/enbassetmgr.cpp:158` | builder: EA's W3DAssetManager.cpp (Zero Hour) |
+| 2 | `newname` | `app/shared/enbassetmgr.cpp:158` | builder: parameter of Munge_Texture_Name |
+| 2 | `oldname` | `app/shared/enbassetmgr.cpp:158` | builder: parameter of Munge_Texture_Name |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.cpp:158` | builder: parameter of Munge_Texture_Name |
+| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:160` | builder: as above |
+| 2 | `scale` | `app/shared/enbassetmgr.cpp:169` | builder |
+| 2 | `hsv_shift` | `app/shared/enbassetmgr.cpp:170` | builder |
+| 2 | `newname` | `app/shared/enbassetmgr.cpp:178` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:221` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:223` | builder |
+| 2 | `tex` | `app/shared/enbassetmgr.cpp:226` | builder |
+| 2 | `num_sub` | `app/shared/enbassetmgr.cpp:266` | builder |
+| 2 | `for` | `app/shared/enbassetmgr.cpp:267` | builder |
+| 2 | `sub_obj` | `app/shared/enbassetmgr.cpp:268` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:326` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newname` | `app/shared/enbassetmgr.cpp:343` | builder |
+| 2 | `newname` | `app/shared/enbassetmgr.cpp:364` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:366` | builder |
+| 2 | `num_sub` | `app/shared/enbassetmgr.cpp:414` | builder |
+| 2 | `for` | `app/shared/enbassetmgr.cpp:415` | builder |
+| 2 | `sub_obj` | `app/shared/enbassetmgr.cpp:416` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:446` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:475` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:503` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:534` | builder: removes the plt meshes |
 | 2 | `textures` | `app/shared/enbassetmgr.cpp:644` | builder: parameter of ENBAssetManager::Remove_Textures |
 | 2 | `count` | `app/shared/enbassetmgr.cpp:644` | builder: parameter of ENBAssetManager::Remove_Textures |
-| 2 | `count` | `app/shared/enbassetmgr.cpp:692` | builder |
-| 2 | `proto` | `app/shared/enbassetmgr.cpp:694` | builder |
+| 2 | `hsv_name` | `app/shared/enbassetmgr.cpp:649` | builder |
+| 2 | `count` | `app/shared/enbassetmgr.cpp:688` | builder |
+| 2 | `proto` | `app/shared/enbassetmgr.cpp:690` | builder |
 | 2 | `name` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
 | 2 | `scale` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
 | 2 | `hsv_shift` | `app/shared/enbassetmgr.h:24` | builder: parameter of Create_Render_Obj |
@@ -29546,26 +29587,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `KVFixedStringAccessorClass::Get` | `app/shared/kv_acc.cpp:18` | builder: the text |
 | 2 | `KVFixedStringAccessorClass::Set` | `app/shared/kv_acc.cpp:24` | builder: the base's slot |
 | 2 | `KVFixedStringAccessorClass::Clone` | `app/shared/kv_acc.cpp:29` | builder |
-| 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:28` | d24: by convention (D24) from kv_acc_array.h |
-| 2 | `KVArrayAccessorClass` | `app/shared/kv_acc_array.h:31` | builder: the array, its length, the text's separator |
-| 2 | `array` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
-| 2 | `capacity` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
-| 2 | `separator` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessorClass |
-| 2 | `Get` | `app/shared/kv_acc_array.h:35` | builder: the array as text |
-| 2 | `Set` | `app/shared/kv_acc_array.h:36` | builder: the array from text (the base's slot) |
-| 2 | `value` | `app/shared/kv_acc_array.h:36` | builder: parameter of Set |
-| 2 | `Clone` | `app/shared/kv_acc_array.h:37` | builder |
-| 2 | `Text` | `app/shared/kv_acc_array.h:42` | what it holds |
-| 2 | `Make_Array_Accessor` | `app/shared/kv_acc_array.h:46` | builder: what it does |
-| 2 | `array` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
-| 2 | `capacity` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
-| 2 | `separator` | `app/shared/kv_acc_array.h:46` | builder: parameter of Make_Array_Accessor |
-| 2 | `KVArrayAccessorClass::Set` | `app/shared/kv_acc_array.h:55` | builder: as declared |
-| 2 | `value` | `app/shared/kv_acc_array.h:55` | builder: parameter of KVArrayAccessorClass::Set |
+| 2 | `KVArrayAccessor` | `app/shared/kv_acc_array.h:31` | builder: the array, its length, the text's separator |
+| 2 | `array` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessor |
+| 2 | `capacity` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessor |
+| 2 | `separator` | `app/shared/kv_acc_array.h:31` | builder: parameter of KVArrayAccessor |
+| 2 | `for` | `app/shared/kv_acc_array.h:39` | builder: the array index |
+| 2 | `value` | `app/shared/kv_acc_array.h:55` | builder: parameter of Set |
+| 2 | `for` | `app/shared/kv_acc_array.h:58` | builder: the array index |
+| 2 | `start` | `app/shared/kv_acc_array.h:62` | builder: where the token starts |
+| 2 | `end` | `app/shared/kv_acc_array.h:63` | builder: where the token ends |
+| 2 | `token` | `app/shared/kv_acc_array.h:67` | builder: one value's text |
 | 2 | `item` | `app/shared/kv_acc_array.h:68` | builder: the converted token |
-| 2 | `i` | `app/shared/kv_acc_array.h:88` | builder: the array index |
-| 2 | `sep` | `app/shared/kv_acc_array.h:94` | builder: the byte copied before growing Text |
-| 2 | `progress` | `app/shared/kv_acc_array.h:97` | builder: next index and array length after the append |
+| 2 | `Get_Separator` | `app/shared/kv_acc_array.h:82` | builder: returns Separator |
+| 2 | `Append_Value` | `app/shared/kv_acc_array.h:89` | builder: one value and its separator added to Text (inlined into Get) |
+| 2 | `index` | `app/shared/kv_acc_array.h:89` | builder: parameter of Append_Value |
+| 2 | `Text` | `app/shared/kv_acc_array.h:100` | what it holds |
+| 2 | `array` | `app/shared/kv_acc_array.h:104` | builder: parameter of Create_Array_Accessor |
+| 2 | `capacity` | `app/shared/kv_acc_array.h:104` | builder: parameter of Create_Array_Accessor |
+| 2 | `separator` | `app/shared/kv_acc_array.h:104` | builder: parameter of Create_Array_Accessor |
 | 2 | `KVBufferAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:11` | builder |
 | 2 | `KVNewStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:27` | builder |
 | 2 | `KVDupStringAccessorClass::Clone` | `app/shared/kv_acc_string.cpp:40` | builder |
@@ -30465,22 +30504,47 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `seconds` | `app/shared/rs_hanim.h:26` | builder: parameter of Unknown_30 |
 | 2 | `owner` | `app/shared/rs_hanim.h:28` | builder: parameter of Unknown_38 |
 | 2 | `HAnimSuffix` | `app/shared/rs_hanim.h:40` | the assert's text |
-| 2 | `state` | `app/shared/rs_list.cpp:125` | builder |
-| 2 | `state` | `app/shared/rs_list.cpp:147` | builder |
-| 2 | `value` | `app/shared/rs_list.cpp:240` | builder: parameter of RenderStateListClass::Notify_Callbacks |
-| 2 | `recursive` | `app/shared/rs_list.cpp:240` | builder: parameter of RenderStateListClass::Notify_Callbacks |
-| 2 | `filename` | `app/shared/rs_list.cpp:263` | builder: the FILE key, NULL when absent |
-| 2 | `state` | `app/shared/rs_list.cpp:271` | builder |
-| 2 | `len` | `app/shared/rs_list.cpp:296` | builder: the FILE key's length |
-| 2 | `message` | `app/shared/rs_list.cpp:340` | builder: the MESSAGE key |
-| 2 | `message` | `app/shared/rs_list.cpp:373` | builder: the MESSAGE key |
-| 2 | `bone_path` | `app/shared/rs_list.cpp:681` | builder: the BONE key, NULL when absent |
-| 2 | `name_len` | `app/shared/rs_list.cpp:684` | builder: the OBJECT key's length |
-| 2 | `message` | `app/shared/rs_list.cpp:685` | builder: the MESSAGE key |
-| 2 | `state` | `app/shared/rs_list.cpp:704` | builder |
-| 2 | `state` | `app/shared/rs_list.cpp:814` | builder |
-| 2 | `state` | `app/shared/rs_list.cpp:831` | builder |
-| 2 | `state` | `app/shared/rs_list.cpp:843` | builder: the source state's copy in this list |
+| 2 | `RenderStateListClass::Get_Next` | `app/shared/rs_list.cpp:53` | builder: the header's |
+| 2 | `ini` | `app/shared/rs_list.cpp:53` | builder: parameter of RenderStateListClass::Get_Next |
+| 2 | `section` | `app/shared/rs_list.cpp:53` | builder: parameter of RenderStateListClass::Get_Next |
+| 2 | `RenderStateListClass::Get_Link` | `app/shared/rs_list.cpp:58` | builder: the header's |
+| 2 | `ini` | `app/shared/rs_list.cpp:58` | builder: parameter of RenderStateListClass::Get_Link |
+| 2 | `section` | `app/shared/rs_list.cpp:58` | builder: parameter of RenderStateListClass::Get_Link |
+| 2 | `RenderStateListClass::Get_Flags` | `app/shared/rs_list.cpp:73` | builder: the header's |
+| 2 | `ini` | `app/shared/rs_list.cpp:73` | builder: parameter of RenderStateListClass::Get_Flags |
+| 2 | `section` | `app/shared/rs_list.cpp:73` | builder: parameter of RenderStateListClass::Get_Flags |
+| 2 | `RenderStateListClass::Get_Init_String` | `app/shared/rs_list.cpp:93` | builder: the header's |
+| 2 | `ini` | `app/shared/rs_list.cpp:93` | builder: parameter of RenderStateListClass::Get_Init_String |
+| 2 | `section` | `app/shared/rs_list.cpp:93` | builder: parameter of RenderStateListClass::Get_Init_String |
+| 2 | `for` | `app/shared/rs_list.cpp:100` | builder |
+| 2 | `state` | `app/shared/rs_list.cpp:109` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:112` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:197` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:214` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:225` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:233` | builder |
+| 2 | `value` | `app/shared/rs_list.cpp:237` | builder: parameter of RenderStateListClass::Notify_Callbacks |
+| 2 | `recursive` | `app/shared/rs_list.cpp:237` | builder: parameter of RenderStateListClass::Notify_Callbacks |
+| 2 | `for` | `app/shared/rs_list.cpp:239` | builder |
+| 2 | `filename` | `app/shared/rs_list.cpp:255` | builder: the FILE key, NULL when absent |
+| 2 | `state` | `app/shared/rs_list.cpp:261` | builder |
+| 2 | `len` | `app/shared/rs_list.cpp:282` | builder: the FILE key's length |
+| 2 | `message` | `app/shared/rs_list.cpp:318` | builder: the MESSAGE key |
+| 2 | `message` | `app/shared/rs_list.cpp:347` | builder: the MESSAGE key |
+| 2 | `bone_path` | `app/shared/rs_list.cpp:678` | builder: the BONE key, NULL when absent |
+| 2 | `name_len` | `app/shared/rs_list.cpp:681` | builder: the OBJECT key's length |
+| 2 | `message` | `app/shared/rs_list.cpp:682` | builder: the MESSAGE key |
+| 2 | `state` | `app/shared/rs_list.cpp:699` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:726` | builder |
+| 2 | `RenderStateListClass::~RenderStateListClass` | `app/shared/rs_list.cpp:748` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:789` | builder |
+| 2 | `id` | `app/shared/rs_list.cpp:792` | builder: parameter of RenderStateListClass::Unknown_45C8E0 |
+| 2 | `state` | `app/shared/rs_list.cpp:794` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:800` | builder |
+| 2 | `id` | `app/shared/rs_list.cpp:803` | builder: parameter of RenderStateListClass::Unknown_45C950 |
+| 2 | `state` | `app/shared/rs_list.cpp:805` | builder |
+| 2 | `for` | `app/shared/rs_list.cpp:812` | builder |
+| 2 | `state` | `app/shared/rs_list.cpp:814` | builder: the source state's copy in this list |
 | 2 | `ProjectionCasterClass` | `app/shared/rs_proj_sup.h:28` | builder: neutral |
 | 2 | `def` | `app/shared/rs_proj_sup.h:28` | builder: parameter of ProjectionCasterClass |
 | 2 | `manager` | `app/shared/rs_proj_sup.h:28` | builder: parameter of ProjectionCasterClass |
@@ -31164,12 +31228,71 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unique_design_id_lookup.h` | `app/shared/unique_design_id_lookup.h:19` | d24: header name assumed from the client's unique_design_id_lookup.cpp |
 | 2 | `Add_Identifier` | `app/shared/unique_design_id_lookup.h:31` | describes what it does |
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
-| 2 | `lookahead` | `app/shared/unknown_445740.cpp:100` | builder |
-| 2 | `avoid` | `app/shared/unknown_445740.cpp:102` | builder: nearest obstacle's front edge and lateral offset |
-| 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
-| 2 | `result` | `app/shared/unknown_445740.cpp:350` | builder: steering accumulator |
-| 2 | `result` | `app/shared/unknown_445740.cpp:358` | builder: steering accumulator |
-| 2 | `arrive` | `app/shared/unknown_445740.cpp:359` | builder: arrive steering force |
+| 2 | `SteeringClass::Flee` | `app/shared/unknown_445740.cpp:28` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:28` | builder: parameter of SteeringClass::Flee |
+| 2 | `target` | `app/shared/unknown_445740.cpp:28` | builder: parameter of SteeringClass::Flee |
+| 2 | `SteeringClass::Arrive` | `app/shared/unknown_445740.cpp:36` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:36` | builder: parameter of SteeringClass::Arrive |
+| 2 | `target` | `app/shared/unknown_445740.cpp:36` | builder: parameter of SteeringClass::Arrive |
+| 2 | `SteeringClass::Arrive` | `app/shared/unknown_445740.cpp:45` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:45` | builder: parameter of SteeringClass::Arrive |
+| 2 | `target` | `app/shared/unknown_445740.cpp:45` | builder: parameter of SteeringClass::Arrive |
+| 2 | `SteeringClass::Pursue` | `app/shared/unknown_445740.cpp:55` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:55` | builder: parameter of SteeringClass::Pursue |
+| 2 | `target` | `app/shared/unknown_445740.cpp:55` | builder: parameter of SteeringClass::Pursue |
+| 2 | `SteeringClass::Evade` | `app/shared/unknown_445740.cpp:60` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:60` | builder: parameter of SteeringClass::Evade |
+| 2 | `target` | `app/shared/unknown_445740.cpp:60` | builder: parameter of SteeringClass::Evade |
+| 2 | `SteeringClass::Evade` | `app/shared/unknown_445740.cpp:65` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:65` | builder: parameter of SteeringClass::Evade |
+| 2 | `target` | `app/shared/unknown_445740.cpp:65` | builder: parameter of SteeringClass::Evade |
+| 2 | `SteeringClass::Avoid_Obstacles` | `app/shared/unknown_445740.cpp:77` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:77` | builder: parameter of SteeringClass::Avoid_Obstacles |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:77` | builder: parameter of SteeringClass::Avoid_Obstacles |
+| 2 | `lookahead` | `app/shared/unknown_445740.cpp:82` | builder |
+| 2 | `avoid` | `app/shared/unknown_445740.cpp:84` | builder: nearest obstacle's front edge and lateral offset |
+| 2 | `SteeringClass::Avoid_Collisions` | `app/shared/unknown_445740.cpp:112` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:112` | builder: parameter of SteeringClass::Avoid_Collisions |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:112` | builder: parameter of SteeringClass::Avoid_Collisions |
+| 2 | `SteeringClass::Separation` | `app/shared/unknown_445740.cpp:151` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:151` | builder: parameter of SteeringClass::Separation |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:151` | builder: parameter of SteeringClass::Separation |
+| 2 | `SteeringClass::Cohesion` | `app/shared/unknown_445740.cpp:171` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:171` | builder: parameter of SteeringClass::Cohesion |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:171` | builder: parameter of SteeringClass::Cohesion |
+| 2 | `SteeringClass::Alignment` | `app/shared/unknown_445740.cpp:194` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:194` | builder: parameter of SteeringClass::Alignment |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:194` | builder: parameter of SteeringClass::Alignment |
+| 2 | `dist` | `app/shared/unknown_445740.cpp:204` | builder: what it holds |
+| 2 | `SteeringClass::Predict` | `app/shared/unknown_445740.cpp:215` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:215` | builder: parameter of SteeringClass::Predict |
+| 2 | `target` | `app/shared/unknown_445740.cpp:215` | builder: parameter of SteeringClass::Predict |
+| 2 | `SteeringClass::Closing_Speed` | `app/shared/unknown_445740.cpp:230` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:230` | builder: parameter of SteeringClass::Closing_Speed |
+| 2 | `target` | `app/shared/unknown_445740.cpp:230` | builder: parameter of SteeringClass::Closing_Speed |
+| 2 | `SteeringClass::Follow` | `app/shared/unknown_445740.cpp:238` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:238` | builder: parameter of SteeringClass::Follow |
+| 2 | `target` | `app/shared/unknown_445740.cpp:238` | builder: parameter of SteeringClass::Follow |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:238` | builder: parameter of SteeringClass::Follow |
+| 2 | `SteeringClass::Seek` | `app/shared/unknown_445740.cpp:251` | builder: the header's |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:251` | builder: parameter of SteeringClass::Seek |
+| 2 | `SteeringClass::Evade` | `app/shared/unknown_445740.cpp:262` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:262` | builder: parameter of SteeringClass::Evade |
+| 2 | `target` | `app/shared/unknown_445740.cpp:262` | builder: parameter of SteeringClass::Evade |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:262` | builder: parameter of SteeringClass::Evade |
+| 2 | `SteeringClass::Pursue` | `app/shared/unknown_445740.cpp:273` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:273` | builder: parameter of SteeringClass::Pursue |
+| 2 | `target` | `app/shared/unknown_445740.cpp:273` | builder: parameter of SteeringClass::Pursue |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:273` | builder: parameter of SteeringClass::Pursue |
+| 2 | `result` | `app/shared/unknown_445740.cpp:275` | builder: steering accumulator |
+| 2 | `SteeringClass::Arrive` | `app/shared/unknown_445740.cpp:280` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:280` | builder: parameter of SteeringClass::Arrive |
+| 2 | `target` | `app/shared/unknown_445740.cpp:280` | builder: parameter of SteeringClass::Arrive |
+| 2 | `proxim` | `app/shared/unknown_445740.cpp:280` | builder: parameter of SteeringClass::Arrive |
+| 2 | `result` | `app/shared/unknown_445740.cpp:282` | builder: steering accumulator |
+| 2 | `arrive` | `app/shared/unknown_445740.cpp:283` | builder: arrive steering force |
+| 2 | `SteeringTurnClass::Turn` | `app/shared/unknown_445740.cpp:312` | builder: the header's |
+| 2 | `vehicle` | `app/shared/unknown_445740.cpp:312` | builder: parameter of SteeringTurnClass::Turn |
 | 2 | `list` | `app/shared/unknown_45a090.h:16` | builder: parameter of RenderStateLinkClass |
 | 2 | `list` | `app/shared/unknown_45a090.h:17` | builder: parameter of RenderStateLinkClass |
 | 2 | `list` | `app/shared/unknown_45a090.h:19` | builder: parameter of Clone |
@@ -37180,7 +37303,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `callback` | `app/shared/dynamic_obj.h:76` | agree: parameter of x457190 |
 | 3 | `callback` | `app/shared/dynamic_obj.h:77` | agree qwen+sonnet: as PxWrapper's |
 | 3 | `value` | `app/shared/dynamic_obj.h:83` | agree qwen+sonnet: as PxWrapper's |
-| 3 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:30` | agree qwen+sonnet; was Unknown_48E620: neutral (D10) |
+| 3 | `Remove_Plt_Meshes` | `app/shared/enbassetmgr.cpp:71` | agree qwen+sonnet; was Unknown_48E620: neutral (D10) |
 | 3 | `robj` | `app/shared/enbassetmgr.h:27` | agree qwen+sonnet: its profile string |
 | 3 | `EventListenerData` | `app/shared/event.cpp:7` | agree qwen+sonnet; was ListenerData: the heap block behind EventListenerClass::Data (assert "Data->Subjects.size() != 0") |
 | 3 | `EventSubjectData` | `app/shared/event.cpp:12` | agree qwen+sonnet; was SubjectData: the heap block behind EventSubjectClass::Data (assert "find_result == Data->Listeners.end()") |
@@ -37265,7 +37388,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Mask` | `app/shared/heightfield.h:89` | agree qwen+sonnet: the land's horizon scanners read them (0x4733C0-0x473BC0) |
 | 3 | `Get_VScale` | `app/shared/heightfield.h:93` | agree qwen+sonnet: the land's patches read it (0x474790) |
 | 3 | `Heights` | `app/shared/heightfield.h:97` | agree qwen+sonnet |
-| 3 | `Array` | `app/shared/kv_acc_array.h:39` | agree qwen+sonnet: what it holds |
+| 3 | `Array` | `app/shared/kv_acc_array.h:97` | agree qwen+sonnet: what it holds |
 | 3 | `KVStdStringAccessorClass` | `app/shared/kv_acc_string.h:71` | agree qwen+sonnet: what it does |
 | 3 | `KVTickSecondsClass` | `app/shared/kv_acc_time.h:13` | agree qwen+sonnet; was KVTickSecondsAccessorClass: what it does |
 | 3 | `KVTenthsSecondsClass` | `app/shared/kv_acc_time.h:26` | agree qwen+sonnet; was KVTenthsSecondsAccessorClass: what it does |
@@ -37845,14 +37968,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 449 |
-| kind not stated (old form) | 209 |
+| kind not stated (old form) | 211 |
 | rtti | 5 |
 | string | 336 |
 | thunk | 37 |
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2937 |
+| thunk confirmed | 2941 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
@@ -37860,7 +37983,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1066 |
+| thunk probable | 1067 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -38103,6 +38226,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create` | `app/common/memconn.h:63` |
 | probable | `Create` | `app/shared/lookup_table.cpp:318` |
 | probable | `Create` | `app/shared/lookup_table.h:58` |
+| probable | `Create_Array_Accessor` | `app/shared/kv_acc_array.h:104` |
 | probable | `Create_Definition` | `app/shared/definition_manager.h:50` |
 | probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
@@ -39008,7 +39132,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x84D1C0` | `app/wwudp/bandwidthaccounting.cpp:70` |
 | probable | `xBE6688` | `app/client/slot_data.h:53` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:194` |
-| probable (TCP slot 0x8299D0 | `TCPConnectionClass::Get_Remote_IP` | `app/common/tcpconn.cpp:389` |
+| probable (TCP slot 0x8299D0 | `TCPConnectionClass::Get_Remote_IP` | `app/common/tcpconn.cpp:400` |
 | probable (TCP slot 0x8299D0 | `UDPConnectionClass::Get_Remote_IP` | `app/common/udpconn.cpp:202` |
 | probable (long, the TCP slot UAEKXZ) | `Get_Remote_IP` | `app/common/tcpconn.h:40` |
 | probable (long, the TCP slot UAEKXZ) | `Get_Remote_IP` | `app/common/udpconn.h:63` |
