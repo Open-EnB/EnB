@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5281 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5294 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16310 | 2883 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15805 | 4003 |
+| 3 | two models agree, and the name follows the conventions | 5865 | 25 |
+| 2 | one namer's description of what it is or does | 16329 | 2881 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15799 | 3998 |
 
 ## For review (score 3 and below)
 
@@ -1362,17 +1362,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `d` | `app/client/control_keys_manager.cpp:561` | neutral |
 | 1 | `s` | `app/client/control_keys_manager.cpp:562` | neutral |
 | 1 | `Unknown_42B7E0` | `app/client/control_keys_manager.cpp:646` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/control_keys_manager.cpp:652` | untagged neutral name |
 | 1 | `Get_Unknown20` | `app/client/control_keys_manager.cpp:661` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/control_keys_manager.cpp:664` | untagged neutral name |
-| 1 | `ControlKeyDefStruct` | `app/client/control_keys_manager.h:32` | neutral (D10): what a key definition's DefPtr points at (0x38 bytes or more) |
-| 1 | `Unknown10` | `app/client/control_keys_manager.h:35` | neutral (D10) |
-| 1 | `Unknown20` | `app/client/control_keys_manager.h:36` | neutral (D10) |
-| 1 | `ControlKeyDefClass` | `app/client/control_keys_manager.h:44` | neutral (D10): the holder whose member the asserts call DefPtr |
-| 1 | `Get_Unknown20` | `app/client/control_keys_manager.h:49` | neutral (D10) |
-| 1 | `ControlKeyStruct` | `app/client/control_keys_manager.h:66` | neutral (D10): one key of a mapping (4 bytes) |
-| 1 | `ControlKeyValueStruct` | `app/client/control_keys_manager.h:76` | neutral (D10): the 4-byte key value 0x5CB000's options screen copies |
-| 1 | `KeyIdStruct` | `app/client/control_keys_manager.h:89` | neutral (D10): the value of _KeyIds (0x14 bytes) |
+| 1 | `ControlKeyStruct` | `app/client/control_keys_manager.h:32` | neutral (D10): one key of a mapping (4 bytes) |
+| 1 | `ControlKeyValueStruct` | `app/client/control_keys_manager.h:42` | neutral (D10): the 4-byte key value 0x5CB000's options screen copies |
+| 1 | `KeyIdStruct` | `app/client/control_keys_manager.h:55` | neutral (D10): the value of _RegisteredKeyNameMap (0x14 bytes) |
+| 1 | `Get_Unknown20` | `app/client/control_keys_manager.h:158` | neutral: the original accessor spelling is unresolved |
 | 1 | `Unknown_BE7D58` | `app/client/cpacket.cpp:76` | neutral (D10). rs_track.cpp's render object (Class_ID 0x10001): the render states the packets switch |
 | 1 | `Unknown_B95308` | `app/client/cpacket.cpp:83` | neutral (D10)  // placement provisional (D137): a file static after the tables, no header of cpacket's alone |
 | 1 | `Unknown_B9530C` | `app/client/cpacket.cpp:84` | neutral (D10) |
@@ -17203,7 +17197,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `control_key_list.h` | `app/client/control_key_list.h:17` | d24: header name assumed from control_key_list.cpp (PROVISIONAL) |
 | 2 | `Add` | `app/client/control_key_list.h:33` | describes what it does |
 | 2 | `List` | `app/client/control_key_list.h:38` | builder |
-| 2 | `_Empty` | `app/client/control_keys_manager.cpp:16` | 0xBE7B80, what the accessors return without a definition |
+| 2 | `_NullString` | `app/client/control_keys_manager.cpp:16` | builder: order-fit, provisional, was _Empty. Accessors return this empty string (0xBE7B80) without a definition. |
+| 2 | `ControlKeysRegistry::_RegisteredKeyNameMap` | `app/client/control_keys_manager.cpp:23` | builder: order-fit, provisional, was _KeyIds. Register_Key maps a key name to its module and ID. |
 | 2 | `ControlKeysRegistry::Create` | `app/client/control_keys_manager.cpp:62` | builder |
 | 2 | `manager` | `app/client/control_keys_manager.cpp:68` | builder |
 | 2 | `ControlKeysRegistry::Destroy` | `app/client/control_keys_manager.cpp:76` | builder |
@@ -17217,6 +17212,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/control_keys_manager.cpp:116` | builder: parameter of ControlKeysRegistry::Get_Key_Id |
 | 2 | `module_name` | `app/client/control_keys_manager.cpp:122` | builder: parameter of ControlKeysRegistry::Get_Key_Id |
 | 2 | `key` | `app/client/control_keys_manager.cpp:122` | builder: parameter of ControlKeysRegistry::Get_Key_Id |
+| 2 | `it` | `app/client/control_keys_manager.cpp:129` | builder: lookup of the registered ID by key name |
 | 2 | `sclient` | `app/client/control_keys_manager.cpp:155` | builder: parameter of ControlKeysManager::Initialize |
 | 2 | `ControlKeysManager::Find_Mappings` | `app/client/control_keys_manager.cpp:184` | builder |
 | 2 | `vector` | `app/client/control_keys_manager.cpp:184` | builder: parameter of ControlKeysManager::Find_Mappings |
@@ -17240,11 +17236,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ContextMapStruct` | `app/client/control_keys_manager.cpp:374` | what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one	// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost) |
 | 2 | `section` | `app/client/control_keys_manager.cpp:390` | builder |
 | 2 | `count` | `app/client/control_keys_manager.cpp:391` | builder |
+| 2 | `def_ptr` | `app/client/control_keys_manager.cpp:433` | builder: owns the parsed definition until insertion |
 | 2 | `psw` | `app/client/control_keys_manager.cpp:435` | builder |
 | 2 | `sim` | `app/client/control_keys_manager.cpp:435` | builder |
 | 2 | `ControlKeysManager::Load_Keys` | `app/client/control_keys_manager.cpp:465` | builder |
 | 2 | `keys` | `app/client/control_keys_manager.cpp:465` | builder: parameter of ControlKeysManager::Load_Keys |
 | 2 | `section` | `app/client/control_keys_manager.cpp:465` | builder: parameter of ControlKeysManager::Load_Keys |
+| 2 | `it` | `app/client/control_keys_manager.cpp:508` | builder: definition lookup by INI key |
 | 2 | `ControlKeysManager::Save_Keys_To_Ini` | `app/client/control_keys_manager.cpp:525` | builder |
 | 2 | `keys` | `app/client/control_keys_manager.cpp:525` | builder: parameter of ControlKeysManager::Save_Keys_To_Ini |
 | 2 | `section` | `app/client/control_keys_manager.cpp:525` | builder: parameter of ControlKeysManager::Save_Keys_To_Ini |
@@ -17254,41 +17252,55 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `from` | `app/client/control_keys_manager.cpp:552` | builder: parameter of ControlKeysManager::Copy_Keys |
 | 2 | `ControlKeysManager::Reset_Keys` | `app/client/control_keys_manager.cpp:571` | builder |
 | 2 | `keys` | `app/client/control_keys_manager.cpp:571` | builder: parameter of ControlKeysManager::Reset_Keys |
+| 2 | `for` | `app/client/control_keys_manager.cpp:583` | builder: !def_ptr |
+| 2 | `it` | `app/client/control_keys_manager.cpp:583` | builder: parameter of for |
 | 2 | `for` | `app/client/control_keys_manager.cpp:590` | builder |
 | 2 | `set` | `app/client/control_keys_manager.cpp:590` | builder: parameter of for |
 | 2 | `ControlKeysManager::KeyMappingClass::Get_Key_Text` | `app/client/control_keys_manager.cpp:640` | builder |
 | 2 | `set` | `app/client/control_keys_manager.cpp:640` | builder: parameter of ControlKeysManager::KeyMappingClass::Get_Key_Text |
 | 2 | `out` | `app/client/control_keys_manager.cpp:640` | builder: parameter of ControlKeysManager::KeyMappingClass::Get_Key_Text |
 | 2 | `control_keys_manager.h` | `app/client/control_keys_manager.h:18` | d24: header name assumed from the client's control_keys_manager.cpp |
-| 2 | `Name` | `app/client/control_keys_manager.h:34` | 0x71CC60 returns it; the table's key |
-| 2 | `Key` | `app/client/control_keys_manager.h:72` | the key's code |
-| 2 | `Modifiers` | `app/client/control_keys_manager.h:73` | the modifier bits |
-| 2 | `Key` | `app/client/control_keys_manager.h:84` | the key's code |
-| 2 | `Modifiers` | `app/client/control_keys_manager.h:85` | the modifier bits |
-| 2 | `Id` | `app/client/control_keys_manager.h:91` | what it holds |
-| 2 | `ControlKeysRegistry` | `app/client/control_keys_manager.h:96` | builder: the managers of every client and the registered key ids (below) |
-| 2 | `entry` | `app/client/control_keys_manager.h:129` | builder: parameter of Set_Key |
-| 2 | `set` | `app/client/control_keys_manager.h:129` | builder: parameter of Set_Key |
-| 2 | `key` | `app/client/control_keys_manager.h:129` | builder: parameter of Set_Key |
-| 2 | `force` | `app/client/control_keys_manager.h:129` | builder: parameter of Set_Key |
-| 2 | `entry` | `app/client/control_keys_manager.h:130` | builder: parameter of Get_Key |
-| 2 | `set` | `app/client/control_keys_manager.h:130` | builder: parameter of Get_Key |
-| 2 | `Set_Default_PSW` | `app/client/control_keys_manager.h:136` | describes what it does |
-| 2 | `Set_Default_SIM` | `app/client/control_keys_manager.h:137` | describes what it does |
-| 2 | `sclient` | `app/client/control_keys_manager.h:140` | builder: parameter of x71A3F0 |
-| 2 | `Load_Keys` | `app/client/control_keys_manager.h:142` | builder: describes what it does |
-| 2 | `keys` | `app/client/control_keys_manager.h:142` | builder: parameter of Load_Keys |
-| 2 | `section` | `app/client/control_keys_manager.h:142` | builder: parameter of Load_Keys |
-| 2 | `keys` | `app/client/control_keys_manager.h:143` | builder: parameter of Save_Keys_To_Ini |
-| 2 | `section` | `app/client/control_keys_manager.h:143` | builder: parameter of Save_Keys_To_Ini |
-| 2 | `Find_Mappings` | `app/client/control_keys_manager.h:144` | builder: describes what it does |
-| 2 | `vector` | `app/client/control_keys_manager.h:144` | builder: parameter of Find_Mappings |
-| 2 | `Reset_Keys` | `app/client/control_keys_manager.h:146` | builder: describes what it does |
-| 2 | `keys` | `app/client/control_keys_manager.h:146` | builder: parameter of Reset_Keys |
-| 2 | `to` | `app/client/control_keys_manager.h:147` | builder: parameter of Copy_Keys |
-| 2 | `from` | `app/client/control_keys_manager.h:147` | builder: parameter of Copy_Keys |
-| 2 | `UserKeys` | `app/client/control_keys_manager.h:157` | builder |
-| 2 | `RestoreKeys` | `app/client/control_keys_manager.h:158` | builder |
+| 2 | `Key` | `app/client/control_keys_manager.h:38` | the key's code |
+| 2 | `Modifiers` | `app/client/control_keys_manager.h:39` | the modifier bits |
+| 2 | `Key` | `app/client/control_keys_manager.h:50` | the key's code |
+| 2 | `Modifiers` | `app/client/control_keys_manager.h:51` | the modifier bits |
+| 2 | `Id` | `app/client/control_keys_manager.h:57` | what it holds |
+| 2 | `ControlKeysRegistry` | `app/client/control_keys_manager.h:62` | builder: the managers of every client and the registered key ids (below) |
+| 2 | `Name` | `app/client/control_keys_manager.h:98` | builder: the INI section name used as the key |
+| 2 | `Text` | `app/client/control_keys_manager.h:99` | builder; was Unknown10: the Text value displayed by the key list |
+| 2 | `HardCodedKey` | `app/client/control_keys_manager.h:100` | builder; was Unknown20: the KEY value that prevents remapping |
+| 2 | `name` | `app/client/control_keys_manager.h:102` | builder: parameter of KeyDefinitionClass |
+| 2 | `text` | `app/client/control_keys_manager.h:102` | builder: parameter of KeyDefinitionClass |
+| 2 | `key` | `app/client/control_keys_manager.h:102` | builder: parameter of KeyDefinitionClass |
+| 2 | `context` | `app/client/control_keys_manager.h:102` | builder: parameter of KeyDefinitionClass |
+| 2 | `index` | `app/client/control_keys_manager.h:102` | builder: parameter of KeyDefinitionClass |
+| 2 | `Index` | `app/client/control_keys_manager.h:112` | builder: def->Get_Index() selects the mapping in each set |
+| 2 | `entry` | `app/client/control_keys_manager.h:117` | builder: parameter of Set_Key |
+| 2 | `set` | `app/client/control_keys_manager.h:117` | builder: parameter of Set_Key |
+| 2 | `key` | `app/client/control_keys_manager.h:117` | builder: parameter of Set_Key |
+| 2 | `force` | `app/client/control_keys_manager.h:117` | builder: parameter of Set_Key |
+| 2 | `entry` | `app/client/control_keys_manager.h:118` | builder: parameter of Get_Key |
+| 2 | `set` | `app/client/control_keys_manager.h:118` | builder: parameter of Get_Key |
+| 2 | `Get_Control_Keys_Signal_Map` | `app/client/control_keys_manager.h:122` | builder: order-fit, provisional, was Get_Signal_Map. Carries KeysSavedEvent to the interface. |
+| 2 | `Set_Default_PSW` | `app/client/control_keys_manager.h:124` | describes what it does |
+| 2 | `Set_Default_SIM` | `app/client/control_keys_manager.h:125` | describes what it does |
+| 2 | `sclient` | `app/client/control_keys_manager.h:128` | builder: parameter of x71A3F0 |
+| 2 | `Load_Keys` | `app/client/control_keys_manager.h:130` | builder: describes what it does |
+| 2 | `keys` | `app/client/control_keys_manager.h:130` | builder: parameter of Load_Keys |
+| 2 | `section` | `app/client/control_keys_manager.h:130` | builder: parameter of Load_Keys |
+| 2 | `keys` | `app/client/control_keys_manager.h:131` | builder: parameter of Save_Keys_To_Ini |
+| 2 | `section` | `app/client/control_keys_manager.h:131` | builder: parameter of Save_Keys_To_Ini |
+| 2 | `Find_Mappings` | `app/client/control_keys_manager.h:132` | builder: describes what it does |
+| 2 | `vector` | `app/client/control_keys_manager.h:132` | builder: parameter of Find_Mappings |
+| 2 | `Reset_Keys` | `app/client/control_keys_manager.h:134` | builder: describes what it does |
+| 2 | `keys` | `app/client/control_keys_manager.h:134` | builder: parameter of Reset_Keys |
+| 2 | `to` | `app/client/control_keys_manager.h:135` | builder: parameter of Copy_Keys |
+| 2 | `from` | `app/client/control_keys_manager.h:135` | builder: parameter of Copy_Keys |
+| 2 | `_DefaultUSR` | `app/client/control_keys_manager.h:141` | builder: order-fit, provisional, was DefaultUserKeys. The user set beside _DefaultPSW and _DefaultSIM. |
+| 2 | `UserKeys` | `app/client/control_keys_manager.h:145` | builder |
+| 2 | `RestoreKeys` | `app/client/control_keys_manager.h:146` | builder |
+| 2 | `ControlKeyDefClass` | `app/client/control_keys_manager.h:153` | builder: holds a definition pointer for the mapping accessors |
+| 2 | `Get_Index` | `app/client/control_keys_manager.h:160` | builder: returns the definition index |
 | 2 | `set` | `app/client/control_keys_manager.h:167` | builder: parameter of Get_Key_Text |
 | 2 | `out` | `app/client/control_keys_manager.h:167` | builder: parameter of Get_Key_Text |
 | 2 | `Keys` | `app/client/control_keys_manager.h:170` | builder |
@@ -17305,6 +17317,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/control_keys_manager.h:180` | builder: parameter of Get_Key_Id |
 | 2 | `Register_Key` | `app/client/control_keys_manager.h:181` | builder: describes what it does |
 | 2 | `module_name` | `app/client/control_keys_manager.h:181` | builder: parameter of Register_Key |
+| 2 | `_RegisteredKeyNameMap` | `app/client/control_keys_manager.h:184` | builder: order-fit, provisional, was _KeyIds. Register_Key maps a key name to its module and ID. |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:78` | the class id the handlers test |
 | 2 | `instance` | `app/client/cpacket.cpp:130` | builder: parameter of LogoffConfirmationPacketClass::Process_Packet |
 | 2 | `sclient` | `app/client/cpacket.cpp:133` | builder: client cast |
@@ -32583,29 +32596,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Remove` | `app/client/control_key_list.h:34` | agree qwen+sonnet: describes what it does |
 | 3 | `Activate` | `app/client/control_key_list.h:35` | agree qwen+sonnet; was Unknown_721F40: what intrface.cpp passes |
 | 3 | `Deactivate` | `app/client/control_key_list.h:36` | agree qwen+sonnet; was Unknown_721F80: what intrface.cpp passes |
-| 3 | `ControlKeysRegistry::_KeyIds` | `app/client/control_keys_manager.cpp:23` | agree qwen+sonnet |
 | 3 | `ControlKeysRegistry::Get_Key_Id` | `app/client/control_keys_manager.cpp:116` | agree qwen+sonnet |
 | 3 | `ControlKeysRegistry::Get_Key_Id` | `app/client/control_keys_manager.cpp:122` | agree qwen+sonnet |
-| 3 | `Get_Text` | `app/client/control_keys_manager.h:47` | agree qwen+sonnet; was Get_Unknown10: neutral (D10) |
-| 3 | `Get_Name` | `app/client/control_keys_manager.h:48` | agree qwen+sonnet: returns the definition's first string |
-| 3 | `Get_Context` | `app/client/control_keys_manager.h:50` | agree qwen+sonnet; was Get_Unknown30: neutral (D10) |
-| 3 | `Set_Key` | `app/client/control_keys_manager.h:129` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Key` | `app/client/control_keys_manager.h:130` | agree qwen+sonnet: describes what it does |
-| 3 | `Add_Keys_To_List` | `app/client/control_keys_manager.h:131` | agree qwen+sonnet; was Add_Keys: describes what it does |
-| 3 | `Remove_Keys_From_List` | `app/client/control_keys_manager.h:132` | agree qwen+sonnet; was Remove_Keys: describes what it does |
-| 3 | `Get_Signal_Map` | `app/client/control_keys_manager.h:134` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Key_Name` | `app/client/control_keys_manager.h:138` | agree qwen+sonnet: describes what it does |
-| 3 | `Load_Key_Definitions` | `app/client/control_keys_manager.h:141` | agree qwen+sonnet; was Load_Definitions: describes what it does |
-| 3 | `Save_Keys_To_Ini` | `app/client/control_keys_manager.h:143` | agree qwen+sonnet; was Save_Keys: describes what it does |
-| 3 | `context` | `app/client/control_keys_manager.h:144` | agree: parameter of Find_Mappings |
-| 3 | `Copy_Keys` | `app/client/control_keys_manager.h:147` | agree qwen+sonnet: describes what it does |
-| 3 | `Client` | `app/client/control_keys_manager.h:149` | agree qwen+sonnet: what it holds |
-| 3 | `DefaultUserKeys` | `app/client/control_keys_manager.h:153` | agree qwen+sonnet; was _DefaultUser: what it holds |
-| 3 | `PlayerIdString` | `app/client/control_keys_manager.h:159` | agree qwen+sonnet; was PlayerID: what it holds |
+| 3 | `Set_Key` | `app/client/control_keys_manager.h:117` | agree qwen+sonnet: describes what it does |
+| 3 | `Get_Key` | `app/client/control_keys_manager.h:118` | agree qwen+sonnet: describes what it does |
+| 3 | `Add_Keys_To_List` | `app/client/control_keys_manager.h:119` | agree qwen+sonnet; was Add_Keys: describes what it does |
+| 3 | `Remove_Keys_From_List` | `app/client/control_keys_manager.h:120` | agree qwen+sonnet; was Remove_Keys: describes what it does |
+| 3 | `Get_Key_Name` | `app/client/control_keys_manager.h:126` | agree qwen+sonnet: describes what it does |
+| 3 | `Load_Key_Definitions` | `app/client/control_keys_manager.h:129` | agree qwen+sonnet; was Load_Definitions: describes what it does |
+| 3 | `Save_Keys_To_Ini` | `app/client/control_keys_manager.h:131` | agree qwen+sonnet; was Save_Keys: describes what it does |
+| 3 | `context` | `app/client/control_keys_manager.h:132` | agree: parameter of Find_Mappings |
+| 3 | `Copy_Keys` | `app/client/control_keys_manager.h:135` | agree qwen+sonnet: describes what it does |
+| 3 | `Client` | `app/client/control_keys_manager.h:137` | agree qwen+sonnet: what it holds |
+| 3 | `PlayerIdString` | `app/client/control_keys_manager.h:147` | agree qwen+sonnet; was PlayerID: what it holds |
+| 3 | `Get_Text` | `app/client/control_keys_manager.h:156` | agree qwen+sonnet; was Get_Unknown10: neutral (D10) |
+| 3 | `Get_Name` | `app/client/control_keys_manager.h:157` | agree qwen+sonnet: returns the definition's first string |
+| 3 | `Get_Context` | `app/client/control_keys_manager.h:159` | agree qwen+sonnet; was Get_Unknown30: neutral (D10) |
 | 3 | `Get_Key_Text` | `app/client/control_keys_manager.h:167` | agree qwen+sonnet; was Get_Key_String: describes what it does |
 | 3 | `Get_Key_Id` | `app/client/control_keys_manager.h:179` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Key_Id` | `app/client/control_keys_manager.h:180` | agree qwen+sonnet: describes what it does |
-| 3 | `_KeyIds` | `app/client/control_keys_manager.h:184` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Client` | `app/client/ctrngadg.h:32` | agree qwen+sonnet: neutral (D10), as InterfaceMemberClass's +0x40 |
 | 3 | `LastX` | `app/client/ctrngadg.h:34` | agree qwen+sonnet; was Unknown48 |
 | 3 | `LastY` | `app/client/ctrngadg.h:35` | agree qwen+sonnet; was Unknown4C |
@@ -35272,11 +35281,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `hard_coded` | `app/client/ui_option_control_keys.cpp:523` | agree qwen+sonnet: neutral (D10) |
 | 3 | `OptionControlKeysInterface` | `app/client/ui_option_control_keys.h:24` | agree qwen+sonnet: what it does with them |
 | 3 | `key` | `app/client/ui_option_control_keys.h:30` | agree: parameter of Process_Input |
-| 3 | `context` | `app/client/ui_option_control_keys.h:32` | agree qwen+sonnet: ControlKeyDefStruct's |
+| 3 | `context` | `app/client/ui_option_control_keys.h:32` | agree qwen+sonnet: ControlKeysManager::KeyDefinitionClass's |
 | 3 | `Refresh` | `app/client/ui_option_control_keys.h:33` | agree qwen+sonnet: neutral |
 | 3 | `key` | `app/client/ui_option_control_keys.h:34` | agree qwen+sonnet: Unknown_68's |
 | 3 | `context` | `app/client/ui_option_control_keys.h:35` | agree qwen+sonnet: as Set_Context's |
-| 3 | `Context` | `app/client/ui_option_control_keys.h:40` | agree qwen+sonnet: ControlKeyDefStruct's 'context' |
+| 3 | `Context` | `app/client/ui_option_control_keys.h:40` | agree qwen+sonnet: ControlKeysManager::KeyDefinitionClass's 'context' |
 | 3 | `Mode` | `app/client/ui_option_control_keys.h:52` | agree qwen+sonnet: as OptionCheckInterface's |
 | 3 | `name` | `app/client/ui_option_font.cpp:49` | agree qwen+sonnet: neutral (D10) |
 | 3 | `font` | `app/client/ui_option_font.cpp:50` | agree qwen+sonnet: temporary font name |
@@ -38010,7 +38019,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 449 |
+| assert | 460 |
 | kind not stated (old form) | 211 |
 | rtti | 5 |
 | string | 336 |
@@ -38018,7 +38027,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2941 |
+| thunk confirmed | 2943 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
@@ -38781,7 +38790,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Reset` | `app/shared/stars.h:58` |
 | probable | `Rest` | `app/shared/auxdata/name.h:38` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
-| probable | `Restore_User_Keys` | `app/client/control_keys_manager.h:135` |
+| probable | `Restore_User_Keys` | `app/client/control_keys_manager.h:123` |
 | probable | `Reverse_Tick` | `app/client/extrap.h:98` |
 | probable | `Rotate` | `app/client/galaxy_map_focal_point.h:36` |
 | probable | `SafePtrBase` | `app/shared/safe_ptr.h:15` |
@@ -38789,7 +38798,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `SafePtrBase::~SafePtrBase` | `app/shared/safe_ptr.cpp:20` |
 | probable | `Save_File_Header` | `app/shared/spln_db.h:174` |
 | probable | `Save_Options` | `app/client/option.h:102` |
-| probable | `Save_User_Keys` | `app/client/control_keys_manager.h:133` |
+| probable | `Save_User_Keys` | `app/client/control_keys_manager.h:121` |
 | probable | `Scanner` | `app/client/sclient_views.h:569` |
 | probable | `ScriptedMovieTaskClass::Initialize` | `app/client/tasks/tsk_smovie.cpp:107` |
 | probable | `ScriptedMovieViewClass::Render_Orbitals` | `app/client/scriptedmovie.cpp:622` |
@@ -38969,7 +38978,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Target_Button` | `app/client/ui_playeropt.h:46` |
 | probable | `Update_Verbs` | `app/client/ui_verb.h:37` |
 | probable | `Usage` | `app/client/skill_ability_data_peek.h:36` |
-| probable | `UserKeys` | `app/client/control_keys_manager.h:139` |
+| probable | `UserKeys` | `app/client/control_keys_manager.h:127` |
 | probable | `Validity` | `app/client/skill_ability_data_peek.h:40` |
 | probable | `ValueAccessor` | `app/shared/auxdata/delta_interpolator.cpp:177` |
 | probable | `ValueAccessor` | `app/shared/auxdata/delta_interpolator.cpp:180` |
@@ -39162,8 +39171,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x6BC120` | `app/client/font32bit.h:40` |
 | probable | `x6C` | `app/client/gadget.h:109` |
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
-| probable | `x71A300` | `app/client/control_keys_manager.h:127` |
-| probable | `x71A3F0` | `app/client/control_keys_manager.h:140` |
+| probable | `x71A300` | `app/client/control_keys_manager.h:115` |
+| probable | `x71A3F0` | `app/client/control_keys_manager.h:128` |
 | probable | `x72DDA0` | `app/client/client_lego_impl.h:163` |
 | probable | `x777420` | `app/client/html/htmlview.h:49` |
 | probable | `x7777C0` | `app/client/html/htmlview.h:56` |

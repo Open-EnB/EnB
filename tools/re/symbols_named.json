@@ -1873,13 +1873,13 @@
  },
  {
   "address": "0x71D820",
-  "symbol": "??1?$hash_map@IPAUControlKeyDefStruct@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@PAUControlKeyDefStruct@@@3@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@IPBVKeyDefinitionClass@ControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@4@V?$allocator@PBVKeyDefinitionClass@ControlKeysManager@@@4@@std@@QAE@XZ",
   "evidence": "??A?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@QAEAAVControlKeysManager@@ABI@Z 0x71D4D0 (also 0x71D4D0, 0x7213F0) (control_keys_manager.cpp): unwind funclet 0xAC86DB 'mov ecx, dword ptr [ebp - 0xc8]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71D820 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x71EB40",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@@2@@std@@QAE@XZ",
-  "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@QAE@XZ 0x719B50 (control_keys_manager.cpp): unwind funclet 0xAC84F0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71EB40 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@@std@@@std@@@2@@std@@QAE@XZ",
+  "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@std@@@2@@std@@QAE@XZ 0x719B50 (control_keys_manager.cpp): unwind funclet 0xAC84F0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71EB40 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x71EC90",

@@ -13,14 +13,14 @@
 #include "..\input\inpkeys.h"	// 0x42B7E0, the key's text: it takes the kernel's event (its mangled name)
 #include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
 
-static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
+static std::string _NullString;  // NAME 2 builder: order-fit, provisional, was _Empty. Accessors return this empty string (0xBE7B80) without a definition.
 std::hash_map<unsigned int, ControlKeysManager> ControlKeysRegistry::_Instances;  // 0xBE7BE0: hash_map() 0x71D2F0 and its destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)  // NAME 5 assert
 unsigned int ControlKeysManager::_NumKeyDefs = 0;
 std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::_DefaultPSW;
 std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::_DefaultSIM;
-std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::DefaultUserKeys;
-std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > ControlKeysManager::_KeyDefinitions;
-std::hash_map<std::string, KeyIdStruct> ControlKeysRegistry::_KeyIds;	// NAME 3 agree qwen+sonnet
+std::vector<ControlKeysManager::KeyMappingClass> ControlKeysManager::_DefaultUSR;
+std::hash_map<std::string, std::auto_ptr<ControlKeysManager::KeyDefinitionClass> > ControlKeysManager::_KeyDefinitions;
+std::hash_map<std::string, KeyIdStruct> ControlKeysRegistry::_RegisteredKeyNameMap;	// NAME 2 builder: order-fit, provisional, was _KeyIds. Register_Key maps a key name to its module and ID.
 
 
 
@@ -101,7 +101,7 @@ bool ControlKeysRegistry::Register_Key(const std::string &module_name, const std
 	FAIL_IF(!ControlKeysManager::_Does_Key_Exist(key_name)) return false;
 	FAIL_IF(key_id == -1) return false;
 
-	KeyIdStruct &key_id_ref = _KeyIds[key_name];
+	KeyIdStruct &key_id_ref = _RegisteredKeyNameMap[key_name];  // NAME 5 assert: !key_id_ref.ModuleName.empty()
 
 
 
@@ -126,8 +126,8 @@ int ControlKeysRegistry::Get_Key_Id(ControlKeysManager *manager, const std::stri
 	const std::string &name = manager->Get_Key_Name(k);
 	if (name.empty()) return -1;
 
-	std::hash_map<std::string, KeyIdStruct>::const_iterator it = _KeyIds.find(name);
-	if (it == _KeyIds.end()) return -1;
+	std::hash_map<std::string, KeyIdStruct>::const_iterator it = _RegisteredKeyNameMap.find(name);  // NAME 2 builder: lookup of the registered ID by key name
+	if (it == _RegisteredKeyNameMap.end()) return -1;
 
 	if (it->second.ModuleName != module_name) return -1;
 	return it->second.Id;
@@ -238,10 +238,10 @@ int ControlKeysManager::Add_Keys_To_List(ControlKeyListClass *keylist, const std
 {
 	FAIL_IF(!keylist) return -1;
 
-	std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> >::const_iterator def_it = _KeyDefinitions.find(name);
+	std::hash_map<std::string, std::auto_ptr<ControlKeysManager::KeyDefinitionClass> >::const_iterator def_it = _KeyDefinitions.find(name);  // NAME 5 assert: def_it == _KeyDefinitions.end()
 	FAIL_IF(def_it == _KeyDefinitions.end()) return -1;
 
-	ControlKeyDefStruct *def = def_it->second.get();
+	ControlKeysManager::KeyDefinitionClass *def = def_it->second.get();  // NAME 5 assert: !def
 	FAIL_IF(!def) return -1;
 
 	FAIL_IF(def->Get_Index() >= UserKeys.size()) return -1;
@@ -265,10 +265,10 @@ int ControlKeysManager::Remove_Keys_From_List(ControlKeyListClass *keylist, cons
 {
 	FAIL_IF(!keylist) return -1;
 
-	std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> >::const_iterator def_it = _KeyDefinitions.find(name);
+	std::hash_map<std::string, std::auto_ptr<ControlKeysManager::KeyDefinitionClass> >::const_iterator def_it = _KeyDefinitions.find(name);  // NAME 5 assert: def_it == _KeyDefinitions.end()
 	FAIL_IF(def_it == _KeyDefinitions.end()) return -1;
 
-	ControlKeyDefStruct *def = def_it->second.get();
+	ControlKeysManager::KeyDefinitionClass *def = def_it->second.get();  // NAME 5 assert: !def
 	FAIL_IF(!def) return -1;
 
 
@@ -293,7 +293,7 @@ void ControlKeysManager::Save_User_Keys()
 {
 	Save_Keys_To_Ini(&UserKeys, PlayerIdString);
 	Build_User_Keys_Map();
-	Get_Signal_Map().emit(this, KeysSavedEvent());
+	Get_Control_Keys_Signal_Map().emit(this, KeysSavedEvent());
 	Copy_Keys(&RestoreKeys, UserKeys);
 }
 
@@ -330,9 +330,9 @@ void ControlKeysManager::Set_Default_SIM()
 
 const std::string &ControlKeysManager::Get_Key_Name(const ControlKeyValueStruct &key)
 {
-	std::hash_map<unsigned int, ControlKeyDefStruct *>::iterator it = UserKeysMap.find(key);
-	if (it == UserKeysMap.end()) return _Empty;
-	FAIL_IF(!it->second) return _Empty;
+	std::hash_map<unsigned int, const ControlKeysManager::KeyDefinitionClass *>::iterator it = UserKeysMap.find(key);  // NAME 5 assert: !it->second
+	if (it == UserKeysMap.end()) return _NullString;
+	FAIL_IF(!it->second) return _NullString;
 	return it->second->Name;
 }
 
@@ -359,7 +359,7 @@ void ControlKeysManager::Build_User_Keys_Map()
 	}
 }
 
-SignalMap &ControlKeysManager::Get_Signal_Map()
+SignalMap &ControlKeysManager::Get_Control_Keys_Signal_Map()
 {
 	static SignalMap signal_map; return signal_map;
 }
@@ -430,7 +430,7 @@ void ControlKeysManager::Load_Key_Definitions()
 
 		char key_str[256];
 		ini.Get_String(section_name, "KEY", "", key_str, sizeof(key_str));
-		std::auto_ptr<ControlKeyDefStruct> def_ptr(new ControlKeyDefStruct(section_name, text_str, key_str, context, _NumKeyDefs));
+		std::auto_ptr<ControlKeysManager::KeyDefinitionClass> def_ptr(new ControlKeysManager::KeyDefinitionClass(section_name, text_str, key_str, context, _NumKeyDefs));  // NAME 2 builder: owns the parsed definition until insertion
 		_KeyDefinitions[def_ptr->Name] = def_ptr;
 		ControlKeysManager::KeyMappingClass &psw = _DefaultPSW[_NumKeyDefs]; ControlKeysManager::KeyMappingClass &sim = _DefaultSIM[_NumKeyDefs];	// NAME 2 builder [psw, sim]
 		sim.DefPtr = &*def_ptr; psw.DefPtr = &*def_ptr;
@@ -445,7 +445,7 @@ void ControlKeysManager::Load_Key_Definitions()
 
 	_DefaultPSW.resize(_NumKeyDefs);
 	_DefaultSIM.resize(_NumKeyDefs);
-	Load_Keys(&DefaultUserKeys, NULL);
+	Load_Keys(&_DefaultUSR, NULL);
 }
 
 
@@ -474,10 +474,10 @@ void ControlKeysManager::Load_Keys(std::vector<ControlKeysManager::KeyMappingCla
 	}
 
 	if (!ini.Is_Present(section)) {
-		if (keys == &DefaultUserKeys) {
+		if (keys == &_DefaultUSR) {
 			Copy_Keys(keys, _DefaultPSW);
 		} else {
-			Copy_Keys(keys, DefaultUserKeys);
+			Copy_Keys(keys, _DefaultUSR);
 		}
 		return;
 	}
@@ -505,10 +505,10 @@ void ControlKeysManager::Load_Keys(std::vector<ControlKeysManager::KeyMappingCla
 		key_ptr++;
 		FAIL_IF(!*key_ptr) continue;
 
-		std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> >::const_iterator it = _KeyDefinitions.find(key_ptr);
+		std::hash_map<std::string, std::auto_ptr<ControlKeysManager::KeyDefinitionClass> >::const_iterator it = _KeyDefinitions.find(key_ptr);  // NAME 2 builder: definition lookup by INI key
 		if (it == _KeyDefinitions.end()) continue;
 
-		ControlKeyDefStruct *def = it->second.get();
+		ControlKeysManager::KeyDefinitionClass *def = it->second.get();  // NAME 5 assert: !def
 
 		FAIL_IF(!def) continue;
 
@@ -580,7 +580,7 @@ void ControlKeysManager::Reset_Keys(std::vector<ControlKeysManager::KeyMappingCl
 
 
 
-		for (std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> >::iterator it = _KeyDefinitions.begin(); it != _KeyDefinitions.end(); ++it) { ControlKeyDefStruct *def_ptr = it->second.get();
+		for (std::hash_map<std::string, std::auto_ptr<ControlKeysManager::KeyDefinitionClass> >::iterator it = _KeyDefinitions.begin(); it != _KeyDefinitions.end(); ++it) { ControlKeysManager::KeyDefinitionClass *def_ptr = it->second.get();  // NAME 2 builder [it 2, def_ptr 5 assert]: !def_ptr
 			FAIL_IF(!def_ptr) continue;
 			FAIL_IF(def_ptr->Get_Index() >= _NumKeyDefs) continue;
 			(*keys)[def_ptr->Get_Index()].DefPtr = def_ptr;
@@ -648,20 +648,20 @@ std::string &ControlKeysManager::KeyMappingClass::Get_Key_Text(int set, std::str
 
 const std::string &ControlKeyDefClass::Get_Text() const
 {
-	FAIL_IF(!DefPtr) return _Empty;
-	return DefPtr->Unknown10;
+	FAIL_IF(!DefPtr) return _NullString;
+	return DefPtr->Text;
 }
 
 const std::string &ControlKeyDefClass::Get_Name() const
 {
-	FAIL_IF(!DefPtr) return _Empty;
+	FAIL_IF(!DefPtr) return _NullString;
 	return DefPtr->Name;
 }
 
 const std::string &ControlKeyDefClass::Get_Unknown20() const
 {
-	FAIL_IF(!DefPtr) return _Empty;
-	return DefPtr->Unknown20;
+	FAIL_IF(!DefPtr) return _NullString;
+	return DefPtr->HardCodedKey;
 }
 
 
@@ -690,7 +690,7 @@ int ControlKeyDefClass::Get_Index() const
 **
 **	keymap.ini (Load_Keys 0x71BD90, Save_Keys_To_Ini 0x71C170): one section per player id ("1_Name" /
 **	"2_Name" entries, 0x42A1A0 / 0x42A410 read and write a key), [Default] User names the section
-**	Load_Key_Definitions loads into DefaultUserKeys (0xBE7BF8). control_keys.ini (Load_Key_Definitions
+**	Load_Key_Definitions loads into _DefaultUSR (0xBE7BF8). control_keys.ini (Load_Key_Definitions
 **	0x71B1F0): one section per key definition (Text, Context, KEY, PSW_1/2, SIM_1/2; a name starting
 **	with '-' is skipped). Save 0x71AD20 emits KeysSavedEvent on the SignalMap 0x71B0F0 returns.
 **	The key events are kernel.h's KernelEventClass (16 bytes: the float +4 / +8 members are the frame
