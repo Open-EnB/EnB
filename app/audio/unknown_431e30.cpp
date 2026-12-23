@@ -2,9 +2,9 @@
 #include <stdio.h>
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwaudio\WWAudio.h"
+#include "..\client\option.h"
 #include "unknown_431e30.h"
 #include "..\..\wwaudio\AudibleSound.h"
-#include "..\client\option.h"
 #include "..\..\wwlib\argv.h"
 
 AmbientSoundClass *AmbientSoundClass::_Instance = NULL;
@@ -186,6 +186,6 @@ provisional. Update compares WWAudio's +0x14 with the option (read here as Get_S
 after m_MusicVolume).
 Compiled with /YX (libdefs.APP_YX_EXTRA, IM1 2026-12-11): the client has __stl_next_prime 0x4334D0 behind the
 instances' find_or_insert and ~ArgvClass 0x433CE0 last, the lag of a PCH-creating unit's header inlines; argv.h last
-and this unit's header after WWAudio.h (fitted: after AudibleSound.h puts __stl_next_prime nine functions late) give
-that, __stl_next_prime one function early (before find_or_insert 0x433410).
+and option.h (vector3.h first) ahead of this unit's header give that; AudibleSound.h ahead of this unit's header puts
+__stl_next_prime nine functions late (emitorder.py: 0 of 35 bodies elsewhere).
 */

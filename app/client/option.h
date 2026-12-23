@@ -22,9 +22,9 @@
 #ifndef __OPTION_H  // NAME 2 d24 [option.h]: header name assumed from the client's option.cpp
 #define __OPTION_H
 
+#include "vector3.h"	// ahead of the STL headers: unknown_431e30.cpp's .pch has 15,315 or more bytes of IL ahead of std::__stl_next_prime 0x4334D0 (emitorder.py)
 #include <string>
 #include <hash_map.h>
-#include "vector3.h"
 
 class SpaceClientClass;
 
