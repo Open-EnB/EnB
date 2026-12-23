@@ -697,7 +697,7 @@ void RegistrationInterface::Unknown_5F2280()
 		if (button != 0) {
 			if (button == 1) {
 				UnknownBC->Get_Unknown34()->Deactivate();
-				Unknown_7CA2D0()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
+				Settings_Accessor()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown11A = false;
 				UnknownC0->Quit();
 			} else {
@@ -1031,7 +1031,7 @@ void RegistrationInterface::Unknown_5F3600()
 			Unknown1BC = NULL;
 			break;
 		case 0x15:
-			Unknown_7CA2D0()->Unknown_7CB240(4);
+			Settings_Accessor()->Unknown_7CB240(4);
 			UnknownC0->Mouse->Unknown_515400();
 			break;
 	}
@@ -2521,7 +2521,7 @@ void RegistrationInterface::Unknown_5FB030()
 	bool windowed;
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
 	RenderObjClass *label = DialogRenderObj->Get_Sub_Object_By_Name("LABEL_TEXT");
-	Unknown_7CA2D0()->Open_Browser(4, label, NULL);
+	Settings_Accessor()->Open_Browser(4, label, NULL);
 	UnknownC0->Mouse->Unknown_5153B0();
 	label->Release_Ref();
 }

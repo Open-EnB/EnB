@@ -138,13 +138,13 @@ std::string LineDisplayInfo::Pick_Font()
 	return std::string("");
 }
 
-LineDisplayStringStruct::LineDisplayStringStruct(const char *name) : Name(name)
+LineDisplayFont::LineDisplayFont(const char *name) : Name(name)  // NAME 2 builder [name 2]
 {
 	Text = Create_NEW(new LineDisplayTextClass(Name.c_str(), 0, 0));
 }
 
 
-void LineDisplayStringStruct::Show(int on)
+void LineDisplayFont::Show(int on)  // NAME 2 builder [on 2]
 {
 	Text->Set_Sort_Level(on);
 }
@@ -178,7 +178,7 @@ LineDisplayInterface::~LineDisplayInterface()
 {
 	Unknown_BE67BC->Unload("fc_line_display.ini");
 	Clear();
-	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
+	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {  // NAME 2 builder
 		delete *line;
 	}
 	Queue.clear();
@@ -191,7 +191,7 @@ LineDisplayInterface::~LineDisplayInterface()
 		delete (*e).second;
 	}
 	EphemeralMap.clear();
-	std::hash_map<std::string, LineDisplayStringStruct *>::iterator s;
+	std::hash_map<std::string, LineDisplayFont *>::iterator s;  // NAME 2 builder [s 2]
 	for (s = Strings.begin(); s != Strings.end(); ++s) {
 		delete (*s).second;
 	}
@@ -225,7 +225,7 @@ void LineDisplayInterface::One_Time()
 			}
 			StringClass name;
 			strings.Get_String(name, section, "StringID", " ");
-			LineDisplayStringStruct *string = new LineDisplayStringStruct(name);
+			LineDisplayFont *string = new LineDisplayFont(name);  // NAME 2 builder [string 2]
 			string->Show(true);
 			Strings[string->Get_Name()] = string;
 		}
@@ -485,14 +485,14 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 		if (!count) {
 			return;
 		}
-		std::vector<LineDisplayLineStruct *>::iterator pos = Queue.begin();
+		std::vector<LineDisplayInterface::LineStruct *>::iterator pos = Queue.begin();  // NAME 2 builder
 		while (pos != Queue.end() && (*pos)->Priority <= priority) {
 			pos++;
 		}
 		for (int index = count - 1; index >= 0; index--) {
 			const char *line_text = wrap->Get(index);
 			if (line_text) {
-				LineDisplayLineStruct *line = new LineDisplayLineStruct;
+				LineDisplayInterface::LineStruct *line = new LineDisplayInterface::LineStruct;  // NAME 2 builder
 				line->Font = font;
 				line->Text = Format_Line(line_text, count, index);
 				line->DisplayTimeMS = display_time;
@@ -531,7 +531,7 @@ void LineDisplayInterface::Show_Ephemeral(const char *type)
 
 void LineDisplayInterface::Flush_Lines()
 {
-	for (std::vector<LineDisplayLineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {
+	for (std::vector<LineDisplayInterface::LineStruct *>::iterator line = Queue.begin(); line != Queue.end(); ++line) {  // NAME 2 builder
 		History.push_back(*line);
 	}
 	Queue.clear();
@@ -607,9 +607,9 @@ void LineDisplayInterface::Change_View(UIViewClass *view, bool arg)
 			view = 0;
 		}
 	}
-	std::hash_map<std::string, LineDisplayStringStruct *>::iterator s;
+	std::hash_map<std::string, LineDisplayFont *>::iterator s;  // NAME 2 builder [s 2]
 	for (s = Strings.begin(); s != Strings.end(); ++s) {
-		LineDisplayStringStruct *string = (*s).second;
+		LineDisplayFont *string = (*s).second;  // NAME 2 builder [string 2]
 		string->Get_Text()->Set_Position(offset);
 	}
 	InterfaceMemberClass::Change_View(view, arg);
@@ -621,9 +621,9 @@ void LineDisplayInterface::Clear()
 {
 	Style = "";
 	IsPersistent = false;
-	std::hash_map<std::string, LineDisplayStringStruct *>::iterator s;
+	std::hash_map<std::string, LineDisplayFont *>::iterator s;  // NAME 2 builder [s 2]
 	for (s = Strings.begin(); s != Strings.end(); ++s) {
-		LineDisplayStringStruct *string = (*s).second;
+		LineDisplayFont *string = (*s).second;  // NAME 2 builder [string 2]
 		if (string->Get_Text()->Peek_Scene()) {
 			string->Get_Text()->Remove();
 		}
@@ -767,7 +767,7 @@ LineDisplayInfo *LineDisplayInterface::Find_Ephemeral(const char *type)  // NAME
 
 RefCountPtr<LineDisplayTextClass> LineDisplayInterface::Find_Text(const char *name)
 {
-	std::hash_map<std::string, LineDisplayStringStruct *>::const_iterator i = Strings.find(std::string(name));
+	std::hash_map<std::string, LineDisplayFont *>::const_iterator i = Strings.find(std::string(name));  // NAME 2 builder [i 1]
 	if (i == Strings.end()) {
 		return 0;
 	}
@@ -796,7 +796,7 @@ RefCountPtr<LineDisplayTextClass> LineDisplayInterface::Find_Text(const char *na
 **	free, D302); Unknown_Strip_Tags is ui_missn.cpp's 0x5C69D0.
 **
 **	Layout (the constructor's stores, in initialiser-list order before the vtables): +0x84 Current, +0x88
-**	and +0x98 two std::vector<LineDisplayLineStruct *>, +0xA8 -1, +0xAC false, +0xAD true, +0xB8 false
+**	and +0x98 two std::vector<LineDisplayInterface::LineStruct *>, +0xA8 -1, +0xAC false, +0xAD true, +0xB8 false
 **	(+0xB0 / +0xB4 are not set), +0xBC and +0xD4 the two hash_maps (their constructors inlined: next_prime(100),
 **	reserve, insert), +0xEC a std::string from "" and +0xFC true; 0x100 bytes. The base's three tables
 **	(+0x00, +0x04, +0x38 RefCountClass) give the derived destructor two adjustor thunks.

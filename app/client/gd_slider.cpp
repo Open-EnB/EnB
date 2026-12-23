@@ -274,7 +274,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 	UnknownF0 = (-480.0f * y) + 240.0f;
 	unsigned int now = Get_Milliseconds();
 	LastMoveTicks = now;
-	if (Unknown_BE5EB0.Key != 0x101 && Unknown_BE5EB0.Key != 0x102) {
+	if (LastProcessedEvent.Key != 0x101 && LastProcessedEvent.Key != 0x102) {
 		if (!Unknown108) {
 			return(false);
 		}
@@ -620,7 +620,7 @@ void GadgetSlider::Set_Value(float val, bool arg2)
 		if (UnknownD8 != index) {
 			UnknownD8 = index;
 			SoundLibrary::Play_2D_Sound("slider_bar_1.wav", 2);
-			Get_Signal_Map().emit(this, GadgetSliderEvent(UnknownD8));
+			Get_Gadget_Signals().emit(this, GadgetSliderEvent(UnknownD8));
 		}
 		Value = val;
 		Position_Thumb();

@@ -45,7 +45,7 @@ static int Unknown_B8C9E0 = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 
 
 
 #include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's gadget.obj has no _PermStringInit initialiser (auxdata.h's permstr.h); PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
-KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 1: neutral (D10)
+KernelEventClass LastProcessedEvent;										// 0xBE5EB0 (0x65F780: the last event; gd_slider.cpp reads it)  // NAME 2 builder; was Unknown_BE5EB0: order-fit, 25 names tried
 
 // ro_funcs.cpp's (cdecl)
 #include "..\shared\ro_funcs.h"
@@ -65,10 +65,10 @@ KernelEventClass Unknown_BE5EB0;										// 0xBE5EB0 (0x65F780: the last event;
 
 
 
-SignalMap &GadgetClass::Get_Signal_Map()
+SignalMap &GadgetClass::Get_Gadget_Signals()
 {
-	static SignalMap _map;
-	return(_map);
+	static SignalMap _signals;	// NAME 2 builder; was _map: order-fit, 7 names tried
+	return(_signals);
 }
 
 // 0x65ED50
@@ -160,7 +160,7 @@ GadgetClass::~GadgetClass()
 void GadgetClass::Destroy(GadgetClass *del_me)
 {
 	FAIL_IF(!del_me) return;
-	Get_Signal_Map().emit(del_me, DestroyGadgetEvent());
+	Get_Gadget_Signals().emit(del_me, DestroyGadgetEvent());
 	del_me->Enable(false);
 	del_me->Destroyed = true;
 	del_me->On_Destroy();
@@ -456,7 +456,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 		Unknown_42ECF0(&event.Unknown04, &event.Unknown08);
 		event.Unknown0C = 0;
 	}
-	Unknown_BE5EB0 = event;
+	LastProcessedEvent = event;
 	float x = (event.Unknown04 < 0.0f) ? 0.0f : ((event.Unknown04 > 1.0f) ? 1.0f : event.Unknown04);
 	float y = (event.Unknown08 < 0.0f) ? 0.0f : ((event.Unknown08 > 1.0f) ? 1.0f : event.Unknown08);
 
@@ -468,15 +468,15 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 		if (event.Key == 2 && (event.Flags & 0x1000)) { mask |= RIGHTRELEASE; }
 		if (event.Key == 0x101 || event.Key == 0x102) { mask |= WHEEL; }
 		if (mask == 0) { mask = KEYBOARD; }
-		if (event.Is_Shift()) {
+		if (event.Is_Shift())
 			mask |= SHIFTHELD;
-		}
-		if (event.Is_Ctrl()) {
+
+		if (event.Is_Ctrl())
 			mask |= CTRLHELD;
-		}
-		if ((bool)event.Alt) {
+
+		if ((bool)event.Alt)
 			mask |= ALTHELD;
-		}
+
 	}
 	if (event.Key == 0 || event.Key == 1 || event.Key == 2 || event.Key == 0x10 || event.Key == 0x11 || event.Key == 0x12) {
 		if (Unknown_42EC60(1, 0)) { mask |= LEFTHELD; } else { mask |= LEFTUP; }
@@ -512,8 +512,8 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 		}
 	}
 
-	static std::vector<GadgetClass *> _under;
-	_under.clear();
+	static std::vector<GadgetClass *> _gadgets_under_pointer;	// NAME 2 builder; was _under: order-fit, 12 names tried; swapped into the manager's GadgetsUnderPointer
+	_gadgets_under_pointer.clear();
 	GadgetClass *last_over = Unknown_BE5F30;
 	Unknown_BE5F30 = NULL;
 	GadgetListIteratorClass it(manager);
@@ -527,7 +527,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 			continue;
 		}
 		if (gadget->Is_Over(x, y)) {
-			_under.push_back(gadget);
+			_gadgets_under_pointer.push_back(gadget);
 			gadget->Unknown2C_02 = true;
 			if (!over) {
 				over = true;
@@ -563,9 +563,9 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 			}
 		}
 	}
-	manager->GadgetsUnderPointer.swap(_under);
+	manager->GadgetsUnderPointer.swap(_gadgets_under_pointer);
 	if (handled && (mask & (LEFTPRESS | RIGHTPRESS | KEYBOARD | WHEEL)) && manager->Has_Gadgets(handled->Unknown08)) {
-		Get_Signal_Map().emit((void *)handled->Unknown08, GadgetGroupToFrontEvent(handled->Unknown08));
+		Get_Gadget_Signals().emit((void *)handled->Unknown08, GadgetGroupToFrontEvent(handled->Unknown08));
 	}
 	return(event);
 }
@@ -890,7 +890,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 					Flash->Indicator = NULL;
 				}
 			}
-			Get_Signal_Map().emit((GadgetClass *)NULL, FlashingGadgetEvent(this));
+			Get_Gadget_Signals().emit((GadgetClass *)NULL, FlashingGadgetEvent(this));
 			Update_Flash();
 		}
 	}
@@ -902,7 +902,7 @@ void GadgetClass::Stop_Flashing()
 		Flash->Clone->Remove();
 		delete Flash;
 		Flash = NULL;
-		Get_Signal_Map().emit((GadgetClass *)NULL, FlashingGadgetEvent(this));
+		Get_Gadget_Signals().emit((GadgetClass *)NULL, FlashingGadgetEvent(this));
 	}
 }
 
@@ -1121,3 +1121,4 @@ void Gadget2DClass::Get_Bounding_Box(AABoxClass &box) const
 **	Set_Tooltip_Name's buffer is 36 bytes (the client's frame), 31 of them used. The flash's RenderObjClass slots, as
 **	the client calls them: +0x9C Set_Animation, +0xA4 Peek_Animation, +0xF0 Get_Bounding_Sphere, +0x184 Set_Hidden.
 */
+static int Unknown_BE5F3C[2] = {0};  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE5F3C in gadget.obj's .bss slot 0xBE5E90-0xBE5F68 (S 178-180). PLACEMENT: provisional (D137): gadget or an object without .bss of ours before gd_attrb_skills could own it

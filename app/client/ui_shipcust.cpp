@@ -4,7 +4,7 @@
 #include <vector>
 #include <map>
 #include <string>
-#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
+#include "..\packets\pkdecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalPacketClass::DecalStruct>, the gadget map and vector<RegionMaterialDefStruct> (0x628A30, 0x628A70, 0x628EC0)
 #include "ui_shipcust.h"
 #include "sclient.h"
 #include "tasks\tsk_login.h"
@@ -170,7 +170,7 @@ Unknown620D20Class::~Unknown620D20Class()
 // @0x6211D0
 void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager)
 {
-	std::vector<ColorizationRegionStruct> regions;
+	std::vector<RegionMaterialDefStruct> regions;	// NAME 2 builder [regions]
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
 	for (int i = 0; i < 4; i++) {
 		ShipCustSettingsClass &first = Desc.Parts[i].Settings[0];
@@ -187,7 +187,7 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 		} else {
 			half1.Unknown00 = second.Is_Matte ? -2 : -1; half1.Unknown04 = second.Color;
 		}
-		ColorizationRegionStruct region(half0, half1);  // NAME 1: region entry
+		RegionMaterialDefStruct region(half0, half1);  // NAME 1: region entry
 		regions.push_back(region);
 
 
@@ -233,14 +233,14 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 // @0x621390
 void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
-	std::vector<DecalStruct> decals;
+	std::vector<DecalPacketClass::DecalStruct> decals;  // NAME 2 builder
 	G_ASSERT(decalmaterialmanager != NULL);/*@L237*/
 	int index = decal; if (decal > 0) {	// NAME 2 builder [index]: the decal number made zero-based (0 becomes 0x7FFFFFF)
 		index = decal - 1;
 	} else if (decal >= 0) {
 		index = 0x7FFFFFF;
 	}
-	DecalStruct one;
+	DecalPacketClass::DecalStruct one;  // NAME 1 neutral
 	one.Unknown00 = 1;
 	one.Unknown04 = index;
 	one.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);
@@ -603,7 +603,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	Apply_Insignia();
 	Update_Name_Color();
 	TheDX8MeshRenderer.Invalidate();
-	GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));	// The same event type as disconnect below and BridgeInterface::Set_Scene.
+	GadgetClass::Get_Gadget_Signals().Add((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));	// The same event type as disconnect below and BridgeInterface::Set_Scene.
 }
 
 // @0x622B90
@@ -638,7 +638,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 	}
 	DecalLibrary = NULL;
 	CharacterView->Unknown_67A9B0(0);
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));
 
 
 

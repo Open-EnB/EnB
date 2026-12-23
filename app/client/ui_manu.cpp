@@ -1511,7 +1511,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 
 #include "..\common\item_template.h"
 // 0x5B5CD0
-static std::string Get_Manufacture_Target_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
+static std::string Get_Selected_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 2 builder [auxdata 2, client 2]; was Unknown_5B5CD0: order-fit (D319); the name of the item selected for manufacture; about 2,000 function names tried, chosen because it orders ui_refinery's copy too
 {
 	static std::string unknown_item("Unknown Item");
 	FAIL_IF(!auxdata) return(unknown_item);
@@ -1525,7 +1525,7 @@ static std::string Get_Manufacture_Target_Name(AuxDataClass *auxdata, ClientClas
 	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
-	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
+	CItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);  // NAME 2 builder [item_template 2]
 	FAIL_IF(!item_template) return(unknown_item);
 	return(item_template->Get_Name());
 }
@@ -1565,7 +1565,7 @@ void ManufacturingInterface::Unknown_5B5320()
 	if (validity) {
 		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);	// NAME 2 builder [value, reason]
 		if (reason.length() && !Unknown0BB4) {
-			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((AuxDataClass *)TargetAuxData, client);	// NAME 2 builder [client, item]
+			ClientClass *client = Client; std::string item = Get_Selected_Item_Name((AuxDataClass *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 			((ClientClass *)Client)->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 		}

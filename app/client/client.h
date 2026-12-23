@@ -61,12 +61,12 @@ public:
 // circbuff.cpp; the constructor makes one named 'Null Item'): the item templates (ui_manu.cpp's FAIL_IF '!item_template'
 // on 0x8318B0's result); rebuilt in app\common\item_template.cpp (PROVISIONAL file name, D137). inv_data_peek.cpp's Get_Item
 // (0x68AAA0) returns 0x8318B0's answer: the views InvDataPeekItemStruct / InvDataPeekItem (was Unknown688830Item) were this class.
-class ItemTemplateClass	// NAME 3 agree qwen+sonnet; was Unknown831340Class: neutral (D10)
+class CItemTemplateClass  // NAME 5 thunk confirmed: 9 of 18 slots, chance 9.5e-27; was ItemTemplateClass
 {
 public:
-	ItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,
+	CItemTemplateClass(int a, int b, int c, const RefCountPtr<ItemInfoClass> &d, int e, int f, int g, int h, int i, int j, int k, int l,  // NAME 2 builder [a 2, b 2, c 2, d 2, e 2, f 2, g 2, h 2, i 1, j 2, k 2, l 2]
 		const std::string &name, const std::string &m, const std::string &n);	// 0x831340  // NAME 3 agree qwen+sonnet [name, a..n 1 neutral]: the arguments are unknown / 'Null Item'
-	~ItemTemplateClass();								// 0x8316D0 (not virtual: delete calls it directly)
+	~CItemTemplateClass();								// 0x8316D0 (not virtual: delete calls it directly)  // NAME 2 builder
 
 	int Get_Item_Type() { return(ItemType); }			// (cpacket.cpp: ITEM_BASE 37's G_ASSERT 'ItemType == inode->Get()->Get_Item_Type()', l.1234)  // NAME 2 builder: the assert's; was Get_Type (InvDataPeekItem's)
 	const std::string &Get_Name() { return(Name); }		// (ITEM_BASE 37's G_ASSERT 'Name == inode->Get()->Get_Name()', l.1235)  // NAME 3 agree qwen+sonnet: the assert's
@@ -165,7 +165,7 @@ public:
 	HashListClass<ClientObjectClass *> ObjectList;		// +0x1C (the assert's name)
 	HashListClass<EffectClass *> EffectList;		// +0x444  // NAME 3 agree qwen+sonnet: what it holds
 	HashListClass<InfluenceRegionClass *> InfluenceList;	// +0x86C	// NAME 3 agree qwen+sonnet; was Unknown86CList
-	HashListClass<ItemTemplateClass *> ItemTemplateList;	// +0xC94 (the constructor adds the 'Null Item')	// NAME 3 agree qwen+sonnet; was Unknown831340List
+	HashListClass<CItemTemplateClass *> ItemTemplateList;	// +0xC94 (the constructor adds the 'Null Item')	// NAME 3 agree qwen+sonnet; was Unknown831340List
 	unsigned int CurrentTime;								// +0x10BC (unsigned: 0x6A6550 / 0x6A6840 zero-extend it)	// NAME 3 agree qwen+sonnet; was Unknown10BC
 	DurationClass ServerTimeOffset;							// +0x10C0 the server clock's offset (the packets' TimeStamp minus it; 0x728180 takes LagAccumulator / Unknown10CC from it)	// NAME 3 agree qwen+sonnet; was Unknown10C0
 	float LagAccumulator;									// +0x10C8	// NAME 3 agree qwen+sonnet; was Unknown10C8

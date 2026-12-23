@@ -8,7 +8,7 @@
 
 template void ExprMathBuildVisitorClass<int>::Visit_Binary(ExprMathTreeBinary *);  // 0x4CFB00  // NAME 2 builder: binary visitor
 // @0x4CBAF0
-RefCountPtr<ExprMathEvalClass<int> > Expr_Math_Int(unsigned int flags, const char *s)
+RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s)  // NAME 2 builder
 {
 	return Expr_Math_Int(flags, s, NULL);
 }
@@ -17,7 +17,7 @@ RefCountPtr<ExprMathEvalClass<int> > Expr_Math_Int(unsigned int flags, const cha
 
 
 // @0x4CBB30
-RefCountPtr<ExprMathEvalClass<int> > Expr_Math_Int(unsigned int flags, const char *s, std::vector<std::string> *names)
+RefCountPtr<ExprMathEval<int> > Expr_Math_Int(unsigned int flags, const char *s, std::vector<std::string> *names)  // NAME 2 builder
 {
 	FAIL_IF(!s) return NULL;
 
@@ -25,7 +25,7 @@ RefCountPtr<ExprMathEvalClass<int> > Expr_Math_Int(unsigned int flags, const cha
 	ExprMathParser *parser = ExprMathParserFactoryClass::Create(flags);
 	ExprMathIntFactoryClass factory(flags);
 	ExprMathBuilderClass<int> builder(lexer, parser, &factory);
-	RefCountPtr<ExprMathEvalClass<int> > result = builder.Build(s, names);
+	RefCountPtr<ExprMathEval<int> > result = builder.Build(s, names);  // NAME 2 builder
 	delete lexer;
 	delete parser;
 	return result;
@@ -39,7 +39,7 @@ template <class T>
 class ExprMathIntModuloClass : public ExprMathEvalBinaryClass<T>	// NAME 3 [ExprMathIntModuloClass]
 {
 public:
-	ExprMathIntModuloClass(const RefCountPtr<ExprMathEvalClass<T> > &left, const RefCountPtr<ExprMathEvalClass<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}
+	ExprMathIntModuloClass(const RefCountPtr<ExprMathEval<T> > &left, const RefCountPtr<ExprMathEval<T> > &right) : ExprMathEvalBinaryClass<T>(left, right) {}  // NAME 2 builder [left 2, right 2]
 	virtual T Evaluate(ExprMathContextClass<T> *context) { return m_left->Evaluate(context) % m_right->Evaluate(context); }
 };
 
@@ -56,7 +56,7 @@ ExprMathIntFactoryClass::ExprMathIntFactoryClass(unsigned int flags) :
 ExprMathIntFactoryClass::PtrType ExprMathIntFactoryClass::Create_Binary(const std::string &name, const PtrType &left, const PtrType &right)
 {
 	if (name == "%") {
-		return Create_NEW((ExprMathEvalClass<int> *)new ExprMathIntModuloClass<int>(left, right));
+		return Create_NEW((ExprMathEval<int> *)new ExprMathIntModuloClass<int>(left, right));
 	}
 	PtrType result;
 	if ((m_flags & 1) && (result = ExprMathArithmeticOpsClass<int>::Create_Binary(name, left, right))) {
@@ -135,14 +135,14 @@ ExprMathIntFactoryClass::PtrType ExprMathIntFactoryClass::Create_Unary(const std
 // @0x4CC500
 ExprMathIntFactoryClass::PtrType ExprMathIntFactoryClass::Create_Constant(const std::string &text)
 {
-	return Create_NEW((ExprMathEvalClass<int> *)new ExprMathConstantClass<int>((int)atol(text.c_str())));
+	return Create_NEW((ExprMathEval<int> *)new ExprMathConstantClass<int>((int)atol(text.c_str())));
 }
 
 
 // @0x4CC580
 ExprMathIntFactoryClass::PtrType ExprMathIntFactoryClass::Create_Variable(const std::string &name)
 {
-	return Create_NEW((ExprMathEvalClass<int> *)new ExprMathVariableClass<int>(name.c_str()));
+	return Create_NEW((ExprMathEval<int> *)new ExprMathVariableClass<int>(name.c_str()));
 }
 
 

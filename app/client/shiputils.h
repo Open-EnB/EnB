@@ -14,13 +14,13 @@ class EnvironmentMapManagerClass;
 class DecalLibraryClass;
 
 // The packet's decals on the model, with the decal library (cpacket.cpp's DECAL 16, ui_shipcust.cpp's 0x621390)
-void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (cdecl)  // NAME 1 [model, decals, decal_ini]: as cpacket.cpp's
+void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalPacketClass::DecalStruct> &decals, DecalLibraryClass *decal_ini);	// 0x80E8C0 (cdecl)  // NAME 1 neutral [model 1, decals 1, decal_ini 1]: as cpacket.cpp's
 // The colourization regions on the model (cpacket.cpp's COLORIZATION 17, ui_shipcust.cpp's 0x6211D0)
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (cdecl)  // NAME 1 neutral [model 1, regions 1, unknown 1]: as cpacket.cpp's
+void Unknown_80EFF0(RenderObjClass *model, std::vector<RegionMaterialDefStruct> &regions, EnvironmentMapManagerClass *unknown);	// 0x80EFF0 (cdecl)  // NAME 1 neutral [model 1, regions 1, unknown 1]: as cpacket.cpp's
 
 // The ship's colorization regions onto a new model (co.cpp's 0x6FCB70): the meshes under '~weap' bones take their
 // region's first colour (a metal's from metal_equivalent_rgbs.ini) on their '~s1' vertex materials
-void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions);	// 0x80F220 (cdecl)  // NAME 2: what it does
+void Apply_Ship_Colorization(RenderObjClass *model, std::vector<RegionMaterialDefStruct> &regions);	// 0x80F220 (cdecl)  // NAME 2: what it does
 
 // The ship's name on its 'namedecal' meshes: 'ship_font.tga' printed into a texture, tinted with the colour
 // (ui_shipcust.cpp's 0x621500 / 0x622FC0, with the ship description's Ship_Name and Ship_Name_Color)
@@ -41,6 +41,6 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 // two 'Level<n>' models per level on random bones; returns the looping sound's effect id, else effect_id (0 once ended)
 int Update_Blood_Particles(RenderObjClass *robj, int hull_level, int number, unsigned id, bool organic, bool view, ClientClass *client, int effect_id);	// 0x8117D0 (cdecl; FAIL_IFs l.790 / l.859)  // NAME 2: what it does
 
-void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *env_maps, const Vector3 *skin);	// 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)  // NAME 1 [Unknown_80FCE0, robj, regions, env_maps, skin]: neutral (D10)
+void Unknown_80FCE0(RenderObjClass *robj, std::vector<RegionMaterialDefStruct> &regions, EnvironmentMapManagerClass *env_maps, const Vector3 *skin);	// 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)  // NAME 1 [Unknown_80FCE0, robj, regions, env_maps, skin]: neutral (D10)
 
 #endif // SHIPUTILS_H

@@ -200,7 +200,7 @@ const char *SlotDataRenderClass::Unknown_10(const char *state)
 	return(state);
 }
 // 0x6A8610
-const char *SlotDataRenderClass::Unknown_28(std::string *string)
+const char *SlotDataRenderClass::Get_Tooltip_String(std::string *string)
 {
 	string->erase();
 	return(0);

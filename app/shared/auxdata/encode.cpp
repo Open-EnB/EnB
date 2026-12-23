@@ -9,7 +9,7 @@
 
 // The pools (mempool.h): the list nodes' 0xBE3AE8 (0x4A8A60), the records' 0xBE3AD0 and 0xBE3AB8
 // (0x4A9850, 0x4A98E0)
-DEFINE_AUTO_POOL(DeltaListNodeClass, 256)
+DEFINE_AUTO_POOL(ItemListNodeClass, 256)  // NAME 2 builder: the pool of the class
 
 UpdateCollectorClass::UpdateCollectorClass(PolicyClass *policy, DeltaChangeTableClass *changes) : Policy(policy), Changes(changes)
 {
@@ -213,7 +213,7 @@ bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const Dur
 	return true;
 }
 
-RecordCodecClass TheRecordCodec;		// 0xBE3AB4 (constructed by 0x4A9190)
+RecordCodecClass RecordCodec;		// 0xBE3AB4 (constructed by 0x4A9190)  // NAME 2 builder
 
 
 DeltaListSetClass::DeltaListSetClass(DeltaListClass *updated, DeltaListClass *defaulted, DeltaListClass *cleared)
@@ -230,7 +230,7 @@ LinearBuffer *DeltaListSetClass::Write(LinearBuffer *buf)
 		return 0;
 	}
 	int id;
-	for (DeltaListNodeClass *node = Lists[0]->Head; node != 0; node = node->Next) {
+	for (ItemListNodeClass *node = Lists[0]->Head; node != 0; node = node->Next) {  // NAME 2 builder
 		DeltaItem *delta = node->Delta;  // NAME 2 builder [delta]
 		id = delta->Unknown7C;
 		if (buf->Write(&id, 4) != 4) {
@@ -462,11 +462,11 @@ bool TreeCodecClass::Read_Header(bool *whole, bool *updated, bool *defaulted, bo
 	return true;
 }
 
-DEFINE_AUTO_POOL(LeafRecordClass, 128)
-DEFINE_AUTO_POOL(CompoundRecordClass, 128)
+DEFINE_AUTO_POOL(DeltaItemRecordClass, 128)  // NAME 2 builder: the pool of the class
+DEFINE_AUTO_POOL(DeltaContainerRecordClass, 128)
 
-TreeCodecClass *TreeCodec;										// 0xBE3B00  // NAME 2: describes what it does
-TreeCodecHolderClass TreeCodecHolderClass::Holder(TreeCodec);	// 0xBE3AB0 (0x4A9970)	// NAME 3 agree qwen+sonnet
+TreeCodecClass *TreeCodec = NULL;										// 0xBE3B00  // NAME 2: describes what it does
+TreeCodecHolderClass TreeCodecHolderClass::TheInstance(TreeCodec);	// 0xBE3AB0 (0x4A9970)	// NAME 2 builder; was Holder: order-fit (D319)
 
 TreeCodecHolderClass::TreeCodecHolderClass(TreeCodecClass *&codec)
 {
@@ -562,12 +562,12 @@ LinearBuffer *RecordTableClass::Write_All(LinearBuffer *buf)
 // 0x4A9C30
 void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id
 {
-	for (DeltaListNodeClass *node = list->Head; node != 0; node = node->Next) {
+	for (ItemListNodeClass *node = list->Head; node != 0; node = node->Next) {  // NAME 2 builder
 		DeltaItem *delta = node->Delta;  // NAME 2 builder [delta]
 		int id = delta->Get_ID();	// NAME 5 assert: Records[id] == 0
 		G_ASSERT(Records[id] == 0);
 		if (delta->As_Container() != 0) {
-			CompoundRecordClass *record = new CompoundRecordClass(delta->As_Container(), true);
+			DeltaContainerRecordClass *record = new DeltaContainerRecordClass(delta->As_Container(), true);  // NAME 2 builder
 			switch (kind) {
 				case 0:
 					record->Get_Bits(kind)->Set_All();
@@ -581,16 +581,16 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 			}
 			Records[id] = record;
 		} else {
-			Records[id] = new LeafRecordClass(delta, kind == 0);
+			Records[id] = new DeltaItemRecordClass(delta, kind == 0);
 		}
 
 		G_ASSERT(Records[id]);
 		DeltaItem *parent = delta->Parent; int bit = delta->Unknown78;  // NAME 2 builder [parent, bit]
 		for (; parent != 0; parent = parent->Parent) {
 			int parent_index = parent->Get_ID();	// NAME 2 builder [parent_index]: parent record index
-			CompoundRecordClass *record = (CompoundRecordClass *)Records[parent_index];
+			DeltaContainerRecordClass *record = (DeltaContainerRecordClass *)Records[parent_index];  // NAME 2 builder
 			if (record == 0) {
-				record = new CompoundRecordClass((DeltaContainer *)parent, false);
+				record = new DeltaContainerRecordClass((DeltaContainer *)parent, false);
 				Records[parent_index] = record;
 
 
@@ -614,7 +614,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 
 
 
-int CompoundRecordClass::Unknown_04()
+int DeltaContainerRecordClass::Unknown_04()  // NAME 1 neutral
 {
 	if (Whole) {
 		return 1;
@@ -643,7 +643,7 @@ int CompoundRecordClass::Unknown_04()
 
 
 
-bool CompoundRecordClass::Unknown_08(LinearBuffer *buf)
+bool DeltaContainerRecordClass::Unknown_08(LinearBuffer *buf)  // NAME 1 neutral [buf 2]
 {
 	if (Whole) {
 		BitSet b(4);
@@ -718,9 +718,9 @@ bool CompoundRecordClass::Unknown_08(LinearBuffer *buf)
 
 DeltaListClass::~DeltaListClass()
 {
-	DeltaListNodeClass *node = Head;
+	ItemListNodeClass *node = Head;  // NAME 2 builder
 	while (node != 0) {
-		DeltaListNodeClass *next = node->Next;
+		ItemListNodeClass *next = node->Next;  // NAME 2 builder
 		delete node;
 		node = next;
 	}
@@ -730,7 +730,7 @@ DeltaListClass::~DeltaListClass()
 // and Count loads after the Tail store)
 void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 {
-	DeltaListNodeClass *node = new DeltaListNodeClass(delta);
+	ItemListNodeClass *node = new ItemListNodeClass(delta);  // NAME 2 builder
 	*Tail = node;
 	Tail = &(*Tail)->Next;
 	Count++;
@@ -766,4 +766,12 @@ void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 **	Not rebuilt yet: 0x4A8990-0x4A8FC0 (the update collector: vtable 0xAEB290, its constructor
 **	0x4A8AF0 and destructor 0x4A8B40, the visits 0x4A8CA0 / 0x4A8E60 with asserts on lines 103 and
 **	169, which ask the policy and a per-field change table, 0x4AB660-0x4ABCD0).
+**
+**	* Order-fit names (D319): TheInstance, RecordCodec, DeltaContainerRecordClass, DeltaItemRecordClass and
+**	  ItemListNodeClass put the object's .bss in the client's order together. The two record classes take the names of
+**	  the fields they hold, DeltaItem and DeltaContainer (the client's). Tried: 342 and 360 names for them, 154 for the
+**	  node, 28 for the codec, 96 for the static member. The thunk slots of the classes confirm none of them.
+**	  The size is then 0x54 where the client's spacing shows 0x58..0x5A: 4 to 6 bytes behind TreeCodec (from 0xBE3B04)
+**	  that no fixup of the client reaches: Unknown_BE3B04 below, nothing shows what it is.
 */
+static int Unknown_BE3B04 = 0;  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE3B04 in encode.obj's .bss slot 0xBE3AB0-0xBE3B1C (S 88-90). PLACEMENT: provisional (D137): encode or an object without .bss of ours before unknown_changes could own it

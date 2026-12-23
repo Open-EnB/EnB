@@ -20,15 +20,15 @@ public:
 	SignalList();														// 0x4F8000
 	~SignalList();														// 0x4F81E0
 
-	void Add(CallbackClass *callback);										// 0x4F84C0: the client's 'SignalList::Add'
-	bool remove(const CallbackClass &callback);								// 0x4F8650: the client's 'SignalList::remove'
+	void Add(SignalBaseClass::Callback *callback);										// 0x4F84C0: the client's 'SignalList::Add'  // NAME 2 builder [callback 2]
+	bool remove(const SignalBaseClass::Callback &callback);								// 0x4F8650: the client's 'SignalList::remove'  // NAME 5 string [callback 2]
 	void emit(void *sender, const void *event, const type_info &sender_type, const type_info &event_type);	// 0x4F8820: the client's 'SignalList::emit'
 
-	typedef std::hash_map<unsigned int, CallbackList> SignalHashMap;	// NAME 1: neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00
+	typedef std::hash_map<unsigned int, CallbackList> SignalHashMap;	// NAME 1: neutral (D10); the client's hashtable<pair<const unsigned int, list<SignalBaseClass::Callback *> >, ...>::find_or_insert 0x4F8F00
 	SignalHashMap Map;													// +0x10 (0x18 bytes), by the address of the event's type_info  // NAME 1: what it holds
 };
 
-SignalList &Unknown_4F7F60();	// NAME 1 neutral: 0x4F7F60, the one SignalList (its function-local static 0xBE57F0); unknown_4f7ef0.cpp
+SignalList &Get_Signal_List_Instance();	// NAME 2 builder; was Unknown_4F7F60: order-fit (D319); 0x4F7F60, the one SignalList (its function-local static 0xBE57F0); unknown_4f7ef0.cpp
 
 
 // The callbacks by the sender: the signal map the events are emitted on (0x28 bytes: GClass's +0x10..+0x38; the
@@ -39,8 +39,8 @@ public:
 	SignalMap();														// 0x4F9350
 	~SignalMap();														// 0x4F9530
 
-	void connect(void *sender, SignalBaseClass::CallbackClass *callback);			// 0x4F9740: the client's 'SignalMap::connect'
-	bool disconnect(void *sender, const SignalBaseClass::CallbackClass &callback);		// 0x4F98D0: the client's 'SignalMap::disconnect'
+	void connect(void *sender, SignalBaseClass::Callback *callback);			// 0x4F9740: the client's 'SignalMap::connect'  // NAME 5 string [sender 2, callback 2]
+	bool disconnect(void *sender, const SignalBaseClass::Callback &callback);		// 0x4F98D0: the client's 'SignalMap::disconnect'  // NAME 5 string [sender 2, callback 2]
 	void emit(unsigned int sender, const void *event, const type_info &sender_type, const type_info &event_type);	// 0x4F9AD0: the client's 'SignalMap::emit'
 
 	template <class SENDER, class OBJECT, class EVENT>
@@ -76,13 +76,13 @@ public:
 		Remove(sender, callback);
 	}
 
-	void Add(void *sender, SignalBaseClass::CallbackClass *callback) { connect(sender, callback); }
-	void Remove(void *sender, const SignalBaseClass::CallbackClass &callback) { disconnect(sender, callback); }
+	void Add(void *sender, SignalBaseClass::Callback *callback) { connect(sender, callback); }  // NAME 2 builder [sender 2, callback 2]
+	void Remove(void *sender, const SignalBaseClass::Callback &callback) { disconnect(sender, callback); }  // NAME 2 builder [sender 2, callback 2]
 
-	typedef std::hash_map<unsigned int, CallbackList> SignalHashMap;	// NAME 1: neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00
+	typedef std::hash_map<unsigned int, CallbackList> SignalHashMap;	// NAME 1: neutral (D10); the client's hashtable<pair<const unsigned int, list<SignalBaseClass::Callback *> >, ...>::find_or_insert 0x4F8F00
 	SignalHashMap Map;													// +0x10 (0x18 bytes: GClass's +0x20..+0x38), by the sender  // NAME 1: what it holds
 };
 
-SignalMap &Unknown_4F7EF0();	// NAME 1 neutral: 0x4F7EF0, the one SignalMap (its function-local static 0xBE57C0); unknown_4f7ef0.cpp
+SignalMap &Get_Signal_Map_Instance();	// NAME 2 builder; was Unknown_4F7EF0: order-fit (D319); 0x4F7EF0, the one SignalMap (its function-local static 0xBE57C0); unknown_4f7ef0.cpp
 
 #endif

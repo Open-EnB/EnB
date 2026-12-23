@@ -183,8 +183,8 @@ def limit_reached(rows):
     that raised the function's best score (cut its mismatched bytes; a first scored round counts as progress)
     does not count toward parking; when the round and an earlier one both carry a masked residue (`residue N`
     in the evidence, as trybatch.py --record writes it), fewer residue rows is the progress test instead of the
-    score (a score can miss a 315 -> 309 cut). Two rounds without progress park a function, whatever the residue class
-    and model (round one Opus at medium effort, round two Opus at high; D263: no Fable round).
+    score (a score can miss a 315 -> 309 cut). Three rounds without progress park a function, whatever the residue class:
+    one for each step of the ladder (D333, docs/builders.md section 4).
     """
     tried = sorted((r for r in rows if r['status'] in ('partial', 'parked', 'blocked')), key=lambda r: r['date'])
     # a round is one builder session: a day's rows by one model are one round, judged by its best score
@@ -221,11 +221,11 @@ def limit_reached(rows):
         if progress:
             continue          # progress: this round does not count (D271)
         stalled.append(rs[-1])
-    # rounds before D271 ran without the medium / high ladder: together they count as at most one (round one)
+    # rounds before D271 ran without a ladder: together they count as at most one (round one)
     count = min(1, sum(1 for r in stalled if r['date'] < D271_DATE)) + sum(1 for r in stalled if r['date'] >= D271_DATE)
-    if count < 2:
+    if count < 3:
         return ''
-    return (f"LIMIT REACHED (D89, D271): {count} rounds without progress (best score {best}); no retry "
+    return (f"LIMIT REACHED (D89, D333): {count} rounds without progress (best score {best}); no retry "
             "without a new section 3.1 lever cited with `attempts.py check --lever`")
 
 

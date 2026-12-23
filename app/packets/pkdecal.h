@@ -8,7 +8,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -21,20 +20,11 @@
 #include "vector4.h"
 #include "vector3.h"
 
-// One decal of a DECAL packet: 24 bytes, read and written as 4 + 4 + 16 bytes (its vector's insert
-// helpers are this object's, 0x8810F0-0x881250). The 16 bytes are a Vector4: the client copies a
-// decal member by member (Vector4's copy constructor), not as a block (rep movsd)
-struct DecalStruct  // NAME 1: neutral (D10), the packet's 'NumDecals'
-{
-	int Unknown00;	// +0x00
-	int Unknown04;	// +0x04
-	Vector4 Unknown08;	// +0x08 (the inline copies in 0x8805C0 / 0x8807B0 copy it as Vector4's copy constructor does)
-};
 
 // opcode 16 (0x0010, DECAL): vtable 0xB0A200, constructor 0x8807B0, 0x24 bytes
 class DecalPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
-public:
+public: struct DecalStruct;
 	DecalPacketClass(int game_id, const std::vector<DecalStruct> &decals);	// 0x8805C0
 	DecalPacketClass(PacketClass *raw);	// 0x8807B0
 	virtual PacketClass *Encode();	// +0x04 0x880BC0  // NAME 5 thunk confirmed
@@ -46,6 +36,16 @@ public:
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals='
 	int Channel;	// +0x20 (VirtualPacketClass::Get_Object_Channel of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+};
+
+// One decal of a DECAL packet: 24 bytes, read and written as 4 + 4 + 16 bytes (its vector's insert
+// helpers are this object's, 0x8810F0-0x881250). The 16 bytes are a Vector4: the client copies a
+// decal member by member (Vector4's copy constructor), not as a block (rep movsd)
+struct DecalPacketClass::DecalStruct	// NAME 5 thunk confirmed: the packet's 'NumDecals'
+{
+	int Unknown00;	// +0x00  // NAME 1 neutral
+	int Unknown04;	// +0x04  // NAME 1 neutral
+	Vector4 Unknown08;	// +0x08 (the inline copies in 0x8805C0 / 0x8807B0 copy it as Vector4's copy constructor does)  // NAME 1 neutral
 };
 
 // opcode 178 (0x00B2, NAME_DECAL): vtable 0xB0A230, constructor 0x880EE0, 0x40 bytes

@@ -39,7 +39,7 @@ void InventoryManuRenderClass::Update_Render(bool force)
 	int slot = Unknown20;	// NAME 1 [slot, data, item, count]: neutral
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();
-		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
+		CItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
 		if (!data->Status) {
 			force = true;
 		}
@@ -49,7 +49,7 @@ void InventoryManuRenderClass::Update_Render(bool force)
 				force = true;
 			}
 			data = Peek_Inv_Data()->Unknown_688850();
-			ItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet: neutral
+			CItemTemplateClass *other = data->Get_Item(slot, false);	// NAME 3 agree qwen+sonnet: neutral
 			if (!data->Status) {
 				force = true;
 			}
@@ -83,7 +83,7 @@ TextureClass *InventoryManuRenderClass::Unknown_34()
 	int slot = Unknown20;
 	if (slot != -1) {
 		InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688850();	// NAME 2 builder
-		ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
+		CItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
 		if (item) {
 			return(item->Get_Icon_Texture());
 		}
@@ -115,14 +115,14 @@ TextureClass *InventoryManuRenderClass::Unknown_34()
 
 
 // 0x68B980
-const char *InventoryManuRenderClass::Unknown_28(std::string *string)
+const char *InventoryManuRenderClass::Get_Tooltip_String(std::string *string)
 {
 	char buffer[32];	// NAME 1 [buffer, data, item, quality]: neutral
 	FAIL_IF(!string) return(0);
-	SlotDataRenderClass::Unknown_28(string);
+	SlotDataRenderClass::Get_Tooltip_String(string);
 	InvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();	// NAME 2 builder
 	int slot = Unknown20;
-	ItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
+	CItemTemplateClass *item = data->Get_Item(slot, false);	// NAME 2 builder
 	if (item) {
 		*string += item->Name;
 		*string += "\n";

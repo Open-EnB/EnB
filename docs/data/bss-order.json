@@ -1,0 +1,978 @@
+{
+ "right": 204,
+ "total": 216,
+ "objects": [
+  {
+   "name": "version",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDBE70",
+     "symbol": "_Unknown_BDBE70",
+     "key": 587,
+     "tail": false,
+     "window": [
+      0,
+      266
+     ]
+    },
+    {
+     "client": "0xBDBE78",
+     "symbol": "_Client_Version",
+     "key": 266,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBE80",
+     "symbol": "_Server_Version",
+     "key": 284,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBE88",
+     "symbol": "_Unknown_BDBE88",
+     "key": 631,
+     "tail": false,
+     "window": [
+      284,
+      320
+     ]
+    },
+    {
+     "client": "0xBDBE90",
+     "symbol": "_Time_String",
+     "key": 320,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBF10",
+     "symbol": "_Date_String",
+     "key": 481,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBDBF90",
+     "symbol": "_User_String",
+     "key": 562,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 416,
+   "client_size": [
+    415,
+    417
+   ]
+  },
+  {
+   "name": "landdmap",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBDC0C0",
+     "symbol": "_?$S214@?4??Render@DisplacementMapLandClass@@QAEXAAVRenderInfoClass@@@Z@4EA",
+     "key": 1015,
+     "tail": false,
+     "window": [
+      0,
+      491
+     ],
+     "function_proven": true
+    },
+    {
+     "client": "0xBDC0C8",
+     "symbol": "_?consts@?4??Render@DisplacementMapLandClass@@QAEXAAVRenderInfoClass@@@Z@4ULandDMapConstantStruct@@A",
+     "key": 491,
+     "tail": false,
+     "window": null,
+     "function_proven": true
+    },
+    {
+     "client": "0xBDC0D8",
+     "symbol": "?DisplacementMapLand@@3PAVDisplacementMapLandClass@@A",
+     "key": 601,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 21,
+   "client_size": [
+    28,
+    34
+   ]
+  },
+  {
+   "name": "ui_registration",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE5DA4",
+     "symbol": "_Unknown_BE5DA4",
+     "key": 902,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DA8",
+     "symbol": "_Unknown_BE5DA8",
+     "key": 906,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DAC",
+     "symbol": "_Unknown_BE5DAC",
+     "key": 949,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DB0",
+     "symbol": "_Unknown_BE5DB0",
+     "key": 902,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DB4",
+     "symbol": "_Unknown_BE5DB4",
+     "key": 906,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DB8",
+     "symbol": "_Unknown_BE5DB8",
+     "key": 910,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DBC",
+     "symbol": "_Unknown_BE5DBC",
+     "key": 953,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DC0",
+     "symbol": "_Unknown_BE5DC0",
+     "key": 906,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DC4",
+     "symbol": "_Unknown_BE5DC4",
+     "key": 910,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DC8",
+     "symbol": "_Unknown_BE5DC8",
+     "key": 946,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DCC",
+     "symbol": "_Unknown_BE5DCC",
+     "key": 957,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DD0",
+     "symbol": "_Unknown_BE5DD0",
+     "key": 910,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DD4",
+     "symbol": "_Unknown_BE5DD4",
+     "key": 946,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DD8",
+     "symbol": "_Unknown_BE5DD8",
+     "key": 950,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DDC",
+     "symbol": "_Unknown_BE5DDC",
+     "key": 929,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DE0",
+     "symbol": "_Unknown_BE5DE0",
+     "key": 946,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    },
+    {
+     "client": "0xBE5DE4",
+     "symbol": "_Unknown_BE5DE4",
+     "key": 950,
+     "tail": false,
+     "window": [
+      0,
+      1023
+     ]
+    }
+   ]
+  },
+  {
+   "name": "co",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE6CE0",
+     "symbol": "_?ini@?1??Unknown_6F51D0@@YAPAVRenderObjClass@@HPAVClientClass@@MABVVector3@@@Z@4VINIClass@@A",
+     "key": 126,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6CF0",
+     "symbol": "_?ini@?4??Update_Radius@ClientObjectClass@@UAEXXZ@4VINIClass@@A",
+     "key": 504,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6D00",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE6D01",
+     "symbol": "_?$S141@?4??Update_Radius@ClientObjectClass@@UAEXXZ@4EA",
+     "key": 344,
+     "tail": false,
+     "window": [
+      750,
+      932
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE6D02",
+     "symbol": "_?$S202@?1??Unknown_6F51D0@@YAPAVRenderObjClass@@HPAVClientClass@@MABVVector3@@@Z@4EA",
+     "key": 932,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 42,
+   "client_size": [
+    35,
+    40
+   ]
+  },
+  {
+   "name": "control_keys_manager",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE7B80",
+     "symbol": "__Empty",
+     "key": 257,
+     "tail": false,
+     "window": [
+      0,
+      20
+     ]
+    },
+    {
+     "client": "0xBE7B90",
+     "symbol": "_$S99",
+     "key": 994,
+     "tail": false,
+     "window": [
+      0,
+      20
+     ]
+    },
+    {
+     "client": "0xBE7B98",
+     "symbol": "?_KeyIds@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@A",
+     "key": 185,
+     "tail": false,
+     "window": [
+      0,
+      20
+     ]
+    },
+    {
+     "client": "0xBE7BB0",
+     "symbol": "_$S105",
+     "key": 20,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BB1",
+     "symbol": "_$S126",
+     "key": 29,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BB8",
+     "symbol": "?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 211,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BC8",
+     "symbol": "?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@A",
+     "key": 889,
+     "tail": false,
+     "window": [
+      211,
+      422
+     ]
+    },
+    {
+     "client": "0xBE7BE0",
+     "symbol": "?_Instances@ControlKeysRegistry@@2V?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@A",
+     "key": 422,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7BF8",
+     "symbol": "?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 71,
+     "tail": false,
+     "window": [
+      422,
+      629
+     ]
+    },
+    {
+     "client": "0xBE7C08",
+     "symbol": "_?signal_map@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4V3@A",
+     "key": 629,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7C30",
+     "symbol": "?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A",
+     "key": 762,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE7C40",
+     "symbol": "_?$S130@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4EA",
+     "key": 602,
+     "tail": false,
+     "window": [
+      762,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE7C44",
+     "symbol": "?_NumKeyDefs@ControlKeysManager@@2IA",
+     "key": 113,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 200,
+   "client_size": [
+    198,
+    200
+   ]
+  },
+  {
+   "name": "nav_list_builder",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8730",
+     "symbol": "_$S85",
+     "key": 986,
+     "tail": false,
+     "window": [
+      0,
+      184
+     ]
+    },
+    {
+     "client": "0xBE8738",
+     "symbol": "?Allocator@?$AutoPoolClass@VNavNodeStruct@@$0BA@@@0V?$ObjectPoolClass@VNavNodeStruct@@$0BA@@@A",
+     "key": 184,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 21,
+   "client_size": [
+    28,
+    30
+   ]
+  },
+  {
+   "name": "unknown_screenfade",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8B40",
+     "symbol": "_UnknownBE8B40",
+     "key": 688,
+     "tail": false,
+     "window": [
+      0,
+      91
+     ]
+    },
+    {
+     "client": "0xBE8B50",
+     "symbol": "_GreenController",
+     "key": 91,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B60",
+     "symbol": "_OpacityController",
+     "key": 205,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B70",
+     "symbol": "_BlueController",
+     "key": 233,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B80",
+     "symbol": "_RedController",
+     "key": 334,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8B90",
+     "symbol": "_LetterboxController",
+     "key": 357,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8BA0",
+     "symbol": "_UnknownBE8BA0",
+     "key": 381,
+     "tail": false,
+     "window": [
+      357,
+      496
+     ]
+    },
+    {
+     "client": "0xBE8BAC",
+     "symbol": "_Renderer",
+     "key": 496,
+     "tail": false,
+     "window": null
+    }
+   ],
+   "size": 112,
+   "client_size": [
+    108,
+    114
+   ]
+  },
+  {
+   "name": "skill_ability_names",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBE8D60",
+     "symbol": "_?null_ability@?1??Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z@4U3@A",
+     "key": 989,
+     "tail": false,
+     "window": [
+      0,
+      78
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DA0",
+     "symbol": "_?$S38@?1??Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z@4EA",
+     "key": 856,
+     "tail": false,
+     "window": [
+      0,
+      78
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DA8",
+     "symbol": "?_AllAbilities@SkillAbilityNamesDatabase@@0V?$vector@PAUUnknown815320Struct@@V?$allocator@PAUUnknown815320Struct@@@std@@@std@@A",
+     "key": 349,
+     "tail": false,
+     "window": [
+      0,
+      78
+     ]
+    },
+    {
+     "client": "0xBE8DB8",
+     "symbol": "?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A",
+     "key": 78,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8DC8",
+     "symbol": "?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A",
+     "key": 957,
+     "tail": false,
+     "window": [
+      78,
+      433
+     ]
+    },
+    {
+     "client": "0xBE8DE0",
+     "symbol": "_?empty@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4U3@A",
+     "key": 433,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DF4",
+     "symbol": "_?$S40@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4EA",
+     "key": 962,
+     "tail": false,
+     "window": [
+      433,
+      961
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBE8DF5",
+     "symbol": "_$S24",
+     "key": 961,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBE8DF8",
+     "symbol": "?_NumActivated@SkillAbilityNamesDatabase@@0HA",
+     "key": 416,
+     "tail": true,
+     "window": null
+    }
+   ],
+   "size": 156,
+   "client_size": [
+    155,
+    160
+   ]
+  },
+  {
+   "name": "item_template",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBF3270",
+     "symbol": "_?$S229@?7???0CItemTemplateClass@@QAE@HHHABV?$RefCountPtr@VItemInfoClass@@@@HHHHHHHHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11@Z@4EA",
+     "key": 864,
+     "tail": false,
+     "window": [
+      0,
+      91
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xBF3271",
+     "symbol": "__PermStringInit",
+     "key": 750,
+     "tail": false,
+     "window": [
+      0,
+      91
+     ]
+    },
+    {
+     "client": "0xBF3278",
+     "symbol": "_?asset_ini@?7???0CItemTemplateClass@@QAE@HHHABV?$RefCountPtr@VItemInfoClass@@@@HHHHHHHHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@11@Z@4VINIClass@@A",
+     "key": 91,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ],
+   "size": 18,
+   "client_size": [
+    21,
+    24
+   ]
+  },
+  {
+   "name": "bandwidthaccounting",
+   "lib": "app",
+   "variables": [
+    {
+     "client": "0xBF4040",
+     "symbol": "_$S31",
+     "key": 962,
+     "tail": false,
+     "window": [
+      0,
+      691
+     ]
+    },
+    {
+     "client": "0xBF4048",
+     "symbol": "?Entries@BandwidthAccountingClass@@2V?$DynamicVectorClass@UBandwidthStatsStruct@BandwidthAccountingClass@@@@A",
+     "key": 691,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xBF4060",
+     "symbol": "?BytesOut@BandwidthAccountingClass@@2IA",
+     "key": 566,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4064",
+     "symbol": "?BytesIn@BandwidthAccountingClass@@2IA",
+     "key": 535,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4068",
+     "symbol": "?PacketsOut@BandwidthAccountingClass@@2IA",
+     "key": 839,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF406C",
+     "symbol": "?PacketsIn@BandwidthAccountingClass@@2IA",
+     "key": 860,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4070",
+     "symbol": "?BwOut@BandwidthAccountingClass@@2IA",
+     "key": 954,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4074",
+     "symbol": "?BwIn@BandwidthAccountingClass@@2IA",
+     "key": 978,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4078",
+     "symbol": "?PpsOut@BandwidthAccountingClass@@2IA",
+     "key": 682,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF407C",
+     "symbol": "?PpsIn@BandwidthAccountingClass@@2IA",
+     "key": 294,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4080",
+     "symbol": "?LastRunTime@BandwidthAccountingClass@@2IA",
+     "key": 542,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4084",
+     "symbol": "?PeakBwOut@BandwidthAccountingClass@@2HA",
+     "key": 416,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4088",
+     "symbol": "?PeakOutPerAddr@BandwidthAccountingClass@@2IA",
+     "key": 810,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF408C",
+     "symbol": "?PeakBwIn@BandwidthAccountingClass@@2HA",
+     "key": 483,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4090",
+     "symbol": "?PeakInPerAddr@BandwidthAccountingClass@@2IA",
+     "key": 688,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF4094",
+     "symbol": "?Sizes@BandwidthAccountingClass@@2PAHA",
+     "key": 557,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40A8",
+     "symbol": "?Enabled@BandwidthAccountingClass@@2_NA",
+     "key": 590,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40AC",
+     "symbol": "?LastInIp@BandwidthAccountingClass@@2IA",
+     "key": 350,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40B0",
+     "symbol": "?LastInPort@BandwidthAccountingClass@@2GA",
+     "key": 124,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40B4",
+     "symbol": "?LastOutIp@BandwidthAccountingClass@@2IA",
+     "key": 275,
+     "tail": true,
+     "window": null
+    },
+    {
+     "client": "0xBF40B8",
+     "symbol": "?LastOutPort@BandwidthAccountingClass@@2GA",
+     "key": 837,
+     "tail": true,
+     "window": null
+    }
+   ]
+  },
+  {
+   "name": "unknown_distortion",
+   "lib": "ww3d2",
+   "variables": [
+    {
+     "client": "0xC0BA68",
+     "symbol": "_$S205",
+     "key": 36,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xC0BA70",
+     "symbol": "_?verts@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@VVector3@@@@A",
+     "key": 908,
+     "tail": false,
+     "window": [
+      36,
+      361
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BA88",
+     "symbol": "_?uvs@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@VVector2@@@@A",
+     "key": 361,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BAA0",
+     "symbol": "_?$S209@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4EA",
+     "key": 839,
+     "tail": false,
+     "window": [
+      361,
+      803
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BAA8",
+     "symbol": "?DistortionList@UnknownDistortionClass@@2V?$DynamicVectorClass@PAVUnknownDistortionClass@@@@A",
+     "key": 803,
+     "tail": false,
+     "window": null
+    },
+    {
+     "client": "0xC0BAC0",
+     "symbol": "_?indices@?BL@??Unknown_Render_Distortion@UnknownDistortionClass@@UAEXAAVCameraClass@@@Z@4V?$DynamicVectorClass@G@@A",
+     "key": 97,
+     "tail": false,
+     "window": [
+      803,
+      1023
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC0BAD8",
+     "symbol": "_DistortionEnabled",
+     "key": 61,
+     "tail": true,
+     "window": null
+    }
+   ]
+  },
+  {
+   "name": "linegrp",
+   "lib": "ww3d2",
+   "variables": [
+    {
+     "client": "0xC07658",
+     "symbol": "_?offset_a@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
+     "key": 261,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC07664",
+     "symbol": "_?$S207@?1??Unknown_Set_Transforms@LineGroupClass@@IAEXABVMatrix4x4@@ABVMatrix3D@@PAVVector3@@@Z@4EA",
+     "key": 786,
+     "tail": false,
+     "window": [
+      261,
+      519
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC07668",
+     "symbol": "_?offset_b@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
+     "key": 519,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC07678",
+     "symbol": "_?offset_c@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4VVector3@@B",
+     "key": 672,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    },
+    {
+     "client": "0xC07688",
+     "symbol": "_?identity@?1??Unknown_Set_Transforms@LineGroupClass@@IAEXABVMatrix4x4@@ABVMatrix3D@@PAVVector3@@@Z@4V3@A",
+     "key": 92,
+     "tail": false,
+     "window": [
+      672,
+      919
+     ],
+     "function_proven": false
+    },
+    {
+     "client": "0xC076C8",
+     "symbol": "_?$S203@?BB@??Render@LineGroupClass@@QAEXAAVRenderInfoClass@@ABVMatrix3D@@@Z@4EA",
+     "key": 919,
+     "tail": false,
+     "window": null,
+     "function_proven": false
+    }
+   ]
+  }
+ ]
+}

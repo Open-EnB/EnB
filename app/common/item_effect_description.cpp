@@ -16,7 +16,7 @@ ItemEffectDescriptionClass::ItemEffectDescriptionClass() :
 }
 
 // 0x83DB40: the duration if an effect has one, the parameters' range and radius if an effect uses them
-ItemEffectDescriptionClass::ItemEffectDescriptionClass(const std::vector<ItemEffectClass> &effects, DurationClass duration, int unused, ItemEffectParameterClass *parameters) :
+ItemEffectDescriptionClass::ItemEffectDescriptionClass(const std::vector<EffectGeneratorSummary> &effects, DurationClass duration, int unused, ItemEffectParameterClass *parameters) :  // NAME 2 builder [effects 2, duration 2]
 	Effects(effects),
 	Duration(0),
 	Unknown18(0),
@@ -30,7 +30,7 @@ ItemEffectDescriptionClass::ItemEffectDescriptionClass(const std::vector<ItemEff
 	float radius = 0;
 	parameters->Get("Range", &range);
 	parameters->Get("Radius", &radius);
-	for (std::vector<ItemEffectClass>::const_iterator it = effects.begin(); it != effects.end(); ++it) {
+	for (std::vector<EffectGeneratorSummary>::const_iterator it = effects.begin(); it != effects.end(); ++it) {  // NAME 2 builder [it 1]
 		switch (it->Usage) {	// a switch: the client loads the value and tests it with dec, not cmp
 			case 1:	// 'activated' (item_effect.cpp's usage names)
 				has_duration = true;
@@ -81,7 +81,7 @@ int ItemEffectDescriptionClass::Get_Size()
 	if (count == 0) {
 		return(size);
 	}
-	for (std::vector<ItemEffectClass>::iterator it = Effects.begin(); it != Effects.end(); ++it) {
+	for (std::vector<EffectGeneratorSummary>::iterator it = Effects.begin(); it != Effects.end(); ++it) {  // NAME 2 builder [it 1]
 		size += it->Get_Size();
 	}
 	int time = Duration.Get();
@@ -100,7 +100,7 @@ void ItemEffectDescriptionClass::Write(PacketClass *raw)
 	if (count == 0) {
 		return;
 	}
-	for (std::vector<ItemEffectClass>::iterator it = Effects.begin(); it != Effects.end(); ++it) {
+	for (std::vector<EffectGeneratorSummary>::iterator it = Effects.begin(); it != Effects.end(); ++it) {  // NAME 2 builder [it 1]
 		it->Write(raw);
 	}
 	int time = Duration.Get();
@@ -120,7 +120,7 @@ void ItemEffectDescriptionClass::Read(PacketClass *raw)
 	}
 	Clear_Effects();
 	for (int i = 0; i < count; i++) {
-		ItemEffectClass effect;
+		EffectGeneratorSummary effect;  // NAME 2 builder [effect 2]
 		effect.Read(raw);
 		Effects.push_back(effect);
 	}
@@ -138,7 +138,7 @@ static std::string SummarySeparator("#");	// 0xBF34C8 (its initialiser 0x83E270,
 std::string ItemEffectDescriptionClass::Get_Summary() const
 {
 	std::string summary;
-	for (std::vector<ItemEffectClass>::const_iterator it = Effects.begin(); it != Effects.end(); ++it) {
+	for (std::vector<EffectGeneratorSummary>::const_iterator it = Effects.begin(); it != Effects.end(); ++it) {  // NAME 2 builder [it 1]
 		std::string effect = it->Get_Summary();
 		summary += effect + SummarySeparator;
 	}
@@ -203,7 +203,7 @@ void ItemEffectDescriptionClass::Set_Summary(const std::string &summary)
 	Split_String(summary_strings, summary, SummarySeparator);
 	G_ASSERT(summary_strings.size() == Effects.size());
 	std::vector<std::string>::iterator s = summary_strings.begin();	// NAME 1 [s, it]: neutral
-	for (std::vector<ItemEffectClass>::iterator it = Effects.begin(); it != Effects.end() && s != summary_strings.end(); ++it, ++s) {
+	for (std::vector<EffectGeneratorSummary>::iterator it = Effects.begin(); it != Effects.end() && s != summary_strings.end(); ++it, ++s) {
 		it->Set_Summary(*s);
 	}
 }
@@ -212,7 +212,7 @@ void ItemEffectDescriptionClass::Set_Summary(const std::string &summary)
 **	Reconstruction notes
 **
 **	The object: ItemEffectDescriptionClass in source order 0x83DB00-0x83E5F0 with SummarySeparator's initialiser and
-**	destructor (0x83E270 / 0x83E330) after Read, then std::vector<ItemEffectClass>'s destructor 0x83E770. Its other
-**	vector<ItemEffectClass> instances (0x83E7C0 on) are item_info.cpp's. The names Effects and summary_strings are the
+**	destructor (0x83E270 / 0x83E330) after Read, then std::vector<EffectGeneratorSummary>'s destructor 0x83E770. Its other
+**	vector<EffectGeneratorSummary> instances (0x83E7C0 on) are item_info.cpp's. The names Effects and summary_strings are the
 **	G_ASSERT's; Range and Radius the strings 0x83DB40 asks its parameters for.
 */

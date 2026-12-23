@@ -39,7 +39,7 @@ class UIItemExaminationPropertyRouterBaseClass;
 
 // The callees in files the tree does not have yet (interim here, D137)
 
-// An item's flags (client.h's ItemTemplateClass::Flags, +0x58; the labels and tooltips 0x5285A0 gives them)
+// An item's flags (client.h's CItemTemplateClass::Flags, +0x58; the labels and tooltips 0x5285A0 gives them)
 struct ItemFlagsStruct  // NAME 1: neutral (D10)
 {
 	unsigned int NotTradable : 1;																		// bit 0 'Not Tradable'  // NAME 2: its label
@@ -52,8 +52,8 @@ struct ItemFlagsStruct  // NAME 1: neutral (D10)
 	unsigned int NotManufacturable : 1;																	// bit 7 'Not Manufacturable'  // NAME 2: its label
 };
 
-// The slot's item: client.h's ItemTemplateClass (0x68AAA0 returns 0x8318B0's answer; was the view ItemTemplateClass here)
-class ItemTemplateClass;
+// The slot's item: client.h's CItemTemplateClass (0x68AAA0 returns 0x8318B0's answer; was the view CItemTemplateClass here)
+class CItemTemplateClass;
 
 #include "..\..\common\item_info.h"	// ItemInfoClass, ItemEffectDescriptionClass, ItemEffectClass
 
@@ -93,7 +93,7 @@ class ItemTemplateClass;
 class ClientItemPropertyBuilderClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_builder.cpp
 {
 public:
-	ClientItemPropertyBuilderClass(SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot);	// 0x521B80  // NAME 2 builder [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: its class's constructor
+	ClientItemPropertyBuilderClass(SpaceClientClass *space_client, CItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot);	// 0x521B80  // NAME 2 builder [space_client 3 agree, item 3 agree, data 1 neutral, slot 1 neutral]: its class's constructor
 	~ClientItemPropertyBuilderClass();																	// 0x521BB0
 	void Build(UIItemExaminationPropertyRouterBaseClass &router);										// 0x521BD0  // NAME 2 [Build]: what it does; NAME 1 [router]: what it gets
 
@@ -105,7 +105,7 @@ private:
 	void Unknown_528460(UIItemExaminationPropertyRouterBaseClass &router, const ItemEffectDescriptionClass &effects);	// the effects to specials  // NAME 1: neutral (D10); NAME 1 [effects]
 
 	SpaceClientClass *SpaceClient;																				// +0x00  // NAME 3 agree qwen+sonnet: neutral
-	ItemTemplateClass *Item;																			// +0x04  // NAME 3 agree qwen+sonnet: neutral
+	CItemTemplateClass *Item;																			// +0x04  // NAME 3 agree qwen+sonnet: neutral
 	const RefCountPtr<InvDataClass> &Data;																// +0x08 (a reference: the constructor stores its address)  // NAME 3 agree qwen+sonnet: neutral
 	int Slot;																							// +0x0C  // NAME 3 agree qwen+sonnet: neutral
 };

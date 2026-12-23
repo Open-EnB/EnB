@@ -27,7 +27,7 @@ enum {
 };
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
-#include "..\shared\unknown_signalbase.h"	// Unknown_4F7EF0
+#include "..\shared\unknown_signalbase.h"	// Get_Signal_Map_Instance
 
 // 0x6F2820 passes these sizes to MultiFixedPoolDecalSystemClass. The four size factors follow at 0xB93AD8.
 uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = {	// NAME 2 builder; was Unknown_B93ACC: the three sizes at 0xB93ACC
@@ -76,7 +76,7 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	Unknown184(true)
 {
 	AuxData = Unknown_Create_Aux_Root(type, id);
-	PositionalState = new UnknownB006B8Class;
+	PositionalState = new IdentityPositionalStateClass;
 	Node.Set(this);
 	UnknownB4 = Unknown_731FA0(this);
 	Unknown134.Set(0, 0, Unknown_6F4590());
@@ -2264,7 +2264,7 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 {
 	PlayerObjectRelationshipChangeEvent event(this, Relationship, relationship);
 	Relationship = relationship;
-	Unknown_4F7EF0().emit(this, event);
+	Get_Signal_Map_Instance().emit(this, event);
 }
 #include "..\packets\pk_sub_parts.h"
 #include "client_lego_impl.h"	// the sub parts' legos (SUBPARTS 0x6FEF70)
@@ -2284,11 +2284,11 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 	G_ASSERT(client);
 	unsigned count = packet->Get_Count();
 	for (unsigned i = 0; i < count; i++) {
-		const SubPartStruct &part = packet->Get(i);
+		const SubPart &part = packet->Get(i);  // NAME 2 builder: the sub part read
 		LegoBoneNameClass id(part.Name);  // NAME 1 neutral
 		UnknownB8.push_back(id);
 		if (UnknownB4 && client) {
-			RefCountPtr<LegoClass> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); UnknownB4->Add(lego);
+			RefCountPtr<ClientLegoInterface> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); UnknownB4->Add(lego);  // NAME 2 builder [lego 2]
 		}
 	}
 	Unknown_6FCB70();

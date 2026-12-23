@@ -22,7 +22,7 @@
 class FontSys;
 class InvDataClass;
 class ShortcutRangeGauge;	// shortcut_range_gauge.h
-class ItemTemplateClass;	// client.h's item template
+class CItemTemplateClass;	// client.h's item template
 class SlotDataInterface;
 
 class InventoryRenderClass : public SlotDataRenderClass  // NAME 5 thunk confirmed
@@ -32,7 +32,7 @@ public:
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
 	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5 thunk confirmed [sd 1, robj 2]
 	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
-	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68CCC0
+	virtual const char *Get_Tooltip_String(std::string *string);					// +0x28 0x68CCC0  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5 thunk confirmed [force 2]
 	virtual int Set_Sort_Level(int level);										// +0x30 0x68D690	// NAME 5 thunk confirmed; was Unknown_30
 	virtual TextureClass *Unknown_34();										// +0x34 0x68CBA0
@@ -43,7 +43,7 @@ public:
 	protected: void Set_Level(int value); public:											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
 	protected: void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj); public:	// 0x68EAE0 (onto or off the container)  // NAME 5 thunk probable [Set_Indicator, on 1, robj 1]; was Unknown_68EAE0
-	void Unknown_68EB10(ItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
+	void Unknown_68EB10(CItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
 
 	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template
 	FontSys *CountFont;														// +0x30 ('INVENTORY_COUNT')  // NAME 3 agree qwen+sonnet; was CountText: its string template
@@ -75,7 +75,7 @@ public:
 	protected: InvEquipRenderClass(); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:  // NAME 5 thunk confirmed: 0x68DC20, protected constructor with factory 0x6A90A0 a friend
 	virtual ~InvEquipRenderClass();  // NAME 2 builder: +0x04 0x68E120 (deleting 0x68DC90)
 	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj); public:		// +0x08 0x68DCC0  // NAME 5 thunk probable; was Unknown_08
-	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
+	virtual const char *Get_Tooltip_String(std::string *string);					// +0x28 0x68F510  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_3C();												// +0x3C 0x68E340  // NAME 1 neutral: sets FirstUpdate
 

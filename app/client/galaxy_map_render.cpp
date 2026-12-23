@@ -27,12 +27,12 @@ static int SectorNameSortLevel = 9;	// .data 0xB9E934: the sector name's sort le
 static int Unknown_B9E938 = 9;			// .data 0xB9E938: a second 9, which nothing reads  // NAME 1 [Unknown_B9E938]: neutral (D10)
 static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line picks  // NAME 1: neutral (D10)
 
-typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > RenderSystemsType;	// NAME 3 agree qwen+sonnet: what it holds
-typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderSectorClass> > RenderSectorsType;	// NAME 3 agree qwen+sonnet: what it holds
-typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderGateClass> > RenderGatesType;		// NAME 3 agree qwen+sonnet: what it holds
-static GalaxyMapRenderSystemClass *New_Item(const RefCountPtr<GalaxyMapSystemClass> &data) { return(new GalaxyMapRenderSystemClass(data)); }	// 0x7A9370 (static: called without a thunk)  // NAME 3 agree qwen+sonnet [data 2]: what it does
-static GalaxyMapRenderSectorClass *New_Item(const RefCountPtr<GalaxyMapSectorClass> &data) { return(new GalaxyMapRenderSectorClass(data)); }	// 0x7A93F0 (static)  // NAME 2 builder [data 2]: as the other overloads
-static GalaxyMapRenderGateClass *New_Item(const RefCountPtr<GalaxyMapGateClass> &data) { return(new GalaxyMapRenderGateClass(data)); }	// for Create_Item 0x7B0E10 (inlined there)  // NAME 3 agree qwen+sonnet: as the other overloads
+typedef std::hash_map<unsigned int, RefCountPtr<GalaxyMapRender::SystemRender> > RenderSystemsType;	// NAME 3 agree qwen+sonnet: what it holds
+typedef std::hash_map<unsigned int, RefCountPtr<GalaxyMapRender::SectorRender> > RenderSectorsType;	// NAME 3 agree qwen+sonnet: what it holds
+typedef std::hash_map<unsigned int, RefCountPtr<GalaxyMapRender::GateRender> > RenderGatesType;		// NAME 3 agree qwen+sonnet: what it holds
+static GalaxyMapRender::SystemRender *New_Item(const RefCountPtr<GalaxyMapClass::SystemData> &data) { return(new GalaxyMapRender::SystemRender(data)); }	// 0x7A9370 (static: called without a thunk)  // NAME 3 agree qwen+sonnet [data 2]: what it does
+static GalaxyMapRender::SectorRender *New_Item(const RefCountPtr<GalaxyMapClass::SectorData> &data) { return(new GalaxyMapRender::SectorRender(data)); }	// 0x7A93F0 (static)  // NAME 2 builder [data 2]: as the other overloads
+static GalaxyMapRender::GateRender *New_Item(const RefCountPtr<GalaxyMapClass::GateData> &data) { return(new GalaxyMapRender::GateRender(data)); }	// for Create_Item 0x7B0E10 (inlined there)  // NAME 3 agree qwen+sonnet: as the other overloads
 
 
 
@@ -116,7 +116,7 @@ static GalaxyMapRenderGateClass *New_Item(const RefCountPtr<GalaxyMapGateClass> 
 
 
 template <class CONTAINER, class T>
-static bool Find_Item(RefCountPtr<T> &result, CONTAINER &container, int id)	// NAME 3 agree qwen+sonnet: what it does
+static bool Find_Item(RefCountPtr<T> &result, CONTAINER &container, unsigned int id)	// NAME 3 agree qwen+sonnet [result 2, container 2, id 2]: what it does
 {
 	CONTAINER::iterator it = container.find(id);
 	if (it != container.end()) {
@@ -125,11 +125,11 @@ static bool Find_Item(RefCountPtr<T> &result, CONTAINER &container, int id)	// N
 		return(true);
 	}	return(false);
 }
-// 0x7B0E10: Create_Item<GalaxyMapRenderGateClass> (0x7A8B70 calls it)
+// 0x7B0E10: Create_Item<GalaxyMapRender::GateRender> (0x7A8B70 calls it)
 template <class CONTAINER, class T, class DATA>
 static bool Create_Item(RefCountPtr<T> &result, CONTAINER &container, const RefCountPtr<DATA> &data, const RefCountPtr<SceneClass> &scene)	// NAME 3 agree qwen+sonnet: what it does
 {
-	int id = data->Get_Hash_ID();
+	unsigned int id = data->Get_Hash_ID();  // NAME 2 builder
 	if (!Find_Item(result, container, id)) {
 		result = Create_NEW(New_Item(data));
 		container[id] = result;
@@ -146,7 +146,7 @@ static bool Create_Item(RefCountPtr<T> &result, CONTAINER &container, const RefC
 
 
 template <class CONTAINER>
-static void Remove_Item(CONTAINER &container, const RefCountPtr<GalaxyMapRenderItemClass> &item)	// NAME 3 agree qwen+sonnet: what it does
+static void Remove_Item(CONTAINER &container, const RefCountPtr<GalaxyMapRender::BaseRender> &item)	// NAME 3 agree qwen+sonnet [container 2, item 2]: what it does
 {
 	CONTAINER::iterator it = container.find(item->Get_Data()->Get_Hash_ID());
 	FAIL_IF(it == container.end()) { return; }
@@ -169,7 +169,7 @@ template <class CONTAINER>
 static void Remove_Stale_Items(CONTAINER &container)	// NAME 3 agree qwen+sonnet: what it does
 {
 	for (CONTAINER::iterator it = container.begin(); it != container.end(); ) {
-		const RefCountPtr<GalaxyMapDataClass> &data = (*it).second->Get_Data();	// NAME 2 builder: map data for this item
+		const RefCountPtr<GalaxyMapClass::BaseData> &data = (*it).second->Get_Data();	// NAME 2 builder: map data for this item
 		if (data->Is_In_Galaxy_Map()) {
 			++it;
 		} else {
@@ -252,7 +252,7 @@ static void Find_Nearest_Second(RefCountPtr<T> &result, CONTAINER &container, co
 
 
 
-GalaxyMapRendererClass::GalaxyMapRendererClass(GalaxyMapClient *map) :
+GalaxyMapRender::GalaxyMapRender(GalaxyMapClient *map) :
 	GalaxyMap(map), HomeSectorID(0), Unknown14(FLT_MAX, FLT_MAX), Unknown1C(-FLT_MAX, -FLT_MAX), Version(0), NextUpdateTime(0),
 	Systems(100), Sectors(100), Gates(100), Point(0.0f, 0.0f, 0.0f), MaxSystemRadius(1.0f), SystemZoomMinRadius(10.0f)
 {
@@ -265,13 +265,13 @@ GalaxyMapRendererClass::GalaxyMapRendererClass(GalaxyMapClient *map) :
 	Load_Ini();
 }
 
-GalaxyMapRendererClass::~GalaxyMapRendererClass()
+GalaxyMapRender::~GalaxyMapRender()  // NAME 5 thunk confirmed
 {
 	Clear();
 	Unknown_BE67BC->Unload("fc_radar.ini");
 }
 
-void GalaxyMapRendererClass::Clear()
+void GalaxyMapRender::Clear()
 {
 	Unknown_7A9840();
 	UpdateList.clear();
@@ -281,13 +281,13 @@ void GalaxyMapRendererClass::Clear()
 	Version = 0;
 }
 
-void GalaxyMapRendererClass::Load_Ini()
+void GalaxyMapRender::Load_Ini()
 {
 	INIClass ini("galaxy_map_c.ini");
 	SystemZoomMinRadius = ini.Get_Float("Render", "SystemZoomMinRadius", SystemZoomMinRadius);
 }
 
-bool GalaxyMapRendererClass::Has_Pick()
+bool GalaxyMapRender::Has_Pick()
 {
 	if (PickedSystem || PickedSector || PickedGate) { return(true); }
 	return(false);
@@ -327,7 +327,7 @@ bool GalaxyMapRendererClass::Has_Pick()
 
 
 
-void GalaxyMapRendererClass::Unknown_7A6AB0(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera)
+void GalaxyMapRender::Unknown_7A6AB0(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera)  // NAME 1 neutral
 {
 
 
@@ -355,7 +355,7 @@ void GalaxyMapRendererClass::Unknown_7A6AB0(const RefCountPtr<SceneClass> &scene
 
 
 
-void GalaxyMapRendererClass::Unknown_7A6DD0()
+void GalaxyMapRender::Unknown_7A6DD0()  // NAME 1 neutral
 {
 	FAIL_IF(!HomeSectorRObj) { return; }
 	if (HomeSectorRObj->Peek_Scene()) { HomeSectorRObj->Remove(); }
@@ -382,7 +382,7 @@ void GalaxyMapRendererClass::Unknown_7A6DD0()
 
 
 
-bool GalaxyMapRendererClass::Unknown_7A7070(bool arg)
+bool GalaxyMapRender::Unknown_7A7070(bool arg)  // NAME 1 neutral
 {
 
 	FAIL_IF(!GalaxyMap) { return(false); }
@@ -400,7 +400,7 @@ bool GalaxyMapRendererClass::Unknown_7A7070(bool arg)
 		Unknown_7A7D70(true);
 		return(true);
 	}
-	for (std::vector<RefCountPtr<GalaxyMapRenderItemClass> >::iterator it = UpdateList.begin(); it != UpdateList.end(); ++it) {
+	for (std::vector<RefCountPtr<GalaxyMapRender::BaseRender> >::iterator it = UpdateList.begin(); it != UpdateList.end(); ++it) {  // NAME 2 builder
 		(*it)->Update();
 	}
 
@@ -441,7 +441,7 @@ bool GalaxyMapRendererClass::Unknown_7A7070(bool arg)
 
 
 
-void GalaxyMapRendererClass::Unknown_7A72C0(float x, float y)
+void GalaxyMapRender::Unknown_7A72C0(float x, float y)  // NAME 1 neutral
 {
 	FAIL_IF(!Camera) { return; }
 	Vector3 from;
@@ -459,13 +459,13 @@ void GalaxyMapRendererClass::Unknown_7A72C0(float x, float y)
 	Unknown_7A7D70(changed);
 }
 
-void GalaxyMapRendererClass::Unknown_7A7450()
+void GalaxyMapRender::Unknown_7A7450()  // NAME 1 neutral
 {
 	Unknown_7A7D70(Unknown_7A9840());
 }
 
 
-bool GalaxyMapRendererClass::Unknown_7A7560()
+bool GalaxyMapRender::Unknown_7A7560()  // NAME 1 neutral
 {
 	bool changed = false;
 	Matrix3D tm = Camera->Get_Transform();
@@ -475,7 +475,7 @@ bool GalaxyMapRendererClass::Unknown_7A7560()
 	Vector3 from = tm.Get_Translation();
 	Vector3 to = from; to += (Point - from) * 2.0f;
 	LineSegClass ray(from, to);
-	RefCountPtr<GalaxyMapRenderSystemClass> system;
+	RefCountPtr<GalaxyMapRender::SystemRender> system;  // NAME 2 builder
 	Find_Nearest_Second(system, Systems, ray, Point);
 	if (system != PickedSystem) {
 		Unknown_7A9840();
@@ -483,7 +483,7 @@ bool GalaxyMapRendererClass::Unknown_7A7560()
 		changed = true;
 	}
 	if (PickedSystem) {
-		RefCountPtr<GalaxyMapRenderSectorClass> sector;
+		RefCountPtr<GalaxyMapRender::SectorRender> sector;  // NAME 2 builder
 		PickedSystem->Find_Nearest_Sector(sector, ray, Point);
 		if (sector != PickedSector) {
 			changed = true;
@@ -499,10 +499,10 @@ bool GalaxyMapRendererClass::Unknown_7A7560()
 			search = (d <= 0.0f || d >= Unknown_B9E93C);
 		}
 		if (search) {
-			RefCountPtr<GalaxyMapRenderGateClass> gate;
+			RefCountPtr<GalaxyMapRender::GateRender> gate;  // NAME 2 builder
 			float nearest = Unknown_B9E93C;
 			for (RenderGatesType::iterator g = Gates.begin(); g != Gates.end(); ++g) {
-				const RefCountPtr<GalaxyMapRenderGateClass> &item = (*g).second;
+				const RefCountPtr<GalaxyMapRender::GateRender> &item = (*g).second;  // NAME 2 builder
 				if (!item->Intra) {
 					float dist = item->Distance_To_Point(Point);
 					if (dist > 0.0f && dist < nearest) {
@@ -534,7 +534,7 @@ bool GalaxyMapRendererClass::Unknown_7A7560()
 
 
 
-void GalaxyMapRendererClass::Unknown_7A7D70(bool changed)
+void GalaxyMapRender::Unknown_7A7D70(bool changed)  // NAME 1 neutral
 {
 	if (changed) {
 		bool show = true;
@@ -717,7 +717,7 @@ void GalaxyMapRendererClass::Unknown_7A7D70(bool changed)
 
 
 // 0x7A83D0
-void GalaxyMapRendererClass::Unknown_7A83D0(SphereClass &sphere, bool arg)
+void GalaxyMapRender::Unknown_7A83D0(SphereClass &sphere, bool arg)  // NAME 1 neutral
 {
 	if (PickedSystem) {
 		RenderObjClass *robj = PickedSystem->Peek_RObj();	// NAME 3 agree qwen+sonnet
@@ -731,7 +731,7 @@ void GalaxyMapRendererClass::Unknown_7A83D0(SphereClass &sphere, bool arg)
 		}
 		sphere.Radius = MAX(SystemZoomMinRadius, sphere.Radius);
 		if (arg) { sphere.Radius = sphere.Radius + sphere.Radius; }
-	} else if (GalaxyMapRenderGateClass *gate = PickedGate.Peek()) {
+	} else if (GalaxyMapRender::GateRender *gate = PickedGate.Peek()) {
 		if (arg) {
 			Vector3 a;
 			Vector3 b;
@@ -787,10 +787,10 @@ void GalaxyMapRendererClass::Unknown_7A83D0(SphereClass &sphere, bool arg)
 
 
 
-bool GalaxyMapRendererClass::Set_Home_Sector(int arg)
+bool GalaxyMapRender::Set_Home_Sector(int arg)
 {
 	HomeSectorID = arg;
-	RefCountPtr<GalaxyMapRenderSectorClass> sector;
+	RefCountPtr<GalaxyMapRender::SectorRender> sector;  // NAME 2 builder
 	Find_Item(sector, Sectors, arg);
 	if (!sector) { return(false); }
 	Vector3 pos;
@@ -805,12 +805,12 @@ bool GalaxyMapRendererClass::Set_Home_Sector(int arg)
 	return(true);
 }
 
-bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
+bool GalaxyMapRender::Get_Home_Bounds(SphereClass &sphere)
 {
-	RefCountPtr<GalaxyMapRenderSectorClass> sector;
+	RefCountPtr<GalaxyMapRender::SectorRender> sector;  // NAME 2 builder
 	Find_Item(sector, Sectors, HomeSectorID);
 	if (sector) {
-		const RefCountPtr<GalaxyMapRenderSystemClass> &saved = PickedSystem;
+		const RefCountPtr<GalaxyMapRender::SystemRender> &saved = PickedSystem;  // NAME 2 builder
 		PickedSystem = sector->System;
 		Unknown_7A83D0(sphere, false);
 		PickedSystem = saved;
@@ -857,7 +857,7 @@ bool GalaxyMapRendererClass::Get_Home_Bounds(SphereClass &sphere)
 
 
 // 0x7A8B70: rebuild the links between the systems, sectors and gates on the map.
-void GalaxyMapRendererClass::Unknown_7A8B70()
+void GalaxyMapRender::Unknown_7A8B70()  // NAME 1 neutral
 {
 
 
@@ -871,7 +871,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 	GalaxyMapSystemIteratorClass systems(GalaxyMap);	// NAME 2 builder: system iterator
 	for (; systems.Get_Current(); systems.Next()) {
-		RefCountPtr<GalaxyMapRenderSystemClass> render;	// NAME 2 builder: system render item
+		RefCountPtr<GalaxyMapRender::SystemRender> render;	// NAME 2 builder: system render item
 		bool created = Create_Item(render, Systems, systems.Get_Current(), Scene);	// NAME 2 builder: true for a new system
 		if (created == false) {
 			render->Clear_Sectors();
@@ -880,7 +880,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 	GalaxyMapSectorIteratorClass sectors(GalaxyMap);	// NAME 2 builder: sector iterator
 	for (; sectors.Get_Current(); sectors.Next()) {
-		RefCountPtr<GalaxyMapRenderSectorClass> render;	// NAME 2 builder: sector render item
+		RefCountPtr<GalaxyMapRender::SectorRender> render;	// NAME 2 builder: sector render item
 		bool created = Create_Item(render, Sectors, sectors.Get_Current(), Scene);	// NAME 2 builder: true for a new sector
 		if (created == false) {
 			render->Clear_Gates();
@@ -897,10 +897,10 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 	GalaxyMapGateIteratorClass gates(GalaxyMap);	// NAME 2 builder: gate iterator
 	for (; gates.Get_Current(); gates.Next()) {
-		RefCountPtr<GalaxyMapRenderGateClass> render;	// NAME 2 builder: gate render item
+		RefCountPtr<GalaxyMapRender::GateRender> render;	// NAME 2 builder: gate render item
 		Create_Item(render, Gates, gates.Get_Current(), Scene);
 		if (render->Link_Sectors(Sectors) == false) {
-			RefCountPtr<GalaxyMapRenderItemClass> item(render);	// NAME 2 builder
+			RefCountPtr<GalaxyMapRender::BaseRender> item(render);	// NAME 2 builder
 			Remove_Item(Gates, item);
 		}
 	}
@@ -942,7 +942,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 
 
 
-void GalaxyMapRendererClass::Unknown_7A9500()
+void GalaxyMapRender::Unknown_7A9500()  // NAME 1 neutral
 {
 	Unknown14.Set(FLT_MAX, FLT_MAX);
 	Unknown1C.Set(-FLT_MAX, -FLT_MAX);
@@ -950,9 +950,9 @@ void GalaxyMapRendererClass::Unknown_7A9500()
 	for (RenderSystemsType::iterator it = Systems.begin(); it != Systems.end(); ++it) {
 
 
-		GalaxyMapRenderSystemClass *sys_rend = (*it).second.Peek();
+		GalaxyMapRender::SystemRender *sys_rend = (*it).second.Peek();  // NAME 2 builder
 		FAIL_IF(!sys_rend) { continue; }
-		const SphereClass &sphere = sys_rend->Unknown_7AAB60(GalaxyMap);
+		const SphereClass &sphere = sys_rend->Update_Sector_Positions(GalaxyMap);  // NAME 2 builder
 		Unknown_7A97A0(sphere);
 		if (sphere.Radius > MaxSystemRadius) { MaxSystemRadius = sphere.Radius; }
 	}
@@ -969,7 +969,7 @@ void GalaxyMapRendererClass::Unknown_7A9500()
 	}
 }
 
-void GalaxyMapRendererClass::Unknown_7A97A0(const SphereClass &sphere)
+void GalaxyMapRender::Unknown_7A97A0(const SphereClass &sphere)  // NAME 1 neutral
 {
 	float v = (sphere.Center.X - sphere.Radius) - SystemZoomMinRadius;
 	if (v < Unknown14.X) { Unknown14.X = v; }
@@ -981,7 +981,7 @@ void GalaxyMapRendererClass::Unknown_7A97A0(const SphereClass &sphere)
 	if (Unknown1C.Y < v) { Unknown1C.Y = v; }
 }
 
-bool GalaxyMapRendererClass::Unknown_7A9840()
+bool GalaxyMapRender::Unknown_7A9840()  // NAME 1 neutral
 {
 	bool result = false;
 	if (PickedSystem) {
@@ -1052,8 +1052,8 @@ bool GalaxyMapRendererClass::Unknown_7A9840()
 
 
 
-void GalaxyMapRenderItemClass::Release_Item() { Remove_From_Scene(); }	// 0x7A9920
-bool GalaxyMapRenderItemClass::Add_To_Scene(const RefCountPtr<SceneClass> &scene)
+void GalaxyMapRender::BaseRender::Release_Item() { Remove_From_Scene(); }	// 0x7A9920
+bool GalaxyMapRender::BaseRender::Add_To_Scene(const RefCountPtr<SceneClass> &scene)  // NAME 2 builder [scene 2]
 {
 	FAIL_IF(!scene) { return(false); }
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
@@ -1064,7 +1064,7 @@ bool GalaxyMapRenderItemClass::Add_To_Scene(const RefCountPtr<SceneClass> &scene
 	return(false);
 }
 
-SceneClass *GalaxyMapRenderItemClass::Remove_From_Scene()
+SceneClass *GalaxyMapRender::BaseRender::Remove_From_Scene()
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 	if (robj) {
@@ -1077,7 +1077,7 @@ SceneClass *GalaxyMapRenderItemClass::Remove_From_Scene()
 	return(NULL);
 }
 
-bool GalaxyMapRenderMeshClass::Intersect(const LineSegClass &ray, Vector3 *contact)
+bool GalaxyMapRender::ObjectRender::Intersect(const LineSegClass &ray, Vector3 *contact)  // NAME 2 builder [ray 2, contact 2]
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 	if (!robj) { return(false); }
@@ -1095,12 +1095,12 @@ bool GalaxyMapRenderMeshClass::Intersect(const LineSegClass &ray, Vector3 *conta
 	return(false);
 }
 
-GalaxyMapRenderMeshClass::GalaxyMapRenderMeshClass() :
+GalaxyMapRender::ObjectRender::ObjectRender() :  // NAME 5 thunk confirmed
 	Scale(1.0f, 1.0f, 1.0f)
 {
 }
-void GalaxyMapRenderMeshClass::Release_Item() { Remove_From_Scene(); RObj = NULL; }	// 0x7A9CE0  // NAME 1 neutral: what it does
-bool GalaxyMapRenderMeshClass::Set_RObj(const char *name)
+void GalaxyMapRender::ObjectRender::Release_Item() { Remove_From_Scene(); RObj = NULL; }	// 0x7A9CE0  // NAME 1 neutral: what it does
+bool GalaxyMapRender::ObjectRender::Set_RObj(const char *name)  // NAME 2 builder [name 2]
 {
 	RefCountPtr<RenderObjClass> robj;	// NAME 3 agree qwen+sonnet
 	if (name && *name) {
@@ -1109,7 +1109,7 @@ bool GalaxyMapRenderMeshClass::Set_RObj(const char *name)
 	return(Set_RObj(robj));
 }
 
-bool GalaxyMapRenderMeshClass::Set_RObj(const RefCountPtr<RenderObjClass> &robj)
+bool GalaxyMapRender::ObjectRender::Set_RObj(const RefCountPtr<RenderObjClass> &robj)  // NAME 2 builder
 {
 	SceneClass *scene = Remove_From_Scene();
 	RObj = robj;
@@ -1139,7 +1139,7 @@ bool GalaxyMapRenderMeshClass::Set_RObj(const RefCountPtr<RenderObjClass> &robj)
 
 
 
-void GalaxyMapRenderMeshClass::Set_Scale(const Vector3 &scale)
+void GalaxyMapRender::ObjectRender::Set_Scale(const Vector3 &scale)  // NAME 2 builder [scale 2]
 {
 	FAIL_IF(!RObj) { return; }
 
@@ -1154,7 +1154,7 @@ void GalaxyMapRenderMeshClass::Set_Scale(const Vector3 &scale)
 	}
 }
 
-void GalaxyMapRenderMeshClass::Set_Color(const Vector3 &color)
+void GalaxyMapRender::ObjectRender::Set_Color(const Vector3 &color)  // NAME 2 builder [color 2]
 {
 	Unknown_496110(RObj.Peek(), color.X, color.Y, color.Z);
 }
@@ -1165,19 +1165,19 @@ void GalaxyMapRenderMeshClass::Set_Color(const Vector3 &color)
 
 
 
-void GalaxyMapRenderMeshClass::Get_Position(Vector3 &position)
+void GalaxyMapRender::ObjectRender::Get_Position(Vector3 &position)  // NAME 2 builder [position 2]
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!robj) { return; }
 	position = robj->Get_Position();
 }
-GalaxyMapRenderLineClass::GalaxyMapRenderLineClass()
+GalaxyMapRender::LineRender::LineRender()  // NAME 5 thunk confirmed
 {
 	Line = Create_NEW(new GalaxyMapLineRObj());
 }
-void GalaxyMapRenderLineClass::Release_Item() { Remove_From_Scene(); Line = NULL; }	// 0x7AA3C0  // NAME 1 neutral: what it does
-RenderObjClass *GalaxyMapRenderLineClass::Peek_RObj() { return(Line.Peek()); }	// 0x7AA400  // NAME 2 builder: the base's
-GalaxyMapRenderSystemClass::GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyMapSystemClass> &data) :
+void GalaxyMapRender::LineRender::Release_Item() { Remove_From_Scene(); Line = NULL; }	// 0x7AA3C0  // NAME 1 neutral: what it does
+RenderObjClass *GalaxyMapRender::LineRender::Peek_RObj() { return(Line.Peek()); }	// 0x7AA400  // NAME 2 builder: the base's
+GalaxyMapRender::SystemRender::SystemRender(const RefCountPtr<GalaxyMapClass::SystemData> &data) :
 	Data(data), Position(false)
 {
 	RefCountPtr<GalaxyMapSystemRObj> robj = Create_NEW(new GalaxyMapSystemRObj(Data));	// NAME 3 agree qwen+sonnet
@@ -1185,26 +1185,26 @@ GalaxyMapRenderSystemClass::GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyM
 }
 
 
-GalaxyMapRenderSystemClass::~GalaxyMapRenderSystemClass()
+GalaxyMapRender::SystemRender::~SystemRender()  // NAME 5 thunk confirmed
 {
 	Release_Item();
 
 
 }
 
-inline void GalaxyMapRenderSystemClass::Release_Item()
+inline void GalaxyMapRender::SystemRender::Release_Item()  // NAME 2 builder
 {
-	GalaxyMapRenderMeshClass::Release_Item();
+	ObjectRender::Release_Item();
 	Clear_Sectors();
 	Data = NULL;
 }
 
-void GalaxyMapRenderSystemClass::Clear_Sectors()
+void GalaxyMapRender::SystemRender::Clear_Sectors()
 {
 	Sectors.clear();
 }
 
-void GalaxyMapRenderSystemClass::Add_Sector(const RefCountPtr<GalaxyMapRenderSectorClass> &sector)
+void GalaxyMapRender::SystemRender::Add_Sector(const RefCountPtr<GalaxyMapRender::SectorRender> &sector)
 {
 	Sectors.push_back(sector);
 }
@@ -1237,18 +1237,18 @@ void GalaxyMapRenderSystemClass::Add_Sector(const RefCountPtr<GalaxyMapRenderSec
 
 
 
-const SphereClass &GalaxyMapRenderSystemClass::Unknown_7AAB60(GalaxyMapClient *map)
+const SphereClass &GalaxyMapRender::SystemRender::Update_Sector_Positions(GalaxyMapClient *map)
 {
-	static SphereClass sphere;
+	static SphereClass _null_sphere;  // NAME 2 builder; was sphere: order-fit (D319); returned when there is nothing to place
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 
-	FAIL_IF(!robj) { return(sphere); }
-	FAIL_IF(!map) { return(sphere); }
+	FAIL_IF(!robj) { return(_null_sphere); }
+	FAIL_IF(!map) { return(_null_sphere); }
 	Vector3 pos = Data->Position; pos *= Data->Scale;
 	pos = map->Unknown_7A5470(pos);
 	robj->Set_Position(pos);
 	std::vector<Vector3> points;
-	for (std::vector<RefCountPtr<GalaxyMapRenderSectorClass> >::iterator it = Sectors.begin(); it != Sectors.end(); ++it) {
+	for (std::vector<RefCountPtr<GalaxyMapRender::SectorRender> >::iterator it = Sectors.begin(); it != Sectors.end(); ++it) {  // NAME 2 builder
 
 
 
@@ -1257,7 +1257,7 @@ const SphereClass &GalaxyMapRenderSystemClass::Unknown_7AAB60(GalaxyMapClient *m
 
 
 
-		const RefCountPtr<GalaxyMapRenderSectorClass> &sector = *it;
+		const RefCountPtr<GalaxyMapRender::SectorRender> &sector = *it;  // NAME 2 builder
 		FAIL_IF(!sector) { continue; }
 		Vector3 point;
 		sector->Update_Position(map, pos, &point);
@@ -1273,10 +1273,10 @@ const SphereClass &GalaxyMapRenderSystemClass::Unknown_7AAB60(GalaxyMapClient *m
 
 
 
-void GalaxyMapRenderSystemClass::Show_Sectors()
+void GalaxyMapRender::SystemRender::Show_Sectors()
 {
-	for (std::vector<RefCountPtr<GalaxyMapRenderSectorClass> >::iterator it = Sectors.begin(); it != Sectors.end(); ++it) {
-		const RefCountPtr<GalaxyMapRenderSectorClass> &sector = *it;
+	for (std::vector<RefCountPtr<GalaxyMapRender::SectorRender> >::iterator it = Sectors.begin(); it != Sectors.end(); ++it) {  // NAME 2 builder
+		const RefCountPtr<GalaxyMapRender::SectorRender> &sector = *it;  // NAME 2 builder
 		FAIL_IF(!sector) { continue; }
 		sector->Unknown_7AC130(true, false, true, false);
 	}
@@ -1284,7 +1284,7 @@ void GalaxyMapRenderSystemClass::Show_Sectors()
 
 
 
-void GalaxyMapRenderSystemClass::Find_Nearest_Sector(RefCountPtr<GalaxyMapRenderSectorClass> &result, const LineSegClass &ray, const Vector3 &pos)
+void GalaxyMapRender::SystemRender::Find_Nearest_Sector(RefCountPtr<GalaxyMapRender::SectorRender> &result, const LineSegClass &ray, const Vector3 &pos)
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!robj) { return; }
@@ -1293,14 +1293,14 @@ void GalaxyMapRenderSystemClass::Find_Nearest_Sector(RefCountPtr<GalaxyMapRender
 }
 
 
-void GalaxyMapRenderSystemClass::Clear_Highlight()
+void GalaxyMapRender::SystemRender::Clear_Highlight()
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!robj) { return; }
 	((GalaxyMapSystemRObj *)robj)->Set_Highlight(false);
 }
 
-void GalaxyMapRenderSystemClass::Unknown_7AAED0(bool on)
+void GalaxyMapRender::SystemRender::Unknown_7AAED0(bool on)  // NAME 1 neutral
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!robj) { return; }
@@ -1309,7 +1309,7 @@ void GalaxyMapRenderSystemClass::Unknown_7AAED0(bool on)
 
 
 
-GalaxyMapRenderSectorClass::GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapSectorClass> &data) :
+GalaxyMapRender::SectorRender::SectorRender(const RefCountPtr<GalaxyMapClass::SectorData> &data) :
 	Data(data), IsPlanet(false), Explored(false)
 {
 	const char *name;
@@ -1352,14 +1352,14 @@ GalaxyMapRenderSectorClass::GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyM
 	Name->Unknown_6D88F0(0xff000001, 0xffffff, 0xffffff, 0xff000001);
 }
 
-GalaxyMapRenderSectorClass::~GalaxyMapRenderSectorClass()
+GalaxyMapRender::SectorRender::~SectorRender()  // NAME 5 thunk confirmed
 {
 	Release_Item();
 }
 
-inline void GalaxyMapRenderSectorClass::Release_Item()
+inline void GalaxyMapRender::SectorRender::Release_Item()  // NAME 2 builder
 {
-	GalaxyMapRenderMeshClass::Release_Item();
+	ObjectRender::Release_Item();
 	Dot = NULL;
 	Name = NULL;
 	System = NULL;
@@ -1368,10 +1368,10 @@ inline void GalaxyMapRenderSectorClass::Release_Item()
 }
 
 // 0x7AB6D0: the key through the sector's inline Get_System_ID and the early return give the client's find call and registers
-bool GalaxyMapRenderSectorClass::Attach_To_System(RenderSystemsType &systems, bool explored)
+bool GalaxyMapRender::SectorRender::Attach_To_System(RenderSystemsType &systems, bool explored)
 {
 	Explored = explored;
-	RefCountPtr<GalaxyMapRenderSystemClass> system; Vector3 color;
+	RefCountPtr<GalaxyMapRender::SystemRender> system; Vector3 color;  // NAME 2 builder [system 2, color 2]
 	if (!Find_Item(system, systems, Data->Get_System_ID())) {
 		return(false);
 	}
@@ -1400,7 +1400,7 @@ bool GalaxyMapRenderSectorClass::Attach_To_System(RenderSystemsType &systems, bo
 
 
 
-void GalaxyMapRenderSectorClass::Update_Position(GalaxyMapClient *map, const Vector3 &offset, Vector3 *position)
+void GalaxyMapRender::SectorRender::Update_Position(GalaxyMapClient *map, const Vector3 &offset, Vector3 *position)
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 
@@ -1429,11 +1429,11 @@ void GalaxyMapRenderSectorClass::Update_Position(GalaxyMapClient *map, const Vec
 
 
 
-Vector3 &GalaxyMapRenderSectorClass::Get_Color(Vector3 &color, bool invert)
+Vector3 &GalaxyMapRender::SectorRender::Get_Color(Vector3 &color, bool invert)  // NAME 2 builder [color 2]
 {
 	color.Set(0.35f, 0.35f, 0.35f);
 	if (Explored && System) {
-		GalaxyMapSystemClass *sys_data = System->Data.Peek();
+		GalaxyMapClass::SystemData *sys_data = System->Data.Peek();  // NAME 2 builder
 
 
 
@@ -1452,18 +1452,18 @@ Vector3 &GalaxyMapRenderSectorClass::Get_Color(Vector3 &color, bool invert)
 	return(color);
 }
 
-bool GalaxyMapRenderSectorClass::Add_To_Scene(const RefCountPtr<SceneClass> &scene)
+bool GalaxyMapRender::SectorRender::Add_To_Scene(const RefCountPtr<SceneClass> &scene)  // NAME 5 thunk confirmed [scene 2]
 {
-	if (GalaxyMapRenderMeshClass::Add_To_Scene(scene)) {
+	if (ObjectRender::Add_To_Scene(scene)) {
 		if (Dot) { Dot->Add(scene.Peek()); }
 		return(true);
 	}
 	return(false);
 }
 
-SceneClass *GalaxyMapRenderSectorClass::Remove_From_Scene()
+SceneClass *GalaxyMapRender::SectorRender::Remove_From_Scene()  // NAME 5 thunk confirmed
 {
-	SceneClass *scene = GalaxyMapRenderMeshClass::Remove_From_Scene();
+	SceneClass *scene = ObjectRender::Remove_From_Scene();  // NAME 2 builder
 	if (scene) {
 		if (Dot) { Dot->Remove(); }
 	}
@@ -1477,7 +1477,7 @@ SceneClass *GalaxyMapRenderSectorClass::Remove_From_Scene()
 
 
 
-void GalaxyMapRenderSectorClass::Update()
+void GalaxyMapRender::SectorRender::Update()  // NAME 2 builder
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 
@@ -1488,17 +1488,17 @@ void GalaxyMapRenderSectorClass::Update()
 	robj->Set_Transform(tm);
 }
 
-void GalaxyMapRenderSectorClass::Add_Gate(const RefCountPtr<GalaxyMapRenderGateClass> &gate)
+void GalaxyMapRender::SectorRender::Add_Gate(const RefCountPtr<GalaxyMapRender::GateRender> &gate)
 {
 	Gates.push_back(gate);
 }
 
-void GalaxyMapRenderSectorClass::Clear_Gates()
+void GalaxyMapRender::SectorRender::Clear_Gates()
 {
 	Gates.clear();
 }
 
-void GalaxyMapRenderSectorClass::Update_Color(bool invert)
+void GalaxyMapRender::SectorRender::Update_Color(bool invert)
 {
 	Vector3 color;
 	Set_Color(Get_Color(color, invert));
@@ -1507,7 +1507,7 @@ void GalaxyMapRenderSectorClass::Update_Color(bool invert)
 
 
 
-void GalaxyMapRenderSectorClass::Unknown_7AC130(bool visible, bool show_inter, bool show_intra, bool place_name)
+void GalaxyMapRender::SectorRender::Unknown_7AC130(bool visible, bool show_inter, bool show_intra, bool place_name)  // NAME 1 neutral [show_inter 2, show_intra 2]
 {
 	RenderObjClass *robj = Peek_RObj();	// NAME 3 agree qwen+sonnet
 
@@ -1519,7 +1519,7 @@ void GalaxyMapRenderSectorClass::Unknown_7AC130(bool visible, bool show_inter, b
 
 
 	std::vector<float> angles;
-	for (std::vector<RefCountPtr<GalaxyMapRenderGateClass> >::iterator it = Gates.begin(); it != Gates.end(); ++it) {
+	for (std::vector<RefCountPtr<GalaxyMapRender::GateRender> >::iterator it = Gates.begin(); it != Gates.end(); ++it) {  // NAME 2 builder
 		float angle = (*it)->Unknown_7AD090(show_inter, show_intra, place_name);
 		if (place_name) { angles.push_back(angle); }
 	}
@@ -1569,21 +1569,21 @@ void GalaxyMapRenderSectorClass::Unknown_7AC130(bool visible, bool show_inter, b
 	}
 }
 
-const RefCountPtr<GalaxyMapRenderGateClass> &GalaxyMapRenderSectorClass::Find_Gate_To(const RefCountPtr<GalaxyMapRenderSectorClass> &to)
+const RefCountPtr<GalaxyMapRender::GateRender> &GalaxyMapRender::SectorRender::Get_Gate(const RefCountPtr<GalaxyMapRender::SectorRender> &to) const
 {
-	for (std::vector<RefCountPtr<GalaxyMapRenderGateClass> >::iterator it = Gates.begin(); it != Gates.end(); ++it) {
+	for (std::vector<RefCountPtr<GalaxyMapRender::GateRender> >::const_iterator it = Gates.begin(); it != Gates.end(); ++it) {  // NAME 2 builder
 		if ((*it)->To == to) { return(*it); }
 	}
-	static RefCountPtr<GalaxyMapRenderGateClass> none;
-	return(none);
+	static RefCountPtr<GalaxyMapRender::GateRender> _null;  // NAME 2 builder; was none: order-fit (D319); galaxy_map.cpp's four have the same name
+	return(_null);
 }
 
-GalaxyMapRenderGateClass::GalaxyMapRenderGateClass(const RefCountPtr<GalaxyMapGateClass> &data) :
+GalaxyMapRender::GateRender::GateRender(const RefCountPtr<GalaxyMapClass::GateData> &data) :
 	Data(data), Intra(false), Flipped(false)
 {
 }
 
-void GalaxyMapRenderGateClass::Release_Item()
+void GalaxyMapRender::GateRender::Release_Item()  // NAME 2 builder
 {
 	Remove_From_Scene();
 	Line = NULL;
@@ -1592,13 +1592,13 @@ void GalaxyMapRenderGateClass::Release_Item()
 	Data = NULL;
 }
 
-bool GalaxyMapRenderGateClass::Link_Sectors(RenderSectorsType &sectors)
+bool GalaxyMapRender::GateRender::Link_Sectors(RenderSectorsType &sectors)
 {
 	From = NULL;
 	To = NULL;
-	RefCountPtr<GalaxyMapRenderSectorClass> from;
+	RefCountPtr<GalaxyMapRender::SectorRender> from;  // NAME 2 builder
 	if (!Find_Item(from, sectors, Data->Get_From_Sector_ID())) { return(false); }
-	RefCountPtr<GalaxyMapRenderSectorClass> to;
+	RefCountPtr<GalaxyMapRender::SectorRender> to;  // NAME 2 builder
 	if (!Find_Item(to, sectors, Data->Get_To_Sector_ID())) { return(false); }
 	From = from;
 	To = to;
@@ -1677,7 +1677,7 @@ bool GalaxyMapRenderGateClass::Link_Sectors(RenderSectorsType &sectors)
 
 
 
-void GalaxyMapRenderGateClass::Unknown_7ACEF0(INIClass &ini)
+void GalaxyMapRender::GateRender::Unknown_7ACEF0(INIClass &ini)  // NAME 1 neutral
 {
 	Vector3 color;
 	FAIL_IF(!From) {
@@ -1691,7 +1691,7 @@ void GalaxyMapRenderGateClass::Unknown_7ACEF0(INIClass &ini)
 }
 
 
-RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
+RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRender::LineRender::Get_Line()  // NAME 2 builder
 {
 	return(Line);
 }
@@ -1701,7 +1701,7 @@ RefCountPtr<GalaxyMapLineRObj> &GalaxyMapRenderLineClass::Get_Line()
 
 
 
-float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra, bool place)
+float GalaxyMapRender::GateRender::Unknown_7AD090(bool show_inter, bool show_intra, bool place)  // NAME 1 neutral
 {
 	float angle = 0.0f;
 	RenderObjClass *robj = Peek_RObj(); RefCountPtr<GalaxyMapLineRObj> &line = Get_Line();	// NAME 2 builder [robj 2, line 2]: client virtual call at 0x7AD0B3 and the gate's line render object
@@ -1755,7 +1755,7 @@ static inline float Distance_To_Line(const Vector2 &p, const Vector2 &a, const V
 	return(fabs(*side / len));
 }
 
-float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
+float GalaxyMapRender::GateRender::Distance_To_Point(const Vector3 &point)
 {
 	Vector3 a;
 	Vector3 b;
@@ -1852,7 +1852,7 @@ float GalaxyMapRenderGateClass::Distance_To_Point(const Vector3 &point)
 
 
 // line is Get_Line()'s reference (0x7AD070, inlined here; the FAIL_IF's '!line'): the client reads [esi+8] again at each use (0x7AD8FE, 0x7ADD8E, 0x7ADDC1). The side test is side <= 0.0f first, its second compare dead (0x7ADBE1)
-void GalaxyMapRenderGateClass::Unknown_7AD850(const Vector3 &point)
+void GalaxyMapRender::GateRender::Unknown_7AD850(const Vector3 &point)  // NAME 1 neutral [point 2]
 {
 
 
@@ -1861,7 +1861,7 @@ void GalaxyMapRenderGateClass::Unknown_7AD850(const Vector3 &point)
 	From->Update_Color(Flipped);
 	To->Update_Color(!Flipped);
 	line->Hidden = false;
-	const RefCountPtr<GalaxyMapRenderGateClass> &other = To->Find_Gate_To(From);
+	const RefCountPtr<GalaxyMapRender::GateRender> &other = To->Get_Gate(From);  // NAME 2 builder
 	if (other) { GalaxyMapLineRObj *l = other->Line.Peek(); if (l) l->Hidden = false; }
 	Vector3 a;
 	Vector3 b;
@@ -1982,7 +1982,7 @@ float Line_Side(const Vector2 &p, const Vector2 &a, const Vector2 &b)	// NAME 2 
 
 
 
-void GalaxyMapRenderGateClass::Update_Flip(const Vector3 &a, const Vector3 &b)
+void GalaxyMapRender::GateRender::Update_Flip(const Vector3 &a, const Vector3 &b)
 {
 	Vector3 pos;
 	To->Get_Position(pos);
@@ -1995,7 +1995,7 @@ void GalaxyMapRenderGateClass::Update_Flip(const Vector3 &a, const Vector3 &b)
 	}
 }
 
-const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Near_Sector()
+const RefCountPtr<GalaxyMapRender::SectorRender> &GalaxyMapRender::GateRender::Get_Near_Sector()
 {
 	return(Flipped ? From : To);
 }
@@ -2016,8 +2016,8 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	its instances); the destructors call Release_Item, which reaches Remove_From_Scene through
 **	the table just stored; New_Item 0x7A9370 / 0x7A93F0 are static (called without a thunk);
 **	0x7ABA70, 0x7A83D0 and 0x7A89A0 write their results through references (ret without eax).
-**	GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller,
-**	Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma
+**	GalaxyMapRender::GateRender's constructor 0x7AC870 stays out of line in its one caller,
+**	Create_Item<GalaxyMapRender::GateRender> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma
 **	(BD5: identical object without it); Create_Item returns false after the creating branch (the client's epilogue
 **	for the found case comes last).
 **	0x7A8B70's loops: Create_Item for systems and sectors as for gates (inlined there, so Find_Item
@@ -2028,6 +2028,6 @@ const RefCountPtr<GalaxyMapRenderSectorClass> &GalaxyMapRenderGateClass::Get_Nea
 **	At 0x7A8B70 the two Create_Item results and the four comparisons to false let VC6 inline
 **	the conversion for push_back at 0x7A9078 and the release at 0x7A9047. Passing Scene
 **	directly leaves the gate loop to take its own address of Scene.
-**	GalaxyMapRenderMeshClass's constructor is a .cpp function: the
+**	GalaxyMapRender::ObjectRender's constructor is a .cpp function: the
 **	client keeps an uncalled copy at 0x7A9B20, its derived constructors inline it.
 */

@@ -1,5 +1,5 @@
 """VC6's emission order for header inlines that "lag" in a /YX precompiled-header creator: a model, its checks and a
-fit for real units. Host VC6 only (vc6config's vc6_root); plain cl runs in .work/lagmodel, no machine lock, no E:.
+fit for real units. The rules behind it have been read out of the compiler since: start with emitorder.py. Host VC6 only (vc6config's vc6_root); plain cl runs in .work/lagmodel, no machine lock, no E:.
 
     python tools/vc6/lagmodel.py check                        the model's rules against the host compiler (synthetic)
     python tools/vc6/lagmodel.py order UNIT.cpp               the unit's object order with client addresses

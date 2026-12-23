@@ -63,7 +63,7 @@ StringListInterfaceClass::StringListInterfaceClass(UIMeshClass *mesh, UIViewClas
 		Lines[i] = new UIStringListLineStruct(string);
 	}
 
-	ScrollBar = new UISliderGadget(mesh->Peek_Object(), "pull_cargo01", "bar_cargo01", layer, 0, 0);
+	ScrollBar = new UIMeshSliderClass(mesh->Peek_Object(), "pull_cargo01", "bar_cargo01", layer, 0, 0);
 	Unknown64.Unknown_6870E0(ScrollBar, 1, view, 1, 0);
 }
 

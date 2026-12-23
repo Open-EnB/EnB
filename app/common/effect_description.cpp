@@ -354,7 +354,7 @@ void EffectDescription::Set_Summary(const std::string &summary)  // NAME 2 build
 **	Reconstruction notes
 **
 **	The object: EffectDescription in source order 0x8320D0-0x8342A0 with the statics' initialisers after their
-**	definitions, then its template and <sstream> instances and <xlocale>'s guarded statics 0x834CB0. ItemEffectClass
+**	definitions, then its template and <sstream> instances and <xlocale>'s guarded statics 0x834CB0. EffectGeneratorSummary
 **	(0x834D30 on) is another object, item_effect.cpp: it calls the constructor and Get_Size this object inlines.
 **	The names NameValues, DescriptionValues, match_start, match_end, value_iterator, values, strings, name_and_description, name_value_strings, description_value_strings and summary_strings are
 **	the asserts'. 0x832E00 (between Read and Set_Name, no caller and no reference in the client) is the constructor

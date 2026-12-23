@@ -9,7 +9,7 @@
 ExprLexerMatchList::ExprLexerMatchList() :
 	Begin(NULL)
 {
-	Begin = new ExprLexerMatchNodeStruct;
+	Begin = new ExprLexerMatchList::Node;
 	G_ASSERT(Begin);
 }
 
@@ -18,7 +18,7 @@ ExprLexerMatchList::ExprLexerMatchList() :
 ExprLexerMatchList::ExprLexerMatchList(const char *tokens) :
 	Begin(NULL)
 {
-	Begin = new ExprLexerMatchNodeStruct;
+	Begin = new ExprLexerMatchList::Node;
 	G_ASSERT(Begin);
 	Add_Tokens(tokens);
 }
@@ -66,10 +66,10 @@ void ExprLexerMatchList::Add_Token(const char *token)
 {
 	FAIL_IF(!token) return;
 
-	ExprLexerMatchNodeStruct *node = Begin;
+	ExprLexerMatchList::Node *node = Begin;  // NAME 2 builder
 	for (char c = *token; c != '\0'; c = *++token) {
 		if (node->Children[c] == NULL) {
-			ExprLexerMatchNodeStruct *child = new ExprLexerMatchNodeStruct;
+			ExprLexerMatchList::Node *child = new ExprLexerMatchList::Node;  // NAME 2 builder
 			node->Children[c] = child;
 			node = child;
 		} else {
@@ -95,12 +95,12 @@ int ExprLexerMatchList::Match(const char *text) const
 {
 	int best = 0;
 	int len = 0;
-	ExprLexerMatchNodeStruct *node = Begin;
+	ExprLexerMatchList::Node *node = Begin;  // NAME 2 builder
 	for (;;) {
 		if (node->Terminal) {
 			best = len;
 		}
-		std::hash_map<char, ExprLexerMatchNodeStruct *>::iterator it = node->Children.find(*text);
+		std::hash_map<char, ExprLexerMatchList::Node *>::iterator it = node->Children.find(*text);  // NAME 2 builder
 		if (it == node->Children.end()) {
 			return best;
 		}
@@ -111,9 +111,9 @@ int ExprLexerMatchList::Match(const char *text) const
 	}
 }
 
-ExprLexerMatchNodeStruct::~ExprLexerMatchNodeStruct()  // NAME 3 [~ExprLexerMatchNodeStruct, ExprLexerMatchNodeStruct]: dtor order
+ExprLexerMatchList::Node::~Node()  // NAME 3 [~Node, Node]: dtor order
 {
-	for (std::hash_map<char, ExprLexerMatchNodeStruct *>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: map iterator
+	for (std::hash_map<char, ExprLexerMatchList::Node *>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: map iterator
 		delete (*it).second;
 	}
 	Children.clear();

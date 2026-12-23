@@ -51,7 +51,7 @@ static float _max_tile = 0.0f;		// 0xBE8720: the line's tile factor at 256  // N
 
 
 // @0x7B2B30
-GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapSystemClass> &system) :
+GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapClass::SystemData> &system) :  // NAME 2 builder
 	DynamicMeshClass(_max_polys, _max_verts), UVFlags(system->HashID),
 	Color(system->Color),
 	NameOffset(0, 0),
@@ -70,10 +70,10 @@ GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapSystemClass>
 	Name->Set_Height(_name_scale);
 	Name->Unknown450 = 1;
 	switch (Placement) {
-		case GalaxyMapSystemClass::NAME_ABOVE: Name->Set_Justify(2, 0); break;
-		case GalaxyMapSystemClass::NAME_LEFT: Name->Set_Justify(0, 4); break;
-		case GalaxyMapSystemClass::NAME_RIGHT: Name->Set_Justify(0, 3); break;
-		case GalaxyMapSystemClass::NAME_BELOW: Name->Set_Justify(1, 0); break;
+		case GalaxyMapClass::SystemData::NAME_ABOVE: Name->Set_Justify(2, 0); break;
+		case GalaxyMapClass::SystemData::NAME_LEFT: Name->Set_Justify(0, 4); break;
+		case GalaxyMapClass::SystemData::NAME_RIGHT: Name->Set_Justify(0, 3); break;
+		case GalaxyMapClass::SystemData::NAME_BELOW: Name->Set_Justify(1, 0); break;
 	}
 	Texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("sm_system00.tga", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
 	Material = Create_NEW(new VertexMaterialClass);
@@ -275,10 +275,10 @@ void GalaxyMapSystemRObj::Unknown_7B3770(const Vector2 &min, const Vector2 &max,
 	End_Tri_Strip();
 	Invalidate_Cached_Bounding_Volumes();
 	switch (Placement) {
-		case GalaxyMapSystemClass::NAME_ABOVE: NameOffset.Set((min.X + max.X) * 0.5f, max.Y); break;
-		case GalaxyMapSystemClass::NAME_LEFT: NameOffset.Set(min.X, (max.Y + min.Y) * 0.5f); break;
-		case GalaxyMapSystemClass::NAME_RIGHT: NameOffset.Set(max.X, (max.Y + min.Y) * 0.5f); break;
-		case GalaxyMapSystemClass::NAME_BELOW: NameOffset.Set((min.X + max.X) * 0.5f, min.Y); break;
+		case GalaxyMapClass::SystemData::NAME_ABOVE: NameOffset.Set((min.X + max.X) * 0.5f, max.Y); break;
+		case GalaxyMapClass::SystemData::NAME_LEFT: NameOffset.Set(min.X, (max.Y + min.Y) * 0.5f); break;
+		case GalaxyMapClass::SystemData::NAME_RIGHT: NameOffset.Set(max.X, (max.Y + min.Y) * 0.5f); break;
+		case GalaxyMapClass::SystemData::NAME_BELOW: NameOffset.Set((min.X + max.X) * 0.5f, min.Y); break;
 	}
 	Unknown_7B3C60();
 }

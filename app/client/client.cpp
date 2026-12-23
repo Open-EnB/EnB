@@ -65,7 +65,7 @@ ClientClass::ClientClass() :
 	PxProcess = new PxProcessList;
 	SplineDatabase = new SplineDatabaseClass(NULL);
 	SplineDatabase->Open_Database("splines.wsd");
-	ItemTemplateList.Add(new ItemTemplateClass((int)std::numeric_limits<unsigned>::max(), -1, -1, RefCountPtr<ItemInfoClass>(),
+	ItemTemplateList.Add(new CItemTemplateClass((int)std::numeric_limits<unsigned>::max(), -1, -1, RefCountPtr<ItemInfoClass>(),
 		-1, -1, -1, 0, 0, 1, 0, 0, "Null Item", "", ""), std::numeric_limits<unsigned>::max());
 }
 
@@ -86,10 +86,10 @@ ClientClass::~ClientClass()
 		delete record->Get_Record();
 		record = next;
 	}
-	HashNodeClass<ItemTemplateClass *> *item = ItemTemplateList.First_Valid();
+	HashNodeClass<CItemTemplateClass *> *item = ItemTemplateList.First_Valid();  // NAME 2 builder [item 2]
 	while (item) {
-		HashNodeClass<ItemTemplateClass *> *next = item->Next_Valid();
-		ItemTemplateClass *value = item->Get_Record();
+		HashNodeClass<CItemTemplateClass *> *next = item->Next_Valid();  // NAME 2 builder [next 2]
+		CItemTemplateClass *value = item->Get_Record();  // NAME 2 builder [value 2]
 		ItemTemplateList.Remove(item);
 		delete value;
 		item = next;

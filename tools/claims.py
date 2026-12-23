@@ -16,6 +16,9 @@ file is attributed yet. A claim covers the functions of docs/data/app-functions.
 exact (neither `in_tree` nor `ambiguous` in the ledger docs/data/imports), at most CAP of them. Two claims conflict when
 they share a function. A claim says which functions you rebuild, not which files you may edit.
 
+A board unit claims one entry of a puzzle board: `name GalaxyMapGateClass` (docs/data/name-bounties.md: find or land the
+class's original name) or `bss co` (docs/data/bss-order.md: put the object's .bss in the client's order).
+
 A device unit claims functions that are exact already but held by a budget device (docs/data/budget-devices.json,
 tools/re/budgetdev.py: a dead read, an invented inline helper, a pragma), to replace the device with the client's
 own form: `device 0x522860` (the function a register row names), `device 0x522000-0x523000`, or
@@ -56,10 +59,13 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 APP_FUNCTIONS = os.path.join(ROOT, 'docs', 'data', 'app-functions.json')
 DEVICES = os.path.join(ROOT, 'docs', 'data', 'budget-devices.json')
+BOUNTIES = os.path.join(ROOT, 'docs', 'data', 'name-bounties.json')
+BSS = os.path.join(ROOT, 'docs', 'data', 'bss-order.json')
 PAD_HELD = os.path.join(ROOT, 'docs', 'data', 'pad-held.json')
 IMPORTS = None                  # the ledger (docs/data/imports, tools/vc6/ledger.py); a path or revision for tests
 
@@ -77,6 +83,7 @@ MAINTAINER = {'OWNER', 'MEMBER'}
 MARK = re.compile(r'<!-- enb-claim (\{.*?\}) -->', re.S)
 TITLE = re.compile(r'^\s*claim\s*:\s*(.+?)\s*$', re.I)
 DEVICE = re.compile(r'^device\s+(.+)$', re.I)
+BOARD = re.compile(r'^(name|bss)\s+(\S+)$', re.I)
 ADDRESS = re.compile(r'^0x[0-9a-f]+$', re.I)
 PAD_HELD_NOTE = ('held by the symbol keys only (docs/data/pad-held.json, D279): tuning declarations to reach them '
                  'does not hold while budget devices are still being replaced, so they are left for the final pass. '
@@ -150,6 +157,9 @@ class Index:
         m = DEVICE.match(text)
         if m:
             return self.resolve_device(m.group(1).strip(), cap)
+        m = BOARD.match(text)
+        if m:
+            return self.resolve_board(m.group(1).lower(), m.group(2))
         path, rng = None, None
         parts = text.split()
         if len(parts) == 1 and RANGE.match(parts[0].replace(' ', '')):
@@ -219,6 +229,20 @@ class Index:
                              f'e.g. `device 0x{sel[0]:X}-0x{sel[cap]:X}` ({cap} functions)')
         return norm, sel
 
+    def resolve_board(self, kind, name):
+        """(normalized unit, [id]) of a board entry: `name CLASS` (docs/data/name-bounties.md) or `bss OBJECT`
+        (docs/data/bss-order.md). No function is held: the id, above every client address, stands for the entry, so
+        two claims of one entry overlap and nothing else does."""
+        path, key, doc = ((BOUNTIES, 'names', 'name-bounties.md') if kind == 'name' else (BSS, 'objects', 'bss-order.md'))
+        entries = []
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as fh:
+                entries = [e['name'] for e in json.load(fh)[key]]
+        hit = [e for e in entries if e.lower() == name.lower()]
+        if not hit:
+            raise ValueError(f'{kind} {name}: not on the board (docs/data/{doc})')
+        return f'{kind} {hit[0]}', [0x100000000 + zlib.crc32(f'{kind} {hit[0]}'.encode())]
+
     def pad_held_note(self, funcs):
         """'' or a sentence naming the pad-held addresses among funcs (D279: left for the final pass)."""
         hit = sorted(x for x in funcs if x in self.pad_held)
@@ -230,6 +254,12 @@ class Index:
 
 def is_device(unit):
     return bool(DEVICE.match(unit or ''))
+
+
+def what_of(unit):
+    """What a claim's list counts, for the messages."""
+    return ('entry of a board' if BOARD.match(unit or '') else
+            'functions held by a budget device' if is_device(unit) else 'functions not yet exact')
 
 
 # ---------------------------------------------------------------- the clock
@@ -390,7 +420,7 @@ def render(st, note, number='N'):
     lines = [note, '']
     if st['state'] == LIVE:
         lines += [f'**Claimed by @{st["holder"]}:** `{st["unit"]}`, {len(st["funcs"])} '
-                  + ('functions held by a budget device' if is_device(st['unit']) else 'functions not yet exact')
+                  + what_of(st['unit'])
                   + f' ({st["funcs"][0]} .. {st["funcs"][-1]}).', '',
                   f'Open a pull request (a draft counts) with `Claims #{number}` in its description within '
                   f'{NOPR_H * (1 + st["renewals"])} h of contributor time; `/renew` adds {NOPR_H} h '
@@ -794,7 +824,7 @@ def main():
     if a.cmd == 'resolve':
         ix = Index()
         unit, funcs = ix.resolve(' '.join(a.unit), cap=None)
-        what = 'functions held by a budget device' if is_device(unit) else 'functions not yet exact'
+        what = what_of(unit)
         print(f'{unit}: {len(funcs)} {what}' + (f' (over the cap of {CAP})' if len(funcs) > CAP else ''))
         for f in funcs:
             print(f'  0x{f:X}')

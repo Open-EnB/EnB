@@ -61,6 +61,26 @@ class DeviceUnits(unittest.TestCase):
         self.assertTrue(claims.is_device('device 0x1000'))
         self.assertFalse(claims.is_device('app\\a.cpp'))
 
+    def test_a_board_unit_is_one_entry(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f, doc in (('n.json', {'names': [{'name': 'FooClass'}, {'name': 'BarClass'}]}),
+                           ('b.json', {'objects': [{'name': 'co'}]})):
+                with open(os.path.join(d, f), 'w', encoding='utf-8') as fh:
+                    json.dump(doc, fh)
+            old = claims.BOUNTIES, claims.BSS
+            claims.BOUNTIES, claims.BSS = os.path.join(d, 'n.json'), os.path.join(d, 'b.json')
+            try:
+                ix = device_index()
+                unit, foo = ix.resolve('claim: name fooclass')
+                self.assertEqual((unit, len(foo)), ('name FooClass', 1))
+                self.assertEqual(ix.resolve('name FooClass')[1], foo)
+                self.assertNotEqual(ix.resolve('name BarClass')[1], foo)
+                self.assertEqual(ix.resolve('bss co')[0], 'bss co')
+                with self.assertRaises(ValueError):
+                    ix.resolve('name BazClass')
+            finally:
+                claims.BOUNTIES, claims.BSS = old
+
     def test_a_device_unit_outside_the_register_is_refused(self):
         ix = device_index()
         for unit in ('device 0x1020', 'device 0x3000', 'device 0x4000-0x5000', 'device app/c.cpp', 'device nonsense'):

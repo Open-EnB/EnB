@@ -231,7 +231,7 @@ void SkillRenderClass::Update_Render(bool force)
 	}
 
 	__int64 now = sclient->CurrentTime;
-	bool ready = (((const UnknownDurationSum &)skill.Get_Last_Activation(slot) + (const UnknownDurationSum &)skill.Get_Recycle_Time(slot)).Value <= now);
+	bool ready = (((const UnknownDurationSum &)skill.LastActivation(slot) + (const UnknownDurationSum &)skill.RecycleTime(slot)).Value <= now);  // NAME 2 builder: the last activation plus the recycle time has passed
 	if (force || flags != LastFlags || Unknown58 != ready) {
 		Set_Indicator((flags & 0x170) != 0, WrongTargetTypeIndicator);
 		Set_Indicator(flags != 0 || !ready, ValidityIndicator);
@@ -377,11 +377,11 @@ void SkillRenderClass::Set_Slot(int slot)
 
 
 // 0x6A7150
-const char *SkillRenderClass::Unknown_28(std::string *string)
+const char *SkillRenderClass::Get_Tooltip_String(std::string *string)
 {
 	FAIL_IF(!string) return(0);
 
-	SlotDataRenderClass::Unknown_28(string);
+	SlotDataRenderClass::Get_Tooltip_String(string);
 	if (SlotType == 1) {
 		return("LOC_SHORTCUT_OPEN");
 	}
@@ -467,6 +467,6 @@ void SkillRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> 
 **	operator+ on the time value (0x6A6550: the load order of the sum), __int64 now before the two calls (the same),
 **	if / else if with the base's call after it in 0x6A7020 (tail duplication keeps `push ebx`; an early return folds it to
 **	the -1 in eax), Get_Slot in 0x6A6EA0, Set_Ability_Index in 0x6A6C00 (spends the inline budget that leaves the first ~string to _Tidy).
-**	Unknown_2C's ready test sums Get_Last_Activation + Get_Recycle_Time: the right operand is called first,
-**	the client calls Get_Recycle_Time (0x6A55B0) at +0x2F3 and Get_Last_Activation (0x6A5520) at +0x306 (relocaudit.py, run 2026-11-21 PRESET).
+**	Unknown_2C's ready test sums LastActivation + RecycleTime: the right operand is called first,
+**	the client calls RecycleTime (0x6A55B0) at +0x2F3 and LastActivation (0x6A5520) at +0x306 (relocaudit.py, run 2026-11-21 PRESET).
 */

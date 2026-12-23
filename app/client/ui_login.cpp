@@ -201,7 +201,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 
 
 
-// (0x65ECE0: gadget.h's GadgetClass::Get_Signal_Map; FlashingGadgetEvent: gadget.h)
+// (0x65ECE0: gadget.h's GadgetClass::Get_Gadget_Signals; FlashingGadgetEvent: gadget.h)
 
 
 
@@ -311,7 +311,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 		AccountButtons[j] = NULL;
 	}
 
-	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
+	SettingsStoreClass *settings = Settings_Accessor(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = View->Unknown_28();
 	Task = Get_Character_View()->Unknown14->As_Login_Task();
 	Get_Task()->Disconnect_Global();
@@ -365,7 +365,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 	InputFlags.Unknown0CA = true;
 	Disable_Buttons();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100000, true);
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0);
 	if (WWAudioClass::Get_Instance()) {
 		WWAudioClass::Get_Instance()->Unknown_Resume_All();
 	}
@@ -392,7 +392,7 @@ LoginInterface::~LoginInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe01a.ini");
 	CharacterView->Unknown_67A9B0(0);
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0, FlashingGadgetEvent(NULL));
 }
 
 
@@ -591,7 +591,7 @@ void LoginInterface::Unknown_5ADA50()
 		}
 		if (!CharacterView->Get_Message_Box()->Active) {
 			Get_Task()->Unknown001D = false;
-			Unknown_7CA2D0()->Set_String("lkey", Get_Task()->Ticket_Info.Login_Key.c_str());
+			Settings_Accessor()->Set_String("lkey", Get_Task()->Ticket_Info.Login_Key.c_str());
 			if (Unknown_5AE120()) {
 				AccountMenuStep = 10;
 			} else {
@@ -626,7 +626,7 @@ void LoginInterface::Unknown_5ADA50()
 		if (button) {
 			if (button == 1) {
 				CharacterView->Get_Message_Box()->Deactivate();
-				Unknown_7CA2D0()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
+				Settings_Accessor()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				Unknown0D8 = false;
 				Get_Task()->Quit();
 				return;

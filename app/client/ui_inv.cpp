@@ -333,7 +333,7 @@ SlotDataClass *InventoryInterface::Unknown_88()
 bool InventoryInterface::Unknown_9C(int slot, bool arg)  // NAME 1 neutral
 {
 	InvDataClass *inv = SlotData->Unknown_10();
-	ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
+	CItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 	if (!item) return(false);
 	unsigned int bit = (item->ItemType == -1) ? 0 : (1 << item->ItemType);	// NAME 2 builder: the item type's bit
 	if (arg && !(bit & 0x1C022) && !(item->EffectUsage & 5)) return(false);
@@ -545,7 +545,7 @@ void InventoryInterface::Unknown_5A00C0(int *count, std::string *name)  // NAME 
 
 	FAIL_IF(slot == InvDataClass::NO_SLOT) return;
 	InvDataClass *inv = SlotData->Unknown_10();
-	ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
+	CItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 	if (item) {
 		*count = item->MaxStack;
 		*name = item->Name;
@@ -574,7 +574,7 @@ bool InventoryInterface::Buy_Item(bool arg)
 	int num = 1;
 	if (arg) {
 		InvDataClass *inv = SlotData->Unknown_10();
-		ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
+		CItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
 		if (item) num = item->MaxStack;	// (0x5A02E0 is out of line, its result in a local: the client calls it at all four sites, 0x5A0740 twice; the dead item->Name.size() of before 2026-11-19 did the same)
 	}
 	bool result = InvTransaction->Unknown_690AA0(InvType, slot, num, true, 1, -1);	// NAME 2 builder: the transaction started
@@ -780,7 +780,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 					if (num) {
 						if (SlotDrag->Unknown1C == 1) num = 1;
 						InvTransaction->Unknown_690AA0(InvType, from_slot, num, true, to_inv, -1);
-						ItemTemplateClass *item = peek->Get_Item(from_slot, false);	// NAME 2 builder: the slot's item template
+						CItemTemplateClass *item = peek->Get_Item(from_slot, false);	// NAME 2 builder: the slot's item template
 						if (item) {
 							if (num == 1) {
 								sclient->Print(0, "Transferring %s to %s.", item->Name.c_str(), to_name);
@@ -792,7 +792,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 				}
 			} else {
 				InvDataPeekClass *peek = SlotData->Unknown_10()->Unknown_688830();
-				ItemTemplateClass *item = peek->Get_Item(from_slot, true);	// NAME 2 builder: the slot's item template
+				CItemTemplateClass *item = peek->Get_Item(from_slot, true);	// NAME 2 builder: the slot's item template
 				switch (InvType) {
 					case INV_VENDOR:
 						switch (SlotDrag->Unknown1C) {

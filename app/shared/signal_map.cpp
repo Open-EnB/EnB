@@ -26,7 +26,7 @@ SignalMap::~SignalMap()
 
 
 // @0x4F9740
-void SignalMap::connect(void *sender, SignalBaseClass::CallbackClass *callback)
+void SignalMap::connect(void *sender, SignalBaseClass::Callback *callback)
 {
 	WWPROFILE("SignalMap::connect");
 	Map[(unsigned int)sender].push_back(callback);
@@ -34,7 +34,7 @@ void SignalMap::connect(void *sender, SignalBaseClass::CallbackClass *callback)
 
 
 // @0x4F98D0
-bool SignalMap::disconnect(void *sender, const SignalBaseClass::CallbackClass &callback)
+bool SignalMap::disconnect(void *sender, const SignalBaseClass::Callback &callback)
 {
 	WWPROFILE("SignalMap::disconnect");
 	SignalHashMap::iterator entry = Map.find((unsigned int)sender);

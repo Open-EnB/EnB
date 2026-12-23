@@ -236,7 +236,7 @@ void DialogBoxInterface::Deactivate()
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
 		if (HTML) {
-			Unknown_7CA2D0()->Unknown_7CB240(7);
+			Settings_Accessor()->Unknown_7CB240(7);
 		}
 		for (int i = 0; i < OptionCount; i++) {
 			if (Keys[i].Key) {
@@ -271,9 +271,9 @@ void DialogBoxInterface::Update_Browser()
 				Matrix3D tm(true);
 				tm.Scale(0.93f, 0.9f, 1.0f);
 				tm.Transform_Center_Extent_AABox(center, extent, &box.Center, &box.Extent);
-				Unknown_7CA2D0()->Unknown_7CAD00(7, box, URL.c_str());
+				Settings_Accessor()->Unknown_7CAD00(7, box, URL.c_str());
 			}
-		} else if (!Unknown_7CA2D0()->Unknown_7CA570(7)) {
+		} else if (!Settings_Accessor()->Unknown_7CA570(7)) {
 			Process_Input(1);
 		}
 	}

@@ -3,29 +3,29 @@
 #include "inpkeys.h"
 #include <hash_map.h>
 
-static std::hash_map<std::string, unsigned int> KeyNameToCodeMap;		// 0xBDA940  // NAME 3 agree qwen+sonnet; was NameToKey: what it holds
-static std::hash_map<int, std::string> KeyCodeToNameMap;		// 0xBDA928  // NAME 3 agree qwen+sonnet; was KeyToName: what it holds
-static bool KeyNamesReady;											// 0xBDA958  // NAME 2: what it holds
+static std::hash_map<std::string, unsigned int> KeyCodesByName;		// 0xBDA940  // NAME 2 builder; was KeyNameToCodeMap: order-fit (D319); what it holds; the note at the end
+static std::hash_map<int, std::string> KeyNamesByCode;		// 0xBDA928  // NAME 2 builder; was KeyCodeToNameMap: order-fit (D319); what it holds
+static bool KeyNamesReady = false;											// 0xBDA958, after the maps: an explicit zero stands behind the hashed variables  // NAME 2: what it holds
 
 unsigned int Unknown_42B610(const std::string &name)
 {
 	if (!KeyNamesReady) {
 		Unknown_42BC90();
 	}
-	std::hash_map<std::string, unsigned int>::iterator it = KeyNameToCodeMap.find(name);
-	if (it != KeyNameToCodeMap.end()) {
+	std::hash_map<std::string, unsigned int>::iterator it = KeyCodesByName.find(name);  // NAME 2 builder
+	if (it != KeyCodesByName.end()) {
 		return (*it).second;
 	}
 	return 0;
 }
 
-const std::string &Unknown_42B6A0(unsigned int key)
+const std::string &Get_Keyboard_Key_Name(unsigned int key)  // NAME 2 builder
 {
 	if (!KeyNamesReady) {
 		Unknown_42BC90();
 	}
-	std::hash_map<int, std::string>::iterator it = KeyCodeToNameMap.find(key);
-	if (it != KeyCodeToNameMap.end()) {
+	std::hash_map<int, std::string>::iterator it = KeyNamesByCode.find(key);  // NAME 2 builder
+	if (it != KeyNamesByCode.end()) {
 		return (*it).second;
 	}
 	static std::string empty;
@@ -44,21 +44,21 @@ std::string &Unknown_42B7E0(const KernelEventClass &event, std::string &name)
 	if (event.Flags & 0x100) {
 		name += "Shift-";
 	}
-	name += Unknown_42B6A0(event.Key);
+	name += Get_Keyboard_Key_Name(event.Key);
 	return name;
 }
 
 void Unknown_42BAE0(unsigned int key, const char *name)
 {
 	std::string text(name);
-	KeyNameToCodeMap[text] = key;
-	KeyCodeToNameMap[key] = text;
+	KeyCodesByName[text] = key;
+	KeyNamesByCode[key] = text;
 }
 
 void Unknown_42BC90()
 {
-	KeyNameToCodeMap.clear();
-	KeyCodeToNameMap.clear();
+	KeyCodesByName.clear();
+	KeyNamesByCode.clear();
 	Unknown_42BAE0(0x00, " ");
 	Unknown_42BAE0(0x30, "0");
 	Unknown_42BAE0(0x31, "1");
@@ -201,4 +201,6 @@ void Unknown_42BC90()
 **	header, whose inline bodies come out late by the inline functions ahead of them; windows.h's put
 **	the hash<string> functor 0x42DB00 where the client has it (pad-equivalent measured; w32window.cpp
 **	starts with it too, and winmsg.cpp fits with the same first include). The key codes are VK_ values.
+**	Get_Keyboard_Key_Name, KeyNamesByCode and KeyCodesByName are order-fit names (D319): 33 function names and 72
+**	pairs of map names tried, about 60 of the 2,376 put the static, its guard and the maps in the client's order.
 */

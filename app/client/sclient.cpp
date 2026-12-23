@@ -259,7 +259,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // 0xAEDB58, RTTI 0xB9AC18 names the object's class SpaceClientClass): its members out of line, the destructor 0x758EF0,
 // 0x7593E0, 0x759400, 0x759420 (Get_Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
 #include "..\shared\unknown_signalbase.h"
-typedef SignalBaseClass::CallbackClass SClientCallbackBaseClass;	// NAME 1 [SClientCallbackBaseClass]: neutral (D10)
+typedef SignalBaseClass::Callback SClientCallbackBaseClass;	// NAME 1 [SClientCallbackBaseClass]: neutral (D10)
 typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, void (SpaceClientClass::*)(CameraModuleSignal *, CameraModuleClass *), CameraModuleSignal> SClientCallbackClass;	// NAME 1 [SClientCallbackClass]: neutral (D10)
 #include "cammod.h"
 
@@ -296,7 +296,7 @@ void Unknown_740050(const char *text, const char *delimiters, unsigned max, std:
 
 
 static std::string Unknown_BE81B0("megan_wlc.wav");	// 0xBE81B0: not used (its initialiser 0x740400 and atexit destructor 0x7404C0 sit between 0x740050 and the constructor)  // NAME 1 [Unknown_BE81B0]: neutral (D10)
-static int INIUsers;									// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: what it counts
+static int INIUsers = 0;								// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: what it counts
 struct TestEffectStruct; static std::vector<TestEffectStruct> Unknown_BE7D80;	// 0xBE7D80: testeffects.ini's records (0x74CA90; initialiser 0x740530, atexit 0x740570)  // NAME 1: neutral (D10)
 // 0x7405E0
 SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
@@ -1085,19 +1085,19 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			ChatPanel->Unknown_565F30(2);
 			return(true);
 		}
-		static std::string module("sclient");  // NAME 2 builder: the key module registered on first use
+		static std::string group_name("sclient");  // NAME 2 builder: order-fit, provisional: the group the keys register under on first use; was module (bsskey: this static must sort in 667..750, key 1013 as module; of 117 names tried 14 fit)
 		static bool first = true;
 		if (first) {
 			first = false;
-			ControlKeysRegistry::Register_Key(module, "Screenshot", 0);
-			ControlKeysRegistry::Register_Key(module, "Toggle Auto Level", 1);
-			ControlKeysRegistry::Register_Key(module, "Restore Camera", 2);
-			ControlKeysRegistry::Register_Key(module, "First Person", 3);
-			ControlKeysRegistry::Register_Key(module, "Save Camera", 4);
-			ControlKeysRegistry::Register_Key(module, "Next Camera", 5);
-			ControlKeysRegistry::Register_Key(module, "Prev Camera", 6);
+			ControlKeysRegistry::Register_Key(group_name, "Screenshot", 0);
+			ControlKeysRegistry::Register_Key(group_name, "Toggle Auto Level", 1);
+			ControlKeysRegistry::Register_Key(group_name, "Restore Camera", 2);
+			ControlKeysRegistry::Register_Key(group_name, "First Person", 3);
+			ControlKeysRegistry::Register_Key(group_name, "Save Camera", 4);
+			ControlKeysRegistry::Register_Key(group_name, "Next Camera", 5);
+			ControlKeysRegistry::Register_Key(group_name, "Prev Camera", 6);
 		}
-		int key = ControlKeysRegistry::Get_Key_Id(this, module, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
+		int key = ControlKeysRegistry::Get_Key_Id(this, group_name, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
 		switch (key) {
 			case -1:
 				break;
@@ -4377,7 +4377,7 @@ void Unknown_74CA90(const char *filename)
 {
 	INIClass ini;
 	ini.Load(filename);
-	INIClass *effects = Unknown_6EA550();
+	INIClass *effects = Get_Effect_INI();	// NAME 2 builder: effect.ini
 	for (INISection *section = ini.Get_Section_List().First_Valid(); section != NULL; section = section->Next_Valid()) {
 		TestEffectStruct record;
 		if (strncmp(section->Section, "Defaults", 8) == 0) {
@@ -5113,10 +5113,10 @@ void SpaceClientClass::Unknown_750210()	// NAME 1 neutral: a placeholder kept (s
 
 // 0x750260 (the main view's 0x50D520 and 0x6A1180 pass false while the debug display is on): the audio page (+0x14EC 2):
 // each 2D and 3D sample's file, a '*' before the last name seen in a slot that is free now; true resets the names
-static char Sample2DNames[16][32];	// 0xBE7D94  // NAME 2: what it holds
-static char Sample3DNames[16][32];	// 0xBE7F94  // NAME 2: what it holds
 void SpaceClientClass::Unknown_750260(bool reset)
 {
+	static char Sample2DNames[16][32];	// 0xBE7D94: a function static (bsskey: its key 620 and 3D's 667 stand between the guard and _PermStringInit; as a file static 872 and 333 did not)  // NAME 2: what it holds
+	static char Sample3DNames[16][32];	// 0xBE7F94: a function static, see above  // NAME 2: what it holds
 	if (reset) {
 		for (int i = 0; i < 16; i++) {
 			strcpy(Sample2DNames[i], "NONE");
@@ -5898,3 +5898,4 @@ void SpaceClientClass::Unknown_755600()
 
 
 
+static int Unknown_BE81C4 = 0;  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBE81C4 in sclient.obj's .bss slot 0xBE7D80-0xBE82A4 (S 1095-1097). PLACEMENT: provisional (D137): sclient or an object without .bss of ours before sound_manager could own it

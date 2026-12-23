@@ -23,13 +23,13 @@
 
 class FontSys;
 
-class DynamicWindowMultiLineTextClass : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 3 agree qwen+sonnet: class from file (D24)
+class MultiLineTextDynamicWindow : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 5 thunk confirmed: 17 of 37 slots, chance 3.9e-52; was DynamicWindowMultiLineTextClass
 {
 public:
-	DynamicWindowMultiLineTextClass(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags);	// 0x51B180 (G_ASSERT 'CharacterHeight > 0')  // NAME 3 agree qwen+sonnet [font_name 1 neutral, sample_font 1 neutral, min_size 1 neutral, flags 1 neutral]: the FAIL_IFs'; Set_Desired_Size's; the base's
-	virtual ~DynamicWindowMultiLineTextClass();													// +0x04 0x51B3A0 (deleting 0x51B340)
+	MultiLineTextDynamicWindow(const std::string &font_name, const RefCountPtr<FontSys> &sample_font, const Vector2 &min_size, unsigned int flags);	// 0x51B180 (G_ASSERT 'CharacterHeight > 0')  // NAME 3 agree qwen+sonnet [font_name 1 neutral, sample_font 1 neutral, min_size 1 neutral, flags 1 neutral]: the FAIL_IFs'; Set_Desired_Size's; the base's
+	virtual ~MultiLineTextDynamicWindow();													// +0x04 0x51B3A0 (deleting 0x51B340)  // NAME 2 builder
 
-	static RefCountPtr<DynamicWindowMultiLineTextClass> Create(const std::string &font_name, const Vector2 &min_size, unsigned int flags);	// 0x51AFA0 (FAIL_IF 'font_name.empty()', '!sample_font')  // NAME 1 [Create]
+	static RefCountPtr<MultiLineTextDynamicWindow> Create(const std::string &font_name, const Vector2 &min_size, unsigned int flags);	// 0x51AFA0 (FAIL_IF 'font_name.empty()', '!sample_font')  // NAME 1 [Create, font_name 2, min_size 2, flags 2]
 	void Set_Text(const std::string &text);														// 0x51B560  // NAME 1 [Set_Text, text]
 	void Scroll_Up();																			// 0x51C390 (FAIL_IF 'TopLineIndex <= 0')  // NAME 1 [Scroll_Up]
 	void Scroll_Down();																			// 0x51C470 (FAIL_IF 'Lines.size() > TopLineIndex + DisplayedLines')  // NAME 1 [Scroll_Down]

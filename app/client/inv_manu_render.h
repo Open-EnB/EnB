@@ -27,7 +27,7 @@ public:
 	private: InventoryManuRenderClass(); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:	// 0x68B370  // NAME 5 thunk confirmed: private constructor (AAE), the factory 0x6A90A0 a friend
 	virtual ~InventoryManuRenderClass();											// +0x04 0x68B540 (deleting 0x68B510)
 	virtual void *Unknown_1C() { return(this); }							// +0x1C 0x68B4F0
-	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68B980
+	virtual const char *Get_Tooltip_String(std::string *string);					// +0x28 0x68B980  // NAME 5 thunk confirmed [string 2]; was Unknown_28: all five slots land
 	virtual void Update_Render(bool force);									// +0x2C 0x68B5E0  // NAME 5 thunk confirmed [force 2]
 	virtual int Set_Sort_Level(int level);										// +0x30 0x68BD60	// NAME 5 thunk confirmed; was Unknown_30
 	virtual TextureClass *Unknown_34();										// +0x34 0x68B860

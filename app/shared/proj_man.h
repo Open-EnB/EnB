@@ -110,7 +110,7 @@ public:
 };
 
 // The cullable the receivers' culling systems collect (CullableClass + 4 bytes + the receiver at +0x2C)
-class ProjectorReceiverCullClass : public CullableClass	// NAME 2: what it holds
+class CullableProjectionTargetClass : public CullableClass  // NAME 5 thunk confirmed: 8 of 11 slots; was ProjectorReceiverCullClass
 {
 public:
 	int								Unknown28;					// +0x28  // NAME 1: neutral (D10)
@@ -118,8 +118,8 @@ public:
 };
 
 typedef RefMultiListClass<ProjectionTargetClass>						ProjectorReceiverListClass;		// NAME 2: as TexProjListClass
-typedef TypedAABTreeCullSystemClass<ProjectorReceiverCullClass>	ReceiverAABTreeCullSystemClass;	// NAME 2: interim, the static objects' system
-typedef TypedGridCullSystemClass<ProjectorReceiverCullClass>		ReceiverGridCullSystemClass;		// NAME 2: interim, the dynamic objects' system
+typedef TypedAABTreeCullSystemClass<CullableProjectionTargetClass>	ReceiverAABTreeCullSystemClass;	// NAME 2: interim, the static objects' system
+typedef TypedGridCullSystemClass<CullableProjectionTargetClass>		ReceiverGridCullSystemClass;		// NAME 2: interim, the dynamic objects' system
 
 /*
 ** ProjectionManagerClass
@@ -185,7 +185,7 @@ public:
 ** names this header at line 207, so its body sits here, after the manager (interim placement, D137: the
 ** original header's order is unknown; the manager was moved up from after StaticShadowTexMgrClass for it).
 **
-** The receiver hooks itself into its cullable: the culling systems collect the ProjectorReceiverCullClass and
+** The receiver hooks itself into its cullable: the culling systems collect the CullableProjectionTargetClass and
 ** Apply_Projectors reaches the receiver through its Receiver member. The receiver holds a reference to the
 ** cullable until its destructor.
 **
@@ -205,7 +205,7 @@ inline ProjectionTargetClass::ProjectionTargetClass(CullableClass * cull_obj,int
 	Unknown14(unknown14)
 {
 	G_ASSERT(CullObject != 0);
-	((ProjectorReceiverCullClass *)CullObject)->Receiver = this;
+	((CullableProjectionTargetClass *)CullObject)->Receiver = this;
 	CullObject->Add_Ref();
 }
 

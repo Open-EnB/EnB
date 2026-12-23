@@ -23,7 +23,7 @@
 #include "..\kernel\kernel.h"
 
 #define INPUT_KEY_COUNT	0x103	// NAME 1 [INPUT_KEY_COUNT]: neutral (D10): the key tables' size (input.cpp, w32kbd.cpp)
-class KeyQueueClass;	// below the handlers: the client emits NullMouseHandlerClass's members before the queues' (0x42F190, 0x42F1C0)
+class KeyQueueClass;	// below the handlers: the client emits DirectMouseHandlerClass's members before the queues' (0x42F190, 0x42F1C0)
 
 // The keyboard handler's base (vtable 0xAE7190, 4 bytes)
 class KeyboardHandlerClass  // NAME 5 thunk confirmed [KeyboardHandlerClass 1]: neutral (D10)
@@ -68,10 +68,10 @@ public:
 };
 
 // The mouse for DIRECTX_MOUSE=T (vtable 0xAE7134, one virtual more than the base): it does nothing
-class NullMouseHandlerClass : public MouseHandlerClass	// NAME 3 agree qwen+sonnet; was InputUnknownAE7134Class: neutral (D10)
+class DirectMouseHandlerClass : public MouseHandlerClass  // NAME 5 thunk confirmed: 4 of 11 slots, chance 2.2e-12; was NullMouseHandlerClass
 {
 public:
-	NullMouseHandlerClass(KeyQueueClass *queue) : MouseHandlerClass(queue) {}
+	DirectMouseHandlerClass(KeyQueueClass *queue) : MouseHandlerClass(queue) {}  // NAME 2 builder [queue 2]
 	virtual void Unknown_04() {}													// 0x42F090
 	virtual void Unknown_08() {}													// 0x42F0B0
 	virtual void Get_Pixel_Pos(int *x, int *y) {}  // NAME 2 builder [x 1, y 1]: 0x42F0D0

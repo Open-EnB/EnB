@@ -25,11 +25,12 @@ class ClientObjectClass;
 typedef std::pair<Vector3, Vector3> GutterColorStruct;	// NAME 2: what it holds ('Failed to lookup gutter color %s')
 
 // The colours of one gutter ini section (0x60 bytes; copied whole by 0x70ACA0)
-struct GutterColorsClass	// NAME 3 agree qwen+sonnet; was GutterColorSetStruct: what it holds
-{
-	GutterColorsClass();	// 0x70A790 (JumpStart left as it is)
-	GutterColorsClass(INISection *section);	// 0x70A010
-	void Read_Color(INISection *section, const std::basic_string<char, std::char_traits<char>, std::allocator<char> > &name, GutterColorStruct &color);	// 0x70A2E0 (ecx unused)  // NAME 2: what it does
+class RelationshipColorData	// NAME 5 thunk confirmed; was GutterColorsClass: 13 of 17 slots whose only doubt it was, a class (V); the ini constructor takes const INISection &
+{ public:
+	RelationshipColorData();	// 0x70A790 (JumpStart left as it is)	// NAME 5 thunk confirmed: 0x70A790 (JumpStart left as it is)
+	RelationshipColorData(const INISection &section);	// 0x70A010	// NAME 5 thunk confirmed [section 2]: 0x70A010
+	static RelationshipColorData Get_Default_Color();	// 0x70A540  // NAME 5 thunk probable; was Unknown_70A540: the default colours by value (its guard's .bss key fits the client's place too)
+	void Read_Color(const INISection &section, const std::basic_string<char, std::char_traits<char>, std::allocator<char> > &name, GutterColorStruct &color);	// 0x70A2E0 (ecx unused)  // NAME 2 builder [section 2, name 2, color 2]: 0x70A2E0 (ecx unused): what it does
 
 	GutterColorStruct Target;	// +0x00  // NAME 2 builder: the ini name 'Target'
 	GutterColorStruct Mouse;	// +0x18  // NAME 2 builder: the ini name 'Mouse'
@@ -37,7 +38,7 @@ struct GutterColorsClass	// NAME 3 agree qwen+sonnet; was GutterColorSetStruct: 
 	GutterColorStruct JumpStart;	// +0x48  // NAME 2 builder: the ini name 'JumpStart'
 };
 
-GutterColorsClass Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object);	// 0x70B0A0 (radar_data.cpp)  // NAME 1 [Unknown_70B0A0]: the gutter colours of an object
+RelationshipColorData Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *object);	// 0x70B0A0 (radar_data.cpp)  // NAME 1 neutral [client 2, object 2]: the gutter colours of an object, 0x70B0A0 (radar_data.cpp)
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object);	// 0x70BAC0  // NAME 1 [Unknown_70BAC0]: the object is a player in the client's group
 
 class PlayerObjectRelationshipPacket;

@@ -3,7 +3,7 @@
 #include "..\shared\unknown_4a1590.h"
 #include <stdio.h>
 
-DecalPacketClass::DecalPacketClass(int game_id, const std::vector<DecalStruct> &decals) :
+DecalPacketClass::DecalPacketClass(int game_id, const std::vector<DecalPacketClass::DecalStruct> &decals) :  // NAME 5 thunk confirmed [game_id 2, decals 2]
 	GameID(game_id),
 	Decals(decals)
 {
@@ -17,7 +17,7 @@ DecalPacketClass::DecalPacketClass(PacketClass *raw)
 	raw->Get_Data(&count, sizeof(count));
 	Decals.reserve(count);
 	for (int i = 0; i < count; i++) {
-		DecalStruct decal;
+		DecalPacketClass::DecalStruct decal;  // NAME 2 builder
 		raw->Get_Data(&decal.Unknown00, sizeof(decal.Unknown00));
 		raw->Get_Data(&decal.Unknown04, sizeof(decal.Unknown04));
 		raw->Get_Data(&decal.Unknown08, sizeof(decal.Unknown08));
@@ -31,7 +31,7 @@ PacketClass *DecalPacketClass::Encode()
 	raw->Add_Data(&GameID, sizeof(GameID));
 	int count = Decals.size();
 	raw->Add_Data(&count, sizeof(short));
-	for (std::vector<DecalStruct>::iterator it = Decals.begin(); it != Decals.end(); ++it) {
+	for (std::vector<DecalPacketClass::DecalStruct>::iterator it = Decals.begin(); it != Decals.end(); ++it) {  // NAME 2 builder
 		raw->Add_Data(&it->Unknown00, sizeof(it->Unknown00));
 		raw->Add_Data(&it->Unknown04, sizeof(it->Unknown04));
 		raw->Add_Data(&it->Unknown08, sizeof(it->Unknown08));
@@ -41,7 +41,7 @@ PacketClass *DecalPacketClass::Encode()
 
 int DecalPacketClass::Get_Data_Size()
 {
-	return(sizeof(GameID) + sizeof(short) + Decals.size() * sizeof(DecalStruct));
+	return(sizeof(GameID) + sizeof(short) + Decals.size() * sizeof(DecalPacketClass::DecalStruct));
 }
 
 int DecalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
@@ -91,7 +91,7 @@ int NameDecalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk c
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The file name is provisional (provisional, pk + its first named class's name).
-**	* DECAL 16's constructors 0x8805C0 / 0x8807B0 exact once DecalStruct's 16-byte field is a Vector4
+**	* DECAL 16's constructors 0x8805C0 / 0x8807B0 exact once DecalPacketClass::DecalStruct's 16-byte field is a Vector4
 **	  (builder PK3, 2026-10-29): with float[4] the struct is trivially copied (rep movsd) and push_back's
 **	  insert stays out of line; with Vector4's copy constructor the client's member-by-member copy
 **	  (one pointer at +0x10) and the inlined insert both follow.

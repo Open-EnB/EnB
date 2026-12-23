@@ -344,7 +344,7 @@ Sizes are windows (functions, bytes to the next verified start) unless marked at
 | 9i | the rest of the front end: ui_popupmsg, ui_class, ui_avatr, ui_shard, ui_shipcust, ui_registration | 23 + 44 + 42 + 38 + 85 + 88 (234) functions, ~190-245 KB | (9f), (9g); the 3-D avatar (avatar.cpp), the ship customisation | each screen built and driven by events |
 
 Step 9's own leftovers (Run, Go_Next / Back_Step, Pre_Run, Start_Game: register / shape
-residues under D89; Unknown_50 and the fast start: inline budget, in Fable's queue) don't wait on
+residues under D89; Unknown_50 and the fast start: inline budget) don't wait on
 any of these: their callees are declared.
 
 ## 7. Recommendation (a proposal; the user decides)

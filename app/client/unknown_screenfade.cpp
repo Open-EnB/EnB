@@ -39,13 +39,13 @@ void ScreenFadeValueClass::Update(float seconds)
 }
 
 // the client's initialisers, in this order: 0xBE8B90, 0xBE8B60, 0xBE8B80, 0xBE8B50, 0xBE8B70, 0xBE8BA0, 0xBE8B40
-static ScreenFadeValueClass Letterbox;	// 0xBE8B90  // NAME 3 agree qwen+sonnet: Enable_Letterbox's (0x7FF830)
-static ScreenFadeValueClass Opacity;	// 0xBE8B60  // NAME 3 agree qwen+sonnet: Set_Screen_Fade_Opacity's (0x7FFBE0)
-static ScreenFadeValueClass Red;		// 0xBE8B80  // NAME 2: Set_Screen_Fade_Color's first (0x7FFA30)
-static ScreenFadeValueClass Green;		// 0xBE8B50  // NAME 3 agree qwen+sonnet: Set_Screen_Fade_Color's second
-static ScreenFadeValueClass Blue;		// 0xBE8B70  // NAME 2: Set_Screen_Fade_Color's third
-static ScreenFadeValueClass UnknownBE8BA0;	// 0xBE8BA0 (no reader)
-static ScreenFadeValueClass UnknownBE8B40;	// 0xBE8B40 (no reader)
+static ScreenFadeValueClass LetterboxController;	// 0xBE8B90  // NAME 2 builder; was Letterbox: order-fit (D319); Enable_Letterbox's (0x7FF830); the note below
+static ScreenFadeValueClass OpacityController;	// 0xBE8B60  // NAME 2 builder; was Opacity: order-fit (D319); Set_Screen_Fade_Opacity's (0x7FFBE0)
+static ScreenFadeValueClass RedController;		// 0xBE8B80  // NAME 2 builder; was Red: order-fit (D319); Set_Screen_Fade_Color's first (0x7FFA30)
+static ScreenFadeValueClass GreenController;		// 0xBE8B50  // NAME 2 builder; was Green: order-fit (D319); Set_Screen_Fade_Color's second
+static ScreenFadeValueClass BlueController;		// 0xBE8B70  // NAME 2 builder; was Blue: order-fit (D319); Set_Screen_Fade_Color's third
+static ScreenFadeValueClass UnknownBE8BA0;	// 0xBE8BA0 (no reader)  // NAME 1 neutral: only its initialiser touches it
+static ScreenFadeValueClass UnknownBE8B40;	// 0xBE8B40 (no reader)  // NAME 1 neutral: only its initialiser touches it
 static Render2DClass *Renderer = NULL;	// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
 static const float LetterboxBarHeight = 0.125f;	// 0xB07BC8, the object's one constant (read at 0x7FF6A8; 0.125f's COMDAT is 0xAE9AB8)  // NAME 2 builder
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
@@ -58,10 +58,10 @@ void Unknown_7FF230()
 	Renderer->Set_Coordinate_Range(Render2DClass::Get_Screen_Resolution());
 	Renderer->Enable_Alpha(true);
 	Renderer->Set_Coordinate_Range(RectClass(0.0f, 0.0f, 1.0f, 1.0f));
-	Letterbox.Set(0.0f, 0.0f);
-	Opacity.Set(0.0f, 0.0f);
-	Red.Set(0.0f, 0.0f);
-	Blue.Set(0.0f, 0.0f);
+	LetterboxController.Set(0.0f, 0.0f);
+	OpacityController.Set(0.0f, 0.0f);
+	RedController.Set(0.0f, 0.0f);
+	BlueController.Set(0.0f, 0.0f);
 }
 
 // the scripted movie view's destructor
@@ -76,22 +76,22 @@ void Unknown_7FF3D0()
 {
 	RectClass bar;	// (declared here: the client keeps the bars' rectangle apart from the fade's)
 	float seconds = (float)(WW3D::Get_Frame_Time()) * 0.001f;
-	Letterbox.Update(seconds);
-	Opacity.Update(seconds);
-	Red.Update(seconds);
-	Green.Update(seconds);
-	Blue.Update(seconds);
+	LetterboxController.Update(seconds);
+	OpacityController.Update(seconds);
+	RedController.Update(seconds);
+	GreenController.Update(seconds);
+	BlueController.Update(seconds);
 	Renderer->Reset();
-	if (Opacity.Current > 0.0f) {
+	if (OpacityController.Current > 0.0f) {
 		RectClass screen(-1.0f, -1.0f, 1.0f, 1.0f);
-		unsigned long color = (int)(Opacity.Current * 255.0f);
-		color = (color << 8) | (int)(Red.Current * 255.0f);
-		color = (color << 8) | (int)(Green.Current * 255.0f);
-		color = (color << 8) | (int)(Blue.Current * 255.0f);
+		unsigned long color = (int)(OpacityController.Current * 255.0f);  // NAME 2 builder
+		color = (color << 8) | (int)(RedController.Current * 255.0f);
+		color = (color << 8) | (int)(GreenController.Current * 255.0f);
+		color = (color << 8) | (int)(BlueController.Current * 255.0f);
 		Renderer->Add_Quad(screen, color);
 	}
-	if (Letterbox.Current > 0.0f) {
-		float height = Letterbox.Current * LetterboxBarHeight;	// NAME 2 builder
+	if (LetterboxController.Current > 0.0f) {
+		float height = LetterboxController.Current * LetterboxBarHeight;	// NAME 2 builder
 		bar.Set(0.0f, 0.0f, 1.0f, height);
 		Renderer->Add_Quad(bar, 0xFF000000);
 		bar.Set(0.0f, 1.0f - height, 1.0f, 1.0f);
@@ -107,26 +107,26 @@ void Unknown_7FF810()
 // the letterbox in (on) or out over time seconds
 void Unknown_7FF830(bool on, float time)
 {
-	Letterbox.Set(on ? 1.0f : 0.0f, time);
+	LetterboxController.Set(on ? 1.0f : 0.0f, time);
 }
 
 void Unknown_7FF8A0(const Vector3 &color, float time)	// NAME 1 [color, time]: as 0x7FFA30's
 {
-	Red.Set(WWMath::Clamp(color.X), time);
-	Green.Set(WWMath::Clamp(color.Y), time);
-	Blue.Set(WWMath::Clamp(color.Z), time);
+	RedController.Set(WWMath::Clamp(color.X), time);
+	GreenController.Set(WWMath::Clamp(color.Y), time);
+	BlueController.Set(WWMath::Clamp(color.Z), time);
 }
 
 void Set_Fade_Color(float red, float green, float blue, float time)	// NAME 2 builder [red 2, green 2, blue 2, time 2]; was Unknown_7FFA30
 {
-	Red.Set(WWMath::Clamp(red), time);
-	Green.Set(WWMath::Clamp(green), time);
-	Blue.Set(WWMath::Clamp(blue), time);
+	RedController.Set(WWMath::Clamp(red), time);
+	GreenController.Set(WWMath::Clamp(green), time);
+	BlueController.Set(WWMath::Clamp(blue), time);
 }
 
 void Unknown_7FFBE0(float opacity, float time)
 {
-	Opacity.Set(opacity, time);
+	OpacityController.Set(opacity, time);
 }
 
 // Reconstruction notes (TG3, 2026-10-31; D163's boundary run 0x7FF230-0x7FF8A0):
@@ -139,3 +139,7 @@ void Unknown_7FFBE0(float opacity, float time)
 // - Init zeroes four of the five faded values (not Green, 0xBE8B50), as the client does.
 // - Set's store order (Value, then Rate) is the inlined copies' (0x7FF830 / 0x7FF8A0 / 0x7FFA30); the out-of-line one
 //   comes out the same.
+// - The five controllers' names are order-fit (D319): one pattern for all of them, <what>Controller, puts the five in
+//   the client's .bss order (49 patterns over 5 spellings of the colours tried, with 8 names for the opacity and 14 for
+//   the letterbox: 27,440 sets, about 1 % fit). The two unread values keep
+//   their placeholders, whose keys (688, 381) leave the object out of the client's order.

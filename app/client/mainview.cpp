@@ -575,7 +575,7 @@ void MainViewClass::Render_Overlays()
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	if (Get_Client()->Unknown05) {
 		sclient->Unknown_750260(0);
-		Unknown_510440();
+		Draw_Profile_Results();
 		if (sclient->Unknown14EC == 1) {
 			StringClass text;
 			text.Format("PB=%d SB=%d LB=%d LOD=%d\n", PolyBudget, Get_Client()->StarBudget, LandPolyBudget, LandLOD);
@@ -961,7 +961,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 			((ENBSceneClass *)Scene)->Unknown_75F700(sun * 0.5f);
 			const LandLightingStruct &lighting = Lighting;
 
-			static bool was_under;		// the client's 0xBE59E4
+			static bool was_under = false;		// the client's 0xBE59E4
 			if (Land->Has_Sea()) {
 				if (was_under != under) {
 					Land->Update_Lightmap_Full(lighting);
@@ -1142,14 +1142,14 @@ void MainViewClass::Profile_Enter_Parent()
 // 0xBFAE3C is WW3D::SyncTime (WW3D::Sync 0x918200 writes it): read inline through WW3D::Get_Sync_Time (ww3d.h above)
 // Renegade's console.cpp profile display (Commando, CConsoleClass's profile text), as
 // the client has it: SpaceClientClass's Unknown14EC == 3 shows it, every 250 ms rebuilt from the profile iterator (+0x1E8)
-void MainViewClass::Unknown_510440()
+void MainViewClass::Draw_Profile_Results()
 {
 	static StringClass profile_string(1024, true);
 	static StringClass working_string(255, true);
 	if (Client->As_Space_Client()->Unknown14EC != 3) return;
 	Client->As_Space_Client()->Text->Draw_Text(profile_string, 0xFF00FF00);
 	// Only update every 1/4 second
-	static unsigned int last_time;
+	static unsigned int last_time = 0;
 	if (WW3D::Get_Sync_Time() - last_time < 250) return;
 	last_time = WW3D::Get_Sync_Time();
 	profile_string = "";

@@ -33,7 +33,7 @@ static char *LOGIN_DATA = "LOGIN_DATA";			// 0xB9B9D8  // NAME 3 agree qwen+sonn
 static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
-#include "..\..\main\version.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
+#include "..\..\main\version.h"	// VersionClass, Get_Client_Version (the version 0xBDBE78)
 #include "settings_store.h"
 #include "..\time_mgr.h"
 
@@ -412,7 +412,7 @@ void LoginTaskClass::Run()
 	if (Mouse) {
 		Mouse->Update();
 	}
-	Unknown_7CA2D0()->Unknown_7CB6F0(0);
+	Settings_Accessor()->Unknown_7CB6F0(0);
 	Process_Packets();
 }
 
@@ -592,7 +592,7 @@ void LoginTaskClass::Unknown_7692A0()
 // 0x769360
 void LoginTaskClass::Quit()
 {
-	if (CharacterView && Unknown_7CA2D0()->Unknown24.length() == 0 && Unknown_5FADE0()) {
+	if (CharacterView && Settings_Accessor()->Unknown24.length() == 0 && Unknown_5FADE0()) {
 		CharacterView->Unknown1CC[1] = true;
 		CharacterView->Unknown1CC[2] = true;
 		CharacterView->Unknown1CC[3] = true;
@@ -853,7 +853,7 @@ bool LoginTaskClass::Unknown_64()
 					CharacterView->Unknown34->Deactivate();
 				}
 				Connected = true;
-				VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+				const VersionClass &version = Get_Client_Version(); int minor = version.Minor; int major = version.Major;  // NAME 2 builder [version 2, minor 2, major 2]
 				GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 			}
 			return true;
@@ -894,7 +894,7 @@ bool LoginTaskClass::Unknown_64()
 		G_ASSERT(GlobalConnection);
 		if (GlobalConnection && GlobalConnection->Is_Connected()) {
 			Connected = true;
-			VersionStruct *version = Unknown_4456C0(); int minor = version->Minor; int major = version->Major;
+			const VersionClass &version = Get_Client_Version(); int minor = version.Minor; int major = version.Major;  // NAME 2 builder [version 2, minor 2, major 2]
 			GlobalConnection->Send_Packet(&VersionRequestPacketClass(major, minor));
 		} else {
 			Show_Message("Couldn't connect to the server, try again later.");
@@ -1114,7 +1114,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 	ini.Get_String(base, "General", "AAIBase", "AuthLogin");
 	ini.Get_String(url, "General", "AAIUrl", "auth.east.ea.com,auth.west.ea.com,www.ea.com");
 	ini.Get_String(lkey_url, "General", "LKeyUrl", "");
-	Unknown_7CA2D0()->Set_LKey_URL(lkey_url);
+	Settings_Accessor()->Set_LKey_URL(lkey_url);
 	AuthLoginResponseClass response(iauth->Login(Username, Password, AUTH_PRODUCT, base, url, 5));
 	bool ok = true;
 	if (!response.Success) {

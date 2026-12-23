@@ -248,7 +248,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	}
 
 	// The same FlashingGadgetEvent as the destructor disconnects and BridgeInterface registers.
-	GadgetClass::Get_Signal_Map().Add((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().Add((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
 
 	CharacterViewClass *cv = CharacterView;  // NAME 2 builder: the character view with the tooltip
 	cv->ToolTip->NoDelayScale = true;
@@ -266,7 +266,7 @@ ClassSelectInterface::~ClassSelectInterface()
 	Unknown_BE67BC->Unload("fa_fe_class00.ini");
 	CharacterView->Unknown_67A9B0(0);
 
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
 
 
 

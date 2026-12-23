@@ -7,7 +7,7 @@
 #include "shared\duration.h"
 #include "sclient.h"
 #include "chat_debug.h"
-#include "eff_o.h"	// after sclient.h: co.h's vector<ColorizationRegionStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950); PLACEMENT: provisional (D137): by emission order alone, the client's include list would settle it
+#include "eff_o.h"	// after sclient.h: co.h's vector<RegionMaterialDefStruct> is completed before lego_identifier.h's vector<std::string> (operator= 0x73F770 before the copy constructor 0x73F950); PLACEMENT: provisional (D137): by emission order alone, the client's include list would settle it
 #include "fontmanager.h"	// FontSys: ui_line_display.h's text objects
 #include "co_data.h"
 #include "co_subtypes.h"
@@ -852,7 +852,7 @@ bool ColorizationPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		std::mem_fun1_ref(&std::vector<ColorizationRegionStruct>::operator=)(object->Colorization, Regions);
+		std::mem_fun1_ref(&std::vector<RegionMaterialDefStruct>::operator=)(object->Colorization, Regions);
 		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80EFF0(model, Regions, sclient->EnvironmentMapManager);
@@ -1229,8 +1229,8 @@ bool ItemBasePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ItemBasePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	HashNodeClass<ItemTemplateClass *> *inode = sclient->ItemTemplateList.Find(ItemTemplateID);
-	if (!inode) { sclient->ItemTemplateList.Add(new ItemTemplateClass(ItemTemplateID, Category, Subcategory, Info, GameBasset, IconBaseAsset, ItemType, TechLevel, Cost, MaxStack, EffectUsage, Flags, Name, Description, Manufacturer), ItemTemplateID); } else {
+	HashNodeClass<CItemTemplateClass *> *inode = sclient->ItemTemplateList.Find(ItemTemplateID);  // NAME 2 builder [inode 2]
+	if (!inode) { sclient->ItemTemplateList.Add(new CItemTemplateClass(ItemTemplateID, Category, Subcategory, Info, GameBasset, IconBaseAsset, ItemType, TechLevel, Cost, MaxStack, EffectUsage, Flags, Name, Description, Manufacturer), ItemTemplateID); } else {
 		G_ASSERT(ItemType == inode->Get()->Get_Item_Type());
 		G_ASSERT(Name == inode->Get()->Get_Name());
 	}

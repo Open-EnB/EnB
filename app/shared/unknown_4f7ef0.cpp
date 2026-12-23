@@ -7,15 +7,15 @@
 
 
 // @0x4F7EF0
-SignalMap &Unknown_4F7EF0()	// NAME 1 neutral: 26 free-function names and 7 static-member forms miss the thunk order
+SignalMap &Get_Signal_Map_Instance()	// NAME 2 builder; was Unknown_4F7EF0: order-fit (D319); returns the one SignalMap; the pair with the list's puts the four variables in the client's .bss order (1,786 pairs of function and static names tried, 60 fit); 0x4F7EF0's thunk slot does not confirm it
 {
-	static SignalMap s_map;	// NAME 2 builder
-	return(s_map);
+	static SignalMap s_signal_map;	// NAME 2 builder; was s_map: order-fit (D319); the one SignalMap
+	return(s_signal_map);
 }
 
 // @0x4F7F60
-SignalList &Unknown_4F7F60()	// NAME 1 neutral: as Unknown_4F7EF0 (the name not found by the thunk order)
+SignalList &Get_Signal_List_Instance()	// NAME 2 builder; was Unknown_4F7F60: order-fit (D319); returns the one SignalList; as Get_Signal_Map_Instance
 {
-	static SignalList s_list;	// NAME 2 builder
-	return(s_list);
+	static SignalList s_signal_list;	// NAME 2 builder; was s_list: order-fit (D319); the one SignalList
+	return(s_signal_list);
 }

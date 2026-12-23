@@ -112,3 +112,4 @@ void CordChannel::reset()
 **    client's object ends at 0x84F640;
 **  - the name sorts between bandwidthaccounting and cordcon in the client's folder order (binary.md §5.6).
 */
+static int Unknown_BF40F0[8] = {0};  // NAME 1 neutral: unreferenced, nothing shows its use; client 0xBF40F0 in cordchannel.obj's .bss slot 0xBF40D8-0xBF411C (S 55-57). PLACEMENT: provisional (D137): cordchannel, cordcon, cordmgr or cordmsg (the objects before unknown_85bf30) could own it

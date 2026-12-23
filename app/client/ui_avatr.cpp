@@ -270,7 +270,7 @@ class AABoxClass;
 
 // The gadget events' callbacks (SignalBaseClass's, unknown_signalbase.h: vtable 0xAEDB58) and what 0x65ECE0 returns
 #include "..\shared\unknown_signalbase.h"
-typedef SignalBaseClass::CallbackClass UIAvatrCallbackBaseClass;	// NAME 1 [UIAvatrCallbackBaseClass]: neutral (D10)
+typedef SignalBaseClass::Callback UIAvatrCallbackBaseClass;	// NAME 1 [UIAvatrCallbackBaseClass]: neutral (D10)
 // (FlashingGadgetEvent: gadget.h's; +0x00 the gadget, 0x55C280)
 
 
@@ -611,7 +611,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		CharacterView->Queue_Speech("1492_00_347se.mp3");
 		TutorialManagerClass::Get_Instance()->Set_Completed("AvatarCreationIntro");
 	}
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash);
 
 
 }
@@ -639,7 +639,7 @@ AvatarCreationInterface::~AvatarCreationInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_avatar00.ini");
 	CharacterView->Unknown_67A9B0(0);
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
 
 
 

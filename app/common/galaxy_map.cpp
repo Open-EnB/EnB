@@ -37,7 +37,7 @@ void GalaxyMapClass::Read_Data(LinearBuffer *buffer)  // NAME 5 thunk probable [
 // 0x836740
 void GalaxyMapClass::Clear()
 {
-	for (std::vector<RefCountPtr<GalaxyMapDataClass> >::iterator it = AllData.begin(); it != AllData.end(); ++it) {
+	for (std::vector<RefCountPtr<GalaxyMapClass::BaseData> >::iterator it = AllData.begin(); it != AllData.end(); ++it) {  // NAME 2 builder
 		if (*it) {
 			(*it)->Remove_From_Galaxy_Map();
 			*it = NULL;
@@ -88,10 +88,10 @@ void GalaxyMapClass::Clear()
 
 
 // 0x836960
-void GalaxyMapClass::Add_Data(const RefCountPtr<GalaxyMapDataClass> &data)
+void GalaxyMapClass::Add_Data(const RefCountPtr<GalaxyMapClass::BaseData> &data)
 {
 	unsigned int id = data->GalaxyMapID;
-	if (id == GalaxyMapDataClass::NOT_IN_GALAXY_MAP) {
+	if (id == GalaxyMapClass::BaseData::NOT_IN_GALAXY_MAP) {
 		id = MaxDataObjects++;
 		data->Set_Galaxy_Map_ID(id);
 	}
@@ -110,25 +110,25 @@ void GalaxyMapClass::Add_Data(const RefCountPtr<GalaxyMapDataClass> &data)
 void GalaxyMapClass::Remove_Data(unsigned int id)
 {
 	FAIL_IF(id >= AllData.size()) return;
-	RefCountPtr<GalaxyMapDataClass> data = AllData[id];
+	RefCountPtr<GalaxyMapClass::BaseData> data = AllData[id];  // NAME 2 builder
 
 	FAIL_IF(!data) return;
 
-	GalaxyMapSystemClass *system = data->As_System();
+	GalaxyMapClass::SystemData *system = data->As_System();  // NAME 2 builder
 	if (system != NULL) {
-		std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> >::iterator sys_it = Systems.find(system->Get_Hash_ID());
+		std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SystemData> >::iterator sys_it = Systems.find(system->Get_Hash_ID());  // NAME 2 builder
 		FAIL_IF(sys_it == Systems.end()) return;
 		Systems.erase(sys_it);
 	} else {
-		GalaxyMapSectorClass *sector = data->As_Sector();
+		GalaxyMapClass::SectorData *sector = data->As_Sector();  // NAME 2 builder
 		if (sector != NULL) {
-			std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> >::iterator sect_it = Sectors.find(sector->Get_Hash_ID());
+			std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SectorData> >::iterator sect_it = Sectors.find(sector->Get_Hash_ID());  // NAME 2 builder
 
 
 			FAIL_IF(sect_it == Sectors.end()) return;
 			Sectors.erase(sect_it);
 		} else if (data->As_Gate() != NULL) {
-			std::hash_map<int, RefCountPtr<GalaxyMapGateClass> >::iterator gate_it = Gates.find(data->Get_Hash_ID());
+			std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::GateData> >::iterator gate_it = Gates.find(data->Get_Hash_ID());  // NAME 2 builder
 
 
 
@@ -136,7 +136,7 @@ void GalaxyMapClass::Remove_Data(unsigned int id)
 			FAIL_IF(gate_it == Gates.end()) return;
 			Gates.erase(gate_it);
 		} else if (data->As_Starbase() != NULL) {
-			std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> >::iterator starbase_it = Starbases.find(data->Get_Hash_ID());
+			std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::StarbaseData> >::iterator starbase_it = Starbases.find(data->Get_Hash_ID());  // NAME 2 builder
 
 
 
@@ -154,7 +154,7 @@ void GalaxyMapClass::Remove_Data(unsigned int id)
 
 
 // 0x836F30
-void GalaxyMapClass::Add_System(const RefCountPtr<GalaxyMapSystemClass> &system)
+void GalaxyMapClass::Add_System(const RefCountPtr<GalaxyMapClass::SystemData> &system)  // NAME 2 builder [system 2]
 {
 	FAIL_IF(!system) return;
 	FAIL_IF(Systems.find(system->Get_Hash_ID()) != Systems.end()) return;
@@ -164,7 +164,7 @@ void GalaxyMapClass::Add_System(const RefCountPtr<GalaxyMapSystemClass> &system)
 
 
 // 0x837190
-void GalaxyMapClass::Add_Sector(const RefCountPtr<GalaxyMapSectorClass> &sector)
+void GalaxyMapClass::Add_Sector(const RefCountPtr<GalaxyMapClass::SectorData> &sector)  // NAME 2 builder [sector 2]
 {
 	FAIL_IF(!sector) return;
 	FAIL_IF(Sectors.find(sector->Get_Hash_ID()) != Sectors.end()) return;
@@ -174,7 +174,7 @@ void GalaxyMapClass::Add_Sector(const RefCountPtr<GalaxyMapSectorClass> &sector)
 
 
 // 0x8373F0
-void GalaxyMapClass::Add_Gate(const RefCountPtr<GalaxyMapGateClass> &gate)
+void GalaxyMapClass::Add_Gate(const RefCountPtr<GalaxyMapClass::GateData> &gate)  // NAME 2 builder [gate 2]
 {
 	FAIL_IF(!gate) return;
 	FAIL_IF(Gates.find(gate->Get_Hash_ID()) != Gates.end()) return;
@@ -184,7 +184,7 @@ void GalaxyMapClass::Add_Gate(const RefCountPtr<GalaxyMapGateClass> &gate)
 
 
 // 0x837650
-void GalaxyMapClass::Add_Starbase(const RefCountPtr<GalaxyMapStarbaseClass> &starbase)
+void GalaxyMapClass::Add_Starbase(const RefCountPtr<GalaxyMapClass::StarbaseData> &starbase)  // NAME 2 builder [starbase 2]
 {
 	FAIL_IF(!starbase) return;
 	FAIL_IF(Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()) return;
@@ -193,80 +193,80 @@ void GalaxyMapClass::Add_Starbase(const RefCountPtr<GalaxyMapStarbaseClass> &sta
 }
 
 // 0x8378B0
-const RefCountPtr<GalaxyMapDataClass> &GalaxyMapClass::Get_Data(unsigned int id)
+const RefCountPtr<GalaxyMapClass::BaseData> &GalaxyMapClass::Get_Data(unsigned int id) const
 {
 	if (id >= AllData.size()) {
-		static RefCountPtr<GalaxyMapDataClass> null_data;
-		return(null_data);
+		static RefCountPtr<GalaxyMapClass::BaseData> _null;  // NAME 2 builder; was null_data: order-fit (D319); one name for the four statics, 702 forms tried, 3 order all eight variables
+		return(_null);
 	}
 	return(AllData[id]);
 }
 
 // 0x837970
-const RefCountPtr<GalaxyMapSystemClass> &GalaxyMapClass::Get_System(int hash_id)
+const RefCountPtr<GalaxyMapClass::SystemData> &GalaxyMapClass::Get_System(unsigned int hash_id) const  // NAME 2 builder [hash_id 2]
 {
-	static RefCountPtr<GalaxyMapSystemClass> null_system;
-	std::hash_map<int, RefCountPtr<GalaxyMapSystemClass> >::iterator sys_it = Systems.find(hash_id);
+	static RefCountPtr<GalaxyMapClass::SystemData> _null;  // NAME 2 builder; was null_system: order-fit (D319); one name for the four statics, 702 forms tried, 3 order all eight variables
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SystemData> >::const_iterator sys_it = Systems.find(hash_id);  // NAME 2 builder
 	if (sys_it == Systems.end()) {
-		return(null_system);
+		return(_null);
 	}
 	return((*sys_it).second);
 }
 
 // 0x837A50
-const RefCountPtr<GalaxyMapSectorClass> &GalaxyMapClass::Get_Sector(int hash_id)
+const RefCountPtr<GalaxyMapClass::SectorData> &GalaxyMapClass::Get_Sector(unsigned int hash_id) const  // NAME 2 builder [hash_id 2]
 {
-	static RefCountPtr<GalaxyMapSectorClass> null_sector;
-	std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> >::iterator sect_it = Sectors.find(hash_id);
+	static RefCountPtr<GalaxyMapClass::SectorData> _null;  // NAME 2 builder; was null_sector: order-fit (D319); one name for the four statics, 702 forms tried, 3 order all eight variables
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SectorData> >::const_iterator sect_it = Sectors.find(hash_id);  // NAME 2 builder
 	if (sect_it == Sectors.end()) {
-		return(null_sector);
+		return(_null);
 	}
 	return((*sect_it).second);
 }
 
 // 0x837B30
-const RefCountPtr<GalaxyMapStarbaseClass> &GalaxyMapClass::Get_Starbase(int hash_id)
+const RefCountPtr<GalaxyMapClass::StarbaseData> &GalaxyMapClass::Get_Starbase(unsigned int hash_id) const  // NAME 2 builder [hash_id 2]
 {
-	static RefCountPtr<GalaxyMapStarbaseClass> null_starbase;
-	std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> >::iterator starbase_it = Starbases.find(hash_id);
+	static RefCountPtr<GalaxyMapClass::StarbaseData> _null;  // NAME 2 builder; was null_starbase: order-fit (D319); one name for the four statics, 702 forms tried, 3 order all eight variables
+	std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::StarbaseData> >::const_iterator starbase_it = Starbases.find(hash_id);  // NAME 2 builder
 	if (starbase_it == Starbases.end()) {
-		return(null_starbase);
+		return(_null);
 	}
 	return((*starbase_it).second);
 }
 
 // 0x837C10
-void GalaxyMapDataClass::Read(LinearBuffer *buffer)
+void GalaxyMapClass::BaseData::Read(LinearBuffer *buffer)
 {
 	buffer->Read(&GalaxyMapID, 4);
 }
 
 // 0x837C40
-void GalaxyMapDataClass::Write(LinearBuffer *buffer)
+void GalaxyMapClass::BaseData::Write(LinearBuffer *buffer)
 {
 	buffer->Write(&GalaxyMapID, 4);
 }
 
 // 0x837C70
-RefCountPtr<GalaxyMapSystemClass> GalaxyMapSystemClass::Create()
+RefCountPtr<GalaxyMapClass::SystemData> GalaxyMapClass::SystemData::Create()
 {
-	return Create_NEW(new GalaxyMapSystemClass);
+	return Create_NEW(new GalaxyMapClass::SystemData);
 }
 
 // 0x837F00
-int GalaxyMapSystemClass::Get_Hash_ID() { return(HashID); }
-int GalaxyMapSystemClass::Get_Type() { return(GALAXY_MAP_SYSTEM); }
-GalaxyMapSystemClass *GalaxyMapSystemClass::As_System() { return(this); }
-GalaxyMapSystemClass::GalaxyMapSystemClass() :
+unsigned int GalaxyMapClass::SystemData::Get_Hash_ID() const { return(HashID); }
+int GalaxyMapClass::SystemData::Get_Type() { return(GALAXY_MAP_SYSTEM); }
+GalaxyMapClass::SystemData *GalaxyMapClass::SystemData::As_System() { return(this); }
+GalaxyMapClass::SystemData::SystemData() :
 	HashID(-1),
 	Scale(1.0f),
 	NamePlacement(NAME_BELOW)
 {
 }
-GalaxyMapSystemClass::~GalaxyMapSystemClass() {}
+GalaxyMapClass::SystemData::~SystemData() {}
 
 // 0x838050
-void GalaxyMapSystemClass::Set(int hash_id, const std::string &name, const Vector3 &color, const Vector3 &position, float scale, int name_placement)
+void GalaxyMapClass::SystemData::Set(int hash_id, const std::string &name, const Vector3 &color, const Vector3 &position, float scale, int name_placement)
 {
 	HashID = hash_id;
 	Name = name;
@@ -277,7 +277,7 @@ void GalaxyMapSystemClass::Set(int hash_id, const std::string &name, const Vecto
 }
 
 // 0x8381B0
-void GalaxyMapSystemClass::Read(LinearBuffer *buffer)
+void GalaxyMapClass::SystemData::Read(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Read(&GalaxyMapID, 4);
 	buffer->Read(&HashID, 4);
@@ -291,7 +291,7 @@ void GalaxyMapSystemClass::Read(LinearBuffer *buffer)
 }
 
 // 0x838320
-void GalaxyMapSystemClass::Write(LinearBuffer *buffer)
+void GalaxyMapClass::SystemData::Write(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
@@ -303,25 +303,25 @@ void GalaxyMapSystemClass::Write(LinearBuffer *buffer)
 }
 
 // 0x8383B0
-RefCountPtr<GalaxyMapSectorClass> GalaxyMapSectorClass::Create()
+RefCountPtr<GalaxyMapClass::SectorData> GalaxyMapClass::SectorData::Create()
 {
-	return Create_NEW(new GalaxyMapSectorClass);
+	return Create_NEW(new GalaxyMapClass::SectorData);
 }
 
 // 0x8384A0
-GalaxyMapSectorClass *GalaxyMapSectorClass::As_Sector() { return(this); }
-int GalaxyMapSectorClass::Get_Hash_ID() { return(HashID); }
-int GalaxyMapSectorClass::Get_Type() { return(Type); }
-GalaxyMapSectorClass::GalaxyMapSectorClass() :
+GalaxyMapClass::SectorData *GalaxyMapClass::SectorData::As_Sector() { return(this); }
+unsigned int GalaxyMapClass::SectorData::Get_Hash_ID() const { return(HashID); }
+int GalaxyMapClass::SectorData::Get_Type() { return(Type); }
+GalaxyMapClass::SectorData::SectorData() :
 	HashID(-1),
 	SystemID(-1),
 	Type(-1)
 {
 }
-GalaxyMapSectorClass::~GalaxyMapSectorClass() {}
+GalaxyMapClass::SectorData::~SectorData() {}
 
 // 0x8385F0
-void GalaxyMapSectorClass::Set(int hash_id, int system_id, const std::string &name, int type, const Vector3 &position, int unused)
+void GalaxyMapClass::SectorData::Set(int hash_id, int system_id, const std::string &name, int type, const Vector3 &position, int unused)
 {
 	HashID = hash_id;
 	SystemID = system_id;
@@ -331,7 +331,7 @@ void GalaxyMapSectorClass::Set(int hash_id, int system_id, const std::string &na
 }
 
 // 0x838780
-void GalaxyMapSectorClass::Read(LinearBuffer *buffer)
+void GalaxyMapClass::SectorData::Read(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Read(&GalaxyMapID, 4);
 	buffer->Read(&HashID, 4);
@@ -344,7 +344,7 @@ void GalaxyMapSectorClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8388E0
-void GalaxyMapSectorClass::Write(LinearBuffer *buffer)
+void GalaxyMapClass::SectorData::Write(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
@@ -355,16 +355,16 @@ void GalaxyMapSectorClass::Write(LinearBuffer *buffer)
 }
 
 // 0x838970
-RefCountPtr<GalaxyMapGateClass> GalaxyMapGateClass::Create()
+RefCountPtr<GalaxyMapClass::GateData> GalaxyMapClass::GateData::Create()
 {
-	return Create_NEW(new GalaxyMapGateClass);
+	return Create_NEW(new GalaxyMapClass::GateData);
 }
 
 // 0x838A60
-GalaxyMapGateClass *GalaxyMapGateClass::As_Gate() { return(this); }
-int GalaxyMapGateClass::Get_Hash_ID() { return(GalaxyMapID); }
-int GalaxyMapGateClass::Get_Type() { return(GALAXY_MAP_GATE); }
-GalaxyMapGateClass::GalaxyMapGateClass() :
+GalaxyMapClass::GateData *GalaxyMapClass::GateData::As_Gate() { return(this); }
+unsigned int GalaxyMapClass::GateData::Get_Hash_ID() const { return(GalaxyMapID); }
+int GalaxyMapClass::GateData::Get_Type() { return(GALAXY_MAP_GATE); }
+GalaxyMapClass::GateData::GateData() :
 	FromSectorID(0),
 	ToSectorID(0),
 	Unknown14(Unknown_AECC44[0])
@@ -372,7 +372,7 @@ GalaxyMapGateClass::GalaxyMapGateClass() :
 }
 
 // 0x838B50
-void GalaxyMapGateClass::Set(int from_sector_id, int to_sector_id, int unknown14)
+void GalaxyMapClass::GateData::Set(int from_sector_id, int to_sector_id, int unknown14)
 {
 	FromSectorID = from_sector_id;
 	ToSectorID = to_sector_id;
@@ -380,7 +380,7 @@ void GalaxyMapGateClass::Set(int from_sector_id, int to_sector_id, int unknown14
 }
 
 // 0x838B80
-void GalaxyMapGateClass::Read(LinearBuffer *buffer)
+void GalaxyMapClass::GateData::Read(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Read(&GalaxyMapID, 4);
 	buffer->Read(&FromSectorID, 4);
@@ -389,7 +389,7 @@ void GalaxyMapGateClass::Read(LinearBuffer *buffer)
 }
 
 // 0x838BD0
-void GalaxyMapGateClass::Write(LinearBuffer *buffer)
+void GalaxyMapClass::GateData::Write(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&FromSectorID, 4);
@@ -397,23 +397,23 @@ void GalaxyMapGateClass::Write(LinearBuffer *buffer)
 }
 
 // 0x838C20
-RefCountPtr<GalaxyMapStarbaseClass> GalaxyMapStarbaseClass::Create()
+RefCountPtr<GalaxyMapClass::StarbaseData> GalaxyMapClass::StarbaseData::Create()
 {
-	return Create_NEW(new GalaxyMapStarbaseClass);
+	return Create_NEW(new GalaxyMapClass::StarbaseData);
 }
 
 // 0x838D10
-GalaxyMapStarbaseClass *GalaxyMapStarbaseClass::As_Starbase() { return(this); }
-int GalaxyMapStarbaseClass::Get_Hash_ID() { return(HashID); }
-int GalaxyMapStarbaseClass::Get_Type() { return(GALAXY_MAP_STARBASE); }
-GalaxyMapStarbaseClass::GalaxyMapStarbaseClass() :
+GalaxyMapClass::StarbaseData *GalaxyMapClass::StarbaseData::As_Starbase() { return(this); }
+unsigned int GalaxyMapClass::StarbaseData::Get_Hash_ID() const { return(HashID); }
+int GalaxyMapClass::StarbaseData::Get_Type() { return(GALAXY_MAP_STARBASE); }
+GalaxyMapClass::StarbaseData::StarbaseData() :
 	Unknown10(0)
 {
 }
-GalaxyMapStarbaseClass::~GalaxyMapStarbaseClass() {}
+GalaxyMapClass::StarbaseData::~StarbaseData() {}
 
 // 0x838E50
-void GalaxyMapStarbaseClass::Set(int hash_id, int unknown10, const char *name, int unknown24)
+void GalaxyMapClass::StarbaseData::Set(int hash_id, int unknown10, const char *name, int unknown24)  // NAME 1 neutral [unknown10 1, unknown24 1]
 {
 	HashID = hash_id;
 	Name = name;
@@ -422,7 +422,7 @@ void GalaxyMapStarbaseClass::Set(int hash_id, int unknown10, const char *name, i
 }
 
 // 0x838F80
-void GalaxyMapStarbaseClass::Read(LinearBuffer *buffer)
+void GalaxyMapClass::StarbaseData::Read(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Read(&GalaxyMapID, 4);
 	buffer->Read(&HashID, 4);
@@ -434,7 +434,7 @@ void GalaxyMapStarbaseClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8390C0
-void GalaxyMapStarbaseClass::Write(LinearBuffer *buffer)
+void GalaxyMapClass::StarbaseData::Write(LinearBuffer *buffer)  // NAME 2 builder [buffer 2]
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
@@ -487,7 +487,7 @@ GalaxyMapSectorIteratorClass::GalaxyMapSectorIteratorClass(GalaxyMapClass *map) 
 // 0x8394B0
 bool GalaxyMapSectorIteratorClass::Next()
 {
-	const std::hash_map<int, RefCountPtr<GalaxyMapSectorClass> > &table = Map->Sectors;
+	const std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::SectorData> > &table = Map->Sectors;  // NAME 2 builder
 	if (It == table.end()) {
 		return(false);
 	}
@@ -521,7 +521,7 @@ GalaxyMapGateIteratorClass::GalaxyMapGateIteratorClass(GalaxyMapClass *map) :
 // 0x839740
 bool GalaxyMapGateIteratorClass::Next()
 {
-	const std::hash_map<int, RefCountPtr<GalaxyMapGateClass> > &table = Map->Gates;
+	const std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::GateData> > &table = Map->Gates;  // NAME 2 builder
 	if (It == table.end()) {
 		return(false);
 	}
@@ -529,7 +529,7 @@ bool GalaxyMapGateIteratorClass::Next()
 		Current = NULL;
 		return(false);
 	}
-	const RefCountPtr<GalaxyMapGateClass> *value = &(*It).second;
+	const RefCountPtr<GalaxyMapClass::GateData> *value = &(*It).second;  // NAME 2 builder
 	Current = *value;
 	return(true);
 }
@@ -555,7 +555,7 @@ GalaxyMapStarbaseIteratorClass::GalaxyMapStarbaseIteratorClass(GalaxyMapClass *m
 // 0x8399D0
 bool GalaxyMapStarbaseIteratorClass::Next()
 {
-	const std::hash_map<int, RefCountPtr<GalaxyMapStarbaseClass> > &table = Map->Starbases;
+	const std::hash_map<unsigned int, RefCountPtr<GalaxyMapClass::StarbaseData> > &table = Map->Starbases;  // NAME 2 builder
 	if (It == table.end()) {
 		return(false);
 	}
@@ -563,7 +563,7 @@ bool GalaxyMapStarbaseIteratorClass::Next()
 		Current = NULL;
 		return(false);
 	}
-	const RefCountPtr<GalaxyMapStarbaseClass> *value = &(*It).second;
+	const RefCountPtr<GalaxyMapClass::StarbaseData> *value = &(*It).second;  // NAME 2 builder
 	Current = *value;
 	return(true);
 }

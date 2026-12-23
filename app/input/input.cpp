@@ -57,7 +57,7 @@ void Unknown_42E4A0(HWND window)
 		Unknown_BDAA70 = new Win32KeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	}
 	if (ini.Get_Bool(section, "DIRECTX_MOUSE", false)) {
-		Unknown_BDAA74 = new NullMouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
+		Unknown_BDAA74 = new DirectMouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	} else {
 		Unknown_BDAA74 = new Win32MouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
 	}

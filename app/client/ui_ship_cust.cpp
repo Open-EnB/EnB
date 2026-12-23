@@ -181,7 +181,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 		delete DecalLibrary;
 	}
 	DecalLibrary = NULL;
-	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730, FlashingGadgetEvent(NULL));
 }
 
 
@@ -210,7 +210,7 @@ void StarbaseShipCustomizeInterface::One_Time()
 	Unknown_61BD80(Page);
 	Unknown_61E8E0(1);
 	TheDX8MeshRenderer.Invalidate();
-	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
 	// (SignalMap's template connect, signal_map.h's own member: the callback's constructor 0x620BC0 stays out of line, as the
 	// client's; the avatar's client read through StarbaseViewClass's Get_Client() in the inlined 0x61E8B0, a one-member accessor, real code: lever 3, D246 2026-12-09, provisional)
 

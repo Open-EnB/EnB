@@ -30,7 +30,6 @@
 
 class INIClass; class SpaceClientClass;
 
-
 // The text object of one STR-n section is fontmanager.h's FontSys (0x4E8 bytes, constructor 0x6D47C0)
 class FontSys;
 typedef FontSys LineDisplayTextClass;  // NAME 1: neutral (D10): what the line display keeps per STR-n
@@ -51,9 +50,9 @@ class LineDisplayInfo  // NAME 5 thunk A: binary.md 5.11
 };
 
 // One STR-n section of fc_line_display.ini (0x14 bytes)
-struct LineDisplayStringStruct  // NAME 2: what it holds (the ini's section name)
+struct LineDisplayFont  // NAME 5 thunk confirmed: 11 of 18 slots, chance 3.4e-33; was LineDisplayStringStruct
 {
-	LineDisplayStringStruct(const char *name);												// 0x5A52A0
+	LineDisplayFont(const char *name);												// 0x5A52A0  // NAME 2 builder [name 2]
 	void Show(int on);																		// 0x5A53E0  // NAME 2: describes what it does
 	std::string Get_Name() const { return Name; }											// 0x5A6380 (out of line in Load)  // NAME 3 agree qwen+sonnet: describes what it does
 	RefCountPtr<LineDisplayTextClass> Get_Text() const { return Text; }					// 0x5A80D0  // NAME 2: describes what it does
@@ -62,20 +61,12 @@ struct LineDisplayStringStruct  // NAME 2: what it holds (the ini's section name
 	RefCountPtr<LineDisplayTextClass> Text;													// +0x10  // NAME 2: describes what it holds
 };
 
-// One queued or shown line (0x28 bytes)
-struct LineDisplayLineStruct  // NAME 2: what it holds
-{
-	std::string Text;																		// +0x00  // NAME 2: describes what it holds
-	std::string Font;																		// +0x10  // NAME 2: describes what it holds
-	unsigned int DisplayTimeMS;																		// +0x20 (the assert's name)
-	unsigned int Priority;																			// +0x24  // NAME 3 agree qwen+sonnet: describes what it holds
-};
 
 // the UI kit's base classes: intrface.h
 
 class LineDisplayInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed
 {
-public:
+public: struct LineStruct;
 	LineDisplayInterface(SpaceClientClass *client);										// 0x5A5410  // NAME 5 thunk confirmed builder [client 2 builder]: the class's constructor: ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11
 	virtual ~LineDisplayInterface();															// 0x5A58A0
 	virtual void One_Time();																// 0x5A5DA0: loads ephemeral.ini and fc_line_display.ini  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
@@ -100,9 +91,9 @@ public:
 	RefCountPtr<LineDisplayTextClass> Find_Text(const char *name);							// 0x5A8C70  // NAME 2: describes what it does
 
 private:
-	LineDisplayLineStruct *Current;															// +0x84 (the assert's name)
-	std::vector<LineDisplayLineStruct *> Queue;												// +0x88: queued, by priority  // NAME 3 agree qwen+sonnet; was Lines: describes what it holds
-	std::vector<LineDisplayLineStruct *> History;											// +0x98: shown  // NAME 3 agree qwen+sonnet: describes what it holds
+	LineStruct *Current;															// +0x84 (the assert's name)  // NAME 2 builder
+	std::vector<LineStruct *> Queue;												// +0x88: queued, by priority  // NAME 3 agree qwen+sonnet; was Lines: describes what it holds
+	std::vector<LineStruct *> History;											// +0x98: shown  // NAME 3 agree qwen+sonnet: describes what it holds
 	int HistoryIndex;																		// +0xA8: -1 when not browsing  // NAME 3 agree qwen+sonnet: describes what it holds
 	bool HistoryMode;																		// +0xAC  // NAME 2: describes what it holds
 	bool UnknownAD;																			// +0xAD
@@ -110,9 +101,18 @@ private:
 	int UnknownB4;																			// +0xB4
 	bool MissionsInitialized;																			// +0xB8	// NAME 3 agree qwen+sonnet; was UnknownB8
 	std::hash_map<std::string, LineDisplayInfo *> EphemeralMap;								// +0xBC  // NAME 3 agree qwen+sonnet; was Ephemerals: describes what it holds
-	std::hash_map<std::string, LineDisplayStringStruct *> Strings;							// +0xD4  // NAME 2: describes what it holds
+	std::hash_map<std::string, LineDisplayFont *> Strings;							// +0xD4  // NAME 2: describes what it holds
 	std::string Style;																		// +0xEC: "Simple", "MessageLine"  // NAME 2: describes what it holds
 	bool IsPersistent;																			// +0xFC	// NAME 3 agree qwen+sonnet; was UnknownFC
+};
+
+// One queued or shown line (0x28 bytes)
+struct LineDisplayInterface::LineStruct	// NAME 5 thunk confirmed; was LineDisplayLineStruct: what it holds
+{
+	std::string Text;																		// +0x00  // NAME 2: describes what it holds
+	std::string Font;																		// +0x10  // NAME 2: describes what it holds
+	unsigned int DisplayTimeMS;																		// +0x20 (the assert's name)  // NAME 2 builder
+	unsigned int Priority;																			// +0x24  // NAME 3 agree qwen+sonnet: describes what it holds
 };
 
 #endif //__UI_LINE_DISPLAY_H

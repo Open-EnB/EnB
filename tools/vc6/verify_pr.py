@@ -117,8 +117,8 @@ def needs_approval(paths):
 
 
 def not_exact_count(rev):
-    """`// NOT EXACT` markers in the C/C++ sources at REV (D64)."""
-    r = wt.git('grep', '-c', '// NOT EXACT', rev, '--', '*.cpp', '*.c', '*.h', '*.inl', check=False)
+    """`// NOT EXACT` markers in the C/C++ sources at REV (D64), without the saved drafts of docs/attempts."""
+    r = wt.git('grep', '-c', '// NOT EXACT', rev, '--', '*.cpp', '*.c', '*.h', '*.inl', ':(exclude)docs/*', check=False)
     return sum(int(l.rsplit(':', 1)[1]) for l in r.stdout.decode(errors='replace').splitlines() if ':' in l)
 
 

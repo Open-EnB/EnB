@@ -2913,14 +2913,14 @@
 "data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallInfo@CallbackManager@@V?$allocator@UCallInfo@CallbackManager@@@std@@@std@@@@A": [
 "0xBE34E0"
 ],
-"data:?Allocator@?$AutoPoolClass@VCompoundRecordClass@@$0IA@@@0V?$ObjectPoolClass@VCompoundRecordClass@@$0IA@@@A": [
-"0xBE3AB8"
-],
 "data:?Allocator@?$AutoPoolClass@VCordChannel@@$0EAA@@@0V?$ObjectPoolClass@VCordChannel@@$0EAA@@@A": [
 "0xBF40D8"
 ],
-"data:?Allocator@?$AutoPoolClass@VDeltaListNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VDeltaListNodeClass@@$0BAA@@@A": [
-"0xBE3AE8"
+"data:?Allocator@?$AutoPoolClass@VDeltaContainerRecordClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaContainerRecordClass@@$0IA@@@A": [
+"0xBE3AB8"
+],
+"data:?Allocator@?$AutoPoolClass@VDeltaItemRecordClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaItemRecordClass@@$0IA@@@A": [
+"0xBE3AD0"
 ],
 "data:?Allocator@?$AutoPoolClass@VGenericSLNode@@$0BAA@@@0V?$ObjectPoolClass@VGenericSLNode@@$0BAA@@@A": [
 "0xC1CD60"
@@ -2928,8 +2928,8 @@
 "data:?Allocator@?$AutoPoolClass@VHAnimComboDataClass@@$0BAA@@@0V?$ObjectPoolClass@VHAnimComboDataClass@@$0BAA@@@A": [
 "0xC00708"
 ],
-"data:?Allocator@?$AutoPoolClass@VLeafRecordClass@@$0IA@@@0V?$ObjectPoolClass@VLeafRecordClass@@$0IA@@@A": [
-"0xBE3AD0"
+"data:?Allocator@?$AutoPoolClass@VItemListNodeClass@@$0BAA@@@0V?$ObjectPoolClass@VItemListNodeClass@@$0BAA@@@A": [
+"0xBE3AE8"
 ],
 "data:?Allocator@?$AutoPoolClass@VNavNodeStruct@@$0BA@@@0V?$ObjectPoolClass@VNavNodeStruct@@$0BA@@@A": [
 "0xBE8738"
@@ -3009,7 +3009,7 @@
 "data:?DefaultNativeScreenSize@WW3D@@0MA": [
 "0xBB964C"
 ],
-"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7BF8"
 ],
 "data:?Default_Palette@@3PADA": [
@@ -3087,7 +3087,7 @@
 "data:?Glow_Colors@CharacterViewClass@@2PAVVector3@@A": [
 "0xBE6018"
 ],
-"data:?GutterColorMap@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UGutterColorsClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UGutterColorsClass@@@2@@std@@A": [
+"data:?GutterColors@@3V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VRelationshipColorData@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VRelationshipColorData@@@2@@std@@A": [
 "0xBE70E8"
 ],
 "data:?Handlers@MessageHandlerListClass@@2V?$SList@UMessageHandlerData@@@@A": [
@@ -3095,9 +3095,6 @@
 ],
 "data:?HasCMOVSupport@CPUDetectClass@@0_NA": [
 "0xC1EC94"
-],
-"data:?Holder@TreeCodecHolderClass@@2V1@A": [
-"0xBE3AB0"
 ],
 "data:?Identity@Matrix3D@@2V1@B": [
 "0xBF9330"
@@ -3158,6 +3155,9 @@
 ],
 "data:?LastOutPort@BandwidthAccountingClass@@2GA": [
 "0xBF40B8"
+],
+"data:?LastProcessedEvent@@3UKernelEventClass@@A": [
+"0xBE5EB0"
 ],
 "data:?LastRunTime@BandwidthAccountingClass@@2IA": [
 "0xBF4080"
@@ -3273,6 +3273,9 @@
 "data:?RaceNames@@3PAPADA": [
 "0xBB06E0"
 ],
+"data:?RecordCodec@@3VRecordCodecClass@@A": [
+"0xBE3AB4"
+],
 "data:?RemapPalette@@3VPaletteClass@@A": [
 "0xBE60B8"
 ],
@@ -3311,6 +3314,9 @@
 ],
 "data:?Sizes@BandwidthAccountingClass@@2PAHA": [
 "0xBF4094"
+],
+"data:?SkillFieldNames@SkillDataPeekClass@@1PAPBDA": [
+"0xB913DC"
 ],
 "data:?SnapshotActivated@WW3D@@0_NA": [
 "0xBFAE75"
@@ -3354,6 +3360,9 @@
 "data:?TheFontSoundManager@@3PAVUnknown_6BCFB0Class@@A": [
 "0xBE67B4"
 ],
+"data:?TheInstance@TreeCodecHolderClass@@2V1@A": [
+"0xBE3AB0"
+],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
 ],
@@ -3362,9 +3371,6 @@
 ],
 "data:?ThePersonalityManager@@3PAVPersonalityManagerClass@@A": [
 "0xBE856C"
-],
-"data:?TheRecordCodec@@3VRecordCodecClass@@A": [
-"0xBE3AB4"
 ],
 "data:?TheRenderStateFactory@@3VUnknown45C430Class@@A": [
 "0xBDC0A0"
@@ -3668,9 +3674,6 @@
 "data:?Unknown_BE56D8@@3PAY01VShipCustSettingsClass@@A": [
 "0xBE56D8"
 ],
-"data:?Unknown_BE5EB0@@3UKernelEventClass@@A": [
-"0xBE5EB0"
-],
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
 ],
@@ -3746,13 +3749,13 @@
 "data:?_DefaultMaxVolRadius@SoundLibrary@@2MA": [
 "0xB6F400"
 ],
-"data:?_DefaultPSW@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"data:?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7BB8"
 ],
 "data:?_DefaultPriority@SoundLibrary@@2MA": [
 "0xB6F404"
 ],
-"data:?_DefaultSIM@ControlKeysManager@@2V?$vector@UKeyMappingStruct@@V?$allocator@UKeyMappingStruct@@@std@@@std@@A": [
+"data:?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7C30"
 ],
 "data:?_DefaultVolume@SoundLibrary@@2MA": [
@@ -3782,7 +3785,7 @@
 "data:?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A": [
 "0xBE5980"
 ],
-"data:?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionStruct@FactionDatabaseClass@@@2@@std@@A": [
+"data:?_Factions@FactionDatabaseClass@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionTextData@FactionDatabaseClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UFactionTextData@FactionDatabaseClass@@@2@@std@@A": [
 "0xBE8B08"
 ],
 "data:?_Fpz@std@@3_JB": [
@@ -4019,6 +4022,12 @@
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
 "0xC404D8"
 ],
+"data:?dst_alpha@?1??Blend_Pixel_16@@YAXPAGII@Z@4IA": [
+"0xC4154C"
+],
+"data:?dst_alpha@?1??Blend_Pixel_32@@YAXPAIII@Z@4IA": [
+"0xC41554"
+],
 "data:?fontDatabase@@3PAVFontDatabaseClass@@A": [
 "0xBE67B8"
 ],
@@ -4069,6 +4078,12 @@
 ],
 "data:?scale@?1??Edge_Horizon_Scale@@YAMXZ@4MB": [
 "0xAE9ACC"
+],
+"data:?src_alpha@?1??Blend_Pixel_16@@YAXPAGII@Z@4IA": [
+"0xC4153C"
+],
+"data:?src_alpha@?1??Blend_Pixel_32@@YAXPAIII@Z@4IA": [
+"0xC41550"
 ],
 "data:?zero@?1??Get@DurationAccessorClass@@UBEABIXZ@4VDurationClass@@A": [
 "0xC416E8"

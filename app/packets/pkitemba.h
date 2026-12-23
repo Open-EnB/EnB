@@ -42,7 +42,7 @@ public:
 	int Subcategory;	// +0x18  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Subcategory='
 	int ItemType;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'ItemType='
 	std::string Name;	// +0x20  // NAME 2 gen: the client's Print text 'Name='
-	std::string Description;	// +0x30  // NAME 2 builder: ItemTemplateClass's Description; was Unknown30
+	std::string Description;	// +0x30  // NAME 2 builder: CItemTemplateClass's Description; was Unknown30
 	std::string Manufacturer;	// +0x40  // NAME 2 builder: the maker the item's properties show ('This item was manufactured by a corporation.'); was Unknown40
 	int Cost;	// +0x50 (network order)  // NAME 2 gen: the client's Print text 'Cost='
 	int MaxStack;	// +0x54 (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MaxStack='

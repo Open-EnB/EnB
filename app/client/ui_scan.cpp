@@ -281,7 +281,7 @@ void ScannerInterface::Create_Mesh()
 ScannerInterface::~ScannerInterface()
 {
 	if (Object != NULL) {
-		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+		Get_Signal_Map_Instance().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 	}
 	REF_PTR_RELEASE(Verb);
 	delete InterruptInfo;
@@ -331,8 +331,8 @@ bool ScannerInterface::Process_Input(int key)
 		case 1: next = false; plain = !modifier; break;
 		case 2: next = true; plain = !modifier; break;
 		default:
-			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !alt; }
-			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !alt; }
+			if (LastProcessedEvent.Key == 0x101) { next = true; plain = !alt; }
+			else if (LastProcessedEvent.Key == 0x102) { next = false; plain = !alt; }
 			else return(MFDInterface::Process_Input(key));
 	}
 
@@ -505,12 +505,12 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 	if (object != old) {
 		Partial_Deactivate();
 		if (old != NULL) {
-			Unknown_4F7EF0().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+			Get_Signal_Map_Instance().Remove(old, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 			InterruptInfo->Unknown_60FEE0();
 		}
 		MFDInterface::Unknown_88(object);
 		if (object != NULL) {
-			Unknown_4F7EF0().Add(object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+			Get_Signal_Map_Instance().Add(object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
 		}
 		Unknown_60EFE0(object);
 		Verb->Set_Client_Object(Object);
@@ -721,7 +721,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return;
-	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
+	RelationshipColorData colors = Unknown_70B0A0(sclient, object);	// NAME 2 builder
 	GutterColorStruct color = colors.Target;
 	ConFont->Change_Color(color.first);
 }

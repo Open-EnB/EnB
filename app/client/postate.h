@@ -272,10 +272,10 @@ public:
 
 // Type 9, a position and orientation relative to another object's state (vtable 0xB02764, 0x34 bytes;
 // its slot +0x14 stays pure, so only a derived class could be made: no constructor call found)
-class RelativePositionalStateClass : public PositionalStateClass	// NAME 3 agree qwen+sonnet; was Unknown715270Class: neutral (D10)
+class CRelativePositionalState : public PositionalStateClass  // NAME 5 thunk confirmed: 7 of 10 slots, chance 2.3e-24; was RelativePositionalStateClass
 {
 public:
-	RelativePositionalStateClass(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation);	// 0x715270  // NAME 2 [client, game_id, offset, orientation]: the members they set
+	CRelativePositionalState(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation);	// 0x715270  // NAME 2 [client, game_id, offset, orientation, ]: the members they set
 	PositionalStateClass *Unknown_715360();			// 0x715360 (the other object's state, or 0)
 
 	virtual int Get_Type() { return(RELATIVE_STATE); }		// +0x04 0x7152F0  // NAME 5 assert: the base's

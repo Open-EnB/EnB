@@ -1595,7 +1595,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 	ClientObjectClass *object = client->Find_Object(id);	// NAME 3 agree qwen+sonnet
 	if (!object) return;
 	ClientGroupEvent event(value);
-	Unknown_4F7EF0().emit(object, event);
+	Get_Signal_Map_Instance().emit(object, event);
 }
 
 

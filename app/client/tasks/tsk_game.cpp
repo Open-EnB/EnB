@@ -75,16 +75,16 @@ bool ClientTaskClass::Init(KernelClass *kernel, CharacterTicketClass *ticket, co
 // 0x7665A0
 bool ClientTaskClass::Accept_Focus()
 {
-	Unknown_7CA2D0()->Set_String("lkey", Login_Key.c_str());
-	Unknown_7CA2D0()->Set_Int64("characterid", Ticket.Character_ID);
+	Settings_Accessor()->Set_String("lkey", Login_Key.c_str());
+	Settings_Accessor()->Set_Int64("characterid", Ticket.Character_ID);
 	return true;
 }
 
 // 0x7665F0
 bool ClientTaskClass::Yield_Focus()
 {
-	Unknown_7CA2D0()->Set_Int("lkey", 0);
-	Unknown_7CA2D0()->Set_Int("characterid", 0);
+	Settings_Accessor()->Set_Int("lkey", 0);
+	Settings_Accessor()->Set_Int("characterid", 0);
 	return true;
 }
 
@@ -264,7 +264,7 @@ void ClientTaskClass::Process_Sector()
 	G_ASSERT(Client);
 	switch (Client->Do_Frame(Has_Focus())) {
 		case 0:
-			Unknown_7CA2D0()->Unknown_7CB6F0(0);
+			Settings_Accessor()->Unknown_7CB6F0(0);
 			break;
 
 		case 1:
@@ -363,7 +363,7 @@ void ClientTaskClass::Leave_Sector()
 	G_ASSERT(Mode == MODE_SECTOR);
 	Ticket = Client->Ticket;
 	Set_Mode(MODE_JOIN);
-	Unknown_7CA2D0()->Unknown_7CB6F0(1);
+	Settings_Accessor()->Unknown_7CB6F0(1);
 }
 
 
