@@ -165,24 +165,133 @@ bool TCPConnectionClass::Connect_Nonblocking()
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // The client's half: the server's public key ({u32 n bytes, n, u32 e bytes, e}, network order, <= 0x200
 // bytes each) in, the 64-bit session key (Encrypt; else 0) keys both RC4 streams and goes back
 // RSA-encrypted in the clear ({u32 length, the number}). Waits only with wait (pumping the listeners).
 // error: 0, -1 (closed), -2 (a bad key: closed). False: no key yet.
-// The listener walk inlines _Inc. The non-waiting path leaves the loop for the false return at 0x829776.
-bool TCPConnectionClass::Key_Exchange(bool wait, int *error)
+// The exchange stands inside the loop (the client moves each return behind it): so ++it's _Inc 0x82B590 is inlined there.
+bool TCPConnectionClass::Key_Exchange(bool wait, int *error)  // NAME 2 builder [wait 2, error 2]: as declared
 {
 	if (error != 0) {
 		*error = 0;
 	}
-	unsigned char *data;
-	int nbytes;
-	int ebytes;
+	unsigned char *data;  // NAME 2 builder: the bytes received so far
+	int nbytes;  // NAME 2 builder: n's bytes
+	int ebytes;  // NAME 2 builder: e's bytes
 	while (true) {
 		Con->pumpReads();
-		int available = Con->peekRead(&data);
+		int available = Con->peekRead(&data);  // NAME 2 builder: how many bytes have come
 		if (!Con->isConnected()) {
-			if (error != 0) { *error = -1; } return(true);
+			if (error != 0) {
+				*error = -1;
+			}
+			return(true);
 		}
 		nbytes = ebytes = 0;
 		if (available > 4) {
@@ -190,176 +299,78 @@ bool TCPConnectionClass::Key_Exchange(bool wait, int *error)
 			if (nbytes <= 0x200 && available > nbytes + 8) {
 				ebytes = *(int *)(data + nbytes + 4); ebytes = ntohl(ebytes);
 				if (ebytes <= 0x200 && available >= nbytes + ebytes + 8) {
-					goto received;
+					unsigned char buffer[0x408];  // NAME 2 builder: the server's message, then the reply
+					Con->read(buffer, ebytes + nbytes + 8, 0);
+					BigInt n;  // NAME 2 builder: the server's modulus
+					BigInt e;  // NAME 2 builder: the server's exponent
+					int offset = 0;  // NAME 2 builder: where the next number is read
+					int len = *(int *)(buffer + offset); len = ntohl(len); offset += 4;  // NAME 2 builder: the number's bytes
+					n.Unsigned_Decode(buffer + offset, len); offset += len;
+					len = *(int *)(buffer + offset); len = ntohl(len); offset += 4;
+					e.Unsigned_Decode(buffer + offset, len);
+					if (Encrypt) {
+						SecureRandomClass random;  // NAME 2 builder: the random source
+						Key = random.Randval();
+						Key <<= 24;
+						Key ^= random.Randval();
+					} else {
+						Key = 0;
+					}
+					SendRC4.Prepare_Key((unsigned char *)&Key, 8);
+					ReceiveRC4.Prepare_Key((unsigned char *)&Key, 8);
+					BigInt zero;  // NAME 2 builder: 0, to compare with
+					BigInt c;  // NAME 2 builder: the encrypted session key (Decrypt's c)
+					if (n != zero && e != zero) {
+						RSAKeyClass<MAX_UNIT_PRECISION> key;  // NAME 2 builder
+						key.Modulus = n;
+						key.Exponent = e;
+						BigInt m;  // NAME 2 builder: the message to encrypt: the session key, random bits above it
+						unsigned __int64 mask = 1;  // NAME 2 builder: the key bit tested
+						for (unsigned int bit = 0; bit < 64; bit++) {  // NAME 2 builder: the bit set in m
+							if (Key & mask) {
+								m.Set_Bit(bit);
+							}
+							mask <<= 1;
+						}
+						SecureRandomClass random;  // NAME 2 builder: the random source
+						for (bit = 64; bit < (unsigned int)(n.BitCount() - 1); bit++) {
+							if (random.Randval() & 1) {
+								m.Set_Bit(bit);
+							}
+						}
+						c = key.Encrypt(m);
+					} else if (n == zero || e == zero) {
+						c = BigInt((unsigned long)Key);
+					}
+					unsigned char encoded[0x200];  // NAME 2 builder: c as bytes
+					int clen = c.Encode(encoded);  // NAME 2 builder: encoded's bytes
+					*(unsigned long *)buffer = htonl(clen);
+					memcpy(buffer + 4, encoded, clen);
+					__int64 key = Key;  // NAME 2 builder: Key, kept while the reply goes out in the clear
+					Key = 0;
+					Transport_Write(buffer, clen + 4);
+					Key = key;
+					return(true);
 				}
 			}
 			if (nbytes > 0x200 || ebytes > 0x200) {
-				goto failed;
+				Con->close(true);
+				Message_Info("", "TCP", __FILE__, __LINE__, "CONNECT RSA EXCH FAILED: %d : %d", nbytes, ebytes);
+				if (error != 0) {
+					*error = -2;
+				}
+				return(true);
 			}
-
-
-
-
-
-
 		}
 		if (!wait) {
 			break;
 		}
 		Sleep(10);
-		for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); it._Inc()) {  // NAME 2 builder: the loop iterator
+		for (std::set<TCPListenerClass *>::iterator it = TCPListenerClass::Listeners.begin(); it != TCPListenerClass::Listeners.end(); ++it) {  // NAME 2 builder: the loop iterator
 			(*it)->Accept(false);
 		}
 	}
-
 	return(false);
-
-
-
-
-
-received:
-	{
-		unsigned char buffer[0x408];
-		Con->read(buffer, ebytes + nbytes + 8, 0);
-		BigInt n;
-		BigInt e;
-		int offset = 0;
-		int len = *(int *)(buffer + offset); len = ntohl(len); offset += 4;
-		n.Unsigned_Decode(buffer + offset, len); offset += len;
-		len = *(int *)(buffer + offset); len = ntohl(len); offset += 4;
-		e.Unsigned_Decode(buffer + offset, len);
-		if (Encrypt) {
-			SecureRandomClass random;
-			Key = random.Randval();
-			Key <<= 24;
-			Key ^= random.Randval();
-		} else {
-			Key = 0;
-		}
-		SendRC4.Prepare_Key((unsigned char *)&Key, 8);
-		ReceiveRC4.Prepare_Key((unsigned char *)&Key, 8);
-		BigInt zero;
-		BigInt c;
-		if (n != zero && e != zero) {
-			RSAKeyClass<MAX_UNIT_PRECISION> key;  // NAME 2 builder
-			key.Modulus = n;
-			key.Exponent = e;
-			BigInt m;
-			unsigned __int64 mask = 1;
-			for (unsigned int bit = 0; bit < 64; bit++) {
-				if (Key & mask) {
-					m.Set_Bit(bit);
-				}
-				mask <<= 1;
-			}
-			SecureRandomClass random;
-			for (bit = 64; bit < (unsigned int)(n.BitCount() - 1); bit++) {
-				if (random.Randval() & 1) {
-					m.Set_Bit(bit);
-				}
-			}
-			c = key.Encrypt(m);
-		} else if (n == zero || e == zero) {
-			c = BigInt((unsigned long)Key);
-		}
-		unsigned char encoded[0x200];
-		int clen = c.Encode(encoded);
-		*(unsigned long *)buffer = htonl(clen);
-		memcpy(buffer + 4, encoded, clen);
-		__int64 key = Key;
-		Key = 0;
-		Transport_Write(buffer, clen + 4);
-		Key = key;
-		return(true);
-	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-failed:
-	Con->close(true);
-	Message_Info("", "TCP", __FILE__, __LINE__, "CONNECT RSA EXCH FAILED: %d : %d", nbytes, ebytes);
-	if (error != 0) {
-		*error = -2;
-	}
-	return(true);
 }
 
 
@@ -401,17 +412,6 @@ void TCPConnectionClass::Close_Connection()
 {
 	Close();
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 

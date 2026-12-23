@@ -5337,7 +5337,7 @@ void SpaceClientClass::Unknown_7511A0()
 		AvatarClass *object = (*it).second;
 		if (object) {
 			ids.push_back((*it).first);
-			descs.insert(descs.end(), new AvatarDescriptionClass(object->Desc));
+			descs.push_back(new AvatarDescriptionClass(*object->Get_Desc()));
 			count++;
 		}
 	}
