@@ -9,16 +9,12 @@
 **	placeholder (0xBDAA78). Every class here is named neutrally (D10): the client keeps no RTTI
 **	for them.
 */
-
-
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
 
 #ifndef __INPUT_H
 #define __INPUT_H
-
 #include <windows.h>
 #include "..\kernel\kernel.h"
 
@@ -72,6 +68,7 @@ class DirectMouseHandlerClass : public MouseHandlerClass  // NAME 5 thunk confir
 {
 public:
 	DirectMouseHandlerClass(KeyQueueClass *queue) : MouseHandlerClass(queue) {}  // NAME 2 builder [queue 2]
+	virtual ~DirectMouseHandlerClass();	// 0x42F200, defined below InputQueueClass  // NAME 2 builder: the class's
 	virtual void Unknown_04() {}													// 0x42F090
 	virtual void Unknown_08() {}													// 0x42F0B0
 	virtual void Get_Pixel_Pos(int *x, int *y) {}  // NAME 2 builder [x 1, y 1]: 0x42F0D0
@@ -86,7 +83,7 @@ public:
 class InputQueueClass	// NAME 1 [InputQueueClass]: neutral (D10)
 {
 public:
-	InputQueueClass(unsigned int size) : Head(0), Tail(0), Size(size) { Buffer = new KernelEventClass[size]; }  // NAME 2 builder [size 2]
+	InputQueueClass(unsigned int size);	// defined below the class  // NAME 2 builder [size 2]
 	virtual ~InputQueueClass() { delete Buffer; }									// 0x42F1C0 (scalar deleting)  // NAME 2 builder
 	virtual bool Add(KernelEventClass &event);										// 0x42F2F0: false when full  // NAME 2 builder [event 2]: what it does
 	bool Peek(KernelEventClass &event)	// inline only: the oldest event, kept  // NAME 3 agree qwen+sonnet [event 2]: what it does
@@ -111,6 +108,10 @@ public:
 	unsigned int Tail;				// +0x0C: the next free slot  // NAME 2: what it holds
 	unsigned int Size;				// +0x10: 0xFF  // NAME 2: what it holds
 };
+
+// Both here, below InputQueueClass: the client has 0x42F200 behind the queue's ??_G 0x42F1C0 and ahead of the vector constructor iterator 0x42F250, which the queue's constructor needs
+inline DirectMouseHandlerClass::~DirectMouseHandlerClass() {}  // NAME 2 builder: the class's
+inline InputQueueClass::InputQueueClass(unsigned int size) : Head(0), Tail(0), Size(size) { Buffer = new KernelEventClass[size]; }  // NAME 2 builder [size 2]
 
 // The keyboard's queue (0x420 bytes, vtable 0xAE7178): a key's release takes its press's flags
 class KeyQueueClass : public InputQueueClass	// NAME 1 [KeyQueueClass]: neutral (D10)
@@ -166,7 +167,6 @@ bool Unknown_42EE90();									// 0x42EE90: the window has the focus  // NAME 1 
 // TrackMouseCounter changed with its range check: the drag tracker's (unknown_42f360.cpp, 0x42F3A0); the
 // assert sits on the client's line 174 (D25)
 #include "..\shared\g_assert.h"
-
 inline void Track_Mouse(int delta)	// NAME 3 agree qwen+sonnet [delta 1 neutral]; was Unknown_Track_Mouse: neutral (D10)
 {
 	TrackMouseCounter += delta;

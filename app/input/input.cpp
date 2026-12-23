@@ -1,9 +1,10 @@
 // Earth & Beyond client (reconstruction): app\input\input.cpp. Notes at the end of the file.
+#include <windows.h>
+#include "..\..\wwlib\ini.h"
 #include "input.h"
 #include "w32kbd.h"
 #include "w32mouse.h"
 #include "..\shared\g_assert.h"
-#include "..\..\wwlib\ini.h"
 #include <algorithm>
 
 InputQueueClass *Unknown_BDA968 = 0;	// 0xBDA968  // NAME 1 neutral: the event queue (a KeyQueueClass), use not named
@@ -51,21 +52,18 @@ void Unknown_42E4A0(HWND window)
 	ini.Get_String("INPUT", "SETTINGS", "", section, sizeof(section));
 	Main_Window = window;
 	Unknown_BDA968 = new KeyQueueClass;
-	if (ini.Get_Bool(section, "DIRECTX_KEYBOARD", false)) {
+	if (ini.Get_Bool(section, "DIRECTX_KEYBOARD", false))
 		Unknown_BDAA70 = new NullKeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
-	} else {
+	else
 		Unknown_BDAA70 = new Win32KeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
-	}
-	if (ini.Get_Bool(section, "DIRECTX_MOUSE", false)) {
+	if (ini.Get_Bool(section, "DIRECTX_MOUSE", false))
 		Unknown_BDAA74 = new DirectMouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
-	} else {
+	else
 		Unknown_BDAA74 = new Win32MouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
-	}
-	if (ini.Get_Bool(section, "DIRECTX_JOYSTICK", false)) {
+	if (ini.Get_Bool(section, "DIRECTX_JOYSTICK", false))
 		Unknown_BDAA78 = new InputUnknownBDAA78Class;
-	} else {
+	else
 		Unknown_BDAA78 = new InputUnknownBDAA78Class;
-	}
 	std::fill_n(Unknown_BDA96C, INPUT_KEY_COUNT, 0);
 	Unknown_42F940(WM_DESTROY, Unknown_42E390);
 	KeyRepeatCount = 0;
@@ -75,18 +73,14 @@ void Unknown_42E4A0(HWND window)
 void Unknown_42E7B0()
 {
 	Remove_Message_Handler(WM_DESTROY, Unknown_42E390);
-	if (Unknown_BDA968) {
+	if (Unknown_BDA968)
 		delete Unknown_BDA968;
-	}
-	if (Unknown_BDAA70) {
+	if (Unknown_BDAA70)
 		delete Unknown_BDAA70;
-	}
-	if (Unknown_BDAA74) {
+	if (Unknown_BDAA74)
 		delete Unknown_BDAA74;
-	}
-	if (Unknown_BDAA78) {
+	if (Unknown_BDAA78)
 		delete Unknown_BDAA78;
-	}
 }
 
 void Unknown_42E820() { Unknown_BDAA74->Unknown_04(); }	// the mouse's slot +0x04, no caller  // NAME 1 [Unknown_42E820]: neutral (D10)
@@ -114,9 +108,8 @@ void Unknown_42E8A0(KernelEventClass *event)
 
 bool Unknown_42EA80(KernelEventClass *event)
 {
-	if (Unknown_BDA968->Peek(*event)) {
+	if (Unknown_BDA968->Peek(*event))
 		return true;
-	}
 	*event = KernelEventClass();
 	return TrackMouseCounter > 0;
 }
@@ -136,33 +129,25 @@ bool Add_Event(KernelEventClass *event)
 
 char Unknown_42EB80(KernelEventClass *event)
 {
-	if (event->Flags & 0x1000) {
+	if (event->Flags & 0x1000)
 		return 0;
-	}
-	if (event->Flags & 0x100) {
+	if (event->Flags & 0x100)
 		Unknown_BDA96C[VK_SHIFT] = 0x80;
-	}
-	if (event->Flags & 0x200) {
+	if (event->Flags & 0x200)
 		Unknown_BDA96C[VK_CONTROL] = 0x80;
-	}
-	if (event->Flags & 0x400) {
+	if (event->Flags & 0x400)
 		Unknown_BDA96C[VK_MENU] = 0x80;
-	}
 	char buffer[12];
 	UINT scan = MapVirtualKey(event->Key & 0xFF, 0);
 	int result = ToAscii(event->Key & 0xFF, scan, Unknown_BDA96C, (LPWORD)buffer, 0);
-	if (event->Flags & 0x100) {
+	if (event->Flags & 0x100)
 		Unknown_BDA96C[VK_SHIFT] = 0;
-	}
-	if (event->Flags & 0x200) {
+	if (event->Flags & 0x200)
 		Unknown_BDA96C[VK_CONTROL] = 0;
-	}
-	if (event->Flags & 0x400) {
+	if (event->Flags & 0x400)
 		Unknown_BDA96C[VK_MENU] = 0;
-	}
-	if (result != 1) {
+	if (result != 1)
 		return 0;
-	}
 	return buffer[0];
 }
 
@@ -206,11 +191,27 @@ void Unknown_42EDB0()
 {
 	if (GetForegroundWindow() == Main_Window) {
 		KernelClass *kernel = KernelClass::Get_Instance();
-		if (kernel == NULL || (kernel->Render_Enabled && kernel->Device_Ok)) {
+		if (kernel == NULL || (kernel->Render_Enabled && kernel->Device_Ok))
 			Unknown_BDAA74->Confine_Mouse();
-		}
 	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -288,13 +289,12 @@ void Unknown_42EDB0()
 
 bool Unknown_42EE00(bool enable)
 {
-	if (enable) {
+	if (enable)
 		KeyRepeatCount++;
-	} else {
+	else {
 		KeyRepeatCount--;
-		if (KeyRepeatCount > 0) {
+		if (KeyRepeatCount > 0)
 			return false;
-		}
 		FAIL_IF(KeyRepeatCount) KeyRepeatCount = 0;
 	}
 	return Unknown_BDAA70->Set_Key_Repeat(enable);
@@ -313,12 +313,10 @@ bool KeyQueueClass::Add(KernelEventClass &event)
 			if (event.Flags & 0x1000) {
 				event.Flags = state | 0x1000;
 				KeyStates[event.Key] = 0;
-			} else {
+			} else
 				event.Flags = state;
-			}
-		} else if (!(event.Flags & 0x1000)) {
+		} else if (!(event.Flags & 0x1000))
 			KeyStates[event.Key] = event.Flags | 0x10000;
-		}
 	}
 	return InputQueueClass::Add(event);
 }
@@ -331,7 +329,8 @@ bool KeyQueueClass::Add(KernelEventClass &event)
 **	queue's 0x42F1C0 / 0x42F2F0 and the compiler's vector constructor iterator 0x42F250.
 **	0x42E3B0 (the window to the top or the bottom) has no caller and no reference in the client.
 **	0x42ED50, between 0x42ED20 and 0x42ED80, is the queue element's constructor (KernelEventClass's
-**	zeroing): the client calls it from Init's new[] loop. At 0x42E6AA it clears the 0x103 key bytes,
+**	zeroing): the client calls it from Init's new[] loop. A body of the precompiled header (/YX): it stands there
+**	with <windows.h> and ini.h ahead of input.h, as in inpdsp.cpp, and one-statement ifs without braces. At 0x42E6AA it clears the 0x103 key bytes,
 **	then at 0x42E6D3 sets KeyRepeatCount to 1 and calls the keyboard's slot +0x10 with true.
 **	Unknown_42EE00(true) inlines that increment and call after the reset.
 **	0x42EC60 (the button-down query: the keyboard's slot +0x0C) is FontSys 0x6CD6F0's and
