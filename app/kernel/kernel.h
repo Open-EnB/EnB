@@ -18,15 +18,14 @@
 #ifndef KERNEL_H  // NAME 2 d24 [kernel.h]: header name assumed from the client's kernel.cpp
 #define KERNEL_H
 
-#include <list>
 
 class KernelClass;
 
 // An input event as the kernel sees it (16 bytes: the input queue 0x42EA80 fills it).
 struct KernelEventClass		// NAME 1: describes what it holds; the input code's name not found
 {
+	KernelEventClass(unsigned short key, unsigned short flags = 0) : Key(key), Flags(flags), Unknown04(0.0f), Unknown08(0.0f), Unknown0C(0) {}	// inpdsp.cpp's ini reader 0x42A1A0 and writer 0x42A410  // NAME 2 builder [key 2, flags 2]: the members they set
 	KernelEventClass() : Key(0), Flags(0), Unknown04(0.0f), Unknown08(0.0f), Unknown0C(0) {}
-	KernelEventClass(unsigned short key, unsigned short flags = 0) : Key(key), Flags(flags), Unknown04(0.0f), Unknown08(0.0f), Unknown0C(0) {}	// inpdsp.cpp's ini reader 0x42A1A0 and writer 0x42A410
 	unsigned short Key;		// NAME 2: +0x00 Handle_Key: 0x1B Esc, 0x6A
 	union {
 		unsigned short Flags;	// NAME 1: +0x02 0x1000: Handle_Key ignores the event
@@ -47,6 +46,8 @@ struct KernelEventClass		// NAME 1: describes what it holds; the input code's na
 	float Unknown08;		// +0x08
 	int Unknown0C;			// +0x0C
 };
+
+#include <list>	// below KernelEventClass: input.cpp's .pch has its constructor 0x42ED50 ahead of any STL body (emitorder.py)
 
 // The task base class (constructor 0x443050, destructor 0x4430A0). No string names it; the tasks
 // call themselves ClientTask, LoginTask, MenuTask and LoginTaskClass.
