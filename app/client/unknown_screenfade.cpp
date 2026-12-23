@@ -44,9 +44,9 @@ static ScreenFadeValueClass OpacityController;	// 0xBE8B60  // NAME 2 builder; w
 static ScreenFadeValueClass RedController;		// 0xBE8B80  // NAME 2 builder; was Red: order-fit (D319); Set_Screen_Fade_Color's first (0x7FFA30)
 static ScreenFadeValueClass GreenController;		// 0xBE8B50  // NAME 2 builder; was Green: order-fit (D319); Set_Screen_Fade_Color's second
 static ScreenFadeValueClass BlueController;		// 0xBE8B70  // NAME 2 builder; was Blue: order-fit (D319); Set_Screen_Fade_Color's third
-static ScreenFadeValueClass UnknownBE8BA0;	// 0xBE8BA0 (no reader)  // NAME 1 neutral: only its initialiser touches it
-static ScreenFadeValueClass UnknownBE8B40;	// 0xBE8B40 (no reader)  // NAME 1 neutral: only its initialiser touches it
-static Render2DClass *Renderer = NULL;	// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
+static ScreenFadeValueClass ExtraFadeController;	// 0xBE8BA0 (no reader)  // NAME 2 builder: order-fit, provisional: a fade controller nothing reads; was UnknownBE8BA0
+static ScreenFadeValueClass DormantFadeController;	// 0xBE8B40 (no reader)  // NAME 2 builder: order-fit, provisional: a fade controller nothing updates; was UnknownBE8B40
+static Render2DClass *Renderer;	// 0xBE8BAC  // NAME 3 agree qwen+sonnet: what it holds
 static const float LetterboxBarHeight = 0.125f;	// 0xB07BC8, the object's one constant (read at 0x7FF6A8; 0.125f's COMDAT is 0xAE9AB8)  // NAME 2 builder
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 // 0xBFAE3C / 0xBFAE40 are WW3D::SyncTime / PreviousSyncTime (WW3D::Sync 0x918200 writes them): read inline through WW3D::Get_Frame_Time

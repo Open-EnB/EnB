@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5268 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5869 | 25 |
-| 2 | one namer's description of what it is or does | 16169 | 2887 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15807 | 4003 |
+| 2 | one namer's description of what it is or does | 16171 | 2887 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15805 | 4003 |
 
 ## For review (score 3 and below)
 
@@ -12378,8 +12378,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `i` | `app/client/unknown_phoneme.cpp:208` | neutral: group counter |
 | 1 | `next` | `app/client/unknown_phoneme.cpp:397` | neutral |
 | 1 | `unknown_robj_hash.h` | `app/client/unknown_robj_hash.h:4` | ours (D137 interim): no client file holds it alone |
-| 1 | `UnknownBE8BA0` | `app/client/unknown_screenfade.cpp:47` | neutral: only its initialiser touches it |
-| 1 | `UnknownBE8B40` | `app/client/unknown_screenfade.cpp:48` | neutral: only its initialiser touches it |
 | 1 | `Unknown_7FF230` | `app/client/unknown_screenfade.cpp:55` | untagged neutral name |
 | 1 | `Unknown_7FF3A0` | `app/client/unknown_screenfade.cpp:68` | untagged neutral name |
 | 1 | `Unknown_7FF3D0` | `app/client/unknown_screenfade.cpp:75` | untagged neutral name |
@@ -24724,6 +24722,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RedController` | `app/client/unknown_screenfade.cpp:44` | builder; was Red: order-fit (D319); Set_Screen_Fade_Color's first (0x7FFA30) |
 | 2 | `GreenController` | `app/client/unknown_screenfade.cpp:45` | builder; was Green: order-fit (D319); Set_Screen_Fade_Color's second |
 | 2 | `BlueController` | `app/client/unknown_screenfade.cpp:46` | builder; was Blue: order-fit (D319); Set_Screen_Fade_Color's third |
+| 2 | `ExtraFadeController` | `app/client/unknown_screenfade.cpp:47` | builder: order-fit, provisional: a fade controller nothing reads; was UnknownBE8BA0 |
+| 2 | `DormantFadeController` | `app/client/unknown_screenfade.cpp:48` | builder: order-fit, provisional: a fade controller nothing updates; was UnknownBE8B40 |
 | 2 | `LetterboxBarHeight` | `app/client/unknown_screenfade.cpp:50` | builder |
 | 2 | `seconds` | `app/client/unknown_screenfade.cpp:78` | builder |
 | 2 | `color` | `app/client/unknown_screenfade.cpp:87` | builder |
