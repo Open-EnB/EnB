@@ -3009,9 +3009,6 @@
 "data:?DefaultNativeScreenSize@WW3D@@0MA": [
 "0xBB964C"
 ],
-"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
-"0xBE7BF8"
-],
 "data:?Default_Palette@@3PADA": [
 "0xB8F870"
 ],
@@ -3758,6 +3755,9 @@
 "data:?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7C30"
 ],
+"data:?_DefaultUSR@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
+"0xBE7BF8"
+],
 "data:?_DefaultVolume@SoundLibrary@@2MA": [
 "0xB6F408"
 ],
@@ -3806,11 +3806,8 @@
 "data:?_IntersectionNormal@IntersectionClass@@1VVector3@@A": [
 "0xC07488"
 ],
-"data:?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@A": [
+"data:?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@std@@@2@@std@@A": [
 "0xBE7BC8"
-],
-"data:?_KeyIds@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@A": [
-"0xBE7B98"
 ],
 "data:?_Module@@3VCComModule@ATL@@A": [
 "0xBE87E8"
@@ -3985,6 +3982,9 @@
 ],
 "data:?_References@CharTemplateClass@@2HA": [
 "0xBF3084"
+],
+"data:?_RegisteredKeyNameMap@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@A": [
+"0xBE7B98"
 ],
 "data:?_RingLoader@@3VRingLoaderClass@@A": [
 "0xBFA960"
