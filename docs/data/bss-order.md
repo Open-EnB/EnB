@@ -30,6 +30,26 @@ Size: ours 0x1A0, the client's 0x19F..0x1A1 (equal).
 | 0xBDBF10 | 481 |  |  | `_Date_String` |
 | 0xBDBF90 | 562 |  |  | `_User_String` |
 
+## control_keys_manager (app)
+
+Size: ours 0xC8, the client's 0xC6..0xC8 (equal).
+
+| Client | Key | Window | Name? | Variable |
+|---|---|---|---|---|
+| 0xBE7B80 | 16 |  |  | `__NullString` |
+| 0xBE7B90 | 994 | **16..20** |  | `_$S99` |
+| 0xBE7B98 | 23 | **16..20** |  | `?_RegisteredKeyNameMap@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_` |
+| 0xBE7BB0 | 20 |  |  | `_$S105` |
+| 0xBE7BB1 | 29 |  |  | `_$S126` |
+| 0xBE7BB8 | 211 |  |  | `?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A` |
+| 0xBE7BC8 | 372 |  |  | `?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@Contro` |
+| 0xBE7BE0 | 422 |  |  | `?_Instances@ControlKeysRegistry@@2V?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@A` |
+| 0xBE7BF8 | 484 |  |  | `?_DefaultUSR@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A` |
+| 0xBE7C08 | 583 |  | yes | `_?signal_map@?1??Get_Control_Keys_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4V3@A` |
+| 0xBE7C30 | 762 |  |  | `?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A` |
+| 0xBE7C40 | 959 |  | yes | `_?$S130@?1??Get_Control_Keys_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4EA` |
+| 0xBE7C44 | 113 | zero-initialised tail |  | `?_NumKeyDefs@ControlKeysManager@@2IA` |
+
 ## skill_ability_names (app)
 
 Size: ours 0x9C, the client's 0x9B..0xA0 (equal).
@@ -45,23 +65,3 @@ Size: ours 0x9C, the client's 0x9B..0xA0 (equal).
 | 0xBE8DF4 | 962 | **433..961** | yes | `_?$S40@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4EA` |
 | 0xBE8DF5 | 961 |  |  | `_$S24` |
 | 0xBE8DF8 | 416 | zero-initialised tail |  | `?_NumActivated@SkillAbilityNamesDatabase@@0HA` |
-
-## control_keys_manager (app)
-
-Size: ours 0xC8, the client's 0xC6..0xC8 (equal).
-
-| Client | Key | Window | Name? | Variable |
-|---|---|---|---|---|
-| 0xBE7B80 | 257 | **0..20** |  | `__Empty` |
-| 0xBE7B90 | 994 | **0..20** |  | `_$S99` |
-| 0xBE7B98 | 185 | **0..20** |  | `?_KeyIds@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$cha` |
-| 0xBE7BB0 | 20 |  |  | `_$S105` |
-| 0xBE7BB1 | 29 |  |  | `_$S126` |
-| 0xBE7BB8 | 211 |  |  | `?_DefaultPSW@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A` |
-| 0xBE7BC8 | 889 | **211..422** |  | `?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U` |
-| 0xBE7BE0 | 422 |  |  | `?_Instances@ControlKeysRegistry@@2V?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@A` |
-| 0xBE7BF8 | 71 | **422..629** |  | `?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A` |
-| 0xBE7C08 | 629 |  | yes | `_?signal_map@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4V3@A` |
-| 0xBE7C30 | 762 |  |  | `?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A` |
-| 0xBE7C40 | 602 | **762..1023** | yes | `_?$S130@?1??Get_Signal_Map@ControlKeysManager@@SAAAVSignalMap@@XZ@4EA` |
-| 0xBE7C44 | 113 | zero-initialised tail |  | `?_NumKeyDefs@ControlKeysManager@@2IA` |
