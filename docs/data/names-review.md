@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5294 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5865 | 25 |
-| 2 | one namer's description of what it is or does | 16329 | 2881 |
+| 2 | one namer's description of what it is or does | 16367 | 2881 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15799 | 3998 |
 
 ## For review (score 3 and below)
@@ -1017,7 +1017,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_732690` | `app/client/co.cpp:126` | untagged neutral name |
 | 1 | `UnknownB007A4Class` | `app/client/co.cpp:185` | untagged neutral name |
 | 1 | `Unknown_6FCB70` | `app/client/co.cpp:205` | untagged neutral name |
-| 1 | `Unknown_6F3810` | `app/client/co.cpp:217` | untagged neutral name |
+| 1 | `Unknown_6F3810` | `app/client/co.cpp:209` | untagged neutral name |
 | 1 | `Unknown_6F3BF0` | `app/client/co.cpp:359` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/co.cpp:374` | untagged neutral name |
 | 1 | `Unknown_79B670` | `app/client/co.cpp:379` | untagged neutral name |
@@ -1034,13 +1034,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F45E0` | `app/client/co.cpp:466` | untagged neutral name |
 | 1 | `Unknown_6F4550` | `app/client/co.cpp:522` | untagged neutral name |
 | 1 | `Unknown_6F4570` | `app/client/co.cpp:524` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:562` | neutral: the set field |
-| 1 | `Unknown_6FC970` | `app/client/co.cpp:565` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/co.cpp:739` | untagged neutral name |
+| 1 | `t` | `app/client/co.cpp:554` | neutral: the set field |
+| 1 | `Unknown_6FC970` | `app/client/co.cpp:557` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/co.cpp:733` | untagged neutral name |
 | 1 | `Unknown_6F4E70` | `app/client/co.cpp:767` | untagged neutral name |
-| 1 | `Unknown_6F4F30` | `app/client/co.cpp:776` | untagged neutral name |
-| 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:787` | neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown |
-| 1 | `ClientObjectClass::Unknown_6F5090` | `app/client/co.cpp:793` | neutral: the +0x8C list |
+| 1 | `Unknown_6F4F30` | `app/client/co.cpp:787` | untagged neutral name |
+| 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:826` | neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown |
+| 1 | `ClientObjectClass::Unknown_6F5090` | `app/client/co.cpp:832` | neutral: the +0x8C list |
 | 1 | `ClientObjectClass::Unknown_1C` | `app/client/co.cpp:863` | neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown |
 | 1 | `Unknown_6F5140` | `app/client/co.cpp:871` | untagged neutral name |
 | 1 | `Get_Unknown1320` | `app/client/co.cpp:875` | untagged neutral name |
@@ -16904,10 +16904,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DAMAGE_POOL_LINE` | `app/client/co.cpp:24` | builder: DamageLine at index 1 |
 | 2 | `DAMAGE_POOL_BLOTCH` | `app/client/co.cpp:25` | builder: DamageBlotch at index 2 |
 | 2 | `DamagePoolSizes` | `app/client/co.cpp:33` | builder; was Unknown_B93ACC: the three sizes at 0xB93ACC |
-| 2 | `Attach_To_Bone` | `app/client/co.cpp:208` | builder: hangs the object on the model's named bone |
-| 2 | `model` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
-| 2 | `object` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
-| 2 | `bone_name` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
+| 2 | `front_left` | `app/client/co.cpp:211` | builder: attachment at ~FL |
+| 2 | `if` | `app/client/co.cpp:212` | builder: bone index |
+| 2 | `front_right` | `app/client/co.cpp:216` | builder: attachment at ~FR |
+| 2 | `if` | `app/client/co.cpp:217` | builder: bone index |
+| 2 | `back_left` | `app/client/co.cpp:221` | builder: attachment at ~BL |
+| 2 | `if` | `app/client/co.cpp:222` | builder: bone index |
+| 2 | `back_right` | `app/client/co.cpp:226` | builder: attachment at ~BR |
+| 2 | `if` | `app/client/co.cpp:227` | builder: bone index |
+| 2 | `full_thrust_left` | `app/client/co.cpp:231` | builder: the full-thrust attachment at ~FL |
+| 2 | `if` | `app/client/co.cpp:232` | builder: bone index |
+| 2 | `full_thrust_right` | `app/client/co.cpp:236` | builder: the full-thrust attachment at ~FR |
+| 2 | `if` | `app/client/co.cpp:237` | builder: bone index |
+| 2 | `sub_count` | `app/client/co.cpp:241` | builder |
+| 2 | `for` | `app/client/co.cpp:242` | builder: sub-object index |
+| 2 | `sub_object` | `app/client/co.cpp:243` | builder |
 | 2 | `ini` | `app/client/co.cpp:323` | builder: cbasset.ini |
 | 2 | `section` | `app/client/co.cpp:327` | builder: the ini's section, BASE-n |
 | 2 | `radius` | `app/client/co.cpp:329` | builder: the ini key |
@@ -16919,15 +16930,42 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `facing` | `app/client/co.cpp:491` | builder |
 | 2 | `rotation` | `app/client/co.cpp:494` | builder: the rotation rate |
 | 2 | `axis` | `app/client/co.cpp:497` | builder: the transform's X axis |
-| 2 | `Clamp_In_Place` | `app/client/co.cpp:542` | builder: clamps in place, true when it moved |
-| 2 | `value` | `app/client/co.cpp:542` | builder: parameter of Clamp_In_Place |
-| 2 | `min` | `app/client/co.cpp:542` | builder: parameter of Clamp_In_Place |
-| 2 | `max` | `app/client/co.cpp:542` | builder: parameter of Clamp_In_Place |
-| 2 | `tm` | `app/client/co.cpp:555` | builder: the transform now |
-| 2 | `changed` | `app/client/co.cpp:621` | builder: whether the X / Y clamp moved the position |
-| 2 | `x` | `app/client/co.cpp:623` | builder: whether X was clamped |
-| 2 | `y` | `app/client/co.cpp:624` | builder: whether Y was clamped |
-| 2 | `pos` | `app/client/co.cpp:741` | builder: the position now |
+| 2 | `tm` | `app/client/co.cpp:547` | builder: the transform now |
+| 2 | `pos` | `app/client/co.cpp:607` | builder: position in the current transform |
+| 2 | `max_z` | `app/client/co.cpp:613` | builder |
+| 2 | `min_z` | `app/client/co.cpp:614` | builder |
+| 2 | `z` | `app/client/co.cpp:615` | builder |
+| 2 | `changed_z` | `app/client/co.cpp:616` | builder |
+| 2 | `changed` | `app/client/co.cpp:623` | builder: whether the X or Y clamp moved the position |
+| 2 | `max_x` | `app/client/co.cpp:627` | builder |
+| 2 | `min_x` | `app/client/co.cpp:628` | builder |
+| 2 | `x` | `app/client/co.cpp:629` | builder |
+| 2 | `changed_x` | `app/client/co.cpp:630` | builder |
+| 2 | `max_y` | `app/client/co.cpp:641` | builder |
+| 2 | `min_y` | `app/client/co.cpp:642` | builder |
+| 2 | `y` | `app/client/co.cpp:643` | builder |
+| 2 | `changed_y` | `app/client/co.cpp:644` | builder |
+| 2 | `pos` | `app/client/co.cpp:735` | builder: the position now |
+| 2 | `max_z` | `app/client/co.cpp:740` | builder |
+| 2 | `min_z` | `app/client/co.cpp:741` | builder |
+| 2 | `z` | `app/client/co.cpp:742` | builder |
+| 2 | `max_x` | `app/client/co.cpp:749` | builder |
+| 2 | `min_x` | `app/client/co.cpp:750` | builder |
+| 2 | `x` | `app/client/co.cpp:751` | builder |
+| 2 | `max_y` | `app/client/co.cpp:755` | builder |
+| 2 | `min_y` | `app/client/co.cpp:756` | builder |
+| 2 | `y` | `app/client/co.cpp:757` | builder |
+| 2 | `max_z` | `app/client/co.cpp:772` | builder |
+| 2 | `min_z` | `app/client/co.cpp:773` | builder |
+| 2 | `z` | `app/client/co.cpp:774` | builder |
+| 2 | `max_x` | `app/client/co.cpp:792` | builder |
+| 2 | `min_x` | `app/client/co.cpp:793` | builder |
+| 2 | `x` | `app/client/co.cpp:794` | builder |
+| 2 | `clamped` | `app/client/co.cpp:795` | builder |
+| 2 | `max_y` | `app/client/co.cpp:806` | builder |
+| 2 | `min_y` | `app/client/co.cpp:807` | builder |
+| 2 | `y` | `app/client/co.cpp:808` | builder |
+| 2 | `changed_y` | `app/client/co.cpp:809` | builder |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `Make_Render_Obj` | `app/client/co.cpp:860` | builder: order-fit, provisional; was Unknown_6F51D0: it makes the model of a BASE-n section; the parameters are 0x6F5140's |
 | 2 | `base_asset` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
