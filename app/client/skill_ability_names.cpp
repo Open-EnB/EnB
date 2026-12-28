@@ -20,14 +20,14 @@
 
 
 
-std::vector<Unknown815320Struct *> SkillAbilityNamesDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
-std::vector<SkillAbilitiesStruct> SkillAbilityNamesDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
-std::hash_map<std::string, unsigned int> SkillAbilityNamesDatabase::_AbilityIndex;			// 0xBE8DC8  // NAME 2: describes what it does
-int SkillAbilityNamesDatabase::_NumActivated = 0;															// 0xBE8DF8  // NAME 2: describes what it does
+std::vector<Unknown815320Struct *> SkillAbilityDatabase::_AllAbilities;					// 0xBE8DA8  // NAME 2 builder: its asserts
+std::vector<SkillAbilitiesStruct> SkillAbilityDatabase::_SkillAbilities;					// 0xBE8DB8  // NAME 2 builder: its asserts
+std::hash_map<std::string, unsigned int> SkillAbilityDatabase::_SkillAbilityNameLookup;			// 0xBE8DC8  // NAME 2 builder; was _AbilityIndex: order-fit, lookup by ability name
+int SkillAbilityDatabase::_NumActivated = 0;															// 0xBE8DF8  // NAME 2: describes what it does
 
 
 // 0x814430
-void SkillAbilityNamesDatabase::Unload()
+void SkillAbilityDatabase::Shutdown()
 {
 	std::vector<Unknown815320Struct *>::iterator it;
 	for (it = _AllAbilities.begin(); it != _AllAbilities.end(); ++it) {
@@ -35,7 +35,7 @@ void SkillAbilityNamesDatabase::Unload()
 		delete ability;
 	}
 	_AllAbilities.clear();
-	_AbilityIndex.clear();
+	_SkillAbilityNameLookup.clear();
 	_SkillAbilities.clear();
 }
 
@@ -64,7 +64,7 @@ static bool Compare_Abilities(const Unknown815320Struct *a, const Unknown815320S
 
 
 // 0x814620
-void SkillAbilityNamesDatabase::Unknown_814620(const char *ini_name, const char *ex_ini_name)
+void SkillAbilityDatabase::Init(const char *ini_name, const char *ex_ini_name)
 {
 	INIClass ini;
 	ini.Load(ini_name);
@@ -98,7 +98,7 @@ void SkillAbilityNamesDatabase::Unknown_814620(const char *ini_name, const char 
 
 
 // 0x814A30
-void SkillAbilityNamesDatabase::Unknown_814A30(INIClass &ini, const char *section, unsigned int &index, bool activated)
+void SkillAbilityDatabase::Unknown_814A30(INIClass &ini, const char *section, unsigned int &index, bool activated)
 {
 	KVTripleListClass entries;
 	Unknown_4BB3F0(entries, ini, section);
@@ -140,7 +140,7 @@ void SkillAbilityNamesDatabase::Unknown_814A30(INIClass &ini, const char *sectio
 		std::string description(buffer);
 		Unknown815320Struct *ability = new Unknown815320Struct(name, index, skill_index, level, activated, (const Vector3 *)&color, (int)cost, description);
 		_AllAbilities[index] = ability;
-		_AbilityIndex[name] = index;
+		_SkillAbilityNameLookup[name] = index;
 		SkillAbilitiesStruct &skill = _SkillAbilities[skill_index];
 		skill.Abilities.push_back(ability);
 		if (activated) {
@@ -150,22 +150,22 @@ void SkillAbilityNamesDatabase::Unknown_814A30(INIClass &ini, const char *sectio
 }
 
 // 0x815230
-int SkillAbilityNamesDatabase::Unknown_815230()
+int SkillAbilityDatabase::Max_Ability()
 {
 	return(_AllAbilities.size());
 }
 
 // 0x815260
-int SkillAbilityNamesDatabase::Get_Ability_Index(const std::string &name)
+int SkillAbilityDatabase::Get_Ability_Index(const std::string &name)
 {
-	if (_AbilityIndex.find(name) == _AbilityIndex.end()) {
+	if (_SkillAbilityNameLookup.find(name) == _SkillAbilityNameLookup.end()) {
 		return(-1);
 	}
-	return(_AbilityIndex[name]);
+	return(_SkillAbilityNameLookup[name]);
 }
 
 // 0x815300
-unsigned int SkillAbilityNamesDatabase::Unknown_815300(const std::string &name)
+int SkillAbilityDatabase::Get_Skill_Index(const std::string &name)
 {
 	return(SkillNamesDatabase::Get_Skill_Index(name));
 }
@@ -178,9 +178,9 @@ unsigned int SkillAbilityNamesDatabase::Unknown_815300(const std::string &name)
 
 
 // 0x815320
-Unknown815320Struct *SkillAbilityNamesDatabase::Get_Ability(int ability_idx)
+Unknown815320Struct *SkillAbilityDatabase::Get_Ability_Record(int ability_idx)
 {
-	static Unknown815320Struct null_ability("null", -1, -1, 0, false, NULL, 0, "");
+	static Unknown815320Struct null_entry("null", -1, -1, 0, false, NULL, 0, "");	// NAME 2 builder; was null_ability: order-fit, the "null" entry for a missing ability
 	if ((unsigned int)ability_idx < _AllAbilities.size()) {
 		Unknown815320Struct *ability = _AllAbilities[ability_idx];
 
@@ -192,27 +192,27 @@ Unknown815320Struct *SkillAbilityNamesDatabase::Get_Ability(int ability_idx)
 
 
 
-		FAIL_IF(!ability) return(&null_ability);
+		FAIL_IF(!ability) return(&null_entry);
 		return(ability);
 	}
-	return(&null_ability);
+	return(&null_entry);
 }
 
 // 0x8155B0
-const SkillAbilitiesStruct &SkillAbilityNamesDatabase::Get_Skill_Abilities(int skill)
+const SkillAbilitiesStruct &SkillAbilityDatabase::Get_Skill_Abilities(unsigned int skill)
 {
-	static SkillAbilitiesStruct empty;
-	if ((unsigned int)skill >= _SkillAbilities.size()) {
-		return(empty);
+	static SkillAbilitiesStruct empty_abilities;	// NAME 2 builder; was empty: order-fit, no abilities for an invalid skill
+	if (skill >= _SkillAbilities.size()) {
+		return(empty_abilities);
 	}
 	return(_SkillAbilities[skill]);
 }
 
 // 0x815690
-TextureClass *SkillAbilityNamesDatabase::Get_Ability_Icon(int ability_idx, Vector3 *color)
+TextureClass *SkillAbilityDatabase::Get_Ability_Icon(int ability_idx, Vector3 *color)
 {
 	FAIL_IF(ability_idx >= _AllAbilities.size()) return(NULL);
-	Unknown815320Struct *ability = Get_Ability(ability_idx);
+	Unknown815320Struct *ability = Get_Ability_Record(ability_idx);	// NAME 2 builder: ability at the requested index
 	if (color) {
 		*color = ability->Color;
 	}
@@ -221,7 +221,7 @@ TextureClass *SkillAbilityNamesDatabase::Get_Ability_Icon(int ability_idx, Vecto
 
 
 // 0x815720
-void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_idx, bool below, unsigned int level)
+void SkillAbilityDatabase::Unknown_815720(std::string *string, int ability_idx, bool below, unsigned int level)
 {
 
 
@@ -230,7 +230,7 @@ void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_
 		*string = "Error: Invalid skill index.";
 		return;
 	}
-	Unknown815320Struct *ability = Get_Ability(ability_idx);
+	Unknown815320Struct *ability = Get_Ability_Record(ability_idx);	// NAME 2 builder: ability at the requested index
 	int range = SkillNamesDatabase::Get_Skill_Range(ability->Skill, level > ability->Unknown18 ? level : ability->Unknown18);
 	char cost[64];
 	if (ability->EnergyCost >= 0) {

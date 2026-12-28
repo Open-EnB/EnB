@@ -34,7 +34,7 @@
 #include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (the view tests before l.4147's include)
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
 #include "scriptedmovie.h"						// ScriptedMovieViewClass: view mode 6
-#include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
+#include "skill_ability_names.h"				// SkillAbilityDatabase: Init 0x814620, Shutdown 0x814430
 void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'
 #include "inisup.h"								// INISection, before co_player_relationship.h's "class INISection;" (VC6 takes the first key: Section private)
 #include "co_player_relationship.h"				// Unknown_70A7E0 (gutter_color.ini), Unknown_70AD70, Unknown_70BAC0
@@ -395,7 +395,7 @@ void SpaceClientClass::Load_INIs()
 		Unknown_7228C0();
 		Load_Actions("action.ini");
 		SkillNamesDatabase::Init("cskill_t.ini", "cskill_ex_t.ini");
-		SkillAbilityNamesDatabase::Unknown_814620("cskill_ability_t.ini", "cskill_ability_ex_t.ini");
+		SkillAbilityDatabase::Init("cskill_ability_t.ini", "cskill_ability_ex_t.ini");
 		Unknown_74CA90("testeffects.ini");
 		Unknown_70A7E0(std::string("gutter_color.ini"));
 		ClientLegoImplClass::Initialize(std::string("cbasset.ini"));
@@ -503,7 +503,7 @@ void SpaceClientClass::Unload_INIs()
 		Unknown_723150();
 		Unload_Actions();
 		SkillNamesDatabase::Unload();
-		SkillAbilityNamesDatabase::Unload();
+		SkillAbilityDatabase::Shutdown();
 		Unknown_70AD70();
 		ClientLegoImplClass::Shutdown_Bone_Maps();
 	}
