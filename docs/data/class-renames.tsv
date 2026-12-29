@@ -32,7 +32,7 @@ CharacterViewAvatarClass	AvatarClass	125	46	1	0.00018	r1	A	1	45	291000	4.6e-97	k
 CharacterViewAvatarClass	CompositeRenderObjClass	1	1	0		prop	C	1	1	15	0.022	weak
 ChatFilterClass	ChatFilter	1	1	1		prop	C	0	1	262	0.19	weak
 ChatFontSys	ChatWindowFont	9	8	1	0.00012	contained0	A	0	8	282	2.3e-25	keep
-ChatLineClass	ChatLineData	3	3	1	0.00027	cs2fix	A	0	3	60	7.1e-08	keep
+ChatLineClass	ChatLineData	3	3	1	0.00027	cs2fix	A	0	3	60	3.5e-08	keep
 ChatWindowHistoryClass	ChatWindowHistory	14	6	1	0.00013	t1c	A	0	5	4	7.1e-11	keep
 CheckBoxGadgetClass	CheckGadgetClass	5	5	1		prop	A	0	5	210	1e-13	keep
 CircBuffClass	CircularBufferClass	12	9	1	6.1e-05	t2fix	A	0	9	10	2.1e-24	keep
@@ -131,7 +131,7 @@ GadgetGalaxyMapClass	GalaxyMapGadgetClass	4	4	1		prop	A	0	4	1	6.7e-13	keep
 GadgetListManagerClass	GadgetListManager	9	6	1	0.00012	t1c	A	0	6	4	3.2e-16	keep
 GadgetPipSceneClass	PIPSceneGadget	4	4	1		prop	A	0	4	1	6.5e-13	keep
 GadgetStarmapClass	StarmapGadgetClass	1	1	0		prop	C	0	1	1	0.00055	weak
-GalaxyMapClientClass	GalaxyMapClient	14	8	1	0.0002	t1c	A	0	8	4	9.3e-21	keep
+GalaxyMapClientClass	GalaxyMapClient	14	8	1	0.0002	t1c	A	0	8	4	4.7e-21	keep
 GalaxyMapFocalPointClass	GalaxyMapFocalPoint	9	4	1	6.6e-05	t1c	A	0	4	4	2.7e-10	keep
 GalaxyMapLineRObjClass	GalaxyMapLineRObj	8	7	1	0.00027	t1c	A	0	7	4	1.6e-20	keep
 GalaxyMapPipClass	GalaxyMapPIPClass	18	5	1	0.00013	r3	A	0	5	20	1.7e-11	keep
@@ -322,6 +322,7 @@ ServerRedirectPacketClass	ClientRedirectPacketClass	8	8	1	0.00033	t2fix	A	0	8	15
 ShipCustDescClass	ShipCustomizationDesc	14	6	0	0.00012	contained0	A	0	6	193	2.9e-13	keep
 ShipPipClass	ShipPIPClass	21	4	1	0.00012	r3	A	0	4	20	1.4e-07	keep
 ShortcutRangeGaugeClass	ShortcutRangeGauge	2	2	1		prop	C	0	2	1	2e-07	keep
+SkillAbilityNamesDatabase	SkillAbilityDatabase	5	5	0	0.039	claim838	B	0	5	267	4.4e-14	keep
 SkillInfoInterfaceClass	SkillInfoInterface	8	8	1		prop	A	0	8	1	2.6e-24	keep
 SkillPacket_88Class	SkillAbilityPacketClass	9	8	1	0.00013	t2fix	A	0	8	15	1.4e-22	keep
 SkillStringRqPacketClass	RequestInfoPacketClass	9	8	1	0.00012	n5c1	A	0	8	332	1.3e-20	keep
