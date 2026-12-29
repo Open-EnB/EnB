@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5294 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5301 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5865 | 25 |
-| 2 | one namer's description of what it is or does | 16368 | 2881 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15799 | 3998 |
+| 3 | two models agree, and the name follows the conventions | 5860 | 25 |
+| 2 | one namer's description of what it is or does | 16396 | 2879 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15792 | 3998 |
 
 ## For review (score 3 and below)
 
@@ -4852,7 +4852,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `m_Unknown19A5` | `app/client/sclient.cpp:365` | untagged neutral name |
 | 1 | `Unknown1394` | `app/client/sclient.cpp:381` | untagged neutral name |
 | 1 | `Unknown_7228C0` | `app/client/sclient.cpp:395` | untagged neutral name |
-| 1 | `Unknown_814620` | `app/client/sclient.cpp:398` | untagged neutral name |
 | 1 | `Unknown_70A7E0` | `app/client/sclient.cpp:400` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/sclient.cpp:410` | untagged neutral name |
 | 1 | `Unknown_745350` | `app/client/sclient.cpp:414` | untagged neutral name |
@@ -5906,22 +5905,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/client/skill_ability_data_peek.h:53` | untagged neutral name |
 | 1 | `Unknown815320Struct` | `app/client/skill_ability_names.cpp:23` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/skill_ability_names.cpp:44` | untagged neutral name |
-| 1 | `Unknown_814620` | `app/client/skill_ability_names.cpp:67` | untagged neutral name |
 | 1 | `Unknown_814A30` | `app/client/skill_ability_names.cpp:79` | untagged neutral name |
 | 1 | `Unknown_4BB3F0` | `app/client/skill_ability_names.cpp:104` | untagged neutral name |
-| 1 | `Unknown_815230` | `app/client/skill_ability_names.cpp:153` | untagged neutral name |
-| 1 | `Unknown_815300` | `app/client/skill_ability_names.cpp:168` | untagged neutral name |
 | 1 | `Unknown_815720` | `app/client/skill_ability_names.cpp:224` | untagged neutral name |
 | 1 | `Unknown815320Struct` | `app/client/skill_ability_names.h:27` | neutral (D10) |
 | 1 | `Unknown10` | `app/client/skill_ability_names.h:31` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/skill_ability_names.h:33` | untagged neutral name |
 | 1 | `Unknown1C` | `app/client/skill_ability_names.h:34` | untagged neutral name |
 | 1 | `Get_18` | `app/client/skill_ability_names.h:51` | neutral (D10) |
-| 1 | `Unknown_814620` | `app/client/skill_ability_names.h:65` | untagged neutral name |
-| 1 | `Unknown_815230` | `app/client/skill_ability_names.h:66` | untagged neutral name |
-| 1 | `Unknown_815300` | `app/client/skill_ability_names.h:68` | untagged neutral name |
-| 1 | `Unknown_815720` | `app/client/skill_ability_names.h:72` | untagged neutral name |
-| 1 | `Unknown_814A30` | `app/client/skill_ability_names.h:75` | untagged neutral name |
+| 1 | `Unknown_815720` | `app/client/skill_ability_names.h:72` | neutral: formats the ability tooltip, original name unknown |
+| 1 | `Unknown_814A30` | `app/client/skill_ability_names.h:75` | neutral: reads one ability section, original name unknown |
 | 1 | `int_ptr` | `app/client/skill_data.cpp:64` | neutral: restates the type |
 | 1 | `int_ptr` | `app/client/skill_data.cpp:91` | neutral: restates the type |
 | 1 | `Unknown_6A4C20` | `app/client/skill_data.cpp:97` | untagged neutral name |
@@ -18881,6 +18874,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Height` | `app/client/gauge3d.h:63` | builder: vertical extent of the gauge |
 | 2 | `gd_attrb_skills.cpp` | `app/client/gd_attrb_skills.cpp:18` | builder: the assert's; the dots' array |
 | 2 | `info` | `app/client/gd_attrb_skills.cpp:176` | builder: what it holds |
+| 2 | `skill_a` | `app/client/gd_attrb_skills.cpp:244` | builder: abilities for this skill |
+| 2 | `ability` | `app/client/gd_attrb_skills.cpp:328` | builder: ability at the requested index |
+| 2 | `ability` | `app/client/gd_attrb_skills.cpp:392` | builder: ability at the requested index |
 | 2 | `split` | `app/client/gd_attrb_skills.cpp:480` | builder |
 | 2 | `gd_attrb_skills.h` | `app/client/gd_attrb_skills.h:16` | d24: header name assumed from the client's gd_attrb_skills.cpp |
 | 2 | `Pulse_Time` | `app/client/gd_buffgadg.cpp:19` | builder; was PulseTime: order-fit (bssorder: the client puts it before Get_Element's guard 0xBE5FA8, 3 variables; a weak tiebreak); (NAME 3): what 0x665F20 does with it |
@@ -21310,19 +21306,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `List` | `app/client/skill_ability_data_peek.h:142` | describes what it does |
 | 2 | `Count` | `app/client/skill_ability_data_peek.h:143` | describes what it does |
 | 2 | `Fields` | `app/client/skill_ability_data_peek.h:144` | describes what it does |
-| 2 | `SkillAbilityNamesDatabase::_AllAbilities` | `app/client/skill_ability_names.cpp:23` | builder: its asserts |
-| 2 | `SkillAbilityNamesDatabase::_SkillAbilities` | `app/client/skill_ability_names.cpp:24` | builder: its asserts |
-| 2 | `SkillAbilityNamesDatabase::_AbilityIndex` | `app/client/skill_ability_names.cpp:25` | describes what it does |
-| 2 | `SkillAbilityNamesDatabase::_NumActivated` | `app/client/skill_ability_names.cpp:26` | describes what it does |
+| 2 | `SkillAbilityDatabase::_AllAbilities` | `app/client/skill_ability_names.cpp:23` | builder: its asserts |
+| 2 | `SkillAbilityDatabase::_SkillAbilities` | `app/client/skill_ability_names.cpp:24` | builder: its asserts |
+| 2 | `SkillAbilityDatabase::_SkillAbilityNameLookup` | `app/client/skill_ability_names.cpp:25` | builder; was _AbilityIndex: order-fit, lookup by ability name |
+| 2 | `SkillAbilityDatabase::_NumActivated` | `app/client/skill_ability_names.cpp:26` | describes what it does |
 | 2 | `Compare_Abilities` | `app/client/skill_ability_names.cpp:42` | describes what it does |
+| 2 | `null_entry` | `app/client/skill_ability_names.cpp:183` | builder; was null_ability: order-fit, the "null" entry for a missing ability |
+| 2 | `empty_abilities` | `app/client/skill_ability_names.cpp:204` | builder; was empty: order-fit, no abilities for an invalid skill |
+| 2 | `ability` | `app/client/skill_ability_names.cpp:215` | builder: ability at the requested index |
+| 2 | `ability` | `app/client/skill_ability_names.cpp:233` | builder: ability at the requested index |
 | 2 | `line` | `app/client/skill_ability_names.cpp:246` | builder: the split line returned at 0x8158F2 |
 | 2 | `Name` | `app/client/skill_ability_names.h:43` | 0x6A6A80 writes it as the ability's name |
 | 2 | `Abilities` | `app/client/skill_ability_names.h:56` | builder: skill_render.cpp's FAIL_IF |
 | 2 | `NumActivatable` | `app/client/skill_ability_names.h:57` | builder: skill_render.cpp's FAIL_IF |
-| 2 | `SkillAbilityNamesDatabase` | `app/client/skill_ability_names.h:61` | builder: its sibling SkillNamesDatabase, skill_ability_names.cpp's __FILE__ |
+| 2 | `ini_name` | `app/client/skill_ability_names.h:65` | builder: parameter of Init |
+| 2 | `ex_ini_name` | `app/client/skill_ability_names.h:65` | builder: parameter of Init |
+| 2 | `name` | `app/client/skill_ability_names.h:67` | builder: parameter of Get_Ability_Index |
+| 2 | `name` | `app/client/skill_ability_names.h:68` | builder: parameter of Get_Skill_Index |
+| 2 | `Get_Ability_Record` | `app/client/skill_ability_names.h:69` | builder; was Get_Ability: order-fit, returns the full ability record by index |
+| 2 | `ability_idx` | `app/client/skill_ability_names.h:69` | builder: parameter of Get_Ability_Record |
+| 2 | `skill` | `app/client/skill_ability_names.h:70` | builder: parameter of Get_Skill_Abilities |
+| 2 | `ability_idx` | `app/client/skill_ability_names.h:71` | builder: parameter of Get_Ability_Icon |
+| 2 | `color` | `app/client/skill_ability_names.h:71` | builder: parameter of Get_Ability_Icon |
+| 2 | `string` | `app/client/skill_ability_names.h:72` | builder: parameter of Unknown_815720 |
+| 2 | `ability_idx` | `app/client/skill_ability_names.h:72` | builder: parameter of Unknown_815720 |
+| 2 | `below` | `app/client/skill_ability_names.h:72` | builder: parameter of Unknown_815720 |
+| 2 | `level` | `app/client/skill_ability_names.h:72` | builder: parameter of Unknown_815720 |
+| 2 | `ini` | `app/client/skill_ability_names.h:75` | builder: parameter of Unknown_814A30 |
+| 2 | `section` | `app/client/skill_ability_names.h:75` | builder: parameter of Unknown_814A30 |
+| 2 | `index` | `app/client/skill_ability_names.h:75` | builder: parameter of Unknown_814A30 |
+| 2 | `activated` | `app/client/skill_ability_names.h:75` | builder: parameter of Unknown_814A30 |
 | 2 | `_AllAbilities` | `app/client/skill_ability_names.h:77` | builder: its asserts |
 | 2 | `_SkillAbilities` | `app/client/skill_ability_names.h:78` | builder: its asserts |
-| 2 | `_AbilityIndex` | `app/client/skill_ability_names.h:79` | describes what it does |
+| 2 | `_SkillAbilityNameLookup` | `app/client/skill_ability_names.h:79` | builder; was _AbilityIndex: order-fit, maps the INI section name to its ability index |
 | 2 | `_NumActivated` | `app/client/skill_ability_names.h:80` | describes what it does |
 | 2 | `time_ptr` | `app/client/skill_data.cpp:73` | builder |
 | 2 | `time_ptr` | `app/client/skill_data.cpp:81` | builder |
@@ -21382,6 +21398,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `range` | `app/client/skill_render.cpp:227` | builder |
 | 2 | `ready` | `app/client/skill_render.cpp:234` | builder: the last activation plus the recycle time has passed |
 | 2 | `slot` | `app/client/skill_render.cpp:290` | builder |
+| 2 | `ability` | `app/client/skill_render.cpp:318` | builder: ability at the requested index |
+| 2 | `s_ability` | `app/client/skill_render.cpp:354` | builder: abilities for this skill |
+| 2 | `ability` | `app/client/skill_render.cpp:388` | builder: ability at the requested index |
 | 2 | `ability` | `app/client/skill_render.cpp:419` | builder: parameter of SkillRenderClass::Set_Ability_Index |
 | 2 | `update` | `app/client/skill_render.cpp:419` | builder: parameter of SkillRenderClass::Set_Ability_Index |
 | 2 | `robj` | `app/client/skill_render.h:30` | builder: parameter of Init |
@@ -23965,6 +23984,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `font_group` | `app/client/ui_skill_info.cpp:26` | builder: the FAIL_IF's |
 | 2 | `SkillInfoInterface::SkillInfoInterface` | `app/client/ui_skill_info.cpp:43` | builder: the class's constructor (the header's tag) |
 | 2 | `level` | `app/client/ui_skill_info.cpp:84` | builder |
+| 2 | `abilities` | `app/client/ui_skill_info.cpp:85` | builder: abilities for this skill |
 | 2 | `font_group` | `app/client/ui_skill_info.cpp:100` | builder |
 | 2 | `button` | `app/client/ui_skill_info.cpp:118` | builder |
 | 2 | `size` | `app/client/ui_skill_info.cpp:160` | builder |
@@ -23980,6 +24000,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `button` | `app/client/ui_skills.cpp:251` | builder |
 | 2 | `render` | `app/client/ui_skills.cpp:253` | builder |
 | 2 | `new_render` | `app/client/ui_skills.cpp:257` | builder |
+| 2 | `abilities` | `app/client/ui_skills.cpp:290` | builder: abilities for this skill |
 | 2 | `level` | `app/client/ui_skills.cpp:292` | builder |
 | 2 | `client` | `app/client/ui_skills.h:17` | builder: parameter of SkillsInterface |
 | 2 | `scene` | `app/client/ui_slot_data.cpp:84` | builder: parameter of SlotDataInterface::SlotDataInterface |
@@ -34222,12 +34243,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `EnergyCost` | `app/client/skill_ability_names.h:49` | agree qwen+sonnet: 0x815720's 'Energy cost' |
 | 3 | `Description` | `app/client/skill_ability_names.h:50` | agree qwen+sonnet: the ini's key |
 | 3 | `SkillAbilitiesStruct` | `app/client/skill_ability_names.h:54` | agree qwen+sonnet; was Unknown8155B0Struct: neutral (D10) |
-| 3 | `Unload` | `app/client/skill_ability_names.h:64` | agree qwen+sonnet; was Unknown_814430 |
-| 3 | `Get_Ability_Index` | `app/client/skill_ability_names.h:67` | agree qwen+sonnet; was Unknown_815260 |
-| 3 | `Get_Ability` | `app/client/skill_ability_names.h:69` | agree qwen+sonnet; was Unknown_815320 |
-| 3 | `Get_Skill_Abilities` | `app/client/skill_ability_names.h:70` | agree qwen+sonnet; was Unknown_8155B0 |
 | 3 | `Get_Ability_Icon` | `app/client/skill_ability_names.h:71` | agree qwen+sonnet; was Unknown_815690 |
-| 3 | `string` | `app/client/skill_ability_names.h:72` | agree qwen+sonnet |
 | 3 | `Get_Skill_Points` | `app/client/skill_data.h:33` | agree qwen+sonnet: the client's field name 'RPGInfo.SkillPoints' |
 | 3 | `Get_Skill_Powerup_Ability_Number` | `app/client/skill_data.h:36` | agree qwen+sonnet: the client's field name 'RPGInfo.SkillPowerupAbilityNumber' |
 | 3 | `SkillAbilities` | `app/client/skill_data.h:41` | agree qwen+sonnet; was Abilities: what it views |
@@ -38066,7 +38082,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2943 |
+| thunk confirmed | 2950 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
