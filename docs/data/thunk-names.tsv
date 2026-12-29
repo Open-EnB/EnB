@@ -3300,7 +3300,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405D3F	0x4BC000	?Message_Info@@YAXPBD00H0ZZ		3303	on		confirmed
 0x405D44	0x86ED20	?Get_Data@PacketClass@@QAEXPAXH@Z	?Get@RawPacketClass@@QAEHPAXH@Z	3304	on	prop; t2-lvmethod run 2026-12-04 TA	confirmed
 0x405D4E	0x67D320	??0const_iterator@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PAPAV32@@Z		3304	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x405D58	0x815260	?Unknown_815260@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z		8113	off		
+0x405D58	0x815260	?Get_Ability_Index@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?Unknown_815260@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	3305	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x405D67	0x8A1540	??_EClientRedirectPacketClass@@UAEPAXI@Z	??_GServerRedirectPacketClass@@UAEPAXI@Z	3308	on	t2-class ServerRedirectPacketClass->ClientRedirectPacketClass chance 5.7e-12 S01	confirmed
 0x405D6C	0x552C60	?Update_Render@AvatarDialogInterface@@UAEXXZ	?Update_Render@AvatarDialogClass@@UAEXXZ	3308	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x405D71	0x609250	?_Dec@const_iterator@?$_Tree@HU?$pair@$$CBHURegistrationComboStruct@@@std@@U_Kfn@?$map@HURegistrationComboStruct@@U?$less@H@std@@V?$allocator@URegistrationComboStruct@@@3@@2@U?$less@H@2@V?$allocator@URegistrationComboStruct@@@2@@std@@QAEXXZ		3677	off		
@@ -4559,6 +4559,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407B21	0x675280	??0UIMeshBttnClass@@QAE@PAVUIMeshClass@@PBDII@Z	??0ButtonGadgetClass@@QAE@PAVUIMeshClass@@PBDII@Z	4540	on	t2-class ButtonGadgetClass -> UIMeshBttnClass; combo 4/9, expected false 0.0001	confirmed
 0x407B2B	0x505740	?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAJ@Z		4542	on		confirmed
 0x407B30	0x505200	?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAI@Z		4542	on		confirmed
+0x407B35	0x815300	?Get_Skill_Index@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z		4543	on	t1c-int SkillAbilityDatabase, signed Get_Skill_Index result and unsigned Get_Skill_Abilities parameter (#838)	confirmed
 0x407B3A	0x7A49A0	??1GalaxyMapClient@@UAE@XZ	??1GalaxyMapClientClass@@UAE@XZ	4543	on	t1c-suffix ours ??1GalaxyMapClientClass@@UAE@XZ	confirmed
 0x407B3F	0x6FBDA0	??0ComponentAuxDataClass@@QAE@H@Z	??0DeltaComponentClass@@QAE@H@Z	4543	on	class-AX DeltaComponentClass->ComponentAuxDataClass	confirmed
 0x407B44	0x51BAC0	?Get_Bounding_Box@MultiLineTextDynamicWindow@@UBEXAAVAABoxClass@@@Z	?Get_Bounds@DynamicWindowMultiLineTextClass@@UAEXAAVAABoxClass@@@Z	4544	on	landed name in the source (2026-12-22 names)	confirmed
@@ -7584,7 +7585,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40C234	0x827130	?Clear_Pending@MemoryListenerClass@@QAEXXZ		6479	off		
 0x40C239	0x712EE0	??_EStaticLerpNode@@UAEPAXI@Z	??_GUnknown712DB0Class@@UAEPAXI@Z	7210	on	t2-class CachedBlendNodeClass -> StaticLerpNode; combo 8/8, expected false 1e-20	confirmed
 0x40C23E	0x6D2EB0	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@std@@@2@@std@@QAE@XZ		2716	off	stl30 respell	
-0x40C248	0x815230	?Unknown_815230@SkillAbilityNamesDatabase@@SAHXZ		1416	off		
+0x40C248	0x815230	?Max_Ability@SkillAbilityDatabase@@SAHXZ	?Unknown_815230@SkillAbilityNamesDatabase@@SAHXZ	7211	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x40C24D	0x6815A0	??1ChatLineData@@UAE@XZ	??1ChatLineClass@@UAE@XZ	7211	on	cs2-own ChatLineClass->ChatLineData chance 1.6e-07	confirmed
 0x40C252	0x5BB550	?Activate@MeshInterfaceClass@@UAEXXZ	?Unknown_58@Unknown5BB320Class@@UAEXXZ	7211	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x40C257	0x4AC9F0	?Find@LookupClass@@QAEPAVDeltaItem@@ABVAuxDataName@@@Z	?Find@LookupClass@@QAEPAVDeltaClass@@ABVNameClass@@@Z	13586	off	prop; prop	
@@ -10013,7 +10014,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40FBA0	0x713BC0	??1DelayNode@@UAE@XZ	??1Unknown713B00Class@@UAE@XZ	8617	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40FBA5	0x7A44C0	?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QBVClientObjectClass@@PAVStarmapDataClass@@@std@@@1@ABQAU21@@Z		8619	on	symbols run 2026-12-13: current name in near part	confirmed
 0x40FBAA	0x6A2ED0	??0ShipStatsDisplayClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z		8619	on	tree-1221 proven class name landed in the source	confirmed
-0x40FBAF	0x814620	?Unknown_814620@SkillAbilityNamesDatabase@@SAXPBD0@Z		10448	off		
+0x40FBAF	0x814620	?Init@SkillAbilityDatabase@@SAXPBD0@Z	?Unknown_814620@SkillAbilityNamesDatabase@@SAXPBD0@Z	8620	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x40FBB4	0x8B61D0	??4Wstring@@QAEAAV0@ABV0@@Z		8620	on		confirmed
 0x40FBB9	0x881D30	??_GDirLockResponseSectorPacketClass@@UAEPAXI@Z		8622	on		confirmed
 0x40FBBE	0x74D870	?Is_In_PVP@SpaceClientClass@@QBE_NXZ	?Unknown_74D870@SClient@@QAE_NXZ	8622	on	prop; t2-lmethod ?Unknown_74D870@SpaceClientClass@@QAE_NXZ -> Is_In_PVP; chance 0.0037 n2m1	probable: single-slot t2-lmethod
@@ -13874,7 +13875,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x415663	0x821BE0	?Get_Stats@ForwardingConnectionClass@@UAE_NPAM00000PAH@Z		7844	off		
 0x41566D	0x4B6FF0	??1?$vector@PAVKVPairClass@@V?$allocator@PAVKVPairClass@@@std@@@std@@QAE@XZ		12304	on		confirmed
 0x415672	0x452B40	?On_Exit@PxPollCallback@@UAEXPAVPxBox@@@Z		7425	off		
-0x415677	0x8155B0	?Unknown_8155B0@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z		14555	off		
+0x415677	0x8155B0	?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUSkillAbilitiesStruct@@I@Z	?Unknown_8155B0@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z	12306	on	t1c-int SkillAbilityDatabase, signed Get_Skill_Index result and unsigned Get_Skill_Abilities parameter (#838)	confirmed
 0x415681	0x83A490	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@@2@@std@@QAE@XZ	1189	off	stl30 respell; nested GalaxyMap classes, unsigned keys 2026-12-22	
 0x415686	0x717ED0	?Unknown_38@Unknown717010Class@@UAEIH@Z		11031	off		
 0x41568B	0x55ED20	?Enable_Buttons@AvatarSelectionInterface@@IAEXXZ	?Unknown_55ED20@AvatarSelectionInterface@@QAEXXZ	12308	on	t2-lmethod namevote 2026-11-29 Unknown_55ED20 -> Enable_Buttons (probable)	probable: single-slot t2-lmethod
@@ -16132,7 +16133,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418C28	0x42AB10	?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAUInputRecordStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAUInputRecordStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBIPAUInputRecordStruct@@@std@@@2@0@Z		9675	off	stl30 respell	
 0x418C2D	0x82D190	?Get_Remote_IP@UDPConnectionClass@@UAEKXZ	?Get_Address@UDPConnection@@UAEIXZ	14597	on	symbols run 2026-12-13: current name in near part	confirmed
 0x418C37	0x4DCCD0	?Detach_Owned_Mods@AttribDirCollective@@QAEXPAVAttributeDirectory@@@Z	?Detach_Owned_Mods@AttribDirCollective@@QAEXPAVAttribDir@@@Z	11281	off	prop	
-0x418C3C	0x814430	?Unknown_814430@SkillAbilityNamesDatabase@@SAXXZ		7892	off		
+0x418C3C	0x814430	?Shutdown@SkillAbilityDatabase@@SAXXZ	?Unknown_814430@SkillAbilityNamesDatabase@@SAXXZ	14599	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x418C46	0x89D3C0	??_EMessageChatstreamPacketClass@@UAEPAXI@Z		14600	on		confirmed
 0x418C4B	0x75CFA0	?Create_NEW@@YA?AV?$RefCountPtr@VVertexMaterialClass@@@@PAVVertexMaterialClass@@@Z		14600	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x418C55	0x5E9890	?Process_Input@RadioMainInterface@@UAE_NH@Z	?Process_Input@UIRadioMainClass@@UAE_NH@Z	14601	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
