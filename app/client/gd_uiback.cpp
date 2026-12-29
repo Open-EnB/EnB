@@ -38,34 +38,34 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 // @0x6741A0
 UIBackGadget::UIBackGadget(UIMeshClass *mesh, char *name) : UIMeshGadgetClass(mesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x674260
 UIBackGadget::UIBackGadget(const RefCountPtr<RenderObjClass> &model) : UIMeshGadgetClass(model.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x6742F0
 UIBackGadget::~UIBackGadget() {}
-class RenderObjTargetClass : public Unknown_AFB794Class { public:	// NAME 3 agree qwen+sonnet [render_object 2 builder, position 1 neutral, Object 1 neutral]; was Unknown_AFB77CClass: neutral (D10): the target over a model (table 0xAFB77C) / 0x6744E0's FAIL_IF / neutral
-	RenderObjTargetClass(const RefCountPtr<RenderObjClass> &render_object) : Object(render_object) {} ~RenderObjTargetClass() {}
-	virtual void Set_Position(const Vector3 &position) { Object->Set_Position(position); } virtual Vector3 Get_Position() { return(Object->Get_Position()); } virtual RenderObjClass *Get_Render_Object() { return(Object.Peek()); }	// NAME 3 agree qwen+sonnet; was Peek_Object
-	RefCountPtr<RenderObjClass> Object; };
+
+class MovableRenderObjectInterface : public Unknown_AFB794Class	// NAME 5 thunk confirmed: 5 independent groups including the destructor at 0x674690; was RenderObjTargetClass (Unknown_AFB77CClass)
+{
+public:
+	MovableRenderObjectInterface(const RefCountPtr<RenderObjClass> &render_object) : Object(render_object) {}	// NAME 5 thunk confirmed [render_object 2]: class name, model moved by the gadget
+	~MovableRenderObjectInterface() {}	// NAME 5 thunk confirmed: 0x674690
+
+	virtual void Set_Position(const Vector3 &position) { Object->Set_Position(position); }	// NAME 5 thunk confirmed [position 2]: 0x6745F0
+	virtual Vector3 Get_Position() { return(Object->Get_Position()); }	// NAME 5 thunk confirmed: 0x408E9F with const
+	virtual RenderObjClass *Get_Render_Object() { return(Object.Peek()); }	// NAME 2 builder: follows the base declaration, was Peek_Object
+	static RefCountPtr<MovableRenderObjectInterface> Create(const RefCountPtr<RenderObjClass> &render_object);	// NAME 5 thunk confirmed [render_object 2]: 0x418886; was Unknown_6744E0
+
+	RefCountPtr<RenderObjClass> Object;	// NAME 2 builder: the model moved by Set_Position
+};
+
 // @0x6744E0
-inline RefCountPtr<RenderObjTargetClass> Unknown_6744E0(const RefCountPtr<RenderObjClass> &render_object)	// NAME 1 neutral [render_object 2]: what the target is for is not shown (D10); external, not inlined: the constructor calls it through the thunk 0x418886
+inline RefCountPtr<MovableRenderObjectInterface> MovableRenderObjectInterface::Create(const RefCountPtr<RenderObjClass> &render_object)	// NAME 5 thunk confirmed [render_object 2]: 0x418886; was Unknown_6744E0
 {
 	FAIL_IF (!render_object) {
 		return(NULL);
 	}
-	return(Create_NEW(new RenderObjTargetClass(render_object)));
+	return(Create_NEW(new MovableRenderObjectInterface(render_object)));
 }
 
 // @0x674310
@@ -79,7 +79,7 @@ MovableUIBackGadget::MovableUIBackGadget(const RefCountPtr<RenderObjClass> &mode
 	Unknown94(320.0f, 240.0f),
 	HalfExtent(0, 0)
 {
-	Unknown60 = Unknown_6744E0(model);
+	Unknown60 = MovableRenderObjectInterface::Create(model);
 	RenderObjClass *robj = Unknown60->Get_Render_Object();
 	if (robj) {
 		AABoxClass box = robj->Get_Bounding_Box();
@@ -236,10 +236,12 @@ bool BoundedUIBackGadget::Is_Over(float x, float y)
 **	table is an earlier object's: unknown_673ee0.cpp, with neither <string> nor a prime copy. This object's .rdata: the copy
 **	0xAFB56C, then 0xAFB5F4, 0xAFB6B8, 0xAFB77C, 0xAFB794, 0xAFB7AC.
 **
-**	The client's 0x6744E0 has line 65, before everything else with a line, and sits behind its only caller 0x674310: a static's
-**	place in .text says nothing of its place in the source.
+**	The factory at 0x6744E0 has line 65 and sits behind its only caller 0x674310. Thunk 0x418886 gives the static Create,
+**	as on MovableDynamicWindowInterface. The two deleting destructor names at 0x408445 and 0x411E82 share 0x674660.
+**	The shared interface still uses the reconstructed getter signatures. Get_Position() const and Peek_Render_Object() const
+**	fit both implementations (0x408E9F and 0x407824 here, 0x415C94 and 0x40C261 for the dynamic window).
 **
-**	The rest of the object: RefCountPtr<RenderObjTargetClass>'s Create_NEW 0x674F00 and destructor 0x674F30, and the initialiser.
-**	JD (2026-11-15): RenderObjTargetClass declares an empty destructor: the client's 0x674690 stores the class's own table
+**	The rest of the object: RefCountPtr<MovableRenderObjectInterface>'s Create_NEW 0x674F00 and destructor 0x674F30, and the initialiser.
+**	JD (2026-11-15): MovableRenderObjectInterface declares an empty destructor: the client's 0x674690 stores the class's own table
 **	0xAFB77C first, which the implicit one does not.
 */
