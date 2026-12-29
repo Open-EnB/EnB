@@ -287,7 +287,7 @@ void SkillsInterface::On_Drop(SlotDataGadget *gadget)
 // 0x62DC00
 bool SkillsInterface::Unknown_9C(int slot, bool arg)  // NAME 1 neutral
 {
-	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
+	const SkillAbilitiesStruct &abilities = SkillAbilityDatabase::Get_Skill_Abilities(slot);	// NAME 2 builder: abilities for this skill
 	if (abilities.NumActivatable) {
 		unsigned int level = Get_Skill_Data()->Skills.Level(slot);  // NAME 2 builder
 		for (std::vector<Unknown815320Struct *>::const_iterator it = abilities.Abilities.begin(); it != abilities.Abilities.end(); it++) {

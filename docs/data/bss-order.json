@@ -1,5 +1,5 @@
 {
- "right": 212,
+ "right": 213,
  "total": 215,
  "objects": [
   {
@@ -176,99 +176,6 @@
    "client_size": [
     198,
     200
-   ]
-  },
-  {
-   "name": "skill_ability_names",
-   "lib": "app",
-   "variables": [
-    {
-     "client": "0xBE8D60",
-     "symbol": "_?null_ability@?1??Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z@4U3@A",
-     "key": 989,
-     "tail": false,
-     "window": [
-      0,
-      78
-     ],
-     "function_proven": false
-    },
-    {
-     "client": "0xBE8DA0",
-     "symbol": "_?$S38@?1??Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z@4EA",
-     "key": 856,
-     "tail": false,
-     "window": [
-      0,
-      78
-     ],
-     "function_proven": false
-    },
-    {
-     "client": "0xBE8DA8",
-     "symbol": "?_AllAbilities@SkillAbilityNamesDatabase@@0V?$vector@PAUUnknown815320Struct@@V?$allocator@PAUUnknown815320Struct@@@std@@@std@@A",
-     "key": 349,
-     "tail": false,
-     "window": [
-      0,
-      78
-     ]
-    },
-    {
-     "client": "0xBE8DB8",
-     "symbol": "?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A",
-     "key": 78,
-     "tail": false,
-     "window": null
-    },
-    {
-     "client": "0xBE8DC8",
-     "symbol": "?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A",
-     "key": 957,
-     "tail": false,
-     "window": [
-      78,
-      433
-     ]
-    },
-    {
-     "client": "0xBE8DE0",
-     "symbol": "_?empty@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4U3@A",
-     "key": 433,
-     "tail": false,
-     "window": null,
-     "function_proven": false
-    },
-    {
-     "client": "0xBE8DF4",
-     "symbol": "_?$S40@?1??Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z@4EA",
-     "key": 962,
-     "tail": false,
-     "window": [
-      433,
-      961
-     ],
-     "function_proven": false
-    },
-    {
-     "client": "0xBE8DF5",
-     "symbol": "_$S24",
-     "key": 961,
-     "tail": false,
-     "window": null
-    },
-    {
-     "client": "0xBE8DF8",
-     "symbol": "?_NumActivated@SkillAbilityNamesDatabase@@0HA",
-     "key": 416,
-     "tail": true,
-     "window": null
-    }
-   ],
-   "size": 156,
-   "client_size": [
-    155,
-    160
    ]
   }
  ]

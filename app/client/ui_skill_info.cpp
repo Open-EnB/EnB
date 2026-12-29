@@ -82,7 +82,7 @@ bool SkillInfoInterface::Unknown_94()
 	FAIL_IF(!SkillData) return false;
 	int skill = SkillRender->Get_Slot();
 	unsigned int level = SkillData->Skills.Level(skill);  // NAME 2 builder
-	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(skill);
+	const SkillAbilitiesStruct &abilities = SkillAbilityDatabase::Get_Skill_Abilities(skill);	// NAME 2 builder: abilities for this skill
 	int row = 0;
 	RefCountPtr<Unknown51C800Class> label;			// NAME 1 [label, robj, skill_sub, circle, icon, texture, color, id]: neutral
 	RefCountPtr<RenderObjClass> robj;
@@ -121,7 +121,7 @@ bool SkillInfoInterface::Unknown_94()
 			circle = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_circle"));
 			Unknown_496AE0(circle.Peek(), false);
 			icon = Create_Get(circle->Get_Sub_Object_By_Name("ICON"));
-			texture = Create_Get(SkillAbilityNamesDatabase::Get_Ability_Icon(ability->Unknown10, &color));
+			texture = Create_Get(SkillAbilityDatabase::Get_Ability_Icon(ability->Unknown10, &color));
 			Unknown_495FD0(icon.Peek(), texture.Peek(), 0);
 			Unknown_496110(icon.Peek(), color.X, color.Y, color.Z);
 			UnknownBC.push_back(new UISkillInfoAbilityClass(robj, circle, icon, font_group, ability->Unknown10));

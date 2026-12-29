@@ -16495,33 +16495,33 @@
  },
  {
   "address": "0x814430",
-  "symbol": "?Unload@SkillAbilityNamesDatabase@@SAXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_814430",
-  "replaces": "?Unknown_814430@SkillAbilityNamesDatabase@@SAXXZ"
+  "symbol": "?Shutdown@SkillAbilityDatabase@@SAXXZ",
+  "evidence": "Shutdown in the six SkillAbilityDatabase thunk hits (#838), called by SpaceClientClass::Unload_INIs. Was Unload.",
+  "replaces": "?Unknown_814430@SkillAbilityDatabase@@SAXXZ"
  },
  {
   "address": "0x815260",
-  "symbol": "?Get_Ability_Index@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "symbol": "?Get_Ability_Index@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_815260",
-  "replaces": "?Unknown_815260@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+  "replaces": "?Unknown_815260@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
  },
  {
   "address": "0x815320",
-  "symbol": "?Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_815320",
-  "replaces": "?Unknown_815320@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z"
+  "symbol": "?Get_Ability_Record@SkillAbilityDatabase@@SAPAUUnknown815320Struct@@H@Z",
+  "evidence": "Get_Ability_Record returns the ability entry by index. Provisional order-fit with null_entry at 0xBE8D60 and its guard at 0xBE8DA0 (#839). Was Get_Ability.",
+  "replaces": "?Unknown_815320@SkillAbilityDatabase@@SAPAUUnknown815320Struct@@H@Z"
  },
  {
   "address": "0x8155B0",
-  "symbol": "?Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z",
+  "symbol": "?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUUnknown8155B0Struct@@H@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_8155B0",
-  "replaces": "?Unknown_8155B0@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z"
+  "replaces": "?Unknown_8155B0@SkillAbilityDatabase@@SAABUUnknown8155B0Struct@@H@Z"
  },
  {
   "address": "0x815690",
-  "symbol": "?Get_Ability_Icon@SkillAbilityNamesDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z",
+  "symbol": "?Get_Ability_Icon@SkillAbilityDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_815690",
-  "replaces": "?Unknown_815690@SkillAbilityNamesDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z"
+  "replaces": "?Unknown_815690@SkillAbilityDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z"
  },
  {
   "address": "0x816E60",
@@ -17520,9 +17520,9 @@
  },
  {
   "address": "0x8155B0",
-  "symbol": "?Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Get_Skill_Abilities",
-  "replaces": "?Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z"
+  "symbol": "?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUSkillAbilitiesStruct@@I@Z",
+  "evidence": "Get_Skill_Abilities with an unsigned skill index fits the thunk at 0x415677 (#838). The unsigned range check now takes the argument directly.",
+  "replaces": "?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUUnknown8155B0Struct@@H@Z"
  },
  {
   "address": "0x815640",
