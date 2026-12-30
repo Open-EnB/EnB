@@ -3014,7 +3014,9 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 
 #### control_keys_manager.cpp (Load_Key_Definitions 0x71B1F0)
 
-* Load_Key_Definitions 0x71B1F0 is exact without a dead read (2026-12-03): one loop variable, a brace-less if / else, `DefPtr = &*def_ptr` (a live statement shape, not a device); First_Valid's out-of-line calls are the same inline budget. ContextMapStruct is real (its dtor 0x71BCE0 sits among the non-template inlines). The whole file 0x719640-0x720F80 is exact.
+* Load_Key_Definitions 0x71B1F0 is exact without a dead read (2026-12-03). It uses one loop variable, a brace-less if / else and `DefPtr = &*def_ptr`. The same inline budget keeps both calls to First_Valid out of line. The whole file 0x719640-0x720F80 is exact.
+* **Check the call at 0x71B24E when replacing ContextMapStruct (#849).** Both the plain `hash_map` and the derived type emit the 112-byte cleanup matching 0x71BCE0 immediately after `First_Valid`. Its position cannot identify the owner. The client calls the map constructor at 0x71DCE0 through 0x40B505. With the plain map VC6 SP4 inlines that constructor and calls the underlying `hashtable` constructor instead. A single map member with a reference for the lookup can also reproduce the client's call and cleanup, leaving the choice between a member and a base open.
+* Check emission order even with all 163 pairs. In the client the map constructor sits between the registry subscript at 0x71DAD0 and the pair destructor at 0x71DEC0. Giving a derived class template an explicit empty constructor kept every pair but moved the map constructor 24 functions later in the object.
 
 * 0x71C9C0-0x71CA80 are ControlKeyValueStruct's own members (the client copies KeyMappingStruct as dwords in `_Ucopy` 0x71F110 / `std::copy` 0x720850: trivial copy operations, two classes); the thunk order names none of the 18 candidate classes (0 hits).
 

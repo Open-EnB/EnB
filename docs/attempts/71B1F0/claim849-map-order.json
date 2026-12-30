@@ -1,0 +1,95 @@
+{
+  "base_revision": "4deaf24bcc0a00f76caabfb5b1c991c999e26810",
+  "file": "app/client/control_keys_manager.cpp",
+  "description": "Claim #849. Independent SP4 diagnostics for the cleanup and constructor ordering in docs/workflow.md. Apply each patch separately to the base. Rebuild the app unit with the project flags. Function indices count from zero in CoffObject.functions() order. The unmodified control has an empty patch. The last case moves the lookup into a boolean method with an output argument. No candidate is a proposed replacement.",
+  "cases": [
+    {
+      "tag": "base",
+      "source_sha256": "6a6eb00ba19f54502f3298f9a3d1b8fa0558249711878007f4a587c87800e214",
+      "matched": 163,
+      "lost": [],
+      "gained": [],
+      "loader_size": 2176,
+      "first_constructor": "??0?$hash_map",
+      "constructor_call_offset": "0x5e",
+      "cleanup_index": 44,
+      "map_ctor_index": 74,
+      "patch": ""
+    },
+    {
+      "tag": "bare",
+      "source_sha256": "bb1c21d6daf259fff1836f9859a98457669f5cac15e635e8ebc4c9015b29b17a",
+      "matched": 156,
+      "lost": [
+        "0x71b1f0",
+        "0x71cd60",
+        "0x71dce0",
+        "0x71f110",
+        "0x71f180",
+        "0x71f280",
+        "0x7207e0"
+      ],
+      "gained": [],
+      "loader_size": 2304,
+      "first_constructor": "??0?$hashtable",
+      "constructor_call_offset": "0x6b",
+      "cleanup_index": 44,
+      "map_ctor_index": null,
+      "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -372,5 +372,5 @@\n \n struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n void ControlKeysManager::Load_Key_Definitions()\n@@ -378,5 +378,5 @@\n \tFAIL_IF(_NumKeyDefs) return;\n \n-\tContextMapStruct contexts;\n+\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> contexts;\n \tcontexts[\"Targeting\"] = 0;\n \tcontexts[\"Navigation\"] = 1;\n"
+    },
+    {
+      "tag": "generic-implicit",
+      "source_sha256": "1e74b664268ce2f243617bb837d069bac1ddd14c78a2ab367cbbac644c0ead8d",
+      "matched": 163,
+      "lost": [],
+      "gained": [],
+      "loader_size": 2176,
+      "first_constructor": "??0?$hash_map",
+      "constructor_call_offset": "0x5e",
+      "cleanup_index": 44,
+      "map_ctor_index": 74,
+      "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -372,5 +372,5 @@\n \n struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+template<class T> struct StringKeyMap : public std::hash_map<const char *, T, std::hash<const char *>, ContextEqualStruct> {  };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n void ControlKeysManager::Load_Key_Definitions()\n@@ -378,5 +378,5 @@\n \tFAIL_IF(_NumKeyDefs) return;\n \n-\tContextMapStruct contexts;\n+\tStringKeyMap<int> contexts;\n \tcontexts[\"Targeting\"] = 0;\n \tcontexts[\"Navigation\"] = 1;\n@@ -420,5 +420,5 @@\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n \t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n+\t\tStringKeyMap<int>::iterator it = contexts.find(context_str);\n \t\tif (it != contexts.end())\n \t\t\tcontext = it->second;\n"
+    },
+    {
+      "tag": "generic-explicit",
+      "source_sha256": "b5fed4b58bcc4b4f21f39dad6003b0aa3ce5119eb5209faedc6871b115e5158d",
+      "matched": 163,
+      "lost": [],
+      "gained": [],
+      "loader_size": 2176,
+      "first_constructor": "??0?$hash_map",
+      "constructor_call_offset": "0x5e",
+      "cleanup_index": 44,
+      "map_ctor_index": 98,
+      "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -372,5 +372,5 @@\n \n struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+template<class T> struct StringKeyMap : public std::hash_map<const char *, T, std::hash<const char *>, ContextEqualStruct> { StringKeyMap() {} };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n void ControlKeysManager::Load_Key_Definitions()\n@@ -378,5 +378,5 @@\n \tFAIL_IF(_NumKeyDefs) return;\n \n-\tContextMapStruct contexts;\n+\tStringKeyMap<int> contexts;\n \tcontexts[\"Targeting\"] = 0;\n \tcontexts[\"Navigation\"] = 1;\n@@ -420,5 +420,5 @@\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n \t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n+\t\tStringKeyMap<int>::iterator it = contexts.find(context_str);\n \t\tif (it != contexts.end())\n \t\t\tcontext = it->second;\n"
+    },
+    {
+      "tag": "generic-mutable-lookup",
+      "source_sha256": "a6468e6f5da59111f12c14dd359d6c780b87ea68b1ba4dd27472058e7351cf92",
+      "matched": 163,
+      "lost": [],
+      "gained": [],
+      "loader_size": 2176,
+      "first_constructor": "??0?$hash_map",
+      "constructor_call_offset": "0x5e",
+      "cleanup_index": 44,
+      "map_ctor_index": 74,
+      "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -371,6 +371,6 @@\n }\n \n-struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+\n+template<class T> struct StringKeyMap { struct StringCompare { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } }; typedef std::hash_map<const char *, T, std::hash<const char *>, StringCompare> Table; Table Values; };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n void ControlKeysManager::Load_Key_Definitions()\n@@ -378,11 +378,11 @@\n \tFAIL_IF(_NumKeyDefs) return;\n \n-\tContextMapStruct contexts;\n-\tcontexts[\"Targeting\"] = 0;\n-\tcontexts[\"Navigation\"] = 1;\n-\tcontexts[\"Camera\"] = 2;\n-\tcontexts[\"Activation\"] = 3;\n-\tcontexts[\"Chat\"] = 4;\n-\tcontexts[\"General\"] = 5;\n+\tStringKeyMap<int> contexts;\n+\tcontexts.Values[\"Targeting\"] = 0;\n+\tcontexts.Values[\"Navigation\"] = 1;\n+\tcontexts.Values[\"Camera\"] = 2;\n+\tcontexts.Values[\"Activation\"] = 3;\n+\tcontexts.Values[\"Chat\"] = 4;\n+\tcontexts.Values[\"General\"] = 5;\n \n \tINIClass ini(\"control_keys.ini\");\n@@ -419,7 +419,7 @@\n \t\tchar context_str[256];\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n-\t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n-\t\tif (it != contexts.end())\n+\t\tint context = 5; StringKeyMap<int>::Table &read = contexts.Values;\n+\t\tStringKeyMap<int>::Table::iterator it = read.find(context_str);\n+\t\tif (it != read.end())\n \t\t\tcontext = it->second;\n \t\telse\n"
+    },
+    {
+      "tag": "read-output",
+      "source_sha256": "4b23728a469c0a11e7a604fc253c25376fa6aab2702ca829efd7e10934e623d1",
+      "matched": 162,
+      "lost": [
+        "0x71b1f0"
+      ],
+      "gained": [],
+      "loader_size": 2176,
+      "first_constructor": "??0?$hash_map",
+      "constructor_call_offset": "0x5e",
+      "cleanup_index": 44,
+      "map_ctor_index": 74,
+      "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -372,5 +372,5 @@\n \n struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> { bool Get_Context(const char *s, int &result) { iterator it = find(s); if (it == end()) return false; result = it->second; return true; } };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n void ControlKeysManager::Load_Key_Definitions()\n@@ -420,8 +420,8 @@\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n \t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n-\t\tif (it != contexts.end())\n-\t\t\tcontext = it->second;\n-\t\telse\n+\t\tif (!contexts.Get_Context(context_str, context))\n+\n+\n+\n \n \n"
+    }
+  ]
+}
