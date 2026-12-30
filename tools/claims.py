@@ -130,8 +130,9 @@ class Index:
                         addrs = [row['address']]
                     elif str(row.get('status') or '').startswith('client-evidenced'):
                         addrs = []         # the client's own form: no open work to claim
-                    else:                  # an inline helper has no address of its own: claimed through what it holds (#737)
-                        addrs = (row.get('marked') or {}).get('holds') or []
+                    else:                  # an inline helper has no address of its own: claimed through what it holds (#737),
+                                           # by its D302 mark, else by the callers the scan found (no mark, or none read: #837)
+                        addrs = (row.get('marked') or {}).get('holds') or row.get('held') or []
                     for a in addrs:
                         self.devices.setdefault(int(a, 16), set()).add(src)
         self.pad_held = set()
