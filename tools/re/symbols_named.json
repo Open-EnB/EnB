@@ -6036,8 +6036,8 @@
  },
  {
   "address": "0x404007",
-  "symbol": "j_?Encode@Packet_7536Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "symbol": "j_?Encode@GameEditorKVCancelPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27). Owner confirmed by nine retail thunk slots (#852).",
   "replaces": "j_?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ",
   "kind": "thunk"
  },
@@ -7793,8 +7793,8 @@
  },
  {
   "address": "0x85EB20",
-  "symbol": "?Encode@Packet_7536Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "symbol": "?Encode@GameEditorKVCancelPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27). Owner confirmed by nine retail thunk slots (#852).",
   "replaces": "?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ",
   "kind": "function"
  },
@@ -23227,8 +23227,8 @@
  },
  {
   "address": "0x85EC00",
-  "symbol": "?Get_Debug_String@Packet_7536Class@@UAEHPADH@Z",
-  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7536Class::Print",
+  "symbol": "?Get_Debug_String@GameEditorKVCancelPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7536Class::Print. Owner confirmed by nine retail thunk slots (#852).",
   "replaces": "?Print@Packet_7536Class@@UAEHPADH@Z"
  },
  {

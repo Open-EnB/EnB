@@ -259,7 +259,7 @@ Packet_1388Class	TaskHelloPacketClass	10	10	1	0.00027	t2s	A	0	10	15	2e-28	keep
 Packet_1389Class	SectorHelloPacketClass	10	10	1	0.00012	t2s	A	0	10	12	7.5e-29	keep
 Packet_138AClass	TaskStartPacketClass	10	9	1	0.0002	t2s	A	0	9	15	1.2e-24	keep
 Packet_138BClass	TaskStopPacketClass	10	9	1	0.00027	t2s	A	0	9	15	9.2e-25	keep
-Packet_138CClass	TaskRequestPacketClass	8	7	1	0.0002	t2fix	A	0	7	15	6.8e-20	keep
+Packet_138CClass	TaskRequestPacketClass	8	7	1	0.0002	t2fix	A	0	7	15	5.4e-20	keep
 Packet_138DClass	TaskPingPacketClass	10	10	1	0.00013	t2s	A	0	10	15	4.7e-29	keep
 Packet_138EClass	TaskPongPacketClass	8	8	1	0.00033	t2fix	A	0	8	8	4.5e-24	keep
 Packet_1391Class	PlayerStatusPacketClass	10	9	1	0.0002	t2s	A	0	9	15	6.1e-25	keep
@@ -269,7 +269,8 @@ Packet_7530Class	GameEditorLoginPacketClass	9	9	1	0.00013	t2fix	A	0	9	12	2.1e-26
 Packet_7531Class	GameEditorLogoutPacketClass	8	8	1	0.0002	t2fix	A	0	8	15	2.1e-23	keep
 Packet_7532Class	GameEditorPositionalUpdatePacketClass	7	7	1	0.00024	t1d	A	1	7	1	3.3e-22	keep
 Packet_7533Class	GameEditorAddPacketClass	9	9	1	0.0002	t2fix	A	0	9	15	1e-26	keep
-Packet_7534Class	GameEditorRemovePacketClass	9	9	1	0.00018	t2fix	A	0	9	15	2.5e-26	keep
+Packet_7534Class	GameEditorRemovePacketClass	9	9	1	0.00018	t2fix	A	0	9	15	6.1e-27	keep
+Packet_7536Class	GameEditorKVCancelPacketClass	9	9	1	0.00055	claim852	A	0	9	354	3.6e-24	keep
 Packet_7537Class	GameEditorKVUpdatePacketClass	9	9	1	0.00013	t2fix	A	0	9	15	2.6e-26	keep
 Packet_7538Class	GameEditorKVModifyPacketClass	9	9	1	0.00018	local1	A	0	9	76	6.5e-26	keep
 Packet_7539Class	GameEditorDeletePacketClass	9	9	1	0.00013	t2fix	A	0	9	15	1e-27	keep
@@ -282,7 +283,7 @@ Packet_753FClass	GameEditorCreateCancelPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	
 Packet_7540Class	GameEditorCreateFinalPacketClass	9	9	1	0.00013	t2fix	A	0	9	10	2.3e-26	keep
 Packet_7541Class	GameEditorRequestSpawnDefaultsPacketClass	9	8	1	0.0002	t2fix	A	0	8	12	1.5e-22	keep
 Packet_7542Class	GameEditorSpawnDefaultsPacketClass	9	9	1	0.00013	t2fix	A	0	9	12	6.1e-26	keep
-Packet_7543Class	GameEditorProtocolVersionPacketClass	9	9	1	0.0002	t2fix	A	0	9	15	1.5e-26	keep
+Packet_7543Class	GameEditorProtocolVersionPacketClass	9	9	1	0.0002	t2fix	A	0	9	15	7.7e-27	keep
 Packet_7544Class	GameEditorAssetMappingPacketClass	9	9	1	0.00027	t2fix	A	0	9	14	8.6e-26	keep
 Packet_7545Class	GameEditorClonePacketClass	9	9	1	0.00024	t2fix	A	0	9	14	1.3e-25	keep
 Packet_7546Class	GameEditorCloneResponsePacketClass	9	9	1	0.00024	t2fix	A	0	9	15	1.7e-25	keep
@@ -327,7 +328,7 @@ SkillInfoInterfaceClass	SkillInfoInterface	8	8	1		prop	A	0	8	1	2.6e-24	keep
 SkillPacket_88Class	SkillAbilityPacketClass	9	8	1	0.00013	t2fix	A	0	8	15	1.4e-22	keep
 SkillStringRqPacketClass	RequestInfoPacketClass	9	8	1	0.00012	n5c1	A	0	8	332	1.3e-20	keep
 SkillsInterfaceClass	SkillsInterface	6	6	1		prop	A	0	6	1	4.8e-20	keep
-SlotDataGadgetClass	SlotDataGadget	19	13	1	0.00012	t2fix	A	0	13	15	1.6e-33	keep
+SlotDataGadgetClass	SlotDataGadget	19	13	1	0.00012	t2fix	A	0	13	15	9.7e-34	keep
 SlotDataShortcutGadgetClass	SlotDataShortcutGadget	10	6	1	0.00018	local1	A	0	6	62	5.7e-15	keep
 SlotDragClass	DragSlotDataClass	5	5	1		prop	A	0	5	1	4.1e-15	keep
 SlotInfoInterfaceClass	SlotInfoInterface	4	4	1		prop	A	0	4	1	2.2e-12	keep
@@ -358,10 +359,10 @@ TextGadgetClass	FontSysEditGadget	5	5	1		prop	A	1	5	1	1.8e-15	keep
 TextTextureClass	TCPQueue	1	1	0		prop	C	0	1	406	0.3	weak
 TicketClass	CharacterTicketClass	5	5	1		prop	A	0	5	646	2.3e-13	keep
 TimerManager	TimerManagerClass	3	3	1		prop	A	0	3	1	7.4e-10	keep
-TradeInterfaceClass	TradeInterface	12	12	1		prop	A	0	12	1	5.9e-37	keep
+TradeInterfaceClass	TradeInterface	12	12	1		prop	A	0	12	1	4.2e-37	keep
 TrailGaugeGadgetClass	DelayGaugeGadget	4	4	1		prop	A	0	4	1	2.2e-13	keep
 TutorialLineStruct	TutorialActionClass	7	7	1	0.00012	n6c7	A	0	7	1	3.1e-26	keep
-UDPConnection	UDPConnectionClass	19	14	1	0.00012	r1	A	0	14	291000	9.6e-31	keep
+UDPConnection	UDPConnectionClass	19	14	1	0.00012	r1	A	0	14	291000	3.2e-31	keep
 UIAnalyzeClass	AnalyzeDismantleInterface	10	10	1	0.00012	n5c1	A	1	9	1	2.7e-26	keep
 UIAttrbSkillsClass	AttributeSkillsInterface	25	11	1	0.00013	t2fix	A	0	11	15	2e-26	keep
 UIBioClass	BioInterface	11	11	1	0.0002	t2fix	A	0	11	15	1.2e-32	keep

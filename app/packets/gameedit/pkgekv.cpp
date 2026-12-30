@@ -61,28 +61,28 @@ int Packet_7535Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confi
 }
 
 
-Packet_7536Class::Packet_7536Class(int game_id) : GameID(game_id)
+GameEditorKVCancelPacketClass::GameEditorKVCancelPacketClass(int game_id) : GameID(game_id)  // NAME 5 thunk confirmed [game_id 2]
 {
 }
 
-Packet_7536Class::Packet_7536Class(PacketClass *raw)
+GameEditorKVCancelPacketClass::GameEditorKVCancelPacketClass(PacketClass *raw)  // NAME 5 thunk confirmed [raw 2]
 {
 	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
-PacketClass *Packet_7536Class::Encode()
+PacketClass *GameEditorKVCancelPacketClass::Encode()  // NAME 5 thunk confirmed
 {
 	PacketClass *raw = new PacketClass(30006, Get_Data_Size());
 	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 
-int Packet_7536Class::Get_Data_Size()
+int GameEditorKVCancelPacketClass::Get_Data_Size()  // NAME 5 thunk confirmed
 {
 	return(sizeof(GameID));
 }
 
-int Packet_7536Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
+int GameEditorKVCancelPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorCancelKeyValues", GameID));
 }
