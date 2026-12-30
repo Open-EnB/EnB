@@ -290,7 +290,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new GameEditorLogoutPacketClass(raw);
 			break;
 		case 30005:
-			packet = new Packet_7535Class(raw);
+			packet = new GameEditorKVRequestPacketClass(raw);
 			break;
 		case 30006:
 			packet = new Packet_7536Class(raw);

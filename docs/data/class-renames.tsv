@@ -270,13 +270,14 @@ Packet_7531Class	GameEditorLogoutPacketClass	8	8	1	0.0002	t2fix	A	0	8	15	2.1e-23
 Packet_7532Class	GameEditorPositionalUpdatePacketClass	7	7	1	0.00024	t1d	A	1	7	1	3.3e-22	keep
 Packet_7533Class	GameEditorAddPacketClass	9	9	1	0.0002	t2fix	A	0	9	15	1e-26	keep
 Packet_7534Class	GameEditorRemovePacketClass	9	9	1	0.00018	t2fix	A	0	9	15	2.5e-26	keep
+Packet_7535Class	GameEditorKVRequestPacketClass	9	9	1	0.00024	claim851	A	0	9	1	1e-28	keep
 Packet_7537Class	GameEditorKVUpdatePacketClass	9	9	1	0.00013	t2fix	A	0	9	15	2.6e-26	keep
 Packet_7538Class	GameEditorKVModifyPacketClass	9	9	1	0.00018	local1	A	0	9	76	6.5e-26	keep
 Packet_7539Class	GameEditorDeletePacketClass	9	9	1	0.00013	t2fix	A	0	9	15	1e-27	keep
 Packet_753AClass	GameEditorMovePacketClass	9	9	1	0.00027	t2fix	A	0	9	12	9.6e-27	keep
 Packet_753BClass	GameEditorTemplateCategoriesPacketClass	9	9	1	0.00012	t2fix	A	0	8	15	4.1e-22	keep
 Packet_753CClass	GameEditorRequestTemplateListPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	4.1e-27	keep
-Packet_753DClass	GameEditorTemplateListPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	5.7e-26	keep
+Packet_753DClass	GameEditorTemplateListPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	4.1e-26	keep
 Packet_753EClass	GameEditorCreateEmptyPacketClass	9	9	1	0.00024	t2fix	A	0	9	15	3.1e-26	keep
 Packet_753FClass	GameEditorCreateCancelPacketClass	9	9	1	0.00013	t2fix	A	0	9	15	4.9e-26	keep
 Packet_7540Class	GameEditorCreateFinalPacketClass	9	9	1	0.00013	t2fix	A	0	9	10	2.3e-26	keep
@@ -353,7 +354,7 @@ TargetingClass	TargetSelectClass	10	6	1	0.00013	t2fix	A	0	6	15	9.1e-15	keep
 TaskClass	KernelTaskClass	20	14	1	0.00013	r3	A	0	14	35	4.4e-34	keep
 TextBaseGadgetClass	TextGadgetClass	13	8	1	0.00012	t2fix	A	0	8	15	4.5e-20	keep
 TextCursorClass	FontSysCursor	9	6	1	0.00018	local1	A	0	6	74	1.3e-16	keep
-TextEditorGadgetClass	TextEditorGadget	26	15	1	0.00012	t1c	A	0	14	4	4.5e-35	keep
+TextEditorGadgetClass	TextEditorGadget	26	15	1	0.00012	t1c	A	0	14	4	3.4e-35	keep
 TextGadgetClass	FontSysEditGadget	5	5	1		prop	A	1	5	1	1.8e-15	keep
 TextTextureClass	TCPQueue	1	1	0		prop	C	0	1	406	0.3	weak
 TicketClass	CharacterTicketClass	5	5	1		prop	A	0	5	646	2.3e-13	keep
@@ -461,7 +462,7 @@ Unknown65A020Class	WebInterface	10	10	1		prop	A	0	10	292	5.5e-28	keep
 Unknown65B810ViewClass	UIClientViewClass	7	4	1	0.00018	n5c4	A	0	4	462	1.4e-08	keep
 Unknown664500Class	AttributeSkillsGadget	17	5	1	0.00013	r3	A	0	5	30	3.9e-11	keep
 Unknown67D430Class	ChatHistoryManager	7	4	1	0.00037	t1222	A	0	4	297	1.5e-09	keep
-Unknown67D430EntryStruct	ChatHistoryClass	3	3	1	0.00037	t1222	A	0	3	858	4.2e-07	keep
+Unknown67D430EntryStruct	ChatHistoryClass	3	3	1	0.00037	t1222	A	0	3	858	3.4e-07	keep
 Unknown68D870Class	InvItemRenderClass	8	7	1	0.00013	r3	A	0	7	20	2.7e-19	keep
 Unknown68DC20Class	InvEquipRenderClass	8	7	1	0.00012	n5c3	A	0	7	410	2.6e-19	keep
 Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	4.1e-57	keep

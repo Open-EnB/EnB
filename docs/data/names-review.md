@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5308 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5321 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5858 | 25 |
-| 2 | one namer's description of what it is or does | 16400 | 2879 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15789 | 3998 |
+| 2 | one namer's description of what it is or does | 16408 | 2879 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15788 | 3997 |
 
 ## For review (score 3 and below)
 
@@ -13300,7 +13300,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `major` | `app/main/version.h:10` | its members |
 | 1 | `minor` | `app/main/version.h:10` | its members |
 | 1 | `Unknown_28` | `app/packets/clientstub.cpp:106` | untagged neutral name |
-| 1 | `Packet_7535Class` | `app/packets/gameedit/pkgekv.h:22` | neutral (D10): opcode 0x7535 (Print 'GameEditorRequestKeyValues') |
 | 1 | `Packet_7536Class` | `app/packets/gameedit/pkgekv.h:41` | neutral (D10): opcode 0x7536 |
 | 1 | `guild_rank_name.h` | `app/packets/guild_rank_name.h:5` | PROVISIONAL (D137), after its struct |
 | 1 | `packet_data.h` | `app/packets/packet_data.h:12` | neutral, what it declares (D10) |
@@ -26273,12 +26272,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/gameedit/pkgeclon.h:48` | builder: parameter of Get_Debug_String |
 | 2 | `CloneSuccess` | `app/packets/gameedit/pkgeclon.h:50` | gen: the client's Print text 'CloneSuccess=' |
 | 2 | `Size` | `app/packets/gameedit/pkgeclon.h:53` | gen: the client's Print text 'Size=' |
-| 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:58` | builder: parameter of Packet_7535Class::Get_Debug_String |
+| 2 | `game_id` | `app/packets/gameedit/pkgekv.cpp:7` | builder: parameter of GameEditorKVRequestPacketClass::GameEditorKVRequestPacketClass |
+| 2 | `subscribe` | `app/packets/gameedit/pkgekv.cpp:7` | builder: parameter of GameEditorKVRequestPacketClass::GameEditorKVRequestPacketClass |
+| 2 | `s` | `app/packets/gameedit/pkgekv.cpp:7` | builder: parameter of GameEditorKVRequestPacketClass::GameEditorKVRequestPacketClass |
+| 2 | `raw` | `app/packets/gameedit/pkgekv.cpp:17` | builder: parameter of GameEditorKVRequestPacketClass::GameEditorKVRequestPacketClass |
+| 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:58` | builder: parameter of GameEditorKVRequestPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:85` | builder: parameter of Packet_7536Class::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:148` | builder: parameter of GameEditorKVUpdatePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgekv.cpp:207` | builder: parameter of GameEditorKVModifyPacketClass::Get_Debug_String |
 | 2 | `pkgekv.h` | `app/packets/gameedit/pkgekv.h:16` | d24: the header of the client's gameedit\pkgekv.cpp |
-| 2 | `Encode` | `app/packets/gameedit/pkgekv.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `game_id` | `app/packets/gameedit/pkgekv.h:25` | builder: parameter of GameEditorKVRequestPacketClass |
+| 2 | `subscribe` | `app/packets/gameedit/pkgekv.h:25` | builder: parameter of GameEditorKVRequestPacketClass |
+| 2 | `s` | `app/packets/gameedit/pkgekv.h:25` | builder: parameter of GameEditorKVRequestPacketClass |
+| 2 | `raw` | `app/packets/gameedit/pkgekv.h:26` | builder: parameter of GameEditorKVRequestPacketClass |
+| 2 | `client` | `app/packets/gameedit/pkgekv.h:29` | builder: parameter of Process_Packet |
 | 2 | `buffer` | `app/packets/gameedit/pkgekv.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/gameedit/pkgekv.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/gameedit/pkgekv.h:33` | gen: the client's Print text 'GameID=' |
@@ -38081,7 +38088,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2957 |
+| thunk confirmed | 2970 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
