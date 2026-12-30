@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5301 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5308 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5860 | 25 |
-| 2 | one namer's description of what it is or does | 16396 | 2879 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15792 | 3998 |
+| 3 | two models agree, and the name follows the conventions | 5858 | 25 |
+| 2 | one namer's description of what it is or does | 16400 | 2879 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15789 | 3998 |
 
 ## For review (score 3 and below)
 
@@ -3043,11 +3043,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown60` | `app/client/gd_text_editor.h:60` | untagged neutral name |
 | 1 | `Unknown_A8` | `app/client/gd_text_editor.h:74` | untagged neutral name |
 | 1 | `Unknown_B4` | `app/client/gd_text_editor.h:78` | untagged neutral name |
-| 1 | `Unknown5C_03` | `app/client/gd_uiback.cpp:53` | untagged neutral name |
-| 1 | `position` | `app/client/gd_uiback.cpp:58` | neutral: parameter of RenderObjTargetClass |
-| 1 | `Object` | `app/client/gd_uiback.cpp:58` | neutral: parameter of RenderObjTargetClass |
-| 1 | `Unknown_AFB794Class` | `app/client/gd_uiback.cpp:58` | untagged neutral name |
-| 1 | `Unknown_6744E0` | `app/client/gd_uiback.cpp:63` | neutral: what the target is for is not shown (D10); external, not inlined: the constructor calls it through the thunk 0x418886 |
+| 1 | `Unknown5C_03` | `app/client/gd_uiback.cpp:42` | untagged neutral name |
+| 1 | `Unknown_AFB794Class` | `app/client/gd_uiback.cpp:48` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/gd_uiback.cpp:74` | untagged neutral name |
 | 1 | `Unknown68` | `app/client/gd_uiback.cpp:75` | untagged neutral name |
 | 1 | `Unknown74` | `app/client/gd_uiback.cpp:76` | untagged neutral name |
@@ -19129,10 +19126,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Split` | `app/client/gd_text_editor.h:66` | what it holds |
 | 2 | `LineCount` | `app/client/gd_text_editor.h:69` | what it holds |
 | 2 | `Client` | `app/client/gd_text_editor.h:79` | its type |
-| 2 | `UIBackGadget::UIBackGadget` | `app/client/gd_uiback.cpp:53` | builder |
-| 2 | `UIBackGadget::UIBackGadget` | `app/client/gd_uiback.cpp:55` | builder |
-| 2 | `render_object` | `app/client/gd_uiback.cpp:58` | builder: parameter of RenderObjTargetClass |
-| 2 | `render_object` | `app/client/gd_uiback.cpp:63` | builder: parameter of Unknown_6744E0 |
+| 2 | `UIBackGadget::UIBackGadget` | `app/client/gd_uiback.cpp:42` | builder |
+| 2 | `UIBackGadget::UIBackGadget` | `app/client/gd_uiback.cpp:44` | builder |
+| 2 | `render_object` | `app/client/gd_uiback.cpp:51` | builder: parameter of MovableRenderObjectInterface |
+| 2 | `position` | `app/client/gd_uiback.cpp:54` | builder: parameter of Set_Position |
+| 2 | `Get_Render_Object` | `app/client/gd_uiback.cpp:56` | builder: follows the base declaration, was Peek_Object |
+| 2 | `render_object` | `app/client/gd_uiback.cpp:57` | builder: parameter of Create |
+| 2 | `Object` | `app/client/gd_uiback.cpp:59` | builder: the model moved by Set_Position |
+| 2 | `render_object` | `app/client/gd_uiback.cpp:63` | builder: parameter of MovableRenderObjectInterface::Create |
 | 2 | `MovableUIBackGadget::Action` | `app/client/gd_uiback.cpp:111` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/gd_uiback.cpp:111` | builder: parameter of MovableUIBackGadget::Action |
 | 2 | `mask` | `app/client/gd_uiback.cpp:111` | builder: parameter of MovableUIBackGadget::Action |
@@ -33366,8 +33367,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SliderHeld` | `app/client/gd_text_editor.h:75` | agree qwen+sonnet; was Unknown_A9 |
 | 3 | `LineHeight` | `app/client/gd_text_editor.h:76` | agree qwen+sonnet: what it holds |
 | 3 | `FirstLineWidth` | `app/client/gd_text_editor.h:77` | agree qwen+sonnet; was Unknown_B0 |
-| 3 | `RenderObjTargetClass` | `app/client/gd_uiback.cpp:58` | agree qwen+sonnet; was Unknown_AFB77CClass: neutral (D10): the target over a model (table 0xAFB77C) / 0x6744E0's FAIL_IF / neutral |
-| 3 | `Set_Position` | `app/client/gd_uiback.cpp:60` | agree qwen+sonnet; was Peek_Object |
 | 3 | `ThrustButtonClass` | `app/client/gd_uiback.h:23` | agree qwen+sonnet; was Unknown_673EE0Class: neutral (D10) |
 | 3 | `seconds` | `app/client/gd_uiback.h:29` | agree qwen+sonnet: what it is compared with |
 | 3 | `on` | `app/client/gd_uiback.h:30` | agree qwen+sonnet: neutral |
@@ -38082,7 +38081,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2950 |
+| thunk confirmed | 2957 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |

@@ -15379,38 +15379,38 @@
  },
  {
   "address": "0x6744E0",
-  "symbol": "?Unknown_6744E0@@YA?AV?$RefCountPtr@VRenderObjTargetClass@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_6744E0",
+  "symbol": "?Create@MovableRenderObjectInterface@@SA?AV?$RefCountPtr@VMovableRenderObjectInterface@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). Static Create fits 0x418886, formerly Unknown_6744E0.",
   "replaces": "?Unknown_6744E0@@YA?AV?$RefCountPtr@VUnknown_AFB77CClass@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z"
  },
  {
   "address": "0x6745F0",
-  "symbol": "?Set_Position@RenderObjTargetClass@@UAEXABVVector3@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::Set_Position",
+  "symbol": "?Set_Position@MovableRenderObjectInterface@@UAEXABVVector3@@@Z",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). Set_Position fits 0x40A0C9.",
   "replaces": "?Set_Position@Unknown_AFB77CClass@@UAEXABVVector3@@@Z"
  },
  {
   "address": "0x674610",
-  "symbol": "?Get_Position@RenderObjTargetClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::Get_Position",
+  "symbol": "?Get_Position@MovableRenderObjectInterface@@UAE?AVVector3@@XZ",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The client getter is const at 0x408E9F. The source follows the shared base declaration.",
   "replaces": "?Get_Position@Unknown_AFB77CClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x674640",
-  "symbol": "?Get_Render_Object@RenderObjTargetClass@@UAEPAVRenderObjClass@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::Peek_Object",
+  "symbol": "?Get_Render_Object@MovableRenderObjectInterface@@UAEPAVRenderObjClass@@XZ",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The client has Peek_Render_Object() const at 0x407824. The source follows the shared base declaration.",
   "replaces": "?Peek_Object@Unknown_AFB77CClass@@UAEPAVRenderObjClass@@XZ"
  },
  {
   "address": "0x674660",
-  "symbol": "??_GRenderObjTargetClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::scalar deleting dtor",
+  "symbol": "??_GMovableRenderObjectInterface@@UAEPAXI@Z",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The deleting destructor names at 0x408445 and 0x411E82 share this body.",
   "replaces": "??_GUnknown_AFB77CClass@@UAEPAXI@Z"
  },
  {
   "address": "0x674F30",
-  "symbol": "??1?$RefCountPtr@VRenderObjTargetClass@@@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$RefCountPtr@VUnknown_AFB77CClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VMovableRenderObjectInterface@@@@QAE@XZ",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The RefCountPtr destructor fits 0x407EAF.",
   "replaces": "??1?$RefCountPtr@VUnknown_AFB77CClass@@@@QAE@XZ"
  },
  {
@@ -15656,8 +15656,8 @@
  },
  {
   "address": "0xAFB77C",
-  "symbol": "??_7RenderObjTargetClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown_AFB77CClass@@6B@",
+  "symbol": "??_7MovableRenderObjectInterface@@6B@",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The destructor at 0x674690 stores this vtable.",
   "replaces": "??_7Unknown_AFB77CClass@@6B@",
   "kind": "vtable"
  },
