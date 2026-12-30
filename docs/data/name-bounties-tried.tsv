@@ -44,3 +44,4 @@ FrameInterfaceClass	FrameTimerInt	FOUND 7/9	coordinator	2026-12-22
 Unknown815320Struct	1-3 words of 50 (Skill, Ability, Name, Info, ..), alone and nested in 16 owners	miss (2.6M)	coordinator	2026-12-22
 SkillAbilityNamesDatabase	SkillAbilityDatabase	FOUND 6/10	vessellaj #838	2026-12-27
 RenderObjTargetClass	MovableRenderObjectInterface	FOUND 9/9	vessellaj #842	2026-12-29
+Packet_7535Class	GameEditorKVRequestPacketClass	FOUND 9/9	vessellaj #851	2026-12-30
