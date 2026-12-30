@@ -91,5 +91,183 @@
       "map_ctor_index": 74,
       "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -372,5 +372,5 @@\n \n struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> { bool Get_Context(const char *s, int &result) { iterator it = find(s); if (it == end()) return false; result = it->second; return true; } };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n void ControlKeysManager::Load_Key_Definitions()\n@@ -420,8 +420,8 @@\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n \t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n-\t\tif (it != contexts.end())\n-\t\t\tcontext = it->second;\n-\t\telse\n+\t\tif (!contexts.Get_Context(context_str, context))\n+\n+\n+\n \n \n"
     }
-  ]
+  ],
+  "unwind_comparison": {
+    "description": "Apply each of these two-file diagnostic patches separately to the same base. Use tools/re/unwind.py obj on the object and the loader (named _Load_Defaults in the typed cases). Compare with tools/re/unwind.py client 0x71B1F0. The client has 18 states. The first cleanup acts on [ebp-0x3AC] and the next on [ebp-0x3BC]. The first two cases use identical loader source and vary the KeyDefinitionClass parameter and field in the header. The six-insert constructor has 18 states but starts with two actions on [ebp-0x3AC]. The throw-loader control has no frame handler. None of these edits is proposed for production.",
+    "cases": [
+      {
+        "tag": "entries-implicit-const",
+        "sha256_by_file": {
+          "app/client/control_keys_manager.cpp": "6217298ad7d57bd999a3f6ca4b4e49478e1c562da279c643c2f6548bfe6e5828",
+          "app/client/control_keys_manager.h": "4721892274d24d8cfd32bcc3d4a4e5b718c771e5f1a37a25ed2b276b6ec07442"
+        },
+        "matched": 158,
+        "lost": [
+          "0x71b1f0",
+          "0x71cd60",
+          "0x71f110",
+          "0x71f180",
+          "0x7207e0"
+        ],
+        "gained": [],
+        "loader_size": 2240,
+        "unwind_states": 17,
+        "first_two_parents": [
+          -1,
+          0
+        ],
+        "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -158,5 +158,5 @@\n \t\tG_ASSERT(_DefaultPSW.empty());\n \t\tG_ASSERT(_DefaultSIM.empty());\n-\t\tLoad_Key_Definitions();\n+\t\t_Load_Defaults();\n \t} else {\n \t\tG_ASSERT(!_DefaultSIM.empty());\n@@ -371,18 +371,18 @@\n }\n \n-struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+\n+struct ContextMapStruct { struct StringCompare { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } }; typedef std::hash_map<const char *, ControlKeysManager::ContextEnum, std::hash<const char *>, StringCompare> Table; Table Values;  };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n-void ControlKeysManager::Load_Key_Definitions()\n+void ControlKeysManager::_Load_Defaults()\n {\n \tFAIL_IF(_NumKeyDefs) return;\n \n \tContextMapStruct contexts;\n-\tcontexts[\"Targeting\"] = 0;\n-\tcontexts[\"Navigation\"] = 1;\n-\tcontexts[\"Camera\"] = 2;\n-\tcontexts[\"Activation\"] = 3;\n-\tcontexts[\"Chat\"] = 4;\n-\tcontexts[\"General\"] = 5;\n+\tcontexts.Values[\"Targeting\"] = Targeting;\n+\tcontexts.Values[\"Navigation\"] = Navigation;\n+\tcontexts.Values[\"Camera\"] = Camera;\n+\tcontexts.Values[\"Activation\"] = Activation;\n+\tcontexts.Values[\"Chat\"] = Chat;\n+\tcontexts.Values[\"General\"] = General;\n \n \tINIClass ini(\"control_keys.ini\");\n@@ -419,7 +419,7 @@\n \t\tchar context_str[256];\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n-\t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n-\t\tif (it != contexts.end())\n+\t\tContextEnum context = General; const ContextMapStruct::Table &index = contexts.Values;\n+\t\tContextMapStruct::Table::const_iterator it = index.find(context_str);\n+\t\tif (it != index.end())\n \t\t\tcontext = it->second;\n \t\telse\n--- a/app/client/control_keys_manager.h\n+++ b/app/client/control_keys_manager.h\n@@ -92,5 +92,5 @@\n public:\n \tclass KeyMappingClass;\n-\n+\tenum ContextEnum { Targeting, Navigation, Camera, Activation, Chat, General };\n \tclass KeyDefinitionClass  // NAME 5 thunk confirmed; was ControlKeyDefStruct: 0x71DFF0, 0x71E100 and _KeyDefinitions specializations\n \t{\n@@ -127,5 +127,5 @@\n \tprivate: void Build_User_Keys_Map(); public:\t\t\t\t\t\t\t\t\t\t\t// 0x71AEF0: UserKeysMap from UserKeys\t// NAME 5 thunk probable; was Build_Keys_Map\n \tprivate: void Initialize(SpaceClientClass *sclient); public:\t\t\t\t\t// 0x719D50's, 0x71A3F0  // NAME 5 thunk probable [sclient 2] ; was Init\n-\tstatic void Load_Key_Definitions();\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n+\tprivate: static void _Load_Defaults(); public:\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n \tstatic void Load_Keys(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71BD90: keymap.ini's section (the player's id), else _DefaultUSR  // NAME 2 builder [keys 2, section 2]: describes what it does\n \tstatic void Save_Keys_To_Ini(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71C170: keymap.ini's section, and [Default] User  // NAME 3 agree qwen+sonnet [keys 2, section 2]; was Save_Keys: describes what it does\n"
+      },
+      {
+        "tag": "lookupcost-typed-concrete-const",
+        "sha256_by_file": {
+          "app/client/control_keys_manager.cpp": "6217298ad7d57bd999a3f6ca4b4e49478e1c562da279c643c2f6548bfe6e5828",
+          "app/client/control_keys_manager.h": "642b1669c6137cad119f39e2ab856410470dbc6221d4b7a89ab242a0925294cc"
+        },
+        "matched": 163,
+        "lost": [],
+        "gained": [],
+        "loader_size": 2176,
+        "unwind_states": 18,
+        "first_two_parents": [
+          -1,
+          0
+        ],
+        "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -158,5 +158,5 @@\n \t\tG_ASSERT(_DefaultPSW.empty());\n \t\tG_ASSERT(_DefaultSIM.empty());\n-\t\tLoad_Key_Definitions();\n+\t\t_Load_Defaults();\n \t} else {\n \t\tG_ASSERT(!_DefaultSIM.empty());\n@@ -371,18 +371,18 @@\n }\n \n-struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+\n+struct ContextMapStruct { struct StringCompare { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } }; typedef std::hash_map<const char *, ControlKeysManager::ContextEnum, std::hash<const char *>, StringCompare> Table; Table Values;  };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n-void ControlKeysManager::Load_Key_Definitions()\n+void ControlKeysManager::_Load_Defaults()\n {\n \tFAIL_IF(_NumKeyDefs) return;\n \n \tContextMapStruct contexts;\n-\tcontexts[\"Targeting\"] = 0;\n-\tcontexts[\"Navigation\"] = 1;\n-\tcontexts[\"Camera\"] = 2;\n-\tcontexts[\"Activation\"] = 3;\n-\tcontexts[\"Chat\"] = 4;\n-\tcontexts[\"General\"] = 5;\n+\tcontexts.Values[\"Targeting\"] = Targeting;\n+\tcontexts.Values[\"Navigation\"] = Navigation;\n+\tcontexts.Values[\"Camera\"] = Camera;\n+\tcontexts.Values[\"Activation\"] = Activation;\n+\tcontexts.Values[\"Chat\"] = Chat;\n+\tcontexts.Values[\"General\"] = General;\n \n \tINIClass ini(\"control_keys.ini\");\n@@ -419,7 +419,7 @@\n \t\tchar context_str[256];\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n-\t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n-\t\tif (it != contexts.end())\n+\t\tContextEnum context = General; const ContextMapStruct::Table &index = contexts.Values;\n+\t\tContextMapStruct::Table::const_iterator it = index.find(context_str);\n+\t\tif (it != index.end())\n \t\t\tcontext = it->second;\n \t\telse\n--- a/app/client/control_keys_manager.h\n+++ b/app/client/control_keys_manager.h\n@@ -92,5 +92,5 @@\n public:\n \tclass KeyMappingClass;\n-\n+\tenum ContextEnum { Targeting, Navigation, Camera, Activation, Chat, General };\n \tclass KeyDefinitionClass  // NAME 5 thunk confirmed; was ControlKeyDefStruct: 0x71DFF0, 0x71E100 and _KeyDefinitions specializations\n \t{\n@@ -100,5 +100,5 @@\n \t\tstd::string HardCodedKey;  // +0x20  // NAME 2 builder; was Unknown20: the KEY value that prevents remapping\n \n-\t\tKeyDefinitionClass(const std::string &name, const std::string &text, const std::string &key, int context, int index) :  // NAME 5 thunk confirmed [name 2, text 2, key 2, context 2, index 2]: class name, constructor inlined\n+\t\tKeyDefinitionClass(const std::string &name, const std::string &text, const std::string &key, ContextEnum context, int index) :  // NAME 5 thunk confirmed [name 2, text 2, key 2, context 2, index 2]: class name, constructor inlined\n \t\t\tName(name),\n \t\t\tText(text),\n@@ -109,5 +109,5 @@\n \t\tint Get_Index() const { return Index; }  // NAME 5 assert: def->Get_Index()\n \n-\t\tint Context;\t\t\t\t\t\t\t\t// +0x30  // NAME 5 assert; was Unknown30: control_keys_manager.cpp l.428\n+\t\tContextEnum Context;\t\t\t\t\t\t\t\t// +0x30  // NAME 5 assert; was Unknown30: control_keys_manager.cpp l.428\n \t\tint Index;  // +0x34  // NAME 2 builder: def->Get_Index() selects the mapping in each set\n \t};\n@@ -127,5 +127,5 @@\n \tprivate: void Build_User_Keys_Map(); public:\t\t\t\t\t\t\t\t\t\t\t// 0x71AEF0: UserKeysMap from UserKeys\t// NAME 5 thunk probable; was Build_Keys_Map\n \tprivate: void Initialize(SpaceClientClass *sclient); public:\t\t\t\t\t// 0x719D50's, 0x71A3F0  // NAME 5 thunk probable [sclient 2] ; was Init\n-\tstatic void Load_Key_Definitions();\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n+\tprivate: static void _Load_Defaults(); public:\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n \tstatic void Load_Keys(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71BD90: keymap.ini's section (the player's id), else _DefaultUSR  // NAME 2 builder [keys 2, section 2]: describes what it does\n \tstatic void Save_Keys_To_Ini(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71C170: keymap.ini's section, and [Default] User  // NAME 3 agree qwen+sonnet [keys 2, section 2]; was Save_Keys: describes what it does\n"
+      },
+      {
+        "tag": "entries-all-mutable",
+        "sha256_by_file": {
+          "app/client/control_keys_manager.cpp": "45c4d486e1a559d0b0fb3584740787de193d40d9685310718c9c8a6aaccaac1d",
+          "app/client/control_keys_manager.h": "4721892274d24d8cfd32bcc3d4a4e5b718c771e5f1a37a25ed2b276b6ec07442"
+        },
+        "matched": 155,
+        "lost": [
+          "0x71b1f0",
+          "0x71bcc0",
+          "0x71cd60",
+          "0x71ed90",
+          "0x71f110",
+          "0x71f180",
+          "0x7206b0",
+          "0x7207e0"
+        ],
+        "gained": [],
+        "loader_size": 2240,
+        "unwind_states": 18,
+        "first_two_parents": [
+          -1,
+          -1
+        ],
+        "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -158,5 +158,5 @@\n \t\tG_ASSERT(_DefaultPSW.empty());\n \t\tG_ASSERT(_DefaultSIM.empty());\n-\t\tLoad_Key_Definitions();\n+\t\t_Load_Defaults();\n \t} else {\n \t\tG_ASSERT(!_DefaultSIM.empty());\n@@ -371,18 +371,18 @@\n }\n \n-struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+\n+struct ContextMapStruct { struct StringCompare { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } }; typedef std::hash_map<const char *, ControlKeysManager::ContextEnum, std::hash<const char *>, StringCompare> Table; Table Values; ContextMapStruct() { Values[\"Targeting\"] = ControlKeysManager::Targeting; Values[\"Navigation\"] = ControlKeysManager::Navigation; Values[\"Camera\"] = ControlKeysManager::Camera; Values[\"Activation\"] = ControlKeysManager::Activation; Values[\"Chat\"] = ControlKeysManager::Chat; Values[\"General\"] = ControlKeysManager::General; } };\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n-void ControlKeysManager::Load_Key_Definitions()\n+void ControlKeysManager::_Load_Defaults()\n {\n \tFAIL_IF(_NumKeyDefs) return;\n \n \tContextMapStruct contexts;\n-\tcontexts[\"Targeting\"] = 0;\n-\tcontexts[\"Navigation\"] = 1;\n-\tcontexts[\"Camera\"] = 2;\n-\tcontexts[\"Activation\"] = 3;\n-\tcontexts[\"Chat\"] = 4;\n-\tcontexts[\"General\"] = 5;\n+\n+\n+\n+\n+\n+\n \n \tINIClass ini(\"control_keys.ini\");\n@@ -419,7 +419,7 @@\n \t\tchar context_str[256];\n \t\tini.Get_String(section_name, \"Context\", \"\", context_str, sizeof(context_str));\n-\t\tint context = 5;\n-\t\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct>::iterator it = contexts.find(context_str);\n-\t\tif (it != contexts.end())\n+\t\tContextEnum context = General; ContextMapStruct::Table &index = contexts.Values;\n+\t\tContextMapStruct::Table::iterator it = index.find(context_str);\n+\t\tif (it != index.end())\n \t\t\tcontext = it->second;\n \t\telse\n--- a/app/client/control_keys_manager.h\n+++ b/app/client/control_keys_manager.h\n@@ -92,5 +92,5 @@\n public:\n \tclass KeyMappingClass;\n-\n+\tenum ContextEnum { Targeting, Navigation, Camera, Activation, Chat, General };\n \tclass KeyDefinitionClass  // NAME 5 thunk confirmed; was ControlKeyDefStruct: 0x71DFF0, 0x71E100 and _KeyDefinitions specializations\n \t{\n@@ -127,5 +127,5 @@\n \tprivate: void Build_User_Keys_Map(); public:\t\t\t\t\t\t\t\t\t\t\t// 0x71AEF0: UserKeysMap from UserKeys\t// NAME 5 thunk probable; was Build_Keys_Map\n \tprivate: void Initialize(SpaceClientClass *sclient); public:\t\t\t\t\t// 0x719D50's, 0x71A3F0  // NAME 5 thunk probable [sclient 2] ; was Init\n-\tstatic void Load_Key_Definitions();\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n+\tprivate: static void _Load_Defaults(); public:\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n \tstatic void Load_Keys(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71BD90: keymap.ini's section (the player's id), else _DefaultUSR  // NAME 2 builder [keys 2, section 2]: describes what it does\n \tstatic void Save_Keys_To_Ini(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71C170: keymap.ini's section, and [Default] User  // NAME 3 agree qwen+sonnet [keys 2, section 2]; was Save_Keys: describes what it does\n"
+      },
+      {
+        "tag": "throw-loader",
+        "sha256_by_file": {
+          "app/client/control_keys_manager.cpp": "49a17f7140ef60352b62b0eb1d83b547e68100e31160855799131d7aa0be89b5",
+          "app/client/control_keys_manager.h": "54a3025be0d98b7c045fb1c2c9327a8fde6e91f00d9c4830ee87700544ca986b"
+        },
+        "matched": 156,
+        "lost": [
+          "0x71b1f0",
+          "0x71cd60",
+          "0x71dce0",
+          "0x71f110",
+          "0x71f180",
+          "0x71f280",
+          "0x7207e0"
+        ],
+        "gained": [],
+        "loader_size": 2080,
+        "unwind_states": 0,
+        "first_two_parents": [],
+        "patch": "--- a/app/client/control_keys_manager.cpp\n+++ b/app/client/control_keys_manager.cpp\n@@ -372,11 +372,11 @@\n \n struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)\n-struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 0x71F180 0x7207E0 0x71CD60 (DV3 2026-12-09: a typedef or the hash_map declared directly: residue 136, those 8 lost)\n+\n // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read\n-void ControlKeysManager::Load_Key_Definitions()\n+void ControlKeysManager::Load_Key_Definitions() throw()\n {\n \tFAIL_IF(_NumKeyDefs) return;\n \n-\tContextMapStruct contexts;\n+\tstd::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> contexts;\n \tcontexts[\"Targeting\"] = 0;\n \tcontexts[\"Navigation\"] = 1;\n--- a/app/client/control_keys_manager.h\n+++ b/app/client/control_keys_manager.h\n@@ -127,5 +127,5 @@\n \tprivate: void Build_User_Keys_Map(); public:\t\t\t\t\t\t\t\t\t\t\t// 0x71AEF0: UserKeysMap from UserKeys\t// NAME 5 thunk probable; was Build_Keys_Map\n \tprivate: void Initialize(SpaceClientClass *sclient); public:\t\t\t\t\t// 0x719D50's, 0x71A3F0  // NAME 5 thunk probable [sclient 2] ; was Init\n-\tstatic void Load_Key_Definitions();\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n+\tstatic void Load_Key_Definitions() throw();\t\t\t\t\t\t\t\t\t// 0x71B1F0: control_keys.ini's sections  // NAME 3 agree qwen+sonnet; was Load_Definitions: describes what it does\n \tstatic void Load_Keys(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71BD90: keymap.ini's section (the player's id), else _DefaultUSR  // NAME 2 builder [keys 2, section 2]: describes what it does\n \tstatic void Save_Keys_To_Ini(std::vector<KeyMappingClass> *keys, const char *section);\t// 0x71C170: keymap.ini's section, and [Default] User  // NAME 3 agree qwen+sonnet [keys 2, section 2]; was Save_Keys: describes what it does\n"
+      }
+    ]
+  },
+  "pch_comparison": {
+    "description": "Compile base, bare, generic-implicit and generic-explicit from the first group separately. For each source start with a fresh PCH and build the same source twice with /YX. Repeat with a fresh PCH and /Yc\"control_keys_manager.h\" then /Yu\"control_keys_manager.h\". The triples are zero-based positions for 0x71DAD0, 0x71DCE0 and 0x71DEC0 respectively. Null means the map constructor was absent.",
+    "positions": {
+      "bare/auto/consumer": [
+        66,
+        null,
+        69
+      ],
+      "bare/auto/creator": [
+        66,
+        null,
+        69
+      ],
+      "bare/explicit/consumer": [
+        72,
+        null,
+        74
+      ],
+      "bare/explicit/creator": [
+        72,
+        null,
+        74
+      ],
+      "base/auto/consumer": [
+        67,
+        69,
+        70
+      ],
+      "base/auto/creator": [
+        67,
+        68,
+        70
+      ],
+      "base/explicit/consumer": [
+        73,
+        74,
+        75
+      ],
+      "base/explicit/creator": [
+        73,
+        74,
+        75
+      ],
+      "generic-explicit/auto/consumer": [
+        67,
+        97,
+        69
+      ],
+      "generic-explicit/auto/creator": [
+        67,
+        97,
+        69
+      ],
+      "generic-explicit/explicit/consumer": [
+        73,
+        98,
+        74
+      ],
+      "generic-explicit/explicit/creator": [
+        73,
+        98,
+        74
+      ],
+      "generic-implicit/auto/consumer": [
+        67,
+        69,
+        70
+      ],
+      "generic-implicit/auto/creator": [
+        67,
+        68,
+        70
+      ],
+      "generic-implicit/explicit/consumer": [
+        73,
+        74,
+        75
+      ],
+      "generic-implicit/explicit/creator": [
+        73,
+        74,
+        75
+      ]
+    }
+  }
 }
