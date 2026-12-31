@@ -115,7 +115,7 @@ bool GameEditorClonePacketClass::Process_Packet(void *)	// 0x8680D0
 bool GameEditorKVRequestPacketClass::Process_Packet(void *)	// 0x868100  // NAME 5 thunk confirmed
 {	G_ASSERT(0); return(true); }
 
-bool Packet_7536Class::Process_Packet(void *)	// 0x868130
+bool GameEditorKVCancelPacketClass::Process_Packet(void *)	// 0x868130  // NAME 5 thunk confirmed
 {	G_ASSERT(0); return(true); }
 
 bool GameEditorKVModifyPacketClass::Process_Packet(void *)	// 0x868160

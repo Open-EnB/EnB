@@ -293,7 +293,7 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 			packet = new GameEditorKVRequestPacketClass(raw);
 			break;
 		case 30006:
-			packet = new Packet_7536Class(raw);
+			packet = new GameEditorKVCancelPacketClass(raw);
 			break;
 		case 30008:
 			packet = new GameEditorKVModifyPacketClass(raw);
