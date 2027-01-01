@@ -30308,7 +30308,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/shared/money.cpp:238` | describes what it does |
 | 2 | `money.h` | `app/shared/money.h:17` | d24: header name assumed from the client's money.cpp |
 | 2 | `value` | `app/shared/money.h:30` | builder: parameter of MoneyType |
-| 2 | `Amount_As_Text` | `app/shared/money.h:34` | what it does (the length of the placeholder it replaces: the symbol pads) |
+| 2 | `Amount_As_Text` | `app/shared/money.h:34` | what it does |
 | 2 | `Set` | `app/shared/money.h:35` | builder: copies another MoneyType's amount |
 | 2 | `price_per_unit` | `app/shared/money.h:38` | builder: parameter of Units_Affordable |
 | 2 | `Div` | `app/shared/money.h:39` | builder: describes what it does |

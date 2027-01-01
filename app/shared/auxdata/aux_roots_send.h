@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	sclient.cpp's own aux constructors: the Hull root's (SpaceClientClass::Init 0x7518A0 builds it inline; out of
-**	its class: sclient.obj's COMDAT order, 0x751BE0), the Player root's tree (aux_player.h), and sclient's symbol pad.
+**	its class: sclient.obj's COMDAT order, 0x751BE0), and the Player root's tree (aux_player.h).
 **
 **	// NAME 1 [aux_roots_send.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */

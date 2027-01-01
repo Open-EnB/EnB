@@ -1,0 +1,167 @@
+diff --git a/app/shared/kv_string_encoder.h b/app/shared/kv_string_encoder.h
+deleted file mode 100644
+index 45503a724..000000000
+--- a/app/shared/kv_string_encoder.h
++++ /dev/null
+@@ -1,30 +0,0 @@
+-// Earth & Beyond client (reconstruction)
+-/*
+-**	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
+-**	Interim placement (D137): KVEncoderBaseClass's string adds, out of kv_acc_string.h (kv_acc.cpp and
+-**	kv_acc_string.cpp do not see kv_encoder_base.h); kv_encoder_base.cpp includes this header in kv_acc_string.h's place.
+-*/
+-#if defined(_MSC_VER)
+-#pragma once
+-#endif
+-
+-#ifndef __KV_STRING_ENCODER_H	// NAME 1 [kv_string_encoder.h]: neutral, what it declares (D10)
+-#define __KV_STRING_ENCODER_H
+-
+-#include "kv_encoder_base.h"
+-#include "kv_pair_string.h"	// KVPairStringClass (the adds make them)
+-#include "kv_acc_string.h"
+-
+-// KVEncoderBaseClass's string adds, kv_encoder_base.cpp's 0x4B4C50-0x4B51F0 (0x4B4A70 is the base's Add). Their declarations
+-// stay out of kv_encoder_base.h for aux_roots.cpp's symbol pad (no pad is exact for all six with them there, workflow.md 3.3):
+-// interim, D137; the same object layout, `this` the encoder.
+-class KVStringEncoderClass : public KVEncoderBaseClass	// NAME 1: interim, what it adds (D10)
+-{
+-public:
+-	void Add_New_String(int mask, const char *name, char **value);		// 0x4B4C50 (text from new)  // NAME 2: what it does
+-	void Add_Dup_String(int mask, const char *name, char **value);		// 0x4B4E30 (text from strdup)  // NAME 2: what it does
+-	void Add_Fixed_String(int mask, const char *name, const char *value);	// 0x4B5010 (a copy, Set does nothing)  // NAME 2: what it does
+-	void Add_Std_String(int mask, const char *name, std::string *value);	// 0x4B51F0  // NAME 2: what it does
+-};
+-
+-#endif
+diff --git a/app/shared/kv_encoder_base.cpp b/app/shared/kv_encoder_base.cpp
+index cf39784e1..227f799e5 100644
+--- a/app/shared/kv_encoder_base.cpp
++++ b/app/shared/kv_encoder_base.cpp
+@@ -1,9 +1,9 @@
+ // Earth & Beyond client (reconstruction): app\shared\kv_encoder_base.cpp. Notes at the end of the file.
+ #include "kv_encoder_base.h"
+ #include "kv_list.h"
+-#include "kv_string_encoder.h"	// kv_acc_string.h and KVStringEncoderClass
++#include "kv_pair_string.h"	// KVPairStringClass (the string adds make them)
++#include "kv_acc_string.h"
+ #include "g_assert.h"
+-
+ // the prefixes joined, each followed by a dot (0x4B43E0; Push_Prefix_String and Prefix_Set inline it)
+ static void Join_Prefixes(std::list<std::string> &list, std::string &out)	// NAME 3 agree qwen+sonnet; was Unknown_Join
+ {
+@@ -154,7 +154,7 @@ void KVEncoderBaseClass::Add(int mask, const char *name, char *buffer, int size)
+ 	}
+ }
+ 
+-void KVStringEncoderClass::Add_New_String(int mask, const char *name, char **value)
++void KVEncoderBaseClass::Add_New_String(int mask, const char *name, char **value)
+ {
+ 	bool even;
+ 	bool odd;
+@@ -164,7 +164,7 @@ void KVStringEncoderClass::Add_New_String(int mask, const char *name, char **val
+ 	}
+ }
+ 
+-void KVStringEncoderClass::Add_Dup_String(int mask, const char *name, char **value)
++void KVEncoderBaseClass::Add_Dup_String(int mask, const char *name, char **value)
+ {
+ 	bool even;
+ 	bool odd;
+@@ -174,7 +174,7 @@ void KVStringEncoderClass::Add_Dup_String(int mask, const char *name, char **val
+ 	}
+ }
+ 
+-void KVStringEncoderClass::Add_Fixed_String(int mask, const char *name, const char *value)
++void KVEncoderBaseClass::Add_Fixed_String(int mask, const char *name, const char *value)
+ {
+ 	bool even;
+ 	bool odd;
+@@ -185,7 +185,7 @@ void KVStringEncoderClass::Add_Fixed_String(int mask, const char *name, const ch
+ 	}
+ }
+ 
+-void KVStringEncoderClass::Add_Std_String(int mask, const char *name, std::string *value)
++void KVEncoderBaseClass::Add_Std_String(int mask, const char *name, std::string *value)
+ {
+ 	bool even;
+ 	bool odd;
+diff --git a/app/shared/kv_encoder_base.h b/app/shared/kv_encoder_base.h
+index caa6ce424..fd7317a85 100644
+--- a/app/shared/kv_encoder_base.h
++++ b/app/shared/kv_encoder_base.h
+@@ -25,7 +25,7 @@
+ 
+ class KVStringAccessorClass;
+ 
+-// (D104: the login objects' accessor; aux_roots.cpp's symbol pad keeps its constructors in place, workflow.md 3.3)
++// (D104: the login objects' accessor)
+ // A pair's accessor over a member (the character slot's: vtables 0xB0C594 quad, 0xB0C5CC long)
+ template<class T> class KVAccessorImplClass : public KVAccessorClass<T>	// NAME 5 thunk probable; was KVPointerAccessorClass
+ {
+@@ -81,8 +81,11 @@ public:
+ 		}
+ 		List->Add(new KVTemplatePairClass<T>(Make_Key(name), accessor, even, odd));
+ 	}
+-	// (any member declared here moves aux_roots.cpp's VC6 symbol count: its pad absorbs these,
+-	// workflow.md 3.3)
++	// The string adds, each over its kv_acc_string.h accessor (kv_encoder_base.cpp's 0x4B4C50-0x4B51F0)
++	void Add_New_String(int mask, const char *name, char **value);		// 0x4B4C50 (text from new)  // NAME 2 builder [mask 2, name 2, value 2]: what it does
++	void Add_Dup_String(int mask, const char *name, char **value);		// 0x4B4E30 (text from strdup)  // NAME 2 builder [mask 2, name 2, value 2]: what it does
++	void Add_Fixed_String(int mask, const char *name, const char *value);	// 0x4B5010 (a copy, Set does nothing)  // NAME 2 builder [mask 2, name 2, value 2]: what it does
++	void Add_Std_String(int mask, const char *name, std::string *value);	// 0x4B51F0  // NAME 2 builder [mask 2, name 2, value 2]: what it does
+ 	// The typed adds the login objects' visitors call (D104: they were the login interface header's
+ 	// LoginKVVisitorClass): a pair over a pointer to the member, kept when the mask has either bit class
+ 	void Add(int mask, const char *name, char *buffer, int size);		// 0x4B4A70 (kv_encoder_base.cpp)
+diff --git a/docs/data/imports/app/co.json b/docs/data/imports/app/co.json
+index 0a1b16caf..8d8f5e242 100644
+--- a/docs/data/imports/app/co.json
++++ b/docs/data/imports/app/co.json
+@@ -325,7 +325,6 @@
+   "0x701290",
+   "0x7013F0",
+   "0x701460",
+-  "0x7014B0",
+   "0x7017A0",
+   "0x7017D0",
+   "0x701860",
+@@ -333,9 +332,7 @@
+   "0x701AC0",
+   "0x701B60",
+   "0x701CD0",
+-  "0x701D70",
+   "0x7021A0",
+-  "0x702240",
+   "0x702630",
+   "0x702660",
+   "0x702680",
+@@ -388,7 +385,6 @@
+   "0x7043D0",
+   "0x704530",
+   "0x7045A0",
+-  "0x7045F0",
+   "0x7048A0",
+   "0x7048D0",
+   "0x704950",
+diff --git a/docs/data/imports/app/sclient.json b/docs/data/imports/app/sclient.json
+index ea4333228..2b5d8fe67 100644
+--- a/docs/data/imports/app/sclient.json
++++ b/docs/data/imports/app/sclient.json
+@@ -159,7 +159,9 @@
+   "0x701460",
+   "0x701AC0",
+   "0x701CD0",
++  "0x701D70",
+   "0x7021A0",
++  "0x702240",
+   "0x702630",
+   "0x702660",
+   "0x702680",
+@@ -535,7 +537,6 @@
+   "0x758030",
+   "0x7580D0",
+   "0x758170",
+-  "0x758210",
+   "0x7584C0",
+   "0x7584F0",
+   "0x758570",
