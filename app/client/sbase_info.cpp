@@ -402,5 +402,5 @@ StarbaseInfoClass *StarbaseInfoClass::Create_From_Packet(LoungeNPCPacketClass *p
 // - 0x698916's table passes 0..7 and 9 through: slot 8 jumps to the same FAIL_IF as the out-of-range guard (0x69896E).
 //   0x698ABA's maps 0..7 to 2..9, the reverse of Get_Booth_Index. 0x698B03's has four entries: case 0 and the values past
 //   it both reach 0x698B28.
-// - VC6's inline budget (tools/vc6/inlinetrace.py) fits both builds only with the four translations as functions: with the
+// - VC6's inline rule (tools/vc6/inlinetrace.py) fits both builds only with the four translations as functions: with the
 //   switches in the body, retail needs 491..540 units spent at the nine flags and the 2002 build 382 or 383.
