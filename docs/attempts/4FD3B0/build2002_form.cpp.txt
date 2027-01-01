@@ -1,0 +1,12 @@
+// The body of Substitute_Symbols in EA's 2002 client (0x4ED360; SHA-256 ab7ffd8f..., 7,962,689 bytes), rebuilt 2027-01-01.
+// Instruction for instruction the client's, calls included, with Get_Value as in symbol_substitution.cpp; only the report's line differs (74 there).
+// Without the capacity check string("") 0x47AA90 is inlined where 2002 calls it. Retail adds the three helpers and the empty-value branch.
+bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
+{ std::string original(str);
+size_t start; while ((start = str.find('$')) != std::string::npos) {
+size_t end = str.find('$', start + 1); if (end == std::string::npos) { Message_Error("", "SymbolSubstitution", __FILE__, __LINE__, "Unmatched '%c' pair! Cannot perform string substitution on string \"%s\"", '$', original.c_str()); str = original; return false; }
+size_t len = end - start + 1; std::string name = str.substr(start + 1, len - 2);
+const std::string &value = symbols.Get_Value(name);
+size_t size = str.length() - len - 2 + value.length(); if (size > str.capacity()) { str.reserve(size); } str.replace(start, len, value);
+}
+return true; }

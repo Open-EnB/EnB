@@ -15525,9 +15525,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `value` | `app/shared/strconv_lib.h:60` | neutral: parameter of Value_To_String |
 | 1 | `value` | `app/shared/strconv_lib.h:61` | neutral: parameter of String_To_Value |
 | 1 | `string_value.h` | `app/shared/string_value.h:11` | neutral, what it declares (D10) |
-| 1 | `it` | `app/shared/symbol_substitution.cpp:23` | neutral: map iterators |
-| 1 | `last` | `app/shared/symbol_substitution.cpp:23` | neutral: map iterators |
-| 1 | `index` | `app/shared/symbol_substitution.cpp:74` | neutral: a string position |
+| 1 | `it` | `app/shared/symbol_substitution.cpp:23` | neutral: a map iterator |
+| 1 | `index` | `app/shared/symbol_substitution.cpp:83` | neutral: a string position |
+| 1 | `for` | `app/shared/symbol_substitution.cpp:92` | neutral: a string iterator |
 | 1 | `value` | `app/shared/symbol_substitution.cpp:119` | neutral |
 | 1 | `timer_manager.h` | `app/shared/timer_manager.h:4` | the .cpp's name (D137) |
 | 1 | `TimerClientClass` | `app/shared/timer_manager.h:11` | neutral (D10) |
@@ -31307,12 +31307,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `name` | `app/shared/symbol_substitution.cpp:21` | builder: parameter of SymbolTableClass::Get_Value |
-| 2 | `result` | `app/shared/symbol_substitution.cpp:25` | builder: the value or the empty string returned |
-| 2 | `escape` | `app/shared/symbol_substitution.cpp:72` | builder: the two characters tested by both searches |
-| 2 | `marker` | `app/shared/symbol_substitution.cpp:72` | builder: the two characters tested by both searches |
-| 2 | `escaped` | `app/shared/symbol_substitution.cpp:76` | builder: the marker follows a backslash |
-| 2 | `prefix` | `app/shared/symbol_substitution.cpp:83` | builder: the character before the marker |
-| 2 | `next` | `app/shared/symbol_substitution.cpp:85` | builder: the next search starts past the escaped marker |
+| 2 | `Is_Escaped` | `app/shared/symbol_substitution.cpp:76` | builder: a backslash stands before the character at pos |
+| 2 | `str` | `app/shared/symbol_substitution.cpp:76` | builder: parameter of Is_Escaped |
+| 2 | `pos` | `app/shared/symbol_substitution.cpp:76` | builder: parameter of Is_Escaped |
+| 2 | `Unescape_Symbols` | `app/shared/symbol_substitution.cpp:90` | builder: undoes Escape_Symbols, '\$' back to '$' |
+| 2 | `str` | `app/shared/symbol_substitution.cpp:90` | builder: parameter of Unescape_Symbols |
+| 2 | `size` | `app/shared/symbol_substitution.cpp:123` | builder: the capacity the result needs |
 | 2 | `symbol_substitution.h` | `app/shared/symbol_substitution.h:18` | d24: header name assumed from the client's symbol_substitution.cpp |
 | 2 | `Add_Symbol` | `app/shared/symbol_substitution.h:30` | describes what it does |
 | 2 | `name` | `app/shared/symbol_substitution.h:31` | builder: parameter of Get_Value |
@@ -37944,7 +37944,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Layers` | `app/shared/stars.h:65` | agree qwen+sonnet |
 | 3 | `PointGroup` | `app/shared/stars.h:85` | agree qwen+sonnet |
 | 3 | `Clone` | `app/shared/string_value.h:22` | agree qwen+sonnet: describes what it does |
-| 3 | `Find_Unescaped_Dollar` | `app/shared/symbol_substitution.cpp:70` | agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches) |
+| 3 | `Find_Unescaped_Dollar` | `app/shared/symbol_substitution.cpp:81` | agree qwen+sonnet; was Find_Mark: describes what it does (not in the client: inlined into both searches) |
 | 3 | `Symbols` | `app/shared/symbol_substitution.h:35` | agree qwen+sonnet: describes what it holds |
 | 3 | `Substitute_Symbols` | `app/shared/symbol_substitution.h:38` | agree qwen+sonnet: describes what it does |
 | 3 | `TimeStringFormatClass` | `app/shared/time_string_format.h:11` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file time_string_format.cpp (D37) |
