@@ -20,12 +20,12 @@ SpaceClientClass *Unknown_BE5F20 = NULL;	// 0xBE5F20 (sclient.cpp's /art name se
 GadgetClass *LeftStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F24
 GadgetClass *RightStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F28
 GadgetClass *LastEventGadget = NULL;		// 0xBE5F2C (slot +0x2C: the last gadget an event went to)  // NAME 3 agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10)
-GadgetClass *Unknown_BE5F30 = NULL;		// 0xBE5F30 (0x65F780: the gadget under the pointer)  // NAME 1: neutral (D10)
-unsigned int Unknown_BE5F34 = 0;		// 0xBE5F34 (slot +0x2C: its mask)  // NAME 1: neutral (D10)
+GadgetClass *TopmostGadgetUnderPointer = NULL;		// 0xBE5F30 (0x65F780: the gadget under the pointer)  // NAME 2 builder: Process_Input keeps the first gadget under the pointer; was Unknown_BE5F30
+unsigned int LastEventMask = 0;		// 0xBE5F34 (slot +0x2C: its mask)  // NAME 2 builder: the mask of the last event a gadget took; was Unknown_BE5F34
 static char LastTooltipName[32];			// 0xBE5EC4 (0x65F340: the last tooltip name)  // NAME 3 agree qwen+sonnet; was Unknown_BE5EC4: neutral (D10)
-static int Unknown_BE5F38 = 0;			// 0xBE5F38 (0x65F340: its count)  // NAME 1: neutral (D10)
+static int TooltipNameCount = 0;			// 0xBE5F38 (0x65F340: its count)  // NAME 2 builder: numbers repeated tooltip names; was Unknown_BE5F38
 #include "..\shared\auth_product.h"
-static int Unknown_B8C9E0 = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 as the client's .data: above every key code the key lists match)  // NAME 1: neutral (D10)
+static int NextGadgetId = 0x8000;		// 0xB8C9E0 (the gadgets' ids, from 0x8000 as the client's .data: above every key code the key lists match)  // NAME 2 builder: the constructor hands it out as the id; was Unknown_B8C9E0
 #include "..\dbgmgr\dbgmgr.h"
 
 #include "user_click_indicator.h"	// UserClickIndicatorClass (0x6B3A90-0x6B4470)
@@ -73,7 +73,7 @@ SignalMap &GadgetClass::Get_Gadget_Signals()
 
 // 0x65ED50
 GadgetClass::GadgetClass(unsigned int mask) :
-	Id(Unknown_B8C9E0++),
+	Id(NextGadgetId++),
 	Interface(NULL),
 	SortOrder(0),
 	Flags(mask),
@@ -287,11 +287,11 @@ void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 		_vsnprintf(name, 31, format, args);
 		name[31] = '\0';
 		if (strcmp(LastTooltipName, name) != 0) {
-			Unknown_BE5F38 = 0;
+			TooltipNameCount = 0;
 			strcpy(LastTooltipName, name);
 		}
 		char suffix[8];
-		sprintf(suffix, "_%d", Unknown_BE5F38++);
+		sprintf(suffix, "_%d", TooltipNameCount++);
 		strcat(name, suffix);
 		gadget->TooltipName = nstrdup(name);
 	}
@@ -303,7 +303,7 @@ bool GadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int
 		Peer->Peer_To_Peer(mask, event, this);
 	}
 	event->Key = (unsigned short)Id;
-	Unknown_BE5F34 = mask;
+	LastEventMask = mask;
 	LastEventGadget = this;
 	return(true);
 }
@@ -441,7 +441,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 {
 	KernelEventClass event;	// NAME 3 agree qwen+sonnet
 	LastEventGadget = NULL;
-	Unknown_BE5F34 = 0;
+	LastEventMask = 0;
 	bool got = Unknown_42EA80(&event);
 	while (got) {
 		Unknown_42E8A0(&event);
@@ -514,8 +514,8 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 
 	static std::vector<GadgetClass *> _gadgets_under_pointer;	// NAME 2 builder; was _under: order-fit, 12 names tried; swapped into the manager's GadgetsUnderPointer
 	_gadgets_under_pointer.clear();
-	GadgetClass *last_over = Unknown_BE5F30;
-	Unknown_BE5F30 = NULL;
+	GadgetClass *last_over = TopmostGadgetUnderPointer;  // NAME 2 builder
+	TopmostGadgetUnderPointer = NULL;
 	GadgetListIteratorClass it(manager);
 	GadgetClass *gadget = NULL;
 	for (gadget = it.Get(); gadget != NULL; gadget = it.Get()) {
@@ -532,7 +532,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 			if (!over) {
 				over = true;
 				gadget->IsTopmostUnderPointer = true;
-				Unknown_BE5F30 = gadget;
+				TopmostGadgetUnderPointer = gadget;
 			} else {
 				gadget->IsTopmostUnderPointer = false;
 			}
@@ -757,18 +757,18 @@ void GadgetClass::Remove(GadgetListManager *manager)
 	}
 	if (LastEventGadget == this) {
 		LastEventGadget = NULL;
-		Unknown_BE5F34 = 0;
+		LastEventMask = 0;
 	}
 }
 
 bool GadgetClass::Sticky_Acquire()
 {
 	GadgetClass **sticky;
-	if (Unknown_BE5F34 & RIGHTPRESS) {
+	if (LastEventMask & RIGHTPRESS) {
 		sticky = &RightStuckOn;
-	} else if (Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
+	} else if (LastEventMask & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
 		sticky = &LeftStuckOn;
-	} else if (Unknown_BE5F34 & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
+	} else if (LastEventMask & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
 		sticky = &RightStuckOn;
 	} else {
 		return(false);
@@ -790,11 +790,11 @@ bool GadgetClass::Sticky_Acquire()
 void GadgetClass::Sticky_Release()
 {
 	GadgetClass **sticky;
-	if (Unknown_BE5F34 & RIGHTRELEASE) {
+	if (LastEventMask & RIGHTRELEASE) {
 		sticky = &RightStuckOn;
-	} else if (Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
+	} else if (LastEventMask & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
 		sticky = &LeftStuckOn;
-	} else if (Unknown_BE5F34 & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
+	} else if (LastEventMask & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
 		sticky = &RightStuckOn;
 	} else {
 		return;

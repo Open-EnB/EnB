@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5432 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5813 | 25 |
-| 2 | one namer's description of what it is or does | 17793 | 2843 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14021 | 3729 |
+| 2 | one namer's description of what it is or does | 17804 | 2843 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14007 | 3724 |
 
 ## For review (score 3 and below)
 
@@ -1162,7 +1162,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EC60` | `app/client/ctrngadg.cpp:71` | untagged neutral name |
 | 1 | `Unknown_42EE90` | `app/client/ctrngadg.cpp:122` | untagged neutral name |
 | 1 | `Unknown12B0` | `app/client/ctrngadg.cpp:131` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ctrngadg.cpp:144` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/ctrngadg.cpp:169` | untagged neutral name |
 | 1 | `Unknown_42ED20` | `app/client/ctrngadg.cpp:186` | untagged neutral name |
 | 1 | `Unknown_5153B0` | `app/client/ctrngadg.cpp:187` | untagged neutral name |
@@ -1761,10 +1760,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `view` | `app/client/frameint.h:21` | neutral: parameter of FrameTimerInt |
 | 1 | `scene` | `app/client/frameint.h:21` | neutral: parameter of FrameTimerInt |
 | 1 | `Unknown_BE5F20` | `app/client/gadget.cpp:19` | neutral (D10) |
-| 1 | `Unknown_BE5F30` | `app/client/gadget.cpp:23` | neutral (D10) |
-| 1 | `Unknown_BE5F34` | `app/client/gadget.cpp:24` | neutral (D10) |
-| 1 | `Unknown_BE5F38` | `app/client/gadget.cpp:26` | neutral (D10) |
-| 1 | `Unknown_B8C9E0` | `app/client/gadget.cpp:28` | neutral (D10) |
 | 1 | `Unknown1C` | `app/client/gadget.cpp:82` | untagged neutral name |
 | 1 | `Unknown_661AA0` | `app/client/gadget.cpp:421` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/client/gadget.cpp:445` | untagged neutral name |
@@ -1809,7 +1804,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `GadgetGroupToFrontEvent` | `app/client/gadget.h:196` | neutral: neutral |
 | 1 | `iface` | `app/client/gadget.h:196` | neutral: parameter of GadgetGroupToFrontEvent |
 | 1 | `Interface` | `app/client/gadget.h:198` | neutral (D10) |
-| 1 | `Unknown_BE5F34` | `app/client/gadget.h:206` | neutral (D10) |
 | 1 | `gadget_collection_interface.h` | `app/client/gadget_collection_interface.h:3` | interim header name (D137) from the class |
 | 1 | `arg1` | `app/client/gadget_collection_interface.h:23` | neutral: parameter of Add_Gadget |
 | 1 | `arg2` | `app/client/gadget_collection_interface.h:23` | neutral: parameter of Add_Gadget |
@@ -1898,10 +1892,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/galaxy_map_pip.h:50` | untagged neutral name |
 | 1 | `on` | `app/client/galaxy_map_pip.h:51` | neutral: parameter of Activate |
 | 1 | `Unknown_18` | `app/client/galaxy_map_pip.h:52` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/galaxy_map_pip.h:53` | neutral: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
-| 1 | `Unknown_20` | `app/client/galaxy_map_pip.h:54` | neutral: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
+| 1 | `Unknown_1C` | `app/client/galaxy_map_pip.h:53` | neutral: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
+| 1 | `Unknown_20` | `app/client/galaxy_map_pip.h:54` | neutral: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
 | 1 | `Unknown_5404E0` | `app/client/galaxy_map_pip.h:54` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/galaxy_map_pip.h:55` | neutral: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
+| 1 | `Unknown_24` | `app/client/galaxy_map_pip.h:55` | neutral: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
 | 1 | `Unknown_53F9E0` | `app/client/galaxy_map_pip.h:57` | untagged neutral name |
 | 1 | `arg` | `app/client/galaxy_map_pip.h:58` | neutral |
 | 1 | `Unknown_53FCA0` | `app/client/galaxy_map_pip.h:58` | untagged neutral name |
@@ -2405,7 +2399,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6732F0` | `app/client/gd_text_editor.cpp:271` | untagged neutral name |
 | 1 | `Unknown_672A60` | `app/client/gd_text_editor.cpp:359` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/gd_text_editor.cpp:411` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/gd_text_editor.cpp:524` | untagged neutral name |
 | 1 | `Unknown_42EE00` | `app/client/gd_text_editor.cpp:528` | untagged neutral name |
 | 1 | `Unknown_6732A0` | `app/client/gd_text_editor.cpp:554` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/gd_text_editor.cpp:626` | untagged neutral name |
@@ -3316,9 +3309,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/map_pip.h:50` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/map_pip.h:53` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/map_pip.h:54` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/map_pip.h:55` | neutral: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
-| 1 | `Unknown_20` | `app/client/map_pip.h:56` | neutral: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
-| 1 | `Unknown_24` | `app/client/map_pip.h:57` | neutral: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
+| 1 | `Unknown_1C` | `app/client/map_pip.h:55` | neutral: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
+| 1 | `Unknown_20` | `app/client/map_pip.h:56` | neutral: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
+| 1 | `Unknown_24` | `app/client/map_pip.h:57` | neutral: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
 | 1 | `Unknown40` | `app/client/map_pip.h:65` | untagged neutral name |
 | 1 | `Unknown48` | `app/client/map_pip.h:67` | neutral: +0x48 (arg's: 0x7C3AC0) |
 | 1 | `Unknown4C` | `app/client/map_pip.h:68` | neutral: +0x4C (arg's: 0x7C3AC0) |
@@ -3929,7 +3922,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EDB0` | `app/client/sclient.cpp:843` | untagged neutral name |
 | 1 | `Get_Unknown04` | `app/client/sclient.cpp:848` | untagged neutral name |
 | 1 | `Unknown_802960` | `app/client/sclient.cpp:850` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/sclient.cpp:855` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/client/sclient.cpp:857` | untagged neutral name |
 | 1 | `Unknown_42E8A0` | `app/client/sclient.cpp:858` | untagged neutral name |
 | 1 | `Unknown_75B320` | `app/client/sclient.cpp:866` | untagged neutral name |
@@ -5039,9 +5031,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/starmap_pip.h:70` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/starmap_pip.h:73` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/starmap_pip.h:74` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/starmap_pip.h:75` | neutral: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
-| 1 | `Unknown_20` | `app/client/starmap_pip.h:76` | neutral: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
-| 1 | `Unknown_24` | `app/client/starmap_pip.h:77` | neutral: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70) |
+| 1 | `Unknown_1C` | `app/client/starmap_pip.h:75` | neutral: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
+| 1 | `Unknown_20` | `app/client/starmap_pip.h:76` | neutral: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
+| 1 | `Unknown_24` | `app/client/starmap_pip.h:77` | neutral: a different toggle per map (ShowAll, label mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (LastEventMask & 0x70) |
 | 1 | `Unknown_7C0440` | `app/client/starmap_pip.h:79` | untagged neutral name |
 | 1 | `Unknown_7C0910` | `app/client/starmap_pip.h:81` | untagged neutral name |
 | 1 | `mouse` | `app/client/starmap_pip.h:82` | neutral: parameter of Screen_To_Map |
@@ -5953,7 +5945,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_565F80` | `app/client/ui_chat_panel.cpp:505` | untagged neutral name |
 | 1 | `Unknown_567760` | `app/client/ui_chat_panel.cpp:506` | untagged neutral name |
 | 1 | `Unknown_563C50` | `app/client/ui_chat_panel.cpp:507` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ui_chat_panel.cpp:545` | untagged neutral name |
 | 1 | `Unknown_564030` | `app/client/ui_chat_panel.cpp:548` | untagged neutral name |
 | 1 | `Unknown_A8` | `app/client/ui_chat_panel.cpp:556` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_chat_panel.cpp:572` | untagged neutral name |
@@ -6238,7 +6229,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/ui_chat_window_split.cpp:172` | untagged neutral name |
 | 1 | `Unknown88` | `app/client/ui_chat_window_split.cpp:207` | untagged neutral name |
 | 1 | `Unknown68` | `app/client/ui_chat_window_split.cpp:208` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ui_chat_window_split.cpp:228` | untagged neutral name |
 | 1 | `Unknown_A8` | `app/client/ui_chat_window_split.cpp:263` | untagged neutral name |
 | 1 | `Unknown_A4` | `app/client/ui_chat_window_split.cpp:352` | untagged neutral name |
 | 1 | `ui_chat_window_split.h` | `app/client/ui_chat_window_split.h:5` | provisional header name for ui_chat_window_split.cpp |
@@ -6780,7 +6770,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64B2C0` | `app/client/ui_group.cpp:648` | untagged neutral name |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_group.cpp:666` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_group.cpp:675` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ui_group.cpp:736` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_group.cpp:846` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_group.cpp:846` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_group.cpp:1088` | untagged neutral name |
@@ -7496,7 +7485,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BF4D0` | `app/client/ui_mfd.cpp:252` | untagged neutral name |
 | 1 | `Unknown_5BCB30` | `app/client/ui_mfd.cpp:260` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/ui_mfd.cpp:266` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ui_mfd.cpp:272` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_mfd.cpp:363` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_mfd.cpp:366` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/ui_mfd.cpp:401` | untagged neutral name |
@@ -8895,7 +8883,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6870E0` | `app/client/ui_scan.cpp:189` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/ui_scan.cpp:193` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/ui_scan.cpp:195` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ui_scan.cpp:326` | untagged neutral name |
 | 1 | `Unknown_60F1A0` | `app/client/ui_scan.cpp:488` | untagged neutral name |
 | 1 | `Unknown_60E540` | `app/client/ui_scan.cpp:494` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_scan.cpp:496` | untagged neutral name |
@@ -9625,7 +9612,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C8E50` | `app/client/ui_starmap.cpp:338` | untagged neutral name |
 | 1 | `Unknown_7C94C0` | `app/client/ui_starmap.cpp:347` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_starmap.cpp:348` | untagged neutral name |
-| 1 | `Unknown_BE5F34` | `app/client/ui_starmap.cpp:355` | untagged neutral name |
 | 1 | `Unknown_7C8C20` | `app/client/ui_starmap.cpp:360` | untagged neutral name |
 | 1 | `Unknown_7C8BA0` | `app/client/ui_starmap.cpp:360` | untagged neutral name |
 | 1 | `Unknown_695A00` | `app/client/ui_starmap.cpp:367` | untagged neutral name |
@@ -15960,6 +15946,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x` | `app/client/ctrngadg.cpp:120` | builder: parameter of CameraTurnGadget::Action |
 | 2 | `y` | `app/client/ctrngadg.cpp:120` | builder: parameter of CameraTurnGadget::Action |
 | 2 | `sclient` | `app/client/ctrngadg.cpp:130` | builder: the space client (As_Space_Client) |
+| 2 | `holder` | `app/client/ctrngadg.cpp:144` | builder |
+| 2 | `holder` | `app/client/ctrngadg.cpp:176` | builder |
+| 2 | `holder` | `app/client/ctrngadg.cpp:195` | builder |
+| 2 | `holder` | `app/client/ctrngadg.cpp:216` | builder |
 | 2 | `ctrngadg.h` | `app/client/ctrngadg.h:18` | d24: header name assumed from the client's ctrngadg.cpp |
 | 2 | `CameraTurnGadget` | `app/client/ctrngadg.h:28` | builder: what the cockpit passes (0, 0, 640, 480) |
 | 2 | `Action` | `app/client/ctrngadg.h:29` | builder; was Unknown_2C |
@@ -17240,6 +17230,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FrameRate` | `app/client/frameint.h:30` | 'Frame Rate = %4.0f' |
 | 2 | `LeftStuckOn` | `app/client/gadget.cpp:20` | builder (RA's StuckOn); was Unknown_BE5F24 |
 | 2 | `RightStuckOn` | `app/client/gadget.cpp:21` | builder (RA's StuckOn); was Unknown_BE5F28 |
+| 2 | `TopmostGadgetUnderPointer` | `app/client/gadget.cpp:23` | builder: Process_Input keeps the first gadget under the pointer; was Unknown_BE5F30 |
+| 2 | `LastEventMask` | `app/client/gadget.cpp:24` | builder: the mask of the last event a gadget took; was Unknown_BE5F34 |
+| 2 | `TooltipNameCount` | `app/client/gadget.cpp:26` | builder: numbers repeated tooltip names; was Unknown_BE5F38 |
+| 2 | `NextGadgetId` | `app/client/gadget.cpp:28` | builder: the constructor hands it out as the id; was Unknown_B8C9E0 |
 | 2 | `LastProcessedEvent` | `app/client/gadget.cpp:48` | builder; was Unknown_BE5EB0: order-fit, 25 names tried |
 | 2 | `_signals` | `app/client/gadget.cpp:70` | builder; was _map: order-fit, 7 names tried |
 | 2 | `text` | `app/client/gadget.cpp:261` | builder: parameter of GadgetClass::Set_ToolTip |
@@ -17249,6 +17243,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `y` | `app/client/gadget.cpp:300` | builder: parameter of GadgetClass::Action |
 | 2 | `mask` | `app/client/gadget.cpp:300` | builder: parameter of GadgetClass::Action |
 | 2 | `_gadgets_under_pointer` | `app/client/gadget.cpp:515` | builder; was _under: order-fit, 12 names tried; swapped into the manager's GadgetsUnderPointer |
+| 2 | `last_over` | `app/client/gadget.cpp:517` | builder |
 | 2 | `GadgetClass::Add_To_Manager` | `app/client/gadget.cpp:738` | builder |
 | 2 | `manager` | `app/client/gadget.cpp:738` | builder: parameter of GadgetClass::Add_To_Manager |
 | 2 | `iface` | `app/client/gadget.cpp:738` | builder: parameter of GadgetClass::Add_To_Manager |
@@ -17365,6 +17360,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RightStuckOn` | `app/client/gadget.h:202` | builder (RA's StuckOn); was Unknown_BE5F28 |
 | 2 | `GadgetClass::Is_Held` | `app/client/gadget.h:203` | builder |
 | 2 | `LastProcessedEvent` | `app/client/gadget.h:205` | builder; was Unknown_BE5EB0: order-fit, 25 names tried |
+| 2 | `LastEventMask` | `app/client/gadget.h:206` | builder: the mask of the last event a gadget took; was Unknown_BE5F34 |
 | 2 | `list` | `app/client/gadget_list_manager.cpp:83` | builder |
 | 2 | `list` | `app/client/gadget_list_manager.cpp:98` | builder |
 | 2 | `gadget_list_manager.h` | `app/client/gadget_list_manager.h:18` | d24: header name assumed from the client's gadget_list_manager.cpp |
@@ -21748,6 +21744,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vp` | `app/client/ui_chat_window.h:79` | builder: the FAIL_IF's |
 | 2 | `ChatWindowSplitInterface::ChatWindowSplitInterface` | `app/client/ui_chat_window_split.cpp:17` | builder |
 | 2 | `option` | `app/client/ui_chat_window_split.cpp:84` | builder |
+| 2 | `mask` | `app/client/ui_chat_window_split.cpp:228` | builder |
 | 2 | `def` | `app/client/ui_chat_window_split.cpp:234` | builder |
 | 2 | `name` | `app/client/ui_chat_window_split.cpp:245` | builder |
 | 2 | `def` | `app/client/ui_chat_window_split.cpp:247` | builder |

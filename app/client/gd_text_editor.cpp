@@ -521,8 +521,8 @@ bool TextEditorGadget::Cursor_End()
 void TextEditorGadget::Activate()
 {
 	if (LeftStuckOn != this && LeftStuckOn == NULL) {
-		if ((Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
-			Unknown_BE5F34 = 1;
+		if ((LastEventMask & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
+			LastEventMask = 1;
 		}
 		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);
@@ -554,7 +554,7 @@ bool TextEditorGadget::Has_Focus()
 bool TextEditorGadget::Unknown_6732A0()
 {
 	if (LeftStuckOn != this) {
-		Unknown_BE5F34 = 1;
+		LastEventMask = 1;
 		Clear_Sticky();
 		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);

@@ -542,7 +542,7 @@ void ChatPanelInterface::Update_Inactive() {}
 bool ChatPanelInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;	// NAME 2 builder
+	bool modifier = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;	// NAME 2 builder
 	switch (key) {
 		case 1:
 			Unknown_564030(true);

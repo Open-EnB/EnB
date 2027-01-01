@@ -323,8 +323,8 @@ void ScannerInterface::Deactivate()
 // @0x60E300
 bool ScannerInterface::Process_Input(int key)
 {
-	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
-	bool alt = (Unknown_BE5F34 & GadgetClass::ALTHELD) != 0;  // NAME 2 builder; was control: the alt key held (ALTHELD, the event's Alt bit)
+	bool modifier = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
+	bool alt = (LastEventMask & GadgetClass::ALTHELD) != 0;  // NAME 2 builder; was control: the alt key held (ALTHELD, the event's Alt bit)
 	bool next;
 	bool plain;
 	switch ((unsigned)key - 5u) {

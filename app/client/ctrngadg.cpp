@@ -141,7 +141,7 @@ bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigne
 				x = bridge->Yaw;
 				y = bridge->Pitch;
 				Unknown44 = false;
-				CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
+				CtrnValueHolderClass<unsigned int> holder(LastEventMask, 1);  // NAME 2 builder
 				Sticky_Acquire();
 			} else {
 				x = (0.5f - x) * speed + bridge->Yaw;
@@ -173,7 +173,7 @@ bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigne
 			if (Unknown44) {
 				Unknown44 = false;
 				y = 0;
-				CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
+				CtrnValueHolderClass<unsigned int> holder(LastEventMask, 1);  // NAME 2 builder
 				Sticky_Acquire();
 			} else {
 				y = (y - 0.5f) * speed;
@@ -192,7 +192,7 @@ bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigne
 				x = ((SpaceClientClass *)Client)->CameraManager->Get_Heading();
 				y = ((SpaceClientClass *)Client)->CameraManager->Get_Tilt();
 				Unknown44 = false;
-				CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
+				CtrnValueHolderClass<unsigned int> holder(LastEventMask, 1);  // NAME 2 builder
 				Sticky_Acquire();
 			} else {
 				x = (0.5f - x) * speed + ((SpaceClientClass *)Client)->CameraManager->Get_Heading();
@@ -213,7 +213,7 @@ release:
 	cam->Unknown28 = false;
 	Client->As_Space_Client()->Mouse->Unknown_515400();
 	Unknown44 = true;
-	CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
+	CtrnValueHolderClass<unsigned int> holder(LastEventMask, 1);  // NAME 2 builder
 	Sticky_Release();
 	return(false);
 }

@@ -203,6 +203,6 @@ extern GadgetClass *RightStuckOn;										// 0xBE5F28 (held by the second butto
 inline bool GadgetClass::Is_Held() { return(LeftStuckOn == this || RightStuckOn == this); }	// NAME 2 builder
 
 extern KernelEventClass LastProcessedEvent;	// 0xBE5EB0 (gadget.cpp's 0x65F780: the last input event)  // NAME 2 builder; was Unknown_BE5EB0: order-fit, 25 names tried
-extern unsigned int Unknown_BE5F34;	// 0xBE5F34 (gadget.cpp's: the event mask; slot +0x2C, the key modifiers)  // NAME 1 [Unknown_BE5F34]: neutral (D10)
+extern unsigned int LastEventMask;	// 0xBE5F34 (gadget.cpp's: the event mask; slot +0x2C, the key modifiers)  // NAME 2 builder: the mask of the last event a gadget took; was Unknown_BE5F34
 
 #endif // __GADGET_H

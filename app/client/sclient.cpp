@@ -852,7 +852,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 							(this->*handlers.first)(event);
 						}
 					}
-				} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
+				} while ((LastEventMask & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
 			} else {
 				if (Unknown_42EA80(&event)) {
 					Unknown_42E8A0(&event);
@@ -1068,7 +1068,7 @@ void SpaceClientClass::Process_Input_Events() {
 		do { event = GadgetClass::Process_Input(GadgetList);
 			if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else On_Key_Event(event); }
-		} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
+		} while ((LastEventMask & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
 	} else { if (Unknown_42EA80(&event)) Unknown_42E8A0(&event);
 		if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 			if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else On_Key_Event(event); } } }
