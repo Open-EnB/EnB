@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5423 | 207 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5424 | 207 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5825 | 25 |
-| 2 | one namer's description of what it is or does | 16674 | 2868 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15634 | 3967 |
+| 3 | two models agree, and the name follows the conventions | 5814 | 25 |
+| 2 | one namer's description of what it is or does | 16753 | 2868 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15540 | 3967 |
 
 ## For review (score 3 and below)
 
@@ -10381,64 +10381,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B894D8` | `app/client/ui_ship_cust.cpp:120` | client .data 0xB894D8 (unread; behind WingStyleNames, whose end is its loops' bound) |
 | 1 | `Unknown_30` | `app/client/ui_ship_cust.cpp:125` | untagged neutral name |
 | 1 | `Unknown234` | `app/client/ui_ship_cust.cpp:126` | untagged neutral name |
-| 1 | `Unknown235` | `app/client/ui_ship_cust.cpp:127` | untagged neutral name |
 | 1 | `Unknown236` | `app/client/ui_ship_cust.cpp:128` | untagged neutral name |
-| 1 | `Unknown237` | `app/client/ui_ship_cust.cpp:129` | untagged neutral name |
 | 1 | `Unknown238` | `app/client/ui_ship_cust.cpp:130` | untagged neutral name |
-| 1 | `Unknown239` | `app/client/ui_ship_cust.cpp:131` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/ui_ship_cust.cpp:132` | untagged neutral name |
-| 1 | `Unknown2D4` | `app/client/ui_ship_cust.cpp:133` | untagged neutral name |
-| 1 | `Unknown2D8` | `app/client/ui_ship_cust.cpp:134` | untagged neutral name |
-| 1 | `Unknown2DC` | `app/client/ui_ship_cust.cpp:135` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/ui_ship_cust.cpp:140` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/ui_ship_cust.cpp:142` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/ui_ship_cust.cpp:143` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/ui_ship_cust.cpp:144` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/ui_ship_cust.cpp:145` | untagged neutral name |
-| 1 | `Unknown334` | `app/client/ui_ship_cust.cpp:147` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/ui_ship_cust.cpp:150` | untagged neutral name |
 | 1 | `Unknown_69DC60` | `app/client/ui_ship_cust.cpp:159` | untagged neutral name |
 | 1 | `Unknown_80` | `app/client/ui_ship_cust.cpp:161` | untagged neutral name |
 | 1 | `Unknown_80C180` | `app/client/ui_ship_cust.cpp:162` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_ship_cust.cpp:163` | untagged neutral name |
-| 1 | `Unknown_61AF50` | `app/client/ui_ship_cust.cpp:168` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_ship_cust.cpp:171` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/ui_ship_cust.cpp:179` | untagged neutral name |
-| 1 | `Unknown_61E730` | `app/client/ui_ship_cust.cpp:184` | untagged neutral name |
 | 1 | `Unknown_69DC40` | `app/client/ui_ship_cust.cpp:192` | untagged neutral name |
 | 1 | `Desc` | `app/client/ui_ship_cust.cpp:194` | neutral |
 | 1 | `Unknown_80C220` | `app/client/ui_ship_cust.cpp:200` | untagged neutral name |
 | 1 | `Unknown_74` | `app/client/ui_ship_cust.cpp:201` | untagged neutral name |
 | 1 | `Unknown_80C540` | `app/client/ui_ship_cust.cpp:203` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_ship_cust.cpp:204` | untagged neutral name |
-| 1 | `Unknown_61BD80` | `app/client/ui_ship_cust.cpp:210` | untagged neutral name |
-| 1 | `Unknown_61E8E0` | `app/client/ui_ship_cust.cpp:211` | untagged neutral name |
-| 1 | `Unknown_61F1D0` | `app/client/ui_ship_cust.cpp:217` | untagged neutral name |
-| 1 | `Unknown_61F180` | `app/client/ui_ship_cust.cpp:230` | untagged neutral name |
-| 1 | `Unknown_61A4D0` | `app/client/ui_ship_cust.cpp:234` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ui_ship_cust.cpp:236` | untagged neutral name |
-| 1 | `Unknown_61DF80` | `app/client/ui_ship_cust.cpp:237` | untagged neutral name |
-| 1 | `Unknown_61B170` | `app/client/ui_ship_cust.cpp:238` | untagged neutral name |
-| 1 | `Unknown_61BAC0` | `app/client/ui_ship_cust.cpp:252` | untagged neutral name |
-| 1 | `Unknown_61EF60` | `app/client/ui_ship_cust.cpp:278` | untagged neutral name |
-| 1 | `Unknown_61AFC0` | `app/client/ui_ship_cust.cpp:290` | untagged neutral name |
-| 1 | `Unknown_61D200` | `app/client/ui_ship_cust.cpp:312` | untagged neutral name |
-| 1 | `Unknown_61B0F0` | `app/client/ui_ship_cust.cpp:314` | untagged neutral name |
-| 1 | `Unknown_61B130` | `app/client/ui_ship_cust.cpp:316` | untagged neutral name |
-| 1 | `Unknown_61D230` | `app/client/ui_ship_cust.cpp:332` | untagged neutral name |
-| 1 | `Unknown_61B580` | `app/client/ui_ship_cust.cpp:341` | untagged neutral name |
-| 1 | `Unknown_61DBF0` | `app/client/ui_ship_cust.cpp:389` | untagged neutral name |
-| 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.cpp:413` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_ship_cust.cpp:427` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_ship_cust.cpp:431` | untagged neutral name |
 | 1 | `Unknown_AF77B4` | `app/client/ui_ship_cust.cpp:622` | neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
 | 1 | `Unknown_AF77B8` | `app/client/ui_ship_cust.cpp:623` | neutral (D10) |
 | 1 | `Unknown_AF77BC` | `app/client/ui_ship_cust.cpp:624` | neutral (D10) |
-| 1 | `Unknown_61BC50` | `app/client/ui_ship_cust.cpp:698` | untagged neutral name |
-| 1 | `Unknown_61F690` | `app/client/ui_ship_cust.cpp:725` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_ship_cust.cpp:727` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_ship_cust.cpp:729` | untagged neutral name |
-| 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.cpp:777` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:780` | untagged neutral name |
 | 1 | `Unknown_621790` | `app/client/ui_ship_cust.cpp:812` | untagged neutral name |
 | 1 | `Unknown054` | `app/client/ui_ship_cust.cpp:813` | untagged neutral name |
@@ -10449,20 +10412,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/ui_ship_cust.cpp:845` | untagged neutral name |
 | 1 | `Unknown65` | `app/client/ui_ship_cust.cpp:847` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_ship_cust.cpp:852` | untagged neutral name |
-| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.cpp:868` | untagged neutral name |
 | 1 | `robj` | `app/client/ui_ship_cust.cpp:869` | neutral: restates the type |
 | 1 | `Unknown_496C00` | `app/client/ui_ship_cust.cpp:869` | untagged neutral name |
-| 1 | `Unknown_61B510` | `app/client/ui_ship_cust.cpp:870` | untagged neutral name |
-| 1 | `Unknown_61D180` | `app/client/ui_ship_cust.cpp:887` | untagged neutral name |
-| 1 | `Unknown_61B760` | `app/client/ui_ship_cust.cpp:1098` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_ship_cust.cpp:1109` | untagged neutral name |
 | 1 | `Unknown_671300Class` | `app/client/ui_ship_cust.cpp:1110` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/ui_ship_cust.cpp:1111` | untagged neutral name |
 | 1 | `Unknown_5859A0` | `app/client/ui_ship_cust.cpp:1112` | untagged neutral name |
-| 1 | `Unknown_61BA80` | `app/client/ui_ship_cust.cpp:1121` | untagged neutral name |
-| 1 | `Unknown_61BCE0` | `app/client/ui_ship_cust.cpp:1130` | untagged neutral name |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.cpp:1201` | untagged neutral name |
-| 1 | `Unknown_61DAB0` | `app/client/ui_ship_cust.cpp:1289` | untagged neutral name |
 | 1 | `Unknown_B08CB8` | `app/client/ui_ship_cust.cpp:1323` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/ui_ship_cust.cpp:1324` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_ship_cust.cpp:1325` | untagged neutral name |
@@ -10472,8 +10428,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.cpp:2034` | untagged neutral name |
 | 1 | `StarbaseShipCustomizeInterface::Unknown_61E8B0` | `app/client/ui_ship_cust.cpp:2045` | neutral: returns client->Unknown_74C960(AvatarID), element type unnamed |
 | 1 | `Unknown_74C960` | `app/client/ui_ship_cust.cpp:2048` | untagged neutral name |
-| 1 | `Unknown320` | `app/client/ui_ship_cust.cpp:2064` | untagged neutral name |
-| 1 | `Unknown328` | `app/client/ui_ship_cust.cpp:2087` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_ship_cust.cpp:2106` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_ship_cust.cpp:2120` | untagged neutral name |
 | 1 | `Unknown_849AC0` | `app/client/ui_ship_cust.cpp:2141` | untagged neutral name |
@@ -10483,61 +10437,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown620D20Class` | `app/client/ui_ship_cust.h:47` | untagged neutral name |
 | 1 | `view` | `app/client/ui_ship_cust.h:50` | neutral: parameter of StarbaseShipCustomizeInterface |
 | 1 | `layer` | `app/client/ui_ship_cust.h:50` | neutral: parameter of StarbaseShipCustomizeInterface |
-| 1 | `Unknown_61A4D0` | `app/client/ui_ship_cust.h:55` | untagged neutral name |
-| 1 | `style` | `app/client/ui_ship_cust.h:57` | neutral: parameter of on |
-| 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.h:57` | untagged neutral name |
-| 1 | `all` | `app/client/ui_ship_cust.h:58` | neutral: parameter of id |
-| 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.h:58` | untagged neutral name |
-| 1 | `Unknown_61AFC0` | `app/client/ui_ship_cust.h:59` | untagged neutral name |
-| 1 | `Unknown_61AF50` | `app/client/ui_ship_cust.h:60` | untagged neutral name |
-| 1 | `Unknown_61B0F0` | `app/client/ui_ship_cust.h:61` | untagged neutral name |
-| 1 | `Unknown_61B130` | `app/client/ui_ship_cust.h:62` | untagged neutral name |
-| 1 | `Unknown_61B510` | `app/client/ui_ship_cust.h:63` | untagged neutral name |
-| 1 | `Unknown_61B580` | `app/client/ui_ship_cust.h:64` | untagged neutral name |
-| 1 | `Unknown_61B760` | `app/client/ui_ship_cust.h:65` | untagged neutral name |
-| 1 | `Unknown_61BA80` | `app/client/ui_ship_cust.h:66` | untagged neutral name |
-| 1 | `Unknown_61B170` | `app/client/ui_ship_cust.h:67` | untagged neutral name |
-| 1 | `Unknown_61BAC0` | `app/client/ui_ship_cust.h:68` | untagged neutral name |
-| 1 | `Unknown_61BC50` | `app/client/ui_ship_cust.h:69` | untagged neutral name |
-| 1 | `Unknown_61BD80` | `app/client/ui_ship_cust.h:70` | untagged neutral name |
-| 1 | `Unknown_61BCE0` | `app/client/ui_ship_cust.h:71` | untagged neutral name |
-| 1 | `Unknown_61D180` | `app/client/ui_ship_cust.h:73` | untagged neutral name |
-| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.h:74` | untagged neutral name |
-| 1 | `Unknown_61D200` | `app/client/ui_ship_cust.h:75` | untagged neutral name |
-| 1 | `Unknown_61D230` | `app/client/ui_ship_cust.h:76` | untagged neutral name |
-| 1 | `Unknown_61DAB0` | `app/client/ui_ship_cust.h:77` | untagged neutral name |
-| 1 | `Unknown_61DBF0` | `app/client/ui_ship_cust.h:78` | untagged neutral name |
-| 1 | `Unknown_61DF80` | `app/client/ui_ship_cust.h:79` | untagged neutral name |
 | 1 | `Unknown_61E8B0` | `app/client/ui_ship_cust.h:80` | neutral: returns client->Unknown_74C960(AvatarID), element type unnamed |
-| 1 | `Unknown_61E8E0` | `app/client/ui_ship_cust.h:81` | untagged neutral name |
-| 1 | `Unknown_61EF60` | `app/client/ui_ship_cust.h:82` | untagged neutral name |
-| 1 | `Unknown_61F180` | `app/client/ui_ship_cust.h:84` | untagged neutral name |
-| 1 | `Unknown_61F690` | `app/client/ui_ship_cust.h:85` | untagged neutral name |
-| 1 | `Unknown_61F1D0` | `app/client/ui_ship_cust.h:86` | untagged neutral name |
-| 1 | `Unknown_61E730` | `app/client/ui_ship_cust.h:88` | untagged neutral name |
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.h:89` | neutral mesh wrappers (D10); name follows the called API. 0x61E860 / 0x61E880 |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.h:89` | untagged neutral name |
-| 1 | `Unknown234` | `app/client/ui_ship_cust.h:91` | untagged neutral name |
-| 1 | `Unknown235` | `app/client/ui_ship_cust.h:92` | untagged neutral name |
-| 1 | `Unknown236` | `app/client/ui_ship_cust.h:93` | untagged neutral name |
-| 1 | `Unknown237` | `app/client/ui_ship_cust.h:94` | untagged neutral name |
-| 1 | `Unknown238` | `app/client/ui_ship_cust.h:95` | untagged neutral name |
-| 1 | `Unknown239` | `app/client/ui_ship_cust.h:96` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/ui_ship_cust.h:97` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/ui_ship_cust.h:98` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/ui_ship_cust.h:99` | untagged neutral name |
-| 1 | `Unknown2D4` | `app/client/ui_ship_cust.h:100` | untagged neutral name |
-| 1 | `Unknown2D8` | `app/client/ui_ship_cust.h:101` | untagged neutral name |
-| 1 | `Unknown2DC` | `app/client/ui_ship_cust.h:102` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/ui_ship_cust.h:108` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/ui_ship_cust.h:111` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/ui_ship_cust.h:112` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/ui_ship_cust.h:113` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/ui_ship_cust.h:114` | untagged neutral name |
-| 1 | `Unknown31C` | `app/client/ui_ship_cust.h:115` | untagged neutral name |
-| 1 | `Unknown320` | `app/client/ui_ship_cust.h:116` | neutral |
-| 1 | `Unknown328` | `app/client/ui_ship_cust.h:117` | neutral |
-| 1 | `Unknown334` | `app/client/ui_ship_cust.h:119` | untagged neutral name |
+| 1 | `Unknown234` | `app/client/ui_ship_cust.h:91` | neutral: only cleared by the constructor, no reader found |
+| 1 | `Unknown236` | `app/client/ui_ship_cust.h:93` | neutral: only cleared by the constructor, no reader found |
+| 1 | `Unknown238` | `app/client/ui_ship_cust.h:95` | neutral: only cleared by the constructor, no reader found |
+| 1 | `Unknown31C` | `app/client/ui_ship_cust.h:115` | neutral: padding |
 | 1 | `Unknown_BE5E2C` | `app/client/ui_shipcust.cpp:124` | neutral (D10) |
 | 1 | `Unknown_B89C98` | `app/client/ui_shipcust.cpp:128` | client .data 0xB89C98 (unread; behind Wing_Style_Names) |
 | 1 | `Unknown620D20Class::Unknown620D20Class` | `app/client/ui_shipcust.cpp:139` | neutral |
@@ -24014,14 +23920,75 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `shown` | `app/client/ui_ship_cust.cpp:768` | builder |
 | 2 | `was_hidden` | `app/client/ui_ship_cust.cpp:769` | builder |
 | 2 | `button` | `app/client/ui_ship_cust.cpp:781` | builder |
+| 2 | `bone` | `app/client/ui_ship_cust.cpp:860` | builder: the pull's bone index |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:862` | builder: the pull's transform |
+| 2 | `color` | `app/client/ui_ship_cust.cpp:868` | builder: the colour being edited |
+| 2 | `position` | `app/client/ui_ship_cust.cpp:887` | builder: the palette position |
+| 2 | `bone` | `app/client/ui_ship_cust.cpp:900` | builder: the pull's bone index |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:902` | builder: the pull's transform |
 | 2 | `style` | `app/client/ui_ship_cust.cpp:1330` | builder |
+| 2 | `part` | `app/client/ui_ship_cust.cpp:1369` | builder |
+| 2 | `setting` | `app/client/ui_ship_cust.cpp:1369` | builder |
+| 2 | `right` | `app/client/ui_ship_cust.cpp:1380` | builder: the RIGHT button is usable |
+| 2 | `left` | `app/client/ui_ship_cust.cpp:1381` | builder: the LEFT button is usable |
+| 2 | `texture` | `app/client/ui_ship_cust.cpp:1476` | builder: the decal's texture |
 | 2 | `time` | `app/client/ui_ship_cust.cpp:1959` | builder |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:1963` | builder: the swatch's transform |
+| 2 | `newtm` | `app/client/ui_ship_cust.cpp:1972` | builder: the turned transform |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:1978` | builder: the swatch's transform |
+| 2 | `newtm` | `app/client/ui_ship_cust.cpp:1987` | builder: the turned transform |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:1993` | builder: the swatch's transform |
+| 2 | `newtm` | `app/client/ui_ship_cust.cpp:2002` | builder: the turned transform |
+| 2 | `StarbaseShipCustomizeInterface::Play_Rollover_Sound` | `app/client/ui_ship_cust.cpp:2015` | builder |
+| 2 | `event` | `app/client/ui_ship_cust.cpp:2015` | builder: parameter of StarbaseShipCustomizeInterface::Play_Rollover_Sound |
+| 2 | `sender` | `app/client/ui_ship_cust.cpp:2015` | builder: parameter of StarbaseShipCustomizeInterface::Play_Rollover_Sound |
 | 2 | `for` | `app/client/ui_ship_cust.cpp:2022` | builder |
 | 2 | `client` | `app/client/ui_ship_cust.cpp:2046` | builder: the starbase view's client |
 | 2 | `aux` | `app/client/ui_ship_cust.cpp:2056` | builder |
 | 2 | `money` | `app/client/ui_ship_cust.cpp:2057` | builder |
 | 2 | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:47` | builder: the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's) |
 | 2 | `Process_Input` | `app/client/ui_ship_cust.h:54` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Process_Frame_Input` | `app/client/ui_ship_cust.h:55` | builder; was Unknown_61A4D0: held buttons, a tab change, leaving |
+| 2 | `Set_Style_Visible` | `app/client/ui_ship_cust.h:57` | builder; was Unknown_61AD30 |
+| 2 | `style` | `app/client/ui_ship_cust.h:57` | builder: parameter of Set_Style_Visible |
+| 2 | `on` | `app/client/ui_ship_cust.h:57` | builder: parameter of Set_Style_Visible |
+| 2 | `Add_Button` | `app/client/ui_ship_cust.h:58` | builder; was Unknown_61ADA0 |
+| 2 | `id` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `name` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `style` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `key` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `group` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `Rebuild_Ship` | `app/client/ui_ship_cust.h:59` | builder; was Unknown_61AFC0 |
+| 2 | `Clear_Buttons` | `app/client/ui_ship_cust.h:60` | builder; was Unknown_61AF50 |
+| 2 | `Apply_Part_Colors` | `app/client/ui_ship_cust.h:61` | builder; was Unknown_61B0F0: as the sibling ShipCustomizeInterface's |
+| 2 | `Apply_Insignia` | `app/client/ui_ship_cust.h:62` | builder; was Unknown_61B130: as the sibling's |
+| 2 | `Set_Color_Position` | `app/client/ui_ship_cust.h:63` | builder; was Unknown_61B510 |
+| 2 | `uv` | `app/client/ui_ship_cust.h:63` | builder: parameter of Set_Color_Position |
+| 2 | `Place_Color_Pull` | `app/client/ui_ship_cust.h:64` | builder; was Unknown_61B580 |
+| 2 | `Create_Color_Pull` | `app/client/ui_ship_cust.h:65` | builder; was Unknown_61B760 |
+| 2 | `Show_Color_Pull` | `app/client/ui_ship_cust.h:66` | builder; was Unknown_61BA80 |
+| 2 | `on` | `app/client/ui_ship_cust.h:66` | builder: parameter of Show_Color_Pull |
+| 2 | `Update_Color_Pull` | `app/client/ui_ship_cust.h:67` | builder; was Unknown_61B170: as the sibling's |
+| 2 | `Select_Button` | `app/client/ui_ship_cust.h:68` | builder; was Unknown_61BAC0 |
+| 2 | `id` | `app/client/ui_ship_cust.h:68` | builder: parameter of Select_Button |
+| 2 | `Get_Selected_Button` | `app/client/ui_ship_cust.h:69` | builder; was Unknown_61BC50 |
+| 2 | `group` | `app/client/ui_ship_cust.h:69` | builder: parameter of Get_Selected_Button |
+| 2 | `Set_Page` | `app/client/ui_ship_cust.h:70` | builder; was Unknown_61BD80: as the sibling's |
+| 2 | `page` | `app/client/ui_ship_cust.h:70` | builder: parameter of Set_Page |
+| 2 | `Unselect_Group` | `app/client/ui_ship_cust.h:71` | builder; was Unknown_61BCE0 |
+| 2 | `group` | `app/client/ui_ship_cust.h:71` | builder: parameter of Unselect_Group |
+| 2 | `Get_Color_Position` | `app/client/ui_ship_cust.h:73` | builder; was Unknown_61D180 |
+| 2 | `Get_Color` | `app/client/ui_ship_cust.h:74` | builder; was Unknown_61D1C0 |
+| 2 | `Get_Matte_Flag` | `app/client/ui_ship_cust.h:75` | builder; was Unknown_61D200 |
+| 2 | `Get_Metal` | `app/client/ui_ship_cust.h:76` | builder; was Unknown_61D230 |
+| 2 | `Init_Decal_Gadgets` | `app/client/ui_ship_cust.h:77` | builder; was Unknown_61DAB0: thunk hits only as a protected member (the sibling's access); access left as it is |
+| 2 | `Rotate_Metal_Models` | `app/client/ui_ship_cust.h:79` | builder; was Unknown_61DF80 |
+| 2 | `Update_Money_Texts` | `app/client/ui_ship_cust.h:81` | builder; was Unknown_61E8E0 |
+| 2 | `any` | `app/client/ui_ship_cust.h:81` | builder: parameter of Update_Money_Texts |
+| 2 | `Ask_Confirmation` | `app/client/ui_ship_cust.h:82` | builder; was Unknown_61EF60 |
+| 2 | `Update_Cost` | `app/client/ui_ship_cust.h:84` | builder; was Unknown_61F180 |
+| 2 | `Send_Recustomize_Done` | `app/client/ui_ship_cust.h:85` | builder; was Unknown_61F690 |
+| 2 | `Send_Starbase_Request` | `app/client/ui_ship_cust.h:86` | builder; was Unknown_61F1D0: STARBASE_REQUEST action 11 |
 | 2 | `Start_Recustomize` | `app/client/ui_ship_cust.h:87` | builder; was Unknown_61F250: RECUSTOMIZE_SHIP_START's handler opens the window on the ship's description, the cost table and the four variants |
 | 2 | `desc` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `cost` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
@@ -24029,8 +23996,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `wing` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `profession` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `engine` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
-| 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
-| 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
+| 2 | `Play_Rollover_Sound` | `app/client/ui_ship_cust.h:88` | builder; was Unknown_61E730 |
+| 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: parameter of Play_Rollover_Sound |
+| 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: parameter of Play_Rollover_Sound |
+| 2 | `IsMessageBoxUp` | `app/client/ui_ship_cust.h:92` | builder; was Unknown235: buttons disabled, input refused while it is |
+| 2 | `IsTabChangePending` | `app/client/ui_ship_cust.h:94` | builder; was Unknown237: set by a tab key, acted on in the frame |
+| 2 | `IsLeaving` | `app/client/ui_ship_cust.h:96` | builder; was Unknown239: the frame closes the window |
+| 2 | `LeaveMode` | `app/client/ui_ship_cust.h:97` | builder; was Unknown23C: 5: RECUSTOMIZE_SHIP_DONE first |
+| 2 | `BlankDecalTexture` | `app/client/ui_ship_cust.h:98` | builder; was Unknown240: BLACK.TGA, the list's no-insignia entry |
+| 2 | `MetalModelTransforms` | `app/client/ui_ship_cust.h:99` | builder; was Unknown244: turned each frame |
+| 2 | `MetalChromeModel` | `app/client/ui_ship_cust.h:100` | builder; was Unknown2D4: METAL00; the sibling's name |
+| 2 | `MetalBronzeModel` | `app/client/ui_ship_cust.h:101` | builder; was Unknown2D8: METAL01 |
+| 2 | `MetalCopperModel` | `app/client/ui_ship_cust.h:102` | builder; was Unknown2DC: METAL02 |
+| 2 | `ColorPull` | `app/client/ui_ship_cust.h:108` | builder; was Unknown300: as the sibling's pull |
+| 2 | `SelectedPart` | `app/client/ui_ship_cust.h:111` | builder; was Unknown30C: as the sibling's |
+| 2 | `SelectedSetting` | `app/client/ui_ship_cust.h:112` | builder; was Unknown310: as the sibling's |
+| 2 | `FirstDecalShown` | `app/client/ui_ship_cust.h:113` | builder; was Unknown314 |
+| 2 | `SelectedDecal` | `app/client/ui_ship_cust.h:114` | builder; was Unknown318: 0 none, else Desc.Selected_Decal + 1 |
+| 2 | `Money` | `app/client/ui_ship_cust.h:116` | builder; was Unknown320: the avatar's AuxData "Money" |
+| 2 | `ChangeCost` | `app/client/ui_ship_cust.h:117` | builder; was Unknown328: priced against OriginalDesc |
+| 2 | `IsShipReceived` | `app/client/ui_ship_cust.h:119` | builder; was Unknown334: set by Start_Recustomize; no input before it |
 | 2 | `Mesh` | `app/client/ui_shipcust.cpp:125` | builder: parameter of ini |
 | 2 | `Strings` | `app/client/ui_shipcust.cpp:125` | builder: parameter of ini |
 | 2 | `regions` | `app/client/ui_shipcust.cpp:173` | builder |
@@ -35858,17 +35843,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Key` | `app/client/ui_ship_cust.h:38` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `Group` | `app/client/ui_ship_cust.h:39` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `key` | `app/client/ui_ship_cust.h:54` | agree: parameter of Process_Input |
-| 3 | `on` | `app/client/ui_ship_cust.h:57` | agree qwen+sonnet: neutral |
-| 3 | `id` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
-| 3 | `group` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
-| 3 | `key` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
-| 3 | `uv` | `app/client/ui_ship_cust.h:63` | agree qwen+sonnet: neutral |
-| 3 | `on` | `app/client/ui_ship_cust.h:66` | agree qwen+sonnet: neutral |
-| 3 | `id` | `app/client/ui_ship_cust.h:68` | agree qwen+sonnet: neutral |
-| 3 | `group` | `app/client/ui_ship_cust.h:69` | agree qwen+sonnet: neutral |
-| 3 | `page` | `app/client/ui_ship_cust.h:70` | agree qwen+sonnet: neutral |
-| 3 | `group` | `app/client/ui_ship_cust.h:71` | agree qwen+sonnet: neutral |
-| 3 | `any` | `app/client/ui_ship_cust.h:81` | agree qwen+sonnet: as ui_avatar_cust.cpp's |
 | 3 | `SBaseView` | `app/client/ui_ship_cust.h:90` | agree qwen+sonnet: neutral (D10) |
 | 3 | `ShipPreview` | `app/client/ui_ship_cust.h:103` | agree qwen+sonnet; was Unknown2E0 |
 | 3 | `Layer` | `app/client/ui_ship_cust.h:104` | agree qwen+sonnet: as ui_shipcust.h's |
@@ -38175,7 +38149,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1084 |
+| thunk probable | 1085 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -39121,6 +39095,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Camera` | `app/client/camctrl_warp.h:17` |
 | probable | `Update_Camera` | `app/client/cammod.h:26` |
 | probable | `Update_Camera` | `app/client/cammod_chase.h:21` |
+| probable | `Update_Decal_Textures` | `app/client/ui_ship_cust.h:78` |
 | probable | `Update_Flash_Transform` | `app/client/gadget.h:125` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |

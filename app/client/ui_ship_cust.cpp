@@ -124,30 +124,30 @@ StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view
 	MeshInterfaceClass(new UIMeshClass("BUY_SHIP01", 1), view, layer),
 	SBaseView(view->Unknown_30()),
 	Unknown234(false),
-	Unknown235(false),
+	IsMessageBoxUp(false),
 	Unknown236(false),
-	Unknown237(false),
+	IsTabChangePending(false),
 	Unknown238(false),
-	Unknown239(false),
-	Unknown23C(0),
-	Unknown2D4(NULL),
-	Unknown2D8(NULL),
-	Unknown2DC(NULL),
+	IsLeaving(false),
+	LeaveMode(0),
+	MetalChromeModel(NULL),
+	MetalBronzeModel(NULL),
+	MetalCopperModel(NULL),
 	ShipPreview(NULL),
 	Layer(&layer),
 	Page(0),
 	FontsLoaded(false),
-	Unknown300(NULL),
+	ColorPull(NULL),
 	NameGadget(NULL),
-	Unknown30C(0),
-	Unknown310(0),
-	Unknown314(0),
-	Unknown318(0),
+	SelectedPart(0),
+	SelectedSetting(0),
+	FirstDecalShown(0),
+	SelectedDecal(0),
 	DecalLibrary(NULL),
-	Unknown334(false)
+	IsShipReceived(false)
 {
 	for (int i = 0; i < 3; i++) {
-		Unknown244[i].Make_Identity();
+		MetalModelTransforms[i].Make_Identity();
 	}
 	WW3D::Set_Thumbnail_Enabled(false);
 }
@@ -165,23 +165,23 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 		Unknown64.Remove_Gadget(NameGadget);
 	}
 	NameGadget = NULL;
-	Unknown_61AF50();
+	Clear_Buttons();
 	if (FontsLoaded) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Object());
 		Unknown_BE67BC->Unload(Unknown_B894A0[Page].Strings);
 		FontsLoaded = false;
 	}
 	ColorSliderTexture = NULL;
-	if (Unknown300) {
-		delete Unknown300;
+	if (ColorPull) {
+		delete ColorPull;
 	}
-	Unknown300 = NULL;
-	Unknown240 = NULL;
+	ColorPull = NULL;
+	BlankDecalTexture = NULL;
 	if (DecalLibrary) {
 		delete DecalLibrary;
 	}
 	DecalLibrary = NULL;
-	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730, FlashingGadgetEvent(NULL));
+	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Play_Rollover_Sound, FlashingGadgetEvent(NULL));
 }
 
 
@@ -195,7 +195,7 @@ void StarbaseShipCustomizeInterface::One_Time()
 	d->Set_Race(Unknown_61E8B0()[4]);
 	d->Reset_Parts();
 	d->Set_Profession(Unknown_61E8B0()[5]);
-	Unknown318 = (d->Selected_Decal == 0x7FFFFFF) ? 0 : d->Selected_Decal + 1;
+	SelectedDecal = (d->Selected_Decal == 0x7FFFFFF) ? 0 : d->Selected_Decal + 1;
 	ShipPreview = new ShipPIPClass(0);
 	ShipPreview->Unknown_80C220((ViewClass *)SBaseView);
 	ShipPreview->Unknown_74(0);
@@ -207,14 +207,14 @@ void StarbaseShipCustomizeInterface::One_Time()
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x1B);
 	Initialize();
 	Change_View((UIViewClass *)SBaseView, true);
-	Unknown_61BD80(Page);
-	Unknown_61E8E0(1);
+	Set_Page(Page);
+	Update_Money_Texts(1);
 	TheDX8MeshRenderer.Invalidate();
-	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Unknown_61E730);
+	GadgetClass::Get_Gadget_Signals().connect((GadgetClass *)NULL, this, &StarbaseShipCustomizeInterface::Play_Rollover_Sound);
 	// (SignalMap's template connect, signal_map.h's own member: the callback's constructor 0x620BC0 stays out of line, as the
 	// client's; the avatar's client read through StarbaseViewClass's Get_Client() in the inlined 0x61E8B0, a one-member accessor, real code: lever 3, D246 2026-12-09, provisional)
 
-	Unknown_61F1D0();
+	Send_Starbase_Request();
 }
 
 // @0x6193A0
@@ -227,16 +227,16 @@ void StarbaseShipCustomizeInterface::Update_Render()
 			_snprintf(Desc.Ship_Name, 0x1A, "%s", NameGadget->Get_String());
 			Update_Name_Color();
 			NameGadget->Dirty = true;
-			Unknown_61F180();
+			Update_Cost();
 		}
 		NameGadget->Update();
 	}
-	Unknown_61A4D0();
+	Process_Frame_Input();
 	Process_Confirmation();
 	ShipPreview->Unknown_78();
-	Unknown_61DF80();
-	Unknown_61B170();
-	Unknown_61E8E0(0);
+	Rotate_Metal_Models();
+	Update_Color_Pull();
+	Update_Money_Texts(0);
 	MeshInterfaceClass::Update_Render();
 }
 
@@ -244,173 +244,173 @@ void StarbaseShipCustomizeInterface::Update_Render()
 // @0x619470
 bool StarbaseShipCustomizeInterface::Process_Input(int key)
 {
-	if (Unknown235) { return(false); }
-	if (!Unknown334) { return(true); }
+	if (IsMessageBoxUp) { return(false); }
+	if (!IsShipReceived) { return(true); }
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown_61BAC0(key);
-			Unknown23C = 5;
-			Unknown237 = true;
+			Select_Button(key);
+			LeaveMode = 5;
+			IsTabChangePending = true;
 			break;
 
 		case 2:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown_61BAC0(key);
-			Unknown23C = 5;
-			Unknown237 = true;
+			Select_Button(key);
+			LeaveMode = 5;
+			IsTabChangePending = true;
 			break;
 		case 3:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown_61BAC0(key);
-			Unknown23C = 5;
-			Unknown237 = true;
+			Select_Button(key);
+			LeaveMode = 5;
+			IsTabChangePending = true;
 			break;
 		case 4:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown_61BAC0(key);
-			Unknown23C = 5;
-			Unknown237 = true;
+			Select_Button(key);
+			LeaveMode = 5;
+			IsTabChangePending = true;
 			break;
 		case 5:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			if (NameGadget) { NameGadget->Activate(false); }
-			Unknown_61EF60();
+			Ask_Confirmation();
 			return(true);
 		case 6: case 0x1B:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown23C = 0;
-			Unknown239 = true;
+			LeaveMode = 0;
+			IsLeaving = true;
 			if (NameGadget) { NameGadget->Activate(false); }
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Hull_Style >= 3) { Desc.Hull_Style = 0; }
 			Update_Button_States();
-			Unknown_61AFC0();
+			Rebuild_Ship();
 			break;
 		case 7:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Hull_Style < 0) { Desc.Hull_Style = 2; }
 			Update_Button_States();
-			Unknown_61AFC0();
+			Rebuild_Ship();
 			break;
 		case 10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Wing_Style >= 3) { Desc.Wing_Style = 0; }
 			Update_Button_States();
-			Unknown_61AFC0();
+			Rebuild_Ship();
 			break;
 		case 9:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Wing_Style < 0) { Desc.Wing_Style = 2; }
 			Update_Button_States();
-			Unknown_61AFC0();
+			Rebuild_Ship();
 			break;
 		case 0x10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			*Unknown_61D200() = false;
-			Unknown_61BAC0(key);
-			Unknown_61B0F0();
+			*Get_Matte_Flag() = false;
+			Select_Button(key);
+			Apply_Part_Colors();
 
-			Unknown_61B130();
+			Apply_Insignia();
 
 			Update_Button_States();
 			break;
 		case 0x0F:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			*Unknown_61D200() = true;
-			Unknown_61BAC0(key);
-			Unknown_61B0F0();
+			*Get_Matte_Flag() = true;
+			Select_Button(key);
+			Apply_Part_Colors();
 
-			Unknown_61B130();
+			Apply_Insignia();
 
 			Update_Button_States();
 			break;
 		case 0x11: case 0x12: case 0x13:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			*Unknown_61D230() = (ShipCustomizationMetal)(key - 0x11);
-			Unknown_61B0F0();
+			*Get_Metal() = (ShipCustomizationMetal)(key - 0x11);
+			Apply_Part_Colors();
 
 			Update_Button_States();
 			break;
 		case 0x16:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown30C = 0;
-			Unknown_61BAC0(key);
-			Unknown_61B580();
+			SelectedPart = 0;
+			Select_Button(key);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 		case 0x17:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown30C = 2;
-			Unknown_61BAC0(key);
-			Unknown_61B580();
+			SelectedPart = 2;
+			Select_Button(key);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 		case 0x18:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown30C = 1;
-			Unknown_61BAC0(key);
-			Unknown_61B580();
+			SelectedPart = 1;
+			Select_Button(key);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 		case 0x19:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown30C = 3;
-			Unknown_61BAC0(key);
-			Unknown_61B580();
+			SelectedPart = 3;
+			Select_Button(key);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 		case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown310 = 0;
-			Unknown_61BAC0(key);
-			Unknown_61B580();
+			SelectedSetting = 0;
+			Select_Button(key);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 		case 0x15:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown310 = 1;
-			Unknown_61BAC0(key);
-			Unknown_61B580();
+			SelectedSetting = 1;
+			Select_Button(key);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 		case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown318 = Unknown314 - 0x1C + key;
-			if (Unknown318 > 0) {
-				Desc.Selected_Decal = Unknown318 - 1;
-			} else if (Unknown318 < 0) {
-				Desc.Selected_Decal = Unknown318;
+			SelectedDecal = FirstDecalShown - 0x1C + key;
+			if (SelectedDecal > 0) {
+				Desc.Selected_Decal = SelectedDecal - 1;
+			} else if (SelectedDecal < 0) {
+				Desc.Selected_Decal = SelectedDecal;
 			} else {
 				Desc.Selected_Decal = 0x7FFFFFF;
 			}
-			Unknown_61DBF0();
-			Unknown_61B130();
+			Update_Decal_Textures();
+			Apply_Insignia();
 
 			break;
 		case 0x28:
-			if (Unknown314 != 0) { Unknown314--; }
-			Unknown_61DBF0();
+			if (FirstDecalShown != 0) { FirstDecalShown--; }
+			Update_Decal_Textures();
 			Update_Button_States();
 			break;
 		case 0x29:
-			if ((unsigned int)Unknown314 < DecalLibrary->TextureArray.size() - 8) { Unknown314++; }
-			Unknown_61DBF0();
+			if ((unsigned int)FirstDecalShown < DecalLibrary->TextureArray.size() - 8) { FirstDecalShown++; }
+			Update_Decal_Textures();
 			Update_Button_States();
 			break;
 		case 0x32:
 			if (Page == 1) {
-				*Unknown_61D230() = METAL_NONE;
+				*Get_Metal() = METAL_NONE;
 				Update_Button_States();
 			}
-			Unknown_61F180();
+			Update_Cost();
 			break;
 		case 0x1A:
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			Unknown_61AD30("NAME_buy_ship04", false);
+			Set_Style_Visible("NAME_buy_ship04", false);
 
 			char *text = NameGadget->Get_String();  // NAME 2 builder
 			if (text != NULL && strlen(text) != 0) {
@@ -626,7 +626,7 @@ static const float Unknown_AF77BC = 1.0f;	// NAME 1 [Unknown_AF77BC]: neutral (D
 
 
 // @0x61A4D0
-void StarbaseShipCustomizeInterface::Unknown_61A4D0()
+void StarbaseShipCustomizeInterface::Process_Frame_Input()
 {
 
 
@@ -684,8 +684,8 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 			ShipPreview->Set_Zoom_Speed(0.0f);
 		}
 	}
-	if (Unknown237) {
-		Unknown237 = false;
+	if (IsTabChangePending) {
+		IsTabChangePending = false;
 
 
 
@@ -695,44 +695,44 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 
 
 
-		switch (Unknown_61BC50(0)) {
+		switch (Get_Selected_Button(0)) {
 			case 1:
-				Unknown_61BD80(0);
+				Set_Page(0);
 				return;
 			case 2:
-				Unknown_61BD80(2);
+				Set_Page(2);
 				return;
 			case 3:
-				Unknown_61BD80(3);
+				Set_Page(3);
 				return;
 			case 4:
-				Unknown_61BD80(1);
+				Set_Page(1);
 				return;
 			default:
 				G_ASSERT(0);
 				break;
 		}
 	}
-	if (Unknown239) {
-		if (Unknown23C == 5) {
-			if (Unknown318 > 0) {
-				Desc.Selected_Decal = Unknown318 - 1;
-			} else if (Unknown318 < 0) {
-				Desc.Selected_Decal = Unknown318;
+	if (IsLeaving) {
+		if (LeaveMode == 5) {
+			if (SelectedDecal > 0) {
+				Desc.Selected_Decal = SelectedDecal - 1;
+			} else if (SelectedDecal < 0) {
+				Desc.Selected_Decal = SelectedDecal;
 			} else {
 				Desc.Selected_Decal = 0x7FFFFFF;
 			}
-			Unknown_61F690();
+			Send_Recustomize_Done();
 		}
 		SBaseView->Unknown_69F440();
 	}
-	if (SBaseView->Get_Unknown34()->Is_Active() && !Unknown235) {
-		Unknown235 = true;
+	if (SBaseView->Get_Unknown34()->Is_Active() && !IsMessageBoxUp) {
+		IsMessageBoxUp = true;
 		Enable_Buttons(false);
 		return;
 	}
-	if (!SBaseView->Get_Unknown34()->Is_Active() && Unknown235) {
-		Unknown235 = false;
+	if (!SBaseView->Get_Unknown34()->Is_Active() && IsMessageBoxUp) {
+		IsMessageBoxUp = false;
 		Enable_Buttons(true);
 		Update_Button_States();
 	}
@@ -751,8 +751,8 @@ void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk con
 		}
 		it++;
 	}
-	if (Unknown300 != NULL) {
-		Unknown300->Gadget->Enable(on);
+	if (ColorPull != NULL) {
+		ColorPull->Gadget->Enable(on);
 	}
 	if (ShipPreview != NULL) {
 		ShipPreview->Enable(on);
@@ -760,7 +760,7 @@ void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk con
 }
 
 // @0x61AD30
-void StarbaseShipCustomizeInterface::Unknown_61AD30(const char *style, bool on)
+void StarbaseShipCustomizeInterface::Set_Style_Visible(const char *style, bool on)
 {
 	FontSys *font = TheFontManager->Get_Style(style, InterfaceMesh->Peek_Object());	// NAME 2 builder
 	if (font != NULL) {
@@ -774,7 +774,7 @@ void StarbaseShipCustomizeInterface::Unknown_61AD30(const char *style, bool on)
 }
 
 // @0x61ADA0
-void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, const char *style, short key, short group)
+void StarbaseShipCustomizeInterface::Add_Button(int id, const char *name, const char *style, short key, short group)
 {
 	RenderObjClass *sub = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(name);
 	Unknown_496AE0(sub, 0);
@@ -796,7 +796,7 @@ void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, co
 }
 
 // @0x61AF50
-void StarbaseShipCustomizeInterface::Unknown_61AF50()
+void StarbaseShipCustomizeInterface::Clear_Buttons()
 {
 	while (Gadgets.begin() != Gadgets.end()) {
 		Unknown64.Remove_Gadget(Gadgets.begin()->second.Gadget);
@@ -805,48 +805,48 @@ void StarbaseShipCustomizeInterface::Unknown_61AF50()
 }
 
 // @0x61AFC0
-void StarbaseShipCustomizeInterface::Unknown_61AFC0()
+void StarbaseShipCustomizeInterface::Rebuild_Ship()
 {
-	if (Unknown334) {
+	if (IsShipReceived) {
 		SpaceClientClass *client = SBaseView->Client;
-		Unknown_621790(client->Peek_Environment_Map_Manager(), Unknown318, DecalLibrary);
+		Unknown_621790(client->Peek_Environment_Map_Manager(), SelectedDecal, DecalLibrary);
 		if (ShipPreview->Unknown054.Peek() == NULL) {
 			InterfaceSortScopeClass sort(this);
 			ShipPreview->Unknown_7C(HullModel);
 		} else {
 			ShipPreview->Unknown_84(HullModel);
 		}
-		Unknown_61F180();
+		Update_Cost();
 	}
 }
 
 // @0x61B0F0
-void StarbaseShipCustomizeInterface::Unknown_61B0F0()
+void StarbaseShipCustomizeInterface::Apply_Part_Colors()
 {
 	Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
-	Unknown_61F180();
+	Update_Cost();
 }
 
 // @0x61B130
-void StarbaseShipCustomizeInterface::Unknown_61B130()
+void StarbaseShipCustomizeInterface::Apply_Insignia()
 {
-	Unknown_621390(Unknown318, DecalLibrary);
-	Unknown_61F180();
+	Unknown_621390(SelectedDecal, DecalLibrary);
+	Update_Cost();
 }
 
 // the pull's offset through Matrix3D's Set_X / Set_Y_Translation (the setters sink the stores below Control_Bone's pushes, as the client)
 // @0x61B170
-void StarbaseShipCustomizeInterface::Unknown_61B170()
+void StarbaseShipCustomizeInterface::Update_Color_Pull()
 {
 	if (Page != 1 && Page != 3) {
 		return;
 	}
-	if (Unknown300->Gadget->Unknown64) {
-		Unknown300->Unknown08 = true;
+	if (ColorPull->Gadget->Unknown64) {
+		ColorPull->Unknown08 = true;
 	}
-	if ((Unknown300->Gadget->Unknown64 || Unknown300->Gadget->Unknown65) && Unknown300->Unknown08) {
+	if ((ColorPull->Gadget->Unknown64 || ColorPull->Gadget->Unknown65) && ColorPull->Unknown08) {
 		AABoxClass box;
-		Unknown300->Gadget->Get_Bounding_Box(box);
+		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
 		Unknown_42ECF0(&x, &y);
@@ -857,50 +857,50 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
 		RenderObjClass *model = InterfaceMesh->Peek_Object();
-		int bone = model->Get_Sub_Object_Bone_Index(Unknown300->Pull);
+		int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);  // NAME 2 builder: the pull's bone index
 		model->Capture_Bone(bone);
-		Matrix3D tm = Unknown300->Pull->Get_Transform();
+		Matrix3D tm = ColorPull->Pull->Get_Transform();  // NAME 2 builder: the pull's transform
 		tm.Set_X_Translation(x - box.Center.X);
 		tm.Set_Y_Translation(y - box.Center.Y);
 		model->Control_Bone(bone, tm, false);
 		Vector2 uv;	// NAME 3 agree qwen+sonnet
 		uv = Vector2((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X), (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
-		Vector3 *color = Unknown_61D1C0();
-		RenderObjGadgetClass *robj = Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
-		Unknown_61B510(uv);
+		Vector3 *color = Get_Color();  // NAME 2 builder: the colour being edited
+		RenderObjGadgetClass *robj = ColorPull->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
+		Set_Color_Position(uv);
 		if (Page == 1) {
-			Unknown_61B0F0();
+			Apply_Part_Colors();
 
 		} else {
 			Update_Name_Color();
-			Unknown_61F180();
+			Update_Cost();
 		}
 	} else {
-		Unknown300->Unknown08 = false;
+		ColorPull->Unknown08 = false;
 	}
-	Unknown300->Gadget->Clear_Button_Flags();
+	ColorPull->Gadget->Clear_Button_Flags();
 }
 
 // @0x61B510
-void StarbaseShipCustomizeInterface::Unknown_61B510(Vector2 uv)
+void StarbaseShipCustomizeInterface::Set_Color_Position(Vector2 uv)
 {
-	float *position = Unknown_61D180();
+	float *position = Get_Color_Position();  // NAME 2 builder: the palette position
 	position[0] = uv.X;
 	position[1] = uv.Y;
 }
 
 // @0x61B580
-void StarbaseShipCustomizeInterface::Unknown_61B580()
+void StarbaseShipCustomizeInterface::Place_Color_Pull()
 {
 	AABoxClass box;
-	Unknown300->Gadget->Get_Bounding_Box(box);
+	ColorPull->Gadget->Get_Bounding_Box(box);
 	float y = box.Center.Y - box.Extent.Y; float x = box.Center.X - box.Extent.X;
 	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
-	int bone = model->Get_Sub_Object_Bone_Index(Unknown300->Pull);
+	int bone = model->Get_Sub_Object_Bone_Index(ColorPull->Pull);  // NAME 2 builder: the pull's bone index
 	model->Capture_Bone(bone);
-	Matrix3D tm = Unknown300->Pull->Get_Transform();
-	tm[0][3] = width * Unknown_61D180()[0] + x - box.Center.X; tm[1][3] = height * Unknown_61D180()[1] + y - box.Center.Y;
+	Matrix3D tm = ColorPull->Pull->Get_Transform();  // NAME 2 builder: the pull's transform
+	tm[0][3] = width * Get_Color_Position()[0] + x - box.Center.X; tm[1][3] = height * Get_Color_Position()[1] + y - box.Center.Y;
 	model->Control_Bone(bone, tm, false);
 }
 
@@ -1095,9 +1095,9 @@ void StarbaseShipCustomizeInterface::Unknown_61B580()
 
 
 // @0x61B760
-void StarbaseShipCustomizeInterface::Unknown_61B760()
+void StarbaseShipCustomizeInterface::Create_Color_Pull()
 {
-	Unknown300 = new UIAvatrPullClass;
+	ColorPull = new UIAvatrPullClass;
 	RenderObjClass *palette = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("COLOR_PALETTE");
 	Unknown_496AE0(palette, 0);
 	if (Page == 1) {
@@ -1107,27 +1107,27 @@ void StarbaseShipCustomizeInterface::Unknown_61B760()
 	}
 	G_ASSERT(ColorSliderTexture);
 	Unknown_495FD0(palette, ColorSliderTexture.Peek(), 0);
-	Unknown300->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	Unknown300->Gadget->Unknown2C_0A = 1;
-	Unknown300->Unknown_5859A0();
+	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
+	ColorPull->Gadget->Unknown2C_0A = 1;
+	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
-	Unknown300->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
-	Unknown_496AE0(Unknown300->Pull, 1);
-	Unknown64.Unknown_6870E0(Unknown300->Gadget, 0x32, View, 1, 1);
-	Unknown_61B580();
+	ColorPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
+	Unknown_496AE0(ColorPull->Pull, 1);
+	Unknown64.Unknown_6870E0(ColorPull->Gadget, 0x32, View, 1, 1);
+	Place_Color_Pull();
 }
 
 // @0x61BA80
-void StarbaseShipCustomizeInterface::Unknown_61BA80(bool on)
+void StarbaseShipCustomizeInterface::Show_Color_Pull(bool on)
 {
-	Unknown300->Pull->Set_Hidden(!on);
+	ColorPull->Pull->Set_Hidden(!on);
 }
 
 // @0x61BAC0
-void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)
+void StarbaseShipCustomizeInterface::Select_Button(int id)
 {
 
-	Unknown_61BCE0(Gadgets[id].Group);
+	Unselect_Group(Gadgets[id].Group);
 
 
 
@@ -1138,7 +1138,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BAC0(int id)
 }
 
 // @0x61BC50
-int StarbaseShipCustomizeInterface::Unknown_61BC50(short group)
+int StarbaseShipCustomizeInterface::Get_Selected_Button(short group)
 {
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
@@ -1151,7 +1151,7 @@ int StarbaseShipCustomizeInterface::Unknown_61BC50(short group)
 }
 
 // @0x61BCE0
-void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
+void StarbaseShipCustomizeInterface::Unselect_Group(short group)
 {
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	if (it == Gadgets.end()) return;
@@ -1168,11 +1168,11 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 
 
 // @0x61BD80
-void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
+void StarbaseShipCustomizeInterface::Set_Page(int page)
 {
 	InterfaceSortScopeClass sort(this);
 	Deactivate();
-	Unknown_61AF50();
+	Clear_Buttons();
 	if (FontsLoaded) {
 		TheFontManager->Remove(InterfaceMesh->Peek_Object());
 		Unknown_BE67BC->Unload(Unknown_B894A0[Page].Strings);
@@ -1180,20 +1180,20 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	}
 	switch (Page) {
 		case 1:
-			Unknown2D4 = NULL; Unknown2D8 = NULL; Unknown2DC = NULL;
-			Unknown64.Remove_Gadget(Unknown300->Gadget);
-			if (Unknown300) { delete Unknown300; }
-			Unknown300 = NULL;
+			MetalChromeModel = NULL; MetalBronzeModel = NULL; MetalCopperModel = NULL;
+			Unknown64.Remove_Gadget(ColorPull->Gadget);
+			if (ColorPull) { delete ColorPull; }
+			ColorPull = NULL;
 			break;
 		case 2:
-			Unknown240 = NULL;
+			BlankDecalTexture = NULL;
 			break;
 		case 3:
 			Unknown64.Remove_Gadget(NameGadget);
 			NameGadget = NULL;
-			Unknown64.Remove_Gadget(Unknown300->Gadget);
-			if (Unknown300) { delete Unknown300; }
-			Unknown300 = NULL;
+			Unknown64.Remove_Gadget(ColorPull->Gadget);
+			if (ColorPull) { delete ColorPull; }
+			ColorPull = NULL;
 			break;
 	}
 
@@ -1204,92 +1204,92 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	TheFontManager->Add(model);
 	Page = page;
 	FontsLoaded = true;
-	Unknown_61ADA0(1, "HULL_TAB", "hull_tab_buy_ship", 0, 0);
-	Unknown_61ADA0(2, "INSIGNIA_TAB", "insignia_tab_buy_ship", 0, 0);
-	Unknown_61ADA0(3, "NAME_TAB", "name_tab_buy_ship", 0, 0);
-	Unknown_61ADA0(4, "PAINT_TAB", "paint_tab_buy_ship", 0, 0);
+	Add_Button(1, "HULL_TAB", "hull_tab_buy_ship", 0, 0);
+	Add_Button(2, "INSIGNIA_TAB", "insignia_tab_buy_ship", 0, 0);
+	Add_Button(3, "NAME_TAB", "name_tab_buy_ship", 0, 0);
+	Add_Button(4, "PAINT_TAB", "paint_tab_buy_ship", 0, 0);
 	switch (Page) {
 		case 0:
-			Unknown_61ADA0(5, "REVIEW", "review_buy_ship01", 0x0D, 0);
-			Unknown_61ADA0(6, "CANCEL", "cancel_buy_ship01", 0, 0);
-			Unknown_61ADA0(7, "HULL_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(8, "HULL_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(9, "WING_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x0A, "WING_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x0B, "TURN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x0C, "TURN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x0D, "TURN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x0E, "TURN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2A, "PAN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x2B, "PAN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2C, "PAN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x2D, "PAN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x2E, "ZOOM_IN", NULL, 0, 0);
-			Unknown_61ADA0(0x2F, "ZOOM_OUT", NULL, 0, 0);
-			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
-			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
+			Add_Button(5, "REVIEW", "review_buy_ship01", 0x0D, 0);
+			Add_Button(6, "CANCEL", "cancel_buy_ship01", 0, 0);
+			Add_Button(7, "HULL_LEFT", NULL, 0, 0);
+			Add_Button(8, "HULL_RIGHT", NULL, 0, 0);
+			Add_Button(9, "WING_LEFT", NULL, 0, 0);
+			Add_Button(0x0A, "WING_RIGHT", NULL, 0, 0);
+			Add_Button(0x0B, "TURN_UP", NULL, 0, 0);
+			Add_Button(0x0C, "TURN_DOWN", NULL, 0, 0);
+			Add_Button(0x0D, "TURN_LEFT", NULL, 0, 0);
+			Add_Button(0x0E, "TURN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2A, "PAN_LEFT", NULL, 0, 0);
+			Add_Button(0x2B, "PAN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2C, "PAN_UP", NULL, 0, 0);
+			Add_Button(0x2D, "PAN_DOWN", NULL, 0, 0);
+			Add_Button(0x2E, "ZOOM_IN", NULL, 0, 0);
+			Add_Button(0x2F, "ZOOM_OUT", NULL, 0, 0);
+			Add_Button(0x30, "PAN", NULL, 0, 0);
+			Add_Button(0x31, "TURN", NULL, 0, 0);
 			Activate();
-			Unknown_61BAC0(1);
+			Select_Button(1);
 			Update_Button_States();
 			break;
 
 		case 1:
-			Unknown_61ADA0(5, "REVIEW_CHANGE", "review_buy_ship02", 0x0D, 0);
-			Unknown_61ADA0(6, "CANCEL", "cancel_buy_ship02", 0, 0);
-			Unknown_61ADA0(0x10, "GLOSSY", "glossy_buy_ship02", 0, 4);
-			Unknown_61ADA0(0x0F, "FLAT", "flat_buy_ship02", 0, 4);
-			Unknown_61ADA0(0x11, "METAL00", NULL, 0, 0);
-			Unknown_61ADA0(0x12, "METAL01", NULL, 0, 0);
-			Unknown_61ADA0(0x13, "METAL02", NULL, 0, 0);
-			Unknown2D4 = ((RenderObjGadgetClass *)Gadgets[0x11].Gadget)->Peek_Render_Obj();
-			Unknown2D8 = ((RenderObjGadgetClass *)Gadgets[0x12].Gadget)->Peek_Render_Obj();
-			Unknown2DC = ((RenderObjGadgetClass *)Gadgets[0x13].Gadget)->Peek_Render_Obj();
-			Unknown_61ADA0(0x14, "PRIMARY", "primary_buy_ship02", 0, 3);
-			Unknown_61ADA0(0x15, "SECONDARY", "secondary_buy_ship02", 0, 3);
-			Unknown_61ADA0(0x16, "HULL", "hull_buy_ship02", 0, 1);
-			Unknown_61ADA0(0x17, "WING", "wing_buy_ship02", 0, 1);
-			Unknown_61ADA0(0x18, "PROFESSION", "profession_buy_ship02", 0, 1);
-			Unknown_61ADA0(0x19, "ENGINE", "engine_buy_ship02", 0, 1);
-			Unknown_61ADA0(0x0B, "TURN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x0C, "TURN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x0D, "TURN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x0E, "TURN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2A, "PAN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x2B, "PAN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2C, "PAN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x2D, "PAN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x2E, "ZOOM_IN", NULL, 0, 0);
-			Unknown_61ADA0(0x2F, "ZOOM_OUT", NULL, 0, 0);
-			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
-			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
-			Unknown_61B760();
+			Add_Button(5, "REVIEW_CHANGE", "review_buy_ship02", 0x0D, 0);
+			Add_Button(6, "CANCEL", "cancel_buy_ship02", 0, 0);
+			Add_Button(0x10, "GLOSSY", "glossy_buy_ship02", 0, 4);
+			Add_Button(0x0F, "FLAT", "flat_buy_ship02", 0, 4);
+			Add_Button(0x11, "METAL00", NULL, 0, 0);
+			Add_Button(0x12, "METAL01", NULL, 0, 0);
+			Add_Button(0x13, "METAL02", NULL, 0, 0);
+			MetalChromeModel = ((RenderObjGadgetClass *)Gadgets[0x11].Gadget)->Peek_Render_Obj();
+			MetalBronzeModel = ((RenderObjGadgetClass *)Gadgets[0x12].Gadget)->Peek_Render_Obj();
+			MetalCopperModel = ((RenderObjGadgetClass *)Gadgets[0x13].Gadget)->Peek_Render_Obj();
+			Add_Button(0x14, "PRIMARY", "primary_buy_ship02", 0, 3);
+			Add_Button(0x15, "SECONDARY", "secondary_buy_ship02", 0, 3);
+			Add_Button(0x16, "HULL", "hull_buy_ship02", 0, 1);
+			Add_Button(0x17, "WING", "wing_buy_ship02", 0, 1);
+			Add_Button(0x18, "PROFESSION", "profession_buy_ship02", 0, 1);
+			Add_Button(0x19, "ENGINE", "engine_buy_ship02", 0, 1);
+			Add_Button(0x0B, "TURN_UP", NULL, 0, 0);
+			Add_Button(0x0C, "TURN_DOWN", NULL, 0, 0);
+			Add_Button(0x0D, "TURN_LEFT", NULL, 0, 0);
+			Add_Button(0x0E, "TURN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2A, "PAN_LEFT", NULL, 0, 0);
+			Add_Button(0x2B, "PAN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2C, "PAN_UP", NULL, 0, 0);
+			Add_Button(0x2D, "PAN_DOWN", NULL, 0, 0);
+			Add_Button(0x2E, "ZOOM_IN", NULL, 0, 0);
+			Add_Button(0x2F, "ZOOM_OUT", NULL, 0, 0);
+			Add_Button(0x30, "PAN", NULL, 0, 0);
+			Add_Button(0x31, "TURN", NULL, 0, 0);
+			Create_Color_Pull();
 			Activate();
-			Unknown_61BAC0(4);
-			Unknown_61B580();
+			Select_Button(4);
+			Place_Color_Pull();
 			Update_Button_States();
 			break;
 
 		case 2:
-			Unknown_61ADA0(5, "REVIEW_CHANGE", "review_buy_ship03", 0x0D, 0);
-			Unknown_61ADA0(6, "CANCEL", "cancel_buy_ship03", 0, 0);
-			Unknown_61ADA0(0x0B, "TURN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x0C, "TURN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x0D, "TURN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x0E, "TURN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x28, "LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x29, "RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2A, "PAN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x2B, "PAN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2C, "PAN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x2D, "PAN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x2E, "ZOOM_IN", NULL, 0, 0);
-			Unknown_61ADA0(0x2F, "ZOOM_OUT", NULL, 0, 0);
-			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
-			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
-			Unknown_61DAB0();
+			Add_Button(5, "REVIEW_CHANGE", "review_buy_ship03", 0x0D, 0);
+			Add_Button(6, "CANCEL", "cancel_buy_ship03", 0, 0);
+			Add_Button(0x0B, "TURN_UP", NULL, 0, 0);
+			Add_Button(0x0C, "TURN_DOWN", NULL, 0, 0);
+			Add_Button(0x0D, "TURN_LEFT", NULL, 0, 0);
+			Add_Button(0x0E, "TURN_RIGHT", NULL, 0, 0);
+			Add_Button(0x28, "LEFT", NULL, 0, 0);
+			Add_Button(0x29, "RIGHT", NULL, 0, 0);
+			Add_Button(0x2A, "PAN_LEFT", NULL, 0, 0);
+			Add_Button(0x2B, "PAN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2C, "PAN_UP", NULL, 0, 0);
+			Add_Button(0x2D, "PAN_DOWN", NULL, 0, 0);
+			Add_Button(0x2E, "ZOOM_IN", NULL, 0, 0);
+			Add_Button(0x2F, "ZOOM_OUT", NULL, 0, 0);
+			Add_Button(0x30, "PAN", NULL, 0, 0);
+			Add_Button(0x31, "TURN", NULL, 0, 0);
+			Init_Decal_Gadgets();
 			Activate();
-			Unknown_61BAC0(2);
-			Unknown314 = WWMath::Clamp_Int(Unknown318, 0, DecalLibrary->TextureArray.size() - 8);
+			Select_Button(2);
+			FirstDecalShown = WWMath::Clamp_Int(SelectedDecal, 0, DecalLibrary->TextureArray.size() - 8);
 
 
 
@@ -1299,33 +1299,33 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 
 
 
-			Unknown_61DBF0();
+			Update_Decal_Textures();
 			Update_Button_States();
 			break;
 
 		case 3:
-			Unknown_61ADA0(5, "CONFIRM", "review_buy_ship04", 0x0D, 0);
-			Unknown_61ADA0(6, "CANCEL", "cancel_buy_ship04", 0, 0);
-			Unknown_61ADA0(0x1A, "ENTER_NAME", "NAME_buy_ship04", 0, 0);
-			Unknown_61ADA0(0x0B, "TURN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x0C, "TURN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x0D, "TURN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x0E, "TURN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2A, "PAN_LEFT", NULL, 0, 0);
-			Unknown_61ADA0(0x2B, "PAN_RIGHT", NULL, 0, 0);
-			Unknown_61ADA0(0x2C, "PAN_UP", NULL, 0, 0);
-			Unknown_61ADA0(0x2D, "PAN_DOWN", NULL, 0, 0);
-			Unknown_61ADA0(0x2E, "ZOOM_IN", NULL, 0, 0);
-			Unknown_61ADA0(0x2F, "ZOOM_OUT", NULL, 0, 0);
-			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
-			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
-			Unknown_61B760();
+			Add_Button(5, "CONFIRM", "review_buy_ship04", 0x0D, 0);
+			Add_Button(6, "CANCEL", "cancel_buy_ship04", 0, 0);
+			Add_Button(0x1A, "ENTER_NAME", "NAME_buy_ship04", 0, 0);
+			Add_Button(0x0B, "TURN_UP", NULL, 0, 0);
+			Add_Button(0x0C, "TURN_DOWN", NULL, 0, 0);
+			Add_Button(0x0D, "TURN_LEFT", NULL, 0, 0);
+			Add_Button(0x0E, "TURN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2A, "PAN_LEFT", NULL, 0, 0);
+			Add_Button(0x2B, "PAN_RIGHT", NULL, 0, 0);
+			Add_Button(0x2C, "PAN_UP", NULL, 0, 0);
+			Add_Button(0x2D, "PAN_DOWN", NULL, 0, 0);
+			Add_Button(0x2E, "ZOOM_IN", NULL, 0, 0);
+			Add_Button(0x2F, "ZOOM_OUT", NULL, 0, 0);
+			Add_Button(0x30, "PAN", NULL, 0, 0);
+			Add_Button(0x31, "TURN", NULL, 0, 0);
+			Create_Color_Pull();
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			Get_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
-			Unknown_61BAC0(3);
+			Select_Button(3);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());	// NAME 2 builder
 				if (style != NULL && style->Is_Shown()) {
@@ -1336,37 +1336,37 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			break;
 	}
 	TheDX8MeshRenderer.Invalidate();
-	Unknown_61E8E0(true);
+	Update_Money_Texts(true);
 }
 
 // @0x61D180
-float *StarbaseShipCustomizeInterface::Unknown_61D180()
+float *StarbaseShipCustomizeInterface::Get_Color_Position()
 {
 	if (Page == 1) {
-		return(&Desc.Parts[Unknown30C].Settings[Unknown310].Unknown10.X);
+		return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Unknown10.X);
 	}
 	return(&Desc.Unknown3C.X);
 }
 
 // @0x61D1C0
-Vector3 *StarbaseShipCustomizeInterface::Unknown_61D1C0()
+Vector3 *StarbaseShipCustomizeInterface::Get_Color()
 {
 	if (Page == 1) {
-		return(&Desc.Parts[Unknown30C].Settings[Unknown310].Color);
+		return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Color);
 	}
 	return(&Desc.Ship_Name_Color);
 }
 
 // @0x61D200
-bool *StarbaseShipCustomizeInterface::Unknown_61D200()
+bool *StarbaseShipCustomizeInterface::Get_Matte_Flag()
 {
-	return(&Desc.Parts[Unknown30C].Settings[Unknown310].Is_Matte);
+	return(&Desc.Parts[SelectedPart].Settings[SelectedSetting].Is_Matte);
 }
 // The index locals (same code out of line) keep 0x61D260's call out of line as the client's while 0x61DF80 inlines all three reads
 // @0x61D230
-ShipCustomizationMetal *StarbaseShipCustomizeInterface::Unknown_61D230()
+ShipCustomizationMetal *StarbaseShipCustomizeInterface::Get_Metal()
 {
-	int part = Unknown30C; int setting = Unknown310; return(&Desc.Parts[part].Settings[setting].Metal);
+	int part = SelectedPart; int setting = SelectedSetting; return(&Desc.Parts[part].Settings[setting].Metal);  // NAME 2 builder [part, setting]
 }
 
 // @0x61D260
@@ -1377,86 +1377,86 @@ void StarbaseShipCustomizeInterface::Update_Button_States()
 		case 2:
 		{
 			unsigned int count = DecalLibrary->TextureArray.size();
-			bool right = (unsigned int)Unknown314 < count - 8;
-			bool left = (unsigned int)Unknown314 > 0;
+			bool right = (unsigned int)FirstDecalShown < count - 8;  // NAME 2 builder: the RIGHT button is usable
+			bool left = (unsigned int)FirstDecalShown > 0;  // NAME 2 builder: the LEFT button is usable
 			if (Gadgets[0x29].Gadget->Is_Enabled() != right) {
 				Gadgets[0x29].Gadget->Enable(right);
 			}
 			if (Gadgets[0x28].Gadget->Is_Enabled() != left) {
 				Gadgets[0x28].Gadget->Enable(left);
 			}
-			Unknown_61BAC0(2);
+			Select_Button(2);
 			return;
 		}
 
 		case 0:
 			for (i = 0; i < 3; i++) {
-				Unknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);
+				Set_Style_Visible(HullStyleNames[i], i == Desc.Hull_Style);
 			}
 			for (i = 0; i < 3; i++) {
-				Unknown_61AD30(WingStyleNames[i], i == Desc.Wing_Style);
+				Set_Style_Visible(WingStyleNames[i], i == Desc.Wing_Style);
 			}
-			Unknown_61BAC0(1);
+			Select_Button(1);
 			return;
 
 		case 1:
-			if (Unknown310 == 0) {
-				Unknown_61BAC0(0x14);
+			if (SelectedSetting == 0) {
+				Select_Button(0x14);
 			} else {
-				Unknown_61BAC0(0x15);
+				Select_Button(0x15);
 			}
-			if (*Unknown_61D200()) {
-				Unknown_61BAC0(0x0F);
+			if (*Get_Matte_Flag()) {
+				Select_Button(0x0F);
 			} else {
-				Unknown_61BAC0(0x10);
+				Select_Button(0x10);
 			}
-			switch (Unknown30C) {
+			switch (SelectedPart) {
 				case 0:
-					Unknown_61BAC0(0x16);
+					Select_Button(0x16);
 					break;
 				case 2:
-					Unknown_61BAC0(0x17);
+					Select_Button(0x17);
 					break;
 				case 1:
-					Unknown_61BAC0(0x18);
+					Select_Button(0x18);
 					break;
 				case 3:
-					Unknown_61BAC0(0x19);
+					Select_Button(0x19);
 					break;
 			}
-			Unknown_61BA80(Desc.Parts[Unknown30C].Settings[Unknown310].Metal == METAL_NONE);
-			if (*Unknown_61D230() != METAL_NONE) {
+			Show_Color_Pull(Desc.Parts[SelectedPart].Settings[SelectedSetting].Metal == METAL_NONE);
+			if (*Get_Metal() != METAL_NONE) {
 				Gadgets[0x10].Gadget->Enable(false);
 				Gadgets[0x0F].Gadget->Enable(false);
 			} else {
 				Gadgets[0x10].Gadget->Enable(true);
 				Gadgets[0x0F].Gadget->Enable(true);
 			}
-			Unknown_61BAC0(4);
+			Select_Button(4);
 			return;
 
 		case 3:
-			Unknown_61BAC0(3);
+			Select_Button(3);
 			return;
 	}
 }
 
 // @0x61DAB0
-void StarbaseShipCustomizeInterface::Unknown_61DAB0()
+void StarbaseShipCustomizeInterface::Init_Decal_Gadgets()
 {
 	char name[0x14];
-	Unknown_61ADA0(0x1C, "D00", "NONE_buy_ship03", 0, 2);
+	Add_Button(0x1C, "D00", "NONE_buy_ship03", 0, 2);
 	for (int i = 1; i < 9; i++) {
 		_snprintf(name, sizeof(name), "D%02d", i);
-		Unknown_61ADA0(i + 0x1C, name, NULL, 0, 2);
+		Add_Button(i + 0x1C, name, NULL, 0, 2);
 	}
-	Unknown240 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("BLACK.TGA", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
+	BlankDecalTexture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("BLACK.TGA", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 }
 
 // @0x61DBF0
-void StarbaseShipCustomizeInterface::Unknown_61DBF0()
+void StarbaseShipCustomizeInterface::Update_Decal_Textures()
 {
-	Unknown_61BCE0(2);
+	Unselect_Group(2);
 
 	FontSys *none = TheFontManager->Get_Style("NONE_buy_ship03", InterfaceMesh->Peek_Object());
 	if (none != NULL && none->SoundEnabled) {
@@ -1469,14 +1469,14 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 		if (sub == NULL) {
 			continue;
 		}
-		if (Unknown314 + i == 0) {
-			Unknown_61AD30("NONE_buy_ship03", true);
-			Unknown_495FD0(sub, Unknown240.Peek(), 0);
+		if (FirstDecalShown + i == 0) {
+			Set_Style_Visible("NONE_buy_ship03", true);
+			Unknown_495FD0(sub, BlankDecalTexture.Peek(), 0);
 		} else {
-			RefCountPtr<TextureClass> texture = DecalLibrary->Get_Texture(Unknown314 + i - 1);
+			RefCountPtr<TextureClass> texture = DecalLibrary->Get_Texture(FirstDecalShown + i - 1);  // NAME 2 builder: the decal's texture
 			Unknown_495FD0(sub, texture.Peek(), 0);
-			if (Unknown314 + i == Unknown318) {
-				Unknown_61BAC0(i + 0x1C);
+			if (FirstDecalShown + i == SelectedDecal) {
+				Select_Button(i + 0x1C);
 			}
 		}
 		sub->Release_Ref();
@@ -1954,54 +1954,54 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 
 
 // @0x61DF80
-void StarbaseShipCustomizeInterface::Unknown_61DF80()
+void StarbaseShipCustomizeInterface::Rotate_Metal_Models()
 {
 	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	float slow = time * 0.3f;
 	float fast = time * 2.0f;
-	if (Unknown2D4 != NULL) {
-		Matrix3D tm = Unknown2D4->Get_Transform();
-		if (*Unknown_61D230() == METAL_CHROME) {
-			Unknown244[0].Rotate_Y(fast);
+	if (MetalChromeModel != NULL) {
+		Matrix3D tm = MetalChromeModel->Get_Transform();  // NAME 2 builder: the swatch's transform
+		if (*Get_Metal() == METAL_CHROME) {
+			MetalModelTransforms[0].Rotate_Y(fast);
 		} else {
-			Unknown244[0].Rotate_Y(slow);
+			MetalModelTransforms[0].Rotate_Y(slow);
 		}
 		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index("METAL00");
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
-		InterfaceMesh->Peek_Object()->Control_Bone(bone, Unknown244[0]);
-		Matrix3D newtm(Unknown244[0]);
+		InterfaceMesh->Peek_Object()->Control_Bone(bone, MetalModelTransforms[0]);
+		Matrix3D newtm(MetalModelTransforms[0]);  // NAME 2 builder: the turned transform
 		newtm.Set_Translation(tm.Get_Translation());
-		Unknown2D4->Set_Transform(newtm);
+		MetalChromeModel->Set_Transform(newtm);
 		Gadgets[0x11].Gadget->Update_Flash_Transform();
 	}
-	if (Unknown2D8 != NULL) {
-		Matrix3D tm = Unknown2D8->Get_Transform();
-		if (*Unknown_61D230() == METAL_BRONZE) {
-			Unknown244[1].Rotate_Y(fast);
+	if (MetalBronzeModel != NULL) {
+		Matrix3D tm = MetalBronzeModel->Get_Transform();  // NAME 2 builder: the swatch's transform
+		if (*Get_Metal() == METAL_BRONZE) {
+			MetalModelTransforms[1].Rotate_Y(fast);
 		} else {
-			Unknown244[1].Rotate_Y(slow);
+			MetalModelTransforms[1].Rotate_Y(slow);
 		}
 		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index("METAL01");
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
-		InterfaceMesh->Peek_Object()->Control_Bone(bone, Unknown244[1]);
-		Matrix3D newtm(Unknown244[1]);
+		InterfaceMesh->Peek_Object()->Control_Bone(bone, MetalModelTransforms[1]);
+		Matrix3D newtm(MetalModelTransforms[1]);  // NAME 2 builder: the turned transform
 		newtm.Set_Translation(tm.Get_Translation());
-		Unknown2D8->Set_Transform(newtm);
+		MetalBronzeModel->Set_Transform(newtm);
 		Gadgets[0x12].Gadget->Update_Flash_Transform();
 	}
-	if (Unknown2DC != NULL) {
-		Matrix3D tm = Unknown2DC->Get_Transform();
-		if (*Unknown_61D230() == METAL_COPPER) {
-			Unknown244[2].Rotate_Y(fast);
+	if (MetalCopperModel != NULL) {
+		Matrix3D tm = MetalCopperModel->Get_Transform();  // NAME 2 builder: the swatch's transform
+		if (*Get_Metal() == METAL_COPPER) {
+			MetalModelTransforms[2].Rotate_Y(fast);
 		} else {
-			Unknown244[2].Rotate_Y(slow);
+			MetalModelTransforms[2].Rotate_Y(slow);
 		}
 		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index("METAL02");
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
-		InterfaceMesh->Peek_Object()->Control_Bone(bone, Unknown244[2]);
-		Matrix3D newtm(Unknown244[2]);
+		InterfaceMesh->Peek_Object()->Control_Bone(bone, MetalModelTransforms[2]);
+		Matrix3D newtm(MetalModelTransforms[2]);  // NAME 2 builder: the turned transform
 		newtm.Set_Translation(tm.Get_Translation());
-		Unknown2DC->Set_Transform(newtm);
+		MetalCopperModel->Set_Transform(newtm);
 		Gadgets[0x13].Gadget->Update_Flash_Transform();
 	}
 }
@@ -2012,7 +2012,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DF80()
 
 
 // @0x61E730
-void StarbaseShipCustomizeInterface::Unknown_61E730(FlashingGadgetEvent *event, GadgetClass *sender)
+void StarbaseShipCustomizeInterface::Play_Rollover_Sound(FlashingGadgetEvent *event, GadgetClass *sender)  // NAME 2 builder [event 2, sender 2]
 {
 	FAIL_IF(!event) return;
 	GadgetClass *gadget = event->Gadget;
@@ -2051,7 +2051,7 @@ int *StarbaseShipCustomizeInterface::Unknown_61E8B0() {	// NAME 1 neutral: retur
 
 
 // @0x61E8E0
-void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
+void StarbaseShipCustomizeInterface::Update_Money_Texts(bool any)
 {
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
 	const DeltaMoney *money;	// NAME 2 builder
@@ -2061,7 +2061,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 		money = Find_Changed<DeltaMoney>(aux, "Money");
 	}
 	if (money) {
-		Unknown320 = money->Get_Value();
+		Money = money->Get_Value();
 		FontSys *text = NULL;
 		switch (Page) {
 			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;
@@ -2071,7 +2071,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 		}
 		if (text) {
 			std::string line("Credits: ");
-			line += Unknown320.Amount_As_Text(true);
+			line += Money.Amount_As_Text(true);
 			text->Change_Text(line.c_str(), 0);
 		}
 	}
@@ -2084,7 +2084,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 	}
 	if (text) {
 		std::string line("Cost: ");
-		line.append(Unknown328.Amount_As_Text(true));
+		line.append(ChangeCost.Amount_As_Text(true));
 		text->Change_Text(line.c_str(), 0);
 	}
 	FontSys *name = NULL;
@@ -2100,13 +2100,13 @@ void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 }
 
 // @0x61EF60
-void StarbaseShipCustomizeInterface::Unknown_61EF60()
+void StarbaseShipCustomizeInterface::Ask_Confirmation()
 {
-	if (Unknown328 == MoneyType()) {
+	if (ChangeCost == MoneyType()) {
 		View->Get_Unknown34()->Unknown_588A70("NO_CHANGES", 0, NULL, 0x140, 0, 0);
-	} else if (Unknown320 >= Unknown328) {
+	} else if (Money >= ChangeCost) {
 		char text[128];
-		_snprintf(text, sizeof(text), "Total changes cost %s credits. Proceed with update?", Unknown328.Amount_As_Text(false).c_str());
+		_snprintf(text, sizeof(text), "Total changes cost %s credits. Proceed with update?", ChangeCost.Amount_As_Text(false).c_str());
 		View->Get_Unknown34()->Unknown_588A70("SHIP_CONFIRMATION", 0, text, 0x140, 0, 0);
 	} else {
 		View->Get_Unknown34()->Unknown_588A70("NEED_FUNDS", 0, NULL, 0x140, 0, 0);
@@ -2120,8 +2120,8 @@ void StarbaseShipCustomizeInterface::Process_Confirmation()
 		int button = View->Get_Unknown34()->Unknown_5890B0("SHIP_CONFIRMATION");
 		if (button) {
 			if (button == 1) {
-				Unknown23C = 5;
-				Unknown239 = true;
+				LeaveMode = 5;
+				IsLeaving = true;
 			}
 			View->Get_Unknown34()->Deactivate();
 		}
@@ -2135,15 +2135,15 @@ void StarbaseShipCustomizeInterface::Process_Confirmation()
 }
 
 // @0x61F180
-void StarbaseShipCustomizeInterface::Unknown_61F180()
+void StarbaseShipCustomizeInterface::Update_Cost()
 {
-	if (Unknown334) {
-		Unknown328 = RecustomizationCost.Unknown_849AC0(&OriginalDesc, &Desc);
+	if (IsShipReceived) {
+		ChangeCost = RecustomizationCost.Unknown_849AC0(&OriginalDesc, &Desc);
 	}
 }
 
 // @0x61F1D0
-void StarbaseShipCustomizeInterface::Unknown_61F1D0()
+void StarbaseShipCustomizeInterface::Send_Starbase_Request()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
 	int id = client->Get_Player_ID();	// NAME 3 agree qwen+sonnet
@@ -2155,33 +2155,33 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 void StarbaseShipCustomizeInterface::Start_Recustomize(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int hull, int wing, int profession, int engine)
 {
 	HullVariant = hull;
-	Unknown334 = true;
+	IsShipReceived = true;
 	WingVariant = wing;
 	ProfessionVariant = profession;
 	EngineVariant = engine;
 	OriginalDesc = *desc;
 	Desc = *desc;
 	if (Desc.Selected_Decal != 0x7FFFFFF) {
-		Unknown318 = (Desc.Selected_Decal >= 0) ? Desc.Selected_Decal + 1 : Desc.Selected_Decal;
+		SelectedDecal = (Desc.Selected_Decal >= 0) ? Desc.Selected_Decal + 1 : Desc.Selected_Decal;
 	}
 	RecustomizationCost = *cost;
-	Unknown_61AFC0();
+	Rebuild_Ship();
 	Unknown_6211D0(SBaseView->Get_Client()->Peek_Environment_Map_Manager());
-	Unknown_61F180();
-	Unknown_621390(Unknown318, DecalLibrary);
-	Unknown_61F180();
+	Update_Cost();
+	Unknown_621390(SelectedDecal, DecalLibrary);
+	Update_Cost();
 	Update_Name_Color();
 	int i;
 	for (i = 0; i < 3; i++) {
-		Unknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);
+		Set_Style_Visible(HullStyleNames[i], i == Desc.Hull_Style);
 	}
 	for (i = 0; i < 3; i++) {
-		Unknown_61AD30(WingStyleNames[i], i == Desc.Wing_Style);
+		Set_Style_Visible(WingStyleNames[i], i == Desc.Wing_Style);
 	}
 }
 
 // @0x61F690
-void StarbaseShipCustomizeInterface::Unknown_61F690()
+void StarbaseShipCustomizeInterface::Send_Recustomize_Done()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
 	int id = client->Get_Player_ID();	// NAME 3 agree qwen+sonnet
