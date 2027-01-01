@@ -55,6 +55,7 @@ import json
 import os
 import queue
 import re
+import struct
 import subprocess
 import sys
 import tarfile
@@ -1075,6 +1076,13 @@ def stage1_objects(out, stage1):
 # follow the length of its source path (D311), and so the stand-in objects equal the ones that tree gave. A stand-in
 # file our tree changed since the merge base (or a patch that no longer applies to ours) stops the link: the stand-in
 # on build/2004-02-05 needs updating; --allow-stale links anyway (diagnosis only).
+# The objects EA's update of 2004-03-17 compiled again without a change that shows in their code (inferred from their
+# data's place, no other evidence). LINK's second stage
+# takes an object whose header's time stamp differs out and puts it in again, and a common symbol that only this object
+# defines then lands in another hole of .bss (ui_registration.obj's two do: stage1.map against the final map).
+# DeltaTemplate<HullPreviewStatusEnum>::TypeID is sclient.obj's alone: in the client it is at 0xBDA90C, behind the
+# update's guard 0xBDA909 (ui_registration.obj's), and its first place 0xC41558 is left empty.
+EXACT_RECOMPILED = ('app/obj/sclient.obj',)
 STAGE1_BRANCH = 'build/2004-02-05'
 STAGE1_REF = os.environ.get('ENB_STAGE1_REF') or 'origin/' + STAGE1_BRANCH    # ENB_STAGE1_REF: a local ref, to
 # link a run branch against stand-ins that already carry it (origin's branch can follow only once the run is on master)
@@ -1105,7 +1113,8 @@ def stage1_plan():
         _git_run('fetch', 'origin', f'+refs/heads/{STAGE1_BRANCH}:refs/remotes/{STAGE1_REF}')
     base = _git_run('merge-base', 'HEAD', STAGE1_REF).stdout.decode().strip()
     names = _git_run('diff', '--name-only', '--no-renames', base, STAGE1_REF).stdout.decode('utf-8').splitlines()
-    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names if n]
+    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names
+                  if n and not n.startswith('docs/')]      # no compiler reads docs/ (attempts.csv stopped the link)
 
 
 def _blob(spec):
@@ -1375,6 +1384,23 @@ def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=()
         return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial, stage1, pairs)
 
 
+def recompiled_objects(out, pairs):
+    """EXACT_RECOMPILED's (stage-1 object, ours): the same object, its header's time stamp one second older."""
+    have = {os.path.basename(f).lower() for _, f in pairs}
+    again = []
+    for rel in EXACT_RECOMPILED:
+        f = os.path.join(out, *rel.split('/'))
+        if os.path.basename(f).lower() in have or not os.path.exists(f):
+            continue
+        data = bytearray(open(f, 'rb').read())
+        struct.pack_into('<I', data, 4, struct.unpack_from('<I', data, 4)[0] - 1)
+        older = os.path.join(out, 'programs', 'recompiled', os.path.basename(f))
+        os.makedirs(os.path.dirname(older), exist_ok=True)
+        open(older, 'wb').write(data)
+        again.append((older, f))
+    return again
+
+
 def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None,
               pairs=None):
     """Compile a program and the stubs in the VM and link them against out/<lib>/<lib>.lib,
@@ -1388,6 +1414,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     if stage1 and not exact:
         raise SystemExit('--stage1 is for client-exact only')
     pairs = pairs if pairs is not None else stage1_objects(out, stage1) if stage1 else []
+    if pairs:
+        pairs = list(pairs) + recompiled_objects(out, pairs)
     link_sys = [EXACT_SYS_REPLACE.get(n, n) for n in LINK_SYS] if exact else LINK_SYS
     if exact:
         extra_objs = list(extra_objs) or exact_objects(out)

@@ -422,7 +422,7 @@ void PolicyClass::Bind(PolicyStateClass *state, DeltaContainer *root)
 {
 	unsigned int count = Sets.size();
 	for (unsigned int i = 0; i < count; i++) {
-		bool enabled = state->Conditions[i].second; Sets[i]->Enabled = enabled;
+		bool enabled = state->Conditions[i].Value; Sets[i]->Enabled = enabled;	// NAME 2 builder
 	}
 	const char *name = root->Name.Get_String(); if (Compiled != 0 && Compiled->Root == name) {
 		return;
@@ -494,17 +494,17 @@ PolicyStateClass::PolicyStateClass(int count) : Dirty(true)
 
 PolicyStateClass::~PolicyStateClass()
 {
-	for (std::pair<RefCountPtr<AuxDataRuleContext>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {	// NAME 2 builder
-		entry->first->Attach(0, 0);
+	for (ConditionStruct *entry = Conditions.begin(); entry != Conditions.end(); entry++) {	// NAME 2 builder
+		entry->Condition->Attach(0, 0);
 	}
 }
 
 void PolicyStateClass::Evaluate(int a, int b)
 {
-	for (std::pair<RefCountPtr<AuxDataRuleContext>, bool> *entry = Conditions.begin(); entry != Conditions.end(); entry++) {	// NAME 2 builder
-		bool value = entry->first->Evaluate(a, b);
-		if (value != entry->second) {
-			entry->second = value;
+	for (ConditionStruct *entry = Conditions.begin(); entry != Conditions.end(); entry++) {	// NAME 2 builder
+		bool value = entry->Condition->Evaluate(a, b);	// NAME 2 builder
+		if (value != entry->Value) {
+			entry->Value = value;
 			Dirty = true;
 		}
 	}
@@ -512,9 +512,9 @@ void PolicyStateClass::Evaluate(int a, int b)
 
 void PolicyStateClass::Set(int index, bool value)
 {
-	std::pair<RefCountPtr<AuxDataRuleContext>, bool> &entry = Conditions[index];	// NAME 2 builder
-	if (entry.second != value) {
-		entry.second = value;
+	ConditionStruct &entry = Conditions[index];	// NAME 2 builder
+	if (entry.Value != value) {
+		entry.Value = value;
 		Dirty = true;
 	}
 }
@@ -522,7 +522,7 @@ void PolicyStateClass::Set(int index, bool value)
 void PolicyStateClass::Add(const RefCountPtr<AuxDataRuleContext> &condition)
 {
 	int index = Conditions.size();
-	Conditions.push_back(std::pair<RefCountPtr<AuxDataRuleContext>, bool>(condition, false));
+	Conditions.push_back(ConditionStruct(condition, false));
 	condition->Attach(this, index);
 }
 

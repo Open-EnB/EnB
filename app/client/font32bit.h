@@ -18,7 +18,7 @@ class Font32Bit : public FontClass, public RefCountClass  // NAME 5 thunk confir
 		// the implicit destructor: 0x6BBCC0 (deleting 0x6BBC90)
 
 		virtual int Char_Pixel_Width(char c) const;									// 0x6BCC40
-		virtual int String_Pixel_Width(char const * string) const;					// 0x6BCBB0
+		virtual int String_Pixel_Width(char const * str) const;					// 0x6BCBB0  // NAME 5 thunk confirmed [str 5 assert]: FAIL_IF(!str)
 		virtual int Get_Width(void) const { return(CharWidthTable['H']); }			// 0x6BBC20
 		virtual int Get_Height(void) const { return(CharHeight); }					// 0x6BBC40
 		virtual Point2D Print(char const * string, ::Surface & surface, Rect const & cliprect, Point2D const & point, ConvertClass const & converter, unsigned char const * remap = NULL) const;	// 0x6BCC70 (does nothing)

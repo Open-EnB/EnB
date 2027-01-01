@@ -4,6 +4,8 @@
 #include <ole2.h>
 #include "settings_store.h"
 
+CComModule _Module;	// 0xBE87E8: ATL's module; its slot is this object's alone (0x88 bytes and LINK's fifth end at 0xBE8888, where the store's object starts)  // NAME 2 builder: atlbase.h requires this name
+
 // @0x7C96F0
 STDMETHODIMP GameDispatch::get_AudioInfo(BSTR *pVal)	// NAME 5 string [pVal 5 string]: client TYPELIB 1 (was Unknown_0C)
 {

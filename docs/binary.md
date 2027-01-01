@@ -1311,6 +1311,12 @@ recompiled in a changed form and linked again over the `.ilk`):
   the two-stage link below puts it there). A placed literal takes up4(len), no pad.
 - *Old bytes do not survive*: a freed slot no literal reuses is zeroed, and so is the rest of a slot a shorter
   literal took. Only an old literal's slot size, never its text, shows in the final image.
+- *A common symbol that only the recompiled object defines* is taken out and put in again, and lands in another hole
+  of `.bss`; its old place stays empty (2027-01-01: ui_registration.obj's two go from 0xC415xx to 0xBDA9xx between
+  our stage1.map and the final map). An object recompiled without a change in its code does the same: the client has
+  sclient.obj's one such symbol, DeltaTemplate<HullPreviewStatusEnum>::TypeID, at 0xBDA90C behind the update's guard
+  0xBDA909, and its first place 0xC41558 empty, so EA compiled sclient.cpp again (`build.py` EXACT_RECOMPILED links the
+  same object in stage 1 with a header time stamp one second older; only touching the file changes nothing).
 - The update rewrites the map. LINK compares the objects' time stamps at a second's resolution: an object rewritten
   in the second of the previous link is not seen as changed (the update then changes nothing).
 
