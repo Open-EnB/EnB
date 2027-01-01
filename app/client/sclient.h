@@ -228,7 +228,7 @@ class SClientMovieCallbackClass	// NAME 1: neutral (D10)
 public:
 	SClientMovieCallbackClass(SpaceClientClass *client) { Client = client; }
 	virtual SpaceClientClass *Get_Client() { return(Client); }	// +0x00 0x74BEA0  // NAME 2: what it returns
-	virtual void Set_Override_Camera(RefCountClass *object) { Client->Set_Override_Camera(object); }	// +0x04 0x74BEC0: SpaceClientClass's 0x74C370	// NAME 2 builder [object 1]: the movie callback's camera; was Unknown04
+	virtual void Unknown_04(RefCountClass *object) { Client->Set_Override_Camera(object); }	// +0x04 0x74BEC0: SpaceClientClass's 0x74C370	// NAME 1 neutral [object 1]: the slot of scriptedmovie.h's ScriptedMovieInterfaceClass::Unknown_04, to be named with it (mclient.cpp overrides it too)
 
 	SpaceClientClass *Client;									// +0x04  // NAME 2: what it holds
 };

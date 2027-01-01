@@ -876,12 +876,12 @@ void ScriptedMovieViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 {
 	G_ASSERT(ClientInterface);
 	if (on) {
-		ClientInterface->Set_Override_Camera(ScriptedCamera);
+		ClientInterface->Unknown_04(ScriptedCamera);
 		Set_Done();
 
 
 	} else {
-		ClientInterface->Set_Override_Camera(0);
+		ClientInterface->Unknown_04(0);
 	}
 }
 
