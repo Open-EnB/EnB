@@ -414,7 +414,7 @@
  "summary": {
   "freesets": {},
   "functions_held": 125,
-  "held_pairs": 14,
+  "held_pairs": 15,
   "kinds": {
    "budget-other": {
     "error": 0,
@@ -451,11 +451,11 @@
    },
    "dead-read": {
     "error": 0,
-    "evidenced": 8,
+    "evidenced": 9,
     "exact": 14,
-    "free": 2,
+    "free": 1,
     "gains": 0,
-    "holds": 9,
+    "holds": 10,
     "marked": 1,
     "measured": 11,
     "rows": 15
@@ -509,7 +509,7 @@
  },
  "rows": [
   {"address": "0x5F3770", "exact": true, "file": "app/client/ui_registration.cpp", "found": "code: accessor begin x7", "function": "RegistrationInterface::Unknown_5F3770", "hint": "144 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1733, 1815], "marked": {"holds": ["0x5F3770", "0x604E70", "0x604F50"], "kind": "dead-read x4", "lines": [1733, 1815]}, "measure": {"base_exact": 315, "form": "r2_deadread_5F3770", "gained": [], "lost": ["0x5F3770", "0x604E70", "0x604F50"], "lost_ledger": ["0x5F3770", "0x604E70", "0x604F50"], "mixed": false, "verdict": "holds"}, "size": 18848, "source": "UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();", "status": "budget-held, source unproven"},
-  {"address": "0x6CA0C0", "exact": true, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [146, 158], "measure": {"base_exact": 10, "form": "r0_deadread_6CA0C0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "both exact (device not needed)"},
+  {"address": "0x6CA0C0", "exact": true, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [146, 158], "measure": {"base_exact": 24, "form": "r0_deadread_6CA0C0", "gained": [], "lost": ["0x6CA0C0"], "lost_ledger": ["0x6CA0C0"], "mixed": false, "verdict": "holds"}, "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "budget-held, client-evidenced: client bytes: the client's own head / tail Get_Length() statements: a whole Get_Length (empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD; without both the full verify loses 0x6CA0C0 (trybatch's 'not needed' did not hold)"},
   {"address": "0x7BCA70", "exact": true, "file": "app/client/radar_system.cpp", "found": "code: accessor Get_Radius x1", "function": "RadarSystem::Unknown_7BCA70", "hint": "63 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [111], "measure": {"base_exact": 40, "form": "r0_deadread_7BCA70", "gained": [], "lost": ["0x7BCA70"], "lost_ledger": ["0x7BCA70"], "mixed": false, "verdict": "holds"}, "size": 2608, "source": "avatar->Get_Radius();", "status": "budget-held, client-evidenced: client bytes: the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"},
   {"address": "0x5CC9D0", "exact": true, "file": "app/client/ui_option_font.cpp", "found": "code: if (0) x1", "function": "OptionFontInterface::One_Time", "hint": "2 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [173], "measure": {"base_exact": 53, "form": "r0_deadread_5CC9D0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "size": 1201, "source": "if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }", "status": "both exact (device not needed)"},
   {"address": "0x5629E0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_Sort_Level x1", "function": "ChatPanelInterface::One_Time", "kind": "dead-read", "lines": [454], "size": 1102, "source": "Buttons[i]->FontStyle->Get_Sort_Level();", "status": "unmeasured"},
