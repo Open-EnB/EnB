@@ -19,6 +19,8 @@ each name with name type "name", i.e. exactly as exported. The stub DLL is disca
 The SDK's mss32.lib also carries one static member, `MSS_auto_cleanup` (the client has it at
 0xA03A30, just before the Miles thunks: `atexit` of a wrapper that calls `AIL_shutdown`, then
 `return 0`); `lib` compiles that from the source below and adds it to the library.
+AIL_shutdown is declared there without `__declspec(dllimport)`: the client's 0xA03A40 is a jump
+to the import thunk 0xA03AC8, not through the import table.
 """
 import argparse
 import os
@@ -36,7 +38,7 @@ DEF = os.path.join(HERE, 'mss32.def')
 AUTO_CLEANUP = r'''/* MSS_auto_cleanup: the static member of RAD's mss32.lib (client 0xA03A30). mss.h's
    AIL_startup() macro calls it first; it registers AIL_shutdown to run at exit. */
 #include <stdlib.h>
-__declspec(dllimport) void __stdcall AIL_shutdown(void);
+void __stdcall AIL_shutdown(void);
 static void __cdecl MSS_shutdown_at_exit(void) { AIL_shutdown(); }
 int __cdecl MSS_auto_cleanup(void)
 {
