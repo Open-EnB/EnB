@@ -42,12 +42,17 @@ How to use it: `client` names a body and its window. Later than ours by a wave: 
 wrapper one level deeper does). Class A ahead of B: something completes A earlier. A member ahead of a function
 template's instance: its class must be complete before that instance is deduced.
 
+BYTES OF IL (measured 2027-01-01, inpkeys): a reference to a symbol costs 2 bytes while its index is below 0x8000 and 4 from
+there on, so only in a unit near 32,768 symbols does a declaration without a body move an offset. A line record takes 3 bytes
+up to line 127, 5 from line 128. The length of the source path and of %TEMP% moves none.
+
 MEASURED (2026-12-22). Rule 1: 683 app units, 29,720 functions, 6 out of place (the offset alone 3,935, shuffled offsets
 22,209). Rule 2: 600 of 600 random programs no version of the rule had seen (`check 600 --seed 10000`; its nulls: one
 member at a time 408, the work list last in first out 7). The implicit members and the class order by START are read
 and seen in real units and small tests, not covered by `check`: rule 2 is not proven on whole units.
 INFERRED: that the client's functions refer to what ours do (`client` uses our references); that a symbol without a
 client address is emitted when the rule asks for it.
+NOT THREAD-SAFE: compile_unit names its folders after the process; run variants with include folders in processes of their own.
 NOT MODELLED: bodies parsed inside a namespace, explicit instantiation, a unit that uses another's .pch, local classes.
 """
 import argparse
