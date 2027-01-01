@@ -1867,7 +1867,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x403BAC	0x628BF0	?insert@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHUShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UShipCustGadgetStruct@@@2@@std@@_N@2@ABU?$pair@$$CBHUShipCustGadgetStruct@@@2@@Z		13905	off		
 0x403BB1	0x87F1E0	?Get_Data_Size@NoteContentPacketClass@@UAEHXZ		1865	on		confirmed
 0x403BB6	0x6E4940	??_GAttachEffectClass@@UAEPAXI@Z		1865	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x403BBB	0x5380B0	?Add_Special@ItemExaminationInterfaceSpecialsWindow@@QAEXABVClientItemSpecialProperty@@@Z	?Add_Special@UIItemExaminationSpecialsClass@@QAEXPAVClientItemPropertySpecialClass@@@Z	1865	on	prop; sig ItemExaminationInterfaceSpecialsWindow	confirmed
+0x403BBB	0x5380B0	?Add_Special@ItemExaminationInterfaceSpecialsWindow@@QAEXPAVClientItemPropertySpecialClass@@@Z	?Add_Special@UIItemExaminationSpecialsClass@@QAEXPAVClientItemPropertySpecialClass@@@Z	9175	off	prop	
 0x403BC0	0x854ED0	?Decrypt_Data@CordCon@@AAEXPAEHG@Z	?Decrypt_Data@CordCon@@QAEXPAEHG@Z	1867	on	t1c-access ours ?Decrypt_Data@CordCon@@QAEXPAEHG@Z	confirmed
 0x403BC5	0x718770	??_GClientSideHermitePositionalStateClass@@UAEPAXI@Z	??_GUnknown718510Class@@UAEPAXI@Z	1868	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x403BCA	0x7E0180	?Slot2@Sub14CImplClass@@UAEXXZ		7061	off		
@@ -2948,7 +2948,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40548E	0x6EAFA0	?Unknown_6EAFA0@@YAPAVEffectClass@@PAVINIClass@@PBDIIIIPAVClientClass@@MPAM@Z	?Unknown_6EAFA0@@YAPAVEffectObjectClass@@PAVINIClass@@PBDIIIIPAVClientClass@@MPAM@Z	14552	off	prop	
 0x405493	0x700E00	??_G?$DeltaTemplate@I@@UAEPAXI@Z	??_G?$DeltaTemplateClass@I@@UAEPAXI@Z	2960	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
 0x405498	0x682C70	?insert@?$vector@V?$RefCountPtr@VChatLineData@@@@V?$allocator@V?$RefCountPtr@VChatLineData@@@@@std@@@std@@QAEXPAV?$RefCountPtr@VChatLineData@@@@IABV3@@Z	?insert@?$vector@V?$RefCountPtr@VChatLineClass@@@@V?$allocator@V?$RefCountPtr@VChatLineClass@@@@@std@@@std@@QAEXPAV?$RefCountPtr@VChatLineClass@@@@IABV3@@Z	2960	on	prop	confirmed
-0x40549D	0x535970	?Add_Option@ItemExaminationInterfaceOptionsWindow@@QAEXABVClientItemOptionProperty@@@Z	?Add_Option@UIItemExaminationOptionsClass@@QAEXPAVClientItemPropertyOptionClass@@@Z	2963	on	prop; sig ItemExaminationInterfaceOptionsWindow	confirmed
+0x40549D	0x535970	?Add_Option@ItemExaminationInterfaceOptionsWindow@@QAEXPAVClientItemPropertyOptionClass@@@Z	?Add_Option@UIItemExaminationOptionsClass@@QAEXPAVClientItemPropertyOptionClass@@@Z	9903	off	prop	
 0x4054A2	0x706790	??_G?$DeltaTemplateAccessorClass@W4GuildRankType@@@@UAEPAXI@Z		10392	off		
 0x4054A7	0x69E510	?Unknown_69E510@StarbaseViewClass@@QAEXVMatrix3D@@@Z	?Unknown_69E510@SBaseViewClass@@QAEXVMatrix3D@@@Z	5992	off	prop	
 0x4054B1	0x89E630	?Get_Priority@MessageTimePacketClass@@UAEHXZ		2967	on		confirmed
@@ -5043,7 +5043,6 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4085A8	0x66C470	?Set_Texture@RenderObjGadgetClass@@UAEXPAVTextureClass@@@Z	?Unknown_90@RObjGadgetClass@@UAEXPAVTextureClass@@@Z	4943	on	prop; t2-lvmethod override group 310:36:UAEXPAVTextureClass@@@Z -> Set_Texture; chance 8.8e-05 n2m1	confirmed
 0x4085AD	0x8681C0	?Process_Packet@GameEditorCreateFinalPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_7540Class@@UAE_NPAX@Z	4945	on	t2-class Packet_7540Class->GameEditorCreateFinalPacketClass chance 3e-16 S11	confirmed
 0x4085B2	0x6809B0	?Unknown_6809B0@ChatWindowClass@@QAEXXZ		14260	off		
-0x4085B7	0x52E9E0	??0ClientItemPropertySpecialSkillRequirementClass@@QAE@AAVSpaceClientClass@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1_N@Z		4948	on	sig ClientItemPropertySpecialSkillRequirementClass	confirmed
 0x4085BC	0x44D370	?insert@?$vector@PAVPxBox@@V?$allocator@PAVPxBox@@@std@@@std@@QAEPAPAVPxBox@@PAPAV3@ABQAV3@@Z		4950	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4085C1	0x8A2050	??0ActivateNextRenderStateOncePacketClass@@QAE@PAVPacketClass@@@Z	??0ActivateNextRenderStateOncePacketClass@@QAE@PAVRawPacketClass@@@Z	4954	on	prop	confirmed
 0x4085C6	0x493D80	?Create_Projection@ProjectionSourceClass@@QAEXXZ	?Create_Projection@ProjectorCasterClass@@QAEXXZ	3011	off	prop	
@@ -12015,7 +12014,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4128FF	0x7A7450	?Unknown_7A7450@GalaxyMapRender@@QAEXXZ	?Unknown_7A7450@GalaxyMapRenderClass@@QAEXXZ	4104	off	nested GalaxyMap classes, unsigned keys 2026-12-22	
 0x412909	0x864750	?Get_Debug_String@GlobalCreateCharacterPacketClass@@UAEHPADH@Z	?Print@GlobalCreateCharacterPacketClass@@UAEHPADH@Z	10478	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x412913	0x77AA10	??1?$ArrayList@VWstring@@@@QAE@XZ		10480	on		confirmed
-0x412918	0x5331B0	?Add_Attribute@ItemExaminationInterfaceAttributesWindow@@QAEXABVClientItemAttributeProperty@@@Z	?Add_Attribute@UIItemExaminationAttributesClass@@QAEXPAVClientItemPropertyAttributeClass@@@Z	10480	on	prop; sig ItemExaminationInterfaceAttributesWindow	confirmed
+0x412918	0x5331B0	?Add_Attribute@ItemExaminationInterfaceAttributesWindow@@QAEXPAVClientItemPropertyAttributeClass@@@Z	?Add_Attribute@UIItemExaminationAttributesClass@@QAEXPAVClientItemPropertyAttributeClass@@@Z	5762	off	prop	
 0x41291D	0x529100	??1?$RefCountPtr@VClientItemDescriptionProperty@@@@QAE@XZ		10482	on	t2-class nam 2027-01-01	confirmed
 0x412922	0x5834F0	??1IncapacitanceDetailsRequestPacket@@UAE@XZ	??1IncapacitanceRequestPacketClass@@UAE@XZ	10483	on	t2-class IncapacitanceRequestPacketClass->IncapacitanceDetailsRequestPacket chance 6.8e-15 S00	confirmed
 0x41292C	0x51A5E0	??_EUVBufferClass@@UAEPAXI@Z		10486	on		confirmed
