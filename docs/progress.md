@@ -354,7 +354,7 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
 
 1. **The last image bytes.** Each group has a known mechanism; what is missing is evidence or a user's word, not a search:
    ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control); 0x68C160 (22, and about 33 that follow it: only a
-   parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
+   parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, not adopted: the user, 2027-01-01; patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
    tried, placeholders stay, D319); skill_ability_names (the struct's name).
 2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. 0x5F3770 has no room for 2 more units of cost (`inlinetrace.py`). Check with
    `emitorder.py client app/input/inpkeys.cpp` and an exact link after such an edit.
