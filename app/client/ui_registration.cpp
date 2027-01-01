@@ -1260,16 +1260,16 @@ void RegistrationInterface::Unknown_5F3600()
 
 
 
+// The test std::find_if takes in 0x5F3770: the entry of the card type list with the chosen type's ID. It holds the type by
+// reference (the client loads the ID after the empty-list test; a copied ID is loaded before it)
+struct RegistrationCardTypeMatchStruct  // NAME 2 builder: order-fit, provisional (the inline sites and the load of the ID); was the loop written out
+{
+	RegistrationCardTypeMatchStruct(const RegistrationUnknown5A8Struct &type) : Type(type) {}  // NAME 2 builder [type 2]
+	bool operator () (const RegistrationUnknown5A8Struct &entry) const { return(entry.Unknown00 == Type.Unknown00); }  // NAME 2 builder [entry 2]
+	const RegistrationUnknown5A8Struct &Type;  // NAME 2 builder: the chosen card type
+};
 
-
-
-
-
-
-
-
-
-// @0x5F3770 (cases in jump table 0x5F7214's layout order; case 0xC country block in client order, card-type loop exits on end(), D272 UnknownD8.begin() x4 before case 0xD tutorial + x4 post-return)
+// @0x5F3770 (cases in jump table 0x5F7214's layout order; case 0xC country block in client order; the card type search is std::find_if, whose inline sites make the client's out-of-line calls without a device)
 void RegistrationInterface::Unknown_5F3770(int state)
 { __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop __asm nop
 	Deactivate();
@@ -1507,17 +1507,17 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F9A90();
 				Unknown108[0x22].Combo->Select(0);
 				{
-					std::vector<RegistrationUnknown5A8Struct>::iterator entry = Unknown5A8.begin();
-					std::vector<RegistrationUnknown5A8Struct>::iterator last = Unknown5A8.end();
-					for (; entry != last; entry++) {
-						if ((*entry).Unknown00 == Unknown478.Unknown94.Unknown00) {
-							break;
-						}
-					}
+					std::vector<RegistrationUnknown5A8Struct>::iterator entry = std::find_if(Unknown5A8.begin(), Unknown5A8.end(), RegistrationCardTypeMatchStruct(Unknown478.Unknown94));  // NAME 2 builder [entry]: the chosen type in the card type list
 					if (entry != Unknown5A8.end()) {
 						Unknown108[0x22].Combo->Select(entry - Unknown5A8.begin());
 					}
 				}
+
+
+
+
+
+
 				Unknown_5F2F90(0x14, "`3HZZZ", 4, 5);
 				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
 				if (Unknown478.ExpireMonth > 0) { Unknown108[0x14].Combo->Select(Unknown478.ExpireMonth - 1); } else { Unknown108[0x14].Combo->Select(0); }
@@ -1710,17 +1710,17 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F9A90();
 				Unknown108[0x22].Combo->Select(0);
 				{
-					std::vector<RegistrationUnknown5A8Struct>::iterator entry = Unknown5A8.begin();
-					std::vector<RegistrationUnknown5A8Struct>::iterator last = Unknown5A8.end();
-					for (; entry != last; entry++) {
-						if ((*entry).Unknown00 == Unknown478.Unknown94.Unknown00) {
-							break;
-						}
-					}
+					std::vector<RegistrationUnknown5A8Struct>::iterator entry = std::find_if(Unknown5A8.begin(), Unknown5A8.end(), RegistrationCardTypeMatchStruct(Unknown478.Unknown94));  // NAME 2 builder [entry]: the chosen type in the card type list
 					if (entry != Unknown5A8.end()) {
 						Unknown108[0x22].Combo->Select(entry - Unknown5A8.begin());
 					}
 				}
+
+
+
+
+
+
 				Unknown_5F2F90(0x14, "`3HZZZ", 4, 5);
 				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
 				if (Unknown478.ExpireMonth > 0) { Unknown108[0x14].Combo->Select(Unknown478.ExpireMonth - 1); } else { Unknown108[0x14].Combo->Select(0); }
@@ -1736,7 +1736,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2B20(0x2d,"`4OZZZZZZ","`23ZZZZZZZZZZ",0,0,0);
 				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D4",0,0,0);
 				Unknown_5F2B20(7,"MIDDLE_BUTTON","`21ZZZZZZZZZZ",0,0,0);
-				Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4, holds 0x5F3770 0x604E70 0x604F50 with line 1815 (N36 2026-12-06: measured "free" at trybatch's keys, where 0x5F3770 is not exact, but its residue 14 -> 526 without them) (D272: exact 0x6092D0 cuts and 0x5F6D01..0x5F6D41 out of line)
+				Unknown_5F3510(7, Unknown1D0);
 				if (!Unknown1CD) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("`2KZZZZZZZZZZZZZZZZZZZZ")) {
 						UnknownBC->Get_Unknown198()->Start_Tutorial("`2KZZZZZZZZZZZZZZZZZZZZ", false);
@@ -1818,7 +1818,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	}
 	InterfaceMemberClass::Activate();
 	Activate();
-	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x3 (2: residue 338) after the return, holds 0x5F3770 0x604E70 0x604F50 with line 1733 (D272: nested budget for case 0xC 0x6092D0 cuts)
+	TheDX8MeshRenderer.Invalidate();
 }
 
 

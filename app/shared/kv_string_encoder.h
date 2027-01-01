@@ -16,8 +16,8 @@
 #include "kv_acc_string.h"
 
 // KVEncoderBaseClass's string adds, kv_encoder_base.cpp's 0x4B4C50-0x4B51F0 (0x4B4A70 is the base's Add). Their declarations
-// stay out of kv_encoder_base.h for aux_roots.cpp's symbol pad (no pad is exact for all six with them there, workflow.md 3.3):
-// interim, D137; the same object layout, `this` the encoder.
+// stay out of kv_encoder_base.h: as its members they shift co.cpp's symbol keys (2027-01-01: 20 image bytes worse, attempts.csv
+// 0x4B4C50); interim, D137; the same object layout, `this` the encoder.
 class KVStringEncoderClass : public KVEncoderBaseClass	// NAME 1: interim, what it adds (D10)
 {
 public:
