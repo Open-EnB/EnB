@@ -179,7 +179,7 @@ After §3.2, what remains of `importer.py` is:
 * the agent and lock handling;
 * `RECONSTRUCTED`'s ~950 app file descriptions.
 
-Thirteen tools import the module: build.py, trial.py, trial_all.py, tryv2.py, tryvariants.py, trydiff.py, flagsweep.py, auxpad.py,
+Twelve tools import the module: build.py, trial.py, trial_all.py, tryv2.py, tryvariants.py, trydiff.py, flagsweep.py,
 zhall.py, refresh_expected.py, appfile.py, dated.py and run_reference.py. Split it into:
 
 | Module | Holds |

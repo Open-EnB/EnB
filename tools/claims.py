@@ -17,7 +17,8 @@ exact (neither `in_tree` nor `ambiguous` in the ledger docs/data/imports), at mo
 they share a function. A claim says which functions you rebuild, not which files you may edit.
 
 A board unit claims one entry of a puzzle board: `name GalaxyMapGateClass` (docs/data/name-bounties.md: find or land the
-class's original name) or `bss co` (docs/data/bss-order.md: put the object's .bss in the client's order).
+class's original name) or `bss co` (docs/data/bss-order.md: put the object's .bss in the client's order), or
+`describe app/client/ui_friends` (docs/data/describe.md: give the placeholders of a .cpp and its .h names that describe them).
 
 A device unit claims functions that are exact already but held by a budget device (docs/data/budget-devices.json,
 tools/re/budgetdev.py: a dead read, an invented inline helper, a pragma), to replace the device with the client's
@@ -66,6 +67,7 @@ APP_FUNCTIONS = os.path.join(ROOT, 'docs', 'data', 'app-functions.json')
 DEVICES = os.path.join(ROOT, 'docs', 'data', 'budget-devices.json')
 BOUNTIES = os.path.join(ROOT, 'docs', 'data', 'name-bounties.json')
 BSS = os.path.join(ROOT, 'docs', 'data', 'bss-order.json')
+DESCRIBE = os.path.join(ROOT, 'docs', 'data', 'describe.json')
 PAD_HELD = os.path.join(ROOT, 'docs', 'data', 'pad-held.json')
 IMPORTS = None                  # the ledger (docs/data/imports, tools/vc6/ledger.py); a path or revision for tests
 
@@ -83,7 +85,7 @@ MAINTAINER = {'OWNER', 'MEMBER'}
 MARK = re.compile(r'<!-- enb-claim (\{.*?\}) -->', re.S)
 TITLE = re.compile(r'^\s*claim\s*:\s*(.+?)\s*$', re.I)
 DEVICE = re.compile(r'^device\s+(.+)$', re.I)
-BOARD = re.compile(r'^(name|bss)\s+(\S+)$', re.I)
+BOARD = re.compile(r'^(name|bss|describe)\s+(\S+)$', re.I)
 ADDRESS = re.compile(r'^0x[0-9a-f]+$', re.I)
 PAD_HELD_NOTE = ('held by the symbol keys only (docs/data/pad-held.json, D279): tuning declarations to reach them '
                  'does not hold while budget devices are still being replaced, so they are left for the final pass. '
@@ -232,9 +234,12 @@ class Index:
 
     def resolve_board(self, kind, name):
         """(normalized unit, [id]) of a board entry: `name CLASS` (docs/data/name-bounties.md) or `bss OBJECT`
-        (docs/data/bss-order.md). No function is held: the id, above every client address, stands for the entry, so
+        (docs/data/bss-order.md) or `describe FILE` (docs/data/describe.md; the .cpp and its .h are one entry). No function is held: the id, above every client address, stands for the entry, so
         two claims of one entry overlap and nothing else does."""
-        path, key, doc = ((BOUNTIES, 'names', 'name-bounties.md') if kind == 'name' else (BSS, 'objects', 'bss-order.md'))
+        path, key, doc = {'name': (BOUNTIES, 'names', 'name-bounties.md'), 'bss': (BSS, 'objects', 'bss-order.md'),
+                          'describe': (DESCRIBE, 'files', 'describe.md')}[kind]
+        if kind == 'describe':
+            name = re.sub(r'\.(cpp|h|inl)$', '', name.replace('\\', '/'), flags=re.I)
         entries = []
         if os.path.exists(path):
             with open(path, encoding='utf-8') as fh:

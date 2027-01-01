@@ -518,7 +518,7 @@ def work_of(rel):
 
 def load_unit(rel, work):
     srcmap = []
-    lines, bounds, _ = ks.faithful(ks.preprocess(rel, work), keep_pads=False, srcmap=srcmap)
+    lines, bounds, _ = ks.faithful(ks.preprocess(rel, work), srcmap=srcmap)
     return lines, bounds, srcmap
 
 

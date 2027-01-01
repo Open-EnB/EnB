@@ -6,16 +6,22 @@ a byte comparison against a binary this repository does not contain.
 
 ## Where the work is now
 
-Nearly every function of the client compiles back to its bytes. What is left has three boards, each generated from
-measurements, each row one claim with a clear end. Pick any; they do not depend on each other.
+Nearly every function of the client compiles back to its bytes. What is left has four boards, each generated from
+the tree, each row one claim with a clear end. Pick any; they do not depend on each other. **The naming board has the most open
+work, and needs neither VC6 nor a guess at what Westwood wrote: start there.**
 
 | Board | A row is | It is done when | Needs VC6? | Claim |
 |---|---|---|---|---|
+| [Naming](docs/data/describe.md) | a file whose functions and members are still called `Unknown...` | each name describes the thing, or says why it cannot; or 40 are settled | No | `describe app/client/FILE` |
 | [Budget devices](docs/data/budget-devices.md) | code Westwood did not write that holds an exact function (D302) | the client's own form replaces it and no pair is lost | Yes | `device 0xADDR` |
 | [`.bss` order](docs/data/bss-order.md) | an object whose variables are not in the client's order | the object leaves the board and no pair is lost | to land; the search is Python only | `bss OBJECT` |
 | [Name bounties](docs/data/name-bounties.md) | a class whose original name we do not know, or know and have not landed | `bounty.py try` says FOUND, or the proven name is in the source | to land; the search is Python only | `name CLASS` |
 
-**Budget devices.** Start with the rows that hold pairs (the `Measured` table, `budget-held`). The new form is backed by
+**Naming.** Read the code, say what each thing is or does, and tag it. [docs/naming-guide.md](docs/naming-guide.md) has the steps, the checks
+and the few renames that can move bytes. A reasoned "cannot tell" counts as much as a name. These pull requests land after a
+maintainer has read them.
+
+**Budget devices.** Nearly every row is settled by client evidence; take one only with a new idea. Start with the rows that hold pairs (the `Measured` table, `budget-held`). The new form is backed by
 client.exe (bytes, a call, a string, an assert, RTTI) and the pull request names that evidence. Trading a device for
 another form without evidence is not a replacement. A device you tested and could not replace is worth a row in
 `docs/data/attempts.csv` (`tools/re/attempts.py`): it counts as a finished claim.

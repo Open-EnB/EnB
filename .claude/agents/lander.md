@@ -10,7 +10,7 @@ reads only your final message, so the logs stay with you and the result goes bac
 You are given: worktree names (`.work/wt/NAME`, branch `wt/NAME`) in landing order, the target branch
 (`run/<date>`), and optionally addresses whose loss is already accepted (by the user, or by the coordinator
 under D240 / D246). Work from the repository
-root. Read `tools/vc6/README.md`'s rows for `wt.py`, `standins.py`, `sendpad.py` and `linkgate.py` only if a
+root. Read `tools/vc6/README.md`'s rows for `wt.py`, `standins.py` and `linkgate.py` only if a
 step below does not behave as described (`grep -n` for the row; it is one long line each).
 
 ## Steps
@@ -31,7 +31,7 @@ step below does not behave as described (`grep -n` for the row; it is one long l
    --lock-wait 6000 > .work/log/land-<first name>.log 2>&1; tail -25 .work/log/land-<first name>.log`
    Run it as a background command (`run_in_background`) and wait for its exit notification: a verify outlasts
    a foreground call's timeout, and a bring-over stopped that way keeps its python, the importer lock and its
-   lease. Never stop it; never start a second one. (The pad retune, `--sendpad`, is on by default.) Two or more names land as one batch with one verify. Add `--no-link` only when every commit touches
+   lease. Never stop it; never start a second one. Two or more names land as one batch with one verify. Add `--no-link` only when every commit touches
    docs/ or tools/ alone.
 4. A refusal: read the log's last lines, classify it (below), act only where the table says you may, and
    try again at most once per branch.
@@ -39,7 +39,6 @@ step below does not behave as described (`grep -n` for the row; it is one long l
 | The log says | You do |
 |---|---|
 | The importer lock was not acquired in time | Run it once more with `--lock-wait 12000` |
-| sclient.cpp pairs lost and the pad sweep (on by default) found no window | Report: the builder re-sweeps in its worktree after `wt.py rebase NAME` |
 | An address lost outright that the brief lists as accepted (D66; D240: a client-evidenced form's loss the builder reported; D246: the coordinator's valve) | Report it with the address: the accepted-corrections entry must be on the target first, and that is the coordinator's commit |
 | Any other address lost outright | Report address, file, the branch that lost it and the landing's gain (the coordinator decides under D246's valve). Never land it, never accept it yourself |
 | A conflict in a file that is not generated (the scratch is left mid-pick) | `python tools/vc6/wt.py remove <batch>.bo` if the tool says the scratch remains, then report file and commit: the builder runs `wt.py rebase NAME` |

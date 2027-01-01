@@ -25,7 +25,7 @@
 
 class KVStringAccessorClass;
 
-// (D104: the login objects' accessor; aux_roots.cpp's symbol pad keeps its constructors in place, workflow.md 3.3)
+// (D104: the login objects' accessor)
 // A pair's accessor over a member (the character slot's: vtables 0xB0C594 quad, 0xB0C5CC long)
 template<class T> class KVAccessorImplClass : public KVAccessorClass<T>	// NAME 5 thunk probable; was KVPointerAccessorClass
 {
@@ -81,8 +81,8 @@ public:
 		}
 		List->Add(new KVTemplatePairClass<T>(Make_Key(name), accessor, even, odd));
 	}
-	// (any member declared here moves aux_roots.cpp's VC6 symbol count: its pad absorbs these,
-	// workflow.md 3.3)
+	// (a member declared here shifts the VC6 symbol keys of every file that includes this header, co.cpp
+	// among them; the four string adds are declared in kv_string_encoder.h for that reason)
 	// The typed adds the login objects' visitors call (D104: they were the login interface header's
 	// LoginKVVisitorClass): a pair over a pointer to the member, kept when the mask has either bit class
 	void Add(int mask, const char *name, char *buffer, int size);		// 0x4B4A70 (kv_encoder_base.cpp)

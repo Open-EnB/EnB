@@ -26,8 +26,7 @@ three family constructors in aux_item.h / aux_manu.h / aux_buff.h, and stubs/aux
 wrote was byte-exact and nothing was left to extract (`check`), so the files are hand-maintained source since. The
 placement tables their notes cite by name (SPLITS, GROUP_VTS, MEMBER_OOC, SEND_OOC, INCLASS_ROOT_DTOR, ...) and the
 client evidence each recorded are in this file's history (`git log -S SPLITS -- tools/re/auxroots.py`). The two
-symbol pads it held (co.cpp's CoSymbolPadType, aux_roots_send.h's AuxRootsSendSymbolPadType) are written straight
-into the source by tools/vc6/auxpad.py set, sendpad.py and keyshift.py set.
+symbol pads it held (co.cpp's and aux_roots_send.h's) left the source on 2026-12-06 (D279).
 """
 import argparse
 import json
