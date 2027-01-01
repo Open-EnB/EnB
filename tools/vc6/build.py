@@ -196,9 +196,9 @@ def rsp_text_of(cmd, work, srcs, listings=False, pch=None):
     pch_opts = vc6.pch_options(cmd[0], work)
     if pch and pch_opts:
         pch_opts = [f'/Fp"{work}\\{pch}"']
-    return '\r\n'.join(cmd + pch_opts + (listing_flags(work) if listings else [])
+    return vc6.tree_named('\r\n'.join(cmd + pch_opts + (listing_flags(work) if listings else [])
                         + [f'/Fo"{work}\\obj\\\\"']
-                        + [f'"{f}"' for f, _ in srcs]) + '\r\n'
+                        + [f'"{f}"' for f, _ in srcs])) + '\r\n'
 
 
 def build_lib(lib, out, listings=False, incremental=False):
@@ -337,7 +337,7 @@ def _compile_only(lib, out, rels):
             vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\compile_{lib}.tar"', check=False)
             with tarfile.open(tar) as f:
                 f.extractall(t)
-            log = open(os.path.join(t, 'cl.log'), encoding='latin1').read()
+            log = vc6.tree_real(open(os.path.join(t, 'cl.log'), encoding='latin1').read())
             shutil.copyfile(os.path.join(t, 'cl.log'), os.path.join(dst, 'compile.log'))
             names = {os.path.basename(r).lower() for r in compiled}
             errors = [l.strip() for l in log.splitlines() if ' error ' in l
@@ -525,7 +525,7 @@ DIAG = re.compile(r'^(.*?)\((\d+)\) ?: (fatal error|error|warning) (C\d+): (.*)$
 
 
 def summarize(lib, paths, dst, bat_text):
-    log = open(os.path.join(dst, 'cl.log'), encoding='latin1').read()
+    log = vc6.tree_real(open(os.path.join(dst, 'cl.log'), encoding='latin1').read())
     names = {os.path.basename(p).lower(): p for p in paths}
     current = None
     per = collections.OrderedDict((os.path.basename(p), {'errors': [], 'warnings': 0}) for p in paths)
@@ -1416,7 +1416,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
 
     def rsp(flags, files, objdir, defines):
         cmd = [flags] + [f'/I "{f}"' for f, _ in incs] + [f'/D "{d}"' for d in defines] + checked_flags()[1]
-        return '\r\n'.join(cmd + [f'/Fo"{work}\\{objdir}\\\\"'] + [f'"{vc6.under_root(f)[0]}"' for f in files]) + '\r\n'
+        return vc6.tree_named('\r\n'.join(
+            cmd + [f'/Fo"{work}\\{objdir}\\\\"'] + [f'"{vc6.under_root(f)[0]}"' for f in files])) + '\r\n'
 
     lines = [f'cd /d "{work}\\libs"', 'tar -xf ..\\libs.tar', 'del ..\\libs.tar', f'cd /d "{work}"']
     for tag2, flags, files, objdir, defines in (
@@ -1622,11 +1623,14 @@ def main():
                          + '\n'.join(changed[:20]))
     if a.pool:
         with I.pool_lease(a.pool, a.holder_pid):
-            build(libs, a.out, a.listings, a.incremental)
+            res = build(libs, a.out, a.listings, a.incremental)
     else:
-        build(libs, a.out, a.listings, a.incremental)
+        res = build(libs, a.out, a.listings, a.incremental)
     if not a.no_unresolved:
         unresolved(a.out, a.report)
+    failed = sum(len(s['failed']) for s in res.values())
+    if failed:      # (exit 0 before run 2027-01-01: 36 files without an object went on to the link unseen)
+        raise SystemExit(f'build: {failed} file(s) failed')
 
 
 if __name__ == '__main__':

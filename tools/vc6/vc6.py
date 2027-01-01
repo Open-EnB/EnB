@@ -43,11 +43,14 @@ import io
 import json
 import locale
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tarfile
 import threading
 import time
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vc6config  # noqa: E402
@@ -413,6 +416,46 @@ def vm_path(path_or_rel):
     return ROOT + BS + rel.replace('/', BS)
 
 
+# The tree's name to cl (run 2027-01-01). c1xx orders some symbols of an object by heap addresses that move with the
+# length of the paths it is given (the /I list, the sources), not with their text: the same commit compiled in
+# .work\wt\<name> and in C:\EnBDevelopment\EnB gave 39 of ww3d2's 108 objects and 83 of app's 769 in another symbol order,
+# and the client's straw/xstraw order only in the latter. So a tree that is not ROOT\EnB is named to cl through the
+# junction TREE_ALIAS, exactly as long as ROOT\EnB: one commit, one set of objects, wherever its tree stands.
+TREE_MAIN = ROOT + BS + 'EnB'
+TREE_ALIAS = ROOT + BS + 'Ewt'
+
+
+def _tree():
+    """This tree's path as cl would be given it, or None when it is TREE_MAIN itself (named as it is)."""
+    tree = vm_path(REPO).rstrip('.\\/')
+    return None if tree.lower() == TREE_MAIN.lower() else tree
+
+
+def tree_named(text):
+    """TEXT (a cl command or response file) with this tree's paths spelled through TREE_ALIAS."""
+    tree = _tree()
+    return text if tree is None else re.sub(re.escape(tree) + r'(?=[\\/"])', lambda m: TREE_ALIAS, text, flags=re.I)
+
+
+def tree_real(text):
+    """The reverse, for cl's messages: TREE_ALIAS's paths as this tree's own."""
+    tree = _tree()
+    return text if tree is None else re.sub(re.escape(TREE_ALIAS) + r'(?=[\\/])', lambda m: tree, text, flags=re.I)
+
+
+def _tree_junction():
+    """Make TREE_ALIAS reach this tree: batch lines for a VM (made again each time, as _alias_setup's junction), or the
+    junction itself on this machine (local mode: parallel compiles share it, so only when it points elsewhere)."""
+    tree = _tree()
+    if tree is None:
+        return []
+    if LOCAL:
+        with _alias_guard:
+            _local_junction(TREE_ALIAS, tree)
+        return []
+    return [f'if exist "{TREE_ALIAS}" rmdir "{TREE_ALIAS}"', f'mklink /J "{TREE_ALIAS}" "{tree}" >nul']
+
+
 VM_LOCK_WAIT = int(os.environ.get('ENB_VM_LOCK_WAIT', '3600'))  # seconds a compile waits for its VM
 
 
@@ -660,8 +703,16 @@ def ensure_work():
 def run_bat(lines):
     """Run batch lines in the VM after VCVARS32; returns the CompletedProcess."""
     ensure_work()
-    bat = '@echo off\r\n' + '\r\n'.join(vc_env_lines() + list(lines)) + '\r\n'
     name = f'run_{_tag()}.bat'
+    # its own temp folder on the workstation: cl names its intermediate files by process id only, and two compilers
+    # at once in %TEMP% took each other's (run 2027-01-01: 36 app files without an object, 8 objects damaged silently).
+    # Always 33 characters, as the workstation's own %TEMP%: cl's symbol order moves with this path's length too
+    # (21 of 1,062 objects with a longer one)
+    tmp = f'{WORK}\\t{zlib.crc32(f"{os.getpid()}_{_tag()}".encode()):09x}' if LOCAL else None
+    own = [f'set TMP={tmp}', f'set TEMP={tmp}'] if LOCAL else []
+    if LOCAL:
+        os.makedirs(tmp, exist_ok=True)
+    bat = '@echo off\r\n' + '\r\n'.join(vc_env_lines() + own + _tree_junction() + list(lines)) + '\r\n'
     send_temp('enb_vc6_' + name, bat.encode(locale.getpreferredencoding(False)), WORK + '\\' + name)
     p = ssh(f'cmd /c "{WORK}\\{name}"', check=False)
     if LOCAL:       # one per thread id: on the workstation they piled up in WORK by the hundred (D311)
@@ -669,6 +720,7 @@ def run_bat(lines):
             os.remove(WORK + '\\' + name)
         except OSError:
             pass
+        shutil.rmtree(tmp, ignore_errors=True)
     return p
 
 
@@ -753,20 +805,25 @@ def _alias_setup(srcs, local_dir, alias):
 _alias_guard = threading.Lock()
 
 
+def _local_junction(link, target):
+    """LINK a directory junction to TARGET on this machine, made again when it points elsewhere (under _alias_guard)."""
+    os.makedirs(os.path.dirname(link), exist_ok=True)
+    try:
+        cur = os.readlink(link).replace('\\\\?\\', '')
+    except OSError:
+        cur = None
+    if cur is None or os.path.normcase(os.path.abspath(cur)) != os.path.normcase(os.path.abspath(target)):
+        if cur is not None or os.path.lexists(link):
+            subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
+        p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, target], capture_output=True, text=True)
+        if p.returncode:
+            raise SystemExit(f'vc6: mklink /J {link} {target} failed: {p.stdout}{p.stderr}')
+
+
 def _local_alias(base, link, target, drive, rest):
     """_alias_setup's junction and subst on this machine (local mode), under a thread lock."""
     with _alias_guard:
-        os.makedirs(os.path.dirname(link), exist_ok=True)
-        try:
-            cur = os.readlink(link).replace('\\\\?\\', '')
-        except OSError:
-            cur = None
-        if cur is None or os.path.normcase(os.path.abspath(cur)) != os.path.normcase(os.path.abspath(target)):
-            if cur is not None or os.path.lexists(link):
-                subprocess.run(['cmd', '/c', 'rmdir', link], capture_output=True)
-            p = subprocess.run(['cmd', '/c', 'mklink', '/J', link, target], capture_output=True, text=True)
-            if p.returncode:
-                raise SystemExit(f'vc6: mklink /J {link} {target} failed: {p.stdout}{p.stderr}')
+        _local_junction(link, target)
         if not os.path.exists(drive + '\\'):
             p = subprocess.run(['subst', drive.upper(), base], capture_output=True, text=True)
         if not os.path.isdir(f'{drive}\\{rest}\\'):
@@ -906,6 +963,7 @@ def _compile(srcs, incs, defines, flags, out, setup=()):
     objdir = f'{WORK}\\obj_{stamp}'
     cmd = [flags] + [f'/I "{f}"' for f, _ in incs] + [f'/D "{d}"' for d in defines]
     cmd += pch_options(flags, objdir) + [f'/Fo"{objdir}\\\\"'] + [f'"{f}"' for f, _ in srcs]
+    cmd = [tree_named(c) for c in cmd]
     cl = 'cl ' + ' '.join(cmd)
     if len(cl) > 8000:
         # past cmd.exe's 8191-character line and CreateProcess's 32767 (app's 664 sources made 32786:
@@ -927,7 +985,7 @@ def _compile(srcs, incs, defines, flags, out, setup=()):
     except SystemExit:
         pass  # nothing compiled
     ssh(f'cmd /c rmdir /s /q "{objdir}" & del "{WORK}\\obj_{stamp}.tar"', check=False)
-    return p.returncode, p.stdout + p.stderr
+    return p.returncode, tree_real(p.stdout + p.stderr)
 
 
 def main():

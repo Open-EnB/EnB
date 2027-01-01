@@ -277,7 +277,7 @@ def _rsp(cmd, stamp):
     rsp = f'ks_{stamp}.rsp'
     local = os.path.join(os.environ.get('TEMP', '.'), 'enb_' + rsp)
     with open(local, 'w', newline='') as f:
-        f.write('\r\n'.join(cmd) + '\r\n')
+        f.write(vc6.tree_named('\r\n'.join(cmd)) + '\r\n')
     vc6.ensure_work()
     vc6.scp(local, vc6.remote(vc6.WORK + BS + rsp))
     os.remove(local)
