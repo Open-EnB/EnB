@@ -39,6 +39,7 @@ template <class T>
 class ExprMathEval : public RefCountClass	// NAME 5 thunk confirmed; was ExprMathEvalClass
 {
 public:
+	typedef RefCountPtr<ExprMathEval<T> > PtrType;	// NAME 2 builder: a counted pointer to a node
 	virtual ~ExprMathEval() {}								// NAME 3 [~ExprMathEval]: explicit dtor order
 	virtual T Evaluate(ExprMathContextClass<T> *context) = 0;	// +8  // NAME 3 [Evaluate]
 	virtual bool Is_Constant() = 0;								// +0xC  // NAME 3 [Is_Constant]
@@ -112,7 +113,6 @@ protected:
 };
 
 // The arithmetic operators (flag 1).
-
 
 
 
