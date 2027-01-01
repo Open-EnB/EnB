@@ -4,6 +4,17 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2027-01-01 (afternoon; coordinator session on run/2027-01-02, follows #872, the user at hand): the order of VC6's adjustor thunks is read; the 2002 build judges names and forms; 0 pairs lost, image unchanged
+
+- **Adjustor thunks:** C1XX walks a unit's classes in the order of `address & 0x3FFF` (workflow.md §3.4): 9 of 9 traced compiles, five wrong masks 0 of 9. This is why longer names move the image,
+  and the rule behind ww3d2's ten thunks.
+- **Budget forms** (rul): `Get_Accel_Value` is gone (AccelClass::Get_Value gives the bytes at its three sites). Six marks became proofs: no caller budget fits the calls with the helper written out
+  (`inlinetrace.py fit`; 43 of 43 controls). Of the 24 written copy operators none can be implicit.
+- **The 2002 build as a judge** (o02): `table2002.py` pairs 3,188 of 5,987 changed functions (400 hidden pairs: 290 right, 0 wrong, 110 refused). Eight names now rest on assert text. Three inline
+  forms traced, all supported.
+- **Calls:** the 11 helpers known by shape only stay: both readings give the same bytes and nothing contradicts them. `Restore` is the member's name, so the method is `Restore_Shortcut_List`.
+- **Image:** 8,047,287 of 8,053,720, 136 bytes left, 0 functions worse or better than at #872.
+
 ### 2027-01-01 (day; coordinator session on run/2027-01-01-day, PR #872, the user at hand): the last three budget devices without client evidence are gone; VC6's inline rule read out of C2.DLL
 
 - **Landed first:** contributors' #865, #866, #867 on master, master into #864, #864 merged by the user; build/2004-02-05 pushed at b0f8a50a3.
@@ -359,7 +370,8 @@ replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 136 bytes left.
 
 1. **The last image bytes.** Each group has a known mechanism; what is missing is evidence or a user's word, not a search:
-   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; new lead: the lengths of names in the headers move them too, workflow.md §3.4, "The length of a member's"); 0x68C160 (22, and about 33 that follow it: only a
+   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; the rule is read: classes in the order of `address & 0x3FFF`, workflow.md §3.4 "The length of a member's"; next: trace the units of the ten thunks with
+   [vtablewalk.py](attempts/vtable_walk/vtablewalk.py) and work out how many bytes of text the client's order asks for ahead of each class); 0x68C160 (22, and about 33 that follow it: only a
    parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, not adopted: the user, 2027-01-01; patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
    tried, placeholders stay, D319); skill_ability_names (the struct's name).
 2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. 0x5F3770 has no room for 2 more units of cost (`inlinetrace.py`). Check with
@@ -367,9 +379,9 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
 3. **Names** ([data/name-bounties.md](data/name-bounties.md)): `wordsearch.py` and the near hits of run 2027-01-01 (sigpass: 256 against 52.8 expected by
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
-4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): no device without client evidence is left (D302).
+4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): two marked rows are left: cordcon.cpp:185 (five natural loop forms cost about 190 rows each) and `ContextMapStruct` (not tried).
 5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 4,078 open names in 452 units, open to contributors and to runs alike. A name of another length can move image bytes
-   (workflow.md §3.4, "The length of a member's"): find the rule, and link the exact image after each naming landing. Regenerate
+   (workflow.md §3.4, "The length of a member's"): link the exact image after each naming landing. Regenerate
    the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
    parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.
