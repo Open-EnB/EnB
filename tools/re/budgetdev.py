@@ -2004,6 +2004,13 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/frameint.cpp', 'FrameInterfaceClass::Build_Memory_Statistics'): ('client bytes',
         "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
         "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
+    # Both helpers are EA's (docs/progress.md, 2026-12-22 afternoon, #819). The individual controls are in #863.
+    ('app/shared/enbassetmgr.cpp', 'Munge_Render_Obj_Name', 'inline-helper'): ('client bytes',
+        "0x48B220 calls _strlwr at 0x48B35F and pushes '#%s!%gH%gS%gV%g' at 0x48B396 for sprintf, the scale + HSV "
+        "form of Zero Hour's W3DAssetManager.cpp (#819). Expanding this site alone also matches"),
+    ('app/shared/enbassetmgr.cpp', 'Munge_Texture_Name', 'inline-helper'): ('shape at 4 sites',
+        "_strlwr then sprintf with '#%s!H%gS%gV%g' at 0x48B937, 0x48CC3C, 0x48D00F and 0x48ED47 (format pushes). "
+        "Expanding the three source calls puts 0x48C590 before 0x48C500, reversing the client's order (#863)"),
     # DEV, run 2026-12-09-day (item 0b (a)): helpers whose inlined code is the same at every call site of exact
     # client functions, and rows that name no device
     ('app/shared/px.cpp', 'Overlap'): ('shape at 8 sites',
