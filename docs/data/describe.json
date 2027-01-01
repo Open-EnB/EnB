@@ -12,16 +12,6 @@
    "included_by": 7
   },
   {
-   "name": "app/client/co",
-   "functions": 50,
-   "members": 27,
-   "globals": 6,
-   "parameters": 1,
-   "locals": 0,
-   "open": 84,
-   "included_by": 82
-  },
-  {
    "name": "app/client/sclient_views",
    "functions": 50,
    "members": 32,
@@ -30,16 +20,6 @@
    "locals": 0,
    "open": 82,
    "included_by": 6
-  },
-  {
-   "name": "app/client/eff_o",
-   "functions": 55,
-   "members": 20,
-   "globals": 0,
-   "parameters": 3,
-   "locals": 0,
-   "open": 78,
-   "included_by": 20
   },
   {
    "name": "app/client/charview",
@@ -60,16 +40,6 @@
    "locals": 0,
    "open": 66,
    "included_by": 32
-  },
-  {
-   "name": "app/client/avatar",
-   "functions": 8,
-   "members": 57,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 65,
-   "included_by": 27
   },
   {
    "name": "app/input/input",
@@ -113,12 +83,12 @@
   },
   {
    "name": "app/shared/dynamic_obj",
-   "functions": 40,
+   "functions": 38,
    "members": 2,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
-   "open": 42,
+   "open": 40,
    "included_by": 5
   },
   {
@@ -452,16 +422,6 @@
    "included_by": 8
   },
   {
-   "name": "app/client/unknown_78a910",
-   "functions": 9,
-   "members": 9,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 18,
-   "included_by": 4
-  },
-  {
    "name": "app/packets/pkrecustomize",
    "functions": 0,
    "members": 9,
@@ -490,6 +450,16 @@
    "locals": 0,
    "open": 17,
    "included_by": 5
+  },
+  {
+   "name": "app/client/unknown_78a910",
+   "functions": 8,
+   "members": 9,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 17,
+   "included_by": 4
   },
   {
    "name": "app/shared/chat_edit_stream",
@@ -577,16 +547,6 @@
    "members": 4,
    "globals": 0,
    "parameters": 2,
-   "locals": 0,
-   "open": 14,
-   "included_by": 2
-  },
-  {
-   "name": "app/client/eff_seek",
-   "functions": 12,
-   "members": 0,
-   "globals": 2,
-   "parameters": 0,
    "locals": 0,
    "open": 14,
    "included_by": 2
@@ -750,16 +710,6 @@
    "locals": 0,
    "open": 12,
    "included_by": 0
-  },
-  {
-   "name": "app/client/co_subtypes",
-   "functions": 8,
-   "members": 4,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 12,
-   "included_by": 4
   },
   {
    "name": "app/client/galaxy_map_pip",
@@ -1042,6 +992,16 @@
    "included_by": 6
   },
   {
+   "name": "app/client/co_subtypes",
+   "functions": 5,
+   "members": 4,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 9,
+   "included_by": 4
+  },
+  {
    "name": "app/client/debris",
    "functions": 1,
    "members": 8,
@@ -1050,16 +1010,6 @@
    "locals": 0,
    "open": 9,
    "included_by": 2
-  },
-  {
-   "name": "app/client/eff_robj",
-   "functions": 9,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 9,
-   "included_by": 5
   },
   {
    "name": "app/client/fontdatabase",
@@ -1632,16 +1582,6 @@
    "included_by": 6
   },
   {
-   "name": "app/client/eff_line",
-   "functions": 5,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 5,
-   "included_by": 2
-  },
-  {
    "name": "app/client/emote_data",
    "functions": 5,
    "members": 0,
@@ -1940,6 +1880,16 @@
    "locals": 0,
    "open": 4,
    "included_by": 6
+  },
+  {
+   "name": "app/client/eff_seek",
+   "functions": 2,
+   "members": 0,
+   "globals": 2,
+   "parameters": 0,
+   "locals": 0,
+   "open": 4,
+   "included_by": 2
   },
   {
    "name": "app/client/fontsys_cursor",
@@ -2390,26 +2340,6 @@
    "locals": 0,
    "open": 3,
    "included_by": 1
-  },
-  {
-   "name": "app/client/eff_particlejet",
-   "functions": 3,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 3,
-   "included_by": 2
-  },
-  {
-   "name": "app/client/eff_pass",
-   "functions": 3,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 3,
-   "included_by": 2
   },
   {
    "name": "app/client/fonttexture",
@@ -2922,6 +2852,16 @@
    "included_by": 3
   },
   {
+   "name": "app/client/avatar",
+   "functions": 2,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 2,
+   "included_by": 27
+  },
+  {
    "name": "app/client/avatar_file",
    "functions": 2,
    "members": 0,
@@ -2982,7 +2922,7 @@
    "included_by": 2
   },
   {
-   "name": "app/client/client_lego_root",
+   "name": "app/client/eff_line",
    "functions": 2,
    "members": 0,
    "globals": 0,
@@ -2992,24 +2932,14 @@
    "included_by": 2
   },
   {
-   "name": "app/client/eff_attach",
+   "name": "app/client/eff_o",
    "functions": 2,
    "members": 0,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
    "open": 2,
-   "included_by": 2
-  },
-  {
-   "name": "app/client/eff_warp",
-   "functions": 1,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 2,
-   "included_by": 2
+   "included_by": 20
   },
   {
    "name": "app/client/gd_ship_equip_pip",
@@ -3692,6 +3622,26 @@
    "included_by": 2
   },
   {
+   "name": "app/client/client_lego_root",
+   "functions": 1,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 2
+  },
+  {
+   "name": "app/client/co",
+   "functions": 1,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 82
+  },
+  {
    "name": "app/client/co_player_relationship",
    "functions": 1,
    "members": 0,
@@ -3742,9 +3692,9 @@
    "included_by": 2
   },
   {
-   "name": "app/client/eff_rs",
-   "functions": 1,
-   "members": 0,
+   "name": "app/client/eff_warp",
+   "functions": 0,
+   "members": 1,
    "globals": 0,
    "parameters": 0,
    "locals": 0,

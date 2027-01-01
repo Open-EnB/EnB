@@ -57,7 +57,7 @@ Names reach the compiler, so a few renames change the client we build. The `vc6-
 | a global, a file's `static`, a class's static member | VC6 sorts uninitialised variables by a hash of the name | do not rename it in the same commit as the rest; say in the pull request that the image needs a look |
 | a function that has a `static` local | that local's hashed name contains the function's | a commit of its own, and the check below |
 | a short empty virtual function | the tools find such a function by its name only, so its pair is lost | say so in the pull request: a maintainer adds its row to `tools/re/symbols_named.json` |
-| a virtual function | every override must change with it | `python tools/re/slotrename.py --class C --slot Old=New --write` |
+| a virtual function | every override must change with it | `python tools/re/slotrename.py --class C --slot Old=New --write`, then rename each `UNRESOLVED` line by hand if its object is of that class |
 
 **Lengths.** The spelling of a member or parameter does not reach the client, but its length can. We renamed all 13,938 uses of `UnknownNN` members and
 parameters at once (2027-01-01). With names of the same length all 769 objects stayed identical. With names six letters longer 34 of them changed, and the
@@ -67,8 +67,8 @@ So name by meaning and do not count letters. If `vc6-verify` shows that the exac
 handles it. It is no reason to keep a placeholder or to pick a worse word.
 
 **Functions with a `static` local.** Before you rename a function, look for `static` inside its body. VC6 places those variables by a 10-bit hash of their
-full name, and the client shows the order they must have. Two such functions of `sclient.cpp` cost 70 bytes of the exact image until their names were
-chosen again (2027-01-01). `python tools/re/bsskey.py diagnose sclient` prints the client's order, each variable's key and the window it must fall in; it needs
+full name, and the client shows the order they must have. Two such functions of `sclient.cpp` cost 70 bytes of the exact image, and one virtual of `co.cpp` 18,000, until their names
+were chosen again (2027-01-01). The compile check does not show this; only the exact image does. `python tools/re/bsskey.py diagnose sclient` prints the client's order, each variable's key and the window it must fall in; it needs
 a retail `client.exe` and a built object. A name that fits is a description that passed a weak test, not the client's name: tag it
 `NAME 2 builder [event 1]: order-fit, provisional; was Unknown_7436A0`. Without the tool, leave the placeholder and say why in its tag.
 

@@ -434,6 +434,20 @@ class AccuracyTest(unittest.TestCase):
         self.assertEqual([r['kind'] for r in self.scan('// 0x401000\nvoid A::f()\n{\n\tx.size(); x.size();\n}\n',
                                                        {0x401000})], ['dead-read'])       # a dead read, not both
 
+    def test_evidence_names_functions_that_exist(self):
+        """A function renamed in app/ must take its EVIDENCE key along (four lost theirs on 2027-01-01)."""
+        root = os.path.join(os.path.dirname(os.path.abspath(B.__file__)), '..', '..')
+        stale = []
+        for key in B.EVIDENCE:
+            path = os.path.join(root, key[0])
+            text = ''
+            if os.path.exists(path):
+                with open(path, encoding='latin-1') as f:
+                    text = f.read()
+            if key[1].split('::')[-1] not in text:
+                stale.append(key)
+        self.assertEqual(stale, [])
+
     def test_evidence_rows_carry_their_kind(self):
         r = {'kind': 'inline-helper', 'file': 'app/client/starmap_pip.cpp', 'function': 'Delete_Labels'}
         self.assertTrue(B.evidence_of(r).startswith('inline rule: '))
