@@ -69,7 +69,7 @@ void ClientTurretClass::Update()  // NAME 2 builder
 		return;
 	}
 	RenderObjClass *model = Client->Find_Object(ParentID)->RenderObject;
-	Vector3 target_pos = target->Get_World_Position();
+	Vector3 target_pos = target->Get_World_Position();	// NAME 2 builder
 	Matrix3D bone(true);
 	bone = model->Get_Bone_Transform(Bone);
 	Matrix3D inverse(true);

@@ -654,8 +654,8 @@ void MFDInterface::Set_Name(UIMFDValueStruct &value)
 void MFDInterface::Set_Turn_To(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
-		Vector3 d = value.Target->Get_World_Position();
-		Vector3 s = value.Self->Get_World_Position();
+		Vector3 d = value.Target->Get_World_Position();	// NAME 1 neutral
+		Vector3 s = value.Self->Get_World_Position();	// NAME 1 neutral
 		d -= s;
 		UIMFDValueStruct dir = value;
 		float angle = (float)atan2(d.X, d.Y);
@@ -680,8 +680,8 @@ void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 	if (value.Target != value.Self) {
 		value.Int = -1;
 		value.Flags |= 0x20;
-		const Vector3 &a = value.Self->Get_World_Position();
-		Vector3 b = value.Target->Get_World_Position();
+		const Vector3 &a = value.Self->Get_World_Position();	// NAME 1 neutral
+		Vector3 b = value.Target->Get_World_Position();	// NAME 1 neutral
 		float dist = (b - a).Length();
 		ClientObjectClass *target = value.Target;
 		dist = dist - (value.Self->Get_Radius() + target->Get_Radius());

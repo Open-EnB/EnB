@@ -107,7 +107,7 @@ void RadarSystem::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *star
 		ScanRange = 0.0f;
 	}
 	RadarSystemDataCacheClass data_cache(avatar, 0.0f);	// NAME 3 agree qwen+sonnet; was entry
-	Vector3 avatar_pos = avatar->Get_World_Position();
+	Vector3 avatar_pos = avatar->Get_World_Position();	// NAME 2 builder
 	avatar->Get_Radius();
 	MouseTargeting mouse_target(Target);
 	bool on_starmap = (starmap && starmap->Is_Visible()) ? true : false;

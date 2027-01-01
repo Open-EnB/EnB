@@ -72,7 +72,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 			unsigned int id = Client->StargateID;	// NAME 2 builder
 			ClientObjectClass *gate = Client->Find_Object(id);
 			if (gate && gate->Is_Stargate()) {
-				float dist = Vector3::Distance(gate->Get_World_Position(), Client->Get_Avatar()->Get_World_Position());
+				float dist = Vector3::Distance(gate->Get_World_Position(), Client->Get_Avatar()->Get_World_Position());	// NAME 2 builder
 				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
 				} }
@@ -183,8 +183,8 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 		FAIL_IF(!ship) {
 			return;
 		}
-		Vector3 gate_pos = gate->Get_World_Position();
-		Vector3 ship_pos = ship->Get_World_Position();
+		Vector3 gate_pos = gate->Get_World_Position();	// NAME 2 builder
+		Vector3 ship_pos = ship->Get_World_Position();	// NAME 2 builder
 		ship->PositionalState = new ClientSideLinearPositionalStateClass(ship_pos, gate_pos, Unknown_B04FF8, Client->CurrentTime, ship->PositionalState);
 	}
 }

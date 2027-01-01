@@ -149,7 +149,7 @@ void ChaseCameraModuleClass::Unknown_79BFC0(ClientObjectClass *obj, Quaternion *
 	FAIL_IF(!des_pos) {return;}
 	FAIL_IF(!obj) {return;}
 	Matrix3D tm = obj->Unknown_28(false);
-	float target = obj->Get_Target_Tilt() * 0.25f;
+	float target = obj->Get_Target_Tilt() * 0.25f;	// NAME 2 builder
 	Unknown24.Set_Desired(target);
 	float value = Unknown24.Get_Value((float)WW3D::Get_Frame_Time());
 	tm.Rotate_X(Unknown24.Get_Current());

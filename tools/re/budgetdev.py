@@ -2145,7 +2145,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "destructor (line 229)"),
     ('app/shared/unknown_474530.cpp', 'Set_Decoration_Surface'): ('compiled',
         "Set_Shader + Set_Material for the trees and the shadows in 0x474B30; written out 48 rows differ"),
-    ('app/client/co.cpp', 'ClientObjectClass::Unknown_6FD310', 'dead-read'): ('not a device',
+    ('app/client/co.cpp', 'ClientObjectClass::Update_Damage_Decals', 'dead-read'): ('not a device',
         "the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"),
     ('app/client/ui_registration.cpp', 'RegistrationInterface::Unknown_5F89F0'): ('client bytes',
         "the test before pop_back() is a statement that emits code in 0x5F89F0 (exact); EA's 2002 client has the same "

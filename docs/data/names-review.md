@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5430 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5815 | 25 |
-| 2 | one namer's description of what it is or does | 17637 | 2844 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14167 | 3750 |
+| 2 | one namer's description of what it is or does | 17703 | 2844 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14176 | 3750 |
 
 ## For review (score 3 and below)
 
@@ -873,6 +873,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: parameter of t |
+| 1 | `if` | `app/client/co.cpp:1554` | neutral |
 | 1 | `Unknown_64` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/co.cpp:1723` | untagged neutral name |
@@ -1338,6 +1339,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_73FDB0` | `app/client/eff_o.cpp:482` | untagged neutral name |
 | 1 | `UnaryEffectClass::Set_Source_Lego` | `app/client/eff_o.cpp:493` | neutral |
 | 1 | `BinaryEffectClass::Set_Source_Lego` | `app/client/eff_o.cpp:643` | neutral |
+| 1 | `tm` | `app/client/eff_o.cpp:692` | neutral |
 | 1 | `Unknown_82ECB0` | `app/client/eff_o.cpp:829` | untagged neutral name |
 | 1 | `id` | `app/client/eff_o.cpp:878` | neutral: parameter of SoundEffectClass::SoundEffectClass |
 | 1 | `Unknown_496AE0` | `app/client/eff_o.cpp:1242` | untagged neutral name |
@@ -7634,7 +7636,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_14` | `app/client/ui_mfd.cpp:426` | untagged neutral name |
 | 1 | `MFDInterface::Unknown_5BD500` | `app/client/ui_mfd.cpp:572` | neutral: the client's avatar as a ClientObjectClass; who asks is not rebuilt (Get_Avatar / Get_Player miss the thunk order) |
 | 1 | `MFDInterface::Unknown_5BD520` | `app/client/ui_mfd.cpp:576` | neutral: returns Object; who asks is not rebuilt (Get_Object / Get_Target miss the thunk order) |
+| 1 | `d` | `app/client/ui_mfd.cpp:657` | neutral |
+| 1 | `s` | `app/client/ui_mfd.cpp:658` | neutral |
 | 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:672` | untagged neutral name |
+| 1 | `a` | `app/client/ui_mfd.cpp:683` | neutral |
+| 1 | `b` | `app/client/ui_mfd.cpp:684` | neutral |
 | 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:691` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_mfd.cpp:699` | untagged neutral name |
 | 1 | `Unknown5C3030Class` | `app/client/ui_mfd.cpp:948` | untagged neutral name |
@@ -10085,6 +10091,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/client/unknown_514cc0.cpp:22` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/unknown_514cc0.cpp:22` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/unknown_514cc0.cpp:24` | untagged neutral name |
+| 1 | `t` | `app/client/unknown_515640.cpp:46` | neutral |
 | 1 | `view` | `app/client/unknown_515640.h:20` | neutral: parameter of HeightGaugeInterfaceClass |
 | 1 | `Unknown51C800Class` | `app/client/unknown_51c800.cpp:10` | untagged neutral name |
 | 1 | `unknown_51c800.h` | `app/client/unknown_51c800.h:14` | neutral (D137) |
@@ -13363,6 +13370,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_453B10` | `app/shared/px_collision.cpp:20` | untagged neutral name |
 | 1 | `Unknown_453C20` | `app/shared/px_collision.cpp:23` | untagged neutral name |
 | 1 | `Unknown_Dyn2C` | `app/shared/px_collision.cpp:30` | untagged neutral name |
+| 1 | `apos` | `app/shared/px_collision.cpp:31` | neutral |
+| 1 | `bpos` | `app/shared/px_collision.cpp:32` | neutral |
 | 1 | `Unknown04` | `app/shared/px_collision.cpp:34` | untagged neutral name |
 | 1 | `Unknown_Dyn84` | `app/shared/px_collision.cpp:37` | untagged neutral name |
 | 1 | `Unknown_454730` | `app/shared/px_collision.cpp:40` | untagged neutral name |
@@ -14855,8 +14864,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Inside` | `app/client/camctl.h:29` | what it holds |
 | 2 | `Get_Client` | `app/client/camctrl.h:24` | builder: what it returns, as SClientMovieCallbackClass's |
 | 2 | `DockCameraControllerClass::Prepare_Path` | `app/client/camctrl_dock.cpp:123` | builder |
+| 2 | `end` | `app/client/camctrl_dock.cpp:158` | builder |
+| 2 | `start` | `app/client/camctrl_dock.cpp:159` | builder |
 | 2 | `camctrl_dock.h` | `app/client/camctrl_dock.h:3` | d24: header name from camctrl_dock.cpp (D24) |
 | 2 | `Prepare_Path` | `app/client/camctrl_dock.h:21` | builder: order-fit, thunk NEAR, provisional: was Unknown_792750 (bsskey: its static ini and guard $S86 must sort ini first, 0..176 gave the client; of 2,837 names tried 3 hit the thunk slot as a protected member, all 3 also order ini first) |
+| 2 | `ship_pos` | `app/client/camctrl_emote.cpp:67` | builder |
 | 2 | `camctrl_emote.h` | `app/client/camctrl_emote.h:3` | d24: header name from camctrl_emote.cpp (D24) |
 | 2 | `tm` | `app/client/camctrl_entersector.cpp:76` | builder: the avatar's transform |
 | 2 | `angle` | `app/client/camctrl_entersector.cpp:77` | builder: parameter of Angle_Spread |
@@ -14864,6 +14876,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/camctrl_entersector.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_entersector.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `effect` | `app/client/camctrl_land.cpp:42` | builder |
+| 2 | `target_pos` | `app/client/camctrl_land.cpp:124` | builder |
+| 2 | `ship_pos` | `app/client/camctrl_land.cpp:125` | builder |
 | 2 | `state` | `app/client/camctrl_land.cpp:146` | builder: the landing's state |
 | 2 | `spline` | `app/client/camctrl_land.cpp:147` | builder: its spline |
 | 2 | `camctrl_land.h` | `app/client/camctrl_land.h:3` | d24: header name from camctrl_land.cpp (D24) |
@@ -14881,11 +14895,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Start` | `app/client/camctrl_rescue.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_rescue.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `id` | `app/client/camctrl_stargate.cpp:72` | builder |
+| 2 | `dist` | `app/client/camctrl_stargate.cpp:75` | builder |
 | 2 | `id` | `app/client/camctrl_stargate.cpp:111` | builder: the gate's object id (a local as 0x795A30's) and the gate |
 | 2 | `gate` | `app/client/camctrl_stargate.cpp:111` | builder: the gate's object id (a local as 0x795A30's) and the gate |
 | 2 | `c` | `app/client/camctrl_stargate.cpp:125` | builder: the angle's cosine |
 | 2 | `c` | `app/client/camctrl_stargate.cpp:140` | builder: the angle's cosine |
 | 2 | `lookat` | `app/client/camctrl_stargate.cpp:141` | builder: the frame looking from the avatar at the gate |
+| 2 | `gate_pos` | `app/client/camctrl_stargate.cpp:186` | builder |
+| 2 | `ship_pos` | `app/client/camctrl_stargate.cpp:187` | builder |
 | 2 | `camctrl_stargate.h` | `app/client/camctrl_stargate.h:3` | d24: header name from camctrl_stargate.cpp (D24) |
 | 2 | `PitchMin` | `app/client/camctrl_takeoff.cpp:24` | builder |
 | 2 | `PitchRange` | `app/client/camctrl_takeoff.cpp:24` | builder |
@@ -14926,9 +14943,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `radius` | `app/client/camctrl_tractor.cpp:94` | builder: target bounding radius |
 | 2 | `distance` | `app/client/camctrl_tractor.cpp:95` | builder: camera reach distance |
 | 2 | `angle` | `app/client/camctrl_tractor.cpp:179` | builder |
+| 2 | `target_pos` | `app/client/camctrl_tractor.cpp:189` | builder |
 | 2 | `camctrl_tractor.h` | `app/client/camctrl_tractor.h:3` | d24: header name from camctrl_tractor.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_tractor.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_tractor.h:18` | d24: override of the NAME 5 virtual |
+| 2 | `dest_pos` | `app/client/camctrl_warp.cpp:83` | builder |
+| 2 | `dist` | `app/client/camctrl_warp.cpp:84` | builder |
+| 2 | `dest_pos` | `app/client/camctrl_warp.cpp:100` | builder |
+| 2 | `dist` | `app/client/camctrl_warp.cpp:101` | builder |
+| 2 | `target` | `app/client/camctrl_warp.cpp:185` | builder |
+| 2 | `target` | `app/client/camctrl_warp.cpp:254` | builder |
 | 2 | `camctrl_warp.h` | `app/client/camctrl_warp.h:3` | d24: camctrl_ + WarpCameraControllerClass's stem, after camctrl_tractor and before camera_manager in retail's object order (D289; call C12); was unknown_7979a0 |
 | 2 | `Set_World_Up` | `app/client/camctrl_warp.h:19` | builder: what it stores |
 | 2 | `on` | `app/client/camctrl_warp.h:19` | builder: parameter of Set_World_Up |
@@ -14939,9 +14963,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Stop` | `app/client/camctrl_warp.h:33` | d24: override of the NAME 5 virtual |
 | 2 | `id` | `app/client/camera_manager.cpp:122` | builder |
 | 2 | `cam` | `app/client/camera_manager.cpp:189` | builder |
+| 2 | `delta` | `app/client/camera_manager.cpp:197` | builder |
+| 2 | `dest_pos` | `app/client/camera_manager.cpp:273` | builder |
+| 2 | `diff` | `app/client/camera_manager.cpp:274` | builder |
+| 2 | `dist` | `app/client/camera_manager.cpp:274` | builder: parameter of diff |
 | 2 | `id` | `app/client/camera_manager.cpp:361` | builder: the tractor target, as in camctrl_tractor.cpp |
 | 2 | `id` | `app/client/camera_manager.cpp:361` | builder: parameter of id |
 | 2 | `target` | `app/client/camera_manager.cpp:361` | builder: parameter of id |
+| 2 | `target_pos` | `app/client/camera_manager.cpp:364` | builder |
+| 2 | `diff` | `app/client/camera_manager.cpp:364` | builder: parameter of target_pos |
 | 2 | `cam` | `app/client/camera_manager.cpp:534` | builder |
 | 2 | `request` | `app/client/camera_manager.cpp:613` | builder: parameter of CameraManagerClass::Set_Bit |
 | 2 | `result` | `app/client/camera_manager.cpp:656` | builder |
@@ -14975,6 +15005,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `TimedShakeEffectClass::TimedShakeEffectClass` | `app/client/cameraeffects.cpp:391` | builder |
 | 2 | `des_pos` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
 | 2 | `des_quat` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
+| 2 | `target` | `app/client/cammod_chase.cpp:152` | builder |
 | 2 | `y` | `app/client/cammod_chase.cpp:159` | builder: the flattened frame's Y axis (Matrix3D::Set's y) and the translation kept |
 | 2 | `y` | `app/client/cammod_chase.cpp:159` | builder: parameter of y |
 | 2 | `pos` | `app/client/cammod_chase.cpp:159` | builder: parameter of y |
@@ -15338,6 +15369,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `asset_id` | `app/client/client_lego_impl.h:161` | builder: parameter of LegoBoneMapClass |
 | 2 | `bone_name` | `app/client/client_lego_impl.h:163` | builder: parameter of x72DDA0 |
 | 2 | `Radius` | `app/client/client_lego_impl.h:166` | what it holds |
+| 2 | `Create_Client_Lego_Root` | `app/client/client_lego_root.cpp:22` | builder; was Unknown_731FA0 |
+| 2 | `object` | `app/client/client_lego_root.cpp:22` | builder: parameter of Create_Client_Lego_Root |
 | 2 | `legos` | `app/client/client_lego_root.cpp:53` | builder |
 | 2 | `legos` | `app/client/client_lego_root.cpp:53` | builder: parameter of legos |
 | 2 | `legos` | `app/client/client_lego_root.cpp:70` | builder: holds detached legos |
@@ -15388,10 +15421,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scale` | `app/client/co.cpp:429` | builder; was k: the multiplier for the object's type |
 | 2 | `turn` | `app/client/co.cpp:433` | builder: remaining turn toward the heading |
 | 2 | `limit` | `app/client/co.cpp:440` | builder: 36 degrees in radians |
+| 2 | `target` | `app/client/co.cpp:461` | builder |
+| 2 | `current` | `app/client/co.cpp:462` | builder |
+| 2 | `rate` | `app/client/co.cpp:463` | builder |
+| 2 | `stop` | `app/client/co.cpp:464` | builder |
+| 2 | `limit` | `app/client/co.cpp:466` | builder |
 | 2 | `facing` | `app/client/co.cpp:491` | builder |
 | 2 | `rotation` | `app/client/co.cpp:494` | builder: the rotation rate |
 | 2 | `axis` | `app/client/co.cpp:497` | builder: the transform's X axis |
 | 2 | `tm` | `app/client/co.cpp:547` | builder: the transform now |
+| 2 | `turn` | `app/client/co.cpp:550` | builder |
 | 2 | `pos` | `app/client/co.cpp:607` | builder: position in the current transform |
 | 2 | `max_z` | `app/client/co.cpp:613` | builder |
 | 2 | `min_z` | `app/client/co.cpp:614` | builder |
@@ -15454,6 +15493,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/co.cpp:1580` | builder |
 | 2 | `old` | `app/client/co.cpp:1607` | builder: the previous warp effect |
 | 2 | `view` | `app/client/co.cpp:1622` | builder |
+| 2 | `effect` | `app/client/co.cpp:1652` | builder |
 | 2 | `aux` | `app/client/co.cpp:1683` | builder: a light's aux root (CREATE type 8) |
 | 2 | `light` | `app/client/co.cpp:1684` | builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart) |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
@@ -15466,7 +15506,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/co.cpp:1829` | builder |
 | 2 | `array` | `app/client/co.cpp:1848` | builder |
 | 2 | `decal` | `app/client/co.cpp:1854` | builder |
+| 2 | `ClientObjectClass::Add_Engine_Models` | `app/client/co.cpp:1891` | builder |
+| 2 | `robj` | `app/client/co.cpp:1891` | builder: parameter of ClientObjectClass::Add_Engine_Models |
 | 2 | `camera` | `app/client/co.cpp:2005` | builder |
+| 2 | `on` | `app/client/co.cpp:2007` | builder |
 | 2 | `Get_Damage_Level` | `app/client/co.cpp:2114` | builder: a damage fraction's level 1 to 4; was Unknown_Damage_Level |
 | 2 | `damage` | `app/client/co.cpp:2114` | builder: parameter of Get_Damage_Level |
 | 2 | `points` | `app/client/co.cpp:2148` | builder: the hit points field |
@@ -15478,6 +15521,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/client/co.cpp:2167` | builder: quadrant |
 | 2 | `level` | `app/client/co.cpp:2173` | builder: damage level in each quadrant |
 | 2 | `i` | `app/client/co.cpp:2174` | builder: quadrant |
+| 2 | `hull_level` | `app/client/co.cpp:2178` | builder |
 | 2 | `j` | `app/client/co.cpp:2202` | builder: quadrant |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: the four quadrants' damage levels |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: parameter of levels |
@@ -15514,6 +15558,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Transform` | `app/client/co.h:103` | what it holds |
 | 2 | `Parent` | `app/client/co.h:106` | builder: the lego this element is attached to (Attach_Child sets it, Detach_Child clears it); was Unknown3C |
 | 2 | `Child` | `app/client/co.h:107` | 0x725120 detaches and deletes it |
+| 2 | `ElementStruct` | `app/client/co.h:108` | builder: the constructor |
+| 2 | `BufferStruct` | `app/client/co.h:110` | builder: the constructor |
 | 2 | `Add` | `app/client/co.h:111` | what it does |
 | 2 | `element` | `app/client/co.h:112` | what it does |
 | 2 | `index` | `app/client/co.h:112` | what it does |
@@ -15769,6 +15815,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTurretClass::~ClientTurretClass` | `app/client/co_subtypes.cpp:20` | builder |
 | 2 | `owner` | `app/client/co_subtypes.cpp:40` | builder |
 | 2 | `ClientTurretClass::Update` | `app/client/co_subtypes.cpp:62` | builder |
+| 2 | `target_pos` | `app/client/co_subtypes.cpp:72` | builder |
 | 2 | `dir` | `app/client/co_subtypes.cpp:82` | builder: direction to the target in the bone's frame |
 | 2 | `z_axis` | `app/client/co_subtypes.cpp:85` | builder: up axis of the aim matrix |
 | 2 | `Update` | `app/client/co_subtypes.h:26` | builder: override |
@@ -16451,6 +16498,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `offset_scale` | `app/client/eff_o.cpp:670` | builder: parameter of BinaryEffectClass::Compute_Target_Offset |
 | 2 | `target_offset` | `app/client/eff_o.cpp:670` | builder: parameter of BinaryEffectClass::Compute_Target_Offset |
 | 2 | `scale` | `app/client/eff_o.cpp:695` | builder |
+| 2 | `sphere` | `app/client/eff_o.cpp:734` | builder |
 | 2 | `lego` | `app/client/eff_o.cpp:857` | builder |
 | 2 | `SoundEffectClass::SoundEffectClass` | `app/client/eff_o.cpp:878` | builder |
 | 2 | `client` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
@@ -16461,18 +16509,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/client/eff_o.cpp:952` | builder: effect.ini |
 | 2 | `Get_Effect_INI` | `app/client/eff_o.cpp:1216` | builder: order-fit, provisional; was Unknown_6EA550 (eff_o.h has the grounds) |
 | 2 | `Create_Look_At_Effect` | `app/client/eff_o.cpp:1231` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1234` | builder |
 | 2 | `Create_RObj_Effect` | `app/client/eff_o.cpp:1261` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1264` | builder |
 | 2 | `Create_Warp_Effect` | `app/client/eff_o.cpp:1289` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1292` | builder |
 | 2 | `Create_Line_Effect` | `app/client/eff_o.cpp:1317` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1320` | builder |
 | 2 | `Create_Straight_Seek_Effect` | `app/client/eff_o.cpp:1358` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1361` | builder |
 | 2 | `Create_Spiral_Seek_Effect` | `app/client/eff_o.cpp:1382` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1385` | builder |
 | 2 | `Create_Spline_Seek_Effect` | `app/client/eff_o.cpp:1413` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1416` | builder |
 | 2 | `Create_Linear_Seek_Effect` | `app/client/eff_o.cpp:1447` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1450` | builder |
 | 2 | `Create_Sound_Effect` | `app/client/eff_o.cpp:1470` | builder: the EffectClass name effect.ini gives it |
 | 2 | `Create_Pass_Effect` | `app/client/eff_o.cpp:1494` | builder: the EffectClass name effect.ini gives it |
 | 2 | `Create_Attach_Effect` | `app/client/eff_o.cpp:1636` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1639` | builder |
 | 2 | `Create_Render_State_Effect` | `app/client/eff_o.cpp:1655` | builder: the EffectClass name effect.ini gives it |
 | 2 | `Create_Particle_Jet_Effect` | `app/client/eff_o.cpp:1691` | builder: the EffectClass name effect.ini gives it |
+| 2 | `robj` | `app/client/eff_o.cpp:1694` | builder |
 | 2 | `eff_o.h` | `app/client/eff_o.h:23` | d24: header name assumed from the client's eff_o.cpp |
 | 2 | `Delete_Effect` | `app/client/eff_o.h:51` | builder; was Unknown_6E6A90 |
 | 2 | `position` | `app/client/eff_o.h:53` | builder: parameter of Get_Closest_Position |
@@ -17972,6 +18030,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GuildLabel` | `app/client/gutter_data.h:46` | what it holds |
 | 2 | `OnScreen` | `app/client/gutter_data.h:47` | 0x7B5BF0's on_screen |
 | 2 | `Update_Guild_Label` | `app/client/gutter_data.h:52` | what it does |
+| 2 | `pos` | `app/client/gutter_radar.cpp:142` | builder |
 | 2 | `camera` | `app/client/gutter_radar.cpp:167` | builder |
 | 2 | `camera` | `app/client/gutter_radar.cpp:247` | builder |
 | 2 | `scale` | `app/client/gutter_radar.cpp:251` | builder: the icon scale at that distance |
@@ -18851,6 +18910,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ray_length2` | `app/client/mainview.cpp:1801` | builder: squared length of the rotated picking ray |
 | 2 | `inv_length` | `app/client/mainview.cpp:1803` | builder: ray normalization scale |
 | 2 | `ray_x` | `app/client/mainview.cpp:1806` | builder: the normalized ray's X component |
+| 2 | `dir` | `app/client/mainview.cpp:1819` | builder |
+| 2 | `dir` | `app/client/mainview.cpp:1841` | builder |
 | 2 | `model` | `app/client/mainview.cpp:1915` | builder: the backdrop's model |
 | 2 | `model` | `app/client/mainview.cpp:1915` | builder: parameter of model |
 | 2 | `if` | `app/client/mainview.cpp:1925` | builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail) |
@@ -18975,6 +19036,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process` | `app/client/mv3dview.h:40` | d24: override of the NAME 5 virtual |
 | 2 | `Ship` | `app/client/mv3dview.h:62` | the INI entry's |
 | 2 | `extra` | `app/client/nav_list_builder.cpp:282` | builder |
+| 2 | `pos` | `app/client/nav_list_builder.cpp:287` | builder |
+| 2 | `flags` | `app/client/nav_list_builder.cpp:346` | builder |
 | 2 | `nav_list_builder.h` | `app/client/nav_list_builder.h:12` | d24: header name assumed from the client's nav_list_builder.cpp |
 | 2 | `client` | `app/client/nav_list_builder.h:25` | what it stores |
 | 2 | `co_from` | `app/client/nav_list_builder.h:29` | builder: parameter of Build_Path |
@@ -19401,6 +19464,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `starmap` | `app/client/radar_system.cpp:88` | builder: parameter of RadarSystem::Unknown_7BCA70 |
 | 2 | `scene` | `app/client/radar_system.cpp:88` | builder: parameter of RadarSystem::Unknown_7BCA70 |
 | 2 | `range` | `app/client/radar_system.cpp:103` | builder: the 'ScanRange' field |
+| 2 | `avatar_pos` | `app/client/radar_system.cpp:110` | builder |
 | 2 | `targetable` | `app/client/radar_system.cpp:172` | builder; was valid |
 | 2 | `valid` | `app/client/radar_system.cpp:173` | builder: a valid position and targetable |
 | 2 | `show_gutter` | `app/client/radar_system.cpp:179` | builder |
@@ -19432,6 +19496,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WarpPath` | `app/client/radar_system.h:64` | the starmap's FAIL_IF '!WarpPath' |
 | 2 | `TargetPath` | `app/client/radar_system.h:65` | the starmap's FAIL_IF '!TargetPath' |
 | 2 | `GutterCount` | `app/client/radar_system.h:67` | what it holds |
+| 2 | `pos` | `app/client/radar_system_data_cache.cpp:182` | builder |
 | 2 | `radar_system_data_cache.h` | `app/client/radar_system_data_cache.h:15` | d24: header name assumed from the client's radar_system_data_cache.cpp |
 | 2 | `extra_range` | `app/client/radar_system_data_cache.h:29` | builder: parameter of RadarSystemDataCacheClass |
 | 2 | `Get_Radar_Data` | `app/client/radar_system_data_cache.h:33` | co_data.h's |
@@ -20836,10 +20901,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/starmap_pip.cpp:301` | builder: ID of the object followed on the map |
 | 2 | `co` | `app/client/starmap_pip.cpp:302` | builder: object to centre on |
 | 2 | `pos` | `app/client/starmap_pip.cpp:306` | builder: centre in world coordinates |
+| 2 | `pos` | `app/client/starmap_pip.cpp:366` | builder |
 | 2 | `StarmapPIPClass::Activate` | `app/client/starmap_pip.cpp:407` | builder |
 | 2 | `radar` | `app/client/starmap_pip.cpp:677` | builder |
 | 2 | `radar` | `app/client/starmap_pip.cpp:713` | builder |
 | 2 | `radar` | `app/client/starmap_pip.cpp:734` | builder |
+| 2 | `pos` | `app/client/starmap_pip.cpp:888` | builder |
 | 2 | `Delete_Labels` | `app/client/starmap_pip.cpp:1228` | builder: deletes the view's labels and clears the list |
 | 2 | `pip` | `app/client/starmap_pip.cpp:1228` | builder: parameter of Delete_Labels |
 | 2 | `co` | `app/client/starmap_pip.cpp:1248` | builder: the object of the label's id |
@@ -20853,6 +20920,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
 | 2 | `co` | `app/client/starmap_pip.cpp:1305` | builder: parameter of label |
 | 2 | `grouped` | `app/client/starmap_pip.cpp:1322` | builder: the object is in the avatar's group |
+| 2 | `player` | `app/client/starmap_pip.cpp:1323` | builder |
 | 2 | `starmap_pip.h` | `app/client/starmap_pip.h:16` | d24: header name assumed from the client's starmap_pip.cpp |
 | 2 | `co` | `app/client/starmap_pip.h:56` | builder: parameter of Set_Object |
 | 2 | `Text` | `app/client/starmap_pip.h:59` | what it holds |
@@ -22777,6 +22845,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `a` | `app/client/ui_mfdm.cpp:192` | builder: view plane half-width |
 | 2 | `view` | `app/client/ui_mfdm.cpp:194` | builder: main view at +0x1354 (0x5C27BA) |
 | 2 | `orbitals` | `app/client/ui_mfdm.cpp:195` | builder |
+| 2 | `position` | `app/client/ui_mfdm.cpp:701` | builder |
 | 2 | `heading` | `app/client/ui_mfdm.cpp:715` | builder: the object's heading in degrees |
 | 2 | `Get_RObj` | `app/client/ui_mfdm.h:32` | what it returns |
 | 2 | `Size` | `app/client/ui_mfdm.h:39` | what it holds |
@@ -24187,10 +24256,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `the_ini` | `app/client/unknown_725050.cpp:43` | builder; was ini: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak) |
 | 2 | `model` | `app/client/unknown_725050.cpp:103` | builder |
 | 2 | `child_model` | `app/client/unknown_725050.cpp:104` | builder |
+| 2 | `radius` | `app/client/unknown_725050.cpp:112` | builder |
+| 2 | `radius` | `app/client/unknown_725050.cpp:116` | builder |
 | 2 | `model` | `app/client/unknown_725050.cpp:142` | builder |
 | 2 | `child_model` | `app/client/unknown_725050.cpp:143` | builder |
+| 2 | `radius` | `app/client/unknown_725050.cpp:153` | builder |
+| 2 | `radius` | `app/client/unknown_725050.cpp:157` | builder |
 | 2 | `ClientLegoClass::Update_Attached_Radius` | `app/client/unknown_725050.cpp:185` | builder |
+| 2 | `radius` | `app/client/unknown_725050.cpp:188` | builder |
 | 2 | `ClientLegoClass::Get_Attached_Radius` | `app/client/unknown_725050.cpp:194` | builder |
+| 2 | `pos` | `app/client/unknown_725050.cpp:199` | builder |
 | 2 | `ClientLegoClass::BufferStruct::Insert` | `app/client/unknown_725050.cpp:234` | builder |
 | 2 | `empty` | `app/client/unknown_7294d0.cpp:52` | builder; was _null: order-fit (bssorder: the client puts it before its guard and _PermStringInit, 3 variables; a weak tiebreak) |
 | 2 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:17` | builder |

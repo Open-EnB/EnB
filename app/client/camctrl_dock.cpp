@@ -155,8 +155,8 @@ void DockCameraControllerClass::Prepare_Path()	// NAME 2 builder
 		ship->Set_Wings_Open(true, true);
 	}
 
-	Vector3 end = target->Get_World_Position();
-	Vector3 start = ship->Get_World_Position();
+	Vector3 end = target->Get_World_Position();	// NAME 2 builder
+	Vector3 start = ship->Get_World_Position();	// NAME 2 builder
 	float speed = Default_Speed;
 	float scale = CameraManagerClass::Unknown_79B6B0();
 	float lead = scale * 3.0f;

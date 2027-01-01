@@ -363,7 +363,7 @@ void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 	ClientObjectClass *co = sdata->Peek_Client_Object();
 	FAIL_IF(!co) return;
 
-	Vector3 pos = co->Get_World_Position();
+	Vector3 pos = co->Get_World_Position();	// NAME 2 builder
 	float radius = co->Get_Radius();
 	if (sdata->Update(entry, pos, Scene)) {
 		Unknown_7C1280(pos, radius);
@@ -885,7 +885,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 		if (ScaleMult == 1.0f) {
 			Set_Center(MapRange_ws.X * 0.5f + MapMin.X, MapRange_ws.Y * 0.5f + MapMin.Y);
 		} else if (avatar) {
-			Vector3 pos = avatar->Get_World_Position();
+			Vector3 pos = avatar->Get_World_Position();	// NAME 2 builder
 			Set_Center(pos.X, pos.Y);
 		}
 	}
@@ -1320,7 +1320,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 		}
 		bool flag = false;
 		bool grouped = Is_Group_Member(co);	// NAME 2 builder: the object is in the avatar's group
-		bool player = co->Is_PC();
+		bool player = co->Is_PC();	// NAME 2 builder
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
 		co->Get_Display_Name(name);

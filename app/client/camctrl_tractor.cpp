@@ -186,7 +186,7 @@ void TractorCameraControllerClass::Place_Module()
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle);
 	Vector3 offset(Unknown_B0519C * distance, c * Unknown_B051A0 * distance, s * Unknown_B051A0 * distance);
-	Vector3 target_pos = target->Get_World_Position();
+	Vector3 target_pos = target->Get_World_Position();	// NAME 2 builder
 	Matrix3D tm;
 	tm.Obj_Look_At(ship->Get_World_Position(), target_pos, 0.0f);
 	Unknown0C->Position = tm * offset;

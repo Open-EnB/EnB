@@ -28,8 +28,8 @@ bool PxCollision::Process()
 bool PxCollision::Unknown_453B10()
 {
 	if (!A->Unknown_Dyn2C() && !B->Unknown_Dyn2C()) {
-	Vector3 apos = A->Get_World_Position();
-	Vector3 bpos = B->Get_World_Position();
+	Vector3 apos = A->Get_World_Position();	// NAME 1 neutral
+	Vector3 bpos = B->Get_World_Position();	// NAME 1 neutral
 	Vector3 delta = bpos - apos;
 	float dist = A->Unknown04 + B->Unknown04;
 	float len2 = delta.Length2();

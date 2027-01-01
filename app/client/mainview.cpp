@@ -1816,7 +1816,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 			goto gen;
 		case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_PLANET: case OBJECT_TYPE_NEBULA:
 			{
-				Vector3 dir = object->Get_World_Position() - eye;
+				Vector3 dir = object->Get_World_Position() - eye;	// NAME 2 builder
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
 				oolen_o = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_o;
@@ -1838,7 +1838,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 			break;
 		default: gen:
 			{
-				Vector3 dir = object->Get_World_Position() - eye;
+				Vector3 dir = object->Get_World_Position() - eye;	// NAME 2 builder
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;

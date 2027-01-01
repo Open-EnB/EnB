@@ -179,7 +179,7 @@ bool RadarSystemDataCacheClass::Is_In_Range()
 	if (range == FLT_MAX) {
 		InRange = true;
 	} else {
-		Vector3 pos = ClientObject->Get_World_Position();
+		Vector3 pos = ClientObject->Get_World_Position();	// NAME 2 builder
 		float radius = ClientObject->Get_Radius();
 		InRange = Unknown_831F90(PlayerPosition, PlayerRadius, pos, radius, range);
 	}

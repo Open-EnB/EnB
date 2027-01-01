@@ -109,11 +109,11 @@ bool ClientLegoClass::Attach_Child(ClientLegoClass *child, int slot, int child_s
 			Matrix3D::Multiply(e->Transform, RootTransform, &child->RootTransform);
 			child->On_Attach(this, slot, child_slot);
 			if (child->Owner->Type != 29) {
-				float radius = child->Get_Attached_Radius(Vector3(0, 0, 0), child->Buffer.Radius);
+				float radius = child->Get_Attached_Radius(Vector3(0, 0, 0), child->Buffer.Radius);	// NAME 2 builder
 				child->Owner->Set_Radius(radius);
 			}
 			if (Owner->Type != 29) {
-				float radius = Get_Attached_Radius(Vector3(0, 0, 0), Buffer.Radius);
+				float radius = Get_Attached_Radius(Vector3(0, 0, 0), Buffer.Radius);	// NAME 2 builder
 				Owner->Set_Radius(radius);
 			}
 			return(true);
@@ -150,11 +150,11 @@ bool ClientLegoClass::Detach_Child(ClientLegoClass *child, int slot, int child_s
 			child->RootTransform.Make_Identity();
 			child->On_Detach(this, slot, child_slot);
 			if (child->Owner->Type != 29) {
-				float radius = child->Get_Attached_Radius(Vector3(0, 0, 0), child->Buffer.Radius);
+				float radius = child->Get_Attached_Radius(Vector3(0, 0, 0), child->Buffer.Radius);	// NAME 2 builder
 				child->Owner->Set_Radius(radius);
 			}
 			if (Owner->Type != 29) {
-				float radius = Get_Attached_Radius(Vector3(0, 0, 0), Buffer.Radius);
+				float radius = Get_Attached_Radius(Vector3(0, 0, 0), Buffer.Radius);	// NAME 2 builder
 				Owner->Set_Radius(radius);
 			}
 			return(true);
@@ -185,7 +185,7 @@ Matrix3D ClientLegoClass::Get_World_Transform()
 void ClientLegoClass::Update_Attached_Radius()  // NAME 2 builder
 {
 	if (Owner->Type != 29) {
-		float radius = Get_Attached_Radius(Vector3(0, 0, 0), Buffer.Radius);
+		float radius = Get_Attached_Radius(Vector3(0, 0, 0), Buffer.Radius);	// NAME 2 builder
 		Owner->Set_Radius(radius);
 	}
 }
@@ -196,7 +196,7 @@ float ClientLegoClass::Get_Attached_Radius(const Vector3 &center, float radius) 
 	for (int i = 0; i < Buffer.Count; i++) {
 		BufferStruct::ElementStruct *e = Buffer.Get(i);
 		if (e->Child && e->Child->Owner->Type == 29) {
-			Vector3 pos; e->Child->RootTransform.Get_Translation(&pos);
+			Vector3 pos; e->Child->RootTransform.Get_Translation(&pos);	// NAME 2 builder
 			Vector3 dir = pos + center;
 			dir.Normalize();
 			dir *= e->Child->Buffer.Radius;

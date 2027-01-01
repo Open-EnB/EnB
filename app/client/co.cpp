@@ -458,12 +458,12 @@ void ClientObjectClass::Apply_Tilt(Matrix3D &tm)
 	if (Is_Organic()) {
 		return;
 	}
-	double target = Get_Target_Tilt();
-	double current = Tilt;
-	double rate = TiltAccel.Get_Current();
-	double stop = (rate * rate) / (Get_Tilt_Acceleration() * 2.0f);
+	double target = Get_Target_Tilt();	// NAME 2 builder
+	double current = Tilt;	// NAME 2 builder
+	double rate = TiltAccel.Get_Current();	// NAME 2 builder
+	double stop = (rate * rate) / (Get_Tilt_Acceleration() * 2.0f);	// NAME 2 builder
 	double diff = fabs(target - current);
-	double limit = Get_Max_Tilt_Rate();
+	double limit = Get_Max_Tilt_Rate();	// NAME 2 builder
 	if (stop > limit) {
 		limit = stop;
 	}
@@ -547,7 +547,7 @@ Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 	Matrix3D tm = PositionalState->Get_Current_Transform(Client->CurrentTime);	// NAME 2 builder: the transform now
 	if (thrust) {
 		Apply_Tilt(tm);
-		float turn = Tilt;
+		float turn = Tilt;	// NAME 2 builder
 		if (HasThrusterModels) {
 			bool on = false;
 
@@ -1551,7 +1551,7 @@ void ClientObjectClass::Update_Warp_State()
 				WarpSecondarySound->Remove_From_Scene();
 				WarpSecondarySound->Release_Ref();
 			}
-			if (player) { static const float v25 = 2.5f; WarpSound = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, v25); } else { WarpSound = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, 1.0f); }	// two calls, as the client pushes 2.5f and 1.0f separately (F8)
+			if (player) { static const float v25 = 2.5f; WarpSound = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, v25); } else { WarpSound = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, 1.0f); }	// two calls, as the client pushes 2.5f and 1.0f separately (F8)	// NAME 1 neutral
 			WarpSecondarySound = SoundLibrary::Play_3D_Sound("Warp_Secondary", Unknown_28(true), 0, 1.0f);
 			if (WarpSound) {
 				WarpSound->Attach_To_Object(RenderObject, -1);
@@ -1649,7 +1649,7 @@ void ClientObjectClass::Stop_Warp_Effects()
 		WarpSecondarySound->Remove_From_Scene();
 	}
 	if (WarpEffectID) {
-		EffectClass *effect = Client->Get_Effect(WarpEffectID);
+		EffectClass *effect = Client->Get_Effect(WarpEffectID);	// NAME 2 builder
 		if (effect) {
 			effect->End_Now();
 		}
@@ -1888,7 +1888,7 @@ void ClientObjectClass::Update_Damage_Decals()
 
 // 0x6FD7A0 (the engine sounds 0x6FDBD0 call it for a type-1 object in view mode 1; its four creates read E&B's AssetManager 0xBDADC0 at 0x6FD82E / 0x6FD872 / 0x6FD909 / 0x6FD9A0, not WW3DAssetManager::TheInstance 0xBFAEE0): the engine models
 // plnt_eng_p1 / p2 and ste01p1 / p2, hidden, on every 'exhaust' bone of robj and its sub-objects
-void ClientObjectClass::Add_Engine_Models(RenderObjClass *robj)
+void ClientObjectClass::Add_Engine_Models(RenderObjClass *robj)	// NAME 2 builder [robj 2]
 {
 	FAIL_IF(!robj) {return;}
 	int count = robj->Get_Num_Bones();
@@ -2004,7 +2004,7 @@ void ClientObjectClass::Update_Engine_Sounds()
 	}
 	bool camera = (GameID == Client->AvatarID && Client->As_Space_Client()->CameraManager->Unknown_79B690());	// NAME 2 builder
 	bool forced = (emote || camera);
-	bool on = (state == 1 || Is_Warping() || forced);
+	bool on = (state == 1 || Is_Warping() || forced);	// NAME 2 builder
 	if (IsEngineGlowOn != on) {
 		if (EngineSound) {
 			if (on && WarpState != 1) {
@@ -2175,7 +2175,7 @@ void ClientObjectClass::Update_Damage_State()
 		level[i] = Get_Damage_Level(quadrant[i]);
 		if (level[i] == DamageLevels[i]) level[i] = 0;
 	}
-	int hull_level = Get_Damage_Level(hull);
+	int hull_level = Get_Damage_Level(hull);	// NAME 2 builder
 	if (hull_level == DamageLevels[4]) hull_level = 0;
 	if (level[0] == 0 && level[1] == 0 && level[2] == 0 && level[3] == 0 && hull_level == 0) {
 		return;

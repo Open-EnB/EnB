@@ -139,7 +139,7 @@ void GutterRadarClass::Update(RadarSystemDataCacheClass *entry)
 	ClientObjectClass *co = gdata->Peek_Client_Object();
 	FAIL_IF(!co) return;
 
-	Vector3 pos = co->Get_World_Position();
+	Vector3 pos = co->Get_World_Position();	// NAME 2 builder
 	float radius = co->Get_Radius();
 	bool on_screen = Project(pos, radius);
 	float icon_scale = Get_Icon_Scale(pos, radius); float scale = gdata->Update(Position, Size, on_screen, Scene, icon_scale);

@@ -105,9 +105,9 @@ public:
 			int Unknown38;							// +0x38 (0x7251C0: a Mount line's fourth field)  // NAME 1 neutral: a Mount line's fourth field, written by Read_Mount_Points, no reader found
 			ClientLegoClass *Parent;  // NAME 2 builder: the lego this element is attached to (Attach_Child sets it, Detach_Child clears it); was Unknown3C
 			ClientLegoClass *Child;					// +0x40  // NAME 2: 0x725120 detaches and deletes it
-			ElementStruct() : Bone(0), Transform(true), Unknown38(0), Parent(0), Child(0) { Unknown34 = true; }
+			ElementStruct() : Bone(0), Transform(true), Unknown38(0), Parent(0), Child(0) { Unknown34 = true; }	// NAME 2 builder: the constructor
 		};
-		BufferStruct() : Count(0), Capacity(0), Data(0), Radius(0) {}
+		BufferStruct() : Count(0), Capacity(0), Data(0), Radius(0) {}	// NAME 2 builder: the constructor
 		void Add(const ElementStruct &element) { Insert(element, Count); }	// NAME 2: what it does
 		bool Insert(const ElementStruct &element, int index);	// 0x725E70 (grows by twice the count, at least 10)  // NAME 2 [element, index]: what it does
 		~BufferStruct() { Count = 0; delete Data; }

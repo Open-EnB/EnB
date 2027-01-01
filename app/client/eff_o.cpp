@@ -689,7 +689,7 @@ void BinaryEffectClass::Compute_Target_Offset(short roll_degrees, short offset_s
 		dir.Normalize();
 		Vector3 right = Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir);
 		Vector3 up = Vector3::Cross_Product(dir, right);
-		Matrix3D tm(dir, right, up, TargetObject->Get_World_Position());
+		Matrix3D tm(dir, right, up, TargetObject->Get_World_Position());	// NAME 1 neutral
 		tm.Rotate_X(DEG_TO_RAD(roll_degrees));
 		TargetOffset.X = tm[0][2]; TargetOffset.Y = tm[1][2]; TargetOffset.Z = tm[2][2];
 		float scale = (offset_scale < 0) ? -offset_scale : offset_scale * spread + TargetObject->Get_Radius() * 0.67f;	// NAME 2 builder
@@ -731,7 +731,7 @@ void BinaryEffectClass::On_Update()
 		TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
 	}
 	if ((bool)Flag.OutsideTargetRadius && TargetObject) {
-		SphereClass sphere(TargetObject->Get_World_Position(), TargetObject->Get_Radius());
+		SphereClass sphere(TargetObject->Get_World_Position(), TargetObject->Get_Radius());	// NAME 2 builder
 		LineSegClass line(SourcePosition, TargetPosition);
 		CastResultStruct result;
 		if (CollisionMath::Collide(line, sphere, &result)) {
@@ -1231,7 +1231,7 @@ INIClass *Get_Effect_INI()	// NAME 2 builder: order-fit, provisional; was Unknow
 EffectClass *Create_Look_At_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool scale_to_radius = ini->Get_Bool(section, "ScaleToRadius", false);
 	bool source_based = ini->Get_Bool(section, "SourceBased", false);
@@ -1261,7 +1261,7 @@ EffectClass *Create_Look_At_Effect(INIClass *ini, const char *section, unsigned 
 EffectClass *Create_RObj_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool scale_to_radius = ini->Get_Bool(section, "ScaleToRadius", false);
 	bool in_front_of_object = ini->Get_Bool(section, "InFrontOfObject", false);
@@ -1289,7 +1289,7 @@ EffectClass *Create_RObj_Effect(INIClass *ini, const char *section, unsigned id,
 EffectClass *Create_Warp_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool scale_to_radius = ini->Get_Bool(section, "ScaleToRadius", false);
 	bool in_front_of_object = ini->Get_Bool(section, "InFrontOfObject", false);
@@ -1317,7 +1317,7 @@ EffectClass *Create_Warp_Effect(INIClass *ini, const char *section, unsigned id,
 EffectClass *Create_Line_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	LineEffectClass *effect = NULL;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_SEGLINE) {
@@ -1358,7 +1358,7 @@ EffectClass *Create_Line_Effect(INIClass *ini, const char *section, unsigned id,
 EffectClass *Create_Straight_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
 	bool reset_mappers = ini->Get_Bool(section, "ResetMappers", false);
@@ -1382,7 +1382,7 @@ EffectClass *Create_Straight_Seek_Effect(INIClass *ini, const char *section, uns
 EffectClass *Create_Spiral_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
 	bool reset_mappers = ini->Get_Bool(section, "ResetMappers", false);
@@ -1413,7 +1413,7 @@ EffectClass *Create_Spiral_Seek_Effect(INIClass *ini, const char *section, unsig
 EffectClass *Create_Spline_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool one_change = ini->Get_Bool(section, "OneChange", false);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
@@ -1447,7 +1447,7 @@ EffectClass *Create_Spline_Seek_Effect(INIClass *ini, const char *section, unsig
 EffectClass *Create_Linear_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	bool one_change = ini->Get_Bool(section, "OneChange", false);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
@@ -1636,7 +1636,7 @@ EffectClass *Create_Pass_Effect(INIClass *ini, const char *section, unsigned id,
 EffectClass *Create_Attach_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RefCountPtr<RenderObjClass> robj = Create_Get(ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv));
+	RefCountPtr<RenderObjClass> robj = Create_Get(ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv));	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	char bone_prefix[256];
 	ini->Get_String(section, "BoneNamePrefix", "", bone_prefix, 254);
@@ -1691,7 +1691,7 @@ EffectClass *Create_Render_State_Effect(INIClass *ini, const char *section, unsi
 EffectClass *Create_Particle_Jet_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);	// NAME 2 builder
 	FAIL_IF(!robj) return(NULL);
 	ParticleJetEffectClass *effect = NULL;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {

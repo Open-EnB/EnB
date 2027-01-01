@@ -194,7 +194,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 		ENBSceneClass *scene = (ENBSceneClass *)Client->MainView->Unknown_64();
 		OBBoxClass box = cam->Get_Near_Clip_Bounding_Box();
 		OBBoxClass moved;
-		Vector3 delta = Position - object->Get_World_Position();
+		Vector3 delta = Position - object->Get_World_Position();	// NAME 2 builder
 		Matrix3D shift;
 		shift.Make_Identity();
 		shift.Set_Translation(-delta);
@@ -270,8 +270,8 @@ void CameraManagerClass::Unknown_799E40()
 		if (path.Is_Last()) {
 			ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
 			if (dest) {
-				Vector3 dest_pos = dest->Get_World_Position();
-				Vector3 diff = dest_pos - Client->Get_Avatar()->Get_World_Position(); float dist = diff.Length();
+				Vector3 dest_pos = dest->Get_World_Position();	// NAME 2 builder
+				Vector3 diff = dest_pos - Client->Get_Avatar()->Get_World_Position(); float dist = diff.Length();	// NAME 2 builder [dist 2]
 				if (dist - (dest->Get_Radius() + 75.0f) < 15000.0f) {
 					warp = false;
 				}
@@ -361,7 +361,7 @@ void CameraManagerClass::Unknown_799E40()
 			int id = Client->TractorTargetID; ClientObjectClass *target = Client->Find_Object(id);	// NAME 2 builder [id 2, target 2]: the tractor target, as in camctrl_tractor.cpp
 			ClientObjectClass *avatar = Client->Get_Avatar();
 			if (target && avatar) {
-				Vector3 target_pos = target->Get_World_Position(); Vector3 diff = target_pos - avatar->Get_World_Position();
+				Vector3 target_pos = target->Get_World_Position(); Vector3 diff = target_pos - avatar->Get_World_Position();	// NAME 2 builder [diff 2]
 				float radius = target->Get_Radius(); float d2 = diff.Length2();
 				if (d2 > (radius * radius + 5625.0f) * 2.0f) {
 					Unknown_799DA0(&new_state, 8);

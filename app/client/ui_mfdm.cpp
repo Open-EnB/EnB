@@ -698,7 +698,7 @@ void UIMFDPositionItemClass::Unknown_10()
 			return;
 		}
 	}
-	Vector3 position = object->Get_World_Position();
+	Vector3 position = object->Get_World_Position();	// NAME 2 builder
 	if (Position.X != position.X) {
 		Fonts[1]->Set_Text(0, "%d", (int)position.X);
 	}
