@@ -613,7 +613,7 @@ Vector3 &ChatWindowInterface::Get_Line_Color(Vector3 &color, const ChatHistoryCl
 	SpaceClientClass *sclient = client->As_Space_Client();
 
 	FAIL_IF(!sclient) return(color);
-	color = sclient->Unknown13CC.Unknown_765DF0(type);
+	color = sclient->ChatColors.Get_Color(type);
 	return(color);
 }
 

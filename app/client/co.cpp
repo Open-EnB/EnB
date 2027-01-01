@@ -1481,26 +1481,26 @@ void ClientObjectClass::Unknown_6FBEF0()
 
 			switch (WarpState) {
 				case 5:
-					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Engine unavailable. Please wait.", 0);
+					Get_Client()->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Engine unavailable. Please wait.", 0);
 					SoundLibrary::Play_2D_Sound("On_Fail", 2);
 					break;
 				case 6:
 					if (Type == OBJECT_TYPE_PC) {
 						SoundLibrary::Play_2D_Sound("On_Fail", 2);
-						Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp failed - local gravity interference.", 0);
+						Get_Client()->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Warp failed - local gravity interference.", 0);
 					}
 					break;
 				case 7:
-					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp target lost.", 0);
+					Get_Client()->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Warp target lost.", 0);
 					break;
 				case 8:
-					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Warp target reached.", 0);
+					Get_Client()->As_Space_Client()->Show_Message(CHAT_TYPE_CONTEXT, "Warp target reached.", 0);
 					break;
 				case 9:
-					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp followers disrupted.", 0);
+					Get_Client()->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Warp followers disrupted.", 0);
 					break;
 				case 11:
-					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp interrupted - out of energy.", 0);
+					Get_Client()->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Warp interrupted - out of energy.", 0);
 					break;
 			}
 		}
@@ -1748,7 +1748,7 @@ void ClientObjectClass::Unknown_6FCB70()
 	Reset_Damage_State();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
-	SpaceClientClass *sclient = Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Request_Ship_Rebuild();	// NAME 2 builder: the client as its SpaceClientClass
 	if (Is_Ship()) {
 
 

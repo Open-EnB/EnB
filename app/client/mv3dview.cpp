@@ -173,10 +173,10 @@ void Movie3DViewClass::On_Focus(bool arg)  // NAME 5 thunk confirmed [arg 1]
 {
 	Client->As_Space_Client();
 	if (arg) {
-		Client->As_Space_Client()->Unknown_74C370(Camera);
+		Client->As_Space_Client()->Set_Override_Camera(Camera);
 		Start_Movie();
 	} else {
-		Client->As_Space_Client()->Unknown_74C370(NULL);
+		Client->As_Space_Client()->Set_Override_Camera(NULL);
 	}
 }
 

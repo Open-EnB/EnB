@@ -248,7 +248,7 @@ void FrameTimerInt::Update_Render()
 	}
 	float rate = 1.0f / ((float)frame_time * 0.001f); FrameRate = FrameRate * 0.9f + rate * 0.1f;
 
-	if (((SpaceClientClass *)Client)->Unknown14EC == 4) {
+	if (((SpaceClientClass *)Client)->DebugPage == 4) {
 		StringClass text;	// NAME 2 builder: the page
 		Build_Memory_Statistics(text);
 		((SpaceClientClass *)Client)->Text->Draw_Text(text);
@@ -256,7 +256,7 @@ void FrameTimerInt::Update_Render()
 		FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();
 	}
 
-	if (((SpaceClientClass *)Client)->Unknown14EC == 1) {
+	if (((SpaceClientClass *)Client)->DebugPage == 1) {
 		StringClass line(255, true);
 		StringClass text(1024, true);
 		line.Format("FPS = %4.0f\n", FrameRate); text += line;

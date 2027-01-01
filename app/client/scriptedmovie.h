@@ -25,7 +25,7 @@ class ScriptedMovieInterfaceClass	// NAME 1: neutral (D10)
 {
 public:
 	virtual ClientClass *Unknown_00();					// +0x00: the client (Skip_Frames 0x8097D0 asks its +0x1C)
-	virtual void Unknown_04(CameraClass *camera);		// +0x04 (0x8023A0: the view's camera or NULL)  // NAME 1 [camera]: what 0x8023A0 passes
+	virtual void Set_Override_Camera(CameraClass *camera);		// +0x04 (0x8023A0: the view's camera or NULL)  // NAME 2 builder [camera 1]; was Unknown_04: what 0x8023A0 passes
 };
 // a Vector3 that fades to a target (0x24 bytes; the scripted movie view's +0x88 and +0xAC): 0x80A5A0 steps it
 class ScriptedMovieFadeClass	// NAME 1: neutral (D10)

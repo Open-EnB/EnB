@@ -230,7 +230,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 
 		G_ASSERT(sclient->EnvironmentMapManager);
 		Unknown140 = sclient->EnvironmentMapManager;
-		DecalMaterialManager = sclient->Unknown1334;
+		DecalMaterialManager = sclient->DecalLibrary;
 	} else {
 		Unknown140 = new EnvironmentMapManagerClass;
 		Unknown140->Init("envmaps.ini");
@@ -430,7 +430,7 @@ void ScriptedMovieViewClass::Shutdown()
 	}
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient) {
-		sclient->Unknown_745050();
+		sclient->Reload_Environment_Maps();
 	} else {
 		delete Unknown140;
 		delete DecalMaterialManager;
@@ -876,12 +876,12 @@ void ScriptedMovieViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 {
 	G_ASSERT(ClientInterface);
 	if (on) {
-		ClientInterface->Unknown_04(ScriptedCamera);
+		ClientInterface->Set_Override_Camera(ScriptedCamera);
 		Set_Done();
 
 
 	} else {
-		ClientInterface->Unknown_04(0);
+		ClientInterface->Set_Override_Camera(0);
 	}
 }
 

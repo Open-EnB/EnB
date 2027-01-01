@@ -114,7 +114,7 @@ UIStarbaseUnknownCCClass::~UIStarbaseUnknownCCClass()
 	}
 }
 // 0x633010
-bool UIStarbaseUnknownCCClass::Is_Busy()	// NAME 1: neutral (D10)
+bool UIStarbaseUnknownCCClass::Is_Busy()
 {
 	bool r = false;	// NAME 1: neutral
 	if ((ActionFlags & 0x3E) || Avatar->Unknown318.size()) r = true;
@@ -122,7 +122,7 @@ bool UIStarbaseUnknownCCClass::Is_Busy()	// NAME 1: neutral (D10)
 }
 
 // 0x633040
-void UIStarbaseUnknownCCClass::Update_Chat_Bubble()	// NAME 1: neutral (D10)
+void UIStarbaseUnknownCCClass::Update_Chat_Bubble()
 {
 	if (ChatBubbleTime > 0.0f) {
 		ChatBubbleTime -= WW3D::Get_Frame_Time() / 1000.0f;
@@ -135,7 +135,7 @@ void UIStarbaseUnknownCCClass::Update_Chat_Bubble()	// NAME 1: neutral (D10)
 }
 
 // 0x6330E0
-void UIStarbaseUnknownCCClass::Show_Chat_Bubble(const Vector3 &color)	// NAME 1 [color 2]: neutral (D10)
+void UIStarbaseUnknownCCClass::Show_Chat_Bubble(const Vector3 &color)
 {
 	ChatBubbleTime = 2.0f;
 	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
@@ -363,7 +363,7 @@ void UIStarbaseUnknownCCClass::Show_Chat_Bubble(const Vector3 &color)	// NAME 1 
 
 
 // 0x633180
-void UIStarbaseUnknownCCClass::Update_Name_Text()	// NAME 1 neutral
+void UIStarbaseUnknownCCClass::Update_Name_Text()
 {
 	FAIL_IF(!Avatar && !AmbientAvatar) return;
 	FAIL_IF(!NameTag) return;
@@ -994,7 +994,7 @@ void StarbaseInterface::Activate()
 			view = 0x27;
 			break;
 	}
-	Client->As_Space_Client()->Unknown_744560(view);
+	Client->As_Space_Client()->Send_UI_Trigger(view);
 	for (i = 0; i < 14; i++) {
 		if (NPCSlots[i]) {
 			if (NPCSlots[i]->Avatar) {
@@ -1111,7 +1111,7 @@ void StarbaseInterface::Deactivate()
 			view = 0x27;
 			break;
 	}
-	Client->As_Space_Client()->Unknown_744560(view);
+	Client->As_Space_Client()->Send_UI_Trigger(view);
 	MeshInterfaceClass::Deactivate();
 	Remove_All_Avatars();
 }
@@ -1884,7 +1884,7 @@ void StarbaseInterface::Update_Hover()
 			if (panel->UnknownEC) busy = true;
 		}
 	}
-	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting || !UnknownC0.D->Avatar->Unknown318.empty() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Unknown_74B5E0()) {
+	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting || !UnknownC0.D->Avatar->Unknown318.empty() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
 		if (ExitGadget) {
 			ExitGadget->Enable(false);
 		}
@@ -2012,7 +2012,7 @@ void StarbaseInterface::Update_Movement()
 		IsMouseSteering = false;
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting
-		|| UnknownC0.D->Avatar->Unknown318.size() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Unknown_74B5E0()) {
+		|| UnknownC0.D->Avatar->Unknown318.size() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
 		if (sclient->Mouse->Get_Cursor() != 2 && sclient->Mouse->Get_Cursor() < 0x16 && !busy) {
 			sclient->Mouse->Set_Cursor(2);
 		}
@@ -2416,7 +2416,7 @@ void StarbaseInterface::Activate_Target(int type, int index)
 			break;
 		case 0x11:
 			if (RoomInfo->Find_Facility(index)->Type == StarbaseFacilityClass::BROWSER && Settings_Accessor()->Unknown34) {
-				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Cannot activate web terminal while using the embedded browser feature", 0);
+				Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_SYSTEM, "Cannot activate web terminal while using the embedded browser feature", 0);
 				Clear_Mouse_Hover();
 				return;
 			}
@@ -2971,7 +2971,7 @@ void StarbaseInterface::Update_Symbol_Chat_Choice()
 		// (0x63D280, which has no caller in the client, inlined: its find and const_iterator conversions out of line)
 		UIStarbaseUnknownCCClass *savatar = Find_Avatar(UnknownC0.C);	// NAME 2 builder
 		if (savatar == NULL) {
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
 			SymbolChatMenu->Deactivate();
 			return;
 		}
@@ -3008,7 +3008,7 @@ void StarbaseInterface::Update_Symbol_Chat_Choice()
 
 // (0x63E2B0: the matrix in its own block gives the flag test's own load of the avatar; the position through a Matrix3D copy gives the client's y / z int copies into its Row[1][3] / Row[2][3])
 // 0x63E2B0
-void StarbaseInterface::Send_Avatar_Change()	// NAME 1 neutral: sends the own avatar's Starbase_Avatar_Change packet; no thunk name to test (sbaseview.h's declaration)
+void StarbaseInterface::Send_Avatar_Change()
 {
 	if (!HasLeftRoom) {
 		int flags = UnknownC0.E;	// NAME 2 builder: the packet's flags
@@ -3092,7 +3092,7 @@ void StarbaseInterface::Update_Starbase_Avatar(int avatar_id, float orient, Vect
 		found = UnknownD4.find(avatar_id);
 		UIStarbaseUnknownCCClass *savatar = found != UnknownD4.end() ? (*found).second : NULL;	// NAME 2 builder
 		if (!savatar) {
-			if (client->Unknown_74C960(avatar_id)) {
+			if (client->Get_Avatar_Desc_Data(avatar_id)) {
 				Add_Avatar(avatar_id, tm, action);
 			}
 		} else {
@@ -3104,7 +3104,7 @@ void StarbaseInterface::Update_Starbase_Avatar(int avatar_id, float orient, Vect
 // (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
 // (0x63E770: earlier rounds' forms (a file-static find layer, dead size() reads, inline_depth, statement shapes) in docs/attempts/63E770)
 // 0x63E770
-void StarbaseInterface::Update_Leaving_Avatars()	// NAME 1 neutral
+void StarbaseInterface::Update_Leaving_Avatars()
 {
 	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
 	time /= 1000.0f;
@@ -3656,7 +3656,7 @@ void StarbaseInterface::Start_Arrival()
 
 	}
 	char anim[64];
-	if (client->Unknown13C1) {
+	if (client->IsRescueArrival) {
 		if (RoomInfo->Unknown0A) {
 			_snprintf(anim, sizeof(anim), "%sa2.%sa2-tele", Unknown_B8A978[column], Unknown_B8A978[column]);
 		} else {
@@ -3675,7 +3675,7 @@ void StarbaseInterface::Start_Arrival()
 	InterfaceMesh->Process();
 	IsSuspended = false;
 	IsArriving = true;
-	client->Unknown13C1 = false;
+	client->IsRescueArrival = false;
 }
 
 // The file's later functions, at their asserts' lines (FAIL_IF '!savatar' l.3995)
@@ -3907,7 +3907,7 @@ void StarbaseInterface::Keep_Distance_From_NPCs()
 }
 
 // 0x641EB0
-bool StarbaseInterface::Is_Group_Member(UIStarbaseUnknownCCClass *savatar)	// NAME 1 neutral
+bool StarbaseInterface::Is_Group_Member(UIStarbaseUnknownCCClass *savatar)
 {
 	if (savatar && Client->As_Space_Client()->Is_In_Group()) {
 		AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
@@ -4027,7 +4027,7 @@ void StarbaseInterface::Show_Avatar_Chat_Bubble(const char *name, const Vector3 
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740
-AvatarAmbientClass *StarbaseInterface::Create_Ambient_Avatar(StarbaseNPCClass *npc)  // NAME 1 neutral
+AvatarAmbientClass *StarbaseInterface::Create_Ambient_Avatar(StarbaseNPCClass *npc)
 {
 	if (!ExtraBones) {
 		return(NULL);
@@ -4178,8 +4178,8 @@ void StarbaseInterface::Recustomize_Avatar(int avatar_id, AvatarDescriptionClass
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	FAIL_IF(!sclient) return;
-	sclient->Unknown_74C530(avatar_id);
-	sclient->Unknown_74C3B0(avatar_id, *desc);
+	sclient->Remove_Avatar(avatar_id);
+	sclient->Add_Avatar(avatar_id, *desc);
 	UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(avatar_id);	// NAME 2 builder
 	if (it != UnknownD4.end()) {
 		AvatarClass *avatar = (*it).second->Avatar.Peek();	// NAME 2 builder

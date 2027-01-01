@@ -332,7 +332,7 @@ void StarbaseActionInterface::Rebuild_Options()
 }
 
 // 0x645DC0
-int StarbaseActionInterface::Take_Chosen_Option()  // NAME 1 neutral
+int StarbaseActionInterface::Take_Chosen_Option()
 {
 	int option = ChosenOption;	// NAME 2 builder
 	ChosenOption = 0;

@@ -548,17 +548,17 @@ bool PDAInterface::Open_Window(int index)
 				int view = BridgeInterface::VIEW_MAIN;
 				switch (index) {
 				case 0:
-					sc->Unknown_744560(0);
+					sc->Send_UI_Trigger(0);
 					view = BridgeInterface::VIEW_CARGO;
 					break;
-				case 1: sc->Unknown_744560(0xF); break;
-				case 3: sc->Unknown_744560(0x11); break;
+				case 1: sc->Send_UI_Trigger(0xF); break;
+				case 3: sc->Send_UI_Trigger(0x11); break;
 				case 2:
-					sc->Unknown_744560(2);
+					sc->Send_UI_Trigger(2);
 					view = BridgeInterface::VIEW_CHARACTER;
 					break;
 				case 4:
-					sc->Unknown_744560(0x13);
+					sc->Send_UI_Trigger(0x13);
 					view = BridgeInterface::VIEW_STAR_MAP;
 					break;
 				}
@@ -611,21 +611,21 @@ bool PDAInterface::Unknown_695A00(int index, bool arg)
 	switch (index) {
 	case 0:
 		OpenedCargoInterface = NULL;
-		Get_Client()->As_Space_Client()->Unknown_744560(1);
+		Get_Client()->As_Space_Client()->Send_UI_Trigger(1);
 		Unknown_695A00(1, false);
 		Unknown_695A00(3, false);
 		break;
 	case 1:
-		Get_Client()->As_Space_Client()->Unknown_744560(0x10);
+		Get_Client()->As_Space_Client()->Send_UI_Trigger(0x10);
 		arg = false; break;
 	case 3:
-		Get_Client()->As_Space_Client()->Unknown_744560(0x12);
+		Get_Client()->As_Space_Client()->Send_UI_Trigger(0x12);
 		arg = false; break;
 	case 2:
-		Get_Client()->As_Space_Client()->Unknown_744560(3);
+		Get_Client()->As_Space_Client()->Send_UI_Trigger(3);
 		break;
 	case 4:
-		Get_Client()->As_Space_Client()->Unknown_744560(0x14);
+		Get_Client()->As_Space_Client()->Send_UI_Trigger(0x14);
 		break;
 	}
 	if (arg) {

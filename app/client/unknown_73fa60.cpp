@@ -59,7 +59,7 @@ void UnknownAF0DD0Class::Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, Cl
 **	Reconstruction notes
 **
 **	client.exe 0x73FA60-0x73FE38 (followed by <string>'s guarded initialiser 0x73FE70, after
-**	cpacket.cpp's 0x73FA30 and before Unknown_73FEF0): ReportList (a GenericList subclass at
+**	cpacket.cpp's 0x73FA30 and before Trim_Text): ReportList (a GenericList subclass at
 **	ClientObjectClass+0x8C, vtable 0xB03194: constructor 0x73FA60, scalar deleting destructor
 **	0x73FAF0, destructor 0x73FB20, plus its base List<DataNode<UnknownAF0DD0Class *> *>'s implicit
 **	destructor 0x73FCE0 for the EH funclet 0xACAB13: ~GenericList's bytes (List's own vtable store is dead), its

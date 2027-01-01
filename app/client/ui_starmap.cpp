@@ -372,9 +372,9 @@ bool StarmapInterface::Process_Input(int key)
 		StarmapHowToWindow->Deactivate();
 		GalaxyMapHowToWindow->Deactivate();
 		if (Maximized) {
-			Client->As_Space_Client()->Unknown_744560(0x16);
+			Client->As_Space_Client()->Send_UI_Trigger(0x16);
 		} else {
-			Client->As_Space_Client()->Unknown_744560(0x15);
+			Client->As_Space_Client()->Send_UI_Trigger(0x15);
 		}
 		Maximized = !Maximized;
 		ResizeUp->Set_Hidden(Maximized);

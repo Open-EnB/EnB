@@ -433,7 +433,7 @@ void ManufacturingInterface::Activate()
 		ResultStrip->Activate();
 		OverStrip->Activate();
 		MeshInterfaceClass::Activate();
-		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
+		ClientObjectClass *target = Client->As_Space_Client()->Get_Manufacturing_Object();	// NAME 2 builder
 		if (target) {
 			TargetAuxData = target->AuxData;
 		}
@@ -442,7 +442,7 @@ void ManufacturingInterface::Activate()
 		Update_Buttons();
 		Update_Category_List(true);
 		Update_Slots();
-		sclient->Unknown_744560(0x17);
+		sclient->Send_UI_Trigger(0x17);
 	}
 }
 
@@ -464,7 +464,7 @@ void ManufacturingInterface::Deactivate()
 	TargetAuxData = 0;
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	MeshInterfaceClass::Deactivate();
-	sclient->Unknown_744560(0x18);
+	sclient->Send_UI_Trigger(0x18);
 	for (int i = 0; i < 10; i++) {
 		if (RowNameTexts[i]) {
 			RowNameTexts[i]->Change_Text("", 0);
@@ -1567,7 +1567,7 @@ void ManufacturingInterface::Update_Target_Texts()
 		if (reason.length() && !IsManufacturePressed) {
 			ClientClass *client = Client; std::string item = Get_Selected_Item_Name((AuxDataClass *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
-			((ClientClass *)Client)->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
+			((ClientClass *)Client)->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 		}
 	}
 
@@ -1833,7 +1833,7 @@ void ManufacturingInterface::Show_Filter_Warning()
 {
 	FAIL_IF(!Client) return;
 	FAIL_IF(!Client->As_Space_Client()) return;
-	Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)"Warning: Exceeded filter request count.  Please wait.", 0);
+	Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)"Warning: Exceeded filter request count.  Please wait.", 0);
 }
 
 /*

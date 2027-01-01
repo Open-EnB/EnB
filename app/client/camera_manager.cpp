@@ -119,10 +119,10 @@ void CameraManagerClass::Unknown_7993E0()
 	if (Client->LoadingView) {
 		Client->LoadingView->Start_Loading();
 	}
-	int id = Client->Unknown13BC;
+	int id = Client->StargateID;	// NAME 2 builder
 	FAIL_IF(id == -1) {return;}
 	Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 19, id, 0));
-	Client->Unknown13BC = -1;
+	Client->StargateID = -1;
 }
 
 void CameraManagerClass::Unknown_7994D0()
@@ -294,7 +294,7 @@ void CameraManagerClass::Unknown_799E40()
 			Unknown_799DA0(&new_state, 1);
 		}
 	} else if (Unknown_79B330(6)) {
-		if (!Client->Unknown_74D730() && State != 3) {
+		if (!Client->Is_Under_Attack() && State != 3) {
 			if (State != 0) {
 				if (!Unknown_799DA0(&new_state, 3)) {
 					Unknown_799DA0(&new_state, 0);
@@ -311,7 +311,7 @@ void CameraManagerClass::Unknown_799E40()
 	} else if (Unknown_79B330(7)) {
 		Unknown_799DA0(&new_state, 1);
 	} else if (Unknown_79B330(8)) {
-		if (!Client->Unknown_74D730() && State != 5) {
+		if (!Client->Is_Under_Attack() && State != 5) {
 			if (State != 0) {
 				if (!Unknown_799DA0(&new_state, 5)) {
 					Unknown_799DA0(&new_state, 0);
@@ -326,7 +326,7 @@ void CameraManagerClass::Unknown_799E40()
 		Unknown_799DA0(&new_state, 0);
 		Unknown_7994D0();
 	} else if (Unknown_79B330(10)) {
-		if (!Client->Unknown_74D730() && State != 6) {
+		if (!Client->Is_Under_Attack() && State != 6) {
 			if (State != 0) {
 				if (Unknown_799DA0(&new_state, 6)) {
 					Controllers[6]->Set_Flag(0);
@@ -357,7 +357,7 @@ void CameraManagerClass::Unknown_799E40()
 	} else if (Unknown_79B330(14)) {
 		Unknown_799DA0(&new_state, 1);
 	} else if (Unknown_79B330(15)) {
-		if (!Client->Unknown_74D730()) {
+		if (!Client->Is_Under_Attack()) {
 			int id = Client->TractorTargetID; ClientObjectClass *target = Client->Find_Object(id);	// NAME 2 builder [id 2, target 2]: the tractor target, as in camctrl_tractor.cpp
 			ClientObjectClass *avatar = Client->Get_Avatar();
 			if (target && avatar) {

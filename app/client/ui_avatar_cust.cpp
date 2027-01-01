@@ -472,7 +472,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	StarbaseView->Show_Backdrop();
 	InterfaceSortScopeClass sort(this);
 	SpaceClientClass *client = StarbaseView->Client;
-	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Unknown_74C960(client->Get_Avatar_ID());
+	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Get_Avatar_Desc_Data(client->Get_Avatar_ID());	// NAME 2 builder
 	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
 	Avatar->Set_Update_Mode(1);
 	Avatar->Set_Head_Mode(false);
@@ -961,8 +961,8 @@ void StarbaseAvatarCreationInterface::Cycle_Beard(int dir)
 void StarbaseAvatarCreationInterface::Apply_Recustomization()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Get_Client()->Get_Avatar_ID());
-	client->Unknown_74C3B0(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
+	client->Remove_Avatar(Get_Client()->Get_Avatar_ID());
+	client->Add_Avatar(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)client->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (starbase) {
 		starbase->Reload_Own_Avatar();

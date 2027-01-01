@@ -326,7 +326,7 @@ void StarbaseViewClass::Process()
 	}
 	if (LeaveRequested) {
 		Set_Room(-1);
-		Client->As_Space_Client()->Unknown_74BA30(1, 0, 0);
+		Client->As_Space_Client()->Leave_Starbase(1, 0, 0);
 		LeaveRequested = false;
 	}
 	Check_Group_Invite();
@@ -428,7 +428,7 @@ void StarbaseViewClass::Set_Room(int index)
 				HangarUI = Create_NEW(new StarbaseInterface(this, RoomLayer, 0, name.c_str()));
 				HangarUI->One_Time();
 				Unknown_6B4940(HangarUI.Peek());
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			HangarUI->Activate();
 			Starbase = HangarUI;
@@ -439,7 +439,7 @@ void StarbaseViewClass::Set_Room(int index)
 				MainDeckUI = Create_NEW(new StarbaseInterface(this, RoomLayer, 1, name.c_str()));
 				MainDeckUI->One_Time();
 				Unknown_6B4940(MainDeckUI.Peek());
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			MainDeckUI->Activate();
 			Starbase = MainDeckUI;
@@ -450,7 +450,7 @@ void StarbaseViewClass::Set_Room(int index)
 				LoungeUI = Create_NEW(new StarbaseInterface(this, RoomLayer, 3, name.c_str()));
 				LoungeUI->One_Time();
 				Unknown_6B4940(LoungeUI.Peek());
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			LoungeUI->Activate();
 			Starbase = LoungeUI;
@@ -461,7 +461,7 @@ void StarbaseViewClass::Set_Room(int index)
 				BazaarUI = Create_NEW(new StarbaseInterface(this, RoomLayer, 2, name.c_str()));
 				BazaarUI->One_Time();
 				Unknown_6B4940(BazaarUI.Peek());
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			BazaarUI->Activate();
 			Starbase = BazaarUI;
@@ -1043,7 +1043,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				Refinery->One_Time();
 				Unknown_6B4940(Refinery.Peek());
 				Refinery->Activate();
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = Refinery;
 			CurrentInterfaceType = type;
@@ -1054,7 +1054,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				Analyze->One_Time();
 				Unknown_6B4940(Analyze.Peek());
 				Analyze->Activate();
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = Analyze;
 			CurrentInterfaceType = type;
@@ -1065,7 +1065,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				Manufacturing->One_Time();
 				Unknown_6B4940(Manufacturing.Peek());
 				Manufacturing->Activate();
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = Manufacturing;
 			CurrentInterfaceType = type;
@@ -1077,7 +1077,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				TalkTree = Create_NEW(new TalkTreeInterface(client, 1));
 				TalkTree->One_Time();
 				TalkTree->Change_View(this, false);
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			client->Set_Current_Talk_Tree(TalkTree);
 			CurrentInterface = TalkTree;
@@ -1091,7 +1091,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				Jobs = Create_NEW(new JobsInterface(Client->As_Space_Client()));
 				Jobs->One_Time();
 				Jobs->Change_View(this, true);
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = Jobs;
 			CurrentInterfaceType = type;
@@ -1109,7 +1109,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				WebUI = Create_NEW(new WebInterface(Client->As_Space_Client()));
 				WebUI->One_Time();
 				WebUI->Change_View(this, true);
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = WebUI;
 			CurrentInterfaceType = type;
@@ -1128,7 +1128,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				AvatarUI->One_Time();
 				Unknown_6B4940(AvatarUI.Peek());
 				AvatarUI->Change_View(this, true);
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = AvatarUI;
 			CurrentInterfaceType = type;
@@ -1151,7 +1151,7 @@ void StarbaseViewClass::Open_Interface(int type, int arg)
 				Unknown_6B4940(ShipUI.Peek());
 				ShipUI->One_Time();
 				ShipUI->Change_View(this, true);
-				Client->As_Space_Client()->Unknown_74CA70();
+				Client->As_Space_Client()->Suppress_Drawing();
 			}
 			CurrentInterface = ShipUI;
 			CurrentInterfaceType = type;
@@ -1393,7 +1393,7 @@ void StarbaseViewClass::Render_Debug_Text()
 	FrameRate = FrameRate * 0.9f + fps * 0.1f;
 	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client) {
-		if (((SpaceClientClass *)Client)->Unknown14EC == 4) {
+		if (((SpaceClientClass *)Client)->DebugPage == 4) {
 			StringClass text;
 			unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];
 			unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];
@@ -1448,14 +1448,14 @@ void StarbaseViewClass::Render_Debug_Text()
 			WWMemoryLogClass::Reset_Counters();
 			FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();
 		}
-		if (client->Unknown14EC == 1) {
+		if (client->DebugPage == 1) {
 			StringClass line(255, true);
 			StringClass text(1024, true);
 			line.Format("Frame Rate = %4.0f\n", FrameRate);
 			text += line;
 			client->Text->Draw_Text(text);
 		}
-		client->Unknown_750260(false);
+		client->Update_Audio_Debug(false);
 		client->Text->Render();
 		client->Text->Reset();
 	}

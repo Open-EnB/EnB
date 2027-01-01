@@ -574,9 +574,9 @@ void MainViewClass::Render_Overlays()
 	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	if (Get_Client()->Unknown05) {
-		sclient->Unknown_750260(0);
+		sclient->Update_Audio_Debug(0);
 		Draw_Profile_Results();
-		if (sclient->Unknown14EC == 1) {
+		if (sclient->DebugPage == 1) {
 			StringClass text;
 			text.Format("PB=%d SB=%d LB=%d LOD=%d\n", PolyBudget, Get_Client()->StarBudget, LandPolyBudget, LandLOD);
 			sclient->Text->Draw_Text(text, 0xFFFF0000);
@@ -904,7 +904,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 	FAIL_IF(!client) return;
 	DurationClass time = client->Get_Server_Time();	float hours = (float)time.Get();	hours *= 2.777778e-07f;	// NAME 2 builder [time 2, hours 2]
 	if (Get_Client()->DebugMode) {
-		float offset = Get_Client()->Unknown1390;	hours += offset;
+		float offset = Get_Client()->DebugHourOffset;	hours += offset;	// NAME 2 builder
 	}
 	if (!Unknown168) {
 		Orbitals->Update(camera, hours, Get_Client()->ViewMode == 1);
@@ -1146,7 +1146,7 @@ void MainViewClass::Draw_Profile_Results()
 {
 	static StringClass profile_string(1024, true);
 	static StringClass working_string(255, true);
-	if (Client->As_Space_Client()->Unknown14EC != 3) return;
+	if (Client->As_Space_Client()->DebugPage != 3) return;
 	Client->As_Space_Client()->Text->Draw_Text(profile_string, 0xFF00FF00);
 	// Only update every 1/4 second
 	static unsigned int last_time = 0;
@@ -2154,7 +2154,7 @@ void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 		Scene->Remove_All_Render_Objects();
 		if (on) Debris->Activate();
 	}
-	Client->Unknown_7511A0();
+	Client->Reload_Avatars();
 	if (oldmode == newmode) return;
 	G_ASSERT(Get_Client()->Get_Mode() == newmode);
 	switch (oldmode) {

@@ -227,7 +227,7 @@ void MissionInterface::Update_Render()
 	}
 
 	bool on = false;
-	if (!sclient->Unknown1298 || !sclient->Unknown1298->Is_Active() || !UnknownC0) {
+	if (!sclient->CurrentTalkTree || !sclient->CurrentTalkTree->Is_Active() || !UnknownC0) {
 		if (CurrentMission != NO_CURRENT_MISSION) {
 			DeltaMission *mission = CurrentMissions[CurrentMission];
 			if (mission && (mission->IsComplete.Get_Value() || mission->IsFailed.Get_Value() || mission->IsExpired.Get_Value() || mission->IsForfeitable.Get_Value())) {
@@ -539,7 +539,7 @@ void MissionInterface::Select_Mission(int new_mission)
 	SpaceClientClass *sclient = Get_Client()->As_Space_Client();
 	if (CurrentMission == NO_CURRENT_MISSION) {
 		DescriptionPanel->Set_Hidden(true);
-		sclient->Unknown_744560(9);
+		sclient->Send_UI_Trigger(9);
 		return;
 	}
 	DeltaMission *mission = CurrentMissions[CurrentMission];
@@ -548,9 +548,9 @@ void MissionInterface::Select_Mission(int new_mission)
 		return;
 	}
 	if (!DescriptionPanel->Is_Hidden()) {
-		sclient->Unknown_744560(9);
+		sclient->Send_UI_Trigger(9);
 	}
-	sclient->Unknown_744560(8);
+	sclient->Send_UI_Trigger(8);
 	DescriptionPanel->Set_Hidden(false);
 	UnknownD8[CurrentMission + 1]->Set_Texture(SelectedBttnTexture);
 	std::string text;
@@ -607,7 +607,7 @@ void MissionInterface::Select_Mission(int new_mission)
 		if (font) {
 			font->Change_Text(label, 0);
 		}
-		if (!sclient->Unknown1298 || !sclient->Unknown1298->Is_Active()) {
+		if (!sclient->CurrentTalkTree || !sclient->CurrentTalkTree->Is_Active()) {
 			Unknown_5C68C0(true);
 
 
@@ -662,7 +662,7 @@ void MissionInterface::Unknown_5C6610()
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		FAIL_IF(!sclient) return;
 
-		if (sclient->Unknown1298 && sclient->Unknown1298->Active) {
+		if (sclient->CurrentTalkTree && sclient->CurrentTalkTree->Active) {
 			UnknownC4->Deactivate();
 			return;
 		}

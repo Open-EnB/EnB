@@ -173,14 +173,14 @@ void RefineryInterface::Activate()
 		ResultStrip->Activate();
 		MeshInterfaceClass::Activate();
 		Unknown_5EDCC0();
-		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
+		ClientObjectClass *target = Client->As_Space_Client()->Get_Manufacturing_Object();	// NAME 2 builder
 		if (target) {
 			TargetAuxData = target->AuxData;
 		}
 		Request_Refresh();
 		Update_Buttons();
 		Update_Slots();
-		sclient->Unknown_744560(0x1D);
+		sclient->Send_UI_Trigger(0x1D);
 	}
 }
 
@@ -200,7 +200,7 @@ void RefineryInterface::Deactivate()
 	TargetAuxData = 0;
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	MeshInterfaceClass::Deactivate();
-	sclient->Unknown_744560(0x1E);
+	sclient->Send_UI_Trigger(0x1E);
 }
 
 #include "shared/auxdata/formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
@@ -646,7 +646,7 @@ void RefineryInterface::Unknown_5EDFD0()
 			} else {
 				ClientClass *client = Client; std::string item = Get_Selected_Item_Name(TargetAuxData, client);	// NAME 2 builder [client, item]
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
-				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
+				Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 			}
 		}
 	}

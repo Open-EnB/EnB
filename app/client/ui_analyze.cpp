@@ -194,14 +194,14 @@ void AnalyzeDismantleInterface::Activate()
 		OverStrip->Activate();
 		MeshInterfaceClass::Activate();
 		Unknown_544D80();
-		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
+		ClientObjectClass *target = Client->As_Space_Client()->Get_Manufacturing_Object();	// NAME 2 builder
 		if (target) {
 			TargetAuxData = target->AuxData;
 		}
 		Buttons[2]->Enable(false);
 		Buttons[3]->Enable(false);
 		Buttons[4]->Enable(false);
-		sclient->Unknown_744560(0x19);
+		sclient->Send_UI_Trigger(0x19);
 	}
 }
 
@@ -223,7 +223,7 @@ void AnalyzeDismantleInterface::Deactivate()
 		}
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 		MeshInterfaceClass::Deactivate();
-		sclient->Unknown_744560(0x1A);
+		sclient->Send_UI_Trigger(0x1A);
 	}
 }
 
@@ -560,7 +560,7 @@ void AnalyzeDismantleInterface::Update_Changed_Texts()
 				break;
 		}
 		if (message) {
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message, 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)message, 0);
 		}
 	}
 }

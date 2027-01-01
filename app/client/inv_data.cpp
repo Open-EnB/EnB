@@ -118,7 +118,7 @@ AuxDataClass *InvDataClass::Get_Aux_Data()
 		case INV_MANUFACTURE_TARGET:
 		case INV_MANUFACTURE_COMPONENTS:
 		case INV_MANUFACTURE_OVERRIDE:
-			object = Get_Client()->Unknown_74BF80();
+			object = Get_Client()->Get_Manufacturing_Object();
 			break;
 		case INV_PLAYER_TRADE:
 			object = Get_Client()->Get_Ship();

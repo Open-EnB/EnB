@@ -250,7 +250,7 @@ static void Scene10C_Remove_All_Slot() { Trace("mainview scene Remove_All_Render
 static int Fake_Dialog_Storage[0x1F8 / sizeof(int)];	// sclient.h's DialogBoxInterface (0x1F8 bytes): its functions are real (unknown_msgbox.cpp), its slots are Dialog_Table's zero slots
 static void *Dialog_Table[64];
 static struct FakeUIViewStruct { char Unknown00[0x34]; void *Dialog; } Fake_UI_View = { { 0 }, Fake_Dialog_Storage };
-// SpaceClientClass::Unknown_742530 (the view switch, real since 2026-10-31) calls slot +0x7C (two arguments) of the PDA, the chat panel,
+// SpaceClientClass::Set_Current_View (the view switch, real since 2026-10-31) calls slot +0x7C (two arguments) of the PDA, the chat panel,
 // the hot keys and the line display, and slot +0x5C of the main view's +0x34 object: these fakes have a table that pops them
 static void *Switch_Table[64];
 static void __stdcall Switch_7C_Slot(void *, int) {}
@@ -1002,10 +1002,10 @@ static int Frame(SpaceClientClass *client, unsigned ticks, bool focused)
 {
 	Test_Ticks = ticks;
 	Trace("frame at %u%s", ticks, focused ? ", focused" : "");
-	InputDispatcherClass *dispatcher = client->Unknown1270;
-	client->Unknown1270 = Frame_Dispatcher();
+	InputDispatcherClass *dispatcher = client->InputDispatcher;
+	client->InputDispatcher = Frame_Dispatcher();
 	int result = client->Do_Frame(focused);
-	client->Unknown1270 = dispatcher;
+	client->InputDispatcher = dispatcher;
 	return(result);
 }
 
@@ -1898,13 +1898,13 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 	client->CurrentView = (UIViewClass *)main_view;
 	// the dialog shown (+0x7C Active): the real 0x588A70 queues the question (0x589140) instead of building the box
 	((char *)Fake_Dialog_Storage)[0x7C] = 1;
-	client->Unknown119C = "";
+	client->PendingGuildName = "";
 	Memory->Incoming.push_back(Two_Strings(200, "Alex", "Earthlings"));
 	client->Process_Packets();
-	Check(client->Unknown119C == "Alex", "GUILD_RECRUIT_CONFIRM_SECTOR 200: the question to the current view's dialog, +0x119C = the inviter");
+	Check(client->PendingGuildName == "Alex", "GUILD_RECRUIT_CONFIRM_SECTOR 200: the question to the current view's dialog, +0x119C = the inviter");
 	Memory->Incoming.push_back(Two_Strings(216, "Old Guild", "New Guild"));
 	client->Process_Packets();
-	Check(client->Unknown119C == "", "216: the rename question to the dialog, +0x119C = \"\"");
+	Check(client->PendingGuildName == "", "216: the rename question to the dialog, +0x119C = \"\"");
 	((char *)Fake_Dialog_Storage)[0x7C] = 0;
 	client->CurrentView = view;
 
@@ -2028,10 +2028,10 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 		PacketClass *raw = new PacketClass(204, 4 + 2 + name.size());
 		raw->Add_Data(&types[t], 4);
 		raw->Add_Data(name);
-		client->Unknown119C = "";
+		client->PendingGuildName = "";
 		Memory->Incoming.push_back(Raw_Bytes(raw));
 		client->Process_Packets();
-		asked += (client->Unknown119C == "Alex");
+		asked += (client->PendingGuildName == "Alex");
 	}
 	Check(asked == 11, "GUILD_SIMPLE_SECTOR_CLIENT 204: each of the eleven types asks its question (+0x119C = the name)");
 	((char *)Fake_Dialog_Storage)[0x7C] = 0;
@@ -2218,7 +2218,7 @@ int main(int argc, char **argv)
 	Fake_Dialog_Storage[0] = (int)Dialog_Table;
 	client->PDAWindow = (PDAInterface *)Switch_Pda;
 	client->HotKeys = (HotKeysInterface *)Switch_Hot_Keys;
-	// Unknown_742530 calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
+	// Set_Current_View calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
 	static char fake_mouse[0x40];
 	client->Mouse = (LoginUnknown18Class *)fake_mouse;
 	*(void **)&main_view.Unknown04[0x34 - 0x04] = Switch_Main_34;

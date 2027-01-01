@@ -181,7 +181,7 @@ void JobsInterface::Activate()
 		MeshInterfaceClass::Activate();
 		Update_Slots();
 		Unknown_5A3890();
-		sclient->Unknown_744560(0x1B);
+		sclient->Send_UI_Trigger(0x1B);
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 6, 0));
 		Unknown_5A3440(0);
 	}
@@ -199,7 +199,7 @@ void JobsInterface::Deactivate()
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 9, 0));
 		Unknown0B0->Deactivate();
 		MeshInterfaceClass::Deactivate();
-		sclient->Unknown_744560(0x1C);
+		sclient->Send_UI_Trigger(0x1C);
 	}
 }
 

@@ -200,7 +200,7 @@ bool TurnActionClass::Execute(SpaceClientClass *client)
 	if (turn != Turn) {
 		float intensity = (float)((rand() % 1001) * turn) / 1000.0f;	// NAME 2 builder
 		client->Send_Packet(&TurnPacketClass(client->Get_Avatar_ID(), intensity));
-		client->Unknown_745B90((float)turn);
+		client->Set_Turn((float)turn);
 		Turn = turn;
 	}
 	Time = RandomClass()(4000, 10000) + client->CurrentTime;
@@ -218,7 +218,7 @@ bool TiltActionClass::Execute(SpaceClientClass *client)
 	if (tilt != Tilt) {
 		float intensity = (float)((rand() % 1001) * tilt) / 1000.0f;	// NAME 2 builder
 		client->Send_Packet(&TiltPacketClass(client->Get_Avatar_ID(), intensity));
-		client->Unknown_745C70((float)tilt);
+		client->Set_Tilt((float)tilt);
 		Tilt = tilt;
 	}
 	Time = RandomClass()(6000, 10000) + client->CurrentTime;
@@ -231,14 +231,14 @@ bool MoveActionClass::Execute(SpaceClientClass *client)
 	int move = (rand() % 12) - 1;
 	if (move == -1) {
 		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), MOVE_TYPE_BACKWARD));
-		client->Unknown_745E40(-1, false);
+		client->Set_Move_Direction(-1, false);
 	} else if (move == 0) {
 		return(true);
 	} else if (move == 1) {
 		return(true);
 	} else {
 		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), MOVE_TYPE_FORWARD));
-		client->Unknown_745E40(1, false);
+		client->Set_Move_Direction(1, false);
 	}
 	return(true);
 }

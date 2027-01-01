@@ -186,7 +186,7 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 			float tilt_intensity = (y - 0.5f) * -2.0f;
 			sclient->Send_Packet(&TurnPacketClass(avatar, turn_intensity));
 			sclient->Send_Packet(&TiltPacketClass(avatar, tilt_intensity));
-			sclient->Unknown_745D50(turn_intensity, tilt_intensity);
+			sclient->Set_Turn_And_Tilt(turn_intensity, tilt_intensity);
 		}
 		if (!lock_speed) {
 			if (!ThrottleRightMouse || Is_Cockpit_Moving(View)) {
@@ -194,12 +194,12 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 			} else if (x > 0.25f && x < 0.75 && y > 0.2f && y < 0.8) {
 				if (!IsMovingForward) {
 					sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), MOVE_TYPE_FORWARD));
-					sclient->Unknown_745E40(1, false);
+					sclient->Set_Move_Direction(1, false);
 					IsMovingForward = true;
 				}
 			} else if (IsMovingForward) {
 				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), MOVE_TYPE_STOP));
-				sclient->Unknown_745E40(0, false);
+				sclient->Set_Move_Direction(0, false);
 				IsMovingForward = false;
 			}
 		}
@@ -219,12 +219,12 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 		Unknown4C->Unknown_04();
 		sclient->Send_Packet(&TurnPacketClass(avatar, 0.0f));
 		sclient->Send_Packet(&TiltPacketClass(avatar, 0.0f));
-		sclient->Unknown_745DD0();
+		sclient->Level_Out();
 		IsTurning = false;
 		if (IsMovingForward) {
 			if (ThrottleRightMouse && !Is_Cockpit_Moving(View) && !lock_speed) {
 				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), MOVE_TYPE_STOP));
-				sclient->Unknown_745E40(0, false);
+				sclient->Set_Move_Direction(0, false);
 			}
 			IsMovingForward = false;
 		}

@@ -2045,7 +2045,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 int *StarbaseShipCustomizeInterface::Unknown_61E8B0() {	// NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
 	SpaceClientClass *client = SBaseView->Get_Client();	// NAME 2 builder: the starbase view's client
 	const int &id = client->AvatarID;	// NAME 3 agree qwen+sonnet
-	return(client->Unknown_74C960(id));
+	return(client->Get_Avatar_Desc_Data(id));
 }
 
 
