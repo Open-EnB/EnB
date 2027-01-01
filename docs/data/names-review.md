@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5413 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5839 | 25 |
+| 3 | two models agree, and the name follows the conventions | 5838 | 25 |
 | 2 | one namer's description of what it is or does | 16539 | 2870 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15790 | 3990 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15785 | 3990 |
 
 ## For review (score 3 and below)
 
@@ -7700,11 +7700,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_581F90` | `app/client/ui_cpit.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_cpit.cpp:1209` | untagged neutral name |
 | 1 | `Unknown_5820C0` | `app/client/ui_cpit.cpp:1224` | untagged neutral name |
-| 1 | `Unknown_Cpit_Engine` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
-| 1 | `sclient` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
-| 1 | `name` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
-| 1 | `t` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
-| 1 | `ok` | `app/client/ui_cpit.cpp:1251` | neutral: parameter of avatar |
 | 1 | `Unknown_2C` | `app/client/ui_cpit.cpp:1429` | untagged neutral name |
 | 1 | `t` | `app/client/ui_cpit.cpp:1455` | neutral: the MaxSpeed field, a filler |
 | 1 | `t` | `app/client/ui_cpit.cpp:1455` | neutral: parameter of t |
@@ -22614,10 +22609,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `option` | `app/client/ui_cpit.cpp:421` | builder |
 | 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
 | 2 | `choice` | `app/client/ui_cpit.cpp:1102` | builder |
-| 2 | `cpit` | `app/client/ui_cpit.cpp:1251` | builder: parameter of avatar |
 | 2 | `aux` | `app/client/ui_cpit.cpp:1281` | builder |
 | 2 | `max_speed` | `app/client/ui_cpit.cpp:1283` | builder |
 | 2 | `lock_speed` | `app/client/ui_cpit.cpp:1284` | builder |
+| 2 | `engine` | `app/client/ui_cpit.cpp:1289` | builder: the avatar's engine is available |
 | 2 | `locked` | `app/client/ui_cpit.cpp:1290` | builder: the speed lock's value (false without the field) |
 | 2 | `lock_orient` | `app/client/ui_cpit.cpp:1300` | builder |
 | 2 | `camera` | `app/client/ui_cpit.cpp:1311` | builder: the space client's CameraManager |
@@ -34905,7 +34900,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `avatar` | `app/client/ui_cpit.cpp:135` | agree qwen+sonnet |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:445` | agree qwen+sonnet |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:1059` | agree qwen+sonnet |
-| 3 | `avatar` | `app/client/ui_cpit.cpp:1251` | agree qwen+sonnet: neutral (D10) |
 | 3 | `on` | `app/client/ui_cpit.cpp:1291` | agree qwen+sonnet |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:1740` | agree qwen+sonnet |
 | 3 | `avatar` | `app/client/ui_cpit.cpp:1921` | agree qwen+sonnet |

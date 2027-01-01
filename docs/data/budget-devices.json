@@ -146,9 +146,6 @@
   "0x53EB00": [
    "inline-helper app/client/frameint.cpp:191 FrameTimerInt::Build_Memory_Statistics"
   ],
-  "0x5821C0": [
-   "inline-helper app/client/ui_cpit.cpp:1251 Unknown_Cpit_Engine"
-  ],
   "0x5F3770": [
    "dead-read app/client/ui_registration.cpp:1733 RegistrationInterface::Unknown_5F3770"
   ],
@@ -415,8 +412,8 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 125,
-  "held_pairs": 145,
+  "functions_held": 124,
+  "held_pairs": 146,
   "kinds": {
    "budget-other": {
     "error": 0,
@@ -453,13 +450,13 @@
    },
    "dead-read": {
     "error": 0,
-    "evidenced": 10,
+    "evidenced": 11,
     "exact": 14,
     "free": 1,
     "gains": 0,
-    "holds": 10,
+    "holds": 11,
     "marked": 1,
-    "measured": 11,
+    "measured": 12,
     "rows": 15
    },
    "dead-store": {
@@ -480,9 +477,9 @@
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 8,
+    "marked": 7,
     "measured": 0,
-    "rows": 100
+    "rows": 99
    },
    "inline-layer": {
     "error": 0,
@@ -507,14 +504,14 @@
     "rows": 1
    }
   },
-  "rows": 167
+  "rows": 166
  },
  "rows": [
   {"address": "0x5F3770", "exact": true, "file": "app/client/ui_registration.cpp", "found": "code: accessor begin x7", "function": "RegistrationInterface::Unknown_5F3770", "hint": "144 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1733, 1815], "marked": {"holds": ["0x5F3770", "0x604E70", "0x604F50"], "kind": "dead-read x4", "lines": [1733, 1815]}, "measure": {"base_exact": 315, "form": "r2_deadread_5F3770", "gained": [], "lost": ["0x5F3770", "0x604E70", "0x604F50"], "lost_ledger": ["0x5F3770", "0x604E70", "0x604F50"], "mixed": false, "verdict": "holds"}, "size": 18848, "source": "UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();", "status": "budget-held, source unproven"},
   {"address": "0x6CA0C0", "exact": true, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [146, 158], "measure": {"base_exact": 24, "form": "r0_deadread_6CA0C0", "gained": [], "lost": ["0x6CA0C0"], "lost_ledger": ["0x6CA0C0"], "mixed": false, "verdict": "holds"}, "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "budget-held, client-evidenced: client bytes: the client's own head / tail Get_Length() statements: a whole Get_Length (empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD; without both the full verify loses 0x6CA0C0 (trybatch's 'not needed' did not hold)"},
   {"address": "0x7BCA70", "exact": true, "file": "app/client/radar_system.cpp", "found": "code: accessor Get_Radius x1", "function": "RadarSystem::Unknown_7BCA70", "hint": "63 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [111], "measure": {"base_exact": 40, "form": "r0_deadread_7BCA70", "gained": [], "lost": ["0x7BCA70"], "lost_ledger": ["0x7BCA70"], "mixed": false, "verdict": "holds"}, "size": 2608, "source": "avatar->Get_Radius();", "status": "budget-held, client-evidenced: client bytes: the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"},
   {"address": "0x5CC9D0", "exact": true, "file": "app/client/ui_option_font.cpp", "found": "code: if (0) x1", "function": "OptionFontInterface::One_Time", "hint": "2 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [173], "measure": {"base_exact": 53, "form": "r0_deadread_5CC9D0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "size": 1201, "source": "if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }", "status": "no pair lost, kept, client-evidenced: client bytes: the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"},
-  {"address": "0x5629E0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_Sort_Level x1", "function": "ChatPanelInterface::One_Time", "kind": "dead-read", "lines": [454], "size": 1102, "source": "Buttons[i]->FontStyle->Get_Sort_Level();", "status": "unmeasured"},
+  {"address": "0x5629E0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_Sort_Level x1", "function": "ChatPanelInterface::One_Time", "kind": "dead-read", "lines": [454], "measure": {"base_exact": 152, "form": "r0_deadread_5629E0", "gained": [], "lost": ["0x5629E0"], "lost_ledger": ["0x5629E0"], "mixed": false, "verdict": "holds"}, "size": 1102, "source": "Buttons[i]->FontStyle->Get_Sort_Level();", "status": "budget-held, client-evidenced: client bytes: 0x562B93 calls FontStyle slot +0x168 (FontSys vtable 0xAFECB4, via 0x40E09D to DynamicMeshClass::Get_Sort_Level 0x67E950) and discards the result"},
   {"address": "0x6FD310", "exact": true, "file": "app/client/co.cpp", "found": "comment", "function": "ClientObjectClass::Unknown_6FD310", "kind": "dead-read", "lines": [1785], "size": 920, "source": "0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot", "status": "client-evidenced: not a device: the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"},
   {"address": "0x7ED6C0", "exact": true, "file": "app/client/meshsnd.cpp", "found": "code: accessor Is_Playing x1", "function": "MeshSoundClass::Update", "kind": "dead-read", "lines": [181], "measure": {"base_exact": 20, "form": "r0_deadread_7ED6C0", "gained": [], "lost": ["0x7ED6C0"], "lost_ledger": ["0x7ED6C0"], "mixed": false, "verdict": "holds"}, "size": 726, "source": "Sound->Is_Playing();", "status": "budget-held, client-evidenced: client bytes: the client's own virtual call +0xC4 (Is_Playing) at 0x7ED700"},
   {"address": "0x5CF9B0", "exact": true, "file": "app/client/option.h", "found": "comment", "function": "Get_Instance", "kind": "dead-read", "lines": [98], "size": 599, "source": "(inline: the inventory windows' constructors 0x5CF9B0 / 0x656FF0 spend one unit of the inline budget on it, the client's inline decisions without a dead read)  // NAME 2 builder: what it returns, the getter of Set_Instance", "status": "client-evidenced: accessor: the getter of the client's own Set_Instance 0x7F1840 (the instance 0xBE8B38); the comment's 'dead read' says there is none"},
@@ -600,7 +597,6 @@
   {"address": null, "exact": false, "file": "app/client/starmap_pip.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarmapPIPClass::Set_Scale_Mult", "held": ["0x7C0260", "0x7C1A90"], "kind": "inline-helper", "lines": [1036], "size": 0, "source": "inline void StarmapPIPClass::Set_Scale_Mult(float mult)", "status": "client-evidenced: shape at 4 sites: FAIL_IF 'CurMult < WWMATH_EPSILON' at line 1039 in 0x7C0260, 0x7C1120, 0x7C1510 and 0x7C1A90"},
   {"address": null, "exact": false, "file": "app/client/starmap_pip.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarmapPIPClass::Set_Base_Scale", "held": ["0x7C1B70"], "kind": "inline-helper", "lines": [1066], "size": 0, "source": "inline void StarmapPIPClass::Set_Base_Scale(float value)", "status": "client-evidenced: shape at 2 sites: FAIL_IF 'CurMult < WWMATH_EPSILON' at line 1069 in 0x7C1510 and 0x7C1B70"},
   {"address": null, "exact": false, "file": "app/client/starmap_pip.cpp", "found": "code: static in a .cpp, no client address", "function": "Delete_Labels", "held": ["0x7C2850"], "kind": "inline-helper", "lines": [1228], "marked": {"holds": ["0x42D050", "0x7C2850", "0x7C2D00"], "kind": "inline-helper", "lines": [1228]}, "size": 0, "source": "static void Delete_Labels(StarmapPIPClass *pip)", "status": "client-evidenced: shape at 2 sites: the labels' delete loop and clear() inlined at both of 0x7C2850's sites (exact), ??_G 0x7C2D00 and erase called there as the client (coordinator C9, run 2026-12-13)"},
-  {"address": null, "exact": false, "file": "app/client/ui_cpit.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Cpit_Engine", "held": ["0x5821C0"], "kind": "inline-helper", "lines": [1251], "marked": {"holds": ["0x5821C0"], "kind": "inline-helper", "lines": [1251]}, "size": 0, "source": "inline bool Unknown_Cpit_Engine(CockpitInterface *cpit)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_registration.cpp", "found": "code: inline in a .cpp, no client address", "function": "Selected_Number", "held": ["0x5F9460", "0x5FBD30"], "kind": "inline-helper", "lines": [2081], "size": 0, "source": "static inline int Selected_Number(ComboboxInterface *box)", "status": "client-evidenced: shape at 5 sites: the bounds test, c_str() and atoi, else 0, at 0x5F958F in 0x5F9460 and 0x5FD15A / 0x5FD201 / 0x5FDB5B / 0x5FE721 in 0x5FBD30 (both exact); 2002's 0x5D1710 has 0x5F9460's block unchanged"},
   {"address": null, "exact": false, "file": "app/client/ui_starbase.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Is_Shown", "held": ["0x639630", "0x63A100"], "kind": "inline-helper", "lines": [1871], "marked": {"holds": ["0x63A100"], "kind": "inline-helper", "lines": [1871]}, "size": 0, "source": "static inline bool Unknown_Is_Shown(GadgetClass *gadget)", "status": "client-evidenced: shape at 6 sites: inlined in 0x63A100 (exact) and five times in 0x639630 (shr eax, 4; and eax, 1 at 0x63976E / 0x639861 / 0x6399B7 / 0x639B07 / 0x639C74)"},
   {"address": null, "exact": false, "file": "app/client/ui_talkt.cpp", "found": "code: inline in a .cpp, no client address", "function": "Quit_Talk_Tree", "held": ["0x64D230", "0x64D3E0"], "kind": "inline-helper", "lines": [61], "size": 0, "source": "inline bool Quit_Talk_Tree(int action)", "status": "client-evidenced: accessor: the client's FAIL_IF text '!Quit_Talk_Tree(action)' at 0x64D2D5"},
@@ -626,8 +622,8 @@
   {"address": null, "exact": false, "file": "app/shared/auxdata/permstr.cpp", "found": "code: static in a .cpp, no client address", "function": "Create_Table", "held": ["0x4AE1E0"], "kind": "inline-helper", "lines": [60], "size": 0, "source": "static void Create_Table()", "status": "client-evidenced: client strings: the asserts' line numbers 63 / 76 put the table's creation in its own definition above PermStringInit's constructor (line 224), inlined there (0x4AE1E0, exact)"},
   {"address": null, "exact": false, "file": "app/shared/auxdata/permstr.cpp", "found": "code: static in a .cpp, no client address", "function": "Destroy_Table", "held": [], "kind": "inline-helper", "lines": [82], "size": 0, "source": "static void Destroy_Table()", "status": "client-evidenced: client strings: the assert's line number 85 puts the table's release in its own definition above PermStringInit's destructor (line 229)"},
   {"address": null, "exact": false, "file": "app/shared/damtype.cpp", "found": "code: static in a .cpp, no client address", "function": "Get_Info", "held": ["0x49D7D0", "0x49D870", "0x49D930", "0x49D9F0", "0x49DAB0", "0x49DB70", "0x49DDF0", "0x49DEB0", "0x49DF70"], "kind": "inline-helper", "lines": [94], "size": 0, "source": "static DamageTypeInfoStruct *Get_Info(int dam_type)", "status": "client-evidenced: assert line: FAIL_IF 'dam_type < 0' (line 96), 'dam_type >= DAMTYPE_COUNT' (97) and G_ASSERT 'info' (102) inlined with the same lines in all nine getters 0x49D7D0-0x49DF70 (exact)"},
-  {"address": null, "exact": false, "file": "app/shared/enbassetmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Munge_Render_Obj_Name", "held": ["0x48B220"], "kind": "inline-helper", "lines": [150], "size": 0, "source": "static inline void Munge_Render_Obj_Name(char *newname, const char *oldname, float scale, const Vector3 &hsv_shift)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/shared/enbassetmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Munge_Texture_Name", "held": ["0x48CB40", "0x48CF90", "0x48ECA0"], "kind": "inline-helper", "lines": [158], "size": 0, "source": "static inline void Munge_Texture_Name(char *newname, const char *oldname, const Vector3 &hsv_shift)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/shared/enbassetmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Munge_Render_Obj_Name", "held": ["0x48B220"], "kind": "inline-helper", "lines": [150], "size": 0, "source": "static inline void Munge_Render_Obj_Name(char *newname, const char *oldname, float scale, const Vector3 &hsv_shift)", "status": "client-evidenced: client bytes: 0x48B220 calls _strlwr at 0x48B35F and pushes '#%s!%gH%gS%gV%g' at 0x48B396 for sprintf, the scale + HSV form of Zero Hour's W3DAssetManager.cpp (#819). Expanding this site alone also matches"},
+  {"address": null, "exact": false, "file": "app/shared/enbassetmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Munge_Texture_Name", "held": ["0x48CB40", "0x48CF90", "0x48ECA0"], "kind": "inline-helper", "lines": [158], "size": 0, "source": "static inline void Munge_Texture_Name(char *newname, const char *oldname, const Vector3 &hsv_shift)", "status": "client-evidenced: shape at 4 sites: _strlwr then sprintf with '#%s!H%gS%gV%g' at 0x48B937, 0x48CC3C, 0x48D00F and 0x48ED47 (format pushes). Expanding the three source calls puts 0x48C590 before 0x48C500, reversing the client's order (#863)"},
   {"address": null, "exact": false, "file": "app/shared/kv_acc_time.cpp", "found": "code: inline in a .cpp, no client address", "function": "Round_Tenths", "held": ["0x4B13C0", "0x4B14B0", "0x4B1660", "0x4B16B0"], "kind": "inline-helper", "lines": [7], "size": 0, "source": "inline unsigned int Round_Tenths(unsigned int value)", "status": "client-evidenced: shape at 6 sites: the __int64 + 0.5 rounding twice in 0x4B13C0 and 0x4B14B0, once in 0x4B1660 and 0x4B16B0 (exact)"},
   {"address": null, "exact": false, "file": "app/shared/kv_encoder.cpp", "found": "code: inline in a .cpp, no client address", "function": "Type_Name", "held": [], "kind": "inline-helper", "lines": [14], "size": 0, "source": "inline const char *Type_Name(const Matrix3D &)", "status": "client-evidenced: library layer: the per-type name KVPairTemplateClass<Matrix3D> / <AccelClass>::Get_Type_Name return (0x4B2740 / 0x4B3460, exact, thunk-named), one of strconv_lib.h's Type_Name family; the literals sit beside 'Vector3' in .rdata"},
   {"address": null, "exact": false, "file": "app/shared/kv_encoder.cpp", "found": "code: inline in a .cpp, no client address", "function": "Type_Name", "held": [], "kind": "inline-helper", "lines": [17], "size": 0, "source": "inline const char *Type_Name(const AccelClass &)", "status": "client-evidenced: library layer: the per-type name KVPairTemplateClass<Matrix3D> / <AccelClass>::Get_Type_Name return (0x4B2740 / 0x4B3460, exact, thunk-named), one of strconv_lib.h's Type_Name family; the literals sit beside 'Vector3' in .rdata"},
