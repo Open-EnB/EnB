@@ -2093,6 +2093,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "both builds call string's range constructor out of line for the member's name (0x73B26B in 0x73B150, exact; "
         "0x6E4041 in 2002's 0x6E3F40, the block otherwise the same code); written in place VC6 inlines it, so the block is "
         "one inline level deeper (the level is inferred, the helper's name is ours)"),
+    ('app/client/html/htmlview.cpp', 'Compare_Token'): ('shape at 55 sites',
+        "Wstring::get called, strcmp inlined, at each tag and attribute test of 0x7710D0 (exact; 2002's 0x713DF0 is the same "
+        "code); strcmp(token.get(), text) written at the sites gives 1,312 unequal instructions against either build "
+        "(trybatch, 2027-01-01)"),
     ('app/client/html/htmlview.cpp', 'Blend_Pixel_32'): ('client data',
         "one pair of statics, 0xC41550 / 0xC41554, written at all four blends of 0x7778E0 (exact): one function's locals, "
         "inlined four times; 2002's 0x71A600 is the same body"),
