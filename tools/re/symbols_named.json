@@ -1924,8 +1924,8 @@
  },
  {
   "address": "0x51D730",
-  "symbol": "??1?$RefCountPtr@VDynamicWindowTextClass@@@@QAE@XZ",
-  "evidence": "DynamicWindowTextClass::Create 0x51D290 (also 0x539980, 0x539980, 0x539E80, 0x53A2F0, 0x53A2F0, 0x53A2F0, 0x53A2F0) (dynamic_window_text.cpp): unwind funclet 0xAAB530 'mov eax, dword ptr [ebp - 0x14]; and eax, 1; test eax, eax; je 0xaab546; mov ecx, dword ptr [ebp + 4]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x51D730 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$RefCountPtr@VTextDynamicWindow@@@@QAE@XZ",
+  "evidence": "TextDynamicWindow::Create 0x51D290 (also 0x539980, 0x539980, 0x539E80, 0x53A2F0, 0x53A2F0, 0x53A2F0, 0x53A2F0) (dynamic_window_text.cpp): unwind funclet 0xAAB530 'mov eax, dword ptr [ebp - 0x14]; and eax, 1; test eax, eax; je 0xaab546; mov ecx, dword ptr [ebp + 4]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x51D730 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x6ECBA0",

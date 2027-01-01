@@ -30,7 +30,7 @@ public:
 
 protected:
 	RefCountPtr<IconDynamicWindow> Icon;												// +0x64 (the item's icon, 32 x 32)  // NAME 3 agree qwen+sonnet: what it holds
-	RefCountPtr<DynamicWindowTextClass> Text;												// +0x68 ('TITLE_IEI00')  // NAME 1 [Text]: what it holds
+	RefCountPtr<TextDynamicWindow> Text;												// +0x68 ('TITLE_IEI00')  // NAME 1 [Text]: what it holds
 	RefCountPtr<HorizontalDynamicWindow> Subtitles;									// +0x6C (0x53A2F0's 'SUBTITLE_..._IEI00' texts)  // NAME 1 [Subtitles]: what it holds
 };
 

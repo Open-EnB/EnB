@@ -102,6 +102,7 @@ DynamicWindowElementClass	DynamicWindowElement	3	3	1	0.00033	t1c	A	0	3	4	5.9e-09
 DynamicWindowHorizontalClass	HorizontalDynamicWindow	28	17	1	0.00012	n2c6	A	0	17	254	2.6e-40	keep
 DynamicWindowMultiLineTextClass	MultiLineTextDynamicWindow	34	21	1	0.00037	t1222	A	0	21	275	9.5e-51	keep
 DynamicWindowRenderObjectClass	RenderObjectDynamicWindow	18	6	1	0.00012	c19	A	0	6	320	2.3e-12	keep
+DynamicWindowTextClass	TextDynamicWindow	5	5	1	0.00018	claim873	A	0	5	219	3.9e-14	keep
 DynamicWindowVerticalClass	VerticalDynamicWindow	30	19	1	6.1e-05	n2c5	A	0	19	329	4.9e-47	keep
 EffectDescriptionClass	EffectDescription	8	8	1		prop	A	0	8	1	9.7e-25	keep
 EffectObjectClass	EffectClass	24	11	1	0.00018	r3	A	0	11	26	7.1e-26	keep
@@ -302,7 +303,7 @@ PermStringInitClass	PermStringInit	2	2	1	0.00033	t1c	C	0	2	4	2.7e-06	keep
 PetitionStuckPacketClass	PetitionPacketClass	9	8	1	0.00027	r3	A	0	8	28	5.1e-21	keep
 PipSceneClass	PIPSceneClass	7	6	1	0.00024	r3	A	0	6	20	7.3e-17	keep
 PolicyConditionClass	AuxDataRuleContext	1	1	1		prop	C	0	1	665	0.24	weak
-PolicyIncludeAllClass	IncludeRuleSet	2	2	1		prop	C	0	2	424	0.00034	weak
+PolicyIncludeAllClass	IncludeRuleSet	2	2	1		prop	C	0	2	424	0.00023	weak
 ProjSceneClass	ProjectionSceneClass	18	9	1	0.00027	t2s	A	0	9	15	1.2e-21	keep
 ProjectorCasterClass	ProjectionSourceClass	7	6	1	0.0002	r3	A	0	6	35	1.1e-16	keep
 ProjectorManagerClass	ProjectionManagerClass	23	20	1	0.00018	r1	A	0	20	291000	3.1e-50	keep
@@ -480,7 +481,7 @@ Unknown67D430Class	ChatHistoryManager	7	4	1	0.00037	t1222	A	0	4	297	1.5e-09	keep
 Unknown67D430EntryStruct	ChatHistoryClass	3	3	1	0.00037	t1222	A	0	3	858	2.5e-07	keep
 Unknown68D870Class	InvItemRenderClass	8	7	1	0.00013	r3	A	0	7	20	2.7e-19	keep
 Unknown68DC20Class	InvEquipRenderClass	8	7	1	0.00012	n5c3	A	0	7	410	2.6e-19	keep
-Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	3.1e-57	keep
+Unknown6B2460Class	GMViewMissionsInterfaceClass	19	19	1		prop	A	0	19	1	2.3e-57	keep
 Unknown70DBC0Class	ClientProximityObjectClass	29	11	1	0.00024	r1	A	0	11	291000	1.4e-21	keep
 Unknown70E2E0Class	ClientSurfaceObjectClass	12	6	1	0.00018	n5c3	A	0	6	562	5.2e-14	keep
 Unknown70E5A0Class	ClientTurretClass	9	7	1	0.00018	n5c5	A	0	6	683	5.5e-14	keep

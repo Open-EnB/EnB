@@ -36,7 +36,7 @@ public:
 class ToggleButtonDynamicWindow : public RenderObjectDynamicWindow  // NAME 5: the client's RTTI .?AVToggleButtonDynamicWindow@@
 {
 public:
-	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector<std::string> &texture_names, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51D790 (FAIL_IF 'size.X <= 0 || size.Y <= 0', 'texture_name.empty()', '!render_object', 'render_objects.empty()')  // NAME 1 [Create, collection, flags]: as DynamicWindowTextClass's; NAME 2 [texture_names, size]: the FAIL_IFs'
+	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector<std::string> &texture_names, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51D790 (FAIL_IF 'size.X <= 0 || size.Y <= 0', 'texture_name.empty()', '!render_object', 'render_objects.empty()')  // NAME 1 [Create, collection, flags]: as TextDynamicWindow's; NAME 2 [texture_names, size]: the FAIL_IFs'
 	static RefCountPtr<ToggleButtonDynamicWindow> Create(const std::vector< RefCountPtr<TextureClass> > &textures, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51DB50 (FAIL_IF '!texture')  // NAME 3 agree qwen+sonnet [textures]: the FAIL_IF's 'texture'
 
 	ToggleButtonDynamicWindow(const std::vector< RefCountPtr<RenderObjClass> > &render_objects, const Vector2 &size, GadgetCollectionInterface *collection, unsigned int flags);	// 0x51DEB0 (FAIL_IF 'StateRenderObjects.empty()')  // NAME 3 agree qwen+sonnet [render_objects]: Create's FAIL_IF

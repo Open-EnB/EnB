@@ -11,7 +11,7 @@ ItemExaminationInterfaceTitleWindow::ItemExaminationInterfaceTitleWindow() :  //
 	Icon = IconDynamicWindow::Create(icon_name, IconSize, 0);
 	Icon->Clear_Flags(6);
 	RefCountPtr<VerticalDynamicWindow> column = Create_NEW(new VerticalDynamicWindow(6));	// NAME 1 [column]: neutral
-	Text = DynamicWindowTextClass::Create("TITLE_IEI00", "", 6);
+	Text = TextDynamicWindow::Create("TITLE_IEI00", "", 6);
 	Subtitles = Create_NEW(new HorizontalDynamicWindow(6));
 	column->Insert_Element(Text, 0);
 	column->Insert_Element(Subtitles, 1);
@@ -83,7 +83,7 @@ void ItemExaminationInterfaceTitleWindow::Set_Subtitles(const ClientItemTypeProp
 	Subtitles->Remove_All(true);
 	char level[32];
 	_snprintf(level, sizeof(level), "Level %d ", info.Get_Level());
-	RefCountPtr<DynamicWindowTextClass> text = DynamicWindowTextClass::Create("SUBTITLE_TECH_LEVEL_IEI00", level, 0x20);
+	RefCountPtr<TextDynamicWindow> text = TextDynamicWindow::Create("SUBTITLE_TECH_LEVEL_IEI00", level, 0x20);  // NAME 2 builder: the tech level subtitle
 	FAIL_IF(!text) return;
 	Subtitles->Insert_Element(text, 0);
 	if (info.Has_Damage_Type()) {
@@ -94,7 +94,7 @@ void ItemExaminationInterfaceTitleWindow::Set_Subtitles(const ClientItemTypeProp
 
 
 
-			text = DynamicWindowTextClass::Create("SUBTITLE_DAMAGE_TYPE_IEI00", damage, 0);
+			text = TextDynamicWindow::Create("SUBTITLE_DAMAGE_TYPE_IEI00", damage, 0);
 			FAIL_IF(!text) return;
 			Subtitles->Add_Element(text);
 		}
@@ -103,7 +103,7 @@ void ItemExaminationInterfaceTitleWindow::Set_Subtitles(const ClientItemTypeProp
 
 
 	std::string type = Get_Item_Type_Name(info.Get_Type());	// NAME 1 [type]: neutral
-	text = DynamicWindowTextClass::Create("SUBTITLE_TYPE_IEI00", type, 0x10);
+	text = TextDynamicWindow::Create("SUBTITLE_TYPE_IEI00", type, 0x10);
 	FAIL_IF(!text) return;
 	Subtitles->Add_Element(text);
 }

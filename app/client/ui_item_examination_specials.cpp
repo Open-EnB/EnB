@@ -11,7 +11,7 @@ ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(G
 	Listener(&listener)
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
-	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("SPECIALS_IEI00", "Specials", 0);
+	RefCountPtr<TextDynamicWindow> title = TextDynamicWindow::Create("SPECIALS_IEI00", "Specials", 0);  // NAME 2 builder: the section heading
 	contents->Add_Element(title);
 	List = Create_NEW(new VerticalDynamicWindow(0x16));
 	contents->Add_Element(List);
@@ -62,7 +62,7 @@ UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCoun
 		if (!usable) {
 			font += "_UNUSABLE";
 		}
-		RefCountPtr<DynamicWindowTextClass> text = DynamicWindowTextClass::Create(font.c_str(), it->Text, 0x90);
+		RefCountPtr<TextDynamicWindow> text = TextDynamicWindow::Create(font.c_str(), it->Text, 0x90);  // NAME 2 builder: the special property line
 		Add_Element(text);
 	}
 	std::string tooltip = special->Get_Tooltip_Text();  // NAME 2 builder

@@ -361,7 +361,7 @@ void DynamicWindowInterface::Add_Text(DynamicWindowClass *window, const char *fo
 		_vsnprintf(text, 511, format, args);
 		va_end(args);
 	}
-	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(Unknown_58AE90_Pass(font_name), text, flags | 6);
+	RefCountPtr<TextDynamicWindow> element = TextDynamicWindow::Create(Unknown_58AE90_Pass(font_name), text, flags | 6);  // NAME 2 builder: the text element added to the window
 	window->Add_Element(element, row_index);
 }
 
@@ -380,7 +380,7 @@ void DynamicWindowInterface::Add_Text(const char *font_name, int row_index, unsi
 		va_end(args);
 	}
 	unsigned int layout = 2;	// NAME 2 builder: FillX and FillY use 2 and 4 in HorizontalDynamicWindow::On_Child_Modified
-	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | Or_Flags(layout, 4));  // NAME 2 builder: the text element created
+	RefCountPtr<TextDynamicWindow> element = TextDynamicWindow::Create(font_name, text, flags | Or_Flags(layout, 4));  // NAME 2 builder: the text element created
 	MainWindow->Add_Element(element, row_index);
 }
 
