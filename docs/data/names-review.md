@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5432 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5809 | 25 |
-| 2 | one namer's description of what it is or does | 17901 | 2843 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 13855 | 3684 |
+| 2 | one namer's description of what it is or does | 17913 | 2843 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 13845 | 3679 |
 
 ## For review (score 3 and below)
 
@@ -11183,11 +11183,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42B7E0` | `app/input/inpkeys.h:27` | neutral (D10) |
 | 1 | `Unknown_42BAE0` | `app/input/inpkeys.h:28` | neutral (D10) |
 | 1 | `Unknown_42BC90` | `app/input/inpkeys.h:29` | neutral (D10) |
-| 1 | `Unknown_BDA968` | `app/input/input.cpp:10` | neutral: the event queue (a KeyQueueClass), use not named |
-| 1 | `Unknown_BDA96C` | `app/input/input.cpp:11` | untagged neutral name |
-| 1 | `Unknown_BDAA70` | `app/input/input.cpp:12` | neutral: the keyboard handler |
-| 1 | `Unknown_BDAA74` | `app/input/input.cpp:13` | neutral: the mouse handler |
-| 1 | `Unknown_BDAA78` | `app/input/input.cpp:14` | neutral: its class unnamed |
 | 1 | `InputUnknownBDAA78Class` | `app/input/input.cpp:14` | untagged neutral name |
 | 1 | `Unknown_42F940` | `app/input/input.cpp:68` | untagged neutral name |
 | 1 | `Unknown04` | `app/input/input.cpp:100` | untagged neutral name |
@@ -11219,11 +11214,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `InputQueueClass` | `app/input/input.h:83` | neutral (D10) |
 | 1 | `KeyQueueClass` | `app/input/input.h:117` | neutral (D10) |
 | 1 | `InputUnknownBDAA78Class` | `app/input/input.h:137` | neutral (D10) |
-| 1 | `Unknown_BDA968` | `app/input/input.h:140` | neutral (D10) |
-| 1 | `Unknown_BDA96C` | `app/input/input.h:141` | neutral (D10) |
-| 1 | `Unknown_BDAA70` | `app/input/input.h:142` | neutral (D10) |
-| 1 | `Unknown_BDAA74` | `app/input/input.h:143` | neutral (D10) |
-| 1 | `Unknown_BDAA78` | `app/input/input.h:144` | neutral (D10) |
 | 1 | `event` | `app/input/input.h:156` | neutral: parameter of Add_Event |
 | 1 | `delta` | `app/input/input.h:170` | neutral: parameter of Track_Mouse |
 | 1 | `InputUnknownAE71D0Class` | `app/input/unknown_42f360.cpp:5` | untagged neutral name |
@@ -25588,6 +25578,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
 | 2 | `Get_Keyboard_Key_Name` | `app/input/inpkeys.h:26` | builder; was Unknown_42B6A0: order-fit (D319); with inpkeys.cpp's note; the thunk slot does not confirm it |
 | 2 | `key` | `app/input/inpkeys.h:26` | builder: parameter of Get_Keyboard_Key_Name |
+| 2 | `EventQueue` | `app/input/input.cpp:10` | builder: the keyboard and mouse handlers fill it; was Unknown_BDA968 |
+| 2 | `AsciiKeyState` | `app/input/input.cpp:11` | builder: Get_Event_Char's ToAscii key state; was Unknown_BDA96C |
+| 2 | `KeyboardHandler` | `app/input/input.cpp:12` | builder: the keyboard handler; was Unknown_BDAA70 |
+| 2 | `MouseHandler` | `app/input/input.cpp:13` | builder: the mouse handler; was Unknown_BDAA74 |
+| 2 | `JoystickHandler` | `app/input/input.cpp:14` | builder: DIRECTX_JOYSTICK makes it; was Unknown_BDAA78 |
 | 2 | `Main_Window` | `app/input/input.cpp:15` | builder: the window Init was given |
 | 2 | `On_Destroy_Message` | `app/input/input.cpp:21` | builder: WM_DESTROY's handler |
 | 2 | `message` | `app/input/input.cpp:21` | builder: parameter of On_Destroy_Message |
@@ -25606,8 +25601,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/input/input.cpp:91` | builder: parameter of Get_Event |
 | 2 | `Peek_Event` | `app/input/input.cpp:109` | builder: the next event, kept in the queue |
 | 2 | `event` | `app/input/input.cpp:109` | builder: parameter of Peek_Event |
+| 2 | `queue` | `app/input/input.cpp:119` | builder |
 | 2 | `Get_Event_Char` | `app/input/input.cpp:130` | builder: ToAscii of a key press |
 | 2 | `event` | `app/input/input.cpp:130` | builder: parameter of Get_Event_Char |
+| 2 | `result` | `app/input/input.cpp:142` | builder |
 | 2 | `Is_Key_Down` | `app/input/input.cpp:154` | builder |
 | 2 | `key` | `app/input/input.cpp:154` | builder: parameter of Is_Key_Down |
 | 2 | `check_modifiers` | `app/input/input.cpp:154` | builder: parameter of Is_Key_Down |
@@ -25670,6 +25667,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InputQueueClass::Add` | `app/input/input.h:125` | builder |
 | 2 | `event` | `app/input/input.h:125` | builder: parameter of InputQueueClass::Add |
 | 2 | `next` | `app/input/input.h:127` | builder |
+| 2 | `EventQueue` | `app/input/input.h:140` | builder: the keyboard and mouse handlers fill it; was Unknown_BDA968 |
+| 2 | `AsciiKeyState` | `app/input/input.h:141` | builder: Get_Event_Char's ToAscii key state; was Unknown_BDA96C |
+| 2 | `KeyboardHandler` | `app/input/input.h:142` | builder: the keyboard handler; was Unknown_BDAA70 |
+| 2 | `MouseHandler` | `app/input/input.h:143` | builder: the mouse handler; was Unknown_BDAA74 |
+| 2 | `JoystickHandler` | `app/input/input.h:144` | builder: DIRECTX_JOYSTICK makes it; was Unknown_BDAA78 |
 | 2 | `On_Destroy_Message` | `app/input/input.h:149` | builder: WM_DESTROY's handler; was Unknown_42E390 |
 | 2 | `message` | `app/input/input.h:149` | builder: parameter of On_Destroy_Message |
 | 2 | `wparam` | `app/input/input.h:149` | builder: parameter of On_Destroy_Message |

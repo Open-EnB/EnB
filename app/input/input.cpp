@@ -7,11 +7,11 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-InputQueueClass *Unknown_BDA968 = 0;	// 0xBDA968  // NAME 1 neutral: the event queue (a KeyQueueClass), use not named
-unsigned char Unknown_BDA96C[INPUT_KEY_COUNT] = {0};
-KeyboardHandlerClass *Unknown_BDAA70 = 0;	// 0xBDAA70  // NAME 1 neutral: the keyboard handler
-MouseHandlerClass *Unknown_BDAA74 = 0;	// 0xBDAA74  // NAME 1 neutral: the mouse handler
-InputUnknownBDAA78Class *Unknown_BDAA78 = 0;	// 0xBDAA78  // NAME 1 neutral: its class unnamed
+InputQueueClass *EventQueue = 0;	// 0xBDA968  // NAME 2 builder: the keyboard and mouse handlers fill it; was Unknown_BDA968
+unsigned char AsciiKeyState[INPUT_KEY_COUNT] = {0};  // NAME 2 builder: Get_Event_Char's ToAscii key state; was Unknown_BDA96C
+KeyboardHandlerClass *KeyboardHandler = 0;	// 0xBDAA70  // NAME 2 builder: the keyboard handler; was Unknown_BDAA70
+MouseHandlerClass *MouseHandler = 0;	// 0xBDAA74  // NAME 2 builder: the mouse handler; was Unknown_BDAA74
+InputUnknownBDAA78Class *JoystickHandler = 0;	// 0xBDAA78  // NAME 2 builder: DIRECTX_JOYSTICK makes it; was Unknown_BDAA78
 HWND Main_Window = 0;	// 0xBDAA7C  // NAME 2 builder: the window Init was given
 int TrackMouseCounter = 0;	// 0xBDAA80  // NAME 5 assert: input.h's TrackMouseCounter check
 int KeyRepeatCount = 0;	// 0xBDAA84  // NAME 5 assert: 'KeyRepeatCount'
@@ -51,20 +51,20 @@ void Init_Input(HWND window)  // NAME 2 builder [window 2]: makes the queue, key
 	char section[MAX_PATH];
 	ini.Get_String("INPUT", "SETTINGS", "", section, sizeof(section));
 	Main_Window = window;
-	Unknown_BDA968 = new KeyQueueClass;
+	EventQueue = new KeyQueueClass;
 	if (ini.Get_Bool(section, "DIRECTX_KEYBOARD", false))
-		Unknown_BDAA70 = new NullKeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
+		KeyboardHandler = new NullKeyboardHandlerClass((KeyQueueClass *)EventQueue);
 	else
-		Unknown_BDAA70 = new Win32KeyboardHandlerClass((KeyQueueClass *)Unknown_BDA968);
+		KeyboardHandler = new Win32KeyboardHandlerClass((KeyQueueClass *)EventQueue);
 	if (ini.Get_Bool(section, "DIRECTX_MOUSE", false))
-		Unknown_BDAA74 = new DirectMouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
+		MouseHandler = new DirectMouseHandlerClass((KeyQueueClass *)EventQueue);
 	else
-		Unknown_BDAA74 = new Win32MouseHandlerClass((KeyQueueClass *)Unknown_BDA968);
+		MouseHandler = new Win32MouseHandlerClass((KeyQueueClass *)EventQueue);
 	if (ini.Get_Bool(section, "DIRECTX_JOYSTICK", false))
-		Unknown_BDAA78 = new InputUnknownBDAA78Class;
+		JoystickHandler = new InputUnknownBDAA78Class;
 	else
-		Unknown_BDAA78 = new InputUnknownBDAA78Class;
-	std::fill_n(Unknown_BDA96C, INPUT_KEY_COUNT, 0);
+		JoystickHandler = new InputUnknownBDAA78Class;
+	std::fill_n(AsciiKeyState, INPUT_KEY_COUNT, 0);
 	Unknown_42F940(WM_DESTROY, On_Destroy_Message);
 	KeyRepeatCount = 0;
 	Enable_Key_Repeat(true);
@@ -73,42 +73,42 @@ void Init_Input(HWND window)  // NAME 2 builder [window 2]: makes the queue, key
 void Shutdown_Input()  // NAME 2 builder: deletes them
 {
 	Remove_Message_Handler(WM_DESTROY, On_Destroy_Message);
-	if (Unknown_BDA968)
-		delete Unknown_BDA968;
-	if (Unknown_BDAA70)
-		delete Unknown_BDAA70;
-	if (Unknown_BDAA74)
-		delete Unknown_BDAA74;
-	if (Unknown_BDAA78)
-		delete Unknown_BDAA78;
+	if (EventQueue)
+		delete EventQueue;
+	if (KeyboardHandler)
+		delete KeyboardHandler;
+	if (MouseHandler)
+		delete MouseHandler;
+	if (JoystickHandler)
+		delete JoystickHandler;
 }
 
-void Add_Mouse_Handlers() { Unknown_BDAA74->Add_Message_Handlers(); }	// the mouse's slot +0x04, no caller  // NAME 2 builder: the mouse's handlers, no caller; was Unknown_42E820
-void Remove_Mouse_Handlers() { Unknown_BDAA74->Remove_Message_Handlers(); }	// the mouse's slot +0x08, no caller  // NAME 2 builder: the mouse's handlers, no caller; was Unknown_42E840
-void Add_Keyboard_Handlers() { Unknown_BDAA70->Add_Message_Handlers(); }	// the keyboard's slot +0x04, no caller  // NAME 2 builder: the keyboard's handlers, no caller; was Unknown_42E860
-void Remove_Keyboard_Handlers() { Unknown_BDAA70->Remove_Message_Handlers(); }	// the keyboard's slot +0x08, no caller  // NAME 2 builder: the keyboard's handlers, no caller; was Unknown_42E880
+void Add_Mouse_Handlers() { MouseHandler->Add_Message_Handlers(); }	// the mouse's slot +0x04, no caller  // NAME 2 builder: the mouse's handlers, no caller; was Unknown_42E820
+void Remove_Mouse_Handlers() { MouseHandler->Remove_Message_Handlers(); }	// the mouse's slot +0x08, no caller  // NAME 2 builder: the mouse's handlers, no caller; was Unknown_42E840
+void Add_Keyboard_Handlers() { KeyboardHandler->Add_Message_Handlers(); }	// the keyboard's slot +0x04, no caller  // NAME 2 builder: the keyboard's handlers, no caller; was Unknown_42E860
+void Remove_Keyboard_Handlers() { KeyboardHandler->Remove_Message_Handlers(); }	// the keyboard's slot +0x08, no caller  // NAME 2 builder: the keyboard's handlers, no caller; was Unknown_42E880
 
 void Get_Event(KernelEventClass *event)  // NAME 2 builder [event 2]: takes the next event, waiting for one
 {
 	if (TrackMouseCounter > 0) {
-		if (Unknown_BDA968->Peek(*event)) {
-			Unknown_BDA968->Get(*event);
+		if (EventQueue->Peek(*event)) {
+			EventQueue->Get(*event);
 			return;
 		}
 		event->Key = 0;
 		event->Flags = 0;
-		Unknown_BDAA74->Get_Position(&event->Unknown04, &event->Unknown08);
+		MouseHandler->Get_Position(&event->Unknown04, &event->Unknown08);
 		event->Unknown0C = GetTickCount();
 		return;
 	}
 	while (!Peek_Event(event)) {
 	}
-	Unknown_BDA968->Get(*event);
+	EventQueue->Get(*event);
 }
 
 bool Peek_Event(KernelEventClass *event)  // NAME 2 builder [event 2]: the next event, kept in the queue
 {
-	if (Unknown_BDA968->Peek(*event))
+	if (EventQueue->Peek(*event))
 		return true;
 	*event = KernelEventClass();
 	return TrackMouseCounter > 0;
@@ -116,7 +116,7 @@ bool Peek_Event(KernelEventClass *event)  // NAME 2 builder [event 2]: the next 
 
 void Clear_Input_Queue()
 {
-	InputQueueClass *queue = Unknown_BDA968;
+	InputQueueClass *queue = EventQueue;  // NAME 2 builder
 	queue->Tail = 0;
 	queue->Head = 0;
 	TrackMouseCounter = 0;
@@ -124,7 +124,7 @@ void Clear_Input_Queue()
 
 bool Add_Event(KernelEventClass *event)
 {
-	return Unknown_BDA968->Add(*event);
+	return EventQueue->Add(*event);
 }
 
 char Get_Event_Char(KernelEventClass *event)  // NAME 2 builder [event 2]: ToAscii of a key press
@@ -132,20 +132,20 @@ char Get_Event_Char(KernelEventClass *event)  // NAME 2 builder [event 2]: ToAsc
 	if (event->Flags & 0x1000)
 		return 0;
 	if (event->Flags & 0x100)
-		Unknown_BDA96C[VK_SHIFT] = 0x80;
+		AsciiKeyState[VK_SHIFT] = 0x80;
 	if (event->Flags & 0x200)
-		Unknown_BDA96C[VK_CONTROL] = 0x80;
+		AsciiKeyState[VK_CONTROL] = 0x80;
 	if (event->Flags & 0x400)
-		Unknown_BDA96C[VK_MENU] = 0x80;
+		AsciiKeyState[VK_MENU] = 0x80;
 	char buffer[12];
 	UINT scan = MapVirtualKey(event->Key & 0xFF, 0);
-	int result = ToAscii(event->Key & 0xFF, scan, Unknown_BDA96C, (LPWORD)buffer, 0);
+	int result = ToAscii(event->Key & 0xFF, scan, AsciiKeyState, (LPWORD)buffer, 0);  // NAME 2 builder
 	if (event->Flags & 0x100)
-		Unknown_BDA96C[VK_SHIFT] = 0;
+		AsciiKeyState[VK_SHIFT] = 0;
 	if (event->Flags & 0x200)
-		Unknown_BDA96C[VK_CONTROL] = 0;
+		AsciiKeyState[VK_CONTROL] = 0;
 	if (event->Flags & 0x400)
-		Unknown_BDA96C[VK_MENU] = 0;
+		AsciiKeyState[VK_MENU] = 0;
 	if (result != 1)
 		return 0;
 	return buffer[0];
@@ -153,14 +153,14 @@ char Get_Event_Char(KernelEventClass *event)  // NAME 2 builder [event 2]: ToAsc
 
 bool Is_Key_Down(int key, int check_modifiers)	// NAME 2 builder [key 2, check_modifiers 2]
 {
-	return Unknown_BDAA70->Is_Key_Down(key, check_modifiers);
+	return KeyboardHandler->Is_Key_Down(key, check_modifiers);
 }
 
 float Get_Pointer_X()  // NAME 2 builder: 0..1 of the window
 {
 	float x;
 	float y;
-	Unknown_BDAA74->Get_Position(&x, &y);
+	MouseHandler->Get_Position(&x, &y);
 	return(x);
 }
 
@@ -168,23 +168,23 @@ float Get_Pointer_Y()  // NAME 2 builder: 0..1 of the window
 {
 	float x;
 	float y;
-	Unknown_BDAA74->Get_Position(&x, &y);
+	MouseHandler->Get_Position(&x, &y);
 	return(y);
 }
 
 void Get_Pointer_Position(float *x, float *y)  // NAME 2 builder [x 2, y 2]: 0..1 of the window
 {
-	Unknown_BDAA74->Get_Position(x, y);
+	MouseHandler->Get_Position(x, y);
 }
 
 void Set_Pointer_Position(float x, float y)  // NAME 2 builder [x 2, y 2]: the mouse's Set_Pos
 {
-	Unknown_BDAA74->Set_Pos(x, y);
+	MouseHandler->Set_Pos(x, y);
 }
 
 void Center_Pointer()  // NAME 2 builder: Set_Pos(0.5, 0.5)
 {
-	Unknown_BDAA74->Set_Pos(0.5f, 0.5f);
+	MouseHandler->Set_Pos(0.5f, 0.5f);
 }
 
 void Update_Pointer()  // NAME 2 builder: confines the mouse once a frame while the window has the focus
@@ -192,7 +192,7 @@ void Update_Pointer()  // NAME 2 builder: confines the mouse once a frame while 
 	if (GetForegroundWindow() == Main_Window) {
 		KernelClass *kernel = KernelClass::Get_Instance();
 		if (kernel == NULL || (kernel->Render_Enabled && kernel->Device_Ok))
-			Unknown_BDAA74->Confine_Mouse();
+			MouseHandler->Confine_Mouse();
 	}
 }
 
@@ -297,7 +297,7 @@ bool Enable_Key_Repeat(bool enable)  // NAME 2 builder [enable 2]: counted
 			return false;
 		FAIL_IF(KeyRepeatCount) KeyRepeatCount = 0;
 	}
-	return Unknown_BDAA70->Set_Key_Repeat(enable);
+	return KeyboardHandler->Set_Key_Repeat(enable);
 }
 
 bool Window_Has_Focus()  // NAME 2 builder

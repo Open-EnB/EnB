@@ -137,11 +137,11 @@ inline bool InputQueueClass::Add(KernelEventClass &event)	// after both classes:
 class InputUnknownBDAA78Class	// NAME 1 [InputUnknownBDAA78Class]: neutral (D10)
 {
 };
-extern InputQueueClass *Unknown_BDA968;				// the event queue (a KeyQueueClass)  // NAME 1 [Unknown_BDA968]: neutral (D10)
-extern unsigned char Unknown_BDA96C[INPUT_KEY_COUNT];	// 0x42EB80's key state for ToAscii  // NAME 1 [Unknown_BDA96C]: neutral (D10)
-extern KeyboardHandlerClass *Unknown_BDAA70;					// NAME 1 [Unknown_BDAA70]: neutral (D10)
-extern MouseHandlerClass *Unknown_BDAA74;						// NAME 1 [Unknown_BDAA74]: neutral (D10)
-extern InputUnknownBDAA78Class *Unknown_BDAA78;		// NAME 1 [Unknown_BDAA78]: neutral (D10)
+extern InputQueueClass *EventQueue;				// the event queue (a KeyQueueClass)  // NAME 2 builder: the keyboard and mouse handlers fill it; was Unknown_BDA968
+extern unsigned char AsciiKeyState[INPUT_KEY_COUNT];	// 0x42EB80's key state for ToAscii  // NAME 2 builder: Get_Event_Char's ToAscii key state; was Unknown_BDA96C
+extern KeyboardHandlerClass *KeyboardHandler;					// NAME 2 builder: the keyboard handler; was Unknown_BDAA70
+extern MouseHandlerClass *MouseHandler;						// NAME 2 builder: the mouse handler; was Unknown_BDAA74
+extern InputUnknownBDAA78Class *JoystickHandler;		// NAME 2 builder: DIRECTX_JOYSTICK makes it; was Unknown_BDAA78
 extern HWND Main_Window;							// the window Init was given  // NAME 3 agree qwen+sonnet; was Unknown_BDAA7C: neutral (D10)
 extern int TrackMouseCounter;							// 0xBDAA80 (the client's assert in input.h, 0x42F3A0): > 0, 0x42E8A0 makes a pointer event when the queue is empty
 extern int KeyRepeatCount;								// 0xBDAA84 (the client's assert 'KeyRepeatCount')
