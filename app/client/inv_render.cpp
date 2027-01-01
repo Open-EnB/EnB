@@ -46,14 +46,14 @@ class ItemPropertyVisitorBaseClass	// NAME 3 agree qwen+sonnet; was Unknown68C5D
 {
 public:
 	virtual void Visit(ClientItemPropertyClass *property) {}		// +0x20 0x68C4A0  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20
-	virtual void Visit(ClientItemPropertyNameClass *property) {}		// +0x1C 0x68C4C0  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C
-	virtual void Visit(ClientItemPropertyIconClass *property) {}		// +0x18 0x68C4E0  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_18
-	virtual void Visit(ClientItemPropertyCategoryClass *property) {}		// +0x14 0x68C500  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_14
-	virtual void Visit(ClientItemPropertyTypeClass *property) {}		// +0x10 0x68C520  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_10
-	virtual void Visit(ClientItemPropertyDescriptionClass *property) {}		// +0x0C 0x68C540  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_0C
-	virtual void Visit(ClientItemPropertyAttributeClass *property) {}		// +0x08 0x68C560  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_08
+	virtual void Visit(ClientItemNameProperty *property) {}		// +0x1C 0x68C4C0  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C
+	virtual void Visit(ClientItemIconProperty *property) {}		// +0x18 0x68C4E0  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_18
+	virtual void Visit(ClientItemCategoryProperty *property) {}		// +0x14 0x68C500  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_14
+	virtual void Visit(ClientItemTypeProperty *property) {}		// +0x10 0x68C520  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_10
+	virtual void Visit(ClientItemDescriptionProperty *property) {}		// +0x0C 0x68C540  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_0C
+	virtual void Visit(ClientItemAttributeProperty *property) {}		// +0x08 0x68C560  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_08
 	virtual void Visit(ClientItemSpecialProperty *property) {}		// +0x04 0x68C5D0  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_04
-	virtual void Visit(ClientItemPropertyOptionClass *property) {}		// +0x00 0x68C580  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_00
+	virtual void Visit(ClientItemOptionProperty *property) {}		// +0x00 0x68C580  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_00
 };
 
 class Unknown68C5A0Class : public UIItemExaminationPropertyRouterBaseClass, public ItemPropertyVisitorBaseClass	// NAME 1: neutral (D10): tables 0xAFCC68, 0xAFCC3C

@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mfdm.h, the multi-function display's items (the client's ui_mfdm.cpp
-// per its asserts; this header's name is provisional, NAME 1). Included by ui_mfd.h after UIMFDItemClass.
+// per its asserts; this header's name is provisional, NAME 1). Included by ui_mfd.h after MFDMonitorBase.
 #ifndef UI_MFDM_H  // NAME 1 [ui_mfdm.h]: provisional header name for ui_mfdm.cpp
 #define UI_MFDM_H
 
@@ -19,7 +19,7 @@ class UIMFDExtendedContextClass;
 
 // An item that shows a 3-D object in its own scene on the 'scanner_click' viewport (0x54 bytes before its subclass's
 // members; constructor 0x5C2000, destructor 0x5C2470, deleting 0x5C2440, vtable 0xAF3AAC, slot +0x30 pure)
-class UIMFDPIPItemClass : public UIMFDItemClass	// NAME 1: neutral (D10)
+class UIMFDPIPItemClass : public MFDMonitorBase	// NAME 1: neutral (D10)
 {
 public:
 	UIMFDPIPItemClass(MFDInterface *owner);				// 0x5C2000
@@ -56,7 +56,7 @@ public:
 };
 
 // 0x5BE570's item: the object rendered once into the viewport's texture (0xC bytes; constructor 0x5C3030, vtable 0xAF3B3C)
-class Unknown5C3030Class : public UIMFDItemClass	// NAME 1: neutral (D10)
+class Unknown5C3030Class : public MFDMonitorBase	// NAME 1: neutral (D10)
 {
 public:
 	Unknown5C3030Class(MFDInterface *owner);				// 0x5C3030
@@ -71,7 +71,7 @@ public:
 };
 
 // 0x5BEA00's item: the object's extended context (0xC bytes; constructor 0x5C3650, vtable 0xAF3B78)
-class UIMFDExtendedContextItemClass : public UIMFDItemClass	// NAME 3 agree qwen+sonnet; was Unknown5C3650Class: neutral (D10)
+class UIMFDExtendedContextItemClass : public MFDMonitorBase	// NAME 3 agree qwen+sonnet; was Unknown5C3650Class: neutral (D10)
 {
 public:
 	UIMFDExtendedContextItemClass(MFDInterface *owner);				// 0x5C3650
@@ -87,7 +87,7 @@ public:
 };
 
 // 0x5BE570's item: position, heading, pitch and direction lines (0x44 bytes; constructor 0x5C3920, vtable 0xAF3BB4)
-class UIMFDPositionItemClass : public UIMFDItemClass	// NAME 3 agree qwen+sonnet; was Unknown5C3920Class: neutral (D10)
+class UIMFDPositionItemClass : public MFDMonitorBase	// NAME 3 agree qwen+sonnet; was Unknown5C3920Class: neutral (D10)
 {
 public:
 	UIMFDPositionItemClass(MFDInterface *owner);				// 0x5C3920

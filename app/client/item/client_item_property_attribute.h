@@ -52,11 +52,11 @@
 
 #include <string>
 
-class ClientItemPropertyAttributeClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet: class from file (D24), client_item_property_attribute.h; its base the router.h one (client_item_property_builder.cpp converts its RefCountPtrs to it for Route); table 0xAEDC08, 0x44 bytes
+class ClientItemAttributeProperty : public ClientItemPropertyClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	ClientItemPropertyAttributeClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int level);	// 0x51F9C0 (FAIL_IFs 'label.empty()', 'tooltip.empty()' in the subclasses' Create)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, units 1 neutral, unknown 1 neutral, level 1 neutral]: the subclasses' FAIL_IFs / as client_item_property_builder.h names its subclasses' Create
-	virtual ~ClientItemPropertyAttributeClass();											// 0x51FBD0 (deleting 0x51FBA0)
+	ClientItemAttributeProperty(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int level);	// 0x51F9C0 (FAIL_IFs 'label.empty()', 'tooltip.empty()' in the subclasses' Create)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, units 1 neutral, unknown 1 neutral, level 1 neutral]: the subclasses' FAIL_IFs / as client_item_property_builder.h names its subclasses' Create
+	virtual ~ClientItemAttributeProperty();											// 0x51FBD0 (deleting 0x51FBA0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x51FCB0 (Unknown3C)
 	virtual std::string Get_Tooltip();														// +0x0C 0x51FCD0 (Tooltip)  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x51FE50 (the visitor's slot +0x08)
@@ -70,7 +70,7 @@ public:
 	int Level;																			// +0x40  // NAME 3 agree qwen+sonnet; was Unknown40: neutral (D10)
 };
 
-inline bool operator<(const RefCountPtr<ClientItemPropertyAttributeClass> &lhs, const RefCountPtr<ClientItemPropertyAttributeClass> &rhs)	// 0x5343A0
+inline bool operator<(const RefCountPtr<ClientItemAttributeProperty> &lhs, const RefCountPtr<ClientItemAttributeProperty> &rhs)	// 0x5343A0  // NAME 2 builder: what it does
 {
 	FAIL_IF(!lhs) return false;
 	FAIL_IF(!rhs) return true;

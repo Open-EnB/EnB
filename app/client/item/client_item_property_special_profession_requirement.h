@@ -23,13 +23,13 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialProfessionRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_profession_requirement.cpp (__FILE__ 0xB780B4); table 0xAEDFAC, 0x3C bytes
+class ClientItemProfessionRequirementProperty : public ClientItemSpecialProperty  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertySpecialProfessionRequirementClass> Create(SpaceClientClass *space_client, int professions);	// 0x52CF90 (sort order 4; G_ASSERT(0) for none, line 37)  // NAME 3 agree qwen+sonnet [professions 1 neutral]: as the effect's / the bits it tests
+	static RefCountPtr<ClientItemProfessionRequirementProperty> Create(SpaceClientClass *space_client, int professions);	// 0x52CF90 (sort order 4; G_ASSERT(0) for none, line 37)  // NAME 3 agree qwen+sonnet [space_client 2, professions 1 neutral]: as the effect's / the bits it tests
 
-	ClientItemPropertySpecialProfessionRequirementClass(SpaceClientClass *space_client, int sort_order, int professions, const std::string &label, const std::string &tooltip);	// 0x52D490  // NAME 3 agree qwen+sonnet [space_client 1 neutral, sort_order 1 neutral, professions 1 neutral, label 1 neutral, tooltip 1 neutral]: the members they fill
-	virtual ~ClientItemPropertySpecialProfessionRequirementClass();							// 0x52D690 (deleting 0x52D660)
+	ClientItemProfessionRequirementProperty(SpaceClientClass *space_client, int sort_order, int professions, const std::string &label, const std::string &tooltip);	// 0x52D490  // NAME 3 agree qwen+sonnet [space_client 1 neutral, sort_order 1 neutral, professions 1 neutral, label 1 neutral, tooltip 1 neutral]: the members they fill
+	virtual ~ClientItemProfessionRequirementProperty();							// 0x52D690 (deleting 0x52D660)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52D700 (Label, not bold)
 	virtual bool Is_Usable();																// +0x18 0x52D900 (false when the player's RPGInfo.Profession is one of Professions' bits; FAIL_IFs '!aux_data', '!profession_aux_data')
 

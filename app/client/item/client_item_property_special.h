@@ -74,7 +74,7 @@ public:
 	virtual bool Is_Usable() = 0;															// +0x18 (pure; false: the font gets '_UNUSABLE', a requirement the player does not meet)  // NAME 3 agree qwen+sonnet: the font's suffix
 
 	int SortOrder;																			// +0x08 (operator< compares it; 100 for an effect)  // NAME 3 agree qwen+sonnet: what operator< does with it
-	std::string Tooltip;																	// +0x0C (the slot +0x0C answers it, as the attributes' Tooltip)  // NAME 3 agree qwen+sonnet: as ClientItemPropertyAttributeClass's, the same slot
+	std::string Tooltip;																	// +0x0C (the slot +0x0C answers it, as the attributes' Tooltip)  // NAME 3 agree qwen+sonnet: as ClientItemAttributeProperty's, the same slot
 	int Unknown1C;																			// +0x1C (the slot +0x08 answers it; every special passes 0; no reader of it or caller of the slot found in 0x530000-0x570000, the routers or the builder, P-L14-2)  // NAME 1: neutral (D10)
 	int Unknown20;																			// +0x20 (every special passes 1 / true; no reader found, P-L14-2)  // NAME 1: neutral (D10)
 };

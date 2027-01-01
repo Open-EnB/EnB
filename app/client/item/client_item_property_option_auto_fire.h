@@ -22,7 +22,7 @@
 class SpaceClientClass;
 class InvDataClass;
 
-class ClientItemPropertyOptionAutoFireClass : public ClientItemPropertyOptionClass  // NAME 3 agree qwen+sonnet: its label 'Auto Fire'
+class ClientItemPropertyOptionAutoFireClass : public ClientItemOptionProperty  // NAME 3 agree qwen+sonnet: its label 'Auto Fire'
 {
 public:
 	static RefCountPtr<ClientItemPropertyOptionAutoFireClass> Create(SpaceClientClass *space_client, const RefCountPtr<InvDataClass> &data, int slot);	// 0x52AD00  // NAME 3 agree qwen+sonnet [space_client 1 neutral, data 1 neutral, slot 1 neutral]: as the icon's / the builder's

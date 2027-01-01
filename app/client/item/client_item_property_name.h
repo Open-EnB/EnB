@@ -20,13 +20,13 @@
 #include "..\ui_item_examination_property_router.h"
 #include <string>
 
-class ClientItemPropertyNameClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet: provisional (D137), class-from-file for the provisional client_item_property_name.cpp
+class ClientItemNameProperty : public ClientItemPropertyClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertyNameClass> Create(const std::string &name);		// 0x52A360  // NAME 1 [Create, name]: as the icon's
+	static RefCountPtr<ClientItemNameProperty> Create(const std::string &name);		// 0x52A360  // NAME 1 [Create, name]: as the icon's
 
-	ClientItemPropertyNameClass(const std::string &name);									// 0x52A430	// NAME 3 agree qwen+sonnet
-	virtual ~ClientItemPropertyNameClass();													// 0x52A620 (deleting 0x52A5F0)
+	ClientItemNameProperty(const std::string &name);									// 0x52A430	// NAME 3 agree qwen+sonnet [name 2]
+	virtual ~ClientItemNameProperty();													// 0x52A620 (deleting 0x52A5F0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x52A690  // NAME 1: neutral (D10)
 	virtual std::string Get_Tooltip();														// +0x0C 0x52A6B0 ('name tooltip')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x52A7C0 (the visitor's +0x1C)

@@ -6,7 +6,7 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-UIItemExaminationSpecialsClass::UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener) :
+ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
 	BackgroundDynamicWindow("ITEM_EXAMINATION_SPECIALS", 6),
 	Listener(listener)
 {
@@ -18,7 +18,7 @@ UIItemExaminationSpecialsClass::UIItemExaminationSpecialsClass(GadgetCollectionI
 	Set_Contents(contents);
 }
 
-UIItemExaminationSpecialsClass::~UIItemExaminationSpecialsClass()
+ItemExaminationInterfaceSpecialsWindow::~ItemExaminationInterfaceSpecialsWindow()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 	List->Remove_All(true);
 	Set_Contents(NULL);
@@ -26,13 +26,13 @@ UIItemExaminationSpecialsClass::~UIItemExaminationSpecialsClass()
 	List = NULL;
 }
 
-void UIItemExaminationSpecialsClass::Add_Special(ClientItemSpecialProperty *special)
+void ItemExaminationInterfaceSpecialsWindow::Add_Special(ClientItemSpecialProperty *special)
 {
 	RefCountPtr<ClientItemSpecialProperty> ptr = Create_Peek(special);	// NAME 2 builder
 	Specials.push_back(ptr);
 }
 
-void UIItemExaminationSpecialsClass::Rebuild()
+void ItemExaminationInterfaceSpecialsWindow::Rebuild()
 {
 	std::sort(Specials.begin(), Specials.end());
 	for (std::vector< RefCountPtr<ClientItemSpecialProperty> >::iterator it = Specials.begin(); it != Specials.end(); ++it) {	// NAME 2 builder
@@ -41,7 +41,7 @@ void UIItemExaminationSpecialsClass::Rebuild()
 	}
 }
 
-void UIItemExaminationSpecialsClass::Clear()
+void ItemExaminationInterfaceSpecialsWindow::Clear()
 {
 	List->Remove_All(true);
 	Specials.clear();

@@ -38,14 +38,14 @@ static const char *MFD_Font_Names[] = {	// 0xB82554  // NAME 3 agree qwen+sonnet
 };
 
 // 0x5C1FE0
-bool UIMFDItemClass::Unknown_14()
+bool MFDMonitorBase::Unknown_14()
 {
 	return(false);
 }
 
 // 0x5C2000
 UIMFDPIPItemClass::UIMFDPIPItemClass(MFDInterface *owner) :
-	UIMFDItemClass(owner),
+	MFDMonitorBase(owner),
 	CameraTransform(true),
 	UnknownBool(false),
 	PIPVP(NULL),
@@ -355,7 +355,7 @@ void Unknown5C2CD0Class::Unknown_10()
 
 // 0x5C3030
 Unknown5C3030Class::Unknown5C3030Class(MFDInterface *owner) :
-	UIMFDItemClass(owner),
+	MFDMonitorBase(owner),
 	OriginalTexture(NULL)
 {
 }
@@ -573,7 +573,7 @@ void Unknown5C3030Class::Unknown_10()
 
 // 0x5C3650
 UIMFDExtendedContextItemClass::UIMFDExtendedContextItemClass(MFDInterface *owner) :
-	UIMFDItemClass(owner)
+	MFDMonitorBase(owner)
 {
 }
 
@@ -631,7 +631,7 @@ bool UIMFDExtendedContextItemClass::Unknown_14()
 
 // 0x5C3920
 UIMFDPositionItemClass::UIMFDPositionItemClass(MFDInterface *owner) :
-	UIMFDItemClass(owner),
+	MFDMonitorBase(owner),
 	Pitch(-1),
 	Heading(-1),
 	Unknown30(-1),

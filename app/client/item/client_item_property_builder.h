@@ -68,14 +68,14 @@ class CItemTemplateClass;
 
 
 
-// An effect as a special property: ClientItemPropertySpecialEffectClass, client_item_property_special_effect.h
+// An effect as a special property: ClientItemEffectProperty, client_item_property_special_effect.h
 // (two lines for three here and the #include above: the inline FAIL_IFs below keep their lines)
 
 // A flag as a special property
-// ClientItemPropertySpecialFlagClass: client_item_property_special_flag.h (one line for two here and the #include)
+// ClientItemTextSpecialProperty: client_item_property_special_flag.h (one line for two here and the #include)
 
 // The properties 0x521C10 makes (each Create allocates the property and hands it to Create_NEW)
-// The level, damage type and type: ClientItemPropertyTypeClass, client_item_property_type.h (a ClientItemPropertyClass,
+// The level, damage type and type: ClientItemTypeProperty, client_item_property_type.h (a ClientItemPropertyClass,
 // not a special; its two Creates 0x52FFB0 / 0x530070; three lines for four here and the #include, so the
 // line count stays)
 // The maker: ClientItemPropertySpecialMakerClass, client_item_property_special_maker.h (one line for two here and the #include)
@@ -83,8 +83,8 @@ class CItemTemplateClass;
 // The attributes and requirements 0x522860 makes
 // (MODE_NONE_BF and the mode flags: manufacturing_defs.h's ManufacturingModeBitFlag)
 // ClientItemPropertySpecialLevelRequirementClass: client_item_property_special_level_requirement.h (one line for two here and the #include)
-// ClientItemPropertySpecialProfessionRequirementClass: client_item_property_special_profession_requirement.h (one line for two here and the #include)
-// ClientItemPropertySpecialRaceRequirementClass: client_item_property_special_race_requirement.h (one line for two here and the #include)
+// ClientItemProfessionRequirementProperty: client_item_property_special_profession_requirement.h (one line for two here and the #include)
+// ClientItemRaceRequirementProperty: client_item_property_special_race_requirement.h (one line for two here and the #include)
 // ClientItemPropertySpecialSkillRequirementClass: client_item_property_special_skill_requirement.h (one line for two here and the #include)
 #include "..\..\shared\unknown_4fac20.h"
 

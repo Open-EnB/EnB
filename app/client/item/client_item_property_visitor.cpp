@@ -4,32 +4,32 @@ void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyClass *property)
 {
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyNameClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemNameProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyIconClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemIconProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyCategoryClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemCategoryProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyTypeClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemTypeProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyDescriptionClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemDescriptionProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyAttributeClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemAttributeProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }
@@ -39,7 +39,7 @@ void ClientItemPropertyVisitorClass::Visit(ClientItemSpecialProperty *property)	
 	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyOptionClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemOptionProperty *property)
 {
 	Visit((ClientItemPropertyClass *)property);
 }

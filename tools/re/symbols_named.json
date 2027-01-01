@@ -1228,51 +1228,51 @@
  },
  {
   "address": "0x5379B0",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemCategoryProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_14",
-  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
+  "replaces": "?Unknown_14@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemCategoryProperty@@@Z"
  },
  {
   "address": "0x537990",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemNameProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "replaces": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
+  "replaces": "?Unknown_1C@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemNameProperty@@@Z"
  },
  {
   "address": "0x5379D0",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemIconProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "replaces": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
+  "replaces": "?Unknown_18@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemIconProperty@@@Z"
  },
  {
   "address": "0x537A10",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemDescriptionProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_0C",
-  "replaces": "?Visit_Description@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+  "replaces": "?Visit_Description@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemDescriptionProperty@@@Z"
  },
  {
   "address": "0x68C4C0",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemNameProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_1C",
-  "replaces": "?Unknown_1C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
+  "replaces": "?Unknown_1C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemNameProperty@@@Z"
  },
  {
   "address": "0x68C4E0",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemIconProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_18",
-  "replaces": "?Unknown_18@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
+  "replaces": "?Unknown_18@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemIconProperty@@@Z"
  },
  {
   "address": "0x68C500",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemCategoryProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_14; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ItemPropertyVisitorBaseClass::Unknown_14",
-  "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
+  "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemCategoryProperty@@@Z"
  },
  {
   "address": "0x68C540",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemDescriptionProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_0C",
-  "replaces": "?Unknown_0C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+  "replaces": "?Unknown_0C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemDescriptionProperty@@@Z"
  },
  {
   "address": "0x549760",
@@ -1324,21 +1324,21 @@
  },
  {
   "address": "0x5379F0",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemTypeProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
-  "replaces": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
+  "replaces": "?Unknown_10@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemTypeProperty@@@Z"
  },
  {
   "address": "0x53A2F0",
-  "symbol": "?Set_Subtitles@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyTypeClass@@@Z",
+  "symbol": "?Set_Subtitles@ItemExaminationInterfaceTitleWindow@@QAEXABVClientItemTypeProperty@@@Z",
   "evidence": "X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
-  "replaces": "?Set_Subtitles@UIItemExaminationTitleClass@@QAEXABVUIItemExaminationTitleSubtitlesClass@@@Z"
+  "replaces": "?Set_Subtitles@ItemExaminationInterfaceTitleWindow@@QAEXABVUIItemExaminationTitleSubtitlesClass@@@Z"
  },
  {
   "address": "0x68C520",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemTypeProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_10",
-  "replaces": "?Unknown_10@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
+  "replaces": "?Unknown_10@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemTypeProperty@@@Z"
  },
  {
   "address": "0x6BE8F0",
@@ -1480,12 +1480,12 @@
  },
  {
   "address": "0x52DA20",
-  "symbol": "??1?$RefCountPtr@VClientItemPropertySpecialProfessionRequirementClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VClientItemProfessionRequirementProperty@@@@QAE@XZ",
   "evidence": "ClientItemPropertySpecialProfessionRequirementClass::Create 0x52CF90 destroys its returned RefCountPtr through it on unwind: the funclet 0xAAC8D0 tests the return flag ([ebp-0x34] & 1) and jumps to it (C5 2026-11-12)"
  },
  {
   "address": "0x52E620",
-  "symbol": "??1?$RefCountPtr@VClientItemPropertySpecialRaceRequirementClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VClientItemRaceRequirementProperty@@@@QAE@XZ",
   "evidence": "ClientItemPropertySpecialRaceRequirementClass::Create 0x52DB60 destroys its returned RefCountPtr through it on unwind: the funclet 0xAAC9B0 tests the return flag ([ebp-0x30] & 1) and jumps to it (C5 2026-11-12)"
  },
  {
@@ -2300,32 +2300,32 @@
  },
  {
   "address": "0x532960",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationTitleClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemExaminationInterfaceTitleWindow@@@@QAE@XZ",
   "evidence": "UIItemExaminationClass::UIItemExaminationClass 0x531660 (also 0x531660, 0x5321C0) (ui_item_examination.cpp): unwind funclet 0xAACDE4 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xc4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x532960 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x5329C0",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationAttributesClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemExaminationInterfaceAttributesWindow@@@@QAE@XZ",
   "evidence": "UIItemExaminationClass::UIItemExaminationClass 0x531660 (also 0x531660, 0x5321C0) (ui_item_examination.cpp): unwind funclet 0xAACE00 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xcc; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x5329C0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x532A20",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationSpecialsClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemExaminationInterfaceSpecialsWindow@@@@QAE@XZ",
   "evidence": "UIItemExaminationClass::UIItemExaminationClass 0x531660 (also 0x531660, 0x5321C0) (ui_item_examination.cpp): unwind funclet 0xAACE0E 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xd0; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x532A20 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x532A80",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationOptionsClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemExaminationInterfaceOptionsWindow@@@@QAE@XZ",
   "evidence": "UIItemExaminationClass::UIItemExaminationClass 0x531660 (also 0x531660, 0x5321C0) (ui_item_examination.cpp): unwind funclet 0xAACE1C 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xd4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x532A80 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x532AE0",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationDescriptionClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemExaminationInterfaceDescriptionWindow@@@@QAE@XZ",
   "evidence": "UIItemExaminationClass::UIItemExaminationClass 0x531660 (also 0x531660, 0x5321C0) (ui_item_examination.cpp): unwind funclet 0xAACE2A 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xd8; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x532AE0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x533C90",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationAttributeClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemAttributeObject@@@@QAE@XZ",
   "evidence": "UIItemExaminationAttributesClass::Rebuild 0x533250 (ui_item_examination_attributes.cpp): unwind funclet 0xAAD18B 'lea ecx, [ebp - 0x14]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x533C90 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
@@ -2676,7 +2676,7 @@
  },
  {
   "address": "0x5C2400",
-  "symbol": "??1UIMFDItemClass@@UAE@XZ",
+  "symbol": "??1MFDMonitorBase@@UAE@XZ",
   "evidence": "UIMFDPIPItemClass::UIMFDPIPItemClass 0x5C2000 (also 0x5C2470, 0x5C30B0, 0x5C36D0, 0x5C3920, 0x5C3AB0) (ui_mfdm.cpp): unwind funclet 0xAB5780 'mov ecx, dword ptr [ebp - 0x30]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x5C2400 (funclet-only callers, objmatch's tie-break never proposes it; short: no pair until D188 takes funclet evidence); FD 2026-11-15"
  },
  {
@@ -3631,33 +3631,33 @@
  },
  {
   "address": "0x532BA0",
-  "symbol": "??0UIItemExaminationAttributesClass@@QAE@PAVGadgetCollectionInterface@@@Z",
+  "symbol": "??0ItemExaminationInterfaceAttributesWindow@@QAE@PAVGadgetCollectionInterface@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "??0UIItemExaminationAttributesClass@@QAE@PAVUIDynamicWindowUnknown84Class@@@Z"
+  "replaces": "??0ItemExaminationInterfaceAttributesWindow@@QAE@PAVUIDynamicWindowUnknown84Class@@@Z"
  },
  {
   "address": "0x5352D0",
-  "symbol": "??0UIItemExaminationOptionsClass@@QAE@PAVGadgetCollectionInterface@@@Z",
+  "symbol": "??0ItemExaminationInterfaceOptionsWindow@@QAE@PAVGadgetCollectionInterface@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "??0UIItemExaminationOptionsClass@@QAE@PAVUIDynamicWindowUnknown84Class@@@Z"
+  "replaces": "??0ItemExaminationInterfaceOptionsWindow@@QAE@PAVUIDynamicWindowUnknown84Class@@@Z"
  },
  {
   "address": "0x537AD0",
-  "symbol": "??0UIItemExaminationSpecialsClass@@QAE@PAVGadgetCollectionInterface@@@Z",
+  "symbol": "??0ItemExaminationInterfaceSpecialsWindow@@QAE@PAVGadgetCollectionInterface@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "??0UIItemExaminationSpecialsClass@@QAE@PAVUIDynamicWindowUnknown84Class@@@Z"
+  "replaces": "??0ItemExaminationInterfaceSpecialsWindow@@QAE@PAVUIDynamicWindowUnknown84Class@@@Z"
  },
  {
   "address": "0x53A0A0",
-  "symbol": "?Set_Name@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyNameClass@@@Z",
+  "symbol": "?Set_Name@ItemExaminationInterfaceTitleWindow@@QAEXABVClientItemNameProperty@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Set_Name@UIItemExaminationTitleClass@@QAEXABVUIItemExaminationTitleNameClass@@@Z"
+  "replaces": "?Set_Name@ItemExaminationInterfaceTitleWindow@@QAEXABVUIItemExaminationTitleNameClass@@@Z"
  },
  {
   "address": "0x53A2C0",
-  "symbol": "?Set_Icon@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyIconClass@@@Z",
+  "symbol": "?Set_Icon@ItemExaminationInterfaceTitleWindow@@QAEXABVClientItemIconProperty@@@Z",
   "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Set_Icon@UIItemExaminationTitleClass@@QAEXABUUIItemExaminationTitleIconStruct@@@Z"
+  "replaces": "?Set_Icon@ItemExaminationInterfaceTitleWindow@@QAEXABUUIItemExaminationTitleIconStruct@@@Z"
  },
  {
   "address": "0x54EDA0",
@@ -15619,15 +15619,15 @@
  },
  {
   "address": "0x68C560",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemAttributeProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_08",
-  "replaces": "?Unknown_08@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+  "replaces": "?Unknown_08@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemAttributeProperty@@@Z"
  },
  {
   "address": "0x68C580",
-  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemOptionProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_00",
-  "replaces": "?Unknown_00@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+  "replaces": "?Unknown_00@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemOptionProperty@@@Z"
  },
  {
   "address": "0x68C5D0",
@@ -16885,21 +16885,21 @@
  },
  {
   "address": "0x532930",
-  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VUIItemExaminationTitleClass@@@@PAVUIItemExaminationTitleClass@@@Z",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VItemExaminationInterfaceTitleWindow@@@@PAVItemExaminationInterfaceTitleWindow@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Create_NEW",
   "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VItemExaminationTitleClass@@@@PAVItemExaminationTitleClass@@@Z"
  },
  {
   "address": "0x532960",
-  "symbol": "??1?$RefCountPtr@VUIItemExaminationTitleClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VItemExaminationInterfaceTitleWindow@@@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$RefCountPtr@VUIItemExaminationTitleClass@@@@QAE@XZ",
   "replaces": "??1?$RefCountPtr@VItemExaminationTitleClass@@@@QAE@XZ"
  },
  {
   "address": "0x537830",
-  "symbol": "??0UIItemExaminationPropertyRouterClass@@QAE@AAVUIItemExaminationTitleClass@@AAVUIItemExaminationAttributesClass@@AAVUIItemExaminationSpecialsClass@@AAVUIItemExaminationOptionsClass@@AAVUIItemExaminationDescriptionClass@@@Z",
+  "symbol": "??0ItemExaminationInterfacePropertyRouter@@QAE@AAVItemExaminationInterfaceTitleWindow@@AAVItemExaminationInterfaceAttributesWindow@@AAVItemExaminationInterfaceSpecialsWindow@@AAVItemExaminationInterfaceOptionsWindow@@AAVItemExaminationInterfaceDescriptionWindow@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass",
-  "replaces": "??0UIItemExaminationPropertyRouterClass@@QAE@AAVItemExaminationTitleClass@@AAVUIItemExaminationAttributesClass@@AAVUIItemExaminationSpecialsClass@@AAVUIItemExaminationOptionsClass@@AAVUIItemExaminationDescriptionClass@@@Z"
+  "replaces": "??0ItemExaminationInterfacePropertyRouter@@QAE@AAVItemExaminationTitleClass@@AAVItemExaminationInterfaceAttributesWindow@@AAVItemExaminationInterfaceSpecialsWindow@@AAVItemExaminationInterfaceOptionsWindow@@AAVItemExaminationInterfaceDescriptionWindow@@@Z"
  },
  {
   "address": "0x538910",
@@ -16915,45 +16915,45 @@
  },
  {
   "address": "0x539980",
-  "symbol": "??0UIItemExaminationTitleClass@@QAE@XZ",
+  "symbol": "??0ItemExaminationInterfaceTitleWindow@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::UIItemExaminationTitleClass",
   "replaces": "??0ItemExaminationTitleClass@@QAE@XZ"
  },
  {
   "address": "0x539E50",
-  "symbol": "??_GUIItemExaminationTitleClass@@UAEPAXI@Z",
+  "symbol": "??_GItemExaminationInterfaceTitleWindow@@UAEPAXI@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::scalar deleting dtor",
   "replaces": "??_GItemExaminationTitleClass@@UAEPAXI@Z"
  },
  {
   "address": "0x539E80",
-  "symbol": "??1UIItemExaminationTitleClass@@UAE@XZ",
+  "symbol": "??1ItemExaminationInterfaceTitleWindow@@UAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::~UIItemExaminationTitleClass",
   "replaces": "??1ItemExaminationTitleClass@@UAE@XZ"
  },
  {
   "address": "0x539F70",
-  "symbol": "?Clear@UIItemExaminationTitleClass@@QAEXXZ",
+  "symbol": "?Clear@ItemExaminationInterfaceTitleWindow@@QAEXXZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Clear",
   "replaces": "?Clear@ItemExaminationTitleClass@@QAEXXZ"
  },
  {
   "address": "0x53A0A0",
-  "symbol": "?Set_Name@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyNameClass@@@Z",
+  "symbol": "?Set_Name@ItemExaminationInterfaceTitleWindow@@QAEXABVClientItemNameProperty@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Set_Name",
-  "replaces": "?Set_Name@ItemExaminationTitleClass@@QAEXABVClientItemPropertyNameClass@@@Z"
+  "replaces": "?Set_Name@ItemExaminationTitleClass@@QAEXABVClientItemNameProperty@@@Z"
  },
  {
   "address": "0x53A2C0",
-  "symbol": "?Set_Icon@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyIconClass@@@Z",
+  "symbol": "?Set_Icon@ItemExaminationInterfaceTitleWindow@@QAEXABVClientItemIconProperty@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Set_Icon",
-  "replaces": "?Set_Icon@ItemExaminationTitleClass@@QAEXABVClientItemPropertyIconClass@@@Z"
+  "replaces": "?Set_Icon@ItemExaminationTitleClass@@QAEXABVClientItemIconProperty@@@Z"
  },
  {
   "address": "0x53A2F0",
-  "symbol": "?Set_Subtitles@UIItemExaminationTitleClass@@QAEXABVClientItemPropertyTypeClass@@@Z",
+  "symbol": "?Set_Subtitles@ItemExaminationInterfaceTitleWindow@@QAEXABVClientItemTypeProperty@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationTitleClass::Set_Subtitles",
-  "replaces": "?Set_Subtitles@ItemExaminationTitleClass@@QAEXABVClientItemPropertyTypeClass@@@Z"
+  "replaces": "?Set_Subtitles@ItemExaminationTitleClass@@QAEXABVClientItemTypeProperty@@@Z"
  },
  {
   "address": "0x57DBF0",
@@ -37427,39 +37427,39 @@
  },
  {
   "address": "0x5303B0",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemNameProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_1C@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
+  "replaces": "?Unknown_1C@ClientItemPropertyVisitorClass@@UAEXPAVClientItemNameProperty@@@Z"
  },
  {
   "address": "0x5303D0",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemIconProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_18@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
+  "replaces": "?Unknown_18@ClientItemPropertyVisitorClass@@UAEXPAVClientItemIconProperty@@@Z"
  },
  {
   "address": "0x5303F0",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemCategoryProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_14@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
+  "replaces": "?Unknown_14@ClientItemPropertyVisitorClass@@UAEXPAVClientItemCategoryProperty@@@Z"
  },
  {
   "address": "0x530410",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemTypeProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_10@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
+  "replaces": "?Unknown_10@ClientItemPropertyVisitorClass@@UAEXPAVClientItemTypeProperty@@@Z"
  },
  {
   "address": "0x530430",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemDescriptionProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Visit_Description@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+  "replaces": "?Visit_Description@ClientItemPropertyVisitorClass@@UAEXPAVClientItemDescriptionProperty@@@Z"
  },
  {
   "address": "0x530450",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemAttributeProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_08@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+  "replaces": "?Unknown_08@ClientItemPropertyVisitorClass@@UAEXPAVClientItemAttributeProperty@@@Z"
  },
  {
   "address": "0x530470",
@@ -37469,33 +37469,33 @@
  },
  {
   "address": "0x530490",
-  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemOptionProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_00@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+  "replaces": "?Unknown_00@ClientItemPropertyVisitorClass@@UAEXPAVClientItemOptionProperty@@@Z"
  },
  {
   "address": "0x537960",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemPropertyClass@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_20@UIItemExaminationPropertyRouterClass@@UAEXPAX@Z"
+  "replaces": "?Unknown_20@ItemExaminationInterfacePropertyRouter@@UAEXPAX@Z"
  },
  {
   "address": "0x537A40",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemAttributeProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_08@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+  "replaces": "?Unknown_08@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemAttributeProperty@@@Z"
  },
  {
   "address": "0x537A60",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemSpecialProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_04@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemSpecialProperty@@@Z"
+  "replaces": "?Unknown_04@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemSpecialProperty@@@Z"
  },
  {
   "address": "0x537A80",
-  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "symbol": "?Visit@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemOptionProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
-  "replaces": "?Unknown_00@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+  "replaces": "?Unknown_00@ItemExaminationInterfacePropertyRouter@@UAEXPAVClientItemOptionProperty@@@Z"
  },
  {
   "address": "0x68C680",

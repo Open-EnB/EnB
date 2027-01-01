@@ -52,7 +52,7 @@ int Has_Application_Interval(int dam_type);			// 0x49DF70 (an int, 1 or 0; no ca
 const char *Get_Resist_Name(int dam_type);			// 0x49E030 ('ResistImpact' ...; no caller)  // NAME 1: what it returns
 bool Damage_Type_From_Name(const char *name, int *dam_type);	// 0x49E0D0 (no caller)  // NAME 1: what it does; NAME 1 [name]: neutral
 char *Damage_Type_Name(char *buffer, int size, int a);	// 0x49E150 ('BadDamageType'; no caller)  // NAME 1: what it does; NAME 1 [buffer, size]: Bounded_Strcpy's
-std::string Unknown_49E210(int damage_type);		// 0x49E210 (a damage type's name, "" for the last three; UIItemExaminationTitleClass's)  // NAME 1: neutral (D10)
+std::string Unknown_49E210(int damage_type);		// 0x49E210 (a damage type's name, "" for the last three; ItemExaminationInterfaceTitleWindow's)  // NAME 1 [damage_type 2]: neutral (D10)
 bool Damage_Mark_Type_From_Name(const char *name, int *type);	// 0x49E340 (no caller)  // NAME 1: what it does; NAME 1 [name, type]: neutral
 char *Damage_Mark_Type_Name(char *buffer, int size, int a);	// 0x49E3C0 ('BadDamageMarkType'; no caller)  // NAME 1: what it does; NAME 1 [buffer, size]: Bounded_Strcpy's
 bool Damage_Spread_From_Name(const char *name, int *spread);	// 0x49E480 (inlined in 0x49D460)  // NAME 1: what it does; NAME 1 [name, spread]: neutral

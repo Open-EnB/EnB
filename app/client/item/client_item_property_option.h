@@ -48,11 +48,11 @@
 
 
 
-class ClientItemPropertyOptionClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet: class from file (D24), client_item_property_option.h; its base the router.h one (client_item_property_builder.cpp converts its RefCountPtrs to it for Route)
+class ClientItemOptionProperty : public ClientItemPropertyClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	ClientItemPropertyOptionClass(int sort, const std::string &label, const std::string &tooltip, int unknown);	// 0x52A840 (table 0xAEDDB8)  // NAME 3 agree qwen+sonnet [sort 1 neutral, label 1 neutral, tooltip 1 neutral, unknown 1 neutral]: what the auto fire option passes (1, 'Auto Fire', its tooltip, 0)
-	virtual ~ClientItemPropertyOptionClass();												// 0x52AA00 (deleting 0x52A9D0)
+	ClientItemOptionProperty(int sort, const std::string &label, const std::string &tooltip, int unknown);	// 0x52A840 (table 0xAEDDB8)  // NAME 3 agree qwen+sonnet [sort 1 neutral, label 1 neutral, tooltip 1 neutral, unknown 1 neutral]: what the auto fire option passes (1, 'Auto Fire', its tooltip, 0)
+	virtual ~ClientItemOptionProperty();												// 0x52AA00 (deleting 0x52A9D0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x52AAC0 (Unknown2C)  // NAME 1: neutral (D10)
 	virtual std::string Get_Tooltip();														// +0x0C 0x52AAE0 (Tooltip)  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x52AC60 (the visitor's +0x00)
@@ -65,7 +65,7 @@ public:
 	int Unknown2C;																			// +0x2C  // NAME 1: neutral
 };
 
-inline bool operator<(const RefCountPtr<ClientItemPropertyOptionClass> &lhs, const RefCountPtr<ClientItemPropertyOptionClass> &rhs)	// 0x536E20
+inline bool operator<(const RefCountPtr<ClientItemOptionProperty> &lhs, const RefCountPtr<ClientItemOptionProperty> &rhs)	// 0x536E20  // NAME 2 builder: what it does
 {
 	FAIL_IF(!lhs) return false;
 	FAIL_IF(!rhs) return true;
