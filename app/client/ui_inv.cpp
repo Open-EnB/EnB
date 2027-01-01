@@ -494,7 +494,7 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		if (!up) return(true);
 		if (slot < 0) return(true);
 		if (Is_Busy()) {
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to tractor.  Dialog open.", 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Unable to tractor.  Dialog open.", 0);
 			SoundLibrary::Play_2D_Sound("On_Fail", 2);
 			return(true);
 		}
@@ -753,7 +753,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
 			if (sclient->Is_Incapacitated()) {
-				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
+				sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
 			unsigned game_id = sclient->ShipID; sclient->Send_Packet(&UseInventoryPacketClass(game_id, InvType, from_slot));	// NAME 2 builder [game_id]: the ship's game ID the use packet carries
@@ -807,7 +807,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 						}
 						break;
 					case 1:
-						if (sclient->Unknown1298 && sclient->Unknown1298->Unknown_64EEA0()) {
+						if (sclient->CurrentTalkTree && sclient->CurrentTalkTree->Unknown_64EEA0()) {
 							switch (SlotDrag->Unknown1C) {
 								case 3: {
 									InvDataPeekClass *peek = SlotData->Unknown_10()->Unknown_688830();

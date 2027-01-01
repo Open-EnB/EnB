@@ -233,7 +233,7 @@ StarbaseLightInterface::~StarbaseLightInterface()
 {
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
-		Starbase->Unknown_640F10();
+		Starbase->Close_Light_Editing();
 	}
 }
 
@@ -297,7 +297,7 @@ void StarbaseLightInterface::Activate()
 		ChatPanelUIBase::Activate();
 		UnknownE0 = 0;
 		Starbase = (StarbaseInterface *)Client->As_Space_Client()->StarbaseView->Get_Starbase().Peek();
-		Starbase->Unknown_640D80(&UnknownE4, &UnknownE8, &RoomIndex);
+		Starbase->Get_Light_Set(&UnknownE4, &UnknownE8, &RoomIndex);
 		Read_Lights();
 		Unknown_6474C0(0);
 	}
@@ -308,7 +308,7 @@ void StarbaseLightInterface::Deactivate()
 {
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
-		Starbase->Unknown_640F10();
+		Starbase->Close_Light_Editing();
 	}
 }
 
@@ -381,7 +381,7 @@ void StarbaseLightInterface::Read_Lights()
 {
 	StarbaseLightsManagerClass::Get_Instance()->Unknown_764530();
 
-	Lights = Starbase->Unknown_640DF0();
+	Lights = Starbase->Get_Lights();
 	LightCount = Lights.size();
 	int i;
 	for (i = 0; i < LightCount; i++) {
@@ -440,8 +440,8 @@ void StarbaseLightInterface::Unknown_646F70(bool force)
 		LightClass *light = Lights[Current];
 		light->Set_Far_Attenuation_Range(Atten[Current].X, Atten[Current].Y);
 		light->Set_Intensity(WWMath::Max(0.01f, Intensity[Current]));
-		Starbase->Unknown_640EC0(Fill);
-		Starbase->Unknown_640F30(Current, Atten[Current].Y);
+		Starbase->Set_Fill_Intensity(Fill);
+		Starbase->Set_Light_Range(Current, Atten[Current].Y);
 		for (i = 0; i < 4; i++) {
 			if (Slider[i]->Is_Enabled()) {
 				SliderValue[i] = Slider[i]->Get_Value();
@@ -467,7 +467,7 @@ void StarbaseLightInterface::Unknown_646F70(bool force)
 void StarbaseLightInterface::Unknown_6474C0(int index)
 {
 	Current = index;
-	Starbase->Unknown_640EF0(index);
+	Starbase->Select_Light(index);
 	if (UnknownE0 == 0) {
 		Slider[0]->Unknown_8C(false);
 		Slider[1]->Unknown_8C(false);
@@ -477,7 +477,7 @@ void StarbaseLightInterface::Unknown_6474C0(int index)
 		Slider[2]->Enable(true);
 		Slider[0]->Set_Value(Atten[Current].X, false);
 		Slider[1]->Set_Value(Atten[Current].Y, false);
-		Starbase->Unknown_640F30(Current, Atten[Current].Y);
+		Starbase->Set_Light_Range(Current, Atten[Current].Y);
 		Slider[2]->Set_Value(Intensity[Current], false);
 		Slider[3]->Set_Value(Fill, false);
 		for (int i = 0; i < 4; i++) {
@@ -549,7 +549,7 @@ void StarbaseLightInterface::Unknown_647B30()
 			RenderObjGadgetClass *area = ColorPad->Gadget->As_RObjGadget();	// NAME 2 builder
 			Unknown_496C00(area->RObj, point.X, 1.0f - point.Y, &AmbientColor);
 			AmbientPosition.Set(point.X, point.Y, 0.0f);
-			Starbase->Unknown_640E90(AmbientColor);
+			Starbase->Set_Ambient_Color(AmbientColor);
 		}
 	} else {
 		ColorPad->Unknown08 = false;

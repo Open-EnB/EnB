@@ -230,7 +230,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 
 		G_ASSERT(sclient->EnvironmentMapManager);
 		Unknown140 = sclient->EnvironmentMapManager;
-		DecalMaterialManager = sclient->Unknown1334;
+		DecalMaterialManager = sclient->DecalLibrary;
 	} else {
 		Unknown140 = new EnvironmentMapManagerClass;
 		Unknown140->Init("envmaps.ini");
@@ -430,7 +430,7 @@ void ScriptedMovieViewClass::Shutdown()
 	}
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient) {
-		sclient->Unknown_745050();
+		sclient->Reload_Environment_Maps();
 	} else {
 		delete Unknown140;
 		delete DecalMaterialManager;

@@ -436,7 +436,7 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 {
 	WW3D::Set_Thumbnail_Enabled(true);
 	Deactivate();
-	StarbaseView->Unknown_69DC60();
+	StarbaseView->Hide_Backdrop();
 	if (ColorPull) {
 		delete ColorPull;
 		ColorPull = NULL;
@@ -469,10 +469,10 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 void StarbaseAvatarCreationInterface::One_Time()
 {
 	int i;
-	StarbaseView->Unknown_69DC40();
+	StarbaseView->Show_Backdrop();
 	InterfaceSortScopeClass sort(this);
 	SpaceClientClass *client = StarbaseView->Client;
-	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Unknown_74C960(client->Get_Avatar_ID());
+	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Get_Avatar_Desc_Data(client->Get_Avatar_ID());	// NAME 2 builder
 	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
 	Avatar->Set_Update_Mode(1);
 	Avatar->Set_Head_Mode(false);
@@ -591,7 +591,7 @@ bool StarbaseAvatarCreationInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case AVCUST_BTN_CANCEL:
-			StarbaseView->Unknown_69F440();
+			StarbaseView->Request_Close();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case AVCUST_BTN_TURN:
@@ -961,11 +961,11 @@ void StarbaseAvatarCreationInterface::Cycle_Beard(int dir)
 void StarbaseAvatarCreationInterface::Apply_Recustomization()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Get_Client()->Get_Avatar_ID());
-	client->Unknown_74C3B0(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
+	client->Remove_Avatar(Get_Client()->Get_Avatar_ID());
+	client->Add_Avatar(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)client->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (starbase) {
-		starbase->Unknown_6435E0();
+		starbase->Reload_Own_Avatar();
 	}
 	client->Send_Packet(&RecustomizeAvatarDonePacketClass(client->Get_Player_ID(), *Avatar->Get_Desc()));
 }
@@ -2281,7 +2281,7 @@ void StarbaseAvatarCreationInterface::Update_Confirmation()
 		if (button) {
 			if (button == 1) {
 				Apply_Recustomization();
-				StarbaseView->Unknown_69F440();
+				StarbaseView->Request_Close();
 			}
 			View->Get_Unknown34()->Deactivate();
 		}

@@ -12,7 +12,7 @@
 // The /chat help and Handle_Command keep direct calls to preserve their string operations.
 inline void Print_Debug(SpaceClientClass *client, char *text)  // NAME 2 builder [client 2, text 2]: the unformatted debug lines
 {
-	client->Unknown_74D990(CHAT_TYPE_DEBUG, text, 0);
+	client->Show_Message(CHAT_TYPE_DEBUG, text, 0);
 }
 
 #endif

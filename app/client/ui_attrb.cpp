@@ -224,7 +224,7 @@ bool AttributesInterface::Process_Input(int key)
 void AttributesInterface::Unknown_547570()
 {
 	if (SkillNamesDatabase::Max_Skill()) {
-		AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID());	// NAME 2 builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID())
+		AvatarClass *avatar = Client->As_Space_Client()->Get_Loaded_Avatar_Object(Client->Get_Avatar_ID());	// NAME 2 builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID())
 
 
 

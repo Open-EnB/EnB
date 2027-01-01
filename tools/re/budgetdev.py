@@ -1317,6 +1317,23 @@ def follow_renamed_members(old_rows, new_rows, old_text, new_text, kinds):
     return done
 
 
+def named_in_place(d, old_text, new_text):
+    """True when added device d is code the old side already had under placeholder names: as many of its lines as it
+    adds are the old side's same line with nothing changed but Unknown... identifiers given a name. The old name hid
+    the device there (2027-01-01: `UnknownB0->Unknown_69CBE0();` is no dead read by its text, `StarbaseView->
+    Is_Interface_Active();` is). follow_renamed_members pairs the devices both sides show."""
+    old_lines, new_lines = code_of(old_text).split('\n'), code_of(new_text).split('\n')
+
+    def named(ln):
+        if not 0 < ln <= min(len(old_lines), len(new_lines)):
+            return False
+        a, b = TOKEN.findall(old_lines[ln - 1]), TOKEN.findall(new_lines[ln - 1])
+        diff = [(x, y) for x, y in zip(a, b) if x != y]
+        return len(a) == len(b) and bool(diff) and all(
+            x.startswith('Unknown') and re.match(r'(?!Unknown)[A-Za-z_]\w*$', y) for x, y in diff)
+    return sum(1 for ln in {x for r in d[5] for x in r['lines']} if named(ln)) >= d[4]
+
+
 def follow_renamed_holders(old_rows, new_rows):
     """Give old_rows' devices the new name of a function renamed in place (C29, run 2026-12-03: LookupClass::Is_Set ->
     DeltaLookup::Is_Valid read as two devices added). A holder known by name only (no address) that the new side
@@ -1376,7 +1393,10 @@ def device_changes(repo, since, to=None):
         if old:         # a member renamed in place: its device is the same (as for class renames, C32a)
             follow_renamed_members(o, n, old, new, CHECK_FAIL + CHECK_NOTE)
         follow_renamed_holders(o, n)
-        for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
+        for d in added_devices(o, n, CHECK_FAIL):
+            if old and named_in_place(d, old, new):     # a rename adds no code
+                continue
+            # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
             (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
         notes += added_devices(o, n, CHECK_NOTE)
         removed += added_devices(n, o, CHECK_FAIL + CHECK_NOTE)

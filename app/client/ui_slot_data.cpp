@@ -317,7 +317,7 @@ bool SlotDataInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *eve
 		if (up && Unknown_A0(gadget)) {
 			UIViewClass *view = View;
 			SlotInfo->Show_Slot_Info(view, gadget->Get_Slot(), true, false);
-			Client->As_Space_Client()->Unknown_744560(0xE);
+			Client->As_Space_Client()->Send_UI_Trigger(0xE);
 			return(true);
 		}
 	}

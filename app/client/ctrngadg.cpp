@@ -119,7 +119,7 @@ bool CameraTurnGadget::Is_Over(float x, float y)
 // @0x50ABC0
 bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
-	if (!Unknown_42EE90() || !((SpaceClientClass *)Client)->Unknown_74B5E0()) return(false);
+	if (!Unknown_42EE90() || !((SpaceClientClass *)Client)->Has_Focus()) return(false);
 	bool alt = Unknown_42EC60(0x12, 0);					// VK_MENU
 	bool shift = !alt && Unknown_42EC60(0x10, 0);		// VK_SHIFT
 	bool ctrl = !alt && Unknown_42EC60(0x11, 0);		// VK_CONTROL

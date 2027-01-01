@@ -648,6 +648,17 @@ class CheckTest(unittest.TestCase):
             with open(p, 'w', newline='\n') as f:       # a read of another member, the old one still there: added
                 f.write(old.replace('Go(); p->Unknown34;', 'Go(); p->Unknown34; p->Other;'))
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            # a placeholder whose new name makes an old call read as a dead read (Unknown_69CBE0, 2027-01-01)
+            old = '// 0x401000\nvoid A::f()\n{\n\tUnknownB0->Unknown_69CBE0();\n\tGo();\n}\n'
+            named = old.replace('UnknownB0', 'View').replace('Unknown_69CBE0', 'Is_Active')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'u')
+            for text, want in ((named, 0), (named.replace('Go();', 'Go(); View->Is_Active();'), 1),
+                               (old.replace('Go();', 'View->Is_Active();'), 1)):
+                with open(p, 'w', newline='\n') as f:
+                    f.write(text)
+                self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), want, text)
             self.assertEqual(B.member_diff('p->Unknown34;', 'p->FontStyle;'), {'Unknown34': 'FontStyle'})
             self.assertIsNone(B.member_diff('Old::f();', 'New::f();'))     # not a member: no rename
             # a function with no address renamed in place keeps its device (C29: LookupClass::Is_Set -> DeltaLookup::Is_Valid)

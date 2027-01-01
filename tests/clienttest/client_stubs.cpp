@@ -90,7 +90,7 @@ void ClientLegoRootClass::Unknown_732690() {}
 
 // Do_Frame's callees that take an input event by value (gen_stubs skips a class by value)
 #include "..\..\..\app\kernel\kernel.h"
-// (SpaceClientClass::Unknown_744240, which does nothing, is sclient.cpp's)
+// (SpaceClientClass::Handle_Unused_Event, which does nothing, is sclient.cpp's)
 // (ScriptedMovieViewClass::Unknown_802960 is rebuilt in scriptedmovie.cpp, UI1; the trace never reaches it)
 
 // ------------------------------------------------------------------------- eff_o.cpp's effect, the third list's records

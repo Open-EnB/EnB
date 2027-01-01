@@ -55,7 +55,8 @@ Names reach the compiler, so a few renames change the client we build. The `vc6-
 | a parameter, a local, a data member | a name of the same length: nothing. Another length: the order in which the compiler emits a few functions (below) | choose the name by its meaning |
 | a function | its place in the linker's thunk table, which we track by name | test it with `tryname.py` (step 5) |
 | a global, a file's `static`, a class's static member | VC6 sorts uninitialised variables by a hash of the name | do not rename it in the same commit as the rest; say in the pull request that the image needs a look |
-| a function that has a `static` local | that local's hashed name contains the function's | the same |
+| a function that has a `static` local | that local's hashed name contains the function's | a commit of its own, and the check below |
+| a short empty virtual function | the tools find such a function by its name only, so its pair is lost | say so in the pull request: a maintainer adds its row to `tools/re/symbols_named.json` |
 | a virtual function | every override must change with it | `python tools/re/slotrename.py --class C --slot Old=New --write` |
 
 **Lengths.** The spelling of a member or parameter does not reach the client, but its length can. We renamed all 13,938 uses of `UnknownNN` members and
@@ -64,6 +65,12 @@ exact image went from 136 to 2,016 bytes left. A claim changes far less than tha
 
 So name by meaning and do not count letters. If `vc6-verify` shows that the exact image moved, say so in the pull request and leave it: a maintainer
 handles it. It is no reason to keep a placeholder or to pick a worse word.
+
+**Functions with a `static` local.** Before you rename a function, look for `static` inside its body. VC6 places those variables by a 10-bit hash of their
+full name, and the client shows the order they must have. Two such functions of `sclient.cpp` cost 70 bytes of the exact image until their names were
+chosen again (2027-01-01). `python tools/re/bsskey.py diagnose sclient` prints the client's order, each variable's key and the window it must fall in; it needs
+a retail `client.exe` and a built object. A name that fits is a description that passed a weak test, not the client's name: tag it
+`NAME 2 builder [On_Key_Event 2 order-fit]`. Without the tool, leave the placeholder and say why in its tag.
 
 And these rules:
 

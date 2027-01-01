@@ -99,21 +99,21 @@ bool OptionQuitInterface::Process_Input(int key)
 			return(true);
 		case 3:
 			OptionManagerClass::Instance->Save_Options();
-			space_client->Unknown_74BB50(1);
+			space_client->Request_Logoff(1);
 			Deactivate();
 			Close();
 
 			return(true);
 		case 4:
 			OptionManagerClass::Instance->Save_Options();
-			space_client->Unknown_74BB50(3);
+			space_client->Request_Logoff(3);
 			Deactivate();
 			Close();
 
 			return(true);
 		case 5:
 			OptionManagerClass::Instance->Save_Options();
-			space_client->Unknown_74BB50(2);
+			space_client->Request_Logoff(2);
 			Deactivate();
 			Close();
 

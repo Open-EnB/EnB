@@ -166,7 +166,7 @@ UIStarbaseSymbolChatOptionStruct::~UIStarbaseSymbolChatOptionStruct()
 // 0x644F80
 StarbaseActionInterface::StarbaseActionInterface(SpaceClientClass *sclient) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass((ClientClass *)sclient),
-	Unknown84(0),
+	ChosenOption(0),
 	Window(NULL),
 	Section(NULL),
 	Gadget(NULL),
@@ -309,7 +309,7 @@ void StarbaseActionInterface::Deactivate()
 bool StarbaseActionInterface::Process_Input(int key)
 {
 	if (key) {
-		Unknown84 = key;
+		ChosenOption = key;
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		return(true);
 	}
@@ -332,10 +332,10 @@ void StarbaseActionInterface::Rebuild_Options()
 }
 
 // 0x645DC0
-int StarbaseActionInterface::Unknown_645DC0()  // NAME 1 neutral
+int StarbaseActionInterface::Take_Chosen_Option()
 {
-	int option = Unknown84;
-	Unknown84 = 0;
+	int option = ChosenOption;	// NAME 2 builder
+	ChosenOption = 0;
 	return(option);
 }
 

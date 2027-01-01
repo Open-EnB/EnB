@@ -254,19 +254,19 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 		AttributesTab->Activate();
 		font = TheFontManager->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Update_Menu_Fonts();
-		client->Unknown_744560(4);
+		client->Send_UI_Trigger(4);
 		break;
 	case 2:
 		MissionTab->Activate();
 		font = TheFontManager->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Update_Menu_Fonts();
-		client->Unknown_744560(5);
+		client->Send_UI_Trigger(5);
 		break;
 	case 3:
 		FactionTab->Activate();
 		font = TheFontManager->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Update_Menu_Fonts();
-		client->Unknown_744560(6);
+		client->Send_UI_Trigger(6);
 		break;
 	}
 	if (font) {

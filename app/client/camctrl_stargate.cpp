@@ -69,7 +69,7 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 		case 0: {
 			Unknown0C->Update_Camera(pos, rot);
 			bool close = false;
-			unsigned int id = Client->Unknown13BC;
+			unsigned int id = Client->StargateID;	// NAME 2 builder
 			ClientObjectClass *gate = Client->Find_Object(id);
 			if (gate && gate->Is_Stargate()) {
 				float dist = Vector3::Distance(gate->Unknown_24(), Client->Get_Avatar()->Unknown_24());
@@ -108,7 +108,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 	}
 
 	float distance = CameraManagerClass::Unknown_79B6B0();
-	unsigned int id = Client->Unknown13BC; ClientObjectClass *gate = Client->Find_Object(id);	// NAME 2 builder [id, gate]: the gate's object id (a local as 0x795A30's) and the gate
+	unsigned int id = Client->StargateID; ClientObjectClass *gate = Client->Find_Object(id);	// NAME 2 builder [id, gate]: the gate's object id (a local as 0x795A30's) and the gate
 	if (gate && gate->Is_Stargate()) {
 		Vector3 pos; Vector3 offset;
 		if (phase) {

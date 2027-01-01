@@ -807,7 +807,7 @@ bool UIScutBarClass::On_Key(int key)
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (shortcut && !ProxyButtons[index]->Pressed) {
 			if (sclient->Is_Incapacitated()) {
-				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
+				sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
 			KernelEventClass event;
@@ -815,7 +815,7 @@ bool UIScutBarClass::On_Key(int key)
 			ProxyButtons[index]->Set_Sticky(false);
 			Matrix3D pos = shortcut->Get_Transform();
 			shortcut->Action(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Flags & GadgetClass::LEFTPRESS) | GadgetClass::WHEEL));
-			sclient->Unknown_743380(&event);
+			sclient->Dispatch_Event(&event);
 			ProxyButtons[index]->Pressed = true;
 			ProxyButtons[index]->Restore_Sticky();
 			mouse->NestingCount--;
@@ -833,7 +833,7 @@ bool UIScutBarClass::On_Key(int key)
 				Matrix3D pos = shortcut->Get_Transform();
 				shortcut->Action(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Flags & GadgetClass::LEFTRELEASE) | GadgetClass::WHEEL));
 			}
-			sclient->Unknown_743380(&event);
+			sclient->Dispatch_Event(&event);
 			ProxyButtons[index]->Pressed = false;
 			ProxyButtons[index]->Restore_Sticky();
 			mouse->NestingCount--;

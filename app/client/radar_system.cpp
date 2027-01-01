@@ -258,7 +258,7 @@ void RadarSystem::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *star
 				} else text += "No Name";
 			} else text += "No Render Object";
 
-			Client->Unknown_74D990(CHAT_TYPE_DEBUG, (char *)text.c_str(), 0);
+			Client->Show_Message(CHAT_TYPE_DEBUG, (char *)text.c_str(), 0);
 		}
 	}
 }
