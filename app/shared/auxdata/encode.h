@@ -89,17 +89,17 @@ public:
 	class RecordClass  // NAME 2 builder: after the asserts' Records (encode.cpp)
 	{
 	public:
-		virtual ~RecordClass() {}
-		virtual int Unknown_04() = 0;										// the bytes the tree form needs
-		virtual bool Unknown_08(LinearBuffer *buf) = 0;		// writes the tree form
+		virtual ~RecordClass() {}	// NAME 2 builder: the class's name
+		virtual int Unknown_04() = 0;										// the bytes the tree form needs  // NAME 1 neutral: a slot of the records, its name not testable
+		virtual bool Unknown_08(LinearBuffer *buf) = 0;		// writes the tree form  // NAME 1 neutral [buf 2]: a slot of the records, its name not testable
 	};
 
 	// A leaf's record (vtable 0xAEB2C4, 0xC bytes, pooled: 0xBE3AD0, blocks of 128)
-	class DeltaValueRecordClass : public RecordClass, public AutoPoolClass<DeltaValueRecordClass, 128>  // NAME 2 builder; order-fit, provisional (D319); was DeltaItemRecordClass: the record of one field's value; encode.cpp's note
+	class DeltaValueRecordClass : public RecordClass, public AutoPoolClass<DeltaValueRecordClass, 128>  // NAME 2 builder: order-fit, provisional; was DeltaItemRecordClass (the record of one field's value; encode.cpp's note)
 	{
 	public:
 		DeltaValueRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
-		virtual int Unknown_04() { return 0; }										// 0x4AA0F0
+		virtual int Unknown_04() { return 0; }										// 0x4AA0F0  // NAME 1 neutral: the base's slot
 		virtual bool Unknown_08(LinearBuffer *buf) { if (Updated) { return Delta->Unknown_0C(*buf); } return true; }	// 0x4AA110  // NAME 1 neutral [buf 2]: writes the tree form
 
 		DeltaItem *Delta;					// +0x04  // NAME 2: describes what it does
@@ -123,9 +123,9 @@ public:
 		virtual int Unknown_04();															// 0x4AA290
 		virtual bool Unknown_08(LinearBuffer *buf);						// 0x4AA320 (line 660)
 
-		BitSet *Get_Bits(int list)  // NAME 3 agree qwen+sonnet: describes what it does
+		BitSet *Get_Bits(int list)  // NAME 3 agree qwen+sonnet [list 2]: describes what it does
 		{
-			BitSet *bits = 0;			// 0x4A9C30: zeroed before the switch (xor ebp, ebp), apart from the record's register
+			BitSet *bits = 0;			// 0x4A9C30: zeroed before the switch (xor ebp, ebp), apart from the record's register  // NAME 2 builder
 			switch (list) {
 				case 0: bits = &Updated; break;
 				case 1: bits = &Defaulted; break;
@@ -141,13 +141,13 @@ public:
 		bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
 	};
 
-	RecordTableClass(int count, DeltaListClass *first, DeltaListClass *second, DeltaListClass *third);	// 0x4A9A70	// NAME 3 agree qwen+sonnet
-	~RecordTableClass();															// 0x4A9B30
+	RecordTableClass(int count, DeltaListClass *updated, DeltaListClass *defaulted, DeltaListClass *cleared);	// 0x4A9A70	// NAME 3 agree qwen+sonnet [count 2, updated 2, defaulted 2, cleared 2]: the lists as AuxDataClass::Encode passes them
+	~RecordTableClass();															// 0x4A9B30  // NAME 2 builder: the class's name
 	int Get_Total_Size();															// 0x4A9BA0 (the records' Unknown_04)	// NAME 3 agree qwen+sonnet; was Unknown_Sum
-	LinearBuffer *Write_All(LinearBuffer *buf);			// 0x4A9BE0 (0 when a record's Unknown_08 fails)	// NAME 3 agree qwen+sonnet; was Unknown_All
-	void Add(DeltaListClass *list, int id);								// 0x4A9C30 (lines 568-597)  // NAME 2: describes what it does
+	LinearBuffer *Write_All(LinearBuffer *buf);			// 0x4A9BE0 (0 when a record's Unknown_08 fails)	// NAME 3 agree qwen+sonnet [buf 2]; was Unknown_All
+	void Add(DeltaListClass *list, int kind);								// 0x4A9C30 (lines 568-597)  // NAME 2 [list 2, kind 2]: describes what it does
 
-	RecordClass **Records;		// +0x00 (the asserts' name)
+	RecordClass **Records;		// +0x00  // NAME 5 assert: Records[id] == 0
 	int Count;						// +0x04  // NAME 2: describes what it does
 };
 

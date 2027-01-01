@@ -462,7 +462,7 @@ bool TreeCodecClass::Read_Header(bool *whole, bool *updated, bool *defaulted, bo
 	return true;
 }
 
-DEFINE_AUTO_POOL(RecordTableClass::DeltaValueRecordClass, 128)  // NAME 2 builder: the pool of the class
+DEFINE_AUTO_POOL(RecordTableClass::DeltaValueRecordClass, 128)  // NAME 2 builder [DeltaValueRecordClass 2]: the pool of the class
 DEFINE_AUTO_POOL(RecordTableClass::DeltaContainerRecordClass, 128)
 
 TreeCodecClass *TreeCodec = NULL;										// 0xBE3B00  // NAME 2: describes what it does
@@ -504,7 +504,7 @@ TreeCodecHolderClass::~TreeCodecHolderClass()
 
 
 
-RecordTableClass::RecordTableClass(int count, DeltaListClass *first, DeltaListClass *second, DeltaListClass *third) :
+RecordTableClass::RecordTableClass(int count, DeltaListClass *updated, DeltaListClass *defaulted, DeltaListClass *cleared) :
 	Records(0),
 	Count(0)
 {
@@ -512,9 +512,9 @@ RecordTableClass::RecordTableClass(int count, DeltaListClass *first, DeltaListCl
 	G_ASSERT(Records);
 	Count = count;
 	memset(Records, 0, count * sizeof(RecordClass *));
-	Add(first, 0);
-	Add(second, 1);
-	Add(third, 2);
+	Add(updated, 0);
+	Add(defaulted, 1);
+	Add(cleared, 2);
 }
 
 RecordTableClass::~RecordTableClass()

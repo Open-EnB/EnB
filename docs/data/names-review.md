@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5332 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5333 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5858 | 25 |
-| 2 | one namer's description of what it is or does | 16412 | 2879 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15787 | 3996 |
+| 2 | one namer's description of what it is or does | 16424 | 2879 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15789 | 3996 |
 
 ## For review (score 3 and below)
 
@@ -14356,12 +14356,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_0C` | `app/shared/auxdata/encode.cpp:239` | untagged neutral name |
 | 1 | `RecordTableClass::Add` | `app/shared/auxdata/encode.cpp:563` | which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id |
 | 1 | `Unknown78` | `app/shared/auxdata/encode.cpp:588` | untagged neutral name |
-| 1 | `DeltaContainerRecordClass::Unknown_04` | `app/shared/auxdata/encode.cpp:617` | neutral |
-| 1 | `DeltaContainerRecordClass::Unknown_08` | `app/shared/auxdata/encode.cpp:646` | neutral |
-| 1 | `Unknown_BE3B04` | `app/shared/auxdata/encode.cpp:777` | neutral: unreferenced, nothing shows its use; client 0xBE3B04 in encode.obj's .bss slot 0xBE3AB0-0xBE3B1C (S 88-90). PLACEMENT: provisional (D137): encode or an object without .bss of ours before unknown_changes could own it |
-| 1 | `Unknown_04` | `app/shared/auxdata/encode.h:89` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/auxdata/encode.h:99` | neutral: writes the tree form |
-| 1 | `Unknown_0C` | `app/shared/auxdata/encode.h:99` | untagged neutral name |
+| 1 | `RecordTableClass::DeltaContainerRecordClass::Unknown_04` | `app/shared/auxdata/encode.cpp:617` | neutral |
+| 1 | `RecordTableClass::DeltaContainerRecordClass::Unknown_08` | `app/shared/auxdata/encode.cpp:646` | neutral |
+| 1 | `Unknown_BE3B04` | `app/shared/auxdata/encode.cpp:781` | neutral: unreferenced, nothing shows its use; client 0xBE3B04 in encode.obj's .bss slot 0xBE3AB0-0xBE3B1C (S 88-90). PLACEMENT: provisional (D137): encode or an object without .bss of ours before unknown_changes could own it |
+| 1 | `Unknown_04` | `app/shared/auxdata/encode.h:93` | neutral: a slot of the records, its name not testable |
+| 1 | `Unknown_08` | `app/shared/auxdata/encode.h:94` | neutral: a slot of the records, its name not testable |
+| 1 | `Unknown_04` | `app/shared/auxdata/encode.h:102` | neutral: the base's slot |
+| 1 | `Unknown_08` | `app/shared/auxdata/encode.h:103` | neutral: writes the tree form |
+| 1 | `Unknown_0C` | `app/shared/auxdata/encode.h:103` | untagged neutral name |
 | 1 | `Unknown09C` | `app/shared/auxdata/formula_entry.h:14` | neutral |
 | 1 | `Unknown120` | `app/shared/auxdata/formula_entry.h:15` | neutral |
 | 1 | `Unknown124` | `app/shared/auxdata/formula_entry.h:16` | neutral |
@@ -28835,6 +28837,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/shared/auxdata/encode.cpp:384` | builder |
 | 2 | `pos` | `app/shared/auxdata/encode.cpp:449` | builder |
 | 2 | `DEFINE_AUTO_POOL` | `app/shared/auxdata/encode.cpp:465` | builder: the pool of the class |
+| 2 | `DeltaValueRecordClass` | `app/shared/auxdata/encode.cpp:465` | builder: parameter of DEFINE_AUTO_POOL |
 | 2 | `TreeCodec` | `app/shared/auxdata/encode.cpp:468` | describes what it does |
 | 2 | `TreeCodecHolderClass::TheInstance` | `app/shared/auxdata/encode.cpp:469` | builder; was Holder: order-fit (D319) |
 | 2 | `for` | `app/shared/auxdata/encode.cpp:565` | builder |
@@ -28844,7 +28847,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bit` | `app/shared/auxdata/encode.cpp:588` | builder |
 | 2 | `parent_index` | `app/shared/auxdata/encode.cpp:590` | builder: parent record index |
 | 2 | `record` | `app/shared/auxdata/encode.cpp:591` | builder |
-| 2 | `buf` | `app/shared/auxdata/encode.cpp:646` | builder: parameter of DeltaContainerRecordClass::Unknown_08 |
+| 2 | `buf` | `app/shared/auxdata/encode.cpp:646` | builder: parameter of RecordTableClass::DeltaContainerRecordClass::Unknown_08 |
 | 2 | `node` | `app/shared/auxdata/encode.cpp:721` | builder |
 | 2 | `next` | `app/shared/auxdata/encode.cpp:723` | builder |
 | 2 | `delta` | `app/shared/auxdata/encode.cpp:731` | builder |
@@ -28863,28 +28866,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Defaulted` | `app/shared/auxdata/encode.h:76` | describes what it does |
 | 2 | `Cleared` | `app/shared/auxdata/encode.h:77` | describes what it does |
 | 2 | `Changes` | `app/shared/auxdata/encode.h:79` | describes what it does |
-| 2 | `RecordClass` | `app/shared/auxdata/encode.h:85` | builder: after the asserts' Records (encode.cpp) |
-| 2 | `DeltaItemRecordClass` | `app/shared/auxdata/encode.h:94` | builder; was LeafRecordClass: order-fit (D319); a DeltaItem's record; encode.cpp's note |
-| 2 | `DeltaItemRecordClass` | `app/shared/auxdata/encode.h:97` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:97` | builder: parameter of DeltaItemRecordClass |
-| 2 | `updated` | `app/shared/auxdata/encode.h:97` | builder: parameter of DeltaItemRecordClass |
-| 2 | `buf` | `app/shared/auxdata/encode.h:99` | builder: parameter of Unknown_08 |
-| 2 | `Delta` | `app/shared/auxdata/encode.h:101` | describes what it does |
-| 2 | `Updated` | `app/shared/auxdata/encode.h:102` | describes what it does |
-| 2 | `DeltaContainerRecordClass` | `app/shared/auxdata/encode.h:107` | builder; was CompoundRecordClass: order-fit (D319); a DeltaContainer's record; encode.cpp's note |
-| 2 | `DeltaContainerRecordClass` | `app/shared/auxdata/encode.h:110` | builder |
-| 2 | `compound` | `app/shared/auxdata/encode.h:110` | builder: parameter of DeltaContainerRecordClass |
-| 2 | `whole` | `app/shared/auxdata/encode.h:110` | builder: parameter of DeltaContainerRecordClass |
-| 2 | `Updated` | `app/shared/auxdata/encode.h:134` | describes what it does |
-| 2 | `Defaulted` | `app/shared/auxdata/encode.h:135` | describes what it does |
-| 2 | `Cleared` | `app/shared/auxdata/encode.h:136` | describes what it does |
-| 2 | `ItemListNodeClass` | `app/shared/auxdata/encode.h:140` | builder; was DeltaListNodeClass: order-fit (D319); a DeltaListClass node: one DeltaItem; encode.cpp's note |
-| 2 | `ItemListNodeClass` | `app/shared/auxdata/encode.h:143` | builder |
-| 2 | `delta` | `app/shared/auxdata/encode.h:143` | builder: parameter of ItemListNodeClass |
-| 2 | `Delta` | `app/shared/auxdata/encode.h:149` | describes what it does |
-| 2 | `Next` | `app/shared/auxdata/encode.h:150` | describes what it does |
-| 2 | `Add` | `app/shared/auxdata/encode.h:161` | describes what it does |
-| 2 | `Count` | `app/shared/auxdata/encode.h:164` | describes what it does |
+| 2 | `RecordClass` | `app/shared/auxdata/encode.h:89` | builder: after the asserts' Records (encode.cpp) |
+| 2 | `RecordClass` | `app/shared/auxdata/encode.h:92` | builder: the class's name |
+| 2 | `buf` | `app/shared/auxdata/encode.h:94` | builder: parameter of Unknown_08 |
+| 2 | `DeltaValueRecordClass` | `app/shared/auxdata/encode.h:98` | builder: order-fit, provisional; was DeltaItemRecordClass (the record of one field's value; encode.cpp's note) |
+| 2 | `DeltaValueRecordClass` | `app/shared/auxdata/encode.h:101` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:101` | builder: parameter of DeltaValueRecordClass |
+| 2 | `updated` | `app/shared/auxdata/encode.h:101` | builder: parameter of DeltaValueRecordClass |
+| 2 | `buf` | `app/shared/auxdata/encode.h:103` | builder: parameter of Unknown_08 |
+| 2 | `Delta` | `app/shared/auxdata/encode.h:105` | describes what it does |
+| 2 | `Updated` | `app/shared/auxdata/encode.h:106` | describes what it does |
+| 2 | `DeltaContainerRecordClass` | `app/shared/auxdata/encode.h:111` | builder; was CompoundRecordClass: order-fit (D319); a DeltaContainer's record; encode.cpp's note |
+| 2 | `DeltaContainerRecordClass` | `app/shared/auxdata/encode.h:114` | builder |
+| 2 | `compound` | `app/shared/auxdata/encode.h:114` | builder: parameter of DeltaContainerRecordClass |
+| 2 | `whole` | `app/shared/auxdata/encode.h:114` | builder: parameter of DeltaContainerRecordClass |
+| 2 | `list` | `app/shared/auxdata/encode.h:126` | builder: parameter of Get_Bits |
+| 2 | `bits` | `app/shared/auxdata/encode.h:128` | builder |
+| 2 | `Updated` | `app/shared/auxdata/encode.h:138` | describes what it does |
+| 2 | `Defaulted` | `app/shared/auxdata/encode.h:139` | describes what it does |
+| 2 | `Cleared` | `app/shared/auxdata/encode.h:140` | describes what it does |
+| 2 | `count` | `app/shared/auxdata/encode.h:144` | builder: parameter of RecordTableClass |
+| 2 | `updated` | `app/shared/auxdata/encode.h:144` | builder: parameter of RecordTableClass |
+| 2 | `defaulted` | `app/shared/auxdata/encode.h:144` | builder: parameter of RecordTableClass |
+| 2 | `cleared` | `app/shared/auxdata/encode.h:144` | builder: parameter of RecordTableClass |
+| 2 | `RecordTableClass` | `app/shared/auxdata/encode.h:145` | builder: the class's name |
+| 2 | `buf` | `app/shared/auxdata/encode.h:147` | builder: parameter of Write_All |
+| 2 | `Add` | `app/shared/auxdata/encode.h:148` | describes what it does |
+| 2 | `list` | `app/shared/auxdata/encode.h:148` | builder: parameter of Add |
+| 2 | `kind` | `app/shared/auxdata/encode.h:148` | builder: parameter of Add |
+| 2 | `Count` | `app/shared/auxdata/encode.h:151` | describes what it does |
+| 2 | `ItemListNodeClass` | `app/shared/auxdata/encode.h:154` | builder; was DeltaListNodeClass: order-fit (D319); a DeltaListClass node: one DeltaItem; encode.cpp's note |
+| 2 | `ItemListNodeClass` | `app/shared/auxdata/encode.h:157` | builder |
+| 2 | `delta` | `app/shared/auxdata/encode.h:157` | builder: parameter of ItemListNodeClass |
+| 2 | `Delta` | `app/shared/auxdata/encode.h:163` | describes what it does |
+| 2 | `Next` | `app/shared/auxdata/encode.h:164` | describes what it does |
 | 2 | `DeltaCodecClass` | `app/shared/auxdata/encode.h:173` | describes what it does |
 | 2 | `Decode` | `app/shared/auxdata/encode.h:176` | describes what it does |
 | 2 | `RecordCodecClass` | `app/shared/auxdata/encode.h:181` | describes what it does |
@@ -29431,8 +29446,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/shared/expr/expr_lexer_matchers.h:35` | builder: parameter of Match |
 | 2 | `text` | `app/shared/expr/expr_lexer_matchers.h:46` | builder: parameter of Match |
 | 2 | `PtrType` | `app/shared/expr/expr_math_builder.h:31` | builder |
-| 2 | `PtrType` | `app/shared/expr/expr_math_builder.h:43` | builder |
-| 2 | `PtrType` | `app/shared/expr/expr_math_builder.h:121` | builder |
+| 2 | `PtrType` | `app/shared/expr/expr_math_builder.h:43` | builder: the node class's own pointer type; completes the node with the visitor (emission order) |
+| 2 | `PtrType` | `app/shared/expr/expr_math_builder.h:121` | builder: what the visitor gives; completes the visitor with the builder (emission order) |
 | 2 | `child` | `app/shared/expr/expr_math_builder.h:161` | builder: child eval |
 | 2 | `left` | `app/shared/expr/expr_math_builder.h:179` | builder: left eval |
 | 2 | `right` | `app/shared/expr/expr_math_builder.h:180` | builder: right eval |
@@ -29443,25 +29458,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `collector` | `app/shared/expr/expr_math_builder.h:235` | builder: the tree's variable names |
 | 2 | `count` | `app/shared/expr/expr_math_builder.h:237` | builder: collected count |
 | 2 | `for` | `app/shared/expr/expr_math_builder.h:238` | builder: loop index |
-| 2 | `ExprMathConstantClass` | `app/shared/expr/expr_math_eval_impl.h:49` | builder |
-| 2 | `ExprMathConstantClass` | `app/shared/expr/expr_math_eval_impl.h:49` | builder: parameter of ExprMathConstantClass |
-| 2 | `ExprMathVariableClass` | `app/shared/expr/expr_math_eval_impl.h:62` | builder |
-| 2 | `ExprMathVariableClass` | `app/shared/expr/expr_math_eval_impl.h:62` | builder: parameter of ExprMathVariableClass |
-| 2 | `ExprMathEvalBinaryClass` | `app/shared/expr/expr_math_eval_impl.h:84` | builder |
-| 2 | `ExprMathEvalBinaryClass` | `app/shared/expr/expr_math_eval_impl.h:84` | builder: parameter of ExprMathEvalBinaryClass |
-| 2 | `ExprMathEvalBinaryClass` | `app/shared/expr/expr_math_eval_impl.h:87` | builder |
-| 2 | `left` | `app/shared/expr/expr_math_eval_impl.h:87` | builder: parameter of ExprMathEvalBinaryClass |
-| 2 | `right` | `app/shared/expr/expr_math_eval_impl.h:87` | builder: parameter of ExprMathEvalBinaryClass |
-| 2 | `m_left` | `app/shared/expr/expr_math_eval_impl.h:91` | builder |
-| 2 | `m_left` | `app/shared/expr/expr_math_eval_impl.h:91` | builder: parameter of m_left |
-| 2 | `m_right` | `app/shared/expr/expr_math_eval_impl.h:92` | builder |
-| 2 | `m_right` | `app/shared/expr/expr_math_eval_impl.h:92` | builder: parameter of m_right |
-| 2 | `ExprMathEvalUnaryClass` | `app/shared/expr/expr_math_eval_impl.h:104` | builder |
-| 2 | `ExprMathEvalUnaryClass` | `app/shared/expr/expr_math_eval_impl.h:104` | builder: parameter of ExprMathEvalUnaryClass |
-| 2 | `ExprMathEvalUnaryClass` | `app/shared/expr/expr_math_eval_impl.h:107` | builder |
-| 2 | `child` | `app/shared/expr/expr_math_eval_impl.h:107` | builder: parameter of ExprMathEvalUnaryClass |
-| 2 | `m_child` | `app/shared/expr/expr_math_eval_impl.h:111` | builder |
-| 2 | `m_child` | `app/shared/expr/expr_math_eval_impl.h:111` | builder: parameter of m_child |
+| 2 | `PtrType` | `app/shared/expr/expr_math_eval_impl.h:42` | builder: a counted pointer to a node |
+| 2 | `ExprMathConstantClass` | `app/shared/expr/expr_math_eval_impl.h:50` | builder |
+| 2 | `ExprMathConstantClass` | `app/shared/expr/expr_math_eval_impl.h:50` | builder: parameter of ExprMathConstantClass |
+| 2 | `ExprMathVariableClass` | `app/shared/expr/expr_math_eval_impl.h:63` | builder |
+| 2 | `ExprMathVariableClass` | `app/shared/expr/expr_math_eval_impl.h:63` | builder: parameter of ExprMathVariableClass |
+| 2 | `ExprMathEvalBinaryClass` | `app/shared/expr/expr_math_eval_impl.h:85` | builder |
+| 2 | `ExprMathEvalBinaryClass` | `app/shared/expr/expr_math_eval_impl.h:85` | builder: parameter of ExprMathEvalBinaryClass |
+| 2 | `ExprMathEvalBinaryClass` | `app/shared/expr/expr_math_eval_impl.h:88` | builder |
+| 2 | `left` | `app/shared/expr/expr_math_eval_impl.h:88` | builder: parameter of ExprMathEvalBinaryClass |
+| 2 | `right` | `app/shared/expr/expr_math_eval_impl.h:88` | builder: parameter of ExprMathEvalBinaryClass |
+| 2 | `m_left` | `app/shared/expr/expr_math_eval_impl.h:92` | builder |
+| 2 | `m_left` | `app/shared/expr/expr_math_eval_impl.h:92` | builder: parameter of m_left |
+| 2 | `m_right` | `app/shared/expr/expr_math_eval_impl.h:93` | builder |
+| 2 | `m_right` | `app/shared/expr/expr_math_eval_impl.h:93` | builder: parameter of m_right |
+| 2 | `ExprMathEvalUnaryClass` | `app/shared/expr/expr_math_eval_impl.h:105` | builder |
+| 2 | `ExprMathEvalUnaryClass` | `app/shared/expr/expr_math_eval_impl.h:105` | builder: parameter of ExprMathEvalUnaryClass |
+| 2 | `ExprMathEvalUnaryClass` | `app/shared/expr/expr_math_eval_impl.h:108` | builder |
+| 2 | `child` | `app/shared/expr/expr_math_eval_impl.h:108` | builder: parameter of ExprMathEvalUnaryClass |
+| 2 | `m_child` | `app/shared/expr/expr_math_eval_impl.h:112` | builder |
+| 2 | `m_child` | `app/shared/expr/expr_math_eval_impl.h:112` | builder: parameter of m_child |
 | 2 | `ExprMathEvalAddClass` | `app/shared/expr/expr_math_eval_impl.h:147` | builder |
 | 2 | `left` | `app/shared/expr/expr_math_eval_impl.h:147` | builder: parameter of ExprMathEvalAddClass |
 | 2 | `right` | `app/shared/expr/expr_math_eval_impl.h:147` | builder: parameter of ExprMathEvalAddClass |
@@ -29503,7 +29519,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PtrType` | `app/shared/expr/expr_math_eval_impl.h:384` | builder |
 | 2 | `ExprMathBitwiseOpsClass` | `app/shared/expr/expr_math_eval_impl.h:421` | builder: flag 4 |
 | 2 | `PtrType` | `app/shared/expr/expr_math_eval_impl.h:424` | builder |
-| 2 | `Visit_Binary` | `app/shared/expr/expr_math_float.cpp:10` | builder: binary visitor |
 | 2 | `Expr_Math_Float` | `app/shared/expr/expr_math_float.cpp:12` | builder |
 | 2 | `Expr_Math_Float` | `app/shared/expr/expr_math_float.cpp:23` | builder |
 | 2 | `result` | `app/shared/expr/expr_math_float.cpp:31` | builder |
@@ -29519,7 +29534,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Expr_Math_Float` | `app/shared/expr/expr_math_float.h:38` | builder |
 | 2 | `flags` | `app/shared/expr/expr_math_float.h:38` | builder: parameter of Expr_Math_Float |
 | 2 | `names` | `app/shared/expr/expr_math_float.h:38` | builder: parameter of Expr_Math_Float |
-| 2 | `Visit_Binary` | `app/shared/expr/expr_math_int.cpp:9` | builder: binary visitor |
 | 2 | `Expr_Math_Int` | `app/shared/expr/expr_math_int.cpp:11` | builder |
 | 2 | `Expr_Math_Int` | `app/shared/expr/expr_math_int.cpp:20` | builder |
 | 2 | `result` | `app/shared/expr/expr_math_int.cpp:28` | builder |
@@ -37255,13 +37269,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Lists` | `app/shared/auxdata/encode.h:54` | agree qwen+sonnet: describes what it does |
 | 3 | `UpdateCollectorClass` | `app/shared/auxdata/encode.h:67` | agree qwen+sonnet; was DeltaCollectorClass: describes what it does |
 | 3 | `Policy` | `app/shared/auxdata/encode.h:78` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Bits` | `app/shared/auxdata/encode.h:122` | agree qwen+sonnet: describes what it does |
-| 3 | `Compound` | `app/shared/auxdata/encode.h:133` | agree qwen+sonnet: describes what it does |
-| 3 | `Whole` | `app/shared/auxdata/encode.h:137` | agree qwen+sonnet: describes what it does |
-| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:154` | agree qwen+sonnet: describes what it does |
-| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:157` | agree qwen+sonnet |
-| 3 | `Get_Total_Size` | `app/shared/auxdata/encode.h:159` | agree qwen+sonnet; was Unknown_Sum |
-| 3 | `Write_All` | `app/shared/auxdata/encode.h:160` | agree qwen+sonnet; was Unknown_All |
+| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:85` | agree qwen+sonnet: describes what it does |
+| 3 | `Get_Bits` | `app/shared/auxdata/encode.h:126` | agree qwen+sonnet: describes what it does |
+| 3 | `Compound` | `app/shared/auxdata/encode.h:137` | agree qwen+sonnet: describes what it does |
+| 3 | `Whole` | `app/shared/auxdata/encode.h:141` | agree qwen+sonnet: describes what it does |
+| 3 | `RecordTableClass` | `app/shared/auxdata/encode.h:144` | agree qwen+sonnet: the lists as AuxDataClass::Encode passes them |
+| 3 | `Get_Total_Size` | `app/shared/auxdata/encode.h:146` | agree qwen+sonnet; was Unknown_Sum |
+| 3 | `Write_All` | `app/shared/auxdata/encode.h:147` | agree qwen+sonnet; was Unknown_All |
 | 3 | `Buffer` | `app/shared/auxdata/encode.h:198` | agree qwen+sonnet: describes what it does |
 | 3 | `Failed` | `app/shared/auxdata/encode.h:200` | agree qwen+sonnet; was Error: describes what it does |
 | 3 | `TreeCodecHolderClass` | `app/shared/auxdata/encode.h:205` | agree qwen+sonnet: describes what it does |
@@ -37455,7 +37469,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Build` | `app/shared/expr/expr_math_builder.h:221` | out-of-class order |
 | 3 | `source` | `app/shared/expr/expr_math_builder.h:221` | out-of-class order |
 | 3 | `names` | `app/shared/expr/expr_math_builder.h:221` | out-of-class order |
-| 3 | `~ExprMathEval` | `app/shared/expr/expr_math_eval_impl.h:42` | explicit dtor order |
+| 3 | `~ExprMathEval` | `app/shared/expr/expr_math_eval_impl.h:43` | explicit dtor order |
 | 3 | `Is_Valid` | `app/shared/expr/expr_math_lexer.h:37` | agree qwen+sonnet: type != -1 and the text differs from EmptyString |
 | 3 | `EmptyString` | `app/shared/expr/expr_math_lexer.h:41` | agree qwen+sonnet; was Invalid_Text: the default token's text |
 | 3 | `ExprLexer` | `app/shared/expr/expr_math_lexer.h:48` | agree: parameter of ExprLexer |
@@ -38083,7 +38097,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 460 |
+| assert | 461 |
 | kind not stated (old form) | 211 |
 | rtti | 5 |
 | string | 336 |
