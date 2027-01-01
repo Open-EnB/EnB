@@ -43,6 +43,18 @@ class Stage1Objects(unittest.TestCase):
                 build.exact_objects = real
 
 
+class Recompiled(unittest.TestCase):
+    def test_older_stamp(self):
+        with tempfile.TemporaryDirectory() as out:
+            f = os.path.join(out, *build.EXACT_RECOMPILED[0].split('/'))
+            self.assertEqual(build.recompiled_objects(out, []), [])             # not built: nothing to link twice
+            obj(f, 7, b'body')
+            [(older, ours)] = build.recompiled_objects(out, [])
+            self.assertEqual(ours, f)
+            self.assertEqual(open(older, 'rb').read(), b'\x4c\x01\x02\x00' + (6).to_bytes(4, 'little') + b'body')
+            self.assertEqual(build.recompiled_objects(out, [('s1', f)]), [])    # a stand-in already replaces it
+
+
 class Stage1BySource(unittest.TestCase):
     def test_tree(self):
         with tempfile.TemporaryDirectory() as d:
