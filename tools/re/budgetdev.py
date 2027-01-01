@@ -81,7 +81,8 @@ measurement). `measure`, `forms`, `apply` and `nearmiss` re-scan each file they 
 file's current text, never stale offsets.
 
 Measured verdicts (per device row): `holds` (the file without the device loses exact pairs: listed), `free` (nothing
-lost: the device is not needed at this state of the file), `gains` (the file without it gains pairs), `error` (the
+lost: the device is not needed at this state of the file; with client evidence, such as an unwind-map state, the row
+says it is kept and `apply` leaves it), `gains` (the file without it gains pairs), `error` (the
 form did not compile). `evidence` is the client evidence for keeping the device's form (none found -> `source
 unproven`). Only `apply` edits the tree. Standard library plus trybatch / matchaudit (measure needs the VMs).
 """
@@ -1584,11 +1585,12 @@ def cmd_apply(a):
         # only devices of exact functions whose same-file callers it holds are exact too: a free device in a near
         # miss may still be that function's lever (the file check sees exact pairs, not a residue)
         exact = ledger().get(rel) or set()
-        keep = [r for r in rows if r['exact'] and all(int(h, 16) in exact for h in r.get('held', []))]
+        keep = [r for r in rows if r['exact'] and not evidence_of(r)
+                and all(int(h, 16) in exact for h in r.get('held', []))]
         for r in rows:
             if r not in keep:
-                print(f'apply {rel}: kept {r["kind"]} at line {r["lines"][0]} ({r["function"]}: not exact, or a '
-                      f'caller it holds is not)')
+                print(f'apply {rel}: kept {r["kind"]} at line {r["lines"][0]} ({r["function"]}: client-evidenced, '
+                      f'not exact, or a caller it holds is not)')
         held_back = {tuple(s) for r in rows if r not in keep for s in r['spans']}   # one pragma pair, several rows
         rows = [r for r in keep if not held_back & {tuple(s) for s in r['spans']}]
         if not rows:
@@ -1890,13 +1892,15 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/avatar.cpp', 'AvatarClass::Clear_Animation_Queue'): ('out of line',
         "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
-        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
+        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode'); Client read directly in Init loses 0x69B5E0 (2027-01-01)"),
     ('app/client/sclient.cpp', 'SpaceClientClass::Unknown_74DFF0'): ('accessor',
-        "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()')"),
+        "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()'); the lines.clear() beside them is the client's own erase call at "
+        "0x74E037, without it 0x74DFF0 is lost (2027-01-01)"),
     ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63CF30'): ('library layer',
-        "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0)"),
+        "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0); push_back(entry) loses 0x63CF30 and 0x644B50 (2027-01-01)"),
     ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
-        "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"),
+        "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0; written out at both sites (size_type or iterator replace) loses 0x8331E0 0x8335D0 "
+        "0x8348B0 (2027-01-01)"),
     # DV2's rows (run 2026-12-09), each read with client.py
     ('app/common/udpconn.cpp', 'CordMgrTask::Get_Mgr'): ('client bytes',
         "the client's own call to Get_Instance (j_ 0x408A71) at 0x82DF40, its result unused, then Mgr read from "
@@ -1934,14 +1938,14 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
         "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
     ('app/client/ui_friends.cpp', 'FriendsInterface::Unknown_590E50', 'dead-store'): ('client bytes',
-        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"),
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it; without the local 0x590E50 is lost (2027-01-01)"),
     ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
-        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it"),
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it; without the local 0x5DA0D0 is lost (2027-01-01)"),
     ('app/wwudp/cordcon.cpp', 'CordCon::examinePacket', 'dead-store'): ('client bytes',
         "the client's own payload total: frame slot [esp+0x20] zeroed at 0x851736, the clipped len (esi) added at "
         "0x8518DF-0x8518E7, no other reference; removing it loses 0x8514D0 (PR #728, 2026-12-16)"),
     ('app/client/gd_buffgadg.cpp', 'BuffGadgetClass::Update_Info', 'dead-store'): ('client bytes',
-        "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"),
+        "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away; without the counter 0x6661F0 is lost (2027-01-01)"),
     ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',
         "TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 "
         "(cmp edi, esi; je; rep movsd at 0x8C1744)"),
@@ -2001,7 +2005,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape at 2 sites',
         "the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette "
         "0x848A10 (both exact; their address comments are missing, so the register sees no holder)"),
-    ('app/client/frameint.cpp', 'FrameInterfaceClass::Build_Memory_Statistics'): ('client bytes',
+    ('app/client/frameint.cpp', 'FrameTimerInt::Build_Memory_Statistics'): ('client bytes',
         "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
         "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
     # Both helpers are EA's (docs/progress.md, 2026-12-22 afternoon, #819). The individual controls are in #863.
@@ -2033,7 +2037,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "String_To_Value copies"),
     ('app/client/cpacket.cpp', 'StarbaseAvatarUpdatePacketClass::Process_Packet', 'dead-store'): ('source (D303)',
         "room is read: `(room = starbase->Room) != Room`, a named result, not a dead store (the scan misses an assignment "
-        "used as a value)"),
+        "used as a value); without the local 0x73A9F0 is lost (2027-01-01)"),
     ('app/shared/signal_base.h', '', 'class-view'): ('not a view',
         "SignalBaseClass::CallbackClass, a nested class (the RTTI scope of MemberCallback, vtable 0xAEDB58), not "
         "callback_manager.h's global CallbackClass (vtable 0xAEAA08): the name test ignores the scope"),
@@ -2045,9 +2049,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/timer_manager.h', '', 'class-view'): ('not a view',
         "the global MemberCallbackClass<T, F, A> template (table 0xAEA9F8), not AttribDirCollective's nested "
         "MemberCallbackClass (vtable 0xAEC344)"),
-    ('app/shared/auxdata/name.cpp', 'Wildcard'): ('identical code',
-        "not a budget layer: Match 0x4AD7D0 compiles identical with the static written in Match itself "
-        "(trybatch, DEV 2026-12-09); the member's function-local static gives 0x4AD870 (ret) its name"),
+    ('app/shared/auxdata/name.cpp', 'Wildcard'): ('client data',
+        "one local static, guard 0xBE3B28 and value 0xBE3B24 with one atexit 0x4AD870, shared by 0x4AD500, 0x4AD610, "
+        "0x4AD6F0 and 0x4AD7D0: one inline function's static (Match 0x4AD7D0 alone compiles the same with it in place)"),
     ('app/client/ui_option_font.cpp', 'OptionFontInterface::One_Time', 'dead-read'): ('client bytes',
         "the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's "
         "RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"),
@@ -2089,12 +2093,55 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "Set_Shader + Set_Material inlined for the trees and the shadows in 0x474B30 (exact)"),
     ('app/client/co.cpp', 'ClientObjectClass::Unknown_6FD310', 'dead-read'): ('not a device',
         "the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"),
+    ('app/client/ui_registration.cpp', 'RegistrationInterface::Unknown_5F89F0'): ('client bytes',
+        "the test before pop_back() is a statement that emits code in 0x5F89F0 (exact); EA's 2002 client has the same "
+        "body at 0x5D0CE0 but for member offsets (match2002.py diff)"),
+    ('app/client/tasks/settings_store.h', ''): ('not a device',
+        "the comment on Settings_Accessor only says that this scan reads Get_* calls as dead reads"),
+    # e02, run 2027-01-01: read in retail and in EA's 2002 client side by side (match2002.py)
+    ('app/client/ui_registration.cpp', 'Selected_Number'): ('shape at 5 sites',
+        "the bounds test, c_str() and atoi, else 0, at 0x5F958F in 0x5F9460 and 0x5FD15A / 0x5FD201 / 0x5FDB5B / "
+        "0x5FE721 in 0x5FBD30 (both exact); 2002's 0x5D1710 has 0x5F9460's block unchanged"),
+    ('app/client/cpacket.cpp', 'Group_Status'): ('client bytes',
+        "both builds call string's range constructor out of line for the member's name (0x73B26B in 0x73B150, exact; "
+        "0x6E4041 in 2002's 0x6E3F40, the block otherwise the same code); written in place VC6 inlines it, so the block is "
+        "one inline level deeper (the level is inferred, the helper's name is ours)"),
+    ('app/client/html/htmlview.cpp', 'Compare_Token'): ('shape at 55 sites',
+        "Wstring::get called, strcmp inlined, at each tag and attribute test of 0x7710D0 (exact; 2002's 0x713DF0 is the same "
+        "code); strcmp(token.get(), text) written at the sites gives 1,312 unequal instructions against either build "
+        "(trybatch, 2027-01-01)"),
+    ('app/client/html/htmlview.cpp', 'Blend_Pixel_32'): ('client data',
+        "one pair of statics, 0xC41550 / 0xC41554, written at all four blends of 0x7778E0 (exact): one function's locals, "
+        "inlined four times; 2002's 0x71A600 is the same body"),
+    ('app/client/html/htmlview.cpp', 'Blend_Pixel_16'): ('client data',
+        "one pair of statics, 0xC4153C / 0xC4154C, written at all four blends of 0x777EE0 (exact): one function's locals, "
+        "inlined four times; 2002's 0x71AC00 is the same body"),
+    ('app/shared/symbol_substitution.cpp', 'Is_Escaped'): ('shape at 2 sites',
+        "const string::at 0x4FD950 called out of line in both searches of 0x4FD3B0 (exact), where VC6 inlines it without "
+        "the layer; 2002's 0x4ED360 has neither the test nor the 38 lines the three helpers fill"),
+    ('app/shared/symbol_substitution.cpp', 'Unescape_Symbols'): ('client bytes',
+        "string::erase(iterator) 0x4E2A00 called out of line at 0x4FD69B in 0x4FD3B0 (exact), where VC6 inlines it without "
+        "the layer; 2002's 0x4ED360 has neither the loop nor the 38 lines the three helpers fill"),
     ('app/client/option.h', 'Get_Instance'): ('accessor',
         "the getter of the client's own Set_Instance 0x7F1840 (the instance 0xBE8B38); the comment's 'dead read' "
         "says there is none"),
     ('app/shared/definition_auto_ptr.h', 'operator='): ('class semantics',
         "the pair of the user copy constructor (both re-acquire through Set): the implicit memberwise copy would "
         "share Pointer without an Acquire; no instance calls it in the client"),
+    ('app/packets/pktask.cpp', 'PacketSectorInfo::operator=', 'copy-operator'): ('emission order',
+        "the implicit operator gives the bytes of 0x8A8970 too, but VC6 emits it early, out of the client's order "
+        "(emitorder.py), and 0x8AA280 is lost (msr, 2027-01-01)"),
+    ('app/client/fontmanager.cpp', 'FontGroup::Unknown_6D0A70', 'copy-operator'): ('not a device',
+        "the comment describes the implicit operator= the function uses"),
+    ('app/shared/attrib_dir.cpp', 'AttributeDirectory::Detach_Mod', 'copy-operator'): ('not a device',
+        "the comment names ModIterator::operator=, which has its own row"),
+}
+
+
+HELD = {   # (file, function): a device with no client evidence that stays, because removing it loses exact pairs
+    ('app/client/sbase_info.cpp', 'Apply_Room_Flag'):
+        "the nine tests written out at the sites lose 0x47CE60 0x6987A0 0x699150 0x699330 0x6994D0 0x699830 0x69A300 "
+        "0x69A4F0 and gain 0x42A940 (2027-01-01; 44 earlier forms in attempts.csv)",
 }
 
 
@@ -2111,7 +2158,8 @@ def evidence_of(r):
     if r['kind'] == 'inline-helper' and r.get('instances'):
         return "the client's named out-of-line instance%s of %s at %s" % (
             's' if len(r['instances']) > 1 else '', r['function'], ', '.join(r['instances'][:6]))
-    if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address'):
+    # a one-line struct's operator has no class in its name, and its address is another function's of the same comment
+    if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address') and '::' in r['function']:
         return f"the client's own out-of-line operator= at {r['address']} (exact)"
     return ''
 
@@ -2213,11 +2261,15 @@ def cmd_table(a):
         elif m and m['verdict'] == 'free' and near_hosts(r, allexact):
             r['status'], r['nearmiss'] = near_status(r, near_hosts(r, allexact), nms.get(row_key(r)) or {})
         elif m and m['verdict'] in ('free', 'gains'):
-            r['status'] = 'both exact (device not needed)' if m['verdict'] == 'free' else 'device costs pairs'
+            # pairs never see the unwind map or the object's order (0x5CC9D0: no pair lost, 117,000 image bytes lost)
+            r['status'] = ('no pair lost, kept, client-evidenced: ' + ev if ev else 'both exact (device not needed)') \
+                if m['verdict'] == 'free' else 'device costs pairs'
         elif m:
             r['status'] = 'measure failed'
         elif ev:
             r['status'] = 'client-evidenced: ' + ev
+        elif (r['file'], r['function']) in HELD:
+            r['status'] = 'budget-held, source unproven: ' + HELD[(r['file'], r['function'])]
         elif r['kind'] in MEASURABLE:
             r['status'] = 'unmeasured'
         else:
@@ -2234,7 +2286,7 @@ def cmd_table(a):
         if 'measure' in r:
             s['measured'] += 1
             s[r['measure']['verdict']] += 1
-            s['evidenced'] += r['status'].startswith('budget-held, client')
+            s['evidenced'] += r['status'].startswith(('budget-held, client', 'no pair lost, kept, client'))
     held = sorted({(r['file'], x) for r in rows if r.get('measure', {}).get('verdict') == 'holds'
                    for x in r['measure'].get('lost_ledger', [])})
     freesets = {k.split('|', 1)[1]: v for k, v in meas.items() if k.startswith('_freeset|')}
@@ -2280,12 +2332,12 @@ def cmd_table(a):
         md += [f"| {f} | {len(v.get('rows', []))} | {v['verdict']} | {' '.join(v.get('lost', [])) or '-'} | "
                f"{' '.join(v.get('gained', [])) or '-'} |" for f, v in sorted(freesets.items())]
     md += ['', '## Unmeasured, by kind (exact functions first; every row is in the .json)', '',
-           '| Kind | File | Function | Address | Size | Lines | Found | Marked |', '|---|---|---|---|---|---|---|---|']
+           '| Kind | File | Function | Address | Size | Lines | Found, or its evidence | Marked |', '|---|---|---|---|---|---|---|---|']
     for r in rows:
         if 'measure' not in r:
             md.append(f"| {r['kind']} | {r['file']} | {r['function'][:40].replace('|', '/')} | {r['address'] or '-'}"
                       f"{'' if r['exact'] else ' (not exact)'} | {r['size']} | {', '.join(map(str, r['lines'][:6]))} | "
-                      f"{r['found'][:60].replace('|', '/')} | {marked_cell(r)} |")
+                      f"{(r['found'][:60] if r['status'].startswith('unmeasured') else r['status']).replace('|', '/')} | {marked_cell(r)} |")
     if index:
         md += ['', '## Functions held by a layer, helper or pragma (by address; every holder is a row above)', '',
                '| Function held | Held by |', '|---|---|']

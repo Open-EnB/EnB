@@ -1,0 +1,24 @@
+Why ??_G stands behind the initialiser in the client (sbv, 2027-01-01; C1XX.DLL 12.00.8804, read, then measured)
+
+The client: constructor 0x68C100, $E of _RefreshInterval 0x68C130, ??_G 0x68C160, destructor 0x68C190. Ours: ??_G before $E.
+
+At each new top-level declaration the parser's action 0x10410796 calls the flush 0x1041092B -> 0x10410949. The flush writes
+pending initialisers ($E, 0x1044BCCB) first, then pending implicit members (??_G, 0x1043545E). It is skipped while a function
+is parsed (0x104E6A88), while a template is instantiated (0x104D80E8), or while the tokens come from a replay and not from
+the file (the stream's vtable slot +0x10).
+  static behind the constructor: the flush at the static writes ??_G, the next one $E. Never the client's order.
+  static ahead of it: the flush at the constructor writes $E before the constructor. Not the client's order either,
+  unless that flush is skipped: then $E and ??_G wait together behind the constructor and come out $E, ??_G: the client's.
+So the static is declared ahead of the constructor and its declaration ended in replayed tokens (inferred from the above).
+
+What replays them, measured: a parenthesised name after a class type, static SecondsClass (_RefreshInterval)(3); in every
+spelling of it. About 180 other declarations ahead of the constructor and about 30 behind it do not (arguments, casts,
+specifiers, macros, namespaces, static members, template statics). No such spelling is in app/.
+
+Measured in the real unit (parenthesised_static.patch): body order as the client's; exact image: 0x68C160 22 -> 0 bytes,
+no-thunk 8,047,085 -> 8,047,140, no other function changed. The app pairs were not run with it.
+NOT LANDED: nothing but the order speaks for the parentheses (D302 is the coordinator's reading). A natural form would be one
+more way to end a declaration in replayed tokens.
+
+Ruled out: EA's 2002 build has neither the static nor Unknown44 there, so it gives no form. The unwind tables 0xB3D700 to
+0xB3DA00 have 0 differing bytes. The order is no creator's (/YX): four bodies would stand wrong, one by 484,298 bytes.

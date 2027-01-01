@@ -20,15 +20,17 @@
 #include "..\ui_item_examination_property_router.h"
 #include <string>
 
-class ClientItemPropertyNameClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet: provisional (D137), class-from-file for the provisional client_item_property_name.cpp
+class ClientItemNameProperty : public ClientItemPropertyClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertyNameClass> Create(const std::string &name);		// 0x52A360  // NAME 1 [Create, name]: as the icon's
+	static RefCountPtr<ClientItemNameProperty> Create(const std::string &name);		// 0x52A360  // NAME 1 [Create, name]: as the icon's
 
-	ClientItemPropertyNameClass(const std::string &name);									// 0x52A430	// NAME 3 agree qwen+sonnet
-	virtual ~ClientItemPropertyNameClass();													// 0x52A620 (deleting 0x52A5F0)
+private:
+	ClientItemNameProperty(const std::string &name);									// 0x52A430	// NAME 3 agree qwen+sonnet [name 2]; NAME 5 thunk probable: private (sigpass.py, 2027-01-01)
+public:
+	virtual ~ClientItemNameProperty();													// 0x52A620 (deleting 0x52A5F0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x52A690  // NAME 1: neutral (D10)
-	virtual std::string Get_Tooltip();														// +0x0C 0x52A6B0 ('name tooltip')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
+	virtual std::string Get_Tooltip_Text() const;														// +0x0C 0x52A6B0 ('name tooltip')  // NAME 5 thunk probable: 8 overrides on order, gapguess na2c; was Get_Tooltip
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x52A7C0 (the visitor's +0x1C)
 
 	std::string Get_Name() const { return(Name); }											// 0x53A140 (out of line in ui_item_examination_title.cpp)  // NAME 3 agree qwen+sonnet: what it returns

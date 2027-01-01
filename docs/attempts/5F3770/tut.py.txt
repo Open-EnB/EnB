@@ -1,0 +1,32 @@
+import re
+HYPOTHESIS='the 18 identical tutorial blocks of 0x5F3770 (one sequence in both builds) as one inline helper in place of the dead begin() reads'
+FILE='app/client/ui_registration.cpp'
+SYMBOL='RegistrationInterface::Unknown_5F3770'
+ADDRESS=0x5F3770
+t=open(FILE,encoding='latin-1',newline='').read()
+i0=t.index('void RegistrationInterface::Unknown_5F3770(int state)\n'); i1=t.index('\n}\n',i0)
+C=[l for l in t[:i0].split('\n') if l.startswith('// @0x5F3770')][0]+'\n'
+G='TutorialManagerClass::Get_Instance()'
+R=re.compile(r'\t+if \(!TutorialManagerClass::Get_Instance\(\)->Is_Completed\("(REG\d+)"\)\) \{\n\t+UnknownBC->Get_Unknown198\(\)->Start_Tutorial\("\1", false\);\s*TutorialManagerClass::Get_Instance\(\)->Set_Completed\("\1"\);\n\t+\}\n')
+def rep(call):
+    return lambda m: '\t\t\t'+call%m.group(1)+'\n'*m.group(0).count('\n')
+B=' UnknownD8.begin();'
+A4='Unknown_5F3510(7, Unknown1D0);'+B*4; E4='return;'+B*3
+assert A4 in t and E4 in t
+n=len(R.findall(t[i0:i1])); assert n==18,n
+def form(helper,call,a,e,wide=False,hdr=None):
+    lo,hi=(0,len(t)) if wide else (i0,i1)
+    s=t[:lo]+R.sub(rep(call),t[lo:hi])+t[hi:]
+    s=s.replace(C,helper+C).replace(A4,'Unknown_5F3510(7, Unknown1D0);'+B*a).replace(E4,'return;'+B*e)
+    return ([('app/client/ui_registration.h',)+hdr] if hdr else [])+[(FILE,t,s)]
+BODY=lambda bc,g=G:'if (!%s->Is_Completed(name)) { %s->Get_Unknown198()->Start_Tutorial(name, false); %s->Set_Completed(name); }'%(g,bc,g)
+H='	void Unknown_5F3510(int id, bool on);  // NAME 1 [id, on]: neutral\n'
+ST='static inline void Play_Tutorial(CharacterViewClass *view, const char *name) { %s } '%BODY('view')
+MM='inline void RegistrationInterface::Play_Tutorial(const char *name) { %s } '%BODY('UnknownBC')
+SI='static inline void Play_Tutorial(CharacterViewClass *view, const char *name) { TutorialManagerClass *manager = %s; %s } '%(G,BODY('view','manager'))
+FORMS={}
+for tag,h,c,hd in(('st',ST,'Play_Tutorial(UnknownBC, "%s");',None),('mm',MM,'Play_Tutorial("%s");',(H,H+'	void Play_Tutorial(const char *name);\n'))):
+    for a,e in((4,3),(0,0),(4,0),(0,3),(2,0)):
+        FORMS['%s_%d%d'%(tag,a,e)]=form(h,c,a,e,False,hd)
+    FORMS[tag+'w_00']=form(h,c,0,0,True,hd)
+    FORMS[tag+'w_43']=form(h,c,4,3,True,hd)

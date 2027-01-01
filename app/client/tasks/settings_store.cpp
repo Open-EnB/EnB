@@ -15,8 +15,7 @@
 #include "wwaudio.h"
 #include "wwstring.h"
 
-CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
-static char ExitURL[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 2 builder: order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is _Module, store, this, driver, ExitParams, the guards; 968 stood after them)
+static char ExitURL[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 2 builder: order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is store, this, driver, ExitParams, the guards; 968 stood after them)
 static SHELLEXECUTEINFOA ExitParams;				// 0xBE8A08  // NAME 2 builder: order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664)
 #include "tsk_game.h"	// BROWSER_*; settings_store.h itself includes no tsk_game.h
 // @0x7CAB30
@@ -461,7 +460,7 @@ std::string SettingsStoreClass::Get_String(const char *key)
 **	  shapes (CComObjectRootBase's count at +4, CComObject's destructor and module lock count 0xBE87FC, the interface
 **	  map 0xB07380 with a COM_INTERFACE_ENTRY_AGGREGATE for IDispatch, CComBSTR in 0x7C96F0) over CreateStdDispatch
 **	  and the client's own type library; its one method returns WWAudio's 3D driver name (0x7CB4E0). The classes are
-**	  written without ATL's templates (tsk_game.h is included widely); this file uses ATL's _Module, interface map
+**	  written without ATL's templates (tsk_game.h is included widely); this file uses ATL's _Module (unknown_7c96f0.cpp's), interface map
 **	  and AtlInternalQueryInterface.
 **	* the settings: Set_String / Get_String keep canonicalised (InternetCanonicalizeUrlA) keys and values in a
 **	  std::map at +0x60 (an empty value erases the entry); 0x7CC890 joins them as the browsers' query data.

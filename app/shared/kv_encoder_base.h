@@ -83,7 +83,7 @@ public:
 	}
 	// (any member declared here moves aux_roots.cpp's VC6 symbol count: its pad absorbs these,
 	// workflow.md 3.3)
-	// The typed adds the login objects' visitors call (D104: they were unknown_packetdata.h's
+	// The typed adds the login objects' visitors call (D104: they were the login interface header's
 	// LoginKVVisitorClass): a pair over a pointer to the member, kept when the mask has either bit class
 	void Add(int mask, const char *name, char *buffer, int size);		// 0x4B4A70 (kv_encoder_base.cpp)
 	// The adds over a pointer accessor, one member template: each instance is a COMDAT in the tail of the first

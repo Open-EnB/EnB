@@ -55,11 +55,11 @@ MFDInterface::MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerC
 	Set_RObj(robj);
 	memset(Gadgets, 0, sizeof(Gadgets));
 	Unknown_BE67BC->Load("fc_mfd.ini");
-	Items.push_back(new UIMFDItemClass(this));
+	Items.push_back(new MFDMonitorBase(this));
 	Unknown_5BF4B0();
 }
 
-void MFDInterface::Add_Item(UIMFDItemClass *item)
+void MFDInterface::Add_Item(MFDMonitorBase *item)  // NAME 2 builder [item 2]: what they hold
 {
 	Items.push_back(item);
 }
@@ -384,8 +384,8 @@ void MFDInterface::Unknown_88(ClientObjectClass *object)
 		ObjectWatchClass::operator =(object);
 		UnknownC8->Unknown_08(object);
 		Unknown_90();
-		for (std::vector<UIMFDItemClass *>::iterator it = Items.begin(); it != Items.end(); it++) {
-			UIMFDItemClass *monitor = *it;
+		for (std::vector<MFDMonitorBase *>::iterator it = Items.begin(); it != Items.end(); it++) {  // NAME 2 builder: what it holds
+			MFDMonitorBase *monitor = *it;  // NAME 2 builder: what it holds
 
 
 

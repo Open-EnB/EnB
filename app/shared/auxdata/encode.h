@@ -81,60 +81,74 @@ public:
 
 // ------------------------------------------------------------------------- the records
 
-// One field's record (vtable 0xAEB2E4: the destructor and two pure slots)
-class RecordClass  // NAME 2 builder: after the asserts' Records (encode.cpp)
+// The records of a tree's fields, indexed by their ids (DeltaItem::Unknown7C); size 8
+class RecordTableClass  // NAME 3 agree qwen+sonnet: describes what it does
 {
 public:
-	virtual ~RecordClass() {}
-	virtual int Unknown_04() = 0;										// the bytes the tree form needs
-	virtual bool Unknown_08(LinearBuffer *buf) = 0;		// writes the tree form
-};
-
-// A leaf's record (vtable 0xAEB2C4, 0xC bytes, pooled: 0xBE3AD0, blocks of 128)
-class DeltaItemRecordClass : public RecordClass, public AutoPoolClass<DeltaItemRecordClass, 128>  // NAME 2 builder; was LeafRecordClass: order-fit (D319); a DeltaItem's record; encode.cpp's note
-{
-public:
-	DeltaItemRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
-	virtual int Unknown_04() { return 0; }										// 0x4AA0F0
-	virtual bool Unknown_08(LinearBuffer *buf) { if (Updated) { return Delta->Unknown_0C(*buf); } return true; }	// 0x4AA110  // NAME 1 neutral [buf 2]: writes the tree form
-
-	DeltaItem *Delta;					// +0x04  // NAME 2: describes what it does
-	bool Updated;							// +0x08 the value is written  // NAME 2: describes what it does
-};
-
-// A compound's record (vtable 0xAEB2D4, 0x30 bytes, pooled: 0xBE3AB8, blocks of 128): a bit per
-// child for each state, or the whole compound in one state
-class DeltaContainerRecordClass : public RecordClass, public AutoPoolClass<DeltaContainerRecordClass, 128>  // NAME 2 builder; was CompoundRecordClass: order-fit (D319); a DeltaContainer's record; encode.cpp's note
-{
-public:
-	DeltaContainerRecordClass(DeltaContainer *compound, bool whole) :  // NAME 2 builder [compound 2, whole 2]
-		Compound(compound),
-		Updated(compound->Get_Size()),		// 0x4A9C30 calls this one size() out of line in its first record: one layer deeper than the other two
-		Defaulted(compound->Items.size()),
-		Cleared(compound->Items.size()),
-		Whole(whole)
+	// One field's record (vtable 0xAEB2E4: the destructor and two pure slots)
+	class RecordClass  // NAME 2 builder: after the asserts' Records (encode.cpp)
 	{
-	}
-	// (the implicit destructor, 0x4AA210: VC6 stores no vtable in it)
-	virtual int Unknown_04();															// 0x4AA290
-	virtual bool Unknown_08(LinearBuffer *buf);						// 0x4AA320 (line 660)
+	public:
+		virtual ~RecordClass() {}	// NAME 2 builder: the class's name
+		virtual int Unknown_04() = 0;										// the bytes the tree form needs  // NAME 1 neutral: a slot of the records, its name not testable
+		virtual bool Unknown_08(LinearBuffer *buf) = 0;		// writes the tree form  // NAME 1 neutral [buf 2]: a slot of the records, its name not testable
+	};
 
-	BitSet *Get_Bits(int list)  // NAME 3 agree qwen+sonnet: describes what it does
+	// A leaf's record (vtable 0xAEB2C4, 0xC bytes, pooled: 0xBE3AD0, blocks of 128)
+	class DeltaValueRecordClass : public RecordClass, public AutoPoolClass<DeltaValueRecordClass, 128>  // NAME 2 builder: order-fit, provisional; was DeltaItemRecordClass (the record of one field's value; encode.cpp's note)
 	{
-		BitSet *bits = 0;			// 0x4A9C30: zeroed before the switch (xor ebp, ebp), apart from the record's register
-		switch (list) {
-			case 0: bits = &Updated; break;
-			case 1: bits = &Defaulted; break;
-			case 2: bits = &Cleared; break;
+	public:
+		DeltaValueRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
+		virtual int Unknown_04() { return 0; }										// 0x4AA0F0  // NAME 1 neutral: the base's slot
+		virtual bool Unknown_08(LinearBuffer *buf) { if (Updated) { return Delta->Unknown_0C(*buf); } return true; }	// 0x4AA110  // NAME 1 neutral [buf 2]: writes the tree form
+
+		DeltaItem *Delta;					// +0x04  // NAME 2: describes what it does
+		bool Updated;							// +0x08 the value is written  // NAME 2: describes what it does
+	};
+
+	// A compound's record (vtable 0xAEB2D4, 0x30 bytes, pooled: 0xBE3AB8, blocks of 128): a bit per
+	// child for each state, or the whole compound in one state
+	class DeltaContainerRecordClass : public RecordClass, public AutoPoolClass<DeltaContainerRecordClass, 128>  // NAME 2 builder; was CompoundRecordClass: order-fit (D319); a DeltaContainer's record; encode.cpp's note
+	{
+	public:
+		DeltaContainerRecordClass(DeltaContainer *compound, bool whole) :  // NAME 2 builder [compound 2, whole 2]
+			Compound(compound),
+			Updated(compound->Get_Size()),		// 0x4A9C30 calls this one size() out of line in its first record: one layer deeper than the other two
+			Defaulted(compound->Items.size()),
+			Cleared(compound->Items.size()),
+			Whole(whole)
+		{
 		}
-		return bits;
-	}
+		// (the implicit destructor, 0x4AA210: VC6 stores no vtable in it)
+		virtual int Unknown_04();															// 0x4AA290
+		virtual bool Unknown_08(LinearBuffer *buf);						// 0x4AA320 (line 660)
 
-	DeltaContainer *Compound;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
-	BitSet Updated;					// +0x08  // NAME 2: describes what it does
-	BitSet Defaulted;				// +0x14  // NAME 2: describes what it does
-	BitSet Cleared;					// +0x20  // NAME 2: describes what it does
-	bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
+		BitSet *Get_Bits(int list)  // NAME 3 agree qwen+sonnet [list 2]: describes what it does
+		{
+			BitSet *bits = 0;			// 0x4A9C30: zeroed before the switch (xor ebp, ebp), apart from the record's register  // NAME 2 builder
+			switch (list) {
+				case 0: bits = &Updated; break;
+				case 1: bits = &Defaulted; break;
+				case 2: bits = &Cleared; break;
+			}
+			return bits;
+		}
+
+		DeltaContainer *Compound;		// +0x04  // NAME 3 agree qwen+sonnet: describes what it does
+		BitSet Updated;					// +0x08  // NAME 2: describes what it does
+		BitSet Defaulted;				// +0x14  // NAME 2: describes what it does
+		BitSet Cleared;					// +0x20  // NAME 2: describes what it does
+		bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
+	};
+
+	RecordTableClass(int count, DeltaListClass *updated, DeltaListClass *defaulted, DeltaListClass *cleared);	// 0x4A9A70	// NAME 3 agree qwen+sonnet [count 2, updated 2, defaulted 2, cleared 2]: the lists as AuxDataClass::Encode passes them
+	~RecordTableClass();															// 0x4A9B30  // NAME 2 builder: the class's name
+	int Get_Total_Size();															// 0x4A9BA0 (the records' Unknown_04)	// NAME 3 agree qwen+sonnet; was Unknown_Sum
+	LinearBuffer *Write_All(LinearBuffer *buf);			// 0x4A9BE0 (0 when a record's Unknown_08 fails)	// NAME 3 agree qwen+sonnet [buf 2]; was Unknown_All
+	void Add(DeltaListClass *list, int kind);								// 0x4A9C30 (lines 568-597)  // NAME 2 [list 2, kind 2]: describes what it does
+
+	RecordClass **Records;		// +0x00  // NAME 5 assert: Records[id] == 0
+	int Count;						// +0x04  // NAME 2: describes what it does
 };
 
 class ItemListNodeClass : public AutoPoolClass<ItemListNodeClass, 256>  // NAME 2 builder; was DeltaListNodeClass: order-fit (D319); a DeltaListClass node: one DeltaItem; encode.cpp's note
@@ -148,20 +162,6 @@ public:
 
 	DeltaItem *Delta;					// +0x00  // NAME 2: describes what it does
 	ItemListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
-};
-
-// The records of a tree's fields, indexed by their ids (DeltaItem::Unknown7C); size 8
-class RecordTableClass  // NAME 3 agree qwen+sonnet: describes what it does
-{
-public:
-	RecordTableClass(int count, DeltaListClass *first, DeltaListClass *second, DeltaListClass *third);	// 0x4A9A70	// NAME 3 agree qwen+sonnet
-	~RecordTableClass();															// 0x4A9B30
-	int Get_Total_Size();															// 0x4A9BA0 (the records' Unknown_04)	// NAME 3 agree qwen+sonnet; was Unknown_Sum
-	LinearBuffer *Write_All(LinearBuffer *buf);			// 0x4A9BE0 (0 when a record's Unknown_08 fails)	// NAME 3 agree qwen+sonnet; was Unknown_All
-	void Add(DeltaListClass *list, int id);								// 0x4A9C30 (lines 568-597)  // NAME 2: describes what it does
-
-	RecordClass **Records;		// +0x00 (the asserts' name)
-	int Count;						// +0x04  // NAME 2: describes what it does
 };
 
 // ------------------------------------------------------------------------- the codecs

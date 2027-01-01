@@ -230,10 +230,10 @@ public:
 	std::string Query;		// +0x18: name=value&...  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-// The interface's globals (0x7CEF30 sets them, 0x7CF190 clears them)
-extern std::string Unknown_BE8AA0;	// NAME 1: neutral (D10): the version
-extern std::string Unknown_BE8AB0;	// NAME 1: neutral (D10): the page
-extern std::string Unknown_BE8AC0;	// NAME 1: neutral (D10): the url
+// The interface's globals (0x7CEF30 sets them, 0x7CF190 clears them); its url, page and version are SubsInterfaceClass's statics
+
+
+
 extern RegistrationCallbackClass *Unknown_BE8AD4;	// NAME 1 neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument)
 extern Sub14CClass *Unknown_BE8AD8;	// NAME 1: neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends)
 

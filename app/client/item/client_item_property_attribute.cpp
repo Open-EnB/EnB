@@ -1,6 +1,6 @@
 #include "client_item_property_attribute.h"
 
-ClientItemPropertyAttributeClass::ClientItemPropertyAttributeClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int level) :
+ClientItemAttributeProperty::ClientItemAttributeProperty(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int level) :
 	Unknown08(sort),
 	Label(label),
 	Units(units),
@@ -10,21 +10,21 @@ ClientItemPropertyAttributeClass::ClientItemPropertyAttributeClass(int sort, con
 {
 }
 
-ClientItemPropertyAttributeClass::~ClientItemPropertyAttributeClass()
+ClientItemAttributeProperty::~ClientItemAttributeProperty()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 }
 
-int ClientItemPropertyAttributeClass::Unknown_08()
+int ClientItemAttributeProperty::Unknown_08()  // NAME 1 neutral: the slot, use not shown
 {
 	return(Unknown3C);
 }
 
-std::string ClientItemPropertyAttributeClass::Get_Tooltip()
+std::string ClientItemAttributeProperty::Get_Tooltip_Text() const
 {
 	return(Tooltip);
 }
 
-void ClientItemPropertyAttributeClass::Accept(ClientItemPropertyVisitorClass *visitor)
+void ClientItemAttributeProperty::Accept(ClientItemPropertyVisitorClass *visitor)  // NAME 2 builder [visitor 2]: what it does
 {
 	visitor->Visit(this);
 }

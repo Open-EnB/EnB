@@ -23,15 +23,17 @@
 #include "..\ui_item_examination_property_router.h"
 #include <string>
 
-class ClientItemPropertyIconClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_icon.cpp
+class ClientItemIconProperty : public ClientItemPropertyClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertyIconClass> Create(const RefCountPtr<TextureClass> &icon_texture);	// 0x529FC0 (FAIL_IF '!icon_texture', line 28)  // NAME 2 builder [icon_texture]: the FAIL_IF's; NAME 1 [Create]: what it does
+	static RefCountPtr<ClientItemIconProperty> Create(const RefCountPtr<TextureClass> &icon_texture);	// 0x529FC0 (FAIL_IF '!icon_texture', line 28)  // NAME 2 builder [icon_texture]: the FAIL_IF's; NAME 1 [Create]: what it does
 
-	ClientItemPropertyIconClass(const RefCountPtr<TextureClass> &icon_texture);				// 0x52A0B0	// NAME 3 agree qwen+sonnet
-	virtual ~ClientItemPropertyIconClass();													// 0x52A120 (deleting 0x52A0F0)
+private:
+	ClientItemIconProperty(const RefCountPtr<TextureClass> &icon_texture);				// 0x52A0B0	// NAME 3 agree qwen+sonnet [icon_texture 2]; NAME 5 thunk probable: private (sigpass.py, 2027-01-01)
+public:
+	virtual ~ClientItemIconProperty();													// 0x52A120 (deleting 0x52A0F0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x52A1B0 (0)  // NAME 1: neutral (D10)
-	virtual std::string Get_Tooltip();														// +0x0C 0x52A1D0 ('category tooltip')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
+	virtual std::string Get_Tooltip_Text() const;														// +0x0C 0x52A1D0 ('category tooltip')  // NAME 5 thunk probable: 8 overrides on order, gapguess na2c; was Get_Tooltip
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x52A2E0 (the visitor's +0x18)
 
 	RefCountPtr<TextureClass> IconTexture;													// +0x08  // NAME 2 [IconTexture]: the FAIL_IF's icon_texture

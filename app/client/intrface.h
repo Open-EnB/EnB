@@ -30,7 +30,7 @@ class INIClass;
 class ControlKeysManager;  // control_keys_manager.h's (the client's RTTI)
 class ClientClass;  // what +0x40 points to (slot +0x18 gives the sclient)
 class GadgetClass;  // gadget.cpp's
-class InputDispatcherClass;  // sclient.h's: the views' +0x04 (the input dispatcher)
+
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
 class InterfaceMemberClass;
 class SignalMap; class GlobalErrorPacketClass;  // pkglobalerror.h's: slot +0x78's argument

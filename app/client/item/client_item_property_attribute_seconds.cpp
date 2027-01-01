@@ -33,7 +33,7 @@ RefCountPtr<ClientItemPropertyAttributeSecondsClass> ClientItemPropertyAttribute
 }
 
 ClientItemPropertyAttributeSecondsClass::ClientItemPropertyAttributeSecondsClass(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level) :
-	ClientItemPropertyAttributeClass(sort, label, "seconds", tooltip, unknown, level),
+	ClientItemAttributeProperty(sort, label, "seconds", tooltip, unknown, level),
 	Base(base),
 	Actual(actual)
 {

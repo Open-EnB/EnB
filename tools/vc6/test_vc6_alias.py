@@ -89,6 +89,20 @@ class AliasSetup(unittest.TestCase):
                          ['.', vc6.ALIAS_PACKETS, r'..\..\wwlib']
                          + [vc6.vm_path(WORKTREE + d) for d in (r'\app\client', r'\app\packets', r'\wwlib')])
 
+    def test_tree_named(self):
+        # a worktree's paths reach cl through TREE_ALIAS, as long as the main tree's, and come back in its messages
+        self.assertEqual(len(vc6.TREE_ALIAS), len(MAIN))
+        text = '/I "%s"\r\n"%s"\r\n/Fo"C:\\x\\obj"' % (WORKTREE + r'\wwlib', WORKTREE + r'\wwlib\ini.cpp')
+        vc6.REPO = WORKTREE
+        named = vc6.tree_named(text)
+        self.assertEqual(named, text.replace(WORKTREE, vc6.TREE_ALIAS))
+        self.assertEqual(vc6.tree_real(named), text)
+        self.assertEqual(vc6.tree_named(WORKTREE + r'2\wwlib'), WORKTREE + r'2\wwlib')   # another tree's
+        self.assertEqual(len(vc6._tree_junction()), 2)
+        vc6.REPO = MAIN
+        self.assertEqual(vc6.tree_named(text), text)
+        self.assertEqual(vc6._tree_junction(), [])
+
 
 if __name__ == '__main__':
     unittest.main()

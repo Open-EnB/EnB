@@ -28,14 +28,14 @@
 
 
 
-RefCountPtr<ClientItemPropertySpecialProfessionRequirementClass> ClientItemPropertySpecialProfessionRequirementClass::Create(SpaceClientClass *space_client, int professions)
+RefCountPtr<ClientItemProfessionRequirementProperty> ClientItemProfessionRequirementProperty::Create(SpaceClientClass *space_client, int professions)  // NAME 2 builder [space_client 2, professions 1 neutral]: what they hold
 {
 	std::string label;
 	std::string tooltip;
 	switch (professions & 7) {
 		case 0:
 			G_ASSERT(0);
-			return(RefCountPtr<ClientItemPropertySpecialProfessionRequirementClass>());
+			return(RefCountPtr<ClientItemProfessionRequirementProperty>());
 		case 2:
 			label = "Trader Restricted";
 			tooltip = "May not be used by Tradesmen.";
@@ -65,10 +65,10 @@ RefCountPtr<ClientItemPropertySpecialProfessionRequirementClass> ClientItemPrope
 			tooltip = "Players cannot use.";
 			break;
 	}
-	return(Create_NEW(new ClientItemPropertySpecialProfessionRequirementClass(space_client, 4, professions, label, tooltip)));
+	return(Create_NEW(new ClientItemProfessionRequirementProperty(space_client, 4, professions, label, tooltip)));
 }
 
-ClientItemPropertySpecialProfessionRequirementClass::ClientItemPropertySpecialProfessionRequirementClass(SpaceClientClass *space_client, int sort_order, int professions, const std::string &label, const std::string &tooltip) :
+ClientItemProfessionRequirementProperty::ClientItemProfessionRequirementProperty(SpaceClientClass *space_client, int sort_order, int professions, const std::string &label, const std::string &tooltip) :
 	ClientItemSpecialProperty(sort_order, tooltip, 0, 1),
 	SpaceClient(space_client),
 	Label(label),
@@ -76,11 +76,11 @@ ClientItemPropertySpecialProfessionRequirementClass::ClientItemPropertySpecialPr
 {
 }
 
-ClientItemPropertySpecialProfessionRequirementClass::~ClientItemPropertySpecialProfessionRequirementClass()
+ClientItemProfessionRequirementProperty::~ClientItemProfessionRequirementProperty()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 }
 
-std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialProfessionRequirementClass::Get_Lines()
+std::vector<ClientItemPropertySpecialLineStruct> ClientItemProfessionRequirementProperty::Get_Lines()  // NAME 2 builder: what it does
 {
 	std::vector<ClientItemPropertySpecialLineStruct> lines;
 	lines.push_back(ClientItemPropertySpecialLineStruct(Label, false));
@@ -100,7 +100,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialProfes
 
 
 // 0x52D900
-bool ClientItemPropertySpecialProfessionRequirementClass::Is_Usable()
+bool ClientItemProfessionRequirementProperty::Is_Usable()  // NAME 2 builder: what it does
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
@@ -117,7 +117,7 @@ bool ClientItemPropertySpecialProfessionRequirementClass::Is_Usable()
 **	it; G_ASSERT(0) at line 37 for no profession), the constructor 0x52D490, the destructors 0x52D690 / 0x52D660,
 **	the table's slots 0x52D700 (Get_Lines: the label alone, not bold) and 0x52D900 (Is_Usable: FAIL_IFs at lines
 **	106 and 109; false when the player's RPGInfo.Profession is one of Professions' bits),
-**	Create_NEW<ClientItemPropertySpecialProfessionRequirementClass> 0x52D9F0, then <string>'s and permstr.h's
+**	Create_NEW<ClientItemProfessionRequirementProperty> 0x52D9F0, then <string>'s and permstr.h's
 **	guarded statics. The bits: 1 warriors, 2 tradesmen, 4 explorers (the labels); the cases sit in the client's
 **	order.
 */

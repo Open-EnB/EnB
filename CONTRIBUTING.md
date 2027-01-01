@@ -80,7 +80,8 @@ with a device unit (`claim device 0xADDR`, a range, or `device app/client/FILE.c
 * Every pull request is verified before it reaches `master`: the maintainer's verify service
   builds it with VC6 SP4 on its VMs and posts `vc6-verify`. A pull request that changes Python,
   scripts or workflows waits until a maintainer has read it, because those would run on the
-  verifying machine.
+  verifying machine. Its comment also reports the exact image against the base's (the no-thunk
+  figure, and each function whose unequal bytes changed): a report, never a reason to fail.
 * Without VC6 you need not commit the ledger (`docs/data/imports/`): the landing commit carries the
   verified record.
 * What gains pairs or removes budget devices, loses none, passes CI and changes only sources,

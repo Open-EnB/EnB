@@ -81,7 +81,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	GadgetClass *main_gadget = Peek_Main_Gadget();	// NAME 2 builder
 	FAIL_IF(!main_gadget) return;
 
-	Title = Create_NEW(new UIItemExaminationTitleClass());
+	Title = Create_NEW(new ItemExaminationInterfaceTitleWindow());
 	Add_Element(Title, 0);
 
 	CloseButton = IconDynamicWindow::Create("if_x.tga", CloseButtonSize, 0x60);
@@ -98,13 +98,13 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	}
 	Add_Element(CloseButton, 0);
 
-	Attributes = Create_NEW(new UIItemExaminationAttributesClass(this));
+	Attributes = Create_NEW(new ItemExaminationInterfaceAttributesWindow(*this));
 	left->Insert_Element(Attributes, 0);
-	Description = Create_NEW(new UIItemExaminationDescriptionClass());
+	Description = Create_NEW(new ItemExaminationInterfaceDescriptionWindow());
 	left->Insert_Element(Description, 1);
-	Specials = Create_NEW(new UIItemExaminationSpecialsClass(this));
+	Specials = Create_NEW(new ItemExaminationInterfaceSpecialsWindow(*this));
 	right->Insert_Element(Specials, 0);
-	Options = Create_NEW(new UIItemExaminationOptionsClass(this));
+	Options = Create_NEW(new ItemExaminationInterfaceOptionsWindow(*this));
 	right->Insert_Element(Options, 1);
 	Add_Element(left, 1);
 	Add_Element(right, 1);
@@ -237,7 +237,7 @@ bool ItemExaminationInterface::Unknown_94()
 	SpaceClientClass *space_client = client->As_Space_Client();
 	FAIL_IF(!space_client) return(false);
 	ClientItemPropertyBuilderClass info(space_client, entry, Item, slot);	// NAME 1 [info]: neutral
-	UIItemExaminationPropertyRouterClass visitor(*Title, *Attributes, *Specials, *Options, *Description);	// NAME 1 [visitor]: neutral
+	ItemExaminationInterfacePropertyRouter visitor(*Title, *Attributes, *Specials, *Options, *Description);	// NAME 1 [visitor]: neutral
 	info.Build(visitor);
 	Attributes->Rebuild();
 	Specials->Rebuild();
@@ -259,5 +259,5 @@ bool ItemExaminationInterface::Unknown_94()
 **
 **	X1 (run 2026-11-14): Item is the InvDataClass 0x630280 passes (no UISlotInfoItemClass view); Unknown_94 calls
 **	InvDataClass::Unknown_688830, InvDataPeekClass::Get_Item, ClientItemPropertyBuilderClass and
-**	UIItemExaminationPropertyRouterClass by their own names (phantom views before: the window never opened).
+**	ItemExaminationInterfacePropertyRouter by their own names (phantom views before: the window never opened).
 */

@@ -23,13 +23,13 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialRaceRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_race_requirement.cpp (__FILE__ 0xB78324); table 0xAEE058, 0x3C bytes
+class ClientItemRaceRequirementProperty : public ClientItemSpecialProperty  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertySpecialRaceRequirementClass> Create(SpaceClientClass *space_client, int races, int race);	// 0x52DB60 (sort order 4; G_ASSERT(0) for none, line 43)  // NAME 3 agree qwen+sonnet [races 1 neutral, race 1 neutral]: as the effect's / the bits it tests / the builder's attribute 17, which adds a bit
+	static RefCountPtr<ClientItemRaceRequirementProperty> Create(SpaceClientClass *space_client, int races, int race);	// 0x52DB60 (sort order 4; G_ASSERT(0) for none, line 43)  // NAME 3 agree qwen+sonnet [space_client 2, races 1 neutral, race 1 neutral]: as the effect's / the bits it tests / the builder's attribute 17, which adds a bit
 
-	ClientItemPropertySpecialRaceRequirementClass(SpaceClientClass *space_client, int sort_order, int races, const std::string &label, const std::string &tooltip);	// 0x52E090  // NAME 3 agree qwen+sonnet [space_client 1 neutral, sort_order 1 neutral, races 1 neutral, label 1 neutral, tooltip 1 neutral]: the members they fill
-	virtual ~ClientItemPropertySpecialRaceRequirementClass();							// 0x52E290 (deleting 0x52E260)
+	ClientItemRaceRequirementProperty(SpaceClientClass *space_client, int sort_order, int races, const std::string &label, const std::string &tooltip);	// 0x52E090  // NAME 3 agree qwen+sonnet [space_client 1 neutral, sort_order 1 neutral, races 1 neutral, label 1 neutral, tooltip 1 neutral]: the members they fill
+	virtual ~ClientItemRaceRequirementProperty();							// 0x52E290 (deleting 0x52E260)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52E300 (Label, not bold)
 	virtual bool Is_Usable();																// +0x18 0x52E500 (false when the player's RPGInfo.Race is one of Races' bits; FAIL_IFs '!aux_data', '!race_aux_data')
 

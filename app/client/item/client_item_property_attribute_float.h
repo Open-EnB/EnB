@@ -19,13 +19,13 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributeFloatClass : public ClientItemPropertyAttributeClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_attribute_float.cpp
+class ClientItemFloatAttributeProperty : public ClientItemAttributeProperty  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertyAttributeFloatClass> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x5203D0 (FAIL_IFs 'label.empty()', 'units.empty()', 'tooltip.empty()', lines 30, 31 and 32)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, units 1 neutral, unknown 1 neutral, base 1 neutral, actual 1 neutral, level 1 neutral]: as the icon's / the FAIL_IFs' / the builder's
+	static RefCountPtr<ClientItemFloatAttributeProperty> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x5203D0 (FAIL_IFs 'label.empty()', 'units.empty()', 'tooltip.empty()', lines 30, 31 and 32)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, units 1 neutral, unknown 1 neutral, base 1 neutral, actual 1 neutral, level 1 neutral]: as the icon's / the FAIL_IFs' / the builder's
 
-	ClientItemPropertyAttributeFloatClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520530	// NAME 3 agree qwen+sonnet
-	virtual ~ClientItemPropertyAttributeFloatClass();	// 0x5205D0 (deleting 0x5205A0)
+	ClientItemFloatAttributeProperty(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520530	// NAME 3 agree qwen+sonnet [sort 2, label 2, units 2, tooltip 2, unknown 1 neutral, base 2, actual 2, level 2]
+	virtual ~ClientItemFloatAttributeProperty();	// 0x5205D0 (deleting 0x5205A0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::string Unknown_14();	// +0x14 0x5205F0 ('%0.1f')  // NAME 1: neutral (D10)
 
 	float Base;	// +0x44  // NAME 3 agree qwen+sonnet: the builder's base

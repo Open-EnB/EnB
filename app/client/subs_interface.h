@@ -9,6 +9,7 @@
 class SubsInterfaceClass  // NAME 3 agree qwen+sonnet; was RegistrationUnknown1ACClass: neutral (D10)
 {
 public:
+	static SubsInterfaceClass *Get_Instance() { static SubsInterfaceClass instance; return(&instance); }  // NAME 2 builder [Get_Instance 2, instance 2]: the one object, 0xBDA960 (atexit destructor 0x5F0660)
 	SubsInterfaceClass() : Unknown04(0) {}  // NAME 1: ctor
 	virtual ~SubsInterfaceClass() { Unknown_7CF190(); }  // NAME 1: 0x5F0680; the atexit 0x5F0660
 	static void Unknown_7CF190();  // NAME 1: 0x7CF190 (clears its globals; the constructor's and 0x5F1660's)

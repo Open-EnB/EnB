@@ -111,13 +111,23 @@ public:
 class PolicyStateClass  // NAME 2: describes what it does
 {
 public:
+	// One condition and its last value. A struct of the client's own: with AuxDataRuleContext confirmed, all 12
+	// thunks of the vector's element type refuse std::pair<RefCountPtr<AuxDataRuleContext>, bool>.
+	struct ConditionStruct	// NAME 2 builder: describes what it holds
+	{
+		ConditionStruct(const RefCountPtr<AuxDataRuleContext> &condition, bool value) : Condition(condition), Value(value) {}	// NAME 2 builder [condition 2, value 2]
+
+		RefCountPtr<AuxDataRuleContext> Condition;	// +0x00  // NAME 2 builder: describes what it does
+		bool Value;												// +0x04  // NAME 2 builder: describes what it does
+	};
+
 	PolicyStateClass(int count);																			// 0x4AF720 (inlined in Create_State)  // NAME 2 builder [count 2]: the class name
 	~PolicyStateClass();																					// 0x4AF890  // NAME 2 builder: the class name
 	void Evaluate(int a, int b);																		// 0x4AF960 every condition's value  // NAME 2 [a 1, b 1]: describes what it does
 	void Set(int index, bool value);																	// 0x4AF9B0 one condition's value  // NAME 2 [index 2, value 2]: describes what it does
 	void Add(const RefCountPtr<AuxDataRuleContext> &condition);								// 0x4AF9F0 a condition, attached at its index  // NAME 2 builder [condition 2]: describes what it does
 
-	std::vector<std::pair<RefCountPtr<AuxDataRuleContext>, bool> > Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
+	std::vector<ConditionStruct> Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
 	bool Dirty;																							// +0x10  // NAME 2: describes what it does
 };
 

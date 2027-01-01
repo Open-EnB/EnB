@@ -125,6 +125,7 @@ unsigned							DX8Wrapper::RenderStates[256];
 unsigned							DX8Wrapper::TextureStageStates[MAX_TEXTURE_STAGES][32];
 IDirect3DBaseTexture8 *		DX8Wrapper::Textures[MAX_TEXTURE_STAGES];
 RenderStateStruct				DX8Wrapper::render_state;
+Matrix4x4							DX8Wrapper::ProjectionMatrix;
 Matrix4x4							DX8Wrapper::DX8Transforms[D3DTS_WORLD+1];
 unsigned							DX8Wrapper::render_state_changed;
 
@@ -154,7 +155,6 @@ bool								DX8Wrapper::IsDeviceLost;
 int								DX8Wrapper::ZBias;
 float								DX8Wrapper::ZNear;
 float								DX8Wrapper::ZFar;
-Matrix4x4							DX8Wrapper::ProjectionMatrix;
 
 DX8Caps*							DX8Wrapper::CurrentCaps = 0;
 
@@ -4161,3 +4161,5 @@ const char* DX8Wrapper::Get_DX8_Blend_Op_Name(unsigned value)
 //       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
 // EnB: DX8Wrapper::CurrentCaps (line 159 at the freeze): Zero Hour's `= 0` initialiser: the client places it at
 //       0xC006A0, among the unit's zero-initialised statics (_MainThreadID 0xC0069C, FrameCount 0xC006A4)
+// EnB: DX8Wrapper::ProjectionMatrix (2027-01-01): defined between render_state and DX8Transforms, not after ZFar: the
+//       client's CRT entry for it, the empty initialiser 0x920E60, stands directly before DX8Transforms' 0x920E70

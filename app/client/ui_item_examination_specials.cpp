@@ -6,9 +6,9 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-UIItemExaminationSpecialsClass::UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener) :
+ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface &listener) :  // NAME 2 builder [listener 2]: what they hold
 	BackgroundDynamicWindow("ITEM_EXAMINATION_SPECIALS", 6),
-	Listener(listener)
+	Listener(&listener)
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("SPECIALS_IEI00", "Specials", 0);
@@ -18,7 +18,7 @@ UIItemExaminationSpecialsClass::UIItemExaminationSpecialsClass(GadgetCollectionI
 	Set_Contents(contents);
 }
 
-UIItemExaminationSpecialsClass::~UIItemExaminationSpecialsClass()
+ItemExaminationInterfaceSpecialsWindow::~ItemExaminationInterfaceSpecialsWindow()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 	List->Remove_All(true);
 	Set_Contents(NULL);
@@ -26,13 +26,13 @@ UIItemExaminationSpecialsClass::~UIItemExaminationSpecialsClass()
 	List = NULL;
 }
 
-void UIItemExaminationSpecialsClass::Add_Special(ClientItemSpecialProperty *special)
+void ItemExaminationInterfaceSpecialsWindow::Add_Special(ClientItemSpecialProperty *special)
 {
 	RefCountPtr<ClientItemSpecialProperty> ptr = Create_Peek(special);	// NAME 2 builder
 	Specials.push_back(ptr);
 }
 
-void UIItemExaminationSpecialsClass::Rebuild()
+void ItemExaminationInterfaceSpecialsWindow::Rebuild()
 {
 	std::sort(Specials.begin(), Specials.end());
 	for (std::vector< RefCountPtr<ClientItemSpecialProperty> >::iterator it = Specials.begin(); it != Specials.end(); ++it) {	// NAME 2 builder
@@ -41,7 +41,7 @@ void UIItemExaminationSpecialsClass::Rebuild()
 	}
 }
 
-void UIItemExaminationSpecialsClass::Clear()
+void ItemExaminationInterfaceSpecialsWindow::Clear()
 {
 	List->Remove_All(true);
 	Specials.clear();
@@ -65,7 +65,7 @@ UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCoun
 		RefCountPtr<DynamicWindowTextClass> text = DynamicWindowTextClass::Create(font.c_str(), it->Text, 0x90);
 		Add_Element(text);
 	}
-	std::string tooltip = special->Get_Tooltip();
+	std::string tooltip = special->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());

@@ -8,7 +8,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -16,7 +15,8 @@
 #ifndef UNKNOWN_LOGIN_DATA_H  // NAME 1 [unknown_login_data.h]: neutral file name (D10)
 #define UNKNOWN_LOGIN_DATA_H
 
-#include "unknown_packetdata.h"
+#include "..\packets\packet_data.h"
+#include "auxdata\unknown_aeadc8.h"
 #include <string.h>
 
 // The ticket's last 20 bytes (CharacterTicketClass +0x30): zeroed by default, copied and compared whole

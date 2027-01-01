@@ -102,7 +102,7 @@ def cl_env():
     root = vc6_root()
     e = dict(os.environ)
     e['PATH'] = os.path.join(root, 'Common', 'msdev98', 'BIN') + ';' + os.path.join(root, 'VC98', 'BIN') + ';' + e['PATH']
-    e['INCLUDE'] = os.path.join(root, 'VC98', 'INCLUDE') + ';' + os.path.join(root, 'VC98', 'MFC', 'INCLUDE')
+    e['INCLUDE'] = os.path.join(root, 'VC98', 'ATL', 'INCLUDE') + ';' + os.path.join(root, 'VC98', 'INCLUDE') + ';' + os.path.join(root, 'VC98', 'MFC', 'INCLUDE')
     e['LIB'] = os.path.join(root, 'VC98', 'LIB')
     # a TMP of this process's own: VC6 names its intermediate files in TMP, and these runs of cl outside the
     # machine lock beside a build or verify in the shared TEMP failed its cl with C1083 (run 2026-12-13, IM4)

@@ -34,7 +34,7 @@ RefCountPtr<ClientItemPropertyAttributeIntegerClass> ClientItemPropertyAttribute
 }
 
 ClientItemPropertyAttributeIntegerClass::ClientItemPropertyAttributeIntegerClass(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int base, int actual, int level) :
-	ClientItemPropertyAttributeClass(sort, label, units, tooltip, unknown, level),
+	ClientItemAttributeProperty(sort, label, units, tooltip, unknown, level),
 	Base(base),
 	Actual(actual)
 {

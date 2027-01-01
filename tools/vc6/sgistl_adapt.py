@@ -16,6 +16,7 @@ DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'libs
 TAG = '/* VC6 (E&B, D87): '
 
 EDITS = {
+    'stl_function.h': [],
     'stl_hash_fun.h': [],
     'stl_hashtable.h': [
         ('#include <stl_algobase.h>\n#include <stl_alloc.h>\n#include <stl_construct.h>\n#include <stl_tempbuf.h>\n'
@@ -65,6 +66,15 @@ REPLACE_ALL = {
     ],
 }
 
+# What VC6's own <functional> defines: each stretch from its first line up to the line that follows it.
+CUT = {
+    'stl_function.h': [
+        ('template <class Arg, class Result>\nstruct unary_function {\n', 'template <class Operation1, class Operation2>\nclass unary_compose '),
+        ('template <class Arg, class Result>\nclass pointer_to_unary_function ', 'template <class T>\nstruct identity '),
+        ('// Adaptor function objects: pointers to member functions.\n', '__STL_END_NAMESPACE\n'),
+    ],
+}
+
 HEAD = ('/*\n * libs/sgistl (D87): SGI STL 3.0 (1997), adapted for VC6 as the Earth & Beyond client\'s\n'
         ' * hash_map. The changes are marked "VC6 (E&B, D87)"; tools/vc6/sgistl_adapt.py made them.\n */\n')
 
@@ -72,6 +82,11 @@ HEAD = ('/*\n * libs/sgistl (D87): SGI STL 3.0 (1997), adapted for VC6 as the Ea
 def main():
     for name, edits in EDITS.items():
         text = open(os.path.join(SRC, name), 'rb').read().decode('ascii').replace('\r\n', '\n')
+        for first, behind in CUT.get(name, []):
+            if text.count(first) != 1 or text.find(behind, text.index(first)) < 0:
+                sys.exit('%s: no stretch %r .. %r' % (name, first[:60], behind[:60]))
+            a = text.index(first)
+            text = text[:a] + TAG + "VC6's <functional> has what stood here */\n\n" + text[text.index(behind, a):]
         for old, new in edits:
             n = text.count(old)
             if n != 1:

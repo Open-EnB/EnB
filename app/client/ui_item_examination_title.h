@@ -17,16 +17,16 @@
 #include "item\client_item_property_icon.h"
 #include "item\client_item_property_type.h"	// ClientItemPropertyTypeClass: the subtitles (slot +0x10 of the filler passes it)
 
-class UIItemExaminationTitleClass : public HorizontalDynamicWindow  // NAME 5 thunk confirmed: the client's anchored thunks 0x4020D1 ??0; was ItemExaminationTitleClass
+class ItemExaminationInterfaceTitleWindow : public HorizontalDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; the client's anchored thunks 0x4020D1 ??0; was ItemExaminationTitleClass
 {
 public:
-	UIItemExaminationTitleClass();															// 0x539980  // NAME 5 thunk confirmed: anchored 0x4020D1
-	virtual ~UIItemExaminationTitleClass();													// +0x04 0x539E80 (deleting 0x539E50)  // NAME 2 builder
+	ItemExaminationInterfaceTitleWindow();															// 0x539980  // NAME 5 thunk confirmed: anchored 0x4020D1
+	virtual ~ItemExaminationInterfaceTitleWindow();													// +0x04 0x539E80 (deleting 0x539E50)  // NAME 2 builder
 
 	void Clear();																			// 0x539F70 (the name emptied, the subtitles removed)  // NAME 3 agree qwen+sonnet: as the options panel's
-	void Set_Name(const ClientItemPropertyNameClass &name);								// 0x53A0A0  // NAME 1 [Set_Name, name]: what it does
-	void Set_Icon(const ClientItemPropertyIconClass &icon);							// 0x53A2C0  // NAME 1 [Set_Icon, icon]: what it does
-	void Set_Subtitles(const ClientItemPropertyTypeClass &info);					// 0x53A2F0 (FAIL_IFs '!text')  // NAME 1 [Set_Subtitles, info]: what it does
+	void Set_Name(const ClientItemNameProperty &name);								// 0x53A0A0  // NAME 1 [Set_Name, name]: what it does
+	void Set_Icon(const ClientItemIconProperty &icon);							// 0x53A2C0  // NAME 1 [Set_Icon, icon]: what it does
+	void Set_Subtitles(const ClientItemTypeProperty &info);					// 0x53A2F0 (FAIL_IFs '!text')  // NAME 1 [Set_Subtitles, info]: what it does
 
 protected:
 	RefCountPtr<IconDynamicWindow> Icon;												// +0x64 (the item's icon, 32 x 32)  // NAME 3 agree qwen+sonnet: what it holds

@@ -4,6 +4,38 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2027-01-01 (overnight coordinator run on run/2027-01-01, PR #864, the user away): one commit gives one image in every folder; 3,604 -> 136 bytes left outside the thunks
+
+- **Image** (`no-thunk`, strict two-stage link): 8,047,287 of 8,053,720 equal; `imageresidue.py`: 3,604 (22 December) -> 2,895 (baseline) -> 136 bytes. Pairs: 0 lost, 2 net (0x6A1180, 0x920E60) gained.
+- **One commit, one image** (17ecdc191, 39e258e04): c1xx's symbol order moves with the LENGTH of the /I paths, the source path and %TEMP%, so a worktree's image read up to
+  some 390 bytes worse than the main tree's, and xstraw / straw "came right by itself" only because of the folder. Every other tree is now named to cl through `C:\EnBDevelopment\Ewt`
+  (same length), each local compile has its own %TEMP% of fixed length: 0 of 1,066 objects differ between main tree, worktree, host and VM. A VM's exact link runs mkenbcrt's LINK.EXE.
+  Two local compiles sharing %TEMP% could lose or damage objects with exit code 0: now separate folders and a non-zero exit.
+- **Closed:** expr, encode, ui_buff, symbol_substitution 0x4FDE10, settings_store, auxdata, sclient's TypeID, ui_manu's -1.0f, mss32.lib's AIL_shutdown thunk (`.reloc` 161 -> 5), dx8wrapper's
+  ProjectionMatrix (+0x920E60), SubsInterfaceClass::Get_Instance as a singleton, five operands.
+- **0x6A1180 closed by its rule** (sbv): C2 calls the operand with the larger folded symbol key first (60 of 60 controls); two headers moved, three key pads gone.
+- **0x42DAA0-0x42DB00 closed** (inp2): C2 compares a header body's offset in the .pch with its user's in the .cpp; SGI's own stl_function.h in hash_map.h (`select1st` is in the thunk table; no other SGI header
+  fits), the unit's own header first. Margin 8 bytes: an edit to hash_map.h, kernel.h or inpkeys.cpp can undo it. co.cpp's five ties and RegistrationInterface's thunks (ky2): six dead declarations and an empty header removed, 173 -> 136; co.cpp's pairs hold at 4 of 64 key shifts (0, 61-63; re-measured), its image bytes at 0 only (ky2).
+- **0x68C160: cause proven, not closed** (22 bytes and 33 that follow): of about 220 forms only `static SecondsClass (_RefreshInterval)(3);` gives the client's order; not adopted (D302), patch in attempts/0x68C160.
+- **What is left has a mechanism each** (builder tal's table, §4): ww3d2's adjustor thunks 34 with their slots, 0x68C160 about 55, version's two variables 24, about 23 in the funclet 0xAB8ADC, `.reloc` and single operands.
+- **ww3d2's ten adjustor thunks (34 bytes with their vtable slots): not adopted.** They follow the /I list. Renegade's own project form puts all ten right and straw / dynamesh wrong; of 15
+  plausible lists the best has 4 of 5 groups, while 2 of 12 lists with a senseless folder added have 5 of 5. A full fit therefore names no project line.
+- **Names:** 22 classes proven and renamed (14 `ClientItem<Kind>Property`, 6 `ItemExaminationInterface...`, MFDMonitorBase, ItemAttributeObject); `wordsearch.py` kept. Slots 10,450 (22 December) -> 10,646.
+- **Budget devices:** all 167 rows read or measured; none removed: 26 copy operators, 17 dead stores and layers, the dead reads hold pairs or are the client's. Without client evidence:
+  0x5F3770, aux_projected_decal.h's operator=, Apply_Room_Flag. The board shows each row's evidence now.
+- **vc6-verify reports the exact image** beside the pairs (D332; verify_image.py, report only, verdict first). Tried on #865 without posting: the verdict as posted, no image figure, since master's build.py links
+  in the VM with the installed LINK.EXE; figures start with the first PR after this run is on master.
+- **Contributors, 25-31 December** (vessellaj): ControlKeysManager::KeyDefinitionClass and 10 of 13 `.bss` entries (#821), SkillAbilityDatabase with its nine `.bss` entries (#840, #841),
+  MovableRenderObjectInterface (#843), two GameEditorKV packets (#853, #854), two co.cpp devices and Has_Graph removed (#823, #831), and five sets of honest negatives (#810, #832, #833, #850; #848 a claimable row).
+  Open and read tonight, good: #865, #866, #867 (they land by the user's word, before this run).
+- **Calls:** Group_Status (its inline level is inferred); ConditionStruct for std::pair; EXACT_RECOMPILED sclient.obj (inferred); hash_map.h in chat_defs.cpp (D137, interim); `sender`, a used local in
+  ~InterfaceMemberClass (the client's extra frame slot 0xAAE0D8). version.cpp's two unused variables keep placeholders (D319). 8e95386dd's subject says 50 library bytes: its own share is 6.
+- **Checks:** at 5eb9dbf90 (source as landed): clienttest 106/106, udpreplay equal, handshake 54/54, client link 0 unresolved; the test bed (`detrun.py`) 26/26 SAME, sp_land (a planet
+  approached and landed on) SAME, ts_station SAME; ts_enter stops at frame 1293 of 1475 on retail and ours alike. `e2e.py --det retail` read 24/26 once: play1 and play1_windows, 43 to 45 packets
+  in opposite directions; cause found: `e2e.py retail` does not hand `--det` to its two runs, so they use the real clock. Those two read SAME in three repeats; sp_land and ts_station, whose shots differed
+  twice that way, are SAME (ours against retail, and retail against itself) when each side runs with `e2e.py run --det`. pad-held.json re-measured: the same 33 pairs.
+- **Stage 1:** the stand-ins are on the local branch stage1/2027-01-01 (worktree S1, not pushed): once #864 is on master, merge master into it and push it as build/2004-02-05.
+
 ### 2026-12-22 (fourth session, afternoon; coordinator run on run/2026-12-22-afternoon, PR #819, the user away): #703 fixed; `.bss` slides nowhere; the emission order of 14 units closed
 
 - **#703 fixed:** the LOGIN buffer (0xBE96B8), `_ActiveUI` (0xBE66C0) and `Vector3Randomizer::Randomizer` (0xC40B10) stand at the client's addresses.
@@ -303,22 +335,23 @@ a branch the loss valve stopped. Anything else a builder proposes is the coordin
 Open work only. Figures come from the tools named; re-run them, do not copy them forward. The leads of the list this
 replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 
-**The finish line** (D330; exact image of run/2026-12-22-afternoon, `imagediff.py --exact`, local link): 8,043,819 of 8,053,720 bytes equal outside
-the thunk table, 99.88 %. Beside it (D331): 10450 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 3,604 bytes left.
+**The finish line** (D330; exact image of run/2027-01-01, `imagediff.py --exact`, local link): 8,047,287 of 8,053,720 bytes equal outside
+the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 136 bytes left.
 
-1. **Order inside `.bss`** ([data/bss-order.md](data/bss-order.md)): nothing slides any more. Left: version, skill_ability_names (the struct's name; 2.6 million tried),
-   control_keys_manager (a contributor's, #810), settings_store (the client has the browser map's `_Nil` / `_Nilrefs` ahead of `Settings`), `TypeID` of
-   `DeltaTemplate<HullPreviewStatusEnum>` (0xBDA90C, not in `<common>`), ui_manu's -1.0f. Names marked order-fit are provisional.
-2. **Emission order** (`tools/vc6/emitorder.py client UNIT`). Left: inpkeys (0x42DB00: a header with 2,737 to 5,093 bytes of inline
-   code and no `new[]`, named by some other evidence; bounds: attempts/447C40/header_bounds.txt), symbol_substitution (0x4FDE10; two near forms in attempts/4FDE10),
-   expr_math_float / _int (what names `~ExprMathEval<T>` early?), encode, auxdata, ui_buff's Find, xstraw ahead of straw (follows vertmaterial's symbol count).
-3. **The rest of the image:** re-measure after 1 and 2. A VM's link still orders the import table differently from a local one (tools/vc6/README.md); cause not looked for.
-4. **Names** ([data/name-bounties.md](data/name-bounties.md)): search again after each landing. What worked: two and three words,
-   `...Interface` / `...DynamicWindow` / `C...` forms, nesting, unsigned keys, const getters, a field's own string as its accessor's name.
-   Run `keyflip.py run` after a class rename. DurationClass (61 slots) resists: test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0), whose names are otherwise known.
-5. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): the contributors' main line. New lever (tcpconn, avatar_desc): exits inside the loop
-   instead of `goto`, the class's own accessors, one-statement ifs without braces.
-6. **Checks owed:** the test bed and one client run on the final head of run 2026-12-22-afternoon, with planet land in view and an object approached; pad-held.json
-   re-measured (stale since 2026-12-13; the headers have settled).
-7. **Stage 1:** once #819 is on master, merge master into stage1/2026-12-22 and push it as build/2004-02-05.
-8. **Tools:** the image comparison in `vc6-verify` (D332): report only at first, then a gate for maintainers' runs.
+1. **The last image bytes.** Each group has a known mechanism; what is missing is evidence or a user's word, not a search:
+   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control); 0x68C160 (22, and about 33 that follow it: only a
+   parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
+   tried, placeholders stay, D319); skill_ability_names (the struct's name).
+2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. Check with
+   `emitorder.py client app/input/inpkeys.cpp` and an exact link after such an edit.
+3. **Names** ([data/name-bounties.md](data/name-bounties.md)): `wordsearch.py` and the near hits of run 2027-01-01 (sigpass: 256 against 52.8 expected by
+   chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
+   test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
+4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): all rows settled. Without client evidence: 0x5F3770, aux_projected_decal.h's `operator=`, Apply_Room_Flag.
+5. **Contributors' work:** the boards are nearly drained; new kinds of rows with a clear end are needed (D334).
+6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
+   parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.
+7. **Stage 1:** once #864 is on master, merge master into the local branch stage1/2027-01-01 and push it as build/2004-02-05. Its `.text$x` is about 48 bytes too big
+   (one funclet, 0xAB8ADC).
+8. **Checks and tools:** EnB-TestBench's `e2e.py retail` drops `--det` (retail_check builds its commands without it): pass it on. the test bed's ts_enter fails on retail and ours alike (frame 1293 of 1475): check whether the scenario or the harness is at fault.
+   `tools/re` test_behaudit's test_wrong_flags fails. The exact image in `vc6-verify` is report only; next a gate for maintainers' runs (D332).

@@ -2,7 +2,7 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Interim placement (D137): the wire interface of an object a raw message adds or gets, out of pk.h: the
-**	client's unknown_galaxy object has no <string> initialiser, so unknown_packetdata.h, its only path to pk.h,
+**	client's unknown_galaxy object has no <string> initialiser, so the login data headers, its only path to pk.h,
 **	did not include pk.h. pk.h includes this header where the class stood.
 */
 #if defined(_MSC_VER)

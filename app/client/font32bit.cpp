@@ -483,13 +483,13 @@ void Font32Bit::Print_String(char const * str, SurfaceClass * dest)  // NAME 5 t
 
 
 
-int Font32Bit::String_Pixel_Width(char const * string) const
+int Font32Bit::String_Pixel_Width(char const * str) const	// NAME 5 thunk confirmed [str 5 assert]: FAIL_IF(!str)
 {
-	FAIL_IF(!string) return(0);
+	FAIL_IF(!str) return(0);
 
 	int width = 0;
-	for (; *string != 0; string++) {
-		width += CharWidthTable[(unsigned char)*string] + XSpacing;
+	for (; *str != 0; str++) {
+		width += CharWidthTable[(unsigned char)*str] + XSpacing;
 	}
 	if (XSpacing < 0) {
 		width -= XSpacing;

@@ -42,12 +42,17 @@ How to use it: `client` names a body and its window. Later than ours by a wave: 
 wrapper one level deeper does). Class A ahead of B: something completes A earlier. A member ahead of a function
 template's instance: its class must be complete before that instance is deduced.
 
+BYTES OF IL (measured 2027-01-01, inpkeys): a reference to a symbol costs 2 bytes while its index is below 0x8000 and 4 from
+there on, so only in a unit near 32,768 symbols does a declaration without a body move an offset. A line record takes 3 bytes
+up to line 127, 5 from line 128. The length of the source path and of %TEMP% moves none.
+
 MEASURED (2026-12-22). Rule 1: 683 app units, 29,720 functions, 6 out of place (the offset alone 3,935, shuffled offsets
 22,209). Rule 2: 600 of 600 random programs no version of the rule had seen (`check 600 --seed 10000`; its nulls: one
 member at a time 408, the work list last in first out 7). The implicit members and the class order by START are read
 and seen in real units and small tests, not covered by `check`: rule 2 is not proven on whole units.
 INFERRED: that the client's functions refer to what ours do (`client` uses our references); that a symbol without a
 client address is emitted when the rule asks for it.
+NOT THREAD-SAFE: compile_unit names its folders after the process; run variants with include folders in processes of their own.
 NOT MODELLED: bodies parsed inside a namespace, explicit instantiation, a unit that uses another's .pch, local classes.
 """
 import argparse
@@ -107,18 +112,19 @@ __declspec(dllexport) void __stdcall AbortCompilerPass(int a)
 
 
 def compiler():
-    """The folder of the compiler copy with the stand-in C2.DLL; made on first use."""
+    """The folder of the compiler copy with the stand-in C2.DLL; made on first use, each process in folders of its
+    own, so that runs started side by side in a fresh tree do not write into each other's."""
     d = os.path.join(WORK, 'bin')
     if os.path.exists(os.path.join(d, 'C2.DLL')):
         return d
     src = os.path.join(lagmodel.vc6_root(), 'VC98', 'BIN')
-    tmp = d + '.new'
+    tmp = f'{d}.new{os.getpid()}'
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     for f in os.listdir(src):
         if f.lower().endswith(('.exe', '.dll', '.err')):
             shutil.copy(os.path.join(src, f), os.path.join(tmp, 'C2X.DLL' if f.lower() == 'c2.dll' else f))
-    p = os.path.join(WORK, 'proxy')
+    p = os.path.join(WORK, f'proxy{os.getpid()}')
     os.makedirs(p, exist_ok=True)
     open(os.path.join(p, 'proxy.c'), 'w').write(PROXY)
     open(os.path.join(p, 'proxy.def'), 'w').write('LIBRARY C2\n')
@@ -127,7 +133,13 @@ def compiler():
     if r.returncode:
         raise RuntimeError(r.stdout + r.stderr)
     shutil.copy(os.path.join(p, 'C2.DLL'), tmp)
-    os.rename(tmp, d)
+    shutil.rmtree(p, ignore_errors=True)
+    try:
+        os.rename(tmp, d)
+    except OSError:     # another run finished its copy first: use that one
+        if not os.path.exists(os.path.join(d, 'C2.DLL')):
+            raise
+        shutil.rmtree(tmp, ignore_errors=True)
     return d
 
 

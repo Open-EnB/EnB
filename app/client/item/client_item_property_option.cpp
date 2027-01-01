@@ -1,27 +1,27 @@
 #include "client_item_property_option.h"
 
-ClientItemPropertyOptionClass::ClientItemPropertyOptionClass(int sort, const std::string &label, const std::string &tooltip, int unknown) :
+ClientItemOptionProperty::ClientItemOptionProperty(int sort, const std::string &label, const std::string &tooltip, int unknown) :
 	Unknown08(sort),
 	Label(label),
 	Tooltip(tooltip)
 {
 }
 
-ClientItemPropertyOptionClass::~ClientItemPropertyOptionClass()
+ClientItemOptionProperty::~ClientItemOptionProperty()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 }
 
-int ClientItemPropertyOptionClass::Unknown_08()
+int ClientItemOptionProperty::Unknown_08()
 {
 	return(Unknown2C);
 }
 
-std::string ClientItemPropertyOptionClass::Get_Tooltip()
+std::string ClientItemOptionProperty::Get_Tooltip_Text() const
 {
 	return(Tooltip);
 }
 
-void ClientItemPropertyOptionClass::Accept(ClientItemPropertyVisitorClass *visitor)
+void ClientItemOptionProperty::Accept(ClientItemPropertyVisitorClass *visitor)  // NAME 2 builder [visitor 2]: what it does
 {
 	visitor->Visit(this);
 }

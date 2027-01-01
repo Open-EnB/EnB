@@ -4,7 +4,7 @@
 // nothing) and the description's assignment (0x55D8A0, ui_avsel.cpp's window: a copy of the members after
 // the two vtable pointers here). VC6 can't define the member template's specialisations out of the class
 // (C1001) and mangles them without their template arguments, so this file declares its own minimal
-// classes (stand-ins only: never include shipcust_desc.h or unknown_packetdata.h here).
+// classes (stand-ins only: never include shipcust_desc.h, packet_data.h or unknown_aeadc8.h here).
 #include <string.h>
 
 // the encoder's bool add (kv_encoder_base.h's member template Add_Typed<bool>; the profession and race

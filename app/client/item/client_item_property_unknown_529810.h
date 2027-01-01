@@ -20,15 +20,15 @@
 #include "..\ui_item_examination_property_router.h"
 #include <string>
 
-class ClientItemPropertyCategoryClass : public ClientItemPropertyClass  // NAME 3 agree qwen+sonnet; was ClientItemPropertyUnknown529810Class: neutral (D10)
+class ClientItemCategoryProperty : public ClientItemPropertyClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertyCategoryClass> Create(int id);				// 0x529810  // NAME 1 [Create, id]: as the icon's; neutral
+	static RefCountPtr<ClientItemCategoryProperty> Create(int id);				// 0x529810  // NAME 1 [Create, id]: as the icon's; neutral
 
-	ClientItemPropertyCategoryClass(int id);											// 0x5298B0
-	virtual ~ClientItemPropertyCategoryClass();										// 0x529910 (deleting 0x5298E0)
+	ClientItemCategoryProperty(int id);											// 0x5298B0  // NAME 5 thunk confirmed [id 2]: the class, name-bounties-tried.tsv
+	virtual ~ClientItemCategoryProperty();										// 0x529910 (deleting 0x5298E0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x529930  // NAME 1: neutral (D10)
-	virtual std::string Get_Tooltip();														// +0x0C 0x529950 ('category tooltip')  // NAME 3 agree qwen+sonnet: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
+	virtual std::string Get_Tooltip_Text() const;														// +0x0C 0x529950 ('category tooltip')  // NAME 5 thunk probable: 8 overrides on order, gapguess na2c; was Get_Tooltip
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x529A60 (the visitor's +0x14)
 
 	int Unknown08;																			// +0x08 (the item's +0x08)  // NAME 1: neutral

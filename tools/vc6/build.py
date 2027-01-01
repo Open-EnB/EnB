@@ -55,6 +55,7 @@ import json
 import os
 import queue
 import re
+import struct
 import subprocess
 import sys
 import tarfile
@@ -196,9 +197,9 @@ def rsp_text_of(cmd, work, srcs, listings=False, pch=None):
     pch_opts = vc6.pch_options(cmd[0], work)
     if pch and pch_opts:
         pch_opts = [f'/Fp"{work}\\{pch}"']
-    return '\r\n'.join(cmd + pch_opts + (listing_flags(work) if listings else [])
+    return vc6.tree_named('\r\n'.join(cmd + pch_opts + (listing_flags(work) if listings else [])
                         + [f'/Fo"{work}\\obj\\\\"']
-                        + [f'"{f}"' for f, _ in srcs]) + '\r\n'
+                        + [f'"{f}"' for f, _ in srcs])) + '\r\n'
 
 
 def build_lib(lib, out, listings=False, incremental=False):
@@ -337,7 +338,7 @@ def _compile_only(lib, out, rels):
             vc6.ssh(f'cmd /c rmdir /s /q "{work}" & del "{vc6.WORK}\\compile_{lib}.tar"', check=False)
             with tarfile.open(tar) as f:
                 f.extractall(t)
-            log = open(os.path.join(t, 'cl.log'), encoding='latin1').read()
+            log = vc6.tree_real(open(os.path.join(t, 'cl.log'), encoding='latin1').read())
             shutil.copyfile(os.path.join(t, 'cl.log'), os.path.join(dst, 'compile.log'))
             names = {os.path.basename(r).lower() for r in compiled}
             errors = [l.strip() for l in log.splitlines() if ' error ' in l
@@ -525,7 +526,7 @@ DIAG = re.compile(r'^(.*?)\((\d+)\) ?: (fatal error|error|warning) (C\d+): (.*)$
 
 
 def summarize(lib, paths, dst, bat_text):
-    log = open(os.path.join(dst, 'cl.log'), encoding='latin1').read()
+    log = vc6.tree_real(open(os.path.join(dst, 'cl.log'), encoding='latin1').read())
     names = {os.path.basename(p).lower(): p for p in paths}
     current = None
     per = collections.OrderedDict((os.path.basename(p), {'errors': [], 'warnings': 0}) for p in paths)
@@ -1075,6 +1076,13 @@ def stage1_objects(out, stage1):
 # follow the length of its source path (D311), and so the stand-in objects equal the ones that tree gave. A stand-in
 # file our tree changed since the merge base (or a patch that no longer applies to ours) stops the link: the stand-in
 # on build/2004-02-05 needs updating; --allow-stale links anyway (diagnosis only).
+# The objects EA's update of 2004-03-17 compiled again without a change that shows in their code (inferred from their
+# data's place, no other evidence). LINK's second stage
+# takes an object whose header's time stamp differs out and puts it in again, and a common symbol that only this object
+# defines then lands in another hole of .bss (ui_registration.obj's two do: stage1.map against the final map).
+# DeltaTemplate<HullPreviewStatusEnum>::TypeID is sclient.obj's alone: in the client it is at 0xBDA90C, behind the
+# update's guard 0xBDA909 (ui_registration.obj's), and its first place 0xC41558 is left empty.
+EXACT_RECOMPILED = ('app/obj/sclient.obj',)
 STAGE1_BRANCH = 'build/2004-02-05'
 STAGE1_REF = os.environ.get('ENB_STAGE1_REF') or 'origin/' + STAGE1_BRANCH    # ENB_STAGE1_REF: a local ref, to
 # link a run branch against stand-ins that already carry it (origin's branch can follow only once the run is on master)
@@ -1105,7 +1113,8 @@ def stage1_plan():
         _git_run('fetch', 'origin', f'+refs/heads/{STAGE1_BRANCH}:refs/remotes/{STAGE1_REF}')
     base = _git_run('merge-base', 'HEAD', STAGE1_REF).stdout.decode().strip()
     names = _git_run('diff', '--name-only', '--no-renames', base, STAGE1_REF).stdout.decode('utf-8').splitlines()
-    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names if n]
+    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names
+                  if n and not n.startswith('docs/')]      # no compiler reads docs/ (attempts.csv stopped the link)
 
 
 def _blob(spec):
@@ -1319,6 +1328,26 @@ def read_objs(path, out):
     return objs
 
 
+def exact_linker(name, work):
+    """client-exact's LINK.EXE, mkenbcrt.py's (msvcrt.dll 6.0's qsort, as retail's link machine had): (what the link
+    lines run, [(host file, name beside the inputs in work\\libs)] to send). On the workstation it runs in place (made
+    when missing or stale). A VM gets the host's made pair, checked here, in the link's own work folder: it cannot be
+    made from a VM run. Without it, the installed LINK.EXE, said so."""
+    import mkenbcrt
+    if vc6.LOCAL:
+        return '"%s"' % mkenbcrt.linker(), []
+    try:
+        why = mkenbcrt.check()
+    except (OSError, mkenbcrt.PatchRefused) as e:
+        why = str(e)
+    if why:
+        print(f'{name}: linked in the VM with the installed LINK.EXE (msvcrt.dll 7.0\'s qsort): the IAT order is not '
+              f'retail\'s (mkenbcrt.py\'s LINK.EXE in {mkenbcrt.out_dir()}: {why}; it is made on the workstation only)')
+        return 'link', []
+    files = [(os.path.join(mkenbcrt.out_dir(), f), 'linkq/' + f) for f in ('LINK.EXE', mkenbcrt.SHIM)]
+    return f'"{work}\\libs\\linkq\\LINK.EXE"', files
+
+
 def link_program(name, out, deploy=True, extra_link=(), tag=None, objs=(), stage1=None, one_link=False,
                  allow_stale=False):
     """link_one; for a strict program (client) a compile error, an unresolved symbol or no exe fails (exit 1);
@@ -1355,6 +1384,23 @@ def link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=()
         return _link_one(name, out, extra_srcs, force, extra_objs, extra_link, trial, stage1, pairs)
 
 
+def recompiled_objects(out, pairs):
+    """EXACT_RECOMPILED's (stage-1 object, ours): the same object, its header's time stamp one second older."""
+    have = {os.path.basename(f).lower() for _, f in pairs}
+    again = []
+    for rel in EXACT_RECOMPILED:
+        f = os.path.join(out, *rel.split('/'))
+        if os.path.basename(f).lower() in have or not os.path.exists(f):
+            continue
+        data = bytearray(open(f, 'rb').read())
+        struct.pack_into('<I', data, 4, struct.unpack_from('<I', data, 4)[0] - 1)
+        older = os.path.join(out, 'programs', 'recompiled', os.path.basename(f))
+        os.makedirs(os.path.dirname(older), exist_ok=True)
+        open(older, 'wb').write(data)
+        again.append((older, f))
+    return again
+
+
 def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(), trial=None, stage1=None,
               pairs=None):
     """Compile a program and the stubs in the VM and link them against out/<lib>/<lib>.lib,
@@ -1368,6 +1414,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     if stage1 and not exact:
         raise SystemExit('--stage1 is for client-exact only')
     pairs = pairs if pairs is not None else stage1_objects(out, stage1) if stage1 else []
+    if pairs:
+        pairs = list(pairs) + recompiled_objects(out, pairs)
     link_sys = [EXACT_SYS_REPLACE.get(n, n) for n in LINK_SYS] if exact else LINK_SYS
     if exact:
         extra_objs = list(extra_objs) or exact_objects(out)
@@ -1400,6 +1448,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     work = f'{vc6.WORK}\\link_{name}'
     vc6.run_bat([f'if exist "{work}" rmdir /s /q "{work}"', f'mkdir "{work}\\obj"', f'mkdir "{work}\\stubobj"',
                  f'mkdir "{work}\\libs"'])
+    # the exact link (both stages) runs its own LINK.EXE (C30, binary.md 5.15); every other link keeps the installed one
+    linker, linker_files = exact_linker(name, work) if exact else ('link', [])
     # the libraries go over as one tar
     tag = vc6._tag()
     local_tar = os.path.join(os.environ.get('TEMP', '.'), f'enb_link_{name}_{tag}.tar')
@@ -1408,6 +1458,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
             tar.add(l, arcname=os.path.basename(l))
         for s1, _ in pairs:
             tar.add(s1, arcname='s1/' + os.path.basename(s1))
+        for f, arcname in linker_files:
+            tar.add(f, arcname=arcname)
         for n in link_sys:
             if n.startswith('sdk:'):
                 tar.add(os.path.join(SDK_LIB, n[4:]), arcname=n[4:])
@@ -1416,7 +1468,8 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
 
     def rsp(flags, files, objdir, defines):
         cmd = [flags] + [f'/I "{f}"' for f, _ in incs] + [f'/D "{d}"' for d in defines] + checked_flags()[1]
-        return '\r\n'.join(cmd + [f'/Fo"{work}\\{objdir}\\\\"'] + [f'"{vc6.under_root(f)[0]}"' for f in files]) + '\r\n'
+        return vc6.tree_named('\r\n'.join(
+            cmd + [f'/Fo"{work}\\{objdir}\\\\"'] + [f'"{vc6.under_root(f)[0]}"' for f in files])) + '\r\n'
 
     lines = [f'cd /d "{work}\\libs"', 'tar -xf ..\\libs.tar', 'del ..\\libs.tar', f'cd /d "{work}"']
     for tag2, flags, files, objdir, defines in (
@@ -1462,16 +1515,6 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
         lines += [f'cd /d "{work}\\libs"', f'lib /nologo /convert {os.path.basename(exact_mss)} > ..\\convlib.log 2>&1',
                   f'cd /d "{work}"', 'subst E: /d >nul 2>&1',
                   'mkdir pdbroot\\' + os.path.dirname(EXACT_PDB)[3:], 'subst E: "%CD%\\pdbroot"']
-    # the exact link (both stages, on the workstation) runs mkenbcrt.py's LINK.EXE: msvcrt.dll 6.0's qsort, as retail's
-    # link machine had, gives the IAT retail's order (C30, binary.md 5.15); every other link keeps the installed one
-    linker = 'link'
-    if exact:
-        if vc6.LOCAL:
-            import mkenbcrt
-            linker = '"%s"' % mkenbcrt.linker()
-        else:
-            print(f'{name}: linked in the VM with the installed LINK.EXE (msvcrt.dll 7.0\'s qsort): the IAT order is '
-                  'not retail\'s (mkenbcrt.py makes the exact link\'s LINK.EXE on the workstation only)')
     if pairs:
         objs1 = [os.path.basename(f) for _, f in pairs]
         lines += [f'cd /d "{work}\\libs"', 'mkdir s2'] + [f'move /y {b} s2\\{b} >nul' for b in objs1] + \
@@ -1622,11 +1665,14 @@ def main():
                          + '\n'.join(changed[:20]))
     if a.pool:
         with I.pool_lease(a.pool, a.holder_pid):
-            build(libs, a.out, a.listings, a.incremental)
+            res = build(libs, a.out, a.listings, a.incremental)
     else:
-        build(libs, a.out, a.listings, a.incremental)
+        res = build(libs, a.out, a.listings, a.incremental)
     if not a.no_unresolved:
         unresolved(a.out, a.report)
+    failed = sum(len(s['failed']) for s in res.values())
+    if failed:      # (exit 0 before run 2027-01-01: 36 files without an object went on to the link unseen)
+        raise SystemExit(f'build: {failed} file(s) failed')
 
 
 if __name__ == '__main__':

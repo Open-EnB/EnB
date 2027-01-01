@@ -12,7 +12,7 @@ RefCountPtr<ClientItemPropertyOptionAutoFireClass> ClientItemPropertyOptionAutoF
 }
 
 ClientItemPropertyOptionAutoFireClass::ClientItemPropertyOptionAutoFireClass(SpaceClientClass *space_client, const RefCountPtr<InvDataClass> &data, int slot) :
-	ClientItemPropertyOptionClass(1, "Auto Fire", "When selected, weapon will fire automatically.", 0),
+	ClientItemOptionProperty(1, "Auto Fire", "When selected, weapon will fire automatically.", 0),
 	SpaceClient(space_client),
 	Data(data),
 	Slot(slot)
