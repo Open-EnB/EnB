@@ -2531,6 +2531,8 @@ are in 3.0.
 
 Builds and links (every program: clienttest, udpreplay, kerneltest, VIDTEST, the POC):
 
+* **`e2e.py --det retail` is not deterministic (2027-01-01):** `retail` starts its two runs without `--det`, so shots and a packet or two differ by the real clock. Compare with `detrun.py`, or
+  run each side with `e2e.py run SCN --det` and use `e2e.py compare OURS RETAIL`.
 * **Build app.lib before linking.** `build.py link`, `clienttest.py build`, `udpreplay.py build` and the client's
   link take `build/<lib>/<lib>.lib` as they are, and `importer.py verify` does not rewrite app.lib: run
   `build.py build --lib app` (`--allow-dirty` for your uncommitted files) first. A stale lib hides LNK2005s
