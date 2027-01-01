@@ -4161,3 +4161,5 @@ const char* DX8Wrapper::Get_DX8_Blend_Op_Name(unsigned value)
 //       not the Matrix4 spelling, and dx8wrapper's .bss order fits the Matrix4x4 name
 // EnB: DX8Wrapper::CurrentCaps (line 159 at the freeze): Zero Hour's `= 0` initialiser: the client places it at
 //       0xC006A0, among the unit's zero-initialised statics (_MainThreadID 0xC0069C, FrameCount 0xC006A4)
+// EnB: DX8Wrapper::ProjectionMatrix (2027-01-01): defined between render_state and DX8Transforms, not after ZFar: the
+//       client's CRT entry for it, the empty initialiser 0x920E60, stands directly before DX8Transforms' 0x920E70
