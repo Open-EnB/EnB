@@ -219,7 +219,7 @@ void BuffInterface::Update_Buffs()
 	if (avatar && avatar->AuxData) {
 		float x, y;
 		Unknown_42ECF0(&x, &y);
-		const DeltaBuffsClass *buffs = avatar->Find_Changed_Field((const DeltaBuffsClass *)NULL, "BuffArray");	// NAME 2 builder: the ship's 'BuffArray', when changed
+		const DeltaBuffsClass *buffs = Find_Changed<DeltaBuffsClass>(avatar->AuxData, "BuffArray");	// NAME 2 builder: the ship's 'BuffArray', when changed
 
 		bool shown = false;
 		if (buffs) {

@@ -40,7 +40,7 @@ template <class T>
 class ExprMathBuildVisitorClass : public ExprMathTreeVisitorClass	// NAME 3 [ExprMathBuildVisitorClass]
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
+	typedef typename ExprMathEval<T>::PtrType PtrType;	// NAME 2 builder: the node class's own pointer type; completes the node with the visitor (emission order)
 
 	ExprMathBuildVisitorClass(ExprMathEvalFactoryClass<T> *factory) : m_factory(factory)
 	{
@@ -118,7 +118,7 @@ template <class T>
 class ExprMathBuilderClass	// NAME 3 [ExprMathBuilderClass]
 {
 public:
-	typedef RefCountPtr<ExprMathEval<T> > PtrType;  // NAME 2 builder
+	typedef typename ExprMathBuildVisitorClass<T>::PtrType PtrType;	// NAME 2 builder: what the visitor gives; completes the visitor with the builder (emission order)
 
 	ExprMathBuilderClass(ExprLexer *lexer, ExprMathParser *parser, ExprMathEvalFactoryClass<T> *factory) :
 		m_lexer(lexer), m_parser(parser), m_factory(factory) {}
