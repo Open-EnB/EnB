@@ -498,4 +498,7 @@ void PDAEquipInterface::Clear_Mounts()
 **	form), which sends Cast out of line as the client has it. The destructor removes the mesh's fonts through
 **	0x6D2310 (the reference form). The FAIL_IF '!future_weapons' (l.363) is the client's own test: it fires when the
 **	ship's 'Inventory.FutureWeapons' is missing or its ChangeState is clear (0x5D2210's bytes test the same).
+**
+**	0x5D2C50 against the 2002 build (0x5AEE90), 2027-01-01: with its virtual Get_Client() put back, this source inlines the
+**	erase of Mounts.clear() and calls std::copy and _Destroy, as that body does (inlinetrace.py).
 */

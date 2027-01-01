@@ -57,4 +57,7 @@ bool PetitionStuckInterface::Unknown_A0()
 **	PingInterface's constructor 0x5D7630 follows. ui_petition.cpp makes the page.
 **	0x5D7420 is exact with the ship ID read through ClientClass::Get_Ship_ID() at the packet argument (its
 **	inline spends what the dead ship_id store did; DV3 2026-12-09, D302).
+**	The 2002 build agrees (0x5B33E0): with its virtual Get_Client() put back, VC6 calls _Tidy for the first string and
+**	inlines it for the second (152 of the 152 left) as that body has, and only with Get_Ship_ID() as an inline
+**	(inlinetrace.py, 2027-01-01).
 */

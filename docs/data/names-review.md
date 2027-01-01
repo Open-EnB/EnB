@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5423 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5836 | 25 |
-| 2 | one namer's description of what it is or does | 16551 | 2869 |
+| 2 | one namer's description of what it is or does | 16554 | 2869 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15783 | 3988 |
 
 ## For review (score 3 and below)
@@ -16488,9 +16488,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FOV` | `app/client/camera_manager.h:73` | sclient.cpp's |
 | 2 | `ShakeRandom` | `app/client/cameraeffects.cpp:16` | builder; was CameraEffectsRandom: the shake's random source (Owner->Unknown18's jitter), order-fit (bssorder: the client puts it before _PermStringInit, 2 variables; a weak tiebreak) |
 | 2 | `CameraEffectsBase` | `app/client/cameraeffects.cpp:24` | builder: the class's name |
-| 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
-| 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
-| 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `client` | `app/client/cameraeffects.cpp:92` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/cameraeffects.cpp:94` | builder |
 | 2 | `field` | `app/client/cameraeffects.cpp:96` | builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal) |
@@ -16500,10 +16497,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `self` | `app/client/cameraeffects.cpp:258` | builder: the space client (As_Space_Client) |
 | 2 | `CameraEffectsBase::CameraEffectsBase` | `app/client/cameraeffects.cpp:269` | builder |
 | 2 | `CameraEffectsBase::~CameraEffectsBase` | `app/client/cameraeffects.cpp:273` | builder: the class's name |
+| 2 | `time` | `app/client/cameraeffects.cpp:288` | builder: the frame time, an int here (converted after the IsActive test); the curve's value |
+| 2 | `value` | `app/client/cameraeffects.cpp:288` | builder: the frame time, an int here (converted after the IsActive test); the curve's value |
 | 2 | `self` | `app/client/cameraeffects.cpp:314` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/cameraeffects.cpp:318` | builder |
 | 2 | `max_power` | `app/client/cameraeffects.cpp:323` | builder: the 'MaxShieldPower' field |
 | 2 | `percent` | `app/client/cameraeffects.cpp:325` | builder: the 'ShieldPercent' field |
+| 2 | `time` | `app/client/cameraeffects.cpp:352` | builder: the frame time, an int here (converted after the IsActive test); the curve's value |
+| 2 | `value` | `app/client/cameraeffects.cpp:352` | builder: the frame time, an int here (converted after the IsActive test); the curve's value |
+| 2 | `time` | `app/client/cameraeffects.cpp:374` | builder: the frame time, an int here (converted after the IsActive test); the curve's value |
+| 2 | `value` | `app/client/cameraeffects.cpp:374` | builder: the frame time, an int here (converted after the IsActive test); the curve's value |
 | 2 | `TimedShakeEffectClass::TimedShakeEffectClass` | `app/client/cameraeffects.cpp:391` | builder |
 | 2 | `des_pos` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
 | 2 | `des_quat` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
@@ -17436,12 +17439,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pos` | `app/client/cpacket.cpp:2424` | builder |
 | 2 | `Is_Chat_Event_Flag_Set` | `app/client/cpacket.cpp:2484` | builder: the +0x10 flag passed to the chat panel |
 | 2 | `event` | `app/client/cpacket.cpp:2484` | builder: parameter of Is_Chat_Event_Flag_Set |
-| 2 | `Group_Status` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `sclient` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `message` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `index` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `end` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
-| 2 | `name` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy) |
+| 2 | `Group_Status` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body |
+| 2 | `sclient` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body |
+| 2 | `message` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body |
+| 2 | `index` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body |
+| 2 | `end` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body |
+| 2 | `name` | `app/client/cpacket.cpp:2486` | builder: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body |
 | 2 | `sclient` | `app/client/cpacket.cpp:2493` | builder |
 | 2 | `event_type` | `app/client/cpacket.cpp:2496` | builder |
 | 2 | `panel` | `app/client/cpacket.cpp:2500` | builder |
@@ -25724,9 +25727,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mode` | `app/common/manufacturing_defs.cpp:377` | builder: parameter of Mode_To_Bit_Flag |
 | 2 | `Bit_Flag_To_Mode` | `app/common/manufacturing_defs.cpp:394` | builder |
 | 2 | `flag` | `app/common/manufacturing_defs.cpp:394` | builder: parameter of Bit_Flag_To_Mode |
-| 2 | `device` | `app/common/manufacturing_defs.cpp:408` | builder: accumulated flag bits |
-| 2 | `value` | `app/common/manufacturing_defs.cpp:408` | builder: parameter of device |
-| 2 | `bits` | `app/common/manufacturing_defs.cpp:408` | builder: parameter of device |
+| 2 | `x845AA0` | `app/common/manufacturing_defs.cpp:408` | builder: accumulated flag bits |
+| 2 | `value` | `app/common/manufacturing_defs.cpp:408` | builder: parameter of x845AA0 |
+| 2 | `bits` | `app/common/manufacturing_defs.cpp:408` | builder: parameter of x845AA0 |
 | 2 | `flags` | `app/common/manufacturing_defs.cpp:417` | builder |
 | 2 | `mode` | `app/common/manufacturing_defs.cpp:422` | builder |
 | 2 | `for` | `app/common/manufacturing_defs.cpp:436` | builder |
