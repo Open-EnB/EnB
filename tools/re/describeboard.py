@@ -76,6 +76,8 @@ def collect(texts):
         if generated(texts[c.path]):
             continue
         for d in c.decls:
+            if d.name.lstrip('~') == (d.cls or '').split('::')[-1]:
+                continue        # a constructor or destructor has its class's name: the bounty board's
             if d.kind in KINDS and d.score == 1 and declcensus.UNKNOWN.search(d.name) and key(d) not in settled:
                 found.setdefault(key(d), d)
     units = collections.defaultdict(list)

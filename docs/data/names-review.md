@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5423 | 207 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5425 | 207 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5836 | 25 |
-| 2 | one namer's description of what it is or does | 16554 | 2869 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15783 | 3988 |
+| 3 | two models agree, and the name follows the conventions | 5814 | 25 |
+| 2 | one namer's description of what it is or does | 16756 | 2868 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15533 | 3964 |
 
 ## For review (score 3 and below)
 
@@ -1474,7 +1474,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/cpacket.cpp:2404` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/cpacket.cpp:2404` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/cpacket.cpp:2423` | untagged neutral name |
-| 1 | `Unknown_597080` | `app/client/cpacket.cpp:2486` | untagged neutral name |
 | 1 | `Unknown44` | `app/client/cpacket.cpp:2497` | untagged neutral name |
 | 1 | `UnknownD8` | `app/client/cpacket.cpp:2502` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/cpacket.cpp:2503` | untagged neutral name |
@@ -1497,10 +1496,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/cpacket.cpp:2858` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/cpacket.cpp:2858` | untagged neutral name |
 | 1 | `Unknown_5DA600` | `app/client/cpacket.cpp:2866` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/cpacket.cpp:3141` | untagged neutral name |
-| 1 | `Unknown_5981B0` | `app/client/cpacket.cpp:3143` | untagged neutral name |
-| 1 | `Unknown_598200` | `app/client/cpacket.cpp:3149` | untagged neutral name |
-| 1 | `Unknown_5982A0` | `app/client/cpacket.cpp:3153` | untagged neutral name |
 | 1 | `Unknown_74E710` | `app/client/cpacket.cpp:3179` | untagged neutral name |
 | 1 | `Unknown_74EB00` | `app/client/cpacket.cpp:3188` | untagged neutral name |
 | 1 | `Unknown_74E580` | `app/client/cpacket.cpp:3205` | untagged neutral name |
@@ -4405,7 +4400,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/sbaseview.cpp:145` | untagged neutral name |
 | 1 | `Unknown1B8` | `app/client/sbaseview.cpp:147` | untagged neutral name |
 | 1 | `Unknown1A8` | `app/client/sbaseview.cpp:152` | untagged neutral name |
-| 1 | `Unknown0F1` | `app/client/sbaseview.cpp:153` | untagged neutral name |
 | 1 | `Unknown1AC` | `app/client/sbaseview.cpp:156` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/sbaseview.cpp:158` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/sbaseview.cpp:182` | untagged neutral name |
@@ -4437,7 +4431,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74BA30` | `app/client/sbaseview.cpp:329` | untagged neutral name |
 | 1 | `Unknown_6A1B80` | `app/client/sbaseview.cpp:332` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/sbaseview.cpp:340` | untagged neutral name |
-| 1 | `Unknown_596770` | `app/client/sbaseview.cpp:347` | untagged neutral name |
 | 1 | `Unknown_69CBE0` | `app/client/sbaseview.cpp:353` | untagged neutral name |
 | 1 | `Unknown_69CC10` | `app/client/sbaseview.cpp:361` | untagged neutral name |
 | 1 | `Unknown_69CCD0` | `app/client/sbaseview.cpp:374` | untagged neutral name |
@@ -4850,7 +4843,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1390` | `app/client/sclient.cpp:348` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/sclient.cpp:350` | untagged neutral name |
 | 1 | `Unknown13BC` | `app/client/sclient.cpp:353` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/sclient.cpp:354` | untagged neutral name |
 | 1 | `Unknown13C1` | `app/client/sclient.cpp:355` | untagged neutral name |
 | 1 | `Unknown14EC` | `app/client/sclient.cpp:357` | untagged neutral name |
 | 1 | `Unknown14F0` | `app/client/sclient.cpp:358` | untagged neutral name |
@@ -5263,7 +5255,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1394` | `app/client/sclient.h:208` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/sclient.h:210` | untagged neutral name |
 | 1 | `Unknown13BC` | `app/client/sclient.h:213` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/sclient.h:214` | untagged neutral name |
 | 1 | `Unknown13C1` | `app/client/sclient.h:215` | untagged neutral name |
 | 1 | `Unknown13CC` | `app/client/sclient.h:218` | untagged neutral name |
 | 1 | `Unknown14EC` | `app/client/sclient.h:219` | untagged neutral name |
@@ -8011,118 +8002,43 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B7F518` | `app/client/ui_group.cpp:88` | neutral (D10) |
 | 1 | `UIGroupUnknownE8Class` | `app/client/ui_group.cpp:152` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/ui_group.cpp:155` | untagged neutral name |
-| 1 | `Unknown2C` | `app/client/ui_group.cpp:159` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/ui_group.cpp:160` | untagged neutral name |
-| 1 | `Unknown_592BB0` | `app/client/ui_group.cpp:171` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/ui_group.cpp:184` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_group.cpp:216` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/ui_group.cpp:217` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_group.cpp:234` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/ui_group.cpp:321` | untagged neutral name |
-| 1 | `Unknown1C` | `app/client/ui_group.cpp:322` | untagged neutral name |
-| 1 | `Unknown1D` | `app/client/ui_group.cpp:323` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/ui_group.cpp:331` | untagged neutral name |
-| 1 | `GroupMemberInfoClass::Unknown_5934A0` | `app/client/ui_group.cpp:401` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown64` | `app/client/ui_group.cpp:405` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_group.cpp:424` | untagged neutral name |
-| 1 | `GroupMemberInfoClass::Unknown_5935C0` | `app/client/ui_group.cpp:447` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_10` | `app/client/ui_group.cpp:450` | untagged neutral name |
-| 1 | `GroupMemberInfoClass::Unknown_593750` | `app/client/ui_group.cpp:493` | neutral: placeholder or filler name, not examined in the class rename |
-| 1 | `GroupMemberInfoClass::Unknown_593790` | `app/client/ui_group.cpp:503` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_5DCAE0` | `app/client/ui_group.cpp:507` | untagged neutral name |
-| 1 | `GroupMemberInfoClass::Unknown_593830` | `app/client/ui_group.cpp:513` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_6870E0` | `app/client/ui_group.cpp:557` | untagged neutral name |
-| 1 | `Unknown0E8` | `app/client/ui_group.cpp:604` | untagged neutral name |
-| 1 | `Unknown0EC` | `app/client/ui_group.cpp:605` | untagged neutral name |
-| 1 | `Unknown0F0` | `app/client/ui_group.cpp:606` | untagged neutral name |
-| 1 | `Unknown0F1` | `app/client/ui_group.cpp:607` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_group.cpp:612` | untagged neutral name |
-| 1 | `Unknown_5954C0` | `app/client/ui_group.cpp:631` | untagged neutral name |
 | 1 | `Unknown_64B2C0` | `app/client/ui_group.cpp:648` | untagged neutral name |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_group.cpp:666` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_group.cpp:675` | untagged neutral name |
-| 1 | `Unknown0E4` | `app/client/ui_group.cpp:677` | untagged neutral name |
-| 1 | `Unknown_596770` | `app/client/ui_group.cpp:692` | untagged neutral name |
-| 1 | `Unknown_5966A0` | `app/client/ui_group.cpp:694` | untagged neutral name |
-| 1 | `Unknown_597650` | `app/client/ui_group.cpp:696` | untagged neutral name |
 | 1 | `Unknown_BE5F34` | `app/client/ui_group.cpp:736` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_group.cpp:846` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_group.cpp:846` | untagged neutral name |
-| 1 | `Unknown_595530` | `app/client/ui_group.cpp:1021` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_group.cpp:1088` | untagged neutral name |
-| 1 | `Unknown_597310` | `app/client/ui_group.cpp:1089` | untagged neutral name |
 | 1 | `Unknown_5DC390` | `app/client/ui_group.cpp:1092` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_group.cpp:1099` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/ui_group.cpp:1118` | untagged neutral name |
-| 1 | `Unknown_597BF0` | `app/client/ui_group.cpp:1170` | untagged neutral name |
-| 1 | `Unknown_597820` | `app/client/ui_group.cpp:1177` | untagged neutral name |
 | 1 | `next` | `app/client/ui_group.cpp:1201` | neutral: placeholder or filler name, not examined in the class rename |
-| 1 | `Unknown_597D10` | `app/client/ui_group.cpp:1204` | untagged neutral name |
-| 1 | `Unknown_597B70` | `app/client/ui_group.cpp:1304` | untagged neutral name |
-| 1 | `Unknown_596E20` | `app/client/ui_group.cpp:1367` | untagged neutral name |
-| 1 | `Unknown_597000` | `app/client/ui_group.cpp:1421` | untagged neutral name |
-| 1 | `Unknown_597080` | `app/client/ui_group.cpp:1433` | untagged neutral name |
-| 1 | `Unknown_5975D0` | `app/client/ui_group.cpp:1516` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/ui_group.cpp:1519` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_group.cpp:1533` | untagged neutral name |
 | 1 | `Unknown_5978A0` | `app/client/ui_group.cpp:1577` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/ui_group.cpp:1669` | untagged neutral name |
-| 1 | `Unknown_5981B0` | `app/client/ui_group.cpp:1806` | untagged neutral name |
-| 1 | `Unknown_598200` | `app/client/ui_group.cpp:1819` | untagged neutral name |
-| 1 | `Unknown_5982A0` | `app/client/ui_group.cpp:1841` | untagged neutral name |
 | 1 | `ui_group.h` | `app/client/ui_group.h:4` | provisional header name for ui_group.cpp |
 | 1 | `owner` | `app/client/ui_group.h:22` | what it holds |
-| 1 | `Unknown_5934A0` | `app/client/ui_group.h:25` | untagged neutral name |
-| 1 | `Unknown_5935C0` | `app/client/ui_group.h:26` | untagged neutral name |
-| 1 | `Unknown_593750` | `app/client/ui_group.h:27` | untagged neutral name |
-| 1 | `Unknown_593790` | `app/client/ui_group.h:28` | untagged neutral name |
 | 1 | `text` | `app/client/ui_group.h:29` | neutral: parameter of Show_Symbol |
 | 1 | `time` | `app/client/ui_group.h:29` | neutral: parameter of Show_Symbol |
 | 1 | `index` | `app/client/ui_group.h:29` | neutral: parameter of Show_Symbol |
-| 1 | `Unknown_593830` | `app/client/ui_group.h:30` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/ui_group.h:36` | untagged neutral name |
-| 1 | `Unknown1C` | `app/client/ui_group.h:37` | untagged neutral name |
-| 1 | `Unknown1D` | `app/client/ui_group.h:38` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/ui_group.h:39` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/ui_group.h:40` | untagged neutral name |
-| 1 | `Unknown28` | `app/client/ui_group.h:41` | untagged neutral name |
-| 1 | `Unknown2C` | `app/client/ui_group.h:42` | neutral: +0x2C (0x595530 news one, 0x5935C0 calls its slot +0x10 every frame) |
-| 1 | `Unknown30` | `app/client/ui_group.h:43` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_group.h:44` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/ui_group.h:49` | neutral: +0x48 (0x5982A0: flag 0x800, 0x6603A0) |
-| 1 | `UIGroupUnknownE8Class` | `app/client/ui_group.h:57` | neutral (D10) |
+| 1 | `UIGroupUnknownE8Class` | `app/client/ui_group.h:57` | neutral: a class, named on the bounty board |
+| 1 | `UIGroupUnknownE8Class` | `app/client/ui_group.h:60` | neutral: destructor of the class above, no name to give |
 | 1 | `index` | `app/client/ui_group.h:62` | neutral: parameter of Highlight_Ship |
-| 1 | `Unknown_592BB0` | `app/client/ui_group.h:63` | untagged neutral name |
-| 1 | `owner` | `app/client/ui_group.h:67` | what 0x594040 passes |
+| 1 | `UIGroupUnknownE8Class` | `app/client/ui_group.h:67` | neutral: constructor of the class above |
+| 1 | `Unknown20` | `app/client/ui_group.h:72` | neutral: only zeroed, no reader found |
+| 1 | `Unknown24` | `app/client/ui_group.h:73` | neutral: only zeroed, no reader found |
+| 1 | `Unknown28` | `app/client/ui_group.h:74` | neutral: only zeroed, no reader found |
 | 1 | `view` | `app/client/ui_group.h:94` | neutral: parameter of Change_View |
-| 1 | `Unknown_5954C0` | `app/client/ui_group.h:95` | untagged neutral name |
-| 1 | `Unknown_5966A0` | `app/client/ui_group.h:97` | untagged neutral name |
-| 1 | `Unknown_595530` | `app/client/ui_group.h:99` | untagged neutral name |
-| 1 | `Unknown_596770` | `app/client/ui_group.h:100` | untagged neutral name |
-| 1 | `Unknown_597650` | `app/client/ui_group.h:101` | untagged neutral name |
-| 1 | `text` | `app/client/ui_group.h:102` | what the format takes |
-| 1 | `leader` | `app/client/ui_group.h:102` | what the format takes |
-| 1 | `Unknown_596E20` | `app/client/ui_group.h:102` | untagged neutral name |
-| 1 | `Unknown_597BF0` | `app/client/ui_group.h:103` | untagged neutral name |
-| 1 | `Unknown_597000` | `app/client/ui_group.h:108` | untagged neutral name |
-| 1 | `raise` | `app/client/ui_group.h:110` | neutral: parameter of model |
-| 1 | `Unknown_597310` | `app/client/ui_group.h:110` | untagged neutral name |
-| 1 | `Unknown_5975D0` | `app/client/ui_group.h:111` | untagged neutral name |
-| 1 | `text` | `app/client/ui_group.h:114` | the message's parts |
-| 1 | `name` | `app/client/ui_group.h:114` | the message's parts |
-| 1 | `index` | `app/client/ui_group.h:114` | the message's parts |
-| 1 | `Unknown_597080` | `app/client/ui_group.h:114` | untagged neutral name |
-| 1 | `Unknown_597820` | `app/client/ui_group.h:115` | untagged neutral name |
-| 1 | `Unknown_5978A0` | `app/client/ui_group.h:116` | untagged neutral name |
-| 1 | `Unknown_597B70` | `app/client/ui_group.h:119` | untagged neutral name |
-| 1 | `Unknown_597D10` | `app/client/ui_group.h:120` | untagged neutral name |
-| 1 | `Unknown_5981B0` | `app/client/ui_group.h:123` | untagged neutral name |
-| 1 | `Unknown_598200` | `app/client/ui_group.h:124` | untagged neutral name |
-| 1 | `Unknown_5982A0` | `app/client/ui_group.h:125` | untagged neutral name |
-| 1 | `Unknown0E4` | `app/client/ui_group.h:129` | untagged neutral name |
-| 1 | `Unknown0E8` | `app/client/ui_group.h:130` | untagged neutral name |
-| 1 | `Unknown0EC` | `app/client/ui_group.h:131` | untagged neutral name |
-| 1 | `Unknown0F0` | `app/client/ui_group.h:132` | untagged neutral name |
-| 1 | `Unknown0F1` | `app/client/ui_group.h:133` | untagged neutral name |
+| 1 | `Unknown_5978A0` | `app/client/ui_group.h:116` | neutral: same body as Notify_Member_Changed, no caller |
 | 1 | `Unknown_B7FB40` | `app/client/ui_groupfind.cpp:39` | neutral (D10) |
 | 1 | `Unknown_B7FB54` | `app/client/ui_groupfind.cpp:42` | neutral (D10) |
 | 1 | `Unknown148` | `app/client/ui_groupfind.cpp:54` | untagged neutral name |
@@ -8605,14 +8521,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0D9` | `app/client/ui_login.h:63` | neutral |
 | 1 | `Unknown_B81840` | `app/client/ui_manu.cpp:90` | neutral (D10) |
 | 1 | `Unknown_AF2D18` | `app/client/ui_manu.cpp:92` | neutral (D10): what 0x5B3A70 stores (read from .rdata) |
-| 1 | `Unknown0BA4` | `app/client/ui_manu.cpp:103` | untagged neutral name |
-| 1 | `Unknown0BA8` | `app/client/ui_manu.cpp:104` | untagged neutral name |
-| 1 | `Unknown0BAD` | `app/client/ui_manu.cpp:106` | untagged neutral name |
-| 1 | `Unknown0BAE` | `app/client/ui_manu.cpp:107` | untagged neutral name |
-| 1 | `Unknown0BB4` | `app/client/ui_manu.cpp:109` | untagged neutral name |
-| 1 | `Unknown0B80` | `app/client/ui_manu.cpp:113` | untagged neutral name |
 | 1 | `Unknown0CC` | `app/client/ui_manu.cpp:115` | untagged neutral name |
-| 1 | `Unknown98C` | `app/client/ui_manu.cpp:121` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_manu.cpp:123` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:150` | untagged neutral name |
 | 1 | `Unknown0B4` | `app/client/ui_manu.cpp:151` | untagged neutral name |
@@ -8641,124 +8550,62 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_06` | `app/client/ui_manu.cpp:309` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu.cpp:325` | untagged neutral name |
 | 1 | `ManufacturingInterface::Change_View` | `app/client/ui_manu.cpp:378` | neutral |
-| 1 | `Unknown_5B2820` | `app/client/ui_manu.cpp:410` | untagged neutral name |
 | 1 | `Unknown_69DC40` | `app/client/ui_manu.cpp:431` | untagged neutral name |
 | 1 | `Unknown_74BF80` | `app/client/ui_manu.cpp:436` | untagged neutral name |
-| 1 | `Unknown_5B3E00` | `app/client/ui_manu.cpp:441` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_manu.cpp:445` | untagged neutral name |
 | 1 | `Unknown_69DC60` | `app/client/ui_manu.cpp:453` | untagged neutral name |
 | 1 | `Unknown_695A00` | `app/client/ui_manu.cpp:462` | untagged neutral name |
-| 1 | `Unknown_5B5320` | `app/client/ui_manu.cpp:481` | untagged neutral name |
-| 1 | `Unknown_5B4680` | `app/client/ui_manu.cpp:498` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_manu.cpp:501` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu.cpp:534` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_manu.cpp:555` | untagged neutral name |
-| 1 | `Unknown_5B3850` | `app/client/ui_manu.cpp:577` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B1AF0` | `app/client/ui_manu.cpp:648` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B1C20` | `app/client/ui_manu.cpp:657` | neutral |
 | 1 | `Unknown4E4` | `app/client/ui_manu.cpp:674` | untagged neutral name |
-| 1 | `Unknown_5B3260` | `app/client/ui_manu.cpp:686` | untagged neutral name |
-| 1 | `Unknown_5B4850` | `app/client/ui_manu.cpp:689` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B1ED0` | `app/client/ui_manu.cpp:705` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B2060` | `app/client/ui_manu.cpp:720` | neutral |
-| 1 | `Unknown_5B2FE0` | `app/client/ui_manu.cpp:731` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu.cpp:777` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B2A80` | `app/client/ui_manu.cpp:865` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B2BD0` | `app/client/ui_manu.cpp:890` | neutral |
-| 1 | `Unknown084` | `app/client/ui_manu.cpp:901` | untagged neutral name |
-| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:907` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/ui_manu.cpp:913` | untagged neutral name |
-| 1 | `Unknown_5B2F20` | `app/client/ui_manu.cpp:928` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
+| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:974` | untagged neutral name |
 | 1 | `for` | `app/client/ui_manu.cpp:1018` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B39B0` | `app/client/ui_manu.cpp:1048` | neutral |
 | 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1072` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B3D70` | `app/client/ui_manu.cpp:1107` | neutral |
 | 1 | `a` | `app/client/ui_manu.cpp:1136` | neutral: existing primary-category scan index |
 | 1 | `b` | `app/client/ui_manu.cpp:1162` | neutral: existing category scan index |
 | 1 | `c` | `app/client/ui_manu.cpp:1186` | neutral: existing subcategory scan index |
-| 1 | `ManufacturingInterface::Unknown_5B4B10` | `app/client/ui_manu.cpp:1452` | neutral |
-| 1 | `unknown_item` | `app/client/ui_manu.cpp:1516` | untagged neutral name |
 | 1 | `validity` | `app/client/ui_manu.cpp:1534` | neutral: parameter of Get_Validity_Message |
 | 1 | `Unknown_74D990` | `app/client/ui_manu.cpp:1570` | untagged neutral name |
-| 1 | `Unknown_5B6D30` | `app/client/ui_manu.cpp:1763` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B6A80` | `app/client/ui_manu.cpp:1793` | neutral |
 | 1 | `ui_manu.h` | `app/client/ui_manu.h:4` | provisional header name for ui_manu.cpp |
 | 1 | `UIManuRowStruct` | `app/client/ui_manu.h:24` | neutral (D10) |
 | 1 | `DeltaItem` | `app/client/ui_manu.h:31` | neutral (D10): the bottom level |
-| 1 | `Unknown000` | `app/client/ui_manu.h:34` | untagged neutral name |
-| 1 | `Unknown084` | `app/client/ui_manu.h:35` | neutral |
-| 1 | `Unknown094` | `app/client/ui_manu.h:36` | untagged neutral name |
-| 1 | `Unknown1A8` | `app/client/ui_manu.h:37` | untagged neutral name |
-| 1 | `Unknown1AC` | `app/client/ui_manu.h:38` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/ui_manu.h:39` | untagged neutral name |
+| 1 | `Unknown000` | `app/client/ui_manu.h:34` | neutral: padding to the next offset read |
+| 1 | `Unknown094` | `app/client/ui_manu.h:36` | neutral: padding to the next offset read |
+| 1 | `Unknown1AC` | `app/client/ui_manu.h:38` | neutral: padding to the next offset read |
 | 1 | `UIManuLevel2Class` | `app/client/ui_manu.h:41` | neutral (D10) |
+| 1 | `Unknown000` | `app/client/ui_manu.h:44` | neutral: padding to the next offset read |
 | 1 | `UIManuLevel1Class` | `app/client/ui_manu.h:47` | neutral (D10) |
+| 1 | `Unknown000` | `app/client/ui_manu.h:50` | neutral: padding to the next offset read |
 | 1 | `UIManuNodeClass` | `app/client/ui_manu.h:53` | neutral (D10): the tree's root |
+| 1 | `Unknown000` | `app/client/ui_manu.h:56` | neutral: padding to the next offset read |
 | 1 | `UI_OPEN` | `app/client/ui_manu.h:71` | neutral (D10) |
 | 1 | `key` | `app/client/ui_manu.h:86` | InterfaceMemberClass's |
 | 1 | `view` | `app/client/ui_manu.h:87` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_manu.h:87` | neutral: parameter of Change_View |
-| 1 | `index` | `app/client/ui_manu.h:88` | neutral |
-| 1 | `show` | `app/client/ui_manu.h:88` | neutral |
-| 1 | `text` | `app/client/ui_manu.h:88` | neutral |
-| 1 | `Unknown_5B1AF0` | `app/client/ui_manu.h:88` | untagged neutral name |
-| 1 | `level` | `app/client/ui_manu.h:89` | neutral |
-| 1 | `Unknown_5B1C20` | `app/client/ui_manu.h:89` | untagged neutral name |
-| 1 | `row` | `app/client/ui_manu.h:90` | neutral |
-| 1 | `Unknown_5B1ED0` | `app/client/ui_manu.h:90` | untagged neutral name |
-| 1 | `index` | `app/client/ui_manu.h:91` | neutral |
-| 1 | `Unknown_5B2060` | `app/client/ui_manu.h:91` | untagged neutral name |
 | 1 | `row` | `app/client/ui_manu.h:92` | neutral: parameter of Highlight_Row |
-| 1 | `Unknown_5B2820` | `app/client/ui_manu.h:94` | neutral |
 | 1 | `top` | `app/client/ui_manu.h:95` | neutral: parameter of top |
-| 1 | `name` | `app/client/ui_manu.h:98` | neutral |
-| 1 | `text` | `app/client/ui_manu.h:98` | neutral |
-| 1 | `index` | `app/client/ui_manu.h:98` | neutral |
-| 1 | `Unknown_5B2A80` | `app/client/ui_manu.h:98` | untagged neutral name |
-| 1 | `arg` | `app/client/ui_manu.h:100` | what 0x5B2060 passes |
-| 1 | `Unknown_5B2BD0` | `app/client/ui_manu.h:100` | untagged neutral name |
-| 1 | `Unknown_5B2FE0` | `app/client/ui_manu.h:101` | neutral |
 | 1 | `level` | `app/client/ui_manu.h:103` | neutral: parameter of Update_Category_Icon |
-| 1 | `Unknown_5B2F20` | `app/client/ui_manu.h:104` | neutral |
-| 1 | `Unknown_5B3260` | `app/client/ui_manu.h:105` | neutral: (D10); not testable against the thunk order (the class has no anchor) |
-| 1 | `list` | `app/client/ui_manu.h:105` | neutral: parameter of Unknown_5B3260 |
 | 1 | `force` | `app/client/ui_manu.h:106` | neutral: parameter of listed |
 | 1 | `all` | `app/client/ui_manu.h:107` | neutral: parameter of Show_Previous_Attempts |
-| 1 | `Unknown_5B3850` | `app/client/ui_manu.h:108` | neutral |
-| 1 | `Unknown_5B5320` | `app/client/ui_manu.h:109` | neutral |
-| 1 | `Unknown_5B4680` | `app/client/ui_manu.h:110` | neutral |
-| 1 | `Unknown_5B4850` | `app/client/ui_manu.h:111` | neutral |
-| 1 | `Unknown0B80` | `app/client/ui_manu.h:112` | untagged neutral name |
 | 1 | `i` | `app/client/ui_manu.h:113` | neutral: parameter of Clear_All_Picks |
-| 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:115` | untagged neutral name |
-| 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:116` | neutral |
-| 1 | `Unknown_5B4B10` | `app/client/ui_manu.h:117` | untagged neutral name |
 | 1 | `tree` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
 | 1 | `a` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
 | 1 | `tree` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
 | 1 | `a` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
 | 1 | `b` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `tree` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `a` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `b` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `c` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `Unknown_5B3D70` | `app/client/ui_manu.h:121` | untagged neutral name |
+| 1 | `tree` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
+| 1 | `a` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
+| 1 | `b` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
+| 1 | `c` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
 | 1 | `id` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `tech_level` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `plain` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `on` | `app/client/ui_manu.h:124` | neutral: parameter of Set_Tech_Level_Filter |
-| 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of source |
-| 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:125` | untagged neutral name |
-| 1 | `Unknown_5B6D30` | `app/client/ui_manu.h:127` | neutral |
 | 1 | `Unknown0B4` | `app/client/ui_manu.h:131` | neutral: +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on) |
 | 1 | `Unknown0CC` | `app/client/ui_manu.h:135` | neutral: +0x0CC (+0xD0..+0xE4: slot +0x54's buttons 'exit', the category columns 'item00' / 'cat00' / 'sub00', 'recent00', 'go') |
-| 1 | `Unknown98C` | `app/client/ui_manu.h:142` | untagged neutral name |
-| 1 | `Unknown0BA4` | `app/client/ui_manu.h:149` | untagged neutral name |
-| 1 | `Unknown0BA8` | `app/client/ui_manu.h:150` | untagged neutral name |
-| 1 | `Unknown0BAD` | `app/client/ui_manu.h:152` | untagged neutral name |
-| 1 | `Unknown0BAE` | `app/client/ui_manu.h:153` | untagged neutral name |
-| 1 | `Unknown0BB4` | `app/client/ui_manu.h:155` | untagged neutral name |
 | 1 | `Unknown_B81E78` | `app/client/ui_manu_util.cpp:13` | neutral: unread, client 0xB81E78 |
 | 1 | `Unknown48` | `app/client/ui_manu_util.cpp:19` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu_util.cpp:42` | untagged neutral name |
@@ -10530,64 +10377,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B894D8` | `app/client/ui_ship_cust.cpp:120` | client .data 0xB894D8 (unread; behind WingStyleNames, whose end is its loops' bound) |
 | 1 | `Unknown_30` | `app/client/ui_ship_cust.cpp:125` | untagged neutral name |
 | 1 | `Unknown234` | `app/client/ui_ship_cust.cpp:126` | untagged neutral name |
-| 1 | `Unknown235` | `app/client/ui_ship_cust.cpp:127` | untagged neutral name |
 | 1 | `Unknown236` | `app/client/ui_ship_cust.cpp:128` | untagged neutral name |
-| 1 | `Unknown237` | `app/client/ui_ship_cust.cpp:129` | untagged neutral name |
 | 1 | `Unknown238` | `app/client/ui_ship_cust.cpp:130` | untagged neutral name |
-| 1 | `Unknown239` | `app/client/ui_ship_cust.cpp:131` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/ui_ship_cust.cpp:132` | untagged neutral name |
-| 1 | `Unknown2D4` | `app/client/ui_ship_cust.cpp:133` | untagged neutral name |
-| 1 | `Unknown2D8` | `app/client/ui_ship_cust.cpp:134` | untagged neutral name |
-| 1 | `Unknown2DC` | `app/client/ui_ship_cust.cpp:135` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/ui_ship_cust.cpp:140` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/ui_ship_cust.cpp:142` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/ui_ship_cust.cpp:143` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/ui_ship_cust.cpp:144` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/ui_ship_cust.cpp:145` | untagged neutral name |
-| 1 | `Unknown334` | `app/client/ui_ship_cust.cpp:147` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/ui_ship_cust.cpp:150` | untagged neutral name |
 | 1 | `Unknown_69DC60` | `app/client/ui_ship_cust.cpp:159` | untagged neutral name |
 | 1 | `Unknown_80` | `app/client/ui_ship_cust.cpp:161` | untagged neutral name |
 | 1 | `Unknown_80C180` | `app/client/ui_ship_cust.cpp:162` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_ship_cust.cpp:163` | untagged neutral name |
-| 1 | `Unknown_61AF50` | `app/client/ui_ship_cust.cpp:168` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_ship_cust.cpp:171` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/ui_ship_cust.cpp:179` | untagged neutral name |
-| 1 | `Unknown_61E730` | `app/client/ui_ship_cust.cpp:184` | untagged neutral name |
 | 1 | `Unknown_69DC40` | `app/client/ui_ship_cust.cpp:192` | untagged neutral name |
 | 1 | `Desc` | `app/client/ui_ship_cust.cpp:194` | neutral |
 | 1 | `Unknown_80C220` | `app/client/ui_ship_cust.cpp:200` | untagged neutral name |
 | 1 | `Unknown_74` | `app/client/ui_ship_cust.cpp:201` | untagged neutral name |
 | 1 | `Unknown_80C540` | `app/client/ui_ship_cust.cpp:203` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_ship_cust.cpp:204` | untagged neutral name |
-| 1 | `Unknown_61BD80` | `app/client/ui_ship_cust.cpp:210` | untagged neutral name |
-| 1 | `Unknown_61E8E0` | `app/client/ui_ship_cust.cpp:211` | untagged neutral name |
-| 1 | `Unknown_61F1D0` | `app/client/ui_ship_cust.cpp:217` | untagged neutral name |
-| 1 | `Unknown_61F180` | `app/client/ui_ship_cust.cpp:230` | untagged neutral name |
-| 1 | `Unknown_61A4D0` | `app/client/ui_ship_cust.cpp:234` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ui_ship_cust.cpp:236` | untagged neutral name |
-| 1 | `Unknown_61DF80` | `app/client/ui_ship_cust.cpp:237` | untagged neutral name |
-| 1 | `Unknown_61B170` | `app/client/ui_ship_cust.cpp:238` | untagged neutral name |
-| 1 | `Unknown_61BAC0` | `app/client/ui_ship_cust.cpp:252` | untagged neutral name |
-| 1 | `Unknown_61EF60` | `app/client/ui_ship_cust.cpp:278` | untagged neutral name |
-| 1 | `Unknown_61AFC0` | `app/client/ui_ship_cust.cpp:290` | untagged neutral name |
-| 1 | `Unknown_61D200` | `app/client/ui_ship_cust.cpp:312` | untagged neutral name |
-| 1 | `Unknown_61B0F0` | `app/client/ui_ship_cust.cpp:314` | untagged neutral name |
-| 1 | `Unknown_61B130` | `app/client/ui_ship_cust.cpp:316` | untagged neutral name |
-| 1 | `Unknown_61D230` | `app/client/ui_ship_cust.cpp:332` | untagged neutral name |
-| 1 | `Unknown_61B580` | `app/client/ui_ship_cust.cpp:341` | untagged neutral name |
-| 1 | `Unknown_61DBF0` | `app/client/ui_ship_cust.cpp:389` | untagged neutral name |
-| 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.cpp:413` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_ship_cust.cpp:427` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_ship_cust.cpp:431` | untagged neutral name |
-| 1 | `Unknown_AF77B4` | `app/client/ui_ship_cust.cpp:622` | neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
-| 1 | `Unknown_AF77B8` | `app/client/ui_ship_cust.cpp:623` | neutral (D10) |
-| 1 | `Unknown_AF77BC` | `app/client/ui_ship_cust.cpp:624` | neutral (D10) |
-| 1 | `Unknown_61BC50` | `app/client/ui_ship_cust.cpp:698` | untagged neutral name |
-| 1 | `Unknown_61F690` | `app/client/ui_ship_cust.cpp:725` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_ship_cust.cpp:727` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_ship_cust.cpp:729` | untagged neutral name |
-| 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.cpp:777` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:780` | untagged neutral name |
 | 1 | `Unknown_621790` | `app/client/ui_ship_cust.cpp:812` | untagged neutral name |
 | 1 | `Unknown054` | `app/client/ui_ship_cust.cpp:813` | untagged neutral name |
@@ -10598,20 +10405,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/ui_ship_cust.cpp:845` | untagged neutral name |
 | 1 | `Unknown65` | `app/client/ui_ship_cust.cpp:847` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_ship_cust.cpp:852` | untagged neutral name |
-| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.cpp:868` | untagged neutral name |
 | 1 | `robj` | `app/client/ui_ship_cust.cpp:869` | neutral: restates the type |
 | 1 | `Unknown_496C00` | `app/client/ui_ship_cust.cpp:869` | untagged neutral name |
-| 1 | `Unknown_61B510` | `app/client/ui_ship_cust.cpp:870` | untagged neutral name |
-| 1 | `Unknown_61D180` | `app/client/ui_ship_cust.cpp:887` | untagged neutral name |
-| 1 | `Unknown_61B760` | `app/client/ui_ship_cust.cpp:1098` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/ui_ship_cust.cpp:1109` | untagged neutral name |
 | 1 | `Unknown_671300Class` | `app/client/ui_ship_cust.cpp:1110` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/ui_ship_cust.cpp:1111` | untagged neutral name |
 | 1 | `Unknown_5859A0` | `app/client/ui_ship_cust.cpp:1112` | untagged neutral name |
-| 1 | `Unknown_61BA80` | `app/client/ui_ship_cust.cpp:1121` | untagged neutral name |
-| 1 | `Unknown_61BCE0` | `app/client/ui_ship_cust.cpp:1130` | untagged neutral name |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.cpp:1201` | untagged neutral name |
-| 1 | `Unknown_61DAB0` | `app/client/ui_ship_cust.cpp:1289` | untagged neutral name |
 | 1 | `Unknown_B08CB8` | `app/client/ui_ship_cust.cpp:1323` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/ui_ship_cust.cpp:1324` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_ship_cust.cpp:1325` | untagged neutral name |
@@ -10621,8 +10421,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.cpp:2034` | untagged neutral name |
 | 1 | `StarbaseShipCustomizeInterface::Unknown_61E8B0` | `app/client/ui_ship_cust.cpp:2045` | neutral: returns client->Unknown_74C960(AvatarID), element type unnamed |
 | 1 | `Unknown_74C960` | `app/client/ui_ship_cust.cpp:2048` | untagged neutral name |
-| 1 | `Unknown320` | `app/client/ui_ship_cust.cpp:2064` | untagged neutral name |
-| 1 | `Unknown328` | `app/client/ui_ship_cust.cpp:2087` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_ship_cust.cpp:2106` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_ship_cust.cpp:2120` | untagged neutral name |
 | 1 | `Unknown_849AC0` | `app/client/ui_ship_cust.cpp:2141` | untagged neutral name |
@@ -10632,61 +10430,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown620D20Class` | `app/client/ui_ship_cust.h:47` | untagged neutral name |
 | 1 | `view` | `app/client/ui_ship_cust.h:50` | neutral: parameter of StarbaseShipCustomizeInterface |
 | 1 | `layer` | `app/client/ui_ship_cust.h:50` | neutral: parameter of StarbaseShipCustomizeInterface |
-| 1 | `Unknown_61A4D0` | `app/client/ui_ship_cust.h:55` | untagged neutral name |
-| 1 | `style` | `app/client/ui_ship_cust.h:57` | neutral: parameter of on |
-| 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.h:57` | untagged neutral name |
-| 1 | `all` | `app/client/ui_ship_cust.h:58` | neutral: parameter of id |
-| 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.h:58` | untagged neutral name |
-| 1 | `Unknown_61AFC0` | `app/client/ui_ship_cust.h:59` | untagged neutral name |
-| 1 | `Unknown_61AF50` | `app/client/ui_ship_cust.h:60` | untagged neutral name |
-| 1 | `Unknown_61B0F0` | `app/client/ui_ship_cust.h:61` | untagged neutral name |
-| 1 | `Unknown_61B130` | `app/client/ui_ship_cust.h:62` | untagged neutral name |
-| 1 | `Unknown_61B510` | `app/client/ui_ship_cust.h:63` | untagged neutral name |
-| 1 | `Unknown_61B580` | `app/client/ui_ship_cust.h:64` | untagged neutral name |
-| 1 | `Unknown_61B760` | `app/client/ui_ship_cust.h:65` | untagged neutral name |
-| 1 | `Unknown_61BA80` | `app/client/ui_ship_cust.h:66` | untagged neutral name |
-| 1 | `Unknown_61B170` | `app/client/ui_ship_cust.h:67` | untagged neutral name |
-| 1 | `Unknown_61BAC0` | `app/client/ui_ship_cust.h:68` | untagged neutral name |
-| 1 | `Unknown_61BC50` | `app/client/ui_ship_cust.h:69` | untagged neutral name |
-| 1 | `Unknown_61BD80` | `app/client/ui_ship_cust.h:70` | untagged neutral name |
-| 1 | `Unknown_61BCE0` | `app/client/ui_ship_cust.h:71` | untagged neutral name |
-| 1 | `Unknown_61D180` | `app/client/ui_ship_cust.h:73` | untagged neutral name |
-| 1 | `Unknown_61D1C0` | `app/client/ui_ship_cust.h:74` | untagged neutral name |
-| 1 | `Unknown_61D200` | `app/client/ui_ship_cust.h:75` | untagged neutral name |
-| 1 | `Unknown_61D230` | `app/client/ui_ship_cust.h:76` | untagged neutral name |
-| 1 | `Unknown_61DAB0` | `app/client/ui_ship_cust.h:77` | untagged neutral name |
-| 1 | `Unknown_61DBF0` | `app/client/ui_ship_cust.h:78` | untagged neutral name |
-| 1 | `Unknown_61DF80` | `app/client/ui_ship_cust.h:79` | untagged neutral name |
 | 1 | `Unknown_61E8B0` | `app/client/ui_ship_cust.h:80` | neutral: returns client->Unknown_74C960(AvatarID), element type unnamed |
-| 1 | `Unknown_61E8E0` | `app/client/ui_ship_cust.h:81` | untagged neutral name |
-| 1 | `Unknown_61EF60` | `app/client/ui_ship_cust.h:82` | untagged neutral name |
-| 1 | `Unknown_61F180` | `app/client/ui_ship_cust.h:84` | untagged neutral name |
-| 1 | `Unknown_61F690` | `app/client/ui_ship_cust.h:85` | untagged neutral name |
-| 1 | `Unknown_61F1D0` | `app/client/ui_ship_cust.h:86` | untagged neutral name |
-| 1 | `Unknown_61E730` | `app/client/ui_ship_cust.h:88` | untagged neutral name |
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.h:89` | neutral mesh wrappers (D10); name follows the called API. 0x61E860 / 0x61E880 |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.h:89` | untagged neutral name |
-| 1 | `Unknown234` | `app/client/ui_ship_cust.h:91` | untagged neutral name |
-| 1 | `Unknown235` | `app/client/ui_ship_cust.h:92` | untagged neutral name |
-| 1 | `Unknown236` | `app/client/ui_ship_cust.h:93` | untagged neutral name |
-| 1 | `Unknown237` | `app/client/ui_ship_cust.h:94` | untagged neutral name |
-| 1 | `Unknown238` | `app/client/ui_ship_cust.h:95` | untagged neutral name |
-| 1 | `Unknown239` | `app/client/ui_ship_cust.h:96` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/ui_ship_cust.h:97` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/ui_ship_cust.h:98` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/ui_ship_cust.h:99` | untagged neutral name |
-| 1 | `Unknown2D4` | `app/client/ui_ship_cust.h:100` | untagged neutral name |
-| 1 | `Unknown2D8` | `app/client/ui_ship_cust.h:101` | untagged neutral name |
-| 1 | `Unknown2DC` | `app/client/ui_ship_cust.h:102` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/ui_ship_cust.h:108` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/ui_ship_cust.h:111` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/ui_ship_cust.h:112` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/ui_ship_cust.h:113` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/ui_ship_cust.h:114` | untagged neutral name |
-| 1 | `Unknown31C` | `app/client/ui_ship_cust.h:115` | untagged neutral name |
-| 1 | `Unknown320` | `app/client/ui_ship_cust.h:116` | neutral |
-| 1 | `Unknown328` | `app/client/ui_ship_cust.h:117` | neutral |
-| 1 | `Unknown334` | `app/client/ui_ship_cust.h:119` | untagged neutral name |
+| 1 | `Unknown234` | `app/client/ui_ship_cust.h:91` | neutral: only cleared by the constructor, no reader found |
+| 1 | `Unknown236` | `app/client/ui_ship_cust.h:93` | neutral: only cleared by the constructor, no reader found |
+| 1 | `Unknown238` | `app/client/ui_ship_cust.h:95` | neutral: only cleared by the constructor, no reader found |
+| 1 | `Unknown31C` | `app/client/ui_ship_cust.h:115` | neutral: padding |
 | 1 | `Unknown_BE5E2C` | `app/client/ui_shipcust.cpp:124` | neutral (D10) |
 | 1 | `Unknown_B89C98` | `app/client/ui_shipcust.cpp:128` | client .data 0xB89C98 (unread; behind Wing_Style_Names) |
 | 1 | `Unknown620D20Class::Unknown620D20Class` | `app/client/ui_shipcust.cpp:139` | neutral |
@@ -21017,6 +20767,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ViewMode` | `app/client/sclient.h:198` | what Do_Frame's asserts show |
 | 2 | `Task` | `app/client/sclient.h:204` | what it holds |
 | 2 | `Get_Tractor_Target_ID` | `app/client/sclient.h:211` | builder: parameter of TractorTargetID |
+| 2 | `IsFormationActive` | `app/client/sclient.h:214` | builder: set and cleared with the group's formation (GroupInterface::Set_Formation_Active); was Unknown13C0 |
 | 2 | `Text` | `app/client/sclient.h:216` | what it holds |
 | 2 | `Font` | `app/client/sclient.h:217` | what it holds |
 | 2 | `Get_Client` | `app/client/sclient.h:230` | what it returns |
@@ -22738,6 +22489,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_gm_view_missions.h:23` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_gm_view_missions.h:26` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `on` | `app/client/ui_gm_view_missions.h:34` | builder: parameter of selected |
+| 2 | `index` | `app/client/ui_group.cpp:178` | builder: the highlighted ship |
+| 2 | `fraction` | `app/client/ui_group.cpp:181` | builder: blink phase |
 | 2 | `aux` | `app/client/ui_group.cpp:230` | builder: holds ((Owner->Client)->As_Space_Client())->AuxData |
 | 2 | `group` | `app/client/ui_group.cpp:238` | builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client) |
 | 2 | `if` | `app/client/ui_group.cpp:239` | builder |
@@ -22759,6 +22512,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `modifier` | `app/client/ui_group.cpp:736` | builder: a right-button event (GadgetClass's RIGHTPRESS / RIGHTRELEASE) |
 | 2 | `for` | `app/client/ui_group.cpp:1026` | builder |
 | 2 | `member` | `app/client/ui_group.cpp:1027` | builder |
+| 2 | `frame` | `app/client/ui_group.cpp:1035` | builder: the row's 'group' sub-object |
+| 2 | `target` | `app/client/ui_group.cpp:1051` | builder: the ASSIST, HELP and BOOT button models |
 | 2 | `avatar` | `app/client/ui_group.cpp:1106` | builder: the group member's avatar |
 | 2 | `GroupInterface::Get_Member` | `app/client/ui_group.cpp:1135` | builder |
 | 2 | `name` | `app/client/ui_group.cpp:1135` | builder: parameter of GroupInterface::Get_Member |
@@ -22801,16 +22556,72 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `aux` | `app/client/ui_group.cpp:1873` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1875` | builder: the GroupInfo field (set) |
 | 2 | `Get_Interface` | `app/client/ui_group.h:24` | builder: the asserts' |
+| 2 | `Release_Frame` | `app/client/ui_group.h:25` | builder; was Unknown_5934A0: the four buttons and the frame model are released |
+| 2 | `Update_Timers` | `app/client/ui_group.h:26` | builder; was Unknown_5935C0: runs the two countdowns and the power display |
+| 2 | `Has_Presence_Changed` | `app/client/ui_group.h:27` | builder; was Unknown_593750: the object appeared or went |
+| 2 | `Release_Displays` | `app/client/ui_group.h:28` | builder; was Unknown_593790: symbol, power display and anchor released |
+| 2 | `Set_Symbol_Anchor` | `app/client/ui_group.h:30` | builder; was Unknown_593830: the frame the symbol hangs on |
+| 2 | `object` | `app/client/ui_group.h:30` | builder: parameter of Set_Symbol_Anchor |
 | 2 | `Name` | `app/client/ui_group.h:34` | the assert's name |
 | 2 | `ID` | `app/client/ui_group.h:35` | what it holds |
+| 2 | `FormationPosition` | `app/client/ui_group.h:36` | builder; was Unknown18: the formation slot Add_Member gets |
+| 2 | `IsObjectPresent` | `app/client/ui_group.h:37` | builder; was Unknown1C: Find_Object(ID) found it at the last build |
+| 2 | `IsSymbolClickable` | `app/client/ui_group.h:38` | builder; was Unknown1D: the symbol gets a CONTEXT button |
+| 2 | `AssistFlashTime` | `app/client/ui_group.h:39` | builder; was Unknown20: seconds the ASSIST button keeps flashing |
+| 2 | `SymbolTime` | `app/client/ui_group.h:40` | builder; was Unknown24: seconds the symbol stays |
+| 2 | `SymbolName` | `app/client/ui_group.h:41` | builder; was Unknown28: the symbol model's name |
+| 2 | `PowerDisplay` | `app/client/ui_group.h:42` | builder; was Unknown2C: the member's shield / hull display |
+| 2 | `SymbolAnchor` | `app/client/ui_group.h:43` | builder; was Unknown30: the model whose 'icon' bone takes the symbol |
+| 2 | `FrameModel` | `app/client/ui_group.h:44` | builder; was Unknown34: the tsi03a_frame model of the row |
+| 2 | `AssistButton` | `app/client/ui_group.h:49` | builder; was Unknown48: its tooltip is ASSIST |
+| 2 | `Release_Formation_Model` | `app/client/ui_group.h:63` | builder; was Unknown_592BB0: drops the formation model and its ships |
+| 2 | `owner` | `app/client/ui_group.h:67` | builder: parameter of UIGroupUnknownE8Class |
+| 2 | `HighlightedShip` | `app/client/ui_group.h:75` | builder; was Unknown2C: index of the highlighted ship, -1 none |
+| 2 | `HighlightTime` | `app/client/ui_group.h:76` | builder; was Unknown30: seconds of highlight left |
 | 2 | `Process_Input` | `app/client/ui_group.h:91` | d24: override of the NAME 5 virtual |
 | 2 | `manager` | `app/client/ui_group.h:92` | builder: parameter of Install_Control_Keys |
 | 2 | `manager` | `app/client/ui_group.h:93` | builder: parameter of Remove_Control_Keys |
 | 2 | `arg` | `app/client/ui_group.h:94` | builder: parameter of Change_View |
+| 2 | `Hide_Member_Names` | `app/client/ui_group.h:95` | builder; was Unknown_5954C0: the NAMEnn texts hidden |
 | 2 | `end` | `app/client/ui_group.h:96` | builder: the asserts' |
 | 2 | `name` | `app/client/ui_group.h:96` | builder: parameter of end |
+| 2 | `Update_Members` | `app/client/ui_group.h:97` | builder; was Unknown_5966A0: rebuild on a presence change, then the timers |
+| 2 | `Build_Member_List` | `app/client/ui_group.h:99` | builder; was Unknown_595530: builds the member rows |
+| 2 | `Sync_Group_Info` | `app/client/ui_group.h:100` | builder; was Unknown_596770: GroupInfo applied to Members |
+| 2 | `all` | `app/client/ui_group.h:100` | builder: parameter of Sync_Group_Info |
+| 2 | `Process_Message_Boxes` | `app/client/ui_group.h:101` | builder; was Unknown_597650: answers of the GROUP_INVITE / GROUP_LEAVE boxes |
+| 2 | `Send_Symbol_Chat` | `app/client/ui_group.h:102` | builder; was Unknown_596E20 |
+| 2 | `text` | `app/client/ui_group.h:102` | builder: parameter of Send_Symbol_Chat |
+| 2 | `leader` | `app/client/ui_group.h:102` | builder: parameter of Send_Symbol_Chat |
+| 2 | `Show_Group_Controls` | `app/client/ui_group.h:103` | builder; was Unknown_597BF0: the formation buttons and panel shown |
 | 2 | `it` | `app/client/ui_group.h:106` | builder: parameter of end |
+| 2 | `Enable_Member_Buttons` | `app/client/ui_group.h:108` | builder; was Unknown_597000 |
+| 2 | `on` | `app/client/ui_group.h:108` | builder: parameter of Enable_Member_Buttons |
+| 2 | `Set_Bar_Sort_Levels` | `app/client/ui_group.h:110` | builder; was Unknown_597310 |
+| 2 | `model` | `app/client/ui_group.h:110` | builder: parameter of Set_Bar_Sort_Levels |
+| 2 | `raise` | `app/client/ui_group.h:110` | builder: parameter of Set_Bar_Sort_Levels |
+| 2 | `Ask_Leave_Group` | `app/client/ui_group.h:111` | builder; was Unknown_5975D0 |
+| 2 | `Show_Member_Symbol` | `app/client/ui_group.h:114` | builder; was Unknown_597080 |
+| 2 | `text` | `app/client/ui_group.h:114` | builder: parameter of Show_Member_Symbol |
+| 2 | `name` | `app/client/ui_group.h:114` | builder: parameter of Show_Member_Symbol |
+| 2 | `leader` | `app/client/ui_group.h:114` | builder: parameter of Show_Member_Symbol |
+| 2 | `Notify_Member_Changed` | `app/client/ui_group.h:115` | builder; was Unknown_597820: called when a member is added or removed |
+| 2 | `id` | `app/client/ui_group.h:115` | builder: parameter of Notify_Member_Changed |
+| 2 | `id` | `app/client/ui_group.h:116` | builder: parameter of Unknown_5978A0 |
+| 2 | `Set_Formation_Active` | `app/client/ui_group.h:119` | builder; was Unknown_597B70: the space client's +0x13C0 |
+| 2 | `active` | `app/client/ui_group.h:119` | builder: parameter of Set_Formation_Active |
+| 2 | `Hide_Group_Controls` | `app/client/ui_group.h:120` | builder; was Unknown_597D10: the pair of Show_Group_Controls |
+| 2 | `Clear_Formation_Alert` | `app/client/ui_group.h:123` | builder; was Unknown_5981B0: CTA_RESPONSE type 14 |
+| 2 | `Set_Formation_Alert` | `app/client/ui_group.h:124` | builder; was Unknown_598200: CTA_RESPONSE type 15 flashes the FORMATION button |
+| 2 | `on` | `app/client/ui_group.h:124` | builder: parameter of Set_Formation_Alert |
+| 2 | `Flash_Assist_Button` | `app/client/ui_group.h:125` | builder; was Unknown_5982A0 |
+| 2 | `avatar_id` | `app/client/ui_group.h:125` | builder: parameter of Flash_Assist_Button |
 | 2 | `Members` | `app/client/ui_group.h:127` | builder: the asserts' |
+| 2 | `FormationPanel` | `app/client/ui_group.h:129` | builder; was Unknown0E4: the formation_butto sub-object |
+| 2 | `FormationDisplay` | `app/client/ui_group.h:130` | builder; was Unknown0E8: the formation model with its ships |
+| 2 | `FormationAlertTime` | `app/client/ui_group.h:131` | builder; was Unknown0EC: seconds the FORMATION button keeps flashing |
+| 2 | `AreFormationButtonsVisible` | `app/client/ui_group.h:132` | builder; was Unknown0F0 |
+| 2 | `IsStarbaseView` | `app/client/ui_group.h:133` | builder; was Unknown0F1: set only by the starbase view; formation controls off |
 | 2 | `UIGroupFindPlayerInfoClass` | `app/client/ui_groupfind.h:17` | what PlayersInfo holds (the assert's 'PlayersInfo') |
 | 2 | `Name` | `app/client/ui_groupfind.h:23` | its style's |
 | 2 | `Level` | `app/client/ui_groupfind.h:25` | its style's |
@@ -23196,9 +23007,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field, when set |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder: parameter of valid |
-| 2 | `force` | `app/client/ui_manu.cpp:890` | builder: parameter of ManufacturingInterface::Unknown_5B2BD0 |
+| 2 | `pick` | `app/client/ui_manu.cpp:852` | builder: the picked list entry |
+| 2 | `ManufacturingInterface::Update_Category_List` | `app/client/ui_manu.cpp:890` | builder |
+| 2 | `force` | `app/client/ui_manu.cpp:890` | builder: parameter of ManufacturingInterface::Update_Category_List |
 | 2 | `categories` | `app/client/ui_manu.cpp:893` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `a` | `app/client/ui_manu.cpp:906` | builder: the pick on level 0 |
+| 2 | `a` | `app/client/ui_manu.cpp:912` | builder: the picks on levels 0 and 1 |
+| 2 | `b` | `app/client/ui_manu.cpp:912` | builder: the picks on levels 0 and 1 |
 | 2 | `list` | `app/client/ui_manu.cpp:932` | builder |
+| 2 | `a` | `app/client/ui_manu.cpp:943` | builder: the pick on level 0 |
+| 2 | `b` | `app/client/ui_manu.cpp:944` | builder: the pick on level 1 |
+| 2 | `c` | `app/client/ui_manu.cpp:945` | builder: the pick on level 2 |
 | 2 | `categories` | `app/client/ui_manu.cpp:947` | builder |
 | 2 | `id` | `app/client/ui_manu.cpp:949` | builder: selected manufacturing subcategory identifier |
 | 2 | `entry` | `app/client/ui_manu.cpp:966` | builder |
@@ -23218,6 +23037,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pick` | `app/client/ui_manu.cpp:1180` | builder: the selected index at this level |
 | 2 | `current` | `app/client/ui_manu.cpp:1261` | builder: the 'CurrentItemCategory' field, when set |
 | 2 | `categories` | `app/client/ui_manu.cpp:1263` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `for` | `app/client/ui_manu.cpp:1266` | builder: primary category index |
+| 2 | `level1` | `app/client/ui_manu.cpp:1267` | builder: primary category |
+| 2 | `for` | `app/client/ui_manu.cpp:1268` | builder: category index |
+| 2 | `level2` | `app/client/ui_manu.cpp:1269` | builder: category |
+| 2 | `for` | `app/client/ui_manu.cpp:1270` | builder: subcategory index |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1455` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1461` | builder |
@@ -23231,6 +23055,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Selected_Item_Name` | `app/client/ui_manu.cpp:1514` | builder; was Unknown_5B5CD0: order-fit (D319); the name of the item selected for manufacture; about 2,000 function names tried, chosen because it orders ui_refinery's copy too |
 | 2 | `auxdata` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Selected_Item_Name |
 | 2 | `client` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Selected_Item_Name |
+| 2 | `unknown_item` | `app/client/ui_manu.cpp:1516` | builder: the static "Unknown Item" string |
 | 2 | `target_item_auxdata_set` | `app/client/ui_manu.cpp:1520` | builder |
 | 2 | `item_template_id` | `app/client/ui_manu.cpp:1525` | builder |
 | 2 | `item_template` | `app/client/ui_manu.cpp:1528` | builder |
@@ -23253,22 +23078,68 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/client/ui_manu.cpp:1653` | builder |
 | 2 | `button` | `app/client/ui_manu.cpp:1727` | builder |
 | 2 | `i` | `app/client/ui_manu.cpp:1767` | builder: the first tech level filter not checked |
+| 2 | `on` | `app/client/ui_manu.cpp:1819` | builder: the filter buttons are usable |
+| 2 | `Items` | `app/client/ui_manu.h:35` | builder; was Unknown084: the subcategory's items |
+| 2 | `ID` | `app/client/ui_manu.h:37` | builder; was Unknown1A8: the subcategory ID |
+| 2 | `IsVisible` | `app/client/ui_manu.h:39` | builder; was Unknown230: the Visible field |
+| 2 | `Subcategories` | `app/client/ui_manu.h:45` | builder; was Unknown230 |
+| 2 | `Categories` | `app/client/ui_manu.h:51` | builder; was Unknown1A8 |
+| 2 | `PrimaryCategories` | `app/client/ui_manu.h:57` | builder; was Unknown084: PrimaryCategories |
 | 2 | `USER_INPUT` | `app/client/ui_manu.h:64` | builder: the asserts' |
 | 2 | `UI_CLOSED` | `app/client/ui_manu.h:70` | builder: the assert's |
 | 2 | `view` | `app/client/ui_manu.h:80` | builder: parameter of ManufacturingInterface |
 | 2 | `layer` | `app/client/ui_manu.h:80` | builder: parameter of ManufacturingInterface |
 | 2 | `Activate` | `app/client/ui_manu.h:83` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_manu.h:86` | d24: override of the NAME 5 virtual |
-| 2 | `list` | `app/client/ui_manu.h:89` | builder: the assert's |
+| 2 | `Set_Info_Text` | `app/client/ui_manu.h:88` | builder; was Unknown_5B1AF0: sets one of the Unknown_B81868 texts |
+| 2 | `index` | `app/client/ui_manu.h:88` | builder: parameter of Set_Info_Text |
+| 2 | `show` | `app/client/ui_manu.h:88` | builder: parameter of Set_Info_Text |
+| 2 | `text` | `app/client/ui_manu.h:88` | builder: parameter of Set_Info_Text |
+| 2 | `Select_Category_Level` | `app/client/ui_manu.h:89` | builder; was Unknown_5B1C20: a category column picked |
+| 2 | `level` | `app/client/ui_manu.h:89` | builder: parameter of Select_Category_Level |
+| 2 | `Select_Row` | `app/client/ui_manu.h:90` | builder; was Unknown_5B1ED0 |
+| 2 | `row` | `app/client/ui_manu.h:90` | builder: parameter of Select_Row |
+| 2 | `Select_Category` | `app/client/ui_manu.h:91` | builder; was Unknown_5B2060: an entry of the current category level picked |
+| 2 | `index` | `app/client/ui_manu.h:91` | builder: parameter of Select_Category |
+| 2 | `Reset_Selection` | `app/client/ui_manu.h:94` | builder; was Unknown_5B2820 |
+| 2 | `Get_List_Entry` | `app/client/ui_manu.h:98` | builder; was Unknown_5B2A80 |
+| 2 | `name` | `app/client/ui_manu.h:98` | builder: parameter of Get_List_Entry |
+| 2 | `text` | `app/client/ui_manu.h:98` | builder: parameter of Get_List_Entry |
+| 2 | `index` | `app/client/ui_manu.h:98` | builder: parameter of Get_List_Entry |
+| 2 | `Update_Category_List` | `app/client/ui_manu.h:100` | builder; was Unknown_5B2BD0: the category columns' entries from PrimaryCategories |
+| 2 | `force` | `app/client/ui_manu.h:100` | builder: parameter of Update_Category_List |
+| 2 | `Send_Item_Category` | `app/client/ui_manu.h:101` | builder; was Unknown_5B2FE0: sends the picked subcategory's ID |
+| 2 | `Update_Formula_List` | `app/client/ui_manu.h:104` | builder; was Unknown_5B2F20: the known formulas, when changed |
+| 2 | `Fill_Formula_List` | `app/client/ui_manu.h:105` | builder; was Unknown_5B3260 |
+| 2 | `list` | `app/client/ui_manu.h:105` | builder: parameter of Fill_Formula_List |
+| 2 | `Request_Selected_Item` | `app/client/ui_manu.h:108` | builder; was Unknown_5B3850: the item ID of the picked formula asked for |
+| 2 | `Update_Target_Texts` | `app/client/ui_manu.h:109` | builder; was Unknown_5B5320: the changed Validity, cost and quality texts |
+| 2 | `Select_Current_Category` | `app/client/ui_manu.h:110` | builder; was Unknown_5B4680: the picks from CurrentItemCategory |
+| 2 | `Cancel_Manufacture` | `app/client/ui_manu.h:111` | builder; was Unknown_5B4850: MANUFACTURE_ACTION 0 sent, go dimmed |
 | 2 | `Set_Selection` | `app/client/ui_manu.h:112` | builder: what it sets |
 | 2 | `level1` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level2` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level3` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `Clear_All_Picks` | `app/client/ui_manu.h:113` | builder |
-| 2 | `item_id` | `app/client/ui_manu.h:117` | the packet's ItemID |
+| 2 | `Request_Item` | `app/client/ui_manu.h:115` | builder; was Unknown_5B39B0: MANUFACTURE_ITEM_ID sent |
+| 2 | `item_id` | `app/client/ui_manu.h:115` | builder: parameter of Request_Item |
+| 2 | `Select_Single_Categories` | `app/client/ui_manu.h:116` | builder; was Unknown_5B3E00: picks every level that has one visible choice |
+| 2 | `Show_Cost_And_Quality` | `app/client/ui_manu.h:117` | builder; was Unknown_5B4B10 |
+| 2 | `Is_Item_Type_Empty` | `app/client/ui_manu.h:121` | builder; was Unknown_5B3D70: no visible item under the subcategory |
 | 2 | `bttn_name` | `app/client/ui_manu.h:122` | builder: parameter of Create_Tech_Level_Button |
 | 2 | `tech_level` | `app/client/ui_manu.h:124` | builder: parameter of Set_Tech_Level_Filter |
+| 2 | `Set_All_Tech_Level_Filters` | `app/client/ui_manu.h:125` | builder; was Unknown_5B6A80 |
+| 2 | `on` | `app/client/ui_manu.h:125` | builder: parameter of Set_All_Tech_Level_Filters |
+| 2 | `source` | `app/client/ui_manu.h:125` | builder: parameter of Set_All_Tech_Level_Filters |
+| 2 | `Show_Filter_Warning` | `app/client/ui_manu.h:127` | builder; was Unknown_5B6D30: the exceeded-filter-count warning |
 | 2 | `Update_Category_Icons` | `app/client/ui_manu.h:128` | builder: what it does |
+| 2 | `IsEntryEmpty` | `app/client/ui_manu.h:142` | builder; was Unknown98C: entry i of the current list or column cannot be picked |
+| 2 | `Picks` | `app/client/ui_manu.h:143` | builder; was Unknown0B80 |
+| 2 | `PendingRequest` | `app/client/ui_manu.h:149` | builder; was Unknown0BA4: 1 item ID asked, 2 manufacture sent |
+| 2 | `ManufactureDelay` | `app/client/ui_manu.h:150` | builder; was Unknown0BA8: seconds left of the manufacture animation, input ignored |
+| 2 | `ShowingPreviousAttempts` | `app/client/ui_manu.h:152` | builder; was Unknown0BAD: the list shows PreviousAttempts |
+| 2 | `IsComponentPanelShown` | `app/client/ui_manu.h:153` | builder; was Unknown0BAE: set once the tsm01a-1 animation was started |
+| 2 | `IsManufacturePressed` | `app/client/ui_manu.h:155` | builder; was Unknown0BB4: the go button was pressed (no 'Unable to create' message) |
 | 2 | `primary` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
@@ -24038,19 +23909,82 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mesh` | `app/client/ui_ship_cust.cpp:113` | builder: parameter of Unknown_B894A0 |
 | 2 | `Strings` | `app/client/ui_ship_cust.cpp:113` | builder: parameter of Unknown_B894A0 |
 | 2 | `text` | `app/client/ui_ship_cust.cpp:415` | builder |
+| 2 | `TurnSpeed` | `app/client/ui_ship_cust.cpp:622` | builder: the turn speed the held buttons set; was Unknown_AF77B4: three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
+| 2 | `PanSpeed` | `app/client/ui_ship_cust.cpp:623` | builder: the pan speed the held buttons set; was Unknown_AF77B8 |
+| 2 | `ZoomSpeed` | `app/client/ui_ship_cust.cpp:624` | builder: the zoom speed the held buttons set; was Unknown_AF77BC |
 | 2 | `font` | `app/client/ui_ship_cust.cpp:765` | builder |
 | 2 | `hidden` | `app/client/ui_ship_cust.cpp:767` | builder |
 | 2 | `shown` | `app/client/ui_ship_cust.cpp:768` | builder |
 | 2 | `was_hidden` | `app/client/ui_ship_cust.cpp:769` | builder |
 | 2 | `button` | `app/client/ui_ship_cust.cpp:781` | builder |
+| 2 | `bone` | `app/client/ui_ship_cust.cpp:860` | builder: the pull's bone index |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:862` | builder: the pull's transform |
+| 2 | `color` | `app/client/ui_ship_cust.cpp:868` | builder: the colour being edited |
+| 2 | `position` | `app/client/ui_ship_cust.cpp:887` | builder: the palette position |
+| 2 | `bone` | `app/client/ui_ship_cust.cpp:900` | builder: the pull's bone index |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:902` | builder: the pull's transform |
 | 2 | `style` | `app/client/ui_ship_cust.cpp:1330` | builder |
+| 2 | `part` | `app/client/ui_ship_cust.cpp:1369` | builder |
+| 2 | `setting` | `app/client/ui_ship_cust.cpp:1369` | builder |
+| 2 | `right` | `app/client/ui_ship_cust.cpp:1380` | builder: the RIGHT button is usable |
+| 2 | `left` | `app/client/ui_ship_cust.cpp:1381` | builder: the LEFT button is usable |
+| 2 | `texture` | `app/client/ui_ship_cust.cpp:1476` | builder: the decal's texture |
 | 2 | `time` | `app/client/ui_ship_cust.cpp:1959` | builder |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:1963` | builder: the swatch's transform |
+| 2 | `newtm` | `app/client/ui_ship_cust.cpp:1972` | builder: the turned transform |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:1978` | builder: the swatch's transform |
+| 2 | `newtm` | `app/client/ui_ship_cust.cpp:1987` | builder: the turned transform |
+| 2 | `tm` | `app/client/ui_ship_cust.cpp:1993` | builder: the swatch's transform |
+| 2 | `newtm` | `app/client/ui_ship_cust.cpp:2002` | builder: the turned transform |
+| 2 | `StarbaseShipCustomizeInterface::Play_Rollover_Sound` | `app/client/ui_ship_cust.cpp:2015` | builder |
+| 2 | `event` | `app/client/ui_ship_cust.cpp:2015` | builder: parameter of StarbaseShipCustomizeInterface::Play_Rollover_Sound |
+| 2 | `sender` | `app/client/ui_ship_cust.cpp:2015` | builder: parameter of StarbaseShipCustomizeInterface::Play_Rollover_Sound |
 | 2 | `for` | `app/client/ui_ship_cust.cpp:2022` | builder |
 | 2 | `client` | `app/client/ui_ship_cust.cpp:2046` | builder: the starbase view's client |
 | 2 | `aux` | `app/client/ui_ship_cust.cpp:2056` | builder |
 | 2 | `money` | `app/client/ui_ship_cust.cpp:2057` | builder |
 | 2 | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:47` | builder: the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's) |
 | 2 | `Process_Input` | `app/client/ui_ship_cust.h:54` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Process_Frame_Input` | `app/client/ui_ship_cust.h:55` | builder; was Unknown_61A4D0: held buttons, a tab change, leaving |
+| 2 | `Set_Style_Visible` | `app/client/ui_ship_cust.h:57` | builder; was Unknown_61AD30 |
+| 2 | `style` | `app/client/ui_ship_cust.h:57` | builder: parameter of Set_Style_Visible |
+| 2 | `on` | `app/client/ui_ship_cust.h:57` | builder: parameter of Set_Style_Visible |
+| 2 | `Add_Button` | `app/client/ui_ship_cust.h:58` | builder; was Unknown_61ADA0 |
+| 2 | `id` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `name` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `style` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `key` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `group` | `app/client/ui_ship_cust.h:58` | builder: parameter of Add_Button |
+| 2 | `Rebuild_Ship` | `app/client/ui_ship_cust.h:59` | builder; was Unknown_61AFC0 |
+| 2 | `Clear_Buttons` | `app/client/ui_ship_cust.h:60` | builder; was Unknown_61AF50 |
+| 2 | `Apply_Part_Colors` | `app/client/ui_ship_cust.h:61` | builder; was Unknown_61B0F0: as the sibling ShipCustomizeInterface's |
+| 2 | `Apply_Insignia` | `app/client/ui_ship_cust.h:62` | builder; was Unknown_61B130: as the sibling's |
+| 2 | `Set_Color_Position` | `app/client/ui_ship_cust.h:63` | builder; was Unknown_61B510 |
+| 2 | `uv` | `app/client/ui_ship_cust.h:63` | builder: parameter of Set_Color_Position |
+| 2 | `Place_Color_Pull` | `app/client/ui_ship_cust.h:64` | builder; was Unknown_61B580 |
+| 2 | `Create_Color_Pull` | `app/client/ui_ship_cust.h:65` | builder; was Unknown_61B760 |
+| 2 | `Show_Color_Pull` | `app/client/ui_ship_cust.h:66` | builder; was Unknown_61BA80 |
+| 2 | `on` | `app/client/ui_ship_cust.h:66` | builder: parameter of Show_Color_Pull |
+| 2 | `Update_Color_Pull` | `app/client/ui_ship_cust.h:67` | builder; was Unknown_61B170: as the sibling's |
+| 2 | `Select_Button` | `app/client/ui_ship_cust.h:68` | builder; was Unknown_61BAC0 |
+| 2 | `id` | `app/client/ui_ship_cust.h:68` | builder: parameter of Select_Button |
+| 2 | `Get_Selected_Button` | `app/client/ui_ship_cust.h:69` | builder; was Unknown_61BC50 |
+| 2 | `group` | `app/client/ui_ship_cust.h:69` | builder: parameter of Get_Selected_Button |
+| 2 | `Set_Page` | `app/client/ui_ship_cust.h:70` | builder; was Unknown_61BD80: as the sibling's |
+| 2 | `page` | `app/client/ui_ship_cust.h:70` | builder: parameter of Set_Page |
+| 2 | `Unselect_Group` | `app/client/ui_ship_cust.h:71` | builder; was Unknown_61BCE0 |
+| 2 | `group` | `app/client/ui_ship_cust.h:71` | builder: parameter of Unselect_Group |
+| 2 | `Get_Color_Position` | `app/client/ui_ship_cust.h:73` | builder; was Unknown_61D180 |
+| 2 | `Get_Color` | `app/client/ui_ship_cust.h:74` | builder; was Unknown_61D1C0 |
+| 2 | `Get_Matte_Flag` | `app/client/ui_ship_cust.h:75` | builder; was Unknown_61D200 |
+| 2 | `Get_Metal` | `app/client/ui_ship_cust.h:76` | builder; was Unknown_61D230 |
+| 2 | `Rotate_Metal_Models` | `app/client/ui_ship_cust.h:79` | builder; was Unknown_61DF80 |
+| 2 | `Update_Money_Texts` | `app/client/ui_ship_cust.h:81` | builder; was Unknown_61E8E0 |
+| 2 | `any` | `app/client/ui_ship_cust.h:81` | builder: parameter of Update_Money_Texts |
+| 2 | `Ask_Confirmation` | `app/client/ui_ship_cust.h:82` | builder; was Unknown_61EF60 |
+| 2 | `Update_Cost` | `app/client/ui_ship_cust.h:84` | builder; was Unknown_61F180 |
+| 2 | `Send_Recustomize_Done` | `app/client/ui_ship_cust.h:85` | builder; was Unknown_61F690 |
+| 2 | `Send_Starbase_Request` | `app/client/ui_ship_cust.h:86` | builder; was Unknown_61F1D0: STARBASE_REQUEST action 11 |
 | 2 | `Start_Recustomize` | `app/client/ui_ship_cust.h:87` | builder; was Unknown_61F250: RECUSTOMIZE_SHIP_START's handler opens the window on the ship's description, the cost table and the four variants |
 | 2 | `desc` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `cost` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
@@ -24058,8 +23992,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `wing` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `profession` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `engine` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
-| 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
-| 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
+| 2 | `Play_Rollover_Sound` | `app/client/ui_ship_cust.h:88` | builder; was Unknown_61E730 |
+| 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: parameter of Play_Rollover_Sound |
+| 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: parameter of Play_Rollover_Sound |
+| 2 | `IsMessageBoxUp` | `app/client/ui_ship_cust.h:92` | builder; was Unknown235: buttons disabled, input refused while it is |
+| 2 | `IsTabChangePending` | `app/client/ui_ship_cust.h:94` | builder; was Unknown237: set by a tab key, acted on in the frame |
+| 2 | `IsLeaving` | `app/client/ui_ship_cust.h:96` | builder; was Unknown239: the frame closes the window |
+| 2 | `LeaveMode` | `app/client/ui_ship_cust.h:97` | builder; was Unknown23C: 5: RECUSTOMIZE_SHIP_DONE first |
+| 2 | `BlankDecalTexture` | `app/client/ui_ship_cust.h:98` | builder; was Unknown240: BLACK.TGA, the list's no-insignia entry |
+| 2 | `MetalModelTransforms` | `app/client/ui_ship_cust.h:99` | builder; was Unknown244: turned each frame |
+| 2 | `MetalChromeModel` | `app/client/ui_ship_cust.h:100` | builder; was Unknown2D4: METAL00; the sibling's name |
+| 2 | `MetalBronzeModel` | `app/client/ui_ship_cust.h:101` | builder; was Unknown2D8: METAL01 |
+| 2 | `MetalCopperModel` | `app/client/ui_ship_cust.h:102` | builder; was Unknown2DC: METAL02 |
+| 2 | `ColorPull` | `app/client/ui_ship_cust.h:108` | builder; was Unknown300: as the sibling's pull |
+| 2 | `SelectedPart` | `app/client/ui_ship_cust.h:111` | builder; was Unknown30C: as the sibling's |
+| 2 | `SelectedSetting` | `app/client/ui_ship_cust.h:112` | builder; was Unknown310: as the sibling's |
+| 2 | `FirstDecalShown` | `app/client/ui_ship_cust.h:113` | builder; was Unknown314 |
+| 2 | `SelectedDecal` | `app/client/ui_ship_cust.h:114` | builder; was Unknown318: 0 none, else Desc.Selected_Decal + 1 |
+| 2 | `Money` | `app/client/ui_ship_cust.h:116` | builder; was Unknown320: the avatar's AuxData "Money" |
+| 2 | `ChangeCost` | `app/client/ui_ship_cust.h:117` | builder; was Unknown328: priced against OriginalDesc |
+| 2 | `IsShipReceived` | `app/client/ui_ship_cust.h:119` | builder; was Unknown334: set by Start_Recustomize; no input before it |
 | 2 | `Mesh` | `app/client/ui_shipcust.cpp:125` | builder: parameter of ini |
 | 2 | `Strings` | `app/client/ui_shipcust.cpp:125` | builder: parameter of ini |
 | 2 | `regions` | `app/client/ui_shipcust.cpp:173` | builder |
@@ -35055,7 +35007,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `client` | `app/client/ui_group.cpp:1664` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_group.cpp:1752` | agree qwen+sonnet |
 | 3 | `Show_Symbol` | `app/client/ui_group.h:29` | agree qwen+sonnet; was Unknown_5938A0: what 0x597080 passes |
-| 3 | `object` | `app/client/ui_group.h:30` | agree qwen+sonnet: neutral |
 | 3 | `Clear_Symbol` | `app/client/ui_group.h:31` | agree qwen+sonnet; was Unknown_593B50 |
 | 3 | `Owner` | `app/client/ui_group.h:33` | agree qwen+sonnet: what it holds |
 | 3 | `SymbolModel` | `app/client/ui_group.h:45` | agree qwen+sonnet; was Unknown38 |
@@ -35073,24 +35024,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ShipModels` | `app/client/ui_group.h:71` | agree qwen+sonnet; was Unknown08 |
 | 3 | `client` | `app/client/ui_group.h:87` | agree qwen+sonnet: what 0x50C690 passes |
 | 3 | `Install_Control_Keys` | `app/client/ui_group.h:92` | agree qwen+sonnet; was Unknown_70: the FAIL_IF's |
-| 3 | `arg` | `app/client/ui_group.h:100` | agree qwen+sonnet: neutral |
 | 3 | `Add_Member` | `app/client/ui_group.h:104` | agree qwen+sonnet: what it does / neutral |
 | 3 | `position` | `app/client/ui_group.h:104` | agree: parameter of Add_Member |
 | 3 | `id` | `app/client/ui_group.h:104` | agree: parameter of Add_Member |
 | 3 | `Remove_Member` | `app/client/ui_group.h:105` | agree qwen+sonnet: what it does |
 | 3 | `id` | `app/client/ui_group.h:107` | agree: parameter of AAEHH |
-| 3 | `on` | `app/client/ui_group.h:108` | agree qwen+sonnet: neutral |
 | 3 | `model` | `app/client/ui_group.h:109` | agree: parameter of else |
-| 3 | `model` | `app/client/ui_group.h:110` | agree qwen+sonnet: neutral |
-| 3 | `id` | `app/client/ui_group.h:115` | agree qwen+sonnet: what Find_Object gets |
-| 3 | `id` | `app/client/ui_group.h:116` | agree qwen+sonnet: what Find_Object gets |
 | 3 | `id` | `app/client/ui_group.h:117` | agree: parameter of line |
 | 3 | `value` | `app/client/ui_group.h:117` | agree: parameter of line |
-| 3 | `value` | `app/client/ui_group.h:119` | agree qwen+sonnet: neutral |
 | 3 | `Set_Formation_Buttons_Visible` | `app/client/ui_group.h:121` | agree qwen+sonnet; was Unknown_597E40: stored in +0xF0 (false while +0xF1) |
 | 3 | `value` | `app/client/ui_group.h:121` | agree: parameter of Set_Formation_Buttons_Visible |
-| 3 | `on` | `app/client/ui_group.h:124` | agree qwen+sonnet: what the handler passes |
-| 3 | `avatar_id` | `app/client/ui_group.h:125` | agree qwen+sonnet: the packet's AvatarID |
 | 3 | `FormationButtons` | `app/client/ui_group.h:128` | agree qwen+sonnet; was Unknown0C0 |
 | 3 | `FindMembersInterface` | `app/client/ui_groupfind.h:46` | agree qwen+sonnet: ChatPanelUIBase's |
 | 3 | `client` | `app/client/ui_groupfind.h:46` | agree: parameter of FindMembersInterface |
@@ -35326,14 +35269,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_List` | `app/client/ui_manu.h:99` | agree qwen+sonnet; was Unknown_5B2B40 |
 | 3 | `Update_Category_Icon` | `app/client/ui_manu.h:103` | agree qwen+sonnet; was Unknown_5B42F0: neutral |
 | 3 | `Show_Previous_Attempts` | `app/client/ui_manu.h:107` | agree qwen+sonnet; was Unknown_5B3640: neutral |
-| 3 | `item_id` | `app/client/ui_manu.h:115` | agree qwen+sonnet |
 | 3 | `Start_Manufacture` | `app/client/ui_manu.h:118` | agree qwen+sonnet; was Unknown_5B3A70 |
 | 3 | `Is_Category_Empty` | `app/client/ui_manu.h:119` | agree qwen+sonnet; was Unknown_5B3B90: neutral |
 | 3 | `Is_Subcategory_Empty` | `app/client/ui_manu.h:120` | agree qwen+sonnet; was Unknown_5B3CA0: neutral |
 | 3 | `Create_Tech_Level_Button` | `app/client/ui_manu.h:122` | agree qwen+sonnet; was Unknown_5B6410: the FAIL_IF's / neutral |
 | 3 | `Set_Tech_Level_Filter` | `app/client/ui_manu.h:124` | agree qwen+sonnet; was Unknown_5B67C0: the asserts' / neutral |
 | 3 | `source` | `app/client/ui_manu.h:124` | agree: parameter of Set_Tech_Level_Filter |
-| 3 | `source` | `app/client/ui_manu.h:125` | agree qwen+sonnet: the assert's / neutral |
 | 3 | `StarbaseView` | `app/client/ui_manu.h:129` | agree qwen+sonnet; was Unknown0AC |
 | 3 | `ListSlider` | `app/client/ui_manu.h:130` | agree qwen+sonnet; was Unknown0B0 |
 | 3 | `ResultStrip` | `app/client/ui_manu.h:132` | agree qwen+sonnet; was Unknown0B8 |
@@ -35898,17 +35839,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Key` | `app/client/ui_ship_cust.h:38` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `Group` | `app/client/ui_ship_cust.h:39` | agree qwen+sonnet: as ui_shipcust.h's |
 | 3 | `key` | `app/client/ui_ship_cust.h:54` | agree: parameter of Process_Input |
-| 3 | `on` | `app/client/ui_ship_cust.h:57` | agree qwen+sonnet: neutral |
-| 3 | `id` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
-| 3 | `group` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
-| 3 | `key` | `app/client/ui_ship_cust.h:58` | agree qwen+sonnet: as ui_shipcust.h's |
-| 3 | `uv` | `app/client/ui_ship_cust.h:63` | agree qwen+sonnet: neutral |
-| 3 | `on` | `app/client/ui_ship_cust.h:66` | agree qwen+sonnet: neutral |
-| 3 | `id` | `app/client/ui_ship_cust.h:68` | agree qwen+sonnet: neutral |
-| 3 | `group` | `app/client/ui_ship_cust.h:69` | agree qwen+sonnet: neutral |
-| 3 | `page` | `app/client/ui_ship_cust.h:70` | agree qwen+sonnet: neutral |
-| 3 | `group` | `app/client/ui_ship_cust.h:71` | agree qwen+sonnet: neutral |
-| 3 | `any` | `app/client/ui_ship_cust.h:81` | agree qwen+sonnet: as ui_avatar_cust.cpp's |
 | 3 | `SBaseView` | `app/client/ui_ship_cust.h:90` | agree qwen+sonnet: neutral (D10) |
 | 3 | `ShipPreview` | `app/client/ui_ship_cust.h:103` | agree qwen+sonnet; was Unknown2E0 |
 | 3 | `Layer` | `app/client/ui_ship_cust.h:104` | agree qwen+sonnet: as ui_shipcust.h's |
@@ -38215,7 +38145,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1084 |
+| thunk probable | 1086 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -39161,6 +39091,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Camera` | `app/client/camctrl_warp.h:17` |
 | probable | `Update_Camera` | `app/client/cammod.h:26` |
 | probable | `Update_Camera` | `app/client/cammod_chase.h:21` |
+| probable | `Update_Decal_Textures` | `app/client/ui_ship_cust.h:78` |
 | probable | `Update_Flash_Transform` | `app/client/gadget.h:125` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |
@@ -39351,6 +39282,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x598370` | `app/client/ui_group.h:122` |
 | probable | `x625A60` | `app/client/ui_shipcust.h:106` |
 | probable | `x6277A0` | `app/client/ui_ship_cust.h:72` |
+| probable | `x627FA0` | `app/client/ui_ship_cust.h:77` |
 | probable | `x65EDD0` | `app/client/gadget.h:81` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
 | probable | `x66ADA0` | `app/client/gd_pip_scene.h:33` |

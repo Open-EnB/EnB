@@ -150,7 +150,7 @@ void StarbaseViewClass::Init()
 	PTrade->One_Time();
 	PTrade->Change_View(this, 0);
 	Unknown1A8 = Create_NEW(new GroupInterface(Get_Client()));
-	Unknown1A8->Unknown0F1 = true;
+	Unknown1A8->IsStarbaseView = true;
 	Unknown1A8->One_Time();
 	Unknown1A8->Change_View(this, 0);
 	Unknown1AC = Create_NEW(new BuffInterface(this, LayerClass(Unknown1C, Unknown20.Peek())));
@@ -344,7 +344,7 @@ void StarbaseViewClass::Process()
 	} else {
 		if (Unknown1A8 && !Unknown1A8->Is_Active()) {
 			Unknown1A8->Activate();
-			Unknown1A8->Unknown_596770(true);
+			Unknown1A8->Sync_Group_Info(true);
 		}
 	}
 }

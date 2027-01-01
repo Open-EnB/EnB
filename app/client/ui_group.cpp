@@ -156,8 +156,8 @@ UIGroupUnknownE8Class::UIGroupUnknownE8Class(GroupInterface *owner) :
 	p[0] = 0;
 	p[1] = 0;
 	p[2] = 0;
-	Unknown2C = -1;
-	Unknown30 = 0;
+	HighlightedShip = -1;
+	HighlightTime = 0;
 	for (int i = 0; i < 6; i++) {
 		ShipModels[i] = NULL;
 	}
@@ -168,25 +168,25 @@ UIGroupUnknownE8Class::UIGroupUnknownE8Class(GroupInterface *owner) :
 // 0x5929E0
 UIGroupUnknownE8Class::~UIGroupUnknownE8Class()
 {
-	Unknown_592BB0();
+	Release_Formation_Model();
 }
 
 
 // 0x592A80
 void UIGroupUnknownE8Class::Update_Highlight()
 {
-	int index = Unknown2C;
-	if (index >= 0 && index < 6 && ShipModels[index] != NULL && Unknown30 > 0.0f) {
-		Unknown30 -= (WW3D::Get_Frame_Time()) / 1000.0f;
-		float fraction = Unknown30 - (int)Unknown30;
-		if (Unknown30 < 0.0f) {
-			if (Unknown2C == 0) {
+	int index = HighlightedShip;  // NAME 2 builder: the highlighted ship
+	if (index >= 0 && index < 6 && ShipModels[index] != NULL && HighlightTime > 0.0f) {
+		HighlightTime -= (WW3D::Get_Frame_Time()) / 1000.0f;
+		float fraction = HighlightTime - (int)HighlightTime;  // NAME 2 builder: blink phase
+		if (HighlightTime < 0.0f) {
+			if (HighlightedShip == 0) {
 				Unknown_496110(ShipModels[index].Peek(), 1.0f, 0.6f, 0.0f);
 			} else {
 				Unknown_496110(ShipModels[index].Peek(), 1.0f, 1.0f, 1.0f);
 			}
-			Unknown30 = 0;
-			Unknown2C = -1;
+			HighlightTime = 0;
+			HighlightedShip = -1;
 			return;
 		}
 		Unknown_496110(ShipModels[index].Peek(), fraction, 0.0f, 0.0f);
@@ -198,7 +198,7 @@ void UIGroupUnknownE8Class::Update_Highlight()
 
 
 // 0x592BB0
-void UIGroupUnknownE8Class::Unknown_592BB0()
+void UIGroupUnknownE8Class::Release_Formation_Model()
 {
 	for (int i = 0; i < 6; i++) {
 		if (ShipModels[i]) {
@@ -215,8 +215,8 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 	Unknown20 = 0;
 	Unknown24 = 0;
 	Unknown28 = 0;
-	Unknown2C = -1;
-	Unknown30 = 0;
+	HighlightedShip = -1;
+	HighlightTime = 0;
 }
 
 
@@ -226,7 +226,7 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
-	Unknown_592BB0();
+	Release_Formation_Model();
 	AuxDataClass *aux = (AuxDataClass *)((Owner->Client)->As_Space_Client())->AuxData;	// NAME 2 builder: holds ((Owner->Client)->As_Space_Client())->AuxData
 
 	if (!aux) {
@@ -297,15 +297,15 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 void UIGroupUnknownE8Class::Highlight_Ship(int index)
 {
 	if (index >= 0 && index < 6 && ShipModels[index] != NULL) {
-		if (Unknown2C >= 0 && ShipModels[Unknown2C] != NULL) {
-			if (Unknown2C == 0) {
-				Unknown_496110(ShipModels[Unknown2C].Peek(), 1.0f, 0.6f, 0.0f);
+		if (HighlightedShip >= 0 && ShipModels[HighlightedShip] != NULL) {
+			if (HighlightedShip == 0) {
+				Unknown_496110(ShipModels[HighlightedShip].Peek(), 1.0f, 0.6f, 0.0f);
 			} else {
-				Unknown_496110(ShipModels[Unknown2C].Peek(), 1.0f, 1.0f, 1.0f);
+				Unknown_496110(ShipModels[HighlightedShip].Peek(), 1.0f, 1.0f, 1.0f);
 			}
 		}
-		Unknown2C = index;
-		Unknown30 = 2.0f;
+		HighlightedShip = index;
+		HighlightTime = 2.0f;
 	}
 
 
@@ -318,17 +318,17 @@ GroupMemberInfoClass::GroupMemberInfoClass(GroupInterface *owner) :  // NAME 5 t
 	Owner(owner),
 	Name(""),
 	ID(0),
-	Unknown18(-1),
-	Unknown1C(true),
-	Unknown1D(false),
-	Unknown20(0),
-	Unknown24(0),
-	Unknown28(NULL),
-	Unknown2C(NULL),
+	FormationPosition(-1),
+	IsObjectPresent(true),
+	IsSymbolClickable(false),
+	AssistFlashTime(0),
+	SymbolTime(0),
+	SymbolName(NULL),
+	PowerDisplay(NULL),
 	SymbolButton(NULL),
 	InfoButton(NULL),
 	TargetButton(NULL),
-	Unknown48(NULL),
+	AssistButton(NULL),
 	HelpButton(NULL)
 {
 }
@@ -345,7 +345,7 @@ GroupMemberInfoClass::~GroupMemberInfoClass()  // NAME 5 thunk A: binary.md 5.11
 	if (active) {
 		Get_Interface()->Deactivate();
 	}
-	Unknown_593790();
+	Release_Displays();
 
 
 
@@ -360,11 +360,11 @@ GroupMemberInfoClass::~GroupMemberInfoClass()  // NAME 5 thunk A: binary.md 5.11
 
 
 
-	if (Unknown28) {
-		delete Unknown28;
-		Unknown28 = NULL;
+	if (SymbolName) {
+		delete SymbolName;
+		SymbolName = NULL;
 	}
-	Unknown_5934A0();
+	Release_Frame();
 	if (active) {
 		Get_Interface()->Activate();
 	}
@@ -398,7 +398,7 @@ GroupMemberInfoClass::~GroupMemberInfoClass()  // NAME 5 thunk A: binary.md 5.11
 
 
 // 0x5934A0
-void GroupMemberInfoClass::Unknown_5934A0()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+void GroupMemberInfoClass::Release_Frame()
 {
 	G_ASSERT(Get_Interface()->Is_Partially_Deactivated() || !Get_Interface()->Is_Active());
 	if (InfoButton) {
@@ -411,19 +411,19 @@ void GroupMemberInfoClass::Unknown_5934A0()  // NAME 1 neutral: placeholder or f
 		GadgetClass::Destroy(TargetButton);
 		TargetButton = NULL;
 	}
-	if (Unknown48) {
-		Get_Interface()->Unknown64.Remove_Gadget(Unknown48);
-		GadgetClass::Destroy(Unknown48);
-		Unknown48 = NULL;
+	if (AssistButton) {
+		Get_Interface()->Unknown64.Remove_Gadget(AssistButton);
+		GadgetClass::Destroy(AssistButton);
+		AssistButton = NULL;
 	}
 	if (HelpButton) {
 		Get_Interface()->Unknown64.Remove_Gadget(HelpButton);
 		GadgetClass::Destroy(HelpButton);
 		HelpButton = NULL;
 	}
-	if (Unknown34) {
-		Unknown34->Remove();
-		Unknown34 = NULL;
+	if (FrameModel) {
+		FrameModel->Remove();
+		FrameModel = NULL;
 	}
 }
 
@@ -444,15 +444,15 @@ void GroupMemberInfoClass::Unknown_5934A0()  // NAME 1 neutral: placeholder or f
 
 
 // 0x5935C0
-void GroupMemberInfoClass::Unknown_5935C0()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+void GroupMemberInfoClass::Update_Timers()
 {
-	if (Unknown2C) {
-		Unknown2C->Unknown_10();
+	if (PowerDisplay) {
+		PowerDisplay->Unknown_10();
 	}
 	float elapsed = (WW3D::Get_Frame_Time()) / 1000.0f;	// NAME 2 builder
-	if (Unknown24 > 0.0f) {
-		Unknown24 -= elapsed;
-		if (Unknown24 < 0.0f) {
+	if (SymbolTime > 0.0f) {
+		SymbolTime -= elapsed;
+		if (SymbolTime < 0.0f) {
 			G_ASSERT(Get_Interface()->Is_Active());
 			Get_Interface()->Deactivate();
 			Clear_Symbol();
@@ -465,20 +465,20 @@ void GroupMemberInfoClass::Unknown_5935C0()  // NAME 1 neutral: placeholder or f
 
 
 			Get_Interface()->Activate();
-			if (Unknown28) {
-				delete Unknown28;
-				Unknown28 = NULL;
+			if (SymbolName) {
+				delete SymbolName;
+				SymbolName = NULL;
 			}
-			Unknown24 = 0.0f;
-			Unknown1D = false;
+			SymbolTime = 0.0f;
+			IsSymbolClickable = false;
 		}
 	}
-	if (Unknown20 > 0.0f) {
-		Unknown20 -= elapsed;
-		if (Unknown20 < 0.0f) {
-			Unknown20 = 0.0f;
-			Unknown48->IsSelected = false;
-			Unknown48->Stop_Flashing();
+	if (AssistFlashTime > 0.0f) {
+		AssistFlashTime -= elapsed;
+		if (AssistFlashTime < 0.0f) {
+			AssistFlashTime = 0.0f;
+			AssistButton->IsSelected = false;
+			AssistButton->Stop_Flashing();
 		}
 	}
 }
@@ -490,29 +490,29 @@ void GroupMemberInfoClass::Unknown_5935C0()  // NAME 1 neutral: placeholder or f
 
 
 // 0x593750
-bool GroupMemberInfoClass::Unknown_593750()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+bool GroupMemberInfoClass::Has_Presence_Changed()
 {
 	ClientClass *client = Get_Interface()->Client;	// NAME 3 agree qwen+sonnet
 	ClientObjectClass *object = client->Find_Object(ID);	// NAME 3 agree qwen+sonnet
-	if ((Unknown1C && object == NULL) || (!Unknown1C && object != NULL)) { return(true); }
+	if ((IsObjectPresent && object == NULL) || (!IsObjectPresent && object != NULL)) { return(true); }
 	return(false);
 }
 
 
 // 0x593790
-void GroupMemberInfoClass::Unknown_593790()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+void GroupMemberInfoClass::Release_Displays()
 {
 	Clear_Symbol();
 
-	if (Unknown2C) { Unknown2C->Unknown_5DCAE0(); delete Unknown2C; Unknown2C = NULL; }
-	Unknown30 = NULL;
+	if (PowerDisplay) { PowerDisplay->Unknown_5DCAE0(); delete PowerDisplay; PowerDisplay = NULL; }
+	SymbolAnchor = NULL;
 }
 
 
 // 0x593830
-void GroupMemberInfoClass::Unknown_593830(const RefCountPtr<RenderObjClass> &object)  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+void GroupMemberInfoClass::Set_Symbol_Anchor(const RefCountPtr<RenderObjClass> &object)
 {
-	Unknown30 = object;
+	SymbolAnchor = object;
 }
 
 
@@ -542,27 +542,27 @@ void GroupMemberInfoClass::Unknown_593830(const RefCountPtr<RenderObjClass> &obj
 // 0x5938A0
 void GroupMemberInfoClass::Show_Symbol(const char *text, float time, int index)
 {
-	if (Unknown28 == NULL || strcmp(Unknown28, text) != 0) {
-		if (Unknown28) { delete Unknown28; Unknown28 = NULL; }
-		Unknown28 = nstrdup(text);
+	if (SymbolName == NULL || strcmp(SymbolName, text) != 0) {
+		if (SymbolName) { delete SymbolName; SymbolName = NULL; }
+		SymbolName = nstrdup(text);
 	}
 	Clear_Symbol();
 
-	SymbolModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown28));
-	if (SymbolModel != NULL && Unknown30 != NULL) {
+	SymbolModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(SymbolName));
+	if (SymbolModel != NULL && SymbolAnchor != NULL) {
 		Unknown_496AE0(SymbolModel.Peek(), 0);
-		Unknown30->Add_Sub_Object_To_Bone(SymbolModel.Peek(), "icon");
-		if (Unknown1D) {
+		SymbolAnchor->Add_Sub_Object_To_Bone(SymbolModel.Peek(), "icon");
+		if (IsSymbolClickable) {
 			SymbolButton = new UIMeshBttnClass(SymbolModel.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			Get_Interface()->Unknown64.Unknown_6870E0(SymbolButton, index + 0x17, Get_Interface()->View, 1, 1);
 			SymbolButton->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(SymbolButton, "UI_GROUP", "CONTEXT");
 		}
-		Unknown24 = time;
+		SymbolTime = time;
 	} else {
 		Message_Error("Group Inteface", "", __FILE__, __LINE__, "Invalid Symbol name or missing renderobj");
-		Unknown24 = 0;
-		Unknown1D = false;
+		SymbolTime = 0;
+		IsSymbolClickable = false;
 	}
 }
 
@@ -601,10 +601,10 @@ void GroupMemberInfoClass::Clear_Symbol()
 GroupInterface::GroupInterface(SpaceClientClass *client) :
 	MeshInterfaceClass(new UIMeshClass("TSI03A", true), client),
 	Members(0),
-	Unknown0E8(NULL),
-	Unknown0EC(0),
-	Unknown0F0(false),
-	Unknown0F1(false)
+	FormationDisplay(NULL),
+	FormationAlertTime(0),
+	AreFormationButtonsVisible(false),
+	IsStarbaseView(false)
 {
 	for (int i = 0; i < 9; i++) {
 		FormationButtons[i] = NULL;
@@ -628,11 +628,11 @@ GroupInterface::~GroupInterface()
 		delete *it;
 	}
 	Members.clear();
-	Unknown_5954C0();
+	Hide_Member_Names();
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("FA_TSI03A.INI");
-	delete Unknown0E8;
-	Unknown0E8 = NULL;
+	delete FormationDisplay;
+	FormationDisplay = NULL;
 }
 
 
@@ -646,11 +646,11 @@ void GroupInterface::One_Time()
 	SymbolChatUI = Create_NEW(new SymbolChatInterface(Client->As_Space_Client()));
 	SymbolChatUI->One_Time();
 	SymbolChatUI->Unknown_64B2C0();
-	Unknown0E8 = new UIGroupUnknownE8Class(this);
+	FormationDisplay = new UIGroupUnknownE8Class(this);
 	for (int i = 0; i < 9; i++) {
 		RefCountPtr<RenderObjClass> model;	// NAME 3 agree qwen+sonnet
 		if (i == 0) {
-			model = Unknown0E8->Get_Formation_Model();
+			model = FormationDisplay->Get_Formation_Model();
 			Unknown_496AE0(model.Peek(), 0);
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(model.Peek(), "formation_bone");
 		} else {
@@ -674,8 +674,8 @@ void GroupInterface::One_Time()
 		FormationButtons[i]->Enable(false);
 		FormationButtons[i]->Unknown_8C(true);
 	}
-	Unknown0E4 = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("formation_butto"));
-	Unknown0E4->Set_Hidden(1);
+	FormationPanel = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("formation_butto"));
+	FormationPanel->Set_Hidden(1);
 }
 
 // 0x5944A0
@@ -689,15 +689,15 @@ RefCountPtr<RenderObjClass> UIGroupUnknownE8Class::Get_Formation_Model()
 
 void GroupInterface::Update_Render()
 {
-	Unknown_596770(false);
-	Unknown0E8->Update_Highlight();
-	Unknown_5966A0();
+	Sync_Group_Info(false);
+	FormationDisplay->Update_Highlight();
+	Update_Members();
 	Process_Symbol_Chat();
-	Unknown_597650();
-	if (Unknown0EC > 0.0f) {
-		Unknown0EC -= (WW3D::Get_Frame_Time()) / 1000.0f;
-		if (Unknown0EC < 0.0f) {
-			Unknown0EC = 0;
+	Process_Message_Boxes();
+	if (FormationAlertTime > 0.0f) {
+		FormationAlertTime -= (WW3D::Get_Frame_Time()) / 1000.0f;
+		if (FormationAlertTime < 0.0f) {
+			FormationAlertTime = 0;
 			UIMeshBttnClass **buttons = FormationButtons;  // NAME 2 builder
 			(*buttons)->IsSelected = false;
 			(*buttons)->Stop_Flashing();
@@ -728,7 +728,7 @@ void GroupInterface::Update_Render()
 
 
 // 0x5946D0
-// Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; 0x593180 kept out of line by its own statement shape (Unknown2C and ShipModels[Unknown2C] read at each use, no locals; D302 (d), its two dead Peek()s gone)
+// Exact (attempts.py 0x5946D0), no goto: each break case (11-15, 41-45, 29-33, 35-39) ends with its own sound + 'if (SymbolChatUI) ..' tail (VC6 merges the four into the one after 35-39, 0x594A72; 11-15's SymbolChatUI temporaries leave eax free for case 17-21), the modifier test wraps the body and the sound, case 47 breaks to the return(true) after the switch (0x5950AE, where every return(true) jump goes); case 23-27 plain (three Members[key - 23] reads); case 11-15 index local k (add edi,-0xb); case 47 single-use ClientClass *c; 0x593180 kept out of line by its own statement shape (PowerDisplay and ShipModels[PowerDisplay] read at each use, no locals; D302 (d), its two dead Peek()s gone)
 bool GroupInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
@@ -750,7 +750,7 @@ bool GroupInterface::Process_Input(int key)
 
 				FAIL_IF(!targeting) return(false);
 				targeting->Select_Group_Member(k);
-				Unknown0E8->Highlight_Ship(Members[k]->Unknown18);
+				FormationDisplay->Highlight_Ship(Members[k]->FormationPosition);
 			} }
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
 		default:
@@ -769,7 +769,7 @@ bool GroupInterface::Process_Input(int key)
 		case 26:
 		case 27:
 
-			{ if (Members[key - 23] && strcmp(Members[key - 23]->Unknown28, "G_TARGET") == 0) {
+			{ if (Members[key - 23] && strcmp(Members[key - 23]->SymbolName, "G_TARGET") == 0) {
 
 				Client->Send_Packet(&RequestTargetTargetPacketClass(Client->Get_Avatar_ID(), Members[key - 23]->ID));
 			} }
@@ -789,10 +789,10 @@ bool GroupInterface::Process_Input(int key)
 
 				Client->Send_Packet(&RequestTargetTargetPacketClass(Client->Get_Avatar_ID(), Members[key - 41]->ID));
 
-				if (Members[key - 41] && Members[key - 41]->Unknown48) {
-					Members[key - 41]->Unknown48->IsSelected = false;
-					Members[key - 41]->Unknown48->Stop_Flashing();
-					Members[key - 41]->Unknown20 = 0;
+				if (Members[key - 41] && Members[key - 41]->AssistButton) {
+					Members[key - 41]->AssistButton->IsSelected = false;
+					Members[key - 41]->AssistButton->Stop_Flashing();
+					Members[key - 41]->AssistFlashTime = 0;
 				}
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); } if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
@@ -816,7 +816,7 @@ bool GroupInterface::Process_Input(int key)
 
 			if (Members[key - 35]) {
 
-				if (Members[key - 35]->Unknown1C) {
+				if (Members[key - 35]->IsObjectPresent) {
 					Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->ID, 0));
 				} else {
 					Client->Send_Packet(&ActionStringPacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->Name.c_str(), 0));
@@ -825,13 +825,13 @@ bool GroupInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); } if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
 		case 1:
 			if (modifier) return(true);
-			if (!Unknown0F1 && FormationButtons[0]) {
+			if (!IsStarbaseView && FormationButtons[0]) {
 				FormationButtons[0]->IsSelected = false;
 				FormationButtons[0]->Stop_Flashing();
-				Unknown0EC = 0;
+				FormationAlertTime = 0;
 			}
 			Update_Formation_Display();
-			Set_Formation_Buttons_Visible(!Unknown0F0);
+			Set_Formation_Buttons_Visible(!AreFormationButtonsVisible);
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			return(true);
 		case 2:
@@ -1008,7 +1008,7 @@ void GroupInterface::Change_View(UIViewClass *view, bool arg)
 
 
 // 0x5954C0
-void GroupInterface::Unknown_5954C0()
+void GroupInterface::Hide_Member_Names()
 {
 	char name[32];
 	for (int i = 0; i < 5; i++) {
@@ -1018,57 +1018,57 @@ void GroupInterface::Unknown_5954C0()
 }
 // 0x595530
 // (the view through InterfaceMemberClass::Get_View() at each read: the client's expansion of 0x593790 and its out-of-line calls)
-void GroupInterface::Unknown_595530()
+void GroupInterface::Build_Member_List()
 {
 	Partial_Deactivate();
-	Unknown_5954C0();
+	Hide_Member_Names();
 	int index = 0;
 	for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++) {  // NAME 2 builder
 		GroupMemberInfoClass *member = *it;  // NAME 2 builder
-		member->Unknown_5934A0();
-		member->Unknown34 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_frame"));
-		if (member->Unknown34) {
+		member->Release_Frame();
+		member->FrameModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_frame"));
+		if (member->FrameModel) {
 			char bone[32];
-			Unknown_496AE0(member->Unknown34.Peek(), 0);
+			Unknown_496AE0(member->FrameModel.Peek(), 0);
 			_snprintf(bone, sizeof(bone), "group%02d", index);
-			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(member->Unknown34.Peek(), bone);
-			RefCountPtr<RenderObjClass> frame = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("group"));
+			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(member->FrameModel.Peek(), bone);
+			RefCountPtr<RenderObjClass> frame = Create_Get(member->FrameModel->Get_Sub_Object_By_Name("group"));  // NAME 2 builder: the row's 'group' sub-object
 			member->InfoButton = new UIMeshBttnClass(frame.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			member->InfoButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->InfoButton, index + 11, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->InfoButton);
 			GadgetClass::Set_Tooltip(member->InfoButton, "UI_GROUP", "INFO");
-			if (Unknown0F1) {
+			if (IsStarbaseView) {
 				member->InfoButton->Enable(false);
 			}
 			member->TargetButton = new UIMeshBttnClass(frame.Peek(), Layer, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->TargetButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->TargetButton, index + 17, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->TargetButton);
-			if (Unknown0F1) {
+			if (IsStarbaseView) {
 				member->TargetButton->Enable(false);
 			}
-			RefCountPtr<RenderObjClass> target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_intarget01"));
+			RefCountPtr<RenderObjClass> target = Create_Get(member->FrameModel->Get_Sub_Object_By_Name("p_intarget01"));  // NAME 2 builder: the ASSIST, HELP and BOOT button models
 			Unknown_496AE0(target.Peek(), 1);
-			member->Unknown48 = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
-			member->Unknown48->Set_Sort_Order(-1);
-			GadgetClass::Set_Tooltip(member->Unknown48, "UI_FORMATION", "ASSIST");
-			Unknown64.Unknown_6870E0(member->Unknown48, index + 41, Get_View(), 1, 1);
-			Unknown_5BB4F0(member->Unknown48);
-			if (Unknown0F1) {
-				member->Unknown48->Enable(false);
+			member->AssistButton = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			member->AssistButton->Set_Sort_Order(-1);
+			GadgetClass::Set_Tooltip(member->AssistButton, "UI_FORMATION", "ASSIST");
+			Unknown64.Unknown_6870E0(member->AssistButton, index + 41, Get_View(), 1, 1);
+			Unknown_5BB4F0(member->AssistButton);
+			if (IsStarbaseView) {
+				member->AssistButton->Enable(false);
 			}
-			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_outtarget01"));
+			target = Create_Get(member->FrameModel->Get_Sub_Object_By_Name("p_outtarget01"));
 			Unknown_496AE0(target.Peek(), 1);
 			member->HelpButton = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->HelpButton->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(member->HelpButton, "UI_FORMATION", "HELP");
 			Unknown64.Unknown_6870E0(member->HelpButton, index + 29, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->HelpButton);
-			if (Unknown0F1) {
+			if (IsStarbaseView) {
 				member->HelpButton->Enable(false);
 			}
-			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_boot01"));
+			target = Create_Get(member->FrameModel->Get_Sub_Object_By_Name("p_boot01"));
 			Unknown_496AE0(target.Peek(), 1);
 			member->BootButton = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->BootButton->Set_Sort_Order(-1);
@@ -1080,21 +1080,21 @@ void GroupInterface::Unknown_595530()
 				member->BootButton->Unknown_8C(true);
 				member->BootButton->Enable(false);
 			}
-			member->Unknown_593790();
-			member->Unknown_593830(member->Unknown34);
-			member->Unknown2C = new PowerDisplayClass(member->Unknown34.Peek(), &Layer, (CockpitInterface *)this, -1);
+			member->Release_Displays();
+			member->Set_Symbol_Anchor(member->FrameModel);
+			member->PowerDisplay = new PowerDisplayClass(member->FrameModel.Peek(), &Layer, (CockpitInterface *)this, -1);
 			ClientObjectClass *object = Client->Find_Object(member->ID);	// NAME 3 agree qwen+sonnet
 			if (object) {
-				member->Unknown2C->Unknown_08(object);
-				Unknown_597310(member->Unknown34, false);
-				member->Unknown1C = true;
+				member->PowerDisplay->Unknown_08(object);
+				Set_Bar_Sort_Levels(member->FrameModel, false);
+				member->IsObjectPresent = true;
 			} else {
-				member->Unknown2C->Unknown_5DC390();
-				Unknown_597310(member->Unknown34, true);
-				member->Unknown1C = false;
+				member->PowerDisplay->Unknown_5DC390();
+				Set_Bar_Sort_Levels(member->FrameModel, true);
+				member->IsObjectPresent = false;
 			}
-			if (member->Unknown28 && member->Unknown24 != 0.0f) {
-				member->Show_Symbol(member->Unknown28, member->Unknown24, index);
+			if (member->SymbolName && member->SymbolTime != 0.0f) {
+				member->Show_Symbol(member->SymbolName, member->SymbolTime, index);
 				if (member->SymbolButton) {
 					member->SymbolButton->Unknown_28(&Layer);
 					Unknown_5BB4F0(member->SymbolButton);
@@ -1110,7 +1110,7 @@ void GroupInterface::Unknown_595530()
 				text->Change_Text(member->Name.c_str(), 0);
 			}
 			text->Set_Hidden(0);
-			text->Set_Sort_Level(Get_Main_Sort_Level(member->Unknown34) - 1);
+			text->Set_Sort_Level(Get_Main_Sort_Level(member->FrameModel) - 1);
 			index++;
 		}
 	}
@@ -1167,14 +1167,14 @@ void GroupInterface::Add_Member(const std::string &name, int id, int position)
 
 	FAIL_IF(Members.size() >= MAX_VISIBLE_GROUP_MEMBERS) return;
 	if (Members.size() == 0) {
-		Unknown_597BF0();
+		Show_Group_Controls();
 	}
 	member = new GroupMemberInfoClass(this);
 	member->Name = name;
 	member->ID = id;
-	member->Unknown18 = position;
+	member->FormationPosition = position;
 	Members.push_back(member);
-	Unknown_597820(id);
+	Notify_Member_Changed(id);
 }
 
 
@@ -1199,27 +1199,27 @@ std::vector<GroupMemberInfoClass *>::iterator GroupInterface::Remove_Member(cons
 	int id = (*it)->ID;	// NAME 3 agree qwen+sonnet
 	delete *it;
 	std::vector<GroupMemberInfoClass *>::iterator next = Members.erase(it);  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
-	Unknown_597820(id);
+	Notify_Member_Changed(id);
 	if (Members.size() == 0) {
-		Unknown_597D10();
+		Hide_Group_Controls();
 	}
 	return(next);
 }
 
 
 // 0x5966A0
-void GroupInterface::Unknown_5966A0()
+void GroupInterface::Update_Members()
 {
 	int changed = false;
 	std::vector<GroupMemberInfoClass *>::iterator it;  // NAME 2 builder
 	for (it = Members.begin(); it != Members.end() && !changed; it++) {
-		changed = (*it)->Unknown_593750();
+		changed = (*it)->Has_Presence_Changed();
 	}
 	if (changed) {
-		Unknown_595530();
+		Build_Member_List();
 	}
 	for (it = Members.begin(); it != Members.end(); it++) {
-		(*it)->Unknown_5935C0();
+		(*it)->Update_Timers();
 	}
 }
 
@@ -1254,7 +1254,7 @@ void GroupInterface::Unknown_5966A0()
 // (GM, 2026-12-04: the file-local Get_Group_Member layer went: the item array's own inline Get_Item, delta_item_array.h)
 // 0x596770
 // 0x5969B2, 0x5969BF and 0x5969C2 read the same slot three times. Name and position share the middle load.
-void GroupInterface::Unknown_596770(bool arg)
+void GroupInterface::Sync_Group_Info(bool all)
 {
 	ClientClass *client = Get_Client();	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
@@ -1265,7 +1265,7 @@ void GroupInterface::Unknown_596770(bool arg)
 
 	FAIL_IF(!aux) return;
 	const DeltaGroupContainer *group;  // NAME 2 builder
-	if (arg) {
+	if (all) {
 		group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");
 
 	} else {
@@ -1301,7 +1301,7 @@ void GroupInterface::Unknown_596770(bool arg)
 			int formation = formation_member->Formation.Get_Value();	// NAME 2 builder: the field it reads
 			if (!name || !*name) break;
 			if (!position && formation) {
-				Unknown_597B70(true);
+				Set_Formation_Active(true);
 			}
 			it = Get_Member(name);
 			if (it == Members.end()) {
@@ -1317,7 +1317,7 @@ void GroupInterface::Unknown_596770(bool arg)
 				old_count > count ? SoundLibrary::Play_2D_Sound("Group_Decrease", 2) :
 				SoundLibrary::Play_2D_Sound("Group_Increase", 2);
 		}
-		Unknown_595530();
+		Build_Member_List();
 		if (count > 0) {
 			Update_Formation_Display();
 		}
@@ -1364,7 +1364,7 @@ void GroupInterface::Process_Symbol_Chat()
 		char text[32];
 		bool leader = false;
 		if (SymbolChatUI->Get_Selected_Symbol(text, &leader)) {
-			Unknown_596E20(text, leader);
+			Send_Symbol_Chat(text, leader);
 			SymbolChatUI->Deactivate();
 		}
 	}
@@ -1381,9 +1381,9 @@ void GroupInterface::Process_Symbol_Chat()
 
 // 0x596E20
 
-void GroupInterface::Unknown_596E20(const char *text, bool leader)
+void GroupInterface::Send_Symbol_Chat(const char *text, bool leader)
 {
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 
@@ -1418,27 +1418,27 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 
 
 // 0x597000
-void GroupInterface::Unknown_597000(bool on)
+void GroupInterface::Enable_Member_Buttons(bool on)
 {
 	for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++) {  // NAME 2 builder
 		GroupMemberInfoClass *member = *it;  // NAME 2 builder
 		member->InfoButton->Enable(on);
 		member->TargetButton->Enable(on);
-		member->Unknown48->Enable(on);
+		member->AssistButton->Enable(on);
 		member->HelpButton->Enable(on);
 	}
 }
 
 // 0x597080
-void GroupInterface::Unknown_597080(const char *text, const char *name, int index)
+void GroupInterface::Show_Member_Symbol(const char *text, const char *name, int leader)
 {
-	if (text && name && index >= 0) {
+	if (text && name && leader >= 0) {
 		int i = 0;
 		for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++, i++) {  // NAME 2 builder
 			GroupMemberInfoClass *member = *it;  // NAME 2 builder
 			if (name == member->Name) {	// (name on the left: the client loads it first with any headers; the other way round the order follows the symbol count)
 				InterfaceMemberClass::Deactivate();
-				member->Unknown1D = (index != 0);
+				member->IsSymbolClickable = (leader != 0);
 				member->Show_Symbol(text, 5.0f, i);
 				if (member->SymbolButton) {
 					member->SymbolButton->Unknown_28(&Layer);
@@ -1471,7 +1471,7 @@ int GroupInterface::Get_Main_Sort_Level(RefCountPtr<RenderObjClass> model)
 
 // 0x597310
 
-void GroupInterface::Unknown_597310(RefCountPtr<RenderObjClass> model, bool raise)
+void GroupInterface::Set_Bar_Sort_Levels(RefCountPtr<RenderObjClass> model, bool raise)
 {
 	if (model == NULL) {
 		return;
@@ -1513,7 +1513,7 @@ void GroupInterface::Unknown_597310(RefCountPtr<RenderObjClass> model, bool rais
 
 
 // 0x5975D0
-void GroupInterface::Unknown_5975D0()
+void GroupInterface::Ask_Leave_Group()
 {
 	if (Client->As_Space_Client()->Is_Group_Leader()) {
 		View->Unknown34->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 320, 0, 0);
@@ -1527,7 +1527,7 @@ void GroupInterface::Unknown_5975D0()
 
 // 0x597650
 // (the view through InterfaceMemberClass::Get_View() at each read: the client's Active test in cl and the pointer read again)
-void GroupInterface::Unknown_597650()
+void GroupInterface::Process_Message_Boxes()
 {
 	if (!Get_View()->Get_Unknown34()->Is_Active()) return;
 	int button = Get_View()->Get_Unknown34()->Unknown_5890B0("GROUP_INVITE");
@@ -1568,7 +1568,7 @@ void GroupInterface::Unknown_597650()
 
 
 // 0x597820
-void GroupInterface::Unknown_597820(unsigned int id)
+void GroupInterface::Notify_Member_Changed(unsigned int id)
 {
 	Emit_Group_Event(id, true);
 }
@@ -1659,14 +1659,14 @@ bool GroupInterface::Is_Group_Leader()
 
 
 // 0x597B70
-void GroupInterface::Unknown_597B70(bool value)
+void GroupInterface::Set_Formation_Active(bool active)
 {
 	ClientClass *client = Client;	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!client) return;
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
-	sclient->Unknown13C0 = value;
+	sclient->IsFormationActive = active;
 }
 
 
@@ -1678,12 +1678,12 @@ void GroupInterface::Unknown_597B70(bool value)
 
 
 // 0x597BF0
-void GroupInterface::Unknown_597BF0()
+void GroupInterface::Show_Group_Controls()
 {
-	Unknown0E4->Set_Hidden(0);
+	FormationPanel->Set_Hidden(0);
 	Update_Formation_Display();
 	for (int i = 1; i <= 3; i++) {
-		if (Unknown0F1) {
+		if (IsStarbaseView) {
 			if (i == 3) {
 				FormationButtons[2]->Enable(true);
 			} else {
@@ -1709,7 +1709,7 @@ void GroupInterface::Unknown_597BF0()
 
 
 // 0x597D10
-void GroupInterface::Unknown_597D10()
+void GroupInterface::Hide_Group_Controls()
 {
 	FAIL_IF(!SymbolChatUI) return;
 	if (SymbolChatUI->Active) {
@@ -1724,10 +1724,10 @@ void GroupInterface::Unknown_597D10()
 		FormationButtons[0]->IsSelected = false;
 		FormationButtons[0]->Stop_Flashing();
 	}
-	Unknown0EC = 0;
-	Unknown0E4->Set_Hidden(1);
+	FormationAlertTime = 0;
+	FormationPanel->Set_Hidden(1);
 	Set_Formation_Buttons_Visible(0);
-	Unknown_597B70(false);
+	Set_Formation_Active(false);
 }
 
 
@@ -1754,13 +1754,13 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
-	if (Unknown0F1) {
+	if (IsStarbaseView) {
 		value = false;
 	}
-	Unknown0F0 = value;
+	AreFormationButtonsVisible = value;
 	for (int i = 3; i < 9; i++) {
-		FormationButtons[i]->Enable(Unknown0F0);
-		FormationButtons[i]->Unknown_8C(!Unknown0F0);
+		FormationButtons[i]->Enable(AreFormationButtonsVisible);
+		FormationButtons[i]->Unknown_8C(!AreFormationButtonsVisible);
 	}
 	if (!value) return;
 	if (sclient->Is_Group_Leader()) {
@@ -1803,30 +1803,30 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 
 
 // 0x5981B0
-void GroupInterface::Unknown_5981B0()
+void GroupInterface::Clear_Formation_Alert()
 {
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		if (FormationButtons[0]) {
 			FormationButtons[0]->IsSelected = false;
 			FormationButtons[0]->Stop_Flashing();
 		}
-		Unknown0EC = 0;
+		FormationAlertTime = 0;
 		Set_Formation_Buttons_Visible(0);
 	}
 }
 
 // 0x598200
-void GroupInterface::Unknown_598200(bool on)
+void GroupInterface::Set_Formation_Alert(bool on)
 {
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		if (FormationButtons[0]) {
 			FormationButtons[0]->IsSelected = on;
 			if (on) {
 				FormationButtons[0]->Start_Flashing(0, NULL);
-				Unknown0EC = 15.0f;
+				FormationAlertTime = 15.0f;
 			} else {
 				FormationButtons[0]->Stop_Flashing();
-				Unknown0EC = 0;
+				FormationAlertTime = 0;
 				return;
 			}
 		}
@@ -1838,17 +1838,17 @@ void GroupInterface::Unknown_598200(bool on)
 
 
 // 0x5982A0
-void GroupInterface::Unknown_5982A0(int avatar_id)
+void GroupInterface::Flash_Assist_Button(int avatar_id)
 {
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		int index = Get_Member_Slot(avatar_id);	// NAME 2 builder: the member's slot, -1 when not in the group
 		if (index != -1) {
 			if (index < (int)Members.size()) {
 				GroupMemberInfoClass *member = Members[index];  // NAME 2 builder
-				if (member && member->Unknown48) {
-					member->Unknown48->IsSelected = true;
-					member->Unknown48->Start_Flashing(0, NULL);
-					member->Unknown20 = 15.0f;
+				if (member && member->AssistButton) {
+					member->AssistButton->IsSelected = true;
+					member->AssistButton->Start_Flashing(0, NULL);
+					member->AssistFlashTime = 15.0f;
 				}
 			}
 		}
@@ -1861,13 +1861,13 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 // (its lookup through auxdata.h's Find_Valid: rtti.h's cast 0x598D80 out of line, as the client's; D302 (d): the wrapper with one dead size() read it had held nothing)
 void GroupInterface::Update_Formation_Display()
 {
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		if (FormationButtons[0]) {
 			FormationButtons[0]->Change_Render_Obj(NULL);
 			InterfaceMesh->Peek_Object()->Remove_Sub_Objects_From_Bone("formation_bone");
-			Unknown0E8->Build_Formation_Model();
-			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Get_Formation_Model().Peek(), "formation_bone");
-			FormationButtons[0]->Change_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
+			FormationDisplay->Build_Formation_Model();
+			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(FormationDisplay->Get_Formation_Model().Peek(), "formation_bone");
+			FormationButtons[0]->Change_Render_Obj(FormationDisplay->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1875,7 +1875,7 @@ void GroupInterface::Update_Formation_Display()
 			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
 				for (unsigned int i = 0; i < Members.size(); i++) {
-					Members[i]->Unknown18 = group->Members.Get_Item(i)->Position.Value;
+					Members[i]->FormationPosition = group->Members.Get_Item(i)->Position.Value;
 				}
 			}
 		}
@@ -1889,7 +1889,7 @@ void GroupInterface::Update_Formation_Display()
 void GroupInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		manager->Add_Keys_To_List(&KeyList, std::string("Formation"), (void *)47, 0);
 	}
 }
@@ -1900,7 +1900,7 @@ void GroupInterface::Install_Control_Keys(ControlKeysManager *manager)
 void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
-	if (!Unknown0F1) {
+	if (!IsStarbaseView) {
 		manager->Remove_Keys_From_List(&KeyList, std::string("Formation"), 0);
 	}
 }
@@ -1939,7 +1939,7 @@ void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 **	the aux root through a named local before the AuxDataName and return '? true : false' (setne); 0x598200 tests
 **	on before off and reads +0xC0 again for the 0x6603A0 call; Get_Member reads Members.end() in the loop (the
 **	cached form leaves Add_Member's expansion further off); 0x597BF0 writes the disabled case first with its
-**	i == 3 branch on Unknown0C0[2]; 0x5938A0 tests 'Unknown28 == NULL || strcmp' so the inner null test stays.
+**	i == 3 branch on FormationButtons[2]; 0x5938A0 tests 'SymbolName == NULL || strcmp' so the inner null test stays.
 **	intrface.h's slots +0x70 / +0x74 take control_keys_manager.h's ControlKeysManager (the client's RTTI;
 **	intrface.h's stand-in ControlKeysManagerClass and its casts went on 2026-11-03).
 **	0x597E40: exact with 6 / 4 / 3 dead Items.size() reads in its three lookup wrappers (13; 92a34cb8's form, back

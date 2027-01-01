@@ -1666,13 +1666,13 @@ static void Test_CTA(SpaceClientClass *client)
 	client->Process_Packets();
 	Check(Group_Log == "", "CTA_RESPONSE 189 without a group interface: the FAIL_IF '!group_interface', nothing called");
 	*group = (GroupInterface *)fake_group;
-	client->Unknown13C0 = true;
+	client->IsFormationActive = true;
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 14, true)));
 	client->Process_Packets();
-	bool cleared = (client->Unknown13C0 == false);
+	bool cleared = (client->IsFormationActive == false);
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 15, true)));
 	client->Process_Packets();
-	bool set = (client->Unknown13C0 == true);
+	bool set = (client->IsFormationActive == true);
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 17, true)));
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 13, true)));
 	client->Process_Packets();
@@ -1681,7 +1681,7 @@ static void Test_CTA(SpaceClientClass *client)
 	Check(cleared && set && Group_Log == "",
 		"CTA_RESPONSE 189: type 14 clears +0x13C0 and calls 0x5981B0, 15 sets it and calls 0x598200(true), 17 passes AvatarID 9 to 0x5982A0, 13 nothing (the player leads no group: 0x74D690 false)");
 	*group = saved;
-	client->Unknown13C0 = false;
+	client->IsFormationActive = false;
 	Memory->Received = 0;
 }
 
