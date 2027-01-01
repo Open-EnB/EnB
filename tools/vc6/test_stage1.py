@@ -113,6 +113,8 @@ class AutoStage1(unittest.TestCase):
             self.git(repo, 'checkout', '-q', '-b', 'standins')
             self.write(repo, 'app/a.cpp', 'a stand-in\n')
             self.write(repo, 'tools/libdefs.py', libdefs.replace('line 10\n', 'line 10\nstage-1 line\n'))
+            self.write(repo, 'docs/data/attempts.csv', 'a row\n')              # docs/: never part of the plan
+            self.git(repo, 'add', '.')
             self.git(repo, 'commit', '-q', '-am', 'stand-ins')
             self.git(repo, 'checkout', '-q', 'main')
             self.write(repo, 'app/c.h', 'c changed\n')                       # a header change: ours, never stale

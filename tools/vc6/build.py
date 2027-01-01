@@ -1076,7 +1076,8 @@ def stage1_objects(out, stage1):
 # follow the length of its source path (D311), and so the stand-in objects equal the ones that tree gave. A stand-in
 # file our tree changed since the merge base (or a patch that no longer applies to ours) stops the link: the stand-in
 # on build/2004-02-05 needs updating; --allow-stale links anyway (diagnosis only).
-# The objects EA's update of 2004-03-17 compiled again without a change that shows in their code. LINK's second stage
+# The objects EA's update of 2004-03-17 compiled again without a change that shows in their code (inferred from their
+# data's place, no other evidence). LINK's second stage
 # takes an object whose header's time stamp differs out and puts it in again, and a common symbol that only this object
 # defines then lands in another hole of .bss (ui_registration.obj's two do: stage1.map against the final map).
 # DeltaTemplate<HullPreviewStatusEnum>::TypeID is sclient.obj's alone: in the client it is at 0xBDA90C, behind the
@@ -1112,7 +1113,8 @@ def stage1_plan():
         _git_run('fetch', 'origin', f'+refs/heads/{STAGE1_BRANCH}:refs/remotes/{STAGE1_REF}')
     base = _git_run('merge-base', 'HEAD', STAGE1_REF).stdout.decode().strip()
     names = _git_run('diff', '--name-only', '--no-renames', base, STAGE1_REF).stdout.decode('utf-8').splitlines()
-    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names if n]
+    return base, [(n, 'patch' if n.startswith(STAGE1_PATCHED) else 'file') for n in names
+                  if n and not n.startswith('docs/')]      # no compiler reads docs/ (attempts.csv stopped the link)
 
 
 def _blob(spec):
