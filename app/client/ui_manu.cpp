@@ -1591,7 +1591,7 @@ void ManufacturingInterface::Unknown_5B5320()
 	if (min && max) {
 		float min_quality = min->Get_Value();	// NAME 5 assert ('min_quality < 0.0f', 0x5B4B10's FAIL_IF text)
 		float max_quality = max->Get_Value();	// NAME 5 assert ('max_quality > 3.0f', 0x5B4B10's FAIL_IF text)
-		if (min_quality != -1.0f && max_quality != -1.0f) {
+		if (min_quality != NoQuality && max_quality != NoQuality) {
 
 
 
@@ -1638,7 +1638,7 @@ void ManufacturingInterface::Unknown_5B5320()
 
 	if (expected) {
 		float expected_quality = expected->Get_Value();	// NAME 5 assert ('expected_quality < 0.0f', the FAIL_IF below)
-		if (expected_quality == -1.0f) {
+		if (expected_quality == NoQuality) {
 			strcpy(text, Unknown_B81880[2]);
 		} else {
 
