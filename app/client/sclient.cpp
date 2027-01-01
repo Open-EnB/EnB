@@ -610,7 +610,7 @@ void SpaceClientClass::Shutdown()
 	while (node) {
 		HashNodeClass<EffectClass *> *next = node->Next_Valid();
 		EffectList.Remove(node);
-		Unknown_6E6A90(node->Get_Record());
+		Delete_Effect(node->Get_Record());
 
 		node = next;
 	}
@@ -1203,9 +1203,9 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	while (enode && enode->Next()) {
 		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
 		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
-		if (!effect->Unknown_6E6AD0()) {
+		if (!effect->Process_Effect()) {
 			EffectList.Remove(enode);
-			Unknown_6E6A90(effect);
+			Delete_Effect(effect);
 		}
 		enode = next;
 	}
@@ -2342,7 +2342,7 @@ void SpaceClientClass::Reset_For_Handoff()
 		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
 		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
 		EffectList.Remove(enode);
-		Unknown_6E6A90(effect);
+		Delete_Effect(effect);
 		enode = next;
 	}
 	HashNodeClass<InfluenceRegionClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
@@ -5262,7 +5262,7 @@ void SpaceClientClass::Play_Test_Effect(int index)
 	Matrix3D tm = Get_Avatar()->Unknown_28(true);
 	Vector3 position = tm.Get_Translation() + tm.Get_X_Vector() * distance;
 	for (unsigned i = 0; i < count; i++) {
-		EffectClass *effect = Unknown_6E9490(desc_id, 0, duration, i * interval - delay + CurrentTime, this, scale, hsv_shift, speedup, -1, 0);
+		EffectClass *effect = Create_Effect(desc_id, 0, duration, i * interval - delay + CurrentTime, this, scale, hsv_shift, speedup, -1, 0);	// NAME 2 builder
 		if (effect) {
 			UnaryEffectClass *unary = effect->As_Unary_Effect();
 			if (unary) {
@@ -5272,15 +5272,15 @@ void SpaceClientClass::Play_Test_Effect(int index)
 				if (binary) {
 					if (target) {
 						binary->Set_Target_Object_ID(Get_Avatar_ID());
-						binary->Unknown_30(position);
+						binary->Set_Source_Position(position);
 					} else {
 
 						if (!lego.Is_Empty()) {
-							binary->Unknown_2C(Get_Avatar_ID(), lego);
+							binary->Set_Source_Lego(Get_Avatar_ID(), lego);
 						} else {
 							binary->Set_Source_Object_ID(Get_Avatar_ID());
 						}
-						binary->Unknown_38(position);
+						binary->Set_Target_Position(position);
 					}
 				}
 			}

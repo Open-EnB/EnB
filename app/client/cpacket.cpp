@@ -611,7 +611,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	UnaryEffectClass *target = effect->As_Unary_Effect();
 	if (target) {
@@ -639,7 +639,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass((unsigned)TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	UnaryEffectClass *target = effect->As_Unary_Effect();
 	if (target) {
@@ -666,12 +666,12 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
@@ -681,7 +681,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 		} else {
 			binary->Flags &= ~0x2000;
 		}
-		binary->Unknown_6E82A0(Unknown36, Unknown34, TargetOffset);
+		binary->Compute_Target_Offset(Unknown36, Unknown34, TargetOffset);
 	} else {
 
 		Message_Error("A/V Effects", "", __FILE__, __LINE__, "A non-binary effect descriptor %d was given for an effect between two objects", EffectDescID);
@@ -704,12 +704,12 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
@@ -720,7 +720,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		if (Unknown34 != 0 && target_binary) {
 			Vector3 other = target_binary->TargetPosition; position = position * 0.5f + other * 0.5f;
 		}
-		binary->Unknown_38(position);
+		binary->Set_Target_Position(position);
 	} else {
 
 
@@ -755,12 +755,12 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, 0, time, sclient, Scale, HSVShift, Speedup, DurationLinkedEffectDescID, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, 0, time, sclient, Scale, HSVShift, Speedup, DurationLinkedEffectDescID, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
@@ -770,7 +770,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 		} else {
 			binary->Flags &= ~0x2000;
 		}
-		binary->Unknown_6E82A0(Unknown36, Unknown34, TargetOffset);
+		binary->Compute_Target_Offset(Unknown36, Unknown34, TargetOffset);
 	} else {
 
 		Message_Error("A/V Effects", "", __FILE__, __LINE__, "A non-binary effect descriptor %d was given for a duration-linked effect between two objects", EffectDescID);
@@ -794,16 +794,16 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
-		binary->Unknown_38(TargetPoint);
+		binary->Set_Target_Position(TargetPoint);
 	} else {
 
 
@@ -824,7 +824,7 @@ bool RemoveEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	EffectClass *effect = sclient->Get_Effect(EffectID);
 	if (effect) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 	}
 	return(true);
 }

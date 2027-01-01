@@ -48,7 +48,7 @@ void PLandCameraControllerClass::Start()
 	Unknown_794A90();
 	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
-	EffectClass *effect = Unknown_6E9490(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);	// NAME 2 builder
 
 
 
@@ -107,7 +107,7 @@ void PLandCameraControllerClass::Stop()
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
 	if (effect) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 	}
 }
 // (0x794A90 stores the module's flag and target id through WarpCameraModuleClass's inline setters: stored plainly the tail's scratch registers rotate, edx / eax / ecx / edx against the client's eax / edx / ecx / eax at 0x79508B)

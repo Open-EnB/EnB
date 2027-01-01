@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5430 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5815 | 25 |
-| 2 | one namer's description of what it is or does | 17452 | 2844 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14347 | 3774 |
+| 2 | one namer's description of what it is or does | 17637 | 2844 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14167 | 3750 |
 
 ## For review (score 3 and below)
 
@@ -229,11 +229,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/camctrl_land.cpp:21` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_land.cpp:22` | untagged neutral name |
 | 1 | `Unknown_793CE0` | `app/client/camctrl_land.cpp:39` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/camctrl_land.cpp:42` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/camctrl_land.cpp:77` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/camctrl_land.cpp:77` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_land.cpp:81` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/camctrl_land.cpp:107` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/camctrl_land.cpp:138` | untagged neutral name |
 | 1 | `Set_Unknown38` | `app/client/camctrl_land.cpp:139` | untagged neutral name |
 | 1 | `CameraModule79C4A0Class` | `app/client/camctrl_land.h:12` | neutral (D10) |
@@ -252,11 +250,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/camctrl_pland.cpp:30` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_pland.cpp:31` | untagged neutral name |
 | 1 | `Unknown_794A90` | `app/client/camctrl_pland.cpp:48` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/camctrl_pland.cpp:51` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/camctrl_pland.cpp:80` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/camctrl_pland.cpp:80` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_pland.cpp:84` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/camctrl_pland.cpp:110` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_pland.cpp:143` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_pland.h:17` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_pland.h:19` | untagged neutral name |
@@ -293,7 +289,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/camctrl_takeoff.cpp:31` | untagged neutral name |
 | 1 | `Unknown_796920` | `app/client/camctrl_takeoff.cpp:48` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/camctrl_takeoff.cpp:49` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/camctrl_takeoff.cpp:52` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/camctrl_takeoff.cpp:115` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/camctrl_takeoff.cpp:115` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_takeoff.cpp:120` | untagged neutral name |
@@ -302,7 +297,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/camctrl_takeoff.cpp:134` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/camctrl_takeoff.cpp:134` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/camctrl_takeoff.cpp:145` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/camctrl_takeoff.cpp:200` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_takeoff.cpp:205` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_takeoff.cpp:224` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_takeoff.h:18` | untagged neutral name |
@@ -879,10 +873,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: parameter of t |
-| 1 | `Unknown_6E9490` | `app/client/co.cpp:1570` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/co.cpp:1581` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/co.cpp:1609` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/co.cpp:1723` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1802` | neutral: the changed array, if any |
 | 1 | `t` | `app/client/co.cpp:1802` | neutral: parameter of t |
@@ -1079,15 +1071,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_717400` | `app/client/cpacket.cpp:479` | untagged neutral name |
 | 1 | `Unknown_716220` | `app/client/cpacket.cpp:494` | untagged neutral name |
 | 1 | `Unknown_718080` | `app/client/cpacket.cpp:590` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/cpacket.cpp:614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/cpacket.cpp:625` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/cpacket.cpp:625` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/cpacket.cpp:674` | untagged neutral name |
-| 1 | `Unknown_6E82A0` | `app/client/cpacket.cpp:684` | untagged neutral name |
 | 1 | `Unknown36` | `app/client/cpacket.cpp:684` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/cpacket.cpp:684` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/cpacket.cpp:723` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/cpacket.cpp:827` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/cpacket.cpp:841` | untagged neutral name |
 | 1 | `Unknown_80EFF0` | `app/client/cpacket.cpp:858` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/cpacket.cpp:905` | untagged neutral name |
@@ -1332,87 +1319,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Create` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
 | 1 | `collection` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
 | 1 | `flags` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
-| 1 | `Unknown_18` | `app/client/eff_attach.cpp:41` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_attach.cpp:56` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
 | 1 | `bone_prefix` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
-| 1 | `Unknown_18` | `app/client/eff_attach.h:31` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_attach.h:32` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_attach.h:34` | neutral: parameter of Attach_To_Bones |
-| 1 | `Unknown_18` | `app/client/eff_line.cpp:136` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_line.cpp:144` | untagged neutral name |
 | 1 | `Unknown_6E5E00` | `app/client/eff_line.cpp:151` | untagged neutral name |
 | 1 | `Unknown_6E6030` | `app/client/eff_line.cpp:153` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_line.cpp:178` | untagged neutral name |
 | 1 | `line` | `app/client/eff_line.h:28` | neutral: parameter of start_offset .. tiling_min_length 2 builder 3 agree qwen+sonnet |
-| 1 | `Unknown_18` | `app/client/eff_line.h:31` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_line.h:32` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_line.h:33` | untagged neutral name |
 | 1 | `game_id` | `app/client/eff_line.h:34` | the base's |
 | 1 | `game_id` | `app/client/eff_line.h:35` | the base's |
 | 1 | `Unknown_6E5E00` | `app/client/eff_line.h:38` | untagged neutral name |
 | 1 | `Unknown_6E6030` | `app/client/eff_line.h:39` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/eff_o.cpp:59` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/eff_o.cpp:61` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/eff_o.cpp:62` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/eff_o.cpp:63` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/eff_o.cpp:64` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/eff_o.cpp:71` | untagged neutral name |
-| 1 | `Unknown_6E6A90` | `app/client/eff_o.cpp:126` | neutral (D10) |
-| 1 | `Unknown_6E7330` | `app/client/eff_o.cpp:129` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_o.cpp:130` | untagged neutral name |
-| 1 | `Unknown_6E6AD0` | `app/client/eff_o.cpp:152` | untagged neutral name |
-| 1 | `Unknown3` | `app/client/eff_o.cpp:163` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_o.cpp:166` | untagged neutral name |
-| 1 | `Unknown_6E6FE0` | `app/client/eff_o.cpp:167` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_o.cpp:178` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/eff_o.cpp:211` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/eff_o.cpp:236` | untagged neutral name |
-| 1 | `Unknown5` | `app/client/eff_o.cpp:239` | untagged neutral name |
-| 1 | `EffectClass::Unknown_6E6F90` | `app/client/eff_o.cpp:243` | neutral: sets Duration from it |
-| 1 | `Unknown6` | `app/client/eff_o.cpp:252` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/eff_o.cpp:260` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/eff_o.cpp:261` | untagged neutral name |
-| 1 | `Unknown4` | `app/client/eff_o.cpp:282` | untagged neutral name |
-| 1 | `Unknown_6E73F0` | `app/client/eff_o.cpp:331` | untagged neutral name |
+| 1 | `Delete_Effect` | `app/client/eff_o.cpp:126` | neutral (D10) |
+| 1 | `EffectClass::Apply_Duration` | `app/client/eff_o.cpp:243` | neutral: sets Duration from it |
+| 1 | `Unknown_1C` | `app/client/eff_o.cpp:277` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/eff_o.cpp:375` | untagged neutral name |
 | 1 | `UnknownAF0DD0Class` | `app/client/eff_o.cpp:377` | untagged neutral name |
 | 1 | `Unknown8` | `app/client/eff_o.cpp:379` | untagged neutral name |
 | 1 | `Unknown_73FDB0` | `app/client/eff_o.cpp:482` | untagged neutral name |
-| 1 | `Unknown_6E7AA0` | `app/client/eff_o.cpp:483` | untagged neutral name |
-| 1 | `UnaryEffectClass::Unknown_6E7810` | `app/client/eff_o.cpp:493` | neutral |
-| 1 | `Unknown7` | `app/client/eff_o.cpp:510` | untagged neutral name |
-| 1 | `Unknown2` | `app/client/eff_o.cpp:537` | untagged neutral name |
-| 1 | `Unknown_6E8F80` | `app/client/eff_o.cpp:633` | untagged neutral name |
-| 1 | `BinaryEffectClass::Unknown_2C` | `app/client/eff_o.cpp:643` | neutral |
-| 1 | `Unknown_6E82A0` | `app/client/eff_o.cpp:670` | untagged neutral name |
-| 1 | `unknown36` | `app/client/eff_o.cpp:670` | untagged neutral name |
-| 1 | `unknown34` | `app/client/eff_o.cpp:670` | untagged neutral name |
-| 1 | `Unknown_6E87C0` | `app/client/eff_o.cpp:707` | untagged neutral name |
-| 1 | `Unknown13` | `app/client/eff_o.cpp:733` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/eff_o.cpp:800` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/eff_o.cpp:805` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/eff_o.cpp:812` | untagged neutral name |
+| 1 | `UnaryEffectClass::Set_Source_Lego` | `app/client/eff_o.cpp:493` | neutral |
+| 1 | `BinaryEffectClass::Set_Source_Lego` | `app/client/eff_o.cpp:643` | neutral |
 | 1 | `Unknown_82ECB0` | `app/client/eff_o.cpp:829` | untagged neutral name |
-| 1 | `Unknown_6E9190` | `app/client/eff_o.cpp:871` | untagged neutral name |
 | 1 | `id` | `app/client/eff_o.cpp:878` | neutral: parameter of SoundEffectClass::SoundEffectClass |
-| 1 | `unknown` | `app/client/eff_o.cpp:948` | untagged neutral name |
-| 1 | `Unknown_6EA5E0` | `app/client/eff_o.cpp:1231` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_496AE0` | `app/client/eff_o.cpp:1242` | untagged neutral name |
-| 1 | `Unknown_6EA830` | `app/client/eff_o.cpp:1261` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EAA40` | `app/client/eff_o.cpp:1289` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EAC50` | `app/client/eff_o.cpp:1317` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EAFA0` | `app/client/eff_o.cpp:1358` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EB150` | `app/client/eff_o.cpp:1382` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EB330` | `app/client/eff_o.cpp:1413` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EB590` | `app/client/eff_o.cpp:1447` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EB850` | `app/client/eff_o.cpp:1470` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EB9B0` | `app/client/eff_o.cpp:1494` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `robj` | `app/client/eff_o.cpp:1506` | neutral: a filler kept (the swatch model) |
 | 1 | `robj` | `app/client/eff_o.cpp:1506` | neutral: parameter of robj |
-| 1 | `Unknown_6EC570` | `app/client/eff_o.cpp:1636` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EC7D0` | `app/client/eff_o.cpp:1655` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6EC950` | `app/client/eff_o.cpp:1691` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `UnknownAF0DD0Class` | `app/client/eff_o.h:44` | untagged neutral name |
 | 1 | `client` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
 | 1 | `start_time` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
@@ -1420,171 +1350,74 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `cycle_time` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
 | 1 | `Unknown_04` | `app/client/eff_o.h:52` | neutral: +0x04 0x6E6850 (empty; unused) |
 | 1 | `arg` | `app/client/eff_o.h:52` | neutral: parameter of Unknown_04 |
-| 1 | `duration` | `app/client/eff_o.h:54` | what it sets |
-| 1 | `Unknown_0C` | `app/client/eff_o.h:54` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_o.h:57` | neutral |
-| 1 | `Unknown_1C` | `app/client/eff_o.h:58` | neutral |
-| 1 | `Unknown_20` | `app/client/eff_o.h:59` | neutral: +0x20 0x6E68E0 (empty; called when it ends) |
-| 1 | `arg` | `app/client/eff_o.h:60` | what it gets |
-| 1 | `Unknown_24` | `app/client/eff_o.h:60` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/eff_o.h:64` | untagged neutral name |
-| 1 | `Unknown_6E6AD0` | `app/client/eff_o.h:65` | untagged neutral name |
-| 1 | `Unknown_6E6F90` | `app/client/eff_o.h:66` | neutral: what it sets |
-| 1 | `Unknown_6E6FE0` | `app/client/eff_o.h:69` | untagged neutral name |
-| 1 | `name .. max_time` | `app/client/eff_o.h:72` | effect.ini's SFX, SFX2D, TriggerSFXRadius, TriggerSFXMin/MaxElapsedTime |
-| 1 | `Unknown_6E73F0` | `app/client/eff_o.h:72` | untagged neutral name |
-| 1 | `Unknown_6E7330` | `app/client/eff_o.h:74` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/eff_o.h:82` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/eff_o.h:84` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/eff_o.h:85` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/eff_o.h:86` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/eff_o.h:87` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/eff_o.h:94` | untagged neutral name |
-| 1 | `Unknown2` | `app/client/eff_o.h:102` | untagged neutral name |
-| 1 | `Unknown3` | `app/client/eff_o.h:103` | untagged neutral name |
-| 1 | `Unknown4` | `app/client/eff_o.h:104` | untagged neutral name |
-| 1 | `Unknown5` | `app/client/eff_o.h:105` | untagged neutral name |
-| 1 | `Unknown6` | `app/client/eff_o.h:106` | untagged neutral name |
-| 1 | `Unknown7` | `app/client/eff_o.h:107` | untagged neutral name |
-| 1 | `Unknown8` | `app/client/eff_o.h:108` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/eff_o.h:110` | untagged neutral name |
-| 1 | `Unknown11` | `app/client/eff_o.h:111` | untagged neutral name |
-| 1 | `Unknown13` | `app/client/eff_o.h:113` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/eff_o.h:114` | untagged neutral name |
-| 1 | `Unknown15` | `app/client/eff_o.h:115` | untagged neutral name |
-| 1 | `Unknown17` | `app/client/eff_o.h:117` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/eff_o.h:118` | untagged neutral name |
+| 1 | `duration` | `app/client/eff_o.h:54` | neutral: parameter of Set_Duration |
+| 1 | `arg` | `app/client/eff_o.h:60` | neutral: parameter of Link_Effect |
+| 1 | `Unknown8` | `app/client/eff_o.h:108` | neutral: the unary end reads it as GoAwayWhenSourceDoes, the binary end as TrackTarget |
+| 1 | `Unknown14` | `app/client/eff_o.h:114` | neutral: each derived class reads its own meaning |
+| 1 | `Unknown15` | `app/client/eff_o.h:115` | neutral: each derived class reads its own meaning |
 | 1 | `client` | `app/client/eff_o.h:133` | neutral: parameter of x6E7540 |
 | 1 | `start_time` | `app/client/eff_o.h:133` | neutral: parameter of x6E7540 |
 | 1 | `duration` | `app/client/eff_o.h:133` | neutral: parameter of x6E7540 |
 | 1 | `cycle_time` | `app/client/eff_o.h:133` | neutral: parameter of x6E7540 |
 | 1 | `arg` | `app/client/eff_o.h:134` | the base's |
-| 1 | `next` | `app/client/eff_o.h:138` | 0x6E6AD0 passes 1 for NextLink |
+| 1 | `next` | `app/client/eff_o.h:138` | neutral: parameter of Link_Effect |
 | 1 | `game_id` | `app/client/eff_o.h:139` | OBJECT_EFFECT 9's GameID |
-| 1 | `game_id` | `app/client/eff_o.h:142` | what it sets |
-| 1 | `lego` | `app/client/eff_o.h:142` | what it sets |
-| 1 | `Unknown_6E7810` | `app/client/eff_o.h:142` | neutral: parameter of game_id |
-| 1 | `Unknown_6E7AA0` | `app/client/eff_o.h:143` | untagged neutral name |
+| 1 | `game_id` | `app/client/eff_o.h:142` | neutral: parameter of Set_Source_Lego |
+| 1 | `lego` | `app/client/eff_o.h:142` | neutral: parameter of Set_Source_Lego |
+| 1 | `Set_Source_Lego` | `app/client/eff_o.h:142` | neutral: parameter of Set_Source_Lego |
 | 1 | `client` | `app/client/eff_o.h:157` | neutral: parameter of x6E7D70 |
 | 1 | `start_time` | `app/client/eff_o.h:157` | neutral: parameter of x6E7D70 |
 | 1 | `duration` | `app/client/eff_o.h:157` | neutral: parameter of x6E7D70 |
 | 1 | `cycle_time` | `app/client/eff_o.h:157` | neutral: parameter of x6E7D70 |
 | 1 | `arg` | `app/client/eff_o.h:158` | the base's |
-| 1 | `next` | `app/client/eff_o.h:162` | 0x6E6AD0 passes 1 for NextLink |
+| 1 | `next` | `app/client/eff_o.h:162` | neutral: parameter of Link_Effect |
 | 1 | `game_id` | `app/client/eff_o.h:163` | the packets' SourceGameID |
-| 1 | `game_id` | `app/client/eff_o.h:164` | the packets' SourceGameID, SourceLego |
-| 1 | `lego` | `app/client/eff_o.h:164` | the packets' SourceGameID, SourceLego |
-| 1 | `Unknown_2C` | `app/client/eff_o.h:164` | neutral: parameter of game_id |
-| 1 | `position` | `app/client/eff_o.h:165` | what it sets |
-| 1 | `Unknown_30` | `app/client/eff_o.h:165` | untagged neutral name |
+| 1 | `game_id` | `app/client/eff_o.h:164` | neutral: parameter of Set_Source_Lego |
+| 1 | `lego` | `app/client/eff_o.h:164` | neutral: parameter of Set_Source_Lego |
+| 1 | `position` | `app/client/eff_o.h:165` | neutral: parameter of Set_Source_Position |
 | 1 | `game_id` | `app/client/eff_o.h:166` | the packets' TargetGameID |
-| 1 | `position` | `app/client/eff_o.h:167` | what it sets |
-| 1 | `Unknown_38` | `app/client/eff_o.h:167` | untagged neutral name |
-| 1 | `unary` | `app/client/eff_o.h:168` | what slot +0x24 passes |
-| 1 | `next` | `app/client/eff_o.h:168` | what slot +0x24 passes |
-| 1 | `Unknown_3C` | `app/client/eff_o.h:168` | untagged neutral name |
-| 1 | `unknown36 .. target_offset` | `app/client/eff_o.h:170` | the packets' fields |
-| 1 | `Unknown_6E82A0` | `app/client/eff_o.h:170` | untagged neutral name |
-| 1 | `unknown36` | `app/client/eff_o.h:170` | untagged neutral name |
-| 1 | `unknown34` | `app/client/eff_o.h:170` | untagged neutral name |
-| 1 | `offset` | `app/client/eff_o.h:171` | what it sets |
-| 1 | `Unknown_6E87C0` | `app/client/eff_o.h:171` | untagged neutral name |
-| 1 | `Unknown_6E8F80` | `app/client/eff_o.h:172` | untagged neutral name |
-| 1 | `Unknown_6E9190` | `app/client/eff_o.h:173` | untagged neutral name |
+| 1 | `position` | `app/client/eff_o.h:167` | neutral: parameter of Set_Target_Position |
+| 1 | `offset` | `app/client/eff_o.h:171` | neutral: parameter of Set_Target_Offset |
 | 1 | `client .. cycle_time` | `app/client/eff_o.h:190` | the base's |
 | 1 | `id` | `app/client/eff_o.h:190` | neutral: parameter of client .. cycle_time |
-| 1 | `Unknown_6E6A90` | `app/client/eff_o.h:194` | neutral (D10) |
-| 1 | `Unknown_6EC950` | `app/client/eff_o.h:196` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EA5E0` | `app/client/eff_o.h:197` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EA830` | `app/client/eff_o.h:198` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EAA40` | `app/client/eff_o.h:199` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EAC50` | `app/client/eff_o.h:200` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EAFA0` | `app/client/eff_o.h:201` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EB150` | `app/client/eff_o.h:202` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EB330` | `app/client/eff_o.h:203` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EB590` | `app/client/eff_o.h:204` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EB850` | `app/client/eff_o.h:205` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EC570` | `app/client/eff_o.h:206` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EC7D0` | `app/client/eff_o.h:207` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `Unknown_6EB9B0` | `app/client/eff_o.h:208` | neutral: a placeholder kept; the parameters are what the factory passes |
-| 1 | `desc_id .. unknown` | `app/client/eff_o.h:211` | what the effect packets pass; linked_desc_id: their DurationLinkedEffectDescID |
-| 1 | `Unknown_6E9490` | `app/client/eff_o.h:211` | untagged neutral name |
-| 1 | `unknown` | `app/client/eff_o.h:211` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_particlejet.cpp:52` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_particlejet.cpp:136` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_particlejet.cpp:159` | untagged neutral name |
 | 1 | `emitter` | `app/client/eff_particlejet.h:27` | neutral: parameter of client .. cycle_time 1 neutral 3 agree qwen+sonnet |
-| 1 | `Unknown_18` | `app/client/eff_particlejet.h:30` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_particlejet.h:31` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_particlejet.h:32` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_pass.cpp:74` | untagged neutral name |
 | 1 | `UnknownB007A4Class` | `app/client/eff_pass.cpp:89` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_pass.cpp:193` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_pass.cpp:271` | untagged neutral name |
 | 1 | `pass` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
 | 1 | `projection0` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
 | 1 | `projection1` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
-| 1 | `Unknown_18` | `app/client/eff_pass.h:37` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_pass.h:38` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_pass.h:39` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_robj.cpp:72` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_robj.cpp:91` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_robj.cpp:119` | untagged neutral name |
 | 1 | `Unknown6EF4C0EffectClass` | `app/client/eff_robj.cpp:125` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/eff_robj.cpp:229` | untagged neutral name |
 | 1 | `RObjEffectClass` | `app/client/eff_robj.h:28` | neutral: the base's; robj: the member; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
 | 1 | `client` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `start_time` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `duration` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `cycle_time` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `robj` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
-| 1 | `Unknown_18` | `app/client/eff_robj.h:31` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_robj.h:32` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/eff_robj.h:33` | untagged neutral name |
 | 1 | `game_id` | `app/client/eff_robj.h:34` | the base's |
 | 1 | `Unknown6EF4C0EffectClass` | `app/client/eff_robj.h:41` | neutral (D10) |
 | 1 | `client .. robj` | `app/client/eff_robj.h:44` | the base's; offset, radius_offset: the members |
 | 1 | `client .. cycle_time` | `app/client/eff_robj.h:58` | the base's; robj: the member |
-| 1 | `unary` | `app/client/eff_robj.h:62` | the base's |
-| 1 | `next` | `app/client/eff_robj.h:62` | the base's |
-| 1 | `Unknown_3C` | `app/client/eff_robj.h:62` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_robj.h:74` | neutral: parameter of RObjLookAtEffectClass |
 | 1 | `game_id` | `app/client/eff_robj.h:77` | the base's |
 | 1 | `game_id` | `app/client/eff_robj.h:78` | the base's |
-| 1 | `Unknown_18` | `app/client/eff_rs.cpp:34` | untagged neutral name |
 | 1 | `Unknown_4605A0` | `app/client/eff_rs.cpp:53` | untagged neutral name |
 | 1 | `Unknown_4605E0` | `app/client/eff_rs.cpp:59` | untagged neutral name |
 | 1 | `eff_rs.h` | `app/client/eff_rs.h:14` | PLACEMENT: provisional (D137): the object has no __FILE__; its name sorts between eff_robj and eff_seek |
-| 1 | `Unknown_18` | `app/client/eff_rs.h:26` | neutral |
+| 1 | `On_Start` | `app/client/eff_rs.h:26` | neutral |
 | 1 | `Unknown6F0580EffectClass` | `app/client/eff_seek.cpp:36` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/eff_seek.cpp:54` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_seek.cpp:63` | untagged neutral name |
 | 1 | `Unknown_82ECB0` | `app/client/eff_seek.cpp:66` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_seek.cpp:85` | untagged neutral name |
 | 1 | `Unknown_BE6CC8` | `app/client/eff_seek.cpp:140` | neutral (D10) |
 | 1 | `Unknown_6F1590` | `app/client/eff_seek.cpp:207` | untagged neutral name |
 | 1 | `Unknown_BE6CD0` | `app/client/eff_seek.cpp:268` | neutral (D10) |
 | 1 | `Unknown_6F1C40` | `app/client/eff_seek.cpp:319` | untagged neutral name |
 | 1 | `Unknown6F0580EffectClass` | `app/client/eff_seek.h:28` | neutral (D10) |
 | 1 | `client .. robj` | `app/client/eff_seek.h:31` | the base's |
-| 1 | `duration` | `app/client/eff_seek.h:33` | the base's |
-| 1 | `Unknown_0C` | `app/client/eff_seek.h:33` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_seek.h:34` | untagged neutral name |
-| 1 | `duration` | `app/client/eff_seek.h:43` | the base's |
-| 1 | `Unknown_1C` | `app/client/eff_seek.h:44` | untagged neutral name |
-| 1 | `duration` | `app/client/eff_seek.h:55` | the base's |
-| 1 | `duration` | `app/client/eff_seek.h:69` | the base's |
 | 1 | `Unknown_6F1590` | `app/client/eff_seek.h:72` | untagged neutral name |
-| 1 | `duration` | `app/client/eff_seek.h:85` | the base's |
 | 1 | `Unknown_6F1C40` | `app/client/eff_seek.h:88` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/eff_warp.cpp:22` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/eff_warp.cpp:24` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/eff_warp.cpp:28` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/eff_warp.cpp:36` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/eff_warp.cpp:45` | untagged neutral name |
 | 1 | `eff_warp.h` | `app/client/eff_warp.h:15` | PLACEMENT: provisional (D137): the object has no __FILE__; its name sorts after eff_seek |
 | 1 | `robj` | `app/client/eff_warp.h:25` | neutral: parameter of WarpEffectClass |
-| 1 | `Unknown_1C` | `app/client/eff_warp.h:26` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/eff_warp.h:28` | untagged neutral name |
 | 1 | `WaveAngle` | `app/client/emote_data.cpp:19` | neutral (D10): client .rdata 0xB075A8 / 0xB075AC, after SpinTime 0xB075A4 (fmul by the named 2.0, not fadd) |
 | 1 | `Unknown_7E79D0` | `app/client/emote_data.cpp:40` | untagged neutral name |
@@ -3586,9 +3419,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_04` | `app/client/mclient.cpp:32` | untagged neutral name |
 | 1 | `Unknown1158` | `app/client/mclient.cpp:72` | untagged neutral name |
 | 1 | `Unknown_763E70` | `app/client/mclient.cpp:84` | untagged neutral name |
-| 1 | `Unknown_6E6A90` | `app/client/mclient.cpp:111` | untagged neutral name |
 | 1 | `ScriptedMovieClientClass::Unknown_08` | `app/client/mclient.cpp:135` | neutral |
-| 1 | `Unknown_6E6AD0` | `app/client/mclient.cpp:149` | untagged neutral name |
 | 1 | `Unknown_802960` | `app/client/mclient.cpp:181` | untagged neutral name |
 | 1 | `Unknown_75B320` | `app/client/mclient.cpp:194` | untagged neutral name |
 | 1 | `Unknown172` | `app/client/mclient.cpp:195` | untagged neutral name |
@@ -4174,7 +4005,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5141A0` | `app/client/sclient.cpp:488` | untagged neutral name |
 | 1 | `Unknown_723150` | `app/client/sclient.cpp:503` | untagged neutral name |
 | 1 | `Unknown_70AD70` | `app/client/sclient.cpp:507` | untagged neutral name |
-| 1 | `Unknown_6E6A90` | `app/client/sclient.cpp:613` | untagged neutral name |
 | 1 | `Unknown_695F40` | `app/client/sclient.cpp:633` | untagged neutral name |
 | 1 | `Unknown_5685C0` | `app/client/sclient.cpp:634` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/sclient.cpp:637` | untagged neutral name |
@@ -4205,7 +4035,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_75A570` | `app/client/sclient.cpp:1162` | untagged neutral name |
 | 1 | `Unknown_75A5A0` | `app/client/sclient.cpp:1163` | untagged neutral name |
 | 1 | `Unknown_799E40` | `app/client/sclient.cpp:1198` | untagged neutral name |
-| 1 | `Unknown_6E6AD0` | `app/client/sclient.cpp:1206` | untagged neutral name |
 | 1 | `t` | `app/client/sclient.cpp:1241` | neutral: the ClientSendUITriggers field (a filler name) |
 | 1 | `Unknown_568690` | `app/client/sclient.cpp:1257` | untagged neutral name |
 | 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1295` | untagged neutral name |
@@ -4270,9 +4099,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `timedlist` | `app/client/sclient.cpp:5070` | 0x74EB00's queue |
 | 1 | `timedlist` | `app/client/sclient.cpp:5183` | 0x74EB00's queue |
 | 1 | `Unknown_28` | `app/client/sclient.cpp:5262` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/sclient.cpp:5265` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/sclient.cpp:5279` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/sclient.cpp:5283` | untagged neutral name |
 | 1 | `table` | `app/client/sclient.cpp:5371` | neutral |
 | 1 | `Unknown_49F200` | `app/client/sclient.cpp:5371` | untagged neutral name |
 | 1 | `Unknown_49F300` | `app/client/sclient.cpp:5371` | untagged neutral name |
@@ -4661,8 +4487,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B9130` | `app/client/scriptedmovie.cpp:1914` | untagged neutral name |
 | 1 | `Unknown_7EDA60` | `app/client/scriptedmovie.cpp:2437` | untagged neutral name |
 | 1 | `Unknown_8070C0` | `app/client/scriptedmovie.cpp:2464` | untagged neutral name |
-| 1 | `Unknown_6E9490` | `app/client/scriptedmovie.cpp:2502` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/scriptedmovie.cpp:2508` | untagged neutral name |
 | 1 | `Unknown_5C` | `app/client/scriptedmovie.cpp:2621` | untagged neutral name |
 | 1 | `Unknown_80A730` | `app/client/scriptedmovie.cpp:2959` | untagged neutral name |
 | 1 | `Unknown_7FF830` | `app/client/scriptedmovie.cpp:3169` | untagged neutral name |
@@ -4956,8 +4780,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `robj` | `app/client/shiputils.cpp:463` | neutral: parameter of skin |
 | 1 | `Unknown_6D8B90Class` | `app/client/shiputils.cpp:478` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/shiputils.cpp:479` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/shiputils.cpp:615` | untagged neutral name |
-| 1 | `Unknown_6E73F0` | `app/client/shiputils.cpp:920` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/shiputils.cpp:925` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/shiputils.cpp:925` | untagged neutral name |
 | 1 | `Unknown_812390` | `app/client/shiputils.cpp:935` | neutral (D10) |
@@ -9863,7 +9685,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/ui_starbase.cpp:1024` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/ui_starbase.cpp:1025` | untagged neutral name |
 | 1 | `Unknown_515400` | `app/client/ui_starbase.cpp:1033` | untagged neutral name |
-| 1 | `Unknown_6E6E30` | `app/client/ui_starbase.cpp:1045` | untagged neutral name |
 | 1 | `UIStarbaseUnknownECStruct` | `app/client/ui_starbase.cpp:1067` | untagged neutral name |
 | 1 | `Unknown_5473B0` | `app/client/ui_starbase.cpp:1457` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_starbase.cpp:1504` | untagged neutral name |
@@ -9894,7 +9715,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `name` | `app/client/ui_starbase.cpp:3529` | neutral |
 | 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3544` | untagged neutral name |
 | 1 | `Fraction` | `app/client/ui_starbase.cpp:3641` | neutral |
-| 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
 | 1 | `Unknown_5C` | `app/client/ui_starbase.cpp:3827` | untagged neutral name |
 | 1 | `tm` | `app/client/ui_starbase.cpp:3893` | neutral |
@@ -15043,6 +14863,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `camctrl_entersector.h` | `app/client/camctrl_entersector.h:3` | d24: header name from camctrl_entersector.cpp (D24) |
 | 2 | `Start` | `app/client/camctrl_entersector.h:16` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/camctrl_entersector.h:18` | d24: override of the NAME 5 virtual |
+| 2 | `effect` | `app/client/camctrl_land.cpp:42` | builder |
 | 2 | `state` | `app/client/camctrl_land.cpp:146` | builder: the landing's state |
 | 2 | `spline` | `app/client/camctrl_land.cpp:147` | builder: its spline |
 | 2 | `camctrl_land.h` | `app/client/camctrl_land.h:3` | d24: header name from camctrl_land.cpp (D24) |
@@ -15051,6 +14872,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `axis` | `app/client/camctrl_land.h:24` | builder: parameter of Set_Axis |
 | 2 | `tm` | `app/client/camctrl_pland.cpp:22` | builder: parameter of Unknown_Rotate |
 | 2 | `v` | `app/client/camctrl_pland.cpp:22` | builder: parameter of Unknown_Rotate |
+| 2 | `effect` | `app/client/camctrl_pland.cpp:51` | builder |
 | 2 | `ScatterRange` | `app/client/camctrl_pland.cpp:153` | builder |
 | 2 | `state` | `app/client/camctrl_pland.cpp:166` | builder: the landing's state |
 | 2 | `spline` | `app/client/camctrl_pland.cpp:167` | builder: its spline |
@@ -15076,6 +14898,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ApproachDistanceMin` | `app/client/camctrl_takeoff.cpp:24` | builder |
 | 2 | `ApproachOffsetScale` | `app/client/camctrl_takeoff.cpp:24` | builder |
 | 2 | `ApproachAngleRange` | `app/client/camctrl_takeoff.cpp:24` | builder |
+| 2 | `effect` | `app/client/camctrl_takeoff.cpp:52` | builder |
 | 2 | `angle` | `app/client/camctrl_takeoff.cpp:146` | builder |
 | 2 | `dist` | `app/client/camctrl_takeoff.cpp:150` | builder |
 | 2 | `c` | `app/client/camctrl_takeoff.cpp:152` | builder |
@@ -16113,7 +15936,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `time_request_clock` | `app/client/cpacket.cpp:473` | builder: order-fit (bssorder, 4 variables), own-avatar updates since the last time request (one every 33); was requests |
 | 2 | `state` | `app/client/cpacket.cpp:481` | builder: the state under a client-side one |
 | 2 | `state` | `app/client/cpacket.cpp:496` | builder: the state under a client-side one |
+| 2 | `effect` | `app/client/cpacket.cpp:614` | builder |
+| 2 | `effect` | `app/client/cpacket.cpp:642` | builder |
+| 2 | `effect` | `app/client/cpacket.cpp:669` | builder |
+| 2 | `effect` | `app/client/cpacket.cpp:707` | builder |
 | 2 | `position` | `app/client/cpacket.cpp:718` | builder |
+| 2 | `effect` | `app/client/cpacket.cpp:758` | builder |
+| 2 | `effect` | `app/client/cpacket.cpp:797` | builder |
 | 2 | `instance` | `app/client/cpacket.cpp:866` | builder: parameter of NameDecalPacketClass::Process_Packet |
 | 2 | `sclient` | `app/client/cpacket.cpp:869` | builder |
 | 2 | `object` | `app/client/cpacket.cpp:870` | builder |
@@ -16582,16 +16411,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `child` | `app/client/dynamic_window_vertical.h:51` | builder: parameter of On_Child_Modified |
 | 2 | `recursive` | `app/client/dynamic_window_vertical.h:52` | builder: parameter of Remove_All |
 | 2 | `child` | `app/client/dynamic_window_vertical.h:53` | builder: parameter of Remove |
+| 2 | `AttachEffectClass::On_Start` | `app/client/eff_attach.cpp:41` | builder; was Unknown_18 |
+| 2 | `AttachEffectClass::On_End` | `app/client/eff_attach.cpp:56` | builder; was Unknown_20 |
 | 2 | `eff_attach.h` | `app/client/eff_attach.h:15` | d24: header name assumed from the client's eff_attach.cpp |
 | 2 | `position` | `app/client/eff_attach.h:30` | builder: parameter of Get_Closest_Position |
+| 2 | `On_Start` | `app/client/eff_attach.h:31` | builder; was Unknown_18 |
+| 2 | `On_End` | `app/client/eff_attach.h:32` | builder; was Unknown_20 |
 | 2 | `Copies` | `app/client/eff_attach.h:36` | what it holds |
 | 2 | `RObj` | `app/client/eff_attach.h:37` | as eff_robj.h's |
+| 2 | `LineEffectClass::On_Start` | `app/client/eff_line.cpp:136` | builder; was Unknown_18 |
+| 2 | `LineEffectClass::On_Update` | `app/client/eff_line.cpp:144` | builder; was Unknown_1C |
+| 2 | `LineEffectClass::On_End` | `app/client/eff_line.cpp:178` | builder; was Unknown_20 |
 | 2 | `half` | `app/client/eff_line.cpp:277` | builder |
 | 2 | `delta` | `app/client/eff_line.cpp:280` | builder |
 | 2 | `shift` | `app/client/eff_line.cpp:306` | builder |
 | 2 | `o` | `app/client/eff_line.cpp:314` | builder |
 | 2 | `eff_line.h` | `app/client/eff_line.h:15` | d24: header name assumed from the client's eff_line.cpp |
 | 2 | `position` | `app/client/eff_line.h:30` | builder: parameter of Get_Closest_Position |
+| 2 | `On_Start` | `app/client/eff_line.h:31` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_line.h:32` | builder; was Unknown_1C |
+| 2 | `On_End` | `app/client/eff_line.h:33` | builder; was Unknown_20 |
 | 2 | `start` | `app/client/eff_line.h:37` | builder: parameter of Apply_Offsets |
 | 2 | `end` | `app/client/eff_line.h:37` | builder: parameter of Apply_Offsets |
 | 2 | `start` | `app/client/eff_line.h:38` | builder: the client's FAIL_IF |
@@ -16601,36 +16440,110 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GrowA` | `app/client/eff_line.h:45` | the quadratic's |
 | 2 | `ShrinkA` | `app/client/eff_line.h:46` | the quadratic's |
 | 2 | `TextureTileFactor` | `app/client/eff_line.h:51` | SegmentedLineClass's |
-| 2 | `effect` | `app/client/eff_o.cpp:126` | builder: parameter of Unknown_6E6A90 |
-| 2 | `duration` | `app/client/eff_o.cpp:243` | builder: parameter of EffectClass::Unknown_6E6F90 |
+| 2 | `effect` | `app/client/eff_o.cpp:126` | builder: parameter of Delete_Effect |
+| 2 | `duration` | `app/client/eff_o.cpp:243` | builder: parameter of EffectClass::Apply_Duration |
 | 2 | `start` | `app/client/eff_o.cpp:248` | builder |
 | 2 | `now` | `app/client/eff_o.cpp:269` | builder |
 | 2 | `delay` | `app/client/eff_o.cpp:305` | builder |
 | 2 | `lego` | `app/client/eff_o.cpp:568` | builder |
+| 2 | `BinaryEffectClass::Compute_Target_Offset` | `app/client/eff_o.cpp:670` | builder |
+| 2 | `roll_degrees` | `app/client/eff_o.cpp:670` | builder: parameter of BinaryEffectClass::Compute_Target_Offset |
+| 2 | `offset_scale` | `app/client/eff_o.cpp:670` | builder: parameter of BinaryEffectClass::Compute_Target_Offset |
+| 2 | `target_offset` | `app/client/eff_o.cpp:670` | builder: parameter of BinaryEffectClass::Compute_Target_Offset |
+| 2 | `scale` | `app/client/eff_o.cpp:695` | builder |
 | 2 | `lego` | `app/client/eff_o.cpp:857` | builder |
 | 2 | `SoundEffectClass::SoundEffectClass` | `app/client/eff_o.cpp:878` | builder |
 | 2 | `client` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `start_time` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `duration` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
 | 2 | `cycle_time` | `app/client/eff_o.cpp:878` | builder: parameter of SoundEffectClass::SoundEffectClass |
+| 2 | `Create_Effect` | `app/client/eff_o.cpp:948` | builder |
 | 2 | `ini` | `app/client/eff_o.cpp:952` | builder: effect.ini |
 | 2 | `Get_Effect_INI` | `app/client/eff_o.cpp:1216` | builder: order-fit, provisional; was Unknown_6EA550 (eff_o.h has the grounds) |
+| 2 | `Create_Look_At_Effect` | `app/client/eff_o.cpp:1231` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_RObj_Effect` | `app/client/eff_o.cpp:1261` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Warp_Effect` | `app/client/eff_o.cpp:1289` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Line_Effect` | `app/client/eff_o.cpp:1317` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Straight_Seek_Effect` | `app/client/eff_o.cpp:1358` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Spiral_Seek_Effect` | `app/client/eff_o.cpp:1382` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Spline_Seek_Effect` | `app/client/eff_o.cpp:1413` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Linear_Seek_Effect` | `app/client/eff_o.cpp:1447` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Sound_Effect` | `app/client/eff_o.cpp:1470` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Pass_Effect` | `app/client/eff_o.cpp:1494` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Attach_Effect` | `app/client/eff_o.cpp:1636` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Render_State_Effect` | `app/client/eff_o.cpp:1655` | builder: the EffectClass name effect.ini gives it |
+| 2 | `Create_Particle_Jet_Effect` | `app/client/eff_o.cpp:1691` | builder: the EffectClass name effect.ini gives it |
 | 2 | `eff_o.h` | `app/client/eff_o.h:23` | d24: header name assumed from the client's eff_o.cpp |
+| 2 | `Delete_Effect` | `app/client/eff_o.h:51` | builder; was Unknown_6E6A90 |
 | 2 | `position` | `app/client/eff_o.h:53` | builder: parameter of Get_Closest_Position |
+| 2 | `Set_Duration` | `app/client/eff_o.h:54` | builder; was Unknown_0C |
+| 2 | `On_Start` | `app/client/eff_o.h:57` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_o.h:58` | builder; was Unknown_1C |
+| 2 | `On_End` | `app/client/eff_o.h:59` | builder; was Unknown_20 |
+| 2 | `Link_Effect` | `app/client/eff_o.h:60` | builder; was Unknown_24 |
 | 2 | `scene` | `app/client/eff_o.h:62` | builder: parameter of Set_Scene |
 | 2 | `camera` | `app/client/eff_o.h:63` | builder: parameter of Set_Camera |
-| 2 | `duration` | `app/client/eff_o.h:66` | builder: parameter of Unknown_6E6F90 |
+| 2 | `End_Now` | `app/client/eff_o.h:64` | builder; was Unknown_6E6E30 |
+| 2 | `Process_Effect` | `app/client/eff_o.h:65` | builder; was Unknown_6E6AD0 |
+| 2 | `Apply_Duration` | `app/client/eff_o.h:66` | builder; was Unknown_6E6F90 |
+| 2 | `duration` | `app/client/eff_o.h:66` | builder: parameter of Apply_Duration |
+| 2 | `Create_Start_Link` | `app/client/eff_o.h:69` | builder; was Unknown_6E6FE0 |
 | 2 | `Start_Next_Link` | `app/client/eff_o.h:70` | builder; was Unknown_6E7080 |
+| 2 | `Set_SFX` | `app/client/eff_o.h:72` | builder; was Unknown_6E73F0 |
+| 2 | `name` | `app/client/eff_o.h:72` | builder: parameter of Set_SFX |
+| 2 | `sfx_2d` | `app/client/eff_o.h:72` | builder: parameter of Set_SFX |
+| 2 | `radius` | `app/client/eff_o.h:72` | builder: parameter of Set_SFX |
+| 2 | `min_time` | `app/client/eff_o.h:72` | builder: parameter of Set_SFX |
+| 2 | `max_time` | `app/client/eff_o.h:72` | builder: parameter of Set_SFX |
 | 2 | `Update_Repeat_SFX` | `app/client/eff_o.h:73` | builder; was Unknown_6E7260 |
+| 2 | `Stop_SFX` | `app/client/eff_o.h:74` | builder; was Unknown_6E7330 |
 | 2 | `Node` | `app/client/eff_o.h:76` | what it is |
 | 2 | `ID` | `app/client/eff_o.h:81` | what it is |
+| 2 | `SFXName` | `app/client/eff_o.h:82` | builder; was Unknown34 |
+| 2 | `SFXRadiusSquared` | `app/client/eff_o.h:84` | builder; was Unknown3C |
+| 2 | `MinSFXDelay` | `app/client/eff_o.h:85` | builder; was Unknown40 |
+| 2 | `MaxSFXDelay` | `app/client/eff_o.h:86` | builder; was Unknown44 |
+| 2 | `NextSFXTime` | `app/client/eff_o.h:87` | builder; was Unknown48 |
 | 2 | `StartLinkID` | `app/client/eff_o.h:90` | builder: effect.ini's 'StartLinkID' |
 | 2 | `NextLinkID` | `app/client/eff_o.h:91` | builder: effect.ini's 'NextLinkID' |
 | 2 | `StartLink` | `app/client/eff_o.h:92` | the effect StartLinkID makes |
 | 2 | `NextLink` | `app/client/eff_o.h:93` | the effect NextLinkID makes |
+| 2 | `StartLinkDelay` | `app/client/eff_o.h:94` | builder; was Unknown64 |
+| 2 | `IsEndedEarly` | `app/client/eff_o.h:102` | builder; was Unknown2 |
+| 2 | `RepeatSFX` | `app/client/eff_o.h:103` | builder; was Unknown3 |
+| 2 | `SFX2D` | `app/client/eff_o.h:104` | builder; was Unknown4 |
+| 2 | `PassDurationToStartLink` | `app/client/eff_o.h:105` | builder; was Unknown5 |
+| 2 | `OffsetStartLinkDuration` | `app/client/eff_o.h:106` | builder; was Unknown6 |
+| 2 | `TrackSource` | `app/client/eff_o.h:107` | builder; was Unknown7 |
+| 2 | `GoAwayWhenTargetDoes` | `app/client/eff_o.h:110` | builder; was Unknown10 |
+| 2 | `UnaryStartLinkToTarget` | `app/client/eff_o.h:111` | builder; was Unknown11 |
+| 2 | `OutsideTargetRadius` | `app/client/eff_o.h:113` | builder; was Unknown13 |
+| 2 | `SourceBased` | `app/client/eff_o.h:117` | builder; was Unknown17 |
+| 2 | `TargetCenterToPoint` | `app/client/eff_o.h:118` | builder; was Unknown18 |
+| 2 | `On_Start` | `app/client/eff_o.h:136` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_o.h:137` | builder; was Unknown_1C |
+| 2 | `Link_Effect` | `app/client/eff_o.h:138` | builder; was Unknown_24 |
+| 2 | `Set_Source_Lego` | `app/client/eff_o.h:142` | builder; was Unknown_6E7810 |
+| 2 | `Update_Source_Transform` | `app/client/eff_o.h:143` | builder; was Unknown_6E7AA0 |
 | 2 | `SourceObject` | `app/client/eff_o.h:145` | builder: 0x6E7AA0's FAIL_IF '!SourceObject' |
 | 2 | `SourceNode` | `app/client/eff_o.h:146` | SourceObject's watch node |
 | 2 | `SourceLego` | `app/client/eff_o.h:148` | what it holds |
+| 2 | `On_Start` | `app/client/eff_o.h:160` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_o.h:161` | builder; was Unknown_1C |
+| 2 | `Link_Effect` | `app/client/eff_o.h:162` | builder; was Unknown_24 |
+| 2 | `Set_Source_Lego` | `app/client/eff_o.h:164` | builder; was Unknown_6E7810 |
+| 2 | `Set_Source_Position` | `app/client/eff_o.h:165` | builder; was Unknown_30 |
+| 2 | `Set_Target_Position` | `app/client/eff_o.h:167` | builder; was Unknown_38 |
+| 2 | `Link_Unary_Effect` | `app/client/eff_o.h:168` | builder; was Unknown_3C |
+| 2 | `unary` | `app/client/eff_o.h:168` | builder: parameter of Link_Unary_Effect |
+| 2 | `next` | `app/client/eff_o.h:168` | builder: parameter of Link_Unary_Effect |
+| 2 | `Compute_Target_Offset` | `app/client/eff_o.h:170` | builder |
+| 2 | `roll_degrees` | `app/client/eff_o.h:170` | builder: parameter of Compute_Target_Offset |
+| 2 | `offset_scale` | `app/client/eff_o.h:170` | builder: parameter of Compute_Target_Offset |
+| 2 | `target_offset` | `app/client/eff_o.h:170` | builder: parameter of Compute_Target_Offset |
+| 2 | `Set_Target_Offset` | `app/client/eff_o.h:171` | builder; was Unknown_6E87C0 |
+| 2 | `Update_Source_Position` | `app/client/eff_o.h:172` | builder; was Unknown_6E8F80 |
+| 2 | `Update_Target_Position` | `app/client/eff_o.h:173` | builder; was Unknown_6E9190 |
 | 2 | `SourceObject` | `app/client/eff_o.h:175` | builder: 0x6E8F80's FAIL_IF '!SourceObject' |
 | 2 | `SourceNode` | `app/client/eff_o.h:177` | SourceObject's watch node |
 | 2 | `TargetNode` | `app/client/eff_o.h:178` | TargetObject's watch node |
@@ -16640,151 +16553,225 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `duration` | `app/client/eff_o.h:190` | builder: parameter of client .. cycle_time |
 | 2 | `cycle_time` | `app/client/eff_o.h:190` | builder: parameter of client .. cycle_time |
 | 2 | `position` | `app/client/eff_o.h:191` | builder: parameter of Get_Closest_Position |
-| 2 | `effect` | `app/client/eff_o.h:194` | builder: parameter of Unknown_6E6A90 |
+| 2 | `Delete_Effect` | `app/client/eff_o.h:194` | builder; was Unknown_6E6A90 |
+| 2 | `effect` | `app/client/eff_o.h:194` | builder: parameter of Delete_Effect |
 | 2 | `Get_Effect_INI` | `app/client/eff_o.h:195` | builder: order-fit, provisional; was Unknown_6EA550: effect.ini, loaded once; 13 names tried, 7 put its guard before the INI as the client's .bss does; its thunk slot 0x40605F refutes it as the original |
-| 2 | `ini` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `section` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `id` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `start_time` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `duration` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `cycle_time` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `client` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `scale` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `hsv` | `app/client/eff_o.h:196` | builder: parameter of Unknown_6EC950 |
-| 2 | `ini` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `section` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `id` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `start_time` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `duration` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `cycle_time` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `client` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `scale` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `hsv` | `app/client/eff_o.h:197` | builder: parameter of Unknown_6EA5E0 |
-| 2 | `ini` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `section` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `id` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `start_time` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `duration` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `cycle_time` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `client` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `scale` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `hsv` | `app/client/eff_o.h:198` | builder: parameter of Unknown_6EA830 |
-| 2 | `ini` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `section` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `id` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `start_time` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `duration` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `cycle_time` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `client` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `scale` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `hsv` | `app/client/eff_o.h:199` | builder: parameter of Unknown_6EAA40 |
-| 2 | `ini` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `section` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `id` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `start_time` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `duration` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `cycle_time` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `client` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `scale` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `hsv` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `speedup` | `app/client/eff_o.h:200` | builder: parameter of Unknown_6EAC50 |
-| 2 | `ini` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `section` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `id` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `start_time` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `duration` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `cycle_time` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `client` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `scale` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `hsv` | `app/client/eff_o.h:201` | builder: parameter of Unknown_6EAFA0 |
-| 2 | `ini` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `section` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `id` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `start_time` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `duration` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `cycle_time` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `client` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `scale` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `hsv` | `app/client/eff_o.h:202` | builder: parameter of Unknown_6EB150 |
-| 2 | `ini` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `section` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `id` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `start_time` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `duration` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `cycle_time` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `client` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `scale` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `hsv` | `app/client/eff_o.h:203` | builder: parameter of Unknown_6EB330 |
-| 2 | `ini` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `section` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `id` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `start_time` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `duration` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `cycle_time` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `client` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `scale` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `hsv` | `app/client/eff_o.h:204` | builder: parameter of Unknown_6EB590 |
-| 2 | `ini` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `section` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `id` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `start_time` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `duration` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `cycle_time` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `client` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `scale` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `hsv` | `app/client/eff_o.h:205` | builder: parameter of Unknown_6EB850 |
-| 2 | `ini` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `section` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `id` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `start_time` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `duration` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `cycle_time` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `client` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `scale` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `hsv` | `app/client/eff_o.h:206` | builder: parameter of Unknown_6EC570 |
-| 2 | `ini` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `section` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `id` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `start_time` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `duration` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `cycle_time` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `client` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `scale` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `hsv` | `app/client/eff_o.h:207` | builder: parameter of Unknown_6EC7D0 |
-| 2 | `ini` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `section` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `id` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `start_time` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `duration` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `cycle_time` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `client` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `scale` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
-| 2 | `hsv` | `app/client/eff_o.h:208` | builder: parameter of Unknown_6EB9B0 |
+| 2 | `Create_Particle_Jet_Effect` | `app/client/eff_o.h:196` | builder; was Unknown_6EC950 |
+| 2 | `ini` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `section` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `id` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `duration` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `client` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `scale` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:196` | builder: parameter of Create_Particle_Jet_Effect |
+| 2 | `Create_Look_At_Effect` | `app/client/eff_o.h:197` | builder; was Unknown_6EA5E0 |
+| 2 | `ini` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `section` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `id` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `duration` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `client` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `scale` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:197` | builder: parameter of Create_Look_At_Effect |
+| 2 | `Create_RObj_Effect` | `app/client/eff_o.h:198` | builder; was Unknown_6EA830 |
+| 2 | `ini` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `section` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `id` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `duration` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `client` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `scale` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:198` | builder: parameter of Create_RObj_Effect |
+| 2 | `Create_Warp_Effect` | `app/client/eff_o.h:199` | builder; was Unknown_6EAA40 |
+| 2 | `ini` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `section` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `id` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `duration` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `client` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `scale` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:199` | builder: parameter of Create_Warp_Effect |
+| 2 | `Create_Line_Effect` | `app/client/eff_o.h:200` | builder; was Unknown_6EAC50 |
+| 2 | `ini` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `section` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `id` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `duration` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `client` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `scale` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `speedup` | `app/client/eff_o.h:200` | builder: parameter of Create_Line_Effect |
+| 2 | `Create_Straight_Seek_Effect` | `app/client/eff_o.h:201` | builder; was Unknown_6EAFA0 |
+| 2 | `ini` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `section` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `id` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `duration` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `client` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `scale` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:201` | builder: parameter of Create_Straight_Seek_Effect |
+| 2 | `Create_Spiral_Seek_Effect` | `app/client/eff_o.h:202` | builder; was Unknown_6EB150 |
+| 2 | `ini` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `section` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `id` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `duration` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `client` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `scale` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:202` | builder: parameter of Create_Spiral_Seek_Effect |
+| 2 | `Create_Spline_Seek_Effect` | `app/client/eff_o.h:203` | builder; was Unknown_6EB330 |
+| 2 | `ini` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `section` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `id` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `duration` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `client` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `scale` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:203` | builder: parameter of Create_Spline_Seek_Effect |
+| 2 | `Create_Linear_Seek_Effect` | `app/client/eff_o.h:204` | builder; was Unknown_6EB590 |
+| 2 | `ini` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `section` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `id` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `duration` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `client` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `scale` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:204` | builder: parameter of Create_Linear_Seek_Effect |
+| 2 | `Create_Sound_Effect` | `app/client/eff_o.h:205` | builder; was Unknown_6EB850 |
+| 2 | `ini` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `section` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `id` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `duration` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `client` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `scale` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:205` | builder: parameter of Create_Sound_Effect |
+| 2 | `Create_Attach_Effect` | `app/client/eff_o.h:206` | builder; was Unknown_6EC570 |
+| 2 | `ini` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `section` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `id` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `duration` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `client` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `scale` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:206` | builder: parameter of Create_Attach_Effect |
+| 2 | `Create_Render_State_Effect` | `app/client/eff_o.h:207` | builder; was Unknown_6EC7D0 |
+| 2 | `ini` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `section` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `id` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `duration` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `client` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `scale` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:207` | builder: parameter of Create_Render_State_Effect |
+| 2 | `Create_Pass_Effect` | `app/client/eff_o.h:208` | builder; was Unknown_6EB9B0 |
+| 2 | `ini` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `section` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `id` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `duration` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `cycle_time` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `client` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `scale` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `hsv` | `app/client/eff_o.h:208` | builder: parameter of Create_Pass_Effect |
+| 2 | `Create_Effect` | `app/client/eff_o.h:211` | builder; was Unknown_6E9490 |
+| 2 | `desc_id` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `id` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `duration` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `start_time` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `client` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `scale` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `hsv_shift` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `speedup` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `linked_desc_id` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `check_infinite` | `app/client/eff_o.h:211` | builder: parameter of Create_Effect |
+| 2 | `ParticleJetEffectClass::On_Start` | `app/client/eff_particlejet.cpp:52` | builder; was Unknown_18 |
+| 2 | `ParticleJetEffectClass::On_Update` | `app/client/eff_particlejet.cpp:136` | builder; was Unknown_1C |
+| 2 | `ParticleJetEffectClass::On_End` | `app/client/eff_particlejet.cpp:159` | builder; was Unknown_20 |
 | 2 | `eff_particlejet.h` | `app/client/eff_particlejet.h:15` | d24: header name assumed from the client's eff_particlejet.cpp |
 | 2 | `position` | `app/client/eff_particlejet.h:29` | builder: parameter of Get_Closest_Position |
+| 2 | `On_Start` | `app/client/eff_particlejet.h:30` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_particlejet.h:31` | builder; was Unknown_1C |
+| 2 | `On_End` | `app/client/eff_particlejet.h:32` | builder; was Unknown_20 |
+| 2 | `PassEffectClass::On_Start` | `app/client/eff_pass.cpp:74` | builder; was Unknown_18 |
+| 2 | `PassEffectClass::On_Update` | `app/client/eff_pass.cpp:193` | builder; was Unknown_1C |
 | 2 | `texture_tm` | `app/client/eff_pass.cpp:214` | builder |
 | 2 | `texture_tm` | `app/client/eff_pass.cpp:242` | builder |
+| 2 | `PassEffectClass::On_End` | `app/client/eff_pass.cpp:271` | builder; was Unknown_20 |
 | 2 | `eff_pass.h` | `app/client/eff_pass.h:15` | d24: header name assumed from the client's eff_pass.cpp |
 | 2 | `position` | `app/client/eff_pass.h:36` | builder: parameter of Get_Closest_Position |
+| 2 | `On_Start` | `app/client/eff_pass.h:37` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_pass.h:38` | builder; was Unknown_1C |
+| 2 | `On_End` | `app/client/eff_pass.h:39` | builder; was Unknown_20 |
 | 2 | `Pass` | `app/client/eff_pass.h:44` | what it holds |
 | 2 | `Scale` | `app/client/eff_pass.h:45` | what it holds |
 | 2 | `Mapper` | `app/client/eff_pass.h:46` | what it holds |
 | 2 | `Projection` | `app/client/eff_pass.h:47` | what it holds |
+| 2 | `RObjEffectClass::On_Start` | `app/client/eff_robj.cpp:72` | builder; was Unknown_18 |
+| 2 | `RObjEffectClass::On_Update` | `app/client/eff_robj.cpp:91` | builder; was Unknown_1C |
+| 2 | `RObjEffectClass::On_End` | `app/client/eff_robj.cpp:119` | builder; was Unknown_20 |
+| 2 | `Unknown6EF4C0EffectClass::On_Start` | `app/client/eff_robj.cpp:136` | builder; was Unknown_18 |
+| 2 | `Unknown6EF4C0EffectClass::On_Update` | `app/client/eff_robj.cpp:158` | builder; was Unknown_1C |
+| 2 | `RenderObjEffectClass::On_Start` | `app/client/eff_robj.cpp:213` | builder; was Unknown_18 |
+| 2 | `RenderObjEffectClass::On_End` | `app/client/eff_robj.cpp:223` | builder; was Unknown_20 |
+| 2 | `RenderObjEffectClass::Link_Unary_Effect` | `app/client/eff_robj.cpp:229` | builder; was Unknown_3C |
+| 2 | `unary` | `app/client/eff_robj.cpp:229` | builder: parameter of RenderObjEffectClass::Link_Unary_Effect |
+| 2 | `next` | `app/client/eff_robj.cpp:229` | builder: parameter of RenderObjEffectClass::Link_Unary_Effect |
+| 2 | `RObjLookAtEffectClass::On_Update` | `app/client/eff_robj.cpp:280` | builder; was Unknown_1C |
 | 2 | `eff_robj.h` | `app/client/eff_robj.h:16` | d24: header name assumed from the client's eff_robj.cpp |
 | 2 | `RObjEffectClass` | `app/client/eff_robj.h:25` | builder: effect.ini's EffectClass 'RObjEffect' (0xB92F6C), which the helper 0x6EA830 makes |
 | 2 | `position` | `app/client/eff_robj.h:30` | builder: parameter of Get_Closest_Position |
+| 2 | `On_Start` | `app/client/eff_robj.h:31` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_robj.h:32` | builder; was Unknown_1C |
+| 2 | `On_End` | `app/client/eff_robj.h:33` | builder; was Unknown_20 |
 | 2 | `RObj` | `app/client/eff_robj.h:36` | builder: the constructor's FAIL_IF '!RObj' |
+| 2 | `On_Start` | `app/client/eff_robj.h:45` | builder; was Unknown_18 |
+| 2 | `On_Update` | `app/client/eff_robj.h:46` | builder; was Unknown_1C |
+| 2 | `On_Start` | `app/client/eff_robj.h:60` | builder; was Unknown_18 |
+| 2 | `On_End` | `app/client/eff_robj.h:61` | builder; was Unknown_20 |
+| 2 | `Link_Unary_Effect` | `app/client/eff_robj.h:62` | builder; was Unknown_3C |
+| 2 | `unary` | `app/client/eff_robj.h:62` | builder: parameter of Link_Unary_Effect |
+| 2 | `next` | `app/client/eff_robj.h:62` | builder: parameter of Link_Unary_Effect |
 | 2 | `RObj` | `app/client/eff_robj.h:64` | builder: the destructor's G_ASSERT 'RObj->Get_Scene() == NULL' |
 | 2 | `position` | `app/client/eff_robj.h:75` | builder: parameter of Get_Closest_Position |
+| 2 | `On_Update` | `app/client/eff_robj.h:76` | builder; was Unknown_1C |
 | 2 | `track` | `app/client/eff_rs.cpp:41` | builder |
 | 2 | `position` | `app/client/eff_rs.h:25` | builder: parameter of Get_Closest_Position |
 | 2 | `RenderStateID` | `app/client/eff_rs.h:28` | builder: effect.ini's 'RenderStateID' |
 | 2 | `ActionType` | `app/client/eff_rs.h:29` | builder: effect.ini's 'ActionType' |
+| 2 | `Unknown6F0580EffectClass::Set_Duration` | `app/client/eff_seek.cpp:54` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.cpp:54` | builder: parameter of Unknown6F0580EffectClass::Set_Duration |
+| 2 | `Unknown6F0580EffectClass::On_Start` | `app/client/eff_seek.cpp:63` | builder; was Unknown_18 |
+| 2 | `StraightSeekEffectClass::Set_Duration` | `app/client/eff_seek.cpp:78` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.cpp:78` | builder: parameter of StraightSeekEffectClass::Set_Duration |
+| 2 | `StraightSeekEffectClass::On_Update` | `app/client/eff_seek.cpp:85` | builder; was Unknown_1C |
+| 2 | `SpiralSeekEffectClass::Set_Duration` | `app/client/eff_seek.cpp:104` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.cpp:104` | builder: parameter of SpiralSeekEffectClass::Set_Duration |
+| 2 | `SpiralSeekEffectClass::On_Update` | `app/client/eff_seek.cpp:112` | builder; was Unknown_1C |
 | 2 | `spin` | `app/client/eff_seek.cpp:116` | builder: total angle over the effect's duration |
 | 2 | `length` | `app/client/eff_seek.cpp:128` | builder: the source-to-target distance |
 | 2 | `axial_rate` | `app/client/eff_seek.cpp:130` | builder; was l: derivative of point.X with respect to t |
+| 2 | `SplineRandomSeekEffectClass::Set_Duration` | `app/client/eff_seek.cpp:211` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.cpp:211` | builder: parameter of SplineRandomSeekEffectClass::Set_Duration |
+| 2 | `SplineRandomSeekEffectClass::On_Update` | `app/client/eff_seek.cpp:219` | builder; was Unknown_1C |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:259` | builder |
 | 2 | `angle` | `app/client/eff_seek.cpp:259` | builder |
+| 2 | `LinearRandomSeekEffectClass::Set_Duration` | `app/client/eff_seek.cpp:323` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.cpp:323` | builder: parameter of LinearRandomSeekEffectClass::Set_Duration |
+| 2 | `LinearRandomSeekEffectClass::On_Update` | `app/client/eff_seek.cpp:331` | builder; was Unknown_1C |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:372` | builder |
 | 2 | `angle` | `app/client/eff_seek.cpp:372` | builder |
 | 2 | `AngleScale` | `app/client/eff_seek.cpp:386` | builder |
@@ -16792,13 +16779,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `eff_seek.h` | `app/client/eff_seek.h:17` | d24: header name assumed from the client's eff_seek.cpp |
 | 2 | `eff_seek.h` | `app/client/eff_seek.h:23` | builder: the asserts' 'duration != INFINITE_DURATION' (EffectClass::Duration's -1; its own header is not known, eff_o.h compares with (unsigned)-1) |
 | 2 | `position` | `app/client/eff_seek.h:32` | builder: parameter of Get_Closest_Position |
+| 2 | `Set_Duration` | `app/client/eff_seek.h:33` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.h:33` | builder: parameter of Set_Duration |
+| 2 | `On_Start` | `app/client/eff_seek.h:34` | builder; was Unknown_18 |
+| 2 | `Set_Duration` | `app/client/eff_seek.h:43` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.h:43` | builder: parameter of Set_Duration |
+| 2 | `On_Update` | `app/client/eff_seek.h:44` | builder; was Unknown_1C |
 | 2 | `InvDuration` | `app/client/eff_seek.h:46` | what it holds |
+| 2 | `Set_Duration` | `app/client/eff_seek.h:55` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.h:55` | builder: parameter of Set_Duration |
+| 2 | `On_Update` | `app/client/eff_seek.h:56` | builder; was Unknown_1C |
 | 2 | `InvDuration` | `app/client/eff_seek.h:58` | what it holds |
+| 2 | `Set_Duration` | `app/client/eff_seek.h:69` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.h:69` | builder: parameter of Set_Duration |
+| 2 | `On_Update` | `app/client/eff_seek.h:70` | builder; was Unknown_1C |
 | 2 | `ChangeTime` | `app/client/eff_seek.h:74` | builder: the constructor's FAIL_IF 'ChangeTime < 100' |
 | 2 | `MaxErrorDist` | `app/client/eff_seek.h:75` | builder: the constructor's FAIL_IF 'MaxErrorDist < 0.0f' |
+| 2 | `Set_Duration` | `app/client/eff_seek.h:85` | builder; was Unknown_0C |
+| 2 | `duration` | `app/client/eff_seek.h:85` | builder: parameter of Set_Duration |
+| 2 | `On_Update` | `app/client/eff_seek.h:86` | builder; was Unknown_1C |
 | 2 | `ChangeTime` | `app/client/eff_seek.h:90` | builder: the constructor's FAIL_IF 'ChangeTime < 100' |
 | 2 | `MaxErrorDist` | `app/client/eff_seek.h:92` | builder: the constructor's FAIL_IF 'MaxErrorDist < 0.0f' |
 | 2 | `Curve` | `app/client/eff_seek.h:93` | what it is |
+| 2 | `WarpEffectClass::On_Update` | `app/client/eff_warp.cpp:28` | builder; was Unknown_1C |
+| 2 | `On_Update` | `app/client/eff_warp.h:26` | builder; was Unknown_1C |
 | 2 | `inner` | `app/client/emote_data.cpp:141` | builder: the state under the client-side one |
 | 2 | `pos` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
 | 2 | `x` | `app/client/emote_data.cpp:160` | builder: loop position and basis axes passed to Matrix3D::Set |
@@ -20003,6 +20007,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delay` | `app/client/sclient.cpp:5261` | builder: the record's fields |
 | 2 | `delay` | `app/client/sclient.cpp:5261` | builder: parameter of delay |
 | 2 | `name` | `app/client/sclient.cpp:5261` | builder: parameter of delay |
+| 2 | `effect` | `app/client/sclient.cpp:5265` | builder |
 | 2 | `sender` | `app/client/sclient.cpp:5305` | builder |
 | 2 | `color` | `app/client/sclient.cpp:5309` | builder |
 | 2 | `starbase` | `app/client/sclient.cpp:5312` | builder: what it holds |

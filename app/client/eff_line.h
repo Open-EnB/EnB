@@ -28,9 +28,9 @@ public:
 	LineEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, SegmentedLineClass *line, float start_offset, float end_offset, int grow_time, int shrink_time, float grow_accel, float shrink_accel, float tiling_min_length);	// 0x6E5040 (FAIL_IF '!SegLineRObj' l.51)  // NAME 3 agree qwen+sonnet [start_offset .. tiling_min_length 2 builder 3 agree qwen+sonnet, client .. cycle_time 1 neutral 3 agree qwen+sonnet, line 1 neutral]: effect.ini's keys / the base's
 	protected: virtual ~LineEffectClass(); public:							// +0x00 0x6E5600 (0x6E54E0)	// NAME 5 thunk confirmed: protected virtual destructor (MAE; its scalar deleting destructor with it), 12 of 985 slots, chance 2.5e-16
 	virtual Vector3 Get_Closest_Position(const Vector3 &position);	// +0x08 0x6E5720 (the line's point closest to position)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
-	virtual void Unknown_18();							// +0x18 0x6E5960 (the line into the scene; FAIL_IF l.138)
-	virtual void Unknown_1C();							// +0x1C 0x6E59B0 (the line's two points; FAIL_IF l.146)
-	virtual void Unknown_20();							// +0x20 0x6E5B70 (the line out of the scene; FAIL_IF l.180)
+	virtual void On_Start();							// +0x18 0x6E5960 (the line into the scene; FAIL_IF l.138)	// NAME 2 builder; was Unknown_18
+	virtual void On_Update();							// +0x1C 0x6E59B0 (the line's two points; FAIL_IF l.146)	// NAME 2 builder; was Unknown_1C
+	virtual void On_End();							// +0x20 0x6E5B70 (the line out of the scene; FAIL_IF l.180)	// NAME 2 builder; was Unknown_20
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6E5860 (flags 0x10000 / 0x20000)  // NAME 1 [game_id]: the base's
 	virtual void Set_Target_Object_ID(int game_id);		// +0x34 0x6E58E0 (flags 0x20000 / 0x10000)  // NAME 1 [game_id]: the base's
 

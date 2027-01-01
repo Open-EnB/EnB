@@ -51,18 +51,18 @@ Vector3 Unknown6F0580EffectClass::Get_Closest_Position(const Vector3 &)
 
 
 // 0x6F0710
-void Unknown6F0580EffectClass::Unknown_0C(unsigned duration)
+void Unknown6F0580EffectClass::Set_Duration(unsigned duration)	// NAME 2 builder [duration 2]; was Unknown_0C
 {
 	FAIL_IF(duration == INFINITE_DURATION || duration == 0) {
 		duration = 1;
 	}
-	RenderObjEffectClass::Unknown_0C(duration);
+	RenderObjEffectClass::Set_Duration(duration);
 }
 
 // 0x6F0760
-void Unknown6F0580EffectClass::Unknown_18()
+void Unknown6F0580EffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	RenderObjEffectClass::Unknown_18();
+	RenderObjEffectClass::On_Start();
 	Matrix3D tm = Unknown_82ECB0(TargetPosition - SourcePosition, SourcePosition);
 	RObj->Set_Transform(tm);
 }
@@ -75,16 +75,16 @@ StraightSeekEffectClass::StraightSeekEffectClass(ClientClass *client, unsigned i
 }
 
 // 0x6F0980
-void StraightSeekEffectClass::Unknown_0C(unsigned duration)
+void StraightSeekEffectClass::Set_Duration(unsigned duration)	// NAME 2 builder [duration 2]; was Unknown_0C
 {
-	Unknown6F0580EffectClass::Unknown_0C(duration);
+	Unknown6F0580EffectClass::Set_Duration(duration);
 	InvDuration = 1.0f / Duration;
 }
 
 // 0x6F0A00
-void StraightSeekEffectClass::Unknown_1C()
+void StraightSeekEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	Unknown6F0580EffectClass::Unknown_1C();
+	Unknown6F0580EffectClass::On_Update();
 	float t = (float)(Client->CurrentTime - StartTime) * InvDuration;
 	Vector3 direction = TargetPosition - SourcePosition;
 	Matrix3D tm = Unknown_82ECB0(direction, SourcePosition + direction * t);
@@ -101,17 +101,17 @@ SpiralSeekEffectClass::SpiralSeekEffectClass(ClientClass *client, unsigned id, u
 }
 
 // 0x6F0CC0
-void SpiralSeekEffectClass::Unknown_0C(unsigned duration)
+void SpiralSeekEffectClass::Set_Duration(unsigned duration)	// NAME 2 builder [duration 2]; was Unknown_0C
 {
-	Unknown6F0580EffectClass::Unknown_0C(duration);
+	Unknown6F0580EffectClass::Set_Duration(duration);
 	InvDuration = 1.0f / Duration;
 }
 
 
 // 0x6F0D40
-void SpiralSeekEffectClass::Unknown_1C()
+void SpiralSeekEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	Unknown6F0580EffectClass::Unknown_1C();
+	Unknown6F0580EffectClass::On_Update();
 	float t = (float)(Client->CurrentTime - StartTime) * InvDuration;
 	float spin = (float)(Duration * SpinRate);	// NAME 2 builder [spin]: total angle over the effect's duration
 	float s = (float)sin(spin * t);
@@ -208,17 +208,17 @@ SplineRandomSeekEffectClass::SplineRandomSeekEffectClass(ClientClass *client, un
 }
 
 // 0x6F1320
-void SplineRandomSeekEffectClass::Unknown_0C(unsigned duration)
+void SplineRandomSeekEffectClass::Set_Duration(unsigned duration)	// NAME 2 builder [duration 2]; was Unknown_0C
 {
-	Unknown6F0580EffectClass::Unknown_0C(duration);
+	Unknown6F0580EffectClass::Set_Duration(duration);
 	((Curve3DClass &)Spline).Clear_Keys();
 	Unknown_6F1590();
 }
 
 // 0x6F1390
-void SplineRandomSeekEffectClass::Unknown_1C()
+void SplineRandomSeekEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	Unknown6F0580EffectClass::Unknown_1C();
+	Unknown6F0580EffectClass::On_Update();
 	float time = (float)(Client->CurrentTime - StartTime);
 	Vector3 point;
 	((Curve3DClass &)Spline).Evaluate(time, &point);
@@ -320,17 +320,17 @@ LinearRandomSeekEffectClass::LinearRandomSeekEffectClass(ClientClass *client, un
 }
 
 // 0x6F1A60
-void LinearRandomSeekEffectClass::Unknown_0C(unsigned duration)
+void LinearRandomSeekEffectClass::Set_Duration(unsigned duration)	// NAME 2 builder [duration 2]; was Unknown_0C
 {
-	Unknown6F0580EffectClass::Unknown_0C(duration);
+	Unknown6F0580EffectClass::Set_Duration(duration);
 	((Curve3DClass &)Curve).Clear_Keys();
 	Unknown_6F1C40();
 }
 
 // 0x6F1AD0
-void LinearRandomSeekEffectClass::Unknown_1C()
+void LinearRandomSeekEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	Unknown6F0580EffectClass::Unknown_1C();
+	Unknown6F0580EffectClass::On_Update();
 	float time = (float)(Client->CurrentTime - StartTime);
 	Vector3 point;
 	((Curve3DClass &)Curve).Evaluate(time, &point);

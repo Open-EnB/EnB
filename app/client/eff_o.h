@@ -45,33 +45,33 @@ class EffectClass : public UnknownAF0DD0Class  // NAME 5 thunk confirmed
 {
 public:
 	protected: EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E6710  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
-	private: virtual ~EffectClass(); public:		// +0x00 0x6E6930  // NAME 5 thunk confirmed: private virtual destructor (??1EffectClass@@EAE); the derived constructors and the deleting Unknown_6E6A90 are friends
+	private: virtual ~EffectClass(); public:		// +0x00 0x6E6930  // NAME 5 thunk confirmed: private virtual destructor (??1EffectClass@@EAE); the derived constructors and the deleting Delete_Effect are friends
 	friend class UnaryEffectClass;
 	friend class BinaryEffectClass;
-	friend void Unknown_6E6A90(EffectClass *effect);
+	friend void Delete_Effect(EffectClass *effect);  // NAME 2 builder; was Unknown_6E6A90
 	virtual void Unknown_04(int arg) {}  // NAME 1 neutral [arg 1 neutral]: +0x04 0x6E6850 (empty; unused)
 	virtual Vector3 Get_Closest_Position(const Vector3 &position) { return(Vector3(0, 0, 0)); }	// +0x08 0x6E6870 (zero; what 0x6E6AD0 passes)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
-	virtual void Unknown_0C(unsigned duration);		// +0x0C 0x6E6F10 (Unknown_6E6F90, then the start link's with flag 0x20)  // NAME 1 [duration]: what it sets
+	virtual void Set_Duration(unsigned duration);		// +0x0C 0x6E6F10 (Apply_Duration, then the start link's with flag 0x20)  // NAME 2 builder [duration 1]; was Unknown_0C
 	virtual UnaryEffectClass *As_Unary_Effect() { return(NULL); }	// +0x10 0x6E5420 (the unary end)	// NAME 5 thunk confirmed; was Unknown_10
 	virtual BinaryEffectClass *As_Binary_Effect() { return(NULL); }	// +0x14 0x6E4860 (the binary end)	// NAME 5 thunk confirmed; was Unknown_14
-	virtual void Unknown_18() {}							// +0x18 0x6E68A0 (empty; called when the effect starts)  // NAME 1 neutral
-	virtual void Unknown_1C() {}							// +0x1C 0x6E68C0 (empty; called every frame while it runs)  // NAME 1 neutral
-	virtual void Unknown_20() {}  // NAME 1 neutral: +0x20 0x6E68E0 (empty; called when it ends)
-	virtual void Unknown_24(int arg) = 0;				// +0x24 (_purecall: the ends link a new effect to theirs; 0x6E6AD0 passes 1 for NextLink)  // NAME 1 [arg]: what it gets
+	virtual void On_Start() {}							// +0x18 0x6E68A0 (empty; called when the effect starts)  // NAME 2 builder; was Unknown_18
+	virtual void On_Update() {}							// +0x1C 0x6E68C0 (empty; called every frame while it runs)  // NAME 2 builder; was Unknown_1C
+	virtual void On_End() {}  // NAME 2 builder; was Unknown_20
+	virtual void Link_Effect(int arg) = 0;				// +0x24 (_purecall: the ends link a new effect to theirs; 0x6E6AD0 passes 1 for NextLink)  // NAME 2 builder [arg 1]; was Unknown_24
 
 	void Set_Scene(SceneClass *scene);				// 0x6E74B0 (Add_Effect's first: the scene at +0x4C; a running effect is ended, slot +0x20, and started again, slot +0x18, around the change)  // NAME 5 thunk probable [scene 2 builder]; was Unknown_6E74B0: chance 0.0037 (SL, run 2026-12-04)
 	void Set_Camera(CameraClass *camera);				// 0x6E6ED0 (Add_Effect's second: the camera at +0x50)  // NAME 5 thunk probable [camera 2 builder]; was Unknown_6E6ED0: chance 0.0024 (SL, run 2026-12-04)
-	void Unknown_6E6E30();								// 0x6E6E30 (cpacket.cpp's REMOVE_EFFECT 15)
-	bool Unknown_6E6AD0();								// 0x6E6AD0 (SpaceClientClass::Process_AI removes the effect when it is false)
-	void Unknown_6E6F90(unsigned duration);				// 0x6E6F90 (Duration from it, rounded up to CycleTime; a plain member: eff_o.obj emits it after 0x6E6F10, which inlines it)  // NAME 1 neutral [duration 2]: what it sets
+	void End_Now();								// 0x6E6E30 (cpacket.cpp's REMOVE_EFFECT 15)  // NAME 2 builder; was Unknown_6E6E30
+	bool Process_Effect();								// 0x6E6AD0 (SpaceClientClass::Process_AI removes the effect when it is false)  // NAME 2 builder; was Unknown_6E6AD0
+	void Apply_Duration(unsigned duration);				// 0x6E6F90 (Duration from it, rounded up to CycleTime; a plain member: eff_o.obj emits it after 0x6E6F10, which inlines it)  // NAME 2 builder [duration 2]; was Unknown_6E6F90
 	bool Is_Flag_Set(int bit) const { return(((Flags >> bit) & 1) != 0); }	// (0x6E7ED0 reads flags 9 / 10 through it: the extra expansions put its first inlined 0x6E6E30's callees out of line, as the client's)  // NAME 3 agree qwen+sonnet; was Get_Flag: what it does
 	void Set_Flag(unsigned flag, bool on) { if (on) Flags |= flag; else Flags &= ~flag; }	// 0x6E8090 (out of line in 0x6E7ED0)  // NAME 3 agree qwen+sonnet: what it does
-	void Unknown_6E6FE0();								// 0x6E6FE0 (the start link from StartLinkID)
+	void Create_Start_Link();								// 0x6E6FE0 (the start link from StartLinkID)  // NAME 2 builder; was Unknown_6E6FE0
 	void Start_Next_Link();								// 0x6E7080 (the next link from NextLinkID; no caller: 0x6E6AD0 inlines it)  // NAME 2 builder; was Unknown_6E7080
 	protected: void Play_SFX(); public:								// 0x6E70F0 (the SFX played)	// NAME 5 thunk probable; was Unknown_6E70F0
-	void Unknown_6E73F0(const char *name, bool sfx_2d, float radius, int min_time, int max_time);	// 0x6E73F0 (the SFX: shiputils 0x812210 calls it)  // NAME 1 [name .. max_time]: effect.ini's SFX, SFX2D, TriggerSFXRadius, TriggerSFXMin/MaxElapsedTime
+	void Set_SFX(const char *name, bool sfx_2d, float radius, int min_time, int max_time);	// 0x6E73F0 (the SFX: shiputils 0x812210 calls it)  // NAME 2 builder [name 2, sfx_2d 2, radius 2, min_time 2, max_time 2]; was Unknown_6E73F0
 	void Update_Repeat_SFX();							// 0x6E7260 (the SFX replayed at random delays while the camera is within its radius; no caller: 0x6E6AD0 inlines it)  // NAME 2 builder; was Unknown_6E7260
-	void Unknown_6E7330();								// 0x6E7330 (the sound at +0x38 stopped and released)
+	void Stop_SFX();								// 0x6E7330 (the sound at +0x38 stopped and released)  // NAME 2 builder; was Unknown_6E7330
 
 	HashNodeClass<EffectClass *> Node;			// +0x04 ClientClass::EffectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x20 (its +0x10BC: the time)  // NAME 3 agree qwen+sonnet: what it holds
@@ -79,19 +79,19 @@ public:
 	unsigned Duration;									// +0x28 (-1: infinite)  // NAME 3 agree qwen+sonnet: effect.ini's 'Duration'
 	unsigned CycleTime;									// +0x2C  // NAME 3 agree qwen+sonnet: effect.ini's 'CycleTime'
 	unsigned ID;										// +0x30 the list's key  // NAME 2: what it is
-	char *Unknown34;									// +0x34 (nstrdup; the SFX name)
+	char *SFXName;									// +0x34 (nstrdup; the SFX name)  // NAME 2 builder; was Unknown34
 	AudibleSoundClass *Sound;						// +0x38 (the sound playing)	// NAME 3 agree qwen+sonnet; was Unknown38
-	float Unknown3C;									// +0x3C (TriggerSFXRadius, squared)
-	int Unknown40;										// +0x40 (TriggerSFXMinElapsedTime)
-	int Unknown44;										// +0x44 (TriggerSFXMaxElapsedTime)
-	unsigned Unknown48;									// +0x48 (the next trigger time)
+	float SFXRadiusSquared;									// +0x3C (TriggerSFXRadius, squared)  // NAME 2 builder; was Unknown3C
+	int MinSFXDelay;										// +0x40 (TriggerSFXMinElapsedTime)  // NAME 2 builder; was Unknown40
+	int MaxSFXDelay;										// +0x44 (TriggerSFXMaxElapsedTime)  // NAME 2 builder; was Unknown44
+	unsigned NextSFXTime;									// +0x48 (the next trigger time)  // NAME 2 builder; was Unknown48
 	SceneClass *Scene;									// +0x4C (Set_Scene's; the derived effects pass it to their render object's Add, RenderObjClass slot +0x34)  // NAME 3 agree qwen+sonnet: what RenderObjClass::Add takes
 	CameraClass *Camera;								// +0x50  // NAME 5 assert: eff_o.cpp l.154
 	int StartLinkID;									// +0x54 (-1: none)  // NAME 2 builder: effect.ini's 'StartLinkID'
 	int NextLinkID;										// +0x58 (-1: none)  // NAME 2 builder: effect.ini's 'NextLinkID'
 	EffectClass *StartLink;						// +0x5C  // NAME 2: the effect StartLinkID makes
 	EffectClass *NextLink;						// +0x60  // NAME 2: the effect NextLinkID makes
-	int Unknown64;										// +0x64
+	int StartLinkDelay;										// +0x64  // NAME 2 builder; was Unknown64
 	float Scale;										// +0x68 (1; passed to the linked effects)  // NAME 3 agree qwen+sonnet: the effect packets' Scale
 	Vector3 HSVShift;									// +0x6C (passed to the linked effects)  // NAME 3 agree qwen+sonnet: the effect packets' HSVShift
 	float Speedup;										// +0x78 (1; passed to the linked effects)  // NAME 3 agree qwen+sonnet: the effect packets' Speedup
@@ -99,23 +99,23 @@ public:
 		unsigned Flags;									// +0x7C  // NAME 3 agree qwen+sonnet: what it holds
 		struct {
 			unsigned State : 2;							// 0 waiting, 1 running, 2 done  // NAME 3 agree qwen+sonnet: what it holds
-			unsigned Unknown2 : 1;						// 0x04 (0x6E6E30)
-			unsigned Unknown3 : 1;						// 0x08 (an SFX that triggers)
-			unsigned Unknown4 : 1;						// 0x10
-			unsigned Unknown5 : 1;						// 0x20 (PassDurationToStartLink)
-			unsigned Unknown6 : 1;						// 0x40
-			unsigned Unknown7 : 1;						// 0x80 (the unary end: TrackSource)
-			unsigned Unknown8 : 1;						// 0x100 (the unary end: GoAwayWhenSourceDoes; the binary end: TrackTarget)
+			unsigned IsEndedEarly : 1;						// 0x04 (0x6E6E30)  // NAME 2 builder; was Unknown2
+			unsigned RepeatSFX : 1;						// 0x08 (an SFX that triggers)  // NAME 2 builder; was Unknown3
+			unsigned SFX2D : 1;						// 0x10  // NAME 2 builder; was Unknown4
+			unsigned PassDurationToStartLink : 1;						// 0x20 (PassDurationToStartLink)  // NAME 2 builder; was Unknown5
+			unsigned OffsetStartLinkDuration : 1;						// 0x40  // NAME 2 builder; was Unknown6
+			unsigned TrackSource : 1;						// 0x80 (the unary end: TrackSource)  // NAME 2 builder; was Unknown7
+			unsigned Unknown8 : 1;						// 0x100 (the unary end: GoAwayWhenSourceDoes; the binary end: TrackTarget)  // NAME 1 neutral: the unary end reads it as GoAwayWhenSourceDoes, the binary end as TrackTarget
 			unsigned GoAwayWhenSourceDoes : 1;						// 0x200 (the binary end: GoAwayWhenSourceDoes)	// NAME 3 agree qwen+sonnet; was Unknown9
-			unsigned Unknown10 : 1;						// 0x400 (the binary end: GoAwayWhenTargetDoes)
-			unsigned Unknown11 : 1;						// 0x800 (the binary end: UnaryStartLinkToTarget)
+			unsigned GoAwayWhenTargetDoes : 1;						// 0x400 (the binary end: GoAwayWhenTargetDoes)  // NAME 2 builder; was Unknown10
+			unsigned UnaryStartLinkToTarget : 1;						// 0x800 (the binary end: UnaryStartLinkToTarget)  // NAME 2 builder; was Unknown11
 			unsigned UnaryNextLinkToTarget : 1;						// 0x1000 (the binary end: UnaryNextLinkToTarget)	// NAME 3 agree qwen+sonnet; was Unknown12
-			unsigned Unknown13 : 1;						// 0x2000 (the binary end: the effect packets' OutsideTargetRadius)
-			unsigned Unknown14 : 1;						// 0x4000 (eff_robj.cpp's binary effect: a unary next link gets the render object's transform, slot +0x3C)
-			unsigned Unknown15 : 1;						// 0x8000 (eff_robj.cpp's binary effect: Reset_All_Texture_Mappers at the start)
+			unsigned OutsideTargetRadius : 1;						// 0x2000 (the binary end: the effect packets' OutsideTargetRadius)  // NAME 2 builder; was Unknown13
+			unsigned Unknown14 : 1;						// 0x4000 (eff_robj.cpp's binary effect: a unary next link gets the render object's transform, slot +0x3C)  // NAME 1 neutral: each derived class reads its own meaning
+			unsigned Unknown15 : 1;						// 0x8000 (eff_robj.cpp's binary effect: Reset_All_Texture_Mappers at the start)  // NAME 1 neutral: each derived class reads its own meaning
 			unsigned ScaleToRadius : 1;						// 0x10000 (RObjLookAtEffect: the model scaled by its object's radius)	// NAME 3 agree qwen+sonnet; was Unknown16
-			unsigned Unknown17 : 1;						// 0x20000 (RObjLookAtEffect: at the source, looking at the target; clear: the other way)
-			unsigned Unknown18 : 1;						// 0x40000 (RObjLookAtEffect: from the target's surface, its slot +0x24)
+			unsigned SourceBased : 1;						// 0x20000 (RObjLookAtEffect: at the source, looking at the target; clear: the other way)  // NAME 2 builder; was Unknown17
+			unsigned TargetCenterToPoint : 1;						// 0x40000 (RObjLookAtEffect: from the target's surface, its slot +0x24)  // NAME 2 builder; was Unknown18
 		} Flag;
 	};
 };
@@ -133,14 +133,14 @@ public:
 	protected: UnaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7540  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7690 (arg the node that goes: the source's, then flag 0x100 ends it)  // NAME 1 [arg]: the base's
 	virtual UnaryEffectClass *As_Unary_Effect() { return(this); }	// +0x10 0x6E4880	// NAME 5 thunk confirmed; was Unknown_10
-	virtual void Unknown_18();							// +0x18 0x6E7850
-	virtual void Unknown_1C();							// +0x1C 0x6E7870 (with flag 0x80)
-	virtual void Unknown_24(int next);					// +0x24 0x6E78A0 (StartLink or NextLink takes this effect's render object, camera, end and source; G_ASSERT l.553)  // NAME 1 [next]: 0x6E6AD0 passes 1 for NextLink
+	virtual void On_Start();							// +0x18 0x6E7850  // NAME 2 builder; was Unknown_18
+	virtual void On_Update();							// +0x1C 0x6E7870 (with flag 0x80)  // NAME 2 builder; was Unknown_1C
+	virtual void Link_Effect(int next);					// +0x24 0x6E78A0 (StartLink or NextLink takes this effect's render object, camera, end and source; G_ASSERT l.553)  // NAME 2 builder [next 1]; was Unknown_24
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6E7770 (the client's "Set_Source_Object_ID couldn't find the object!", 0xB92FCC)  // NAME 1 [game_id]: OBJECT_EFFECT 9's GameID
 	virtual void Set_Transform(const Matrix3D &transform) { SourceTransform = transform; }	// +0x2C 0x6E48A0  // NAME 5 thunk [transform 3 agree]: POINT_EFFECT 10's location / thunk order probable, binary.md 5.11
 
-	void Unknown_6E7810(int game_id, const LegoBoneNameClass &lego);	// 0x6E7810 (no caller)  // NAME 1 [game_id, lego, Unknown_6E7810 1]: what it sets
-	void Unknown_6E7AA0();								// 0x6E7AA0 (the transform from the source's model: FAIL_IF '!SourceObject')
+	void Set_Source_Lego(int game_id, const LegoBoneNameClass &lego);	// 0x6E7810 (no caller)  // NAME 2 builder [game_id 1, lego 1, Set_Source_Lego 1]; was Unknown_6E7810
+	void Update_Source_Transform();								// 0x6E7AA0 (the transform from the source's model: FAIL_IF '!SourceObject')  // NAME 2 builder; was Unknown_6E7AA0
 
 	ClientObjectClass *SourceObject;					// +0x80  // NAME 2 builder: 0x6E7AA0's FAIL_IF '!SourceObject'
 	DataNode<UnknownAF0DD0Class *> SourceNode;	// +0x84 (vtable 0xAF0DDC; its value +0x90)  // NAME 2: SourceObject's watch node
@@ -157,20 +157,20 @@ public:
 	protected: BinaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7D70  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7ED0 (the source's or the target's node goes: flags 0x200 / 0x400 end it)  // NAME 1 [arg]: the base's
 	virtual BinaryEffectClass *As_Binary_Effect() { return(this); }	// +0x14 0x6E5440	// NAME 5 thunk confirmed; was Unknown_14
-	virtual void Unknown_18();							// +0x18 0x6E8800
-	virtual void Unknown_1C();							// +0x1C 0x6E8890
-	virtual void Unknown_24(int next);					// +0x24 0x6E8B60 (as the unary end's, both ends; a unary link through slot +0x3C; G_ASSERT l.815)  // NAME 1 [next]: 0x6E6AD0 passes 1 for NextLink
+	virtual void On_Start();							// +0x18 0x6E8800  // NAME 2 builder; was Unknown_18
+	virtual void On_Update();							// +0x1C 0x6E8890  // NAME 2 builder; was Unknown_1C
+	virtual void Link_Effect(int next);					// +0x24 0x6E8B60 (as the unary end's, both ends; a unary link through slot +0x3C; G_ASSERT l.815)  // NAME 2 builder [next 1]; was Unknown_24
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6E80D0 (the client's "Set_Source_Object_ID couldn't find the object!", 0xB92FCC)  // NAME 1 [game_id]: the packets' SourceGameID
-	virtual void Unknown_2C(int game_id, const LegoBoneNameClass &lego);	// +0x2C 0x6E8170  // NAME 1 [game_id, lego, Unknown_2C 1]: the packets' SourceGameID, SourceLego
-	virtual void Unknown_30(const Vector3 &position) { SourcePosition = position; }	// +0x30 0x6E5460  // NAME 1 [position]: what it sets
+	virtual void Set_Source_Lego(int game_id, const LegoBoneNameClass &lego);	// +0x2C 0x6E8170  // NAME 2 builder [game_id 1, lego 1]; was Unknown_6E7810
+	virtual void Set_Source_Position(const Vector3 &position) { SourcePosition = position; }	// +0x30 0x6E5460  // NAME 2 builder [position 1]; was Unknown_30
 	virtual void Set_Target_Object_ID(int game_id);		// +0x34 0x6E81B0 (the client's "Set_Target_Object_ID couldn't find the object!", 0xB93054)  // NAME 1 [game_id]: the packets' TargetGameID
-	virtual void Unknown_38(const Vector3 &position) { TargetPosition = position; }	// +0x38 0x6E54A0  // NAME 1 [position]: what it sets
-	virtual void Unknown_3C(UnaryEffectClass *unary, int next);	// +0x3C 0x6E8DD0 (slot +0x24's link to a unary effect)  // NAME 1 [unary, next]: what slot +0x24 passes
+	virtual void Set_Target_Position(const Vector3 &position) { TargetPosition = position; }	// +0x38 0x6E54A0  // NAME 2 builder [position 1]; was Unknown_38
+	virtual void Link_Unary_Effect(UnaryEffectClass *unary, int next);	// +0x3C 0x6E8DD0 (slot +0x24's link to a unary effect)  // NAME 2 builder [unary 2, next 2]; was Unknown_3C
 
-	void Unknown_6E82A0(short unknown36, short unknown34, Vector3 target_offset);	// 0x6E82A0 (the effect packets' offset)  // NAME 1 [unknown36 .. target_offset]: the packets' fields
-	void Unknown_6E87C0(const Vector3 &offset);			// 0x6E87C0 (no caller)  // NAME 1 [offset]: what it sets
-	void Unknown_6E8F80();								// 0x6E8F80 (SourcePosition from the source: FAIL_IF '!SourceObject')
-	void Unknown_6E9190();								// 0x6E9190 (FAIL_IF '!TargetObject')
+	void Compute_Target_Offset(short roll_degrees, short offset_scale, Vector3 target_offset);	// 0x6E82A0 (the effect packets' offset)  // NAME 2 builder [roll_degrees 2, offset_scale 2, target_offset 2]
+	void Set_Target_Offset(const Vector3 &offset);			// 0x6E87C0 (no caller)  // NAME 2 builder [offset 1]; was Unknown_6E87C0
+	void Update_Source_Position();								// 0x6E8F80 (SourcePosition from the source: FAIL_IF '!SourceObject')  // NAME 2 builder; was Unknown_6E8F80
+	void Update_Target_Position();								// 0x6E9190 (FAIL_IF '!TargetObject')  // NAME 2 builder; was Unknown_6E9190
 
 	ClientObjectClass *SourceObject;					// +0x80  // NAME 2 builder: 0x6E8F80's FAIL_IF '!SourceObject'
 	ClientObjectClass *TargetObject;					// +0x84  // NAME 5 assert: eff_o.cpp l.873
@@ -191,23 +191,23 @@ public:
 	virtual Vector3 Get_Closest_Position(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
 };
 
-void Unknown_6E6A90(EffectClass *effect);	// NAME 1 [effect 2]: neutral (D10)
+void Delete_Effect(EffectClass *effect);  // NAME 2 builder [effect 2]; was Unknown_6E6A90
 INIClass *Get_Effect_INI();						// 0x6EA550: effect.ini, loaded on first use (sclient.cpp 0x74CA90; the factory inlines it)  // NAME 2 builder: order-fit, provisional; was Unknown_6EA550: effect.ini, loaded once; 13 names tried, 7 put its guard before the INI as the client's .bss does; its thunk slot 0x40605F refutes it as the original
-EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC950: the factory's helper for eff_particlejet.cpp's effect (FAIL_IF '!robj' l.1695; not an emitter: the report, l.1708)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EA5E0: the factory's helper for eff_robj.cpp's effect on a BaseAssetID model (FAIL_IF '!robj' l.1235)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EA830: the factory's helper for eff_robj.cpp's second model effect (FAIL_IF '!robj' l.1265)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EAA40: the factory's helper for 0x6F25A0's model effect (FAIL_IF '!robj' l.1293)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup);	// 0x6EAC50: the factory's helper for eff_line.cpp's line effect (FAIL_IF '!robj' l.1321; not a line: the report, l.1350)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2, speedup 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EAFA0: the factory's helper for eff_seek.cpp's effect on a BaseAssetID model (FAIL_IF '!robj' l.1362)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB150: the factory's helper for eff_seek.cpp's spiral effect (FAIL_IF '!robj' l.1386)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB330: the factory's helper for eff_seek.cpp's changing effect (FAIL_IF '!robj' l.1417)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB590: the factory's helper for eff_seek.cpp's timed changing effect (FAIL_IF '!robj' l.1451)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB850: the factory's helper for a tracking unary end (effect.ini, the section, scale and hsv unused)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC570: the factory's helper for eff_attach.cpp's effect on bones (FAIL_IF '!robj' l.1640)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC7D0: the factory's helper for a render-state effect (0x6F0200's class; scale and hsv unused)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
-EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB9B0: the factory's helper for eff_pass.cpp's pass effect (a MaterialPassClass from the Swatch mesh, or missingtexture.tga; the projections)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
+EffectClass *Create_Particle_Jet_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC950: the factory's helper for eff_particlejet.cpp's effect (FAIL_IF '!robj' l.1695; not an emitter: the report, l.1708)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EC950
+EffectClass *Create_Look_At_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EA5E0: the factory's helper for eff_robj.cpp's effect on a BaseAssetID model (FAIL_IF '!robj' l.1235)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EA5E0
+EffectClass *Create_RObj_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EA830: the factory's helper for eff_robj.cpp's second model effect (FAIL_IF '!robj' l.1265)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EA830
+EffectClass *Create_Warp_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EAA40: the factory's helper for 0x6F25A0's model effect (FAIL_IF '!robj' l.1293)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EAA40
+EffectClass *Create_Line_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup);	// 0x6EAC50: the factory's helper for eff_line.cpp's line effect (FAIL_IF '!robj' l.1321; not a line: the report, l.1350)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2, speedup 2]; was Unknown_6EAC50
+EffectClass *Create_Straight_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EAFA0: the factory's helper for eff_seek.cpp's effect on a BaseAssetID model (FAIL_IF '!robj' l.1362)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EAFA0
+EffectClass *Create_Spiral_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB150: the factory's helper for eff_seek.cpp's spiral effect (FAIL_IF '!robj' l.1386)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EB150
+EffectClass *Create_Spline_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB330: the factory's helper for eff_seek.cpp's changing effect (FAIL_IF '!robj' l.1417)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EB330
+EffectClass *Create_Linear_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB590: the factory's helper for eff_seek.cpp's timed changing effect (FAIL_IF '!robj' l.1451)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EB590
+EffectClass *Create_Sound_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB850: the factory's helper for a tracking unary end (effect.ini, the section, scale and hsv unused)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EB850
+EffectClass *Create_Attach_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC570: the factory's helper for eff_attach.cpp's effect on bones (FAIL_IF '!robj' l.1640)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EC570
+EffectClass *Create_Render_State_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC7D0: the factory's helper for a render-state effect (0x6F0200's class; scale and hsv unused)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EC7D0
+EffectClass *Create_Pass_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EB9B0: the factory's helper for eff_pass.cpp's pass effect (a MaterialPassClass from the Swatch mesh, or missingtexture.tga; the projections)  // NAME 2 builder [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]; was Unknown_6EB9B0
 // 0x6E9490: the effect factory (cdecl): effect.ini's EFFECT-<desc_id> section made into an effect of its EffectClass, with
 // its links, SFX and tracking flags (17 callers: the effect packets, the links 0x6E6FE0 / 0x6E7080, co.cpp's warp state)
-EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigned start_time, ClientClass *client, float scale, const Vector3 &hsv_shift, float speedup, int linked_desc_id, bool unknown);	// NAME 1 [desc_id .. unknown]: what the effect packets pass; linked_desc_id: their DurationLinkedEffectDescID
+EffectClass *Create_Effect(int desc_id, unsigned id, unsigned duration, unsigned start_time, ClientClass *client, float scale, const Vector3 &hsv_shift, float speedup, int linked_desc_id, bool check_infinite);  // NAME 2 builder [desc_id 2, id 2, duration 2, start_time 2, client 2, scale 2, hsv_shift 2, speedup 2, linked_desc_id 2, check_infinite 2]; was Unknown_6E9490
 
 #endif // EFF_O_H

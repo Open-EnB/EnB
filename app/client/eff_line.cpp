@@ -133,18 +133,18 @@ void LineEffectClass::Set_Target_Object_ID(int game_id)
 
 
 
-void LineEffectClass::Unknown_18()
+void LineEffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
 	FAIL_IF(!SegLineRObj) return;
-	BinaryEffectClass::Unknown_18();
+	BinaryEffectClass::On_Start();
 	SegLineRObj->Add(Scene);
 }
 
 
-void LineEffectClass::Unknown_1C()
+void LineEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
 	FAIL_IF(!SegLineRObj) return;
-	BinaryEffectClass::Unknown_1C();
+	BinaryEffectClass::On_Update();
 	Vector3 start = SourcePosition;
 	Vector3 end = TargetPosition;
 	Apply_Offsets(&start, &end);
@@ -175,7 +175,7 @@ void LineEffectClass::Unknown_1C()
 
 
 
-void LineEffectClass::Unknown_20()
+void LineEffectClass::On_End()	// NAME 2 builder; was Unknown_20
 {
 	FAIL_IF(!SegLineRObj) return;
 	SegLineRObj->Remove();

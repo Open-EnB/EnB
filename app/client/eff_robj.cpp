@@ -69,9 +69,9 @@ void RObjEffectClass::Set_Source_Object_ID(int game_id)
 }
 
 // 0x6EF200
-void RObjEffectClass::Unknown_18()
+void RObjEffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	UnaryEffectClass::Unknown_18();
+	UnaryEffectClass::On_Start();
 	if (Is_Flag_Set(12)) {
 		Reset_All_Texture_Mappers(RObj, false);
 	}
@@ -88,9 +88,9 @@ void RObjEffectClass::Unknown_18()
 
 
 // 0x6EF250
-void RObjEffectClass::Unknown_1C()
+void RObjEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	UnaryEffectClass::Unknown_1C();
+	UnaryEffectClass::On_Update();
 	FAIL_IF(!Camera) return;
 	if (Is_Flag_Set(10) && SourceObject) {
 		Vector3 dir = Camera->Get_Position();
@@ -116,7 +116,7 @@ void RObjEffectClass::Unknown_1C()
 }
 
 // 0x6EF4A0
-void RObjEffectClass::Unknown_20()
+void RObjEffectClass::On_End()	// NAME 2 builder; was Unknown_20
 {
 	RObj->Remove();
 }
@@ -133,9 +133,9 @@ Unknown6EF4C0EffectClass::Unknown6EF4C0EffectClass(ClientClass *client, unsigned
 }
 
 // 0x6EF660
-void Unknown6EF4C0EffectClass::Unknown_18()
+void Unknown6EF4C0EffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	RObjEffectClass::Unknown_18();
+	RObjEffectClass::On_Start();
 	if (SourceObject) {
 		SourceTransform.Adjust_Translation(RadiusOffset * SourceObject->Get_Radius());
 	}
@@ -155,9 +155,9 @@ void Unknown6EF4C0EffectClass::Unknown_18()
 
 
 // 0x6EF740
-void Unknown6EF4C0EffectClass::Unknown_1C()
+void Unknown6EF4C0EffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	RObjEffectClass::Unknown_1C();
+	RObjEffectClass::On_Update();
 	FAIL_IF(!Camera) return;
 	if (SourceObject && Is_Flag_Set(7)) {
 		SourceTransform.Adjust_Translation(RadiusOffset * SourceObject->Get_Radius());
@@ -210,9 +210,9 @@ RenderObjEffectClass::~RenderObjEffectClass()
 }
 
 // 0x6EFBB0
-void RenderObjEffectClass::Unknown_18()
+void RenderObjEffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	BinaryEffectClass::Unknown_18();
+	BinaryEffectClass::On_Start();
 	if (Is_Flag_Set(15)) {
 		Reset_All_Texture_Mappers(RObj, false);
 	}
@@ -220,18 +220,18 @@ void RenderObjEffectClass::Unknown_18()
 }
 
 // 0x6EFC00
-void RenderObjEffectClass::Unknown_20()
+void RenderObjEffectClass::On_End()	// NAME 2 builder; was Unknown_20
 {
 	RObj->Remove();
 }
 
 // 0x6EFC20
-void RenderObjEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
+void RenderObjEffectClass::Link_Unary_Effect(UnaryEffectClass *unary, int next)	// NAME 2 builder [unary 2, next 2]; was Unknown_3C
 {
 	if (next == 1 && Is_Flag_Set(14)) {
 		unary->Set_Transform(RObj->Get_Transform());
 	} else {
-		BinaryEffectClass::Unknown_3C(unary, next);
+		BinaryEffectClass::Link_Unary_Effect(unary, next);
 	}
 }
 
@@ -277,9 +277,9 @@ void RObjLookAtEffectClass::Set_Target_Object_ID(int game_id)
 }
 
 // 0x6F0130
-void RObjLookAtEffectClass::Unknown_1C()
+void RObjLookAtEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	BinaryEffectClass::Unknown_1C();
+	BinaryEffectClass::On_Update();
 	Matrix3D tm;
 	if (Is_Flag_Set(17)) {
 		tm.Obj_Look_At(SourcePosition, TargetPosition, 0);

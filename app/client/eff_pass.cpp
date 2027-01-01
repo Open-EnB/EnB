@@ -71,9 +71,9 @@ void PassEffectClass::Set_Projection_Scale(const Vector2 &scale, unsigned stage)
 }
 
 // 0x6EDC00
-void PassEffectClass::Unknown_18()
+void PassEffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	UnaryEffectClass::Unknown_18();
+	UnaryEffectClass::On_Start();
 	if (Is_Flag_Set(10)) {
 		Pass->Peek_Material()->Reset_Mappers();
 	}
@@ -190,9 +190,9 @@ void PassEffectClass::Unknown_18()
 
 
 // 0x6EE260
-void PassEffectClass::Unknown_1C()
+void PassEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	UnaryEffectClass::Unknown_1C();
+	UnaryEffectClass::On_Update();
 	FAIL_IF(!Camera) return;
 	if (Is_Flag_Set(9) && SourceObject) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());
@@ -268,7 +268,7 @@ void PassEffectClass::Unknown_1C()
 
 
 // 0x6EEB90
-void PassEffectClass::Unknown_20()
+void PassEffectClass::On_End()	// NAME 2 builder; was Unknown_20
 {
 	if (SourceObject) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(SourceObject->Get_Render_Object());

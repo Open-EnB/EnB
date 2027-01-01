@@ -512,7 +512,7 @@ class Test_Effect_Class : public EffectClass
 {
 public:
 	Test_Effect_Class(unsigned id) : EffectClass(The_Client, id, 0, 0, 0) {}	// (the client: the per-frame update 0x6E6AD0 reads its clock)
-	virtual void Unknown_24(int) {}
+	virtual void Link_Effect(int) {}
 };
 
 static EffectClass *New_Effect(unsigned id)
@@ -718,8 +718,8 @@ static void Test_Lists(SpaceClientClass *client)
 	Check((last == e1 || last == e2) && client->Get_Effect(40) == 0, "Remove_Effects 40 takes both, returns the last");
 	Check(client->Get_Effect(40 + 257) == e3, "297 left");
 	Check(client->Remove_Effect(41) == 0, "Remove_Effects 41: NULL");
-	Unknown_6E6A90(e1);
-	Unknown_6E6A90(e2);
+	Delete_Effect(e1);
+	Delete_Effect(e2);
 }
 
 // ------------------------------------------------------------------------- (2) DEBUG and the redirect

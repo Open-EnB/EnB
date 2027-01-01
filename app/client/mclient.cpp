@@ -108,7 +108,7 @@ ScriptedMovieClientClass::~ScriptedMovieClientClass()  // NAME 2 builder
 	while (node) {
 		HashNodeClass<EffectClass *> *next = node->Next_Valid();
 		EffectList.Remove(node);
-		Unknown_6E6A90(node->Get_Record());		// (the client reads the record after Remove, which may have deleted the node)
+		Delete_Effect(node->Get_Record());		// (the client reads the record after Remove, which may have deleted the node)
 
 		node = next;
 	}
@@ -146,9 +146,9 @@ void ScriptedMovieClientClass::Unknown_08()  // NAME 1 neutral
 	while (enode) {
 		if (!enode->Next()) break; HashNodeClass<EffectClass *> *next = enode->Next(); EffectClass *effect = enode->Get_Record();
 
-		if (!effect->Unknown_6E6AD0()) {
+		if (!effect->Process_Effect()) {
 			EffectList.Remove(enode);
-			Unknown_6E6A90(effect);
+			Delete_Effect(effect);
 		}
 		enode = next;
 	}

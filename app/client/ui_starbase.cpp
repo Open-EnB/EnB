@@ -1042,7 +1042,7 @@ void StarbaseInterface::Deactivate()
 	if (TeleportEffectID) {
 		EffectClass *effect = Client->Get_Effect(TeleportEffectID);	// NAME 2 builder: holds Client->Get_Effect(Unknown220)
 		if (effect) {
-			effect->Unknown_6E6E30();
+			effect->End_Now();
 		}
 		TeleportEffectID = 0;
 	}
@@ -3817,7 +3817,7 @@ void StarbaseInterface::Start_Teleport_Effect()
 {
 	Create_Ship_Object();
 	Vector3 hsv_shift(0.0f, 0.0f, 0.0f);
-	EffectClass *effect = Unknown_6E9490(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
+	EffectClass *effect = Create_Effect(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {

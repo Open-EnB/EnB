@@ -1567,7 +1567,7 @@ void ClientObjectClass::Update_Warp_State()
 				AreWingsOpen = false;
 			}
 			WarpEffectID = Get_Client()->Next_Local_ID();
-			effect = Unknown_6E9490(0x1BB, WarpEffectID, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			effect = Create_Effect(0x1BB, WarpEffectID, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
@@ -1606,10 +1606,10 @@ void ClientObjectClass::Update_Warp_State()
 			}
 			EffectClass *old = Get_Client()->Get_Effect(WarpEffectID);	// NAME 2 builder: the previous warp effect
 			if (old) {
-				old->Unknown_6E6E30();
+				old->End_Now();
 			}
 			WarpEffectID = Get_Client()->Next_Local_ID();
-			effect = Unknown_6E9490(0x2C6, WarpEffectID, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			effect = Create_Effect(0x2C6, WarpEffectID, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
@@ -1651,7 +1651,7 @@ void ClientObjectClass::Stop_Warp_Effects()
 	if (WarpEffectID) {
 		EffectClass *effect = Client->Get_Effect(WarpEffectID);
 		if (effect) {
-			effect->Unknown_6E6E30();
+			effect->End_Now();
 		}
 		WarpEffectID = 0;
 	}

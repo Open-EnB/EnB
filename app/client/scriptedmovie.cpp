@@ -2499,13 +2499,13 @@ EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, ScriptC
 		id = --client->LocalIDCounter;
 		Vector3 hsv(hue, saturation, value);
 		time = duration;
-		effect = Unknown_6E9490(desc_id, id, time, client->CurrentTime, client, scale, hsv, 1.0f, -1, true);
+		effect = Create_Effect(desc_id, id, time, client->CurrentTime, client, scale, hsv, 1.0f, -1, true);
 	}
 
 
 	G_ASSERT(effect);
 	if (!Unknown172) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 		return(NULL);
 	}
 	if (duration > 0.0f) {
@@ -2546,7 +2546,7 @@ void ScriptedMovieViewClass::Unknown_807520(unsigned int time)
 			G_ASSERT(Get_Client());
 			EffectClass *effect = Get_Client()->Get_Effect((*itor).ID);
 			if (effect) {
-				effect->Unknown_6E6E30();
+				effect->End_Now();
 			}
 			itor = Effects.erase(itor);
 		} else {

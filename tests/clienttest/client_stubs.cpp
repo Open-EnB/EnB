@@ -175,7 +175,7 @@ template<> int DeltaTemplate<bool>::TypeID = 0;
 
 // ------------------------------------------------------------------------- eff_o.cpp's effect factory (OBJECT_EFFECT 9)
 
-// Unknown_6E9490 and the unary / binary ends are eff_o.cpp's real ones (app.lib); the concrete effects the
+// Create_Effect and the unary / binary ends are eff_o.cpp's real ones (app.lib); the concrete effects the
 // factory makes are clienttest.cpp's stand-ins, and effect.ini is the fixture in tests/clienttest/data
 
 // (rs_eff_p.cpp's 'effect_pass' state 0x458C10 links from app.lib)

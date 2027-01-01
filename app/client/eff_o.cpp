@@ -56,25 +56,25 @@ EffectClass::EffectClass(ClientClass *client, int id, unsigned start_time, unsig
 	StartTime(start_time),
 	CycleTime(cycle_time),
 	ID(id),
-	Unknown34(NULL),
+	SFXName(NULL),
 	Sound(NULL),
-	Unknown3C(0),
-	Unknown40(0),
-	Unknown44(0),
-	Unknown48(0),
+	SFXRadiusSquared(0),
+	MinSFXDelay(0),
+	MaxSFXDelay(0),
+	NextSFXTime(0),
 	Scene(NULL),
 	Camera(NULL),
 	StartLinkID(-1),
 	NextLinkID(-1),
 	StartLink(NULL),
 	NextLink(NULL),
-	Unknown64(0),
+	StartLinkDelay(0),
 	Scale(1.0f),
 	HSVShift(0, 0, 0),
 	Speedup(1.0f),
 	Flags(0)
 {
-	Unknown_6E6F90(duration);
+	Apply_Duration(duration);
 	Node.Set(this);
 	Flag.State = 0;
 }
@@ -110,24 +110,24 @@ EffectClass::~EffectClass()
 {
 	REF_PTR_RELEASE(Scene);
 	REF_PTR_RELEASE(Camera);
-	if (Unknown34) {
-		delete [] Unknown34;
-		Unknown34 = NULL;
+	if (SFXName) {
+		delete [] SFXName;
+		SFXName = NULL;
 	}
 	if (StartLink) {
-		Unknown_6E6A90(StartLink);
+		Delete_Effect(StartLink);
 	}
 	if (NextLink) {
-		Unknown_6E6A90(NextLink);
+		Delete_Effect(NextLink);
 	}
 }
 
 // 0x6E6A90
-void Unknown_6E6A90(EffectClass *effect)	// NAME 1 [effect 2]: neutral (D10)
+void Delete_Effect(EffectClass *effect)	// NAME 1 [effect 2]: neutral (D10)
 {
 	if (effect->Flag.State == 1) {
-		effect->Unknown_6E7330();
-		effect->Unknown_20();
+		effect->Stop_SFX();
+		effect->On_End();
 	}
 	delete effect;
 }
@@ -149,7 +149,7 @@ void Unknown_6E6A90(EffectClass *effect)	// NAME 1 [effect 2]: neutral (D10)
 
 
 // 0x6E6AD0
-bool EffectClass::Unknown_6E6AD0()
+bool EffectClass::Process_Effect()
 {
 	FAIL_IF(!Camera) return(true);
 	bool done = false;
@@ -160,23 +160,23 @@ bool EffectClass::Unknown_6E6AD0()
 			}
 			StartTime = Client->CurrentTime;
 			Flag.State = 1;
-			if (!(bool)Flag.Unknown3) {
+			if (!(bool)Flag.RepeatSFX) {
 				Play_SFX();
 			}
-			Unknown_18();
-			Unknown_6E6FE0();
+			On_Start();
+			Create_Start_Link();
 		case 1:
 			if (Duration != (unsigned)-1 && (done = (Client->CurrentTime - StartTime - Duration < 0x80000000)) != false) {
 				Flag.State = 2;
-				Unknown_20();
+				On_End();
 				Start_Next_Link();
 
 
 
-				Unknown_6E7330();
+				Stop_SFX();
 			} else {
-				Unknown_1C();
-				if ((bool)Flag.Unknown3) {
+				On_Update();
+				if ((bool)Flag.RepeatSFX) {
 					Update_Repeat_SFX();
 				}
 
@@ -194,34 +194,34 @@ bool EffectClass::Unknown_6E6AD0()
 			}
 		case 2:
 			done = true;
-			if (NextLink && !NextLink->Unknown_6E6AD0()) {
-				Unknown_6E6A90(NextLink);
+			if (NextLink && !NextLink->Process_Effect()) {
+				Delete_Effect(NextLink);
 				NextLink = NULL;
 			}
 			break;
 	}
-	if (StartLink && !StartLink->Unknown_6E6AD0()) {
-		Unknown_6E6A90(StartLink);
+	if (StartLink && !StartLink->Process_Effect()) {
+		Delete_Effect(StartLink);
 		StartLink = NULL;
 	}
 	return(!done || StartLink || NextLink);
 }
 
 // 0x6E6E30
-void EffectClass::Unknown_6E6E30()
+void EffectClass::End_Now()
 {
 	unsigned elapsed = Client->CurrentTime - StartTime;
 	if (elapsed < 0x80000000) {
-		Unknown_6E6F90(elapsed);
+		Apply_Duration(elapsed);
 	} else {
-		Unknown_6E6F90(0);
+		Apply_Duration(0);
 	}
 	Set_Flag(4, true);
 	if (StartLink) {
-		StartLink->Unknown_6E6E30();
+		StartLink->End_Now();
 	}
 	if (NextLink) {
-		NextLink->Unknown_6E6E30();
+		NextLink->End_Now();
 	}
 }
 
@@ -233,32 +233,32 @@ void EffectClass::Set_Camera(CameraClass *camera)
 }
 
 // 0x6E6F10
-void EffectClass::Unknown_0C(unsigned duration)
+void EffectClass::Set_Duration(unsigned duration)
 {
-	Unknown_6E6F90(duration);
-	if (StartLink && (bool)Flag.Unknown5) {
-		StartLink->Unknown_0C(duration);
+	Apply_Duration(duration);
+	if (StartLink && (bool)Flag.PassDurationToStartLink) {
+		StartLink->Set_Duration(duration);
 	}
 }
-void EffectClass::Unknown_6E6F90(unsigned duration) { if (CycleTime == 0 || duration == (unsigned)-1) { Duration = duration; } else if (duration == 0) { Duration = CycleTime; } else { Duration = (duration / CycleTime) * CycleTime; if (duration > Duration) { Duration += CycleTime; } } }	// 0x6E6F90	// NAME 1 neutral [duration 2]: sets Duration from it
+void EffectClass::Apply_Duration(unsigned duration) { if (CycleTime == 0 || duration == (unsigned)-1) { Duration = duration; } else if (duration == 0) { Duration = CycleTime; } else { Duration = (duration / CycleTime) * CycleTime; if (duration > Duration) { Duration += CycleTime; } } }	// 0x6E6F90	// NAME 1 neutral [duration 2]: sets Duration from it
 // 0x6E6FE0
-void EffectClass::Unknown_6E6FE0()
+void EffectClass::Create_Start_Link()
 {
 	if (StartLinkID >= 0) {
-		int start = Client->CurrentTime + Unknown64;	// NAME 2 builder
+		int start = Client->CurrentTime + StartLinkDelay;	// NAME 2 builder
 		unsigned duration = 0;
-		if ((bool)Flag.Unknown5) {
+		if ((bool)Flag.PassDurationToStartLink) {
 			duration = Duration;
-			if (!(bool)Flag.Unknown6) {
-				if (duration > (unsigned)Unknown64) {
-					duration -= Unknown64;
+			if (!(bool)Flag.OffsetStartLinkDuration) {
+				if (duration > (unsigned)StartLinkDelay) {
+					duration -= StartLinkDelay;
 				} else {
 					duration = 0;
 				}
 			}
 		}
-		StartLink = Unknown_6E9490(StartLinkID, 0, duration, start, Client, Scale, HSVShift, Speedup, -1, false);
-		Unknown_24(0);
+		StartLink = Create_Effect(StartLinkID, 0, duration, start, Client, Scale, HSVShift, Speedup, -1, false);
+		Link_Effect(0);
 	}
 }
 
@@ -266,8 +266,8 @@ void EffectClass::Unknown_6E6FE0()
 void EffectClass::Start_Next_Link()
 {
 	if (NextLinkID >= 0) {
-		int now = Client->CurrentTime; NextLink = Unknown_6E9490(NextLinkID, 0, 0, now, Client, Scale, HSVShift, Speedup, -1, false);	// NAME 2 builder [now]
-		Unknown_24(1);
+		int now = Client->CurrentTime; NextLink = Create_Effect(NextLinkID, 0, 0, now, Client, Scale, HSVShift, Speedup, -1, false);	// NAME 2 builder [now]
+		Link_Effect(1);
 	}
 }
 
@@ -277,12 +277,12 @@ void EffectClass::Play_SFX()
 	if (Client->Unknown_1C()) {
 		return;
 	}
-	Unknown_6E7330();
-	if (Unknown34 && *Unknown34) {
-		if (!(bool)Flag.Unknown4) {
-			Sound = SoundLibrary::Play_3D_Sound(Unknown34, Matrix3D(true), 0, 1.0f);
+	Stop_SFX();
+	if (SFXName && *SFXName) {
+		if (!(bool)Flag.SFX2D) {
+			Sound = SoundLibrary::Play_3D_Sound(SFXName, Matrix3D(true), 0, 1.0f);
 		} else {
-			Sound = SoundLibrary::Play_2D_Sound(Unknown34, 0);
+			Sound = SoundLibrary::Play_2D_Sound(SFXName, 0);
 		}
 	}
 	if (Sound) {
@@ -300,15 +300,15 @@ void EffectClass::Play_SFX()
 void EffectClass::Update_Repeat_SFX()
 {
 	Vector3 camera = Camera->Get_Position();
-	if ((Get_Closest_Position(camera) - camera).Length2() <= Unknown3C && Client->CurrentTime - Unknown48 < 0x80000000) {
+	if ((Get_Closest_Position(camera) - camera).Length2() <= SFXRadiusSquared && Client->CurrentTime - NextSFXTime < 0x80000000) {
 		Play_SFX();
-		int delay = GlobalRandom(Unknown40, Unknown44);  // NAME 2 builder
-		Unknown48 = Client->CurrentTime + delay;
+		int delay = GlobalRandom(MinSFXDelay, MaxSFXDelay);  // NAME 2 builder
+		NextSFXTime = Client->CurrentTime + delay;
 	}
 }
 
 // 0x6E7330
-void EffectClass::Unknown_6E7330()
+void EffectClass::Stop_SFX()
 {
 	if (Sound) {
 		if (Sound->Get_Loop_Count() == 0) {
@@ -328,19 +328,19 @@ void EffectClass::Unknown_6E7330()
 }
 
 // 0x6E73F0
-void EffectClass::Unknown_6E73F0(const char *name, bool sfx_2d, float radius, int min_time, int max_time)
+void EffectClass::Set_SFX(const char *name, bool sfx_2d, float radius, int min_time, int max_time)
 {
-	Unknown_6E7330();
-	if (Unknown34) {
-		delete [] Unknown34;
+	Stop_SFX();
+	if (SFXName) {
+		delete [] SFXName;
 	}
-	Unknown34 = nstrdup(name);
+	SFXName = nstrdup(name);
 	if (radius >= 0.0f) {
 		Set_Flag(8, true);
-		Unknown3C = radius * radius;
-		Unknown40 = min_time;
-		Unknown44 = max_time;
-		Unknown48 = Client->CurrentTime;
+		SFXRadiusSquared = radius * radius;
+		MinSFXDelay = min_time;
+		MaxSFXDelay = max_time;
+		NextSFXTime = Client->CurrentTime;
 	} else {
 		Set_Flag(8, false);
 	}
@@ -353,9 +353,9 @@ void EffectClass::Set_Scene(SceneClass *scene)
 	// (Add_Effect's scene, or the linking effect's own: 0x6E78A0)
 	if (scene != Scene) {
 		if (Flag.State == 1) {
-			Unknown_20();
+			On_End();
 			REF_PTR_SET(Scene, scene);
-			Unknown_18();
+			On_Start();
 		} else {
 			REF_PTR_SET(Scene, scene);
 		}
@@ -377,7 +377,7 @@ void UnaryEffectClass::Unknown_04(int arg)
 	if ((DataNode<UnknownAF0DD0Class *> *)arg == &SourceNode) {
 		SourceObject = NULL;
 		if ((bool)Flag.Unknown8) {
-			Unknown_6E6E30();
+			End_Now();
 		}
 	}
 }
@@ -480,35 +480,35 @@ void UnaryEffectClass::Set_Source_Object_ID(int game_id)
 	SourceObject = Client->Find_Object(game_id);
 	if (SourceObject) {
 		Unknown_73FDB0(&SourceNode, SourceObject);
-		Unknown_6E7AA0();
+		Update_Source_Transform();
 		return;
 	}
 	Message_Error("A/V Effects", "", __FILE__, __LINE__, "Set_Source_Object_ID couldn't find the object!");
 	Flag.State = 2;
-	Unknown_20();
-	Unknown_6E7330();
+	On_End();
+	Stop_SFX();
 }
 
 // 0x6E7810
-void UnaryEffectClass::Unknown_6E7810(int game_id, const LegoBoneNameClass &lego)  // NAME 1 neutral
+void UnaryEffectClass::Set_Source_Lego(int game_id, const LegoBoneNameClass &lego)  // NAME 1 neutral
 {
 	SourceLego = lego;
 	Set_Source_Object_ID(game_id);
 }
 
 // 0x6E7850
-void UnaryEffectClass::Unknown_18()
+void UnaryEffectClass::On_Start()
 {
 	if (SourceObject) {
-		Unknown_6E7AA0();
+		Update_Source_Transform();
 	}
 }
 
 // 0x6E7870
-void UnaryEffectClass::Unknown_1C()
+void UnaryEffectClass::On_Update()
 {
-	if (SourceObject && (bool)Flag.Unknown7) {
-		Unknown_6E7AA0();
+	if (SourceObject && (bool)Flag.TrackSource) {
+		Update_Source_Transform();
 	}
 }
 
@@ -528,20 +528,20 @@ void UnaryEffectClass::Unknown_1C()
 
 
 // 0x6E78A0
-void UnaryEffectClass::Unknown_24(int next)
+void UnaryEffectClass::Link_Effect(int next)
 {
 	EffectClass *link = (next == 0) ? StartLink : NextLink;
 	if (link) {
 		link->Set_Scene(Scene);
 		link->Set_Camera(Camera);
-		if ((bool)Flag.Unknown2) {
-			link->Unknown_6E6E30();
+		if ((bool)Flag.IsEndedEarly) {
+			link->End_Now();
 		}
 		UnaryEffectClass *unary = link->As_Unary_Effect();
 		if (unary) {
 			if (SourceObject) {
 				if (!SourceLego.Is_Empty()) {
-					unary->Unknown_6E7810(SourceObject->Get_Game_ID(), SourceLego);
+					unary->Set_Source_Lego(SourceObject->Get_Game_ID(), SourceLego);
 				} else {
 					unary->Set_Source_Object_ID(SourceObject->Get_Game_ID());
 				}
@@ -557,7 +557,7 @@ void UnaryEffectClass::Unknown_24(int next)
 }
 
 // 0x6E7AA0
-void UnaryEffectClass::Unknown_6E7AA0()
+void UnaryEffectClass::Update_Source_Transform()
 {
 
 
@@ -590,12 +590,12 @@ void BinaryEffectClass::Unknown_04(int arg)
 	if ((DataNode<UnknownAF0DD0Class *> *)arg == &SourceNode) {
 		SourceObject = NULL;
 		if (Is_Flag_Set(9)) {
-			Unknown_6E6E30();
+			End_Now();
 		}
 	} else if ((DataNode<UnknownAF0DD0Class *> *)arg == &TargetNode) {
 		TargetObject = NULL;
 		if (Is_Flag_Set(10)) {
-			Unknown_6E6E30();
+			End_Now();
 		}
 	}
 }
@@ -630,17 +630,17 @@ void BinaryEffectClass::Set_Source_Object_ID(int game_id)
 	SourceObject = Client->Find_Object(game_id);
 	if (SourceObject) {
 		Unknown_73FDB0(&SourceNode, SourceObject);
-		Unknown_6E8F80();
+		Update_Source_Position();
 		return;
 	}
 	Message_Error("A/V Effects", "", __FILE__, __LINE__, "Set_Source_Object_ID couldn't find the object!");
 	Flag.State = 2;
-	Unknown_20();
-	Unknown_6E7330();
+	On_End();
+	Stop_SFX();
 }
 
 // 0x6E8170
-void BinaryEffectClass::Unknown_2C(int game_id, const LegoBoneNameClass &lego)  // NAME 1 neutral
+void BinaryEffectClass::Set_Source_Lego(int game_id, const LegoBoneNameClass &lego)  // NAME 1 neutral
 {
 	SourceLego = lego;
 	Set_Source_Object_ID(game_id);
@@ -662,15 +662,15 @@ void BinaryEffectClass::Set_Target_Object_ID(int game_id)
 	}
 	Message_Error("A/V Effects", "", __FILE__, __LINE__, "Set_Target_Object_ID couldn't find the object!");
 	Flag.State = 2;
-	Unknown_20();
-	Unknown_6E7330();
+	On_End();
+	Stop_SFX();
 }
 
 // 0x6E82A0
-void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3 target_offset)
+void BinaryEffectClass::Compute_Target_Offset(short roll_degrees, short offset_scale, Vector3 target_offset)	// NAME 2 builder [roll_degrees 2, offset_scale 2, target_offset 2]
 {
 	if (TargetObject) {
-		if (unknown34 == 0) {
+		if (offset_scale == 0) {
 			Matrix3D inverse;
 			TargetObject->Get_World_Transform().Get_Inverse(inverse);
 			TargetOffset.X = Vector3::Dot_Product(inverse.Get_X_Vector(), target_offset);
@@ -690,9 +690,9 @@ void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3
 		Vector3 right = Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir);
 		Vector3 up = Vector3::Cross_Product(dir, right);
 		Matrix3D tm(dir, right, up, TargetObject->Get_World_Position());
-		tm.Rotate_X(DEG_TO_RAD(unknown36));
+		tm.Rotate_X(DEG_TO_RAD(roll_degrees));
 		TargetOffset.X = tm[0][2]; TargetOffset.Y = tm[1][2]; TargetOffset.Z = tm[2][2];
-		float scale = (unknown34 < 0) ? -unknown34 : unknown34 * spread + TargetObject->Get_Radius() * 0.67f;
+		float scale = (offset_scale < 0) ? -offset_scale : offset_scale * spread + TargetObject->Get_Radius() * 0.67f;	// NAME 2 builder
 		TargetOffset *= scale;
 		target_offset = (delta + TargetOffset) * 1.25f;
 		if (SourceObject == NULL) {
@@ -704,16 +704,16 @@ void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3
 }
 
 // 0x6E87C0
-void BinaryEffectClass::Unknown_6E87C0(const Vector3 &offset)
+void BinaryEffectClass::Set_Target_Offset(const Vector3 &offset)
 {
 	TargetOffset = offset;
 }
 
 // 0x6E8800
-void BinaryEffectClass::Unknown_18()
+void BinaryEffectClass::On_Start()
 {
 	if (SourceObject) {
-		Unknown_6E8F80();
+		Update_Source_Position();
 	}
 	if (TargetObject) {
 		TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
@@ -722,15 +722,15 @@ void BinaryEffectClass::Unknown_18()
 
 
 // 0x6E8890
-void BinaryEffectClass::Unknown_1C()
+void BinaryEffectClass::On_Update()
 {
-	if (SourceObject && (bool)Flag.Unknown7) {
-		Unknown_6E8F80();
+	if (SourceObject && (bool)Flag.TrackSource) {
+		Update_Source_Position();
 	}
 	if (TargetObject && (bool)Flag.Unknown8) {
 		TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
 	}
-	if ((bool)Flag.Unknown13 && TargetObject) {
+	if ((bool)Flag.OutsideTargetRadius && TargetObject) {
 		SphereClass sphere(TargetObject->Get_World_Position(), TargetObject->Get_Radius());
 		LineSegClass line(SourcePosition, TargetPosition);
 		CastResultStruct result;
@@ -779,37 +779,37 @@ void BinaryEffectClass::Unknown_1C()
 
 
 // 0x6E8B60
-void BinaryEffectClass::Unknown_24(int next)
+void BinaryEffectClass::Link_Effect(int next)
 {
 	EffectClass *link = (next == 0) ? StartLink : NextLink;
 	if (link) {
 		link->Set_Scene(Scene);
 		link->Set_Camera(Camera);
-		if ((bool)Flag.Unknown2) {
-			link->Unknown_6E6E30();
+		if ((bool)Flag.IsEndedEarly) {
+			link->End_Now();
 		}
 		BinaryEffectClass *binary = link->As_Binary_Effect();
 		if (binary) {
 			if (SourceObject) {
 				if (!SourceLego.Is_Empty()) {
-					binary->Unknown_2C(SourceObject->Get_Game_ID(), SourceLego);
+					binary->Set_Source_Lego(SourceObject->Get_Game_ID(), SourceLego);
 				} else {
 					binary->Set_Source_Object_ID(SourceObject->Get_Game_ID());
 				}
 			} else {
-				binary->Unknown_30(SourcePosition);
+				binary->Set_Source_Position(SourcePosition);
 			}
 			if (TargetObject) {
 				binary->Set_Target_Object_ID(TargetObject->Get_Game_ID());
 			} else {
-				binary->Unknown_38(TargetPosition);
+				binary->Set_Target_Position(TargetPosition);
 			}
 			binary->TargetOffset = TargetOffset;
 			return;
 		}
 		UnaryEffectClass *unary = link->As_Unary_Effect();
 		if (unary) {
-			Unknown_3C(unary, next);
+			Link_Unary_Effect(unary, next);
 			return;
 		}
 		G_ASSERT(0);
@@ -819,7 +819,7 @@ void BinaryEffectClass::Unknown_24(int next)
 }
 
 // 0x6E8DD0
-void BinaryEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
+void BinaryEffectClass::Link_Unary_Effect(UnaryEffectClass *unary, int next)
 {
 	if (Flags & ((next != 0) ? 0x1000 : 0x800)) {
 		if (TargetObject) {
@@ -830,7 +830,7 @@ void BinaryEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 	} else {
 		if (SourceObject) {
 			if (!SourceLego.Is_Empty()) {
-				unary->Unknown_6E7810(SourceObject->Get_Game_ID(), SourceLego);
+				unary->Set_Source_Lego(SourceObject->Get_Game_ID(), SourceLego);
 			} else {
 				unary->Set_Source_Object_ID(SourceObject->Get_Game_ID());
 			}
@@ -847,7 +847,7 @@ void BinaryEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 
 
 // 0x6E8F80
-void BinaryEffectClass::Unknown_6E8F80()
+void BinaryEffectClass::Update_Source_Position()
 {
 	FAIL_IF(!SourceObject) return;
 	if (SourceLego.Is_Empty()) {
@@ -868,7 +868,7 @@ void BinaryEffectClass::Unknown_6E8F80()
 
 
 // 0x6E9190
-void BinaryEffectClass::Unknown_6E9190()
+void BinaryEffectClass::Update_Target_Position()
 {
 	FAIL_IF(!TargetObject) return;
 	TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
@@ -945,7 +945,7 @@ SoundEffectClass::SoundEffectClass(ClientClass *client, int id, unsigned start_t
 
 
 // 0x6E9490
-EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigned start_time, ClientClass *client, float scale, const Vector3 &hsv_shift, float speedup, int linked_desc_id, bool unknown)
+EffectClass *Create_Effect(int desc_id, unsigned id, unsigned duration, unsigned start_time, ClientClass *client, float scale, const Vector3 &hsv_shift, float speedup, int linked_desc_id, bool check_infinite)	// NAME 2 builder
 {
 	FAIL_IF(speedup <= 0.0f) speedup = 1.0f;
 	float inv_speedup = 1.0f / speedup;
@@ -976,7 +976,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 	start_time += (int)(start_delay * 1000.0f);
 	int effect_class = ini->Get_List_Index(section, "EffectClass", -1, Effect_Class_Names);
 	char string[256];
-	if ((duration == 0 || unknown) && (ini->Get_String(section, "Duration", "", string, 254), strcmp(string, "INFINITE") == 0)) {
+	if ((duration == 0 || check_infinite) && (ini->Get_String(section, "Duration", "", string, 254), strcmp(string, "INFINITE") == 0)) {
 		duration = (unsigned)-1;
 	} else if (duration == 0) {
 		if (linked_desc_id < 0) {
@@ -1064,43 +1064,43 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 	EffectClass *effect;
 	switch (effect_class) {
 		case 0:
-			effect = Unknown_6EA5E0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Look_At_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 1:
-			effect = Unknown_6EA830(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_RObj_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 2:
-			effect = Unknown_6EAA40(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Warp_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 3:
-			effect = Unknown_6EAC50(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv, speedup);
+			effect = Create_Line_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv, speedup);
 			break;
 		case 4:
-			effect = Unknown_6EAFA0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Straight_Seek_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 5:
-			effect = Unknown_6EB150(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Spiral_Seek_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 6:
-			effect = Unknown_6EB330(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Spline_Seek_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 7:
-			effect = Unknown_6EB590(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Linear_Seek_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 8:
-			effect = Unknown_6EB850(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Sound_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 9:
-			effect = Unknown_6EB9B0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Pass_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 10:
-			effect = Unknown_6EC570(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Attach_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 11:
-			effect = Unknown_6EC7D0(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Render_State_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		case 12:
-			effect = Unknown_6EC950(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
+			effect = Create_Particle_Jet_Effect(ini, section, id, start_time, duration, cycle_time, client, effect_scale, hsv);
 			break;
 		default:
 			effect = NULL;
@@ -1120,7 +1120,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 		if (effect_class == 3) {
 			start_link_delay = start_link_delay * inv_speedup;
 		}
-		effect->Unknown64 = start_link_delay;
+		effect->StartLinkDelay = start_link_delay;
 		ini->Get_String(section, "SFX", "", string, 256);
 		if (string[0] != '\0') {
 			float min_time = ini->Get_Float(section, "TriggerSFXMinElapsedTime", 1.0f);
@@ -1129,7 +1129,7 @@ EffectClass *Unknown_6E9490(int desc_id, unsigned id, unsigned duration, unsigne
 			int min_ms = min_time * 1000.0f;
 			int max_ms = max_time * 1000.0f;
 			bool sfx_2d = ini->Get_Bool(section, "SFX2D", false);
-			effect->Unknown_6E73F0(string, sfx_2d, radius, min_ms, max_ms);
+			effect->Set_SFX(string, sfx_2d, radius, min_ms, max_ms);
 		}
 		if (effect->As_Unary_Effect()) {
 			if (ini->Is_Present(section, "TrackSource")) {
@@ -1228,7 +1228,7 @@ INIClass *Get_Effect_INI()	// NAME 2 builder: order-fit, provisional; was Unknow
 
 
 // 0x6EA5E0
-EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Look_At_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1258,7 +1258,7 @@ EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EA830
-EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_RObj_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1286,7 +1286,7 @@ EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EAA40
-EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Warp_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1314,7 +1314,7 @@ EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EAC50
-EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Line_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1355,7 +1355,7 @@ EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EAFA0
-EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Straight_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1379,7 +1379,7 @@ EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EB150 (the spin rate's 2 pi / 1000 as a statement of its own: the client loads ResetMappers before the fmul)
-EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Spiral_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1410,7 +1410,7 @@ EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EB330
-EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Spline_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1444,7 +1444,7 @@ EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EB590
-EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Linear_Seek_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1467,7 +1467,7 @@ EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, uns
 }
 
 // 0x6EB850
-EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Sound_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	return(new SoundEffectClass(client, id, start_time, duration, cycle_time));
 }
@@ -1491,7 +1491,7 @@ EffectClass *Unknown_6EB850(INIClass *ini, const char *section, unsigned id, uns
 #include "eff_pass.h"
 
 static char *ProjectionAxisNames[] = {"X", "Y", "Z", NULL};	// 0xB92E68: effect.ini's Projection0Axis / Projection1Axis values  // NAME 3 agree qwen+sonnet; was Unknown_B92E68: neutral (D10)
-EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Pass_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	RefCountPtr<MaterialPassClass> pass;
 	char swatch[252];
@@ -1633,7 +1633,7 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EC570
-EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Attach_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RefCountPtr<RenderObjClass> robj = Create_Get(ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv));
@@ -1652,7 +1652,7 @@ EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, uns
 }
 
 // 0x6EC7D0
-EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Render_State_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int render_state = ini->Get_Int(section, "RenderStateID", -1);
 	char *actions[] = { "Activate", "Deactivate", "Linger", "Ramp", "ActivateNextStateOnce", NULL };
@@ -1688,7 +1688,7 @@ EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, uns
 
 
 // 0x6EC950
-EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
+EffectClass *Create_Particle_Jet_Effect(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 2 builder: the EffectClass name effect.ini gives it
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
 	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
@@ -1716,7 +1716,7 @@ EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, uns
 **	The window: eff_line.cpp's <string> guarded static ends at 0x6E66E0; the base's constructor
 **	0x6E6710 is this file's first function. The base's slots +0x10 / +0x14 are inline in eff_o.h
 **	(their copies 0x6E5420 / 0x6E4860 sit in eff_line.cpp's and eff_attach.cpp's windows), the
-**	empty slots +0x04 / +0x18 / +0x1C / +0x20 are here. Unknown_6E6A90 is called directly by
+**	empty slots +0x04 / +0x18 / +0x1C / +0x20 are here. Delete_Effect is called directly by
 **	SpaceClientClass (Shutdown, Process_AI) and inlined here, so it comes before the destructor. Slot +0x0C
 **	tests flag 0x20 as (bool) (shr 5 / test 1; the plain bitfield test is a test byte).
 */
