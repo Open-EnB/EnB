@@ -212,6 +212,8 @@ unless `--lever` cites a new row of the table in §3.1.2.
   reads `end()` once an inlined `std::find_if`? Do the asserts' line numbers leave room for the code at the site, or was it a
   function? Is a run of floats a `Vector3` (its own copy operators give member-by-member copies, plain floats a `rep movsd`)?
   A second build (EA's 2002 client, the February stage-1 slot) is a strong judge: one source has to fit both.
+* **Scratch measurements that mislead (2027-01-01):** `trybatch` applies header edits only to headers the unit includes directly: overlay the whole include chain. A scratch compile starts
+  at another symbol key offset: calibrate it with the unchanged header first. `.work/im11/client.exe` is not retail.
 * **The inline budget (/Ob2), measured:** each caller has a budget, raised by its own non-inline code. A
   callee costs its *source* size: dead code counts, which is why dead reads spend budget; `inline`, the order of
   definition, explicit instantiation and `auto_inline(off)` do not change a callee's cost (`auto_inline(off)`
