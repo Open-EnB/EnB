@@ -434,6 +434,19 @@ class AccuracyTest(unittest.TestCase):
         self.assertTrue(B.evidence_of(r).startswith('shape at 2 sites: '))
         self.assertTrue(all(isinstance(v, tuple) and len(v) == 2 for v in B.EVIDENCE.values()))
 
+    def test_chat_panel_evidence_covers_only_the_single_sort_call(self):
+        def evidence(body):
+            src = '// 0x5629E0\nvoid ChatPanelInterface::One_Time()\n{\n\t' + body + '\n}\n'
+            row, = self.scan(src, {0x5629E0}, 'app/client/ui_chat_panel.cpp')
+            return B.evidence_of(row)
+
+        call = 'Buttons[i]->FontStyle->Get_Sort_Level();'
+        self.assertIn('0x562B93', evidence(call))
+        self.assertFalse(evidence('Buttons[i]->FontStyle->Get_Name();'))
+        self.assertFalse(evidence('Unknown1F4.size();'))
+        self.assertFalse(evidence(call + '\n\tUnknown1F4.size();'))
+        self.assertFalse(evidence(call + '\n\t' + call))
+
     def test_helper_comment_naming_its_caller(self):
         src = ('static inline int Sub(const T *t) { return(t->S); }\t// inline accessor layer for 0x401000\n'
                '// 0x401000\nvoid A::f()\n{\n\tGo(Sub(Item));\n}\n')
