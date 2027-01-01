@@ -1629,9 +1629,8 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   file (3.4).
 * **Check Renegade's Commando / wwphys for E&B debug code before rebuilding it by hand:** a profile display
   matched console.cpp byte for byte (0x510440); the sea tint is phys.cpp's `#if 0` quad (0x510D40).
-* **The symbol pads (SYMBOL_PAD, SEND_SYMBOL_PAD) are gone (D279, D294):** source comments and tools that cite
-  "workflow.md 3.3" for the pad rule mean 3.4's two pad bullets (co.cpp's aux pad: `auxpad.py`; the send pad: `sendpad.py`),
-  now history: nobody sets or sweeps a pad.
+* **The symbol pads (SYMBOL_PAD, SEND_SYMBOL_PAD) and their sweep tools are gone (D279, D294):** source comments that
+  cite "workflow.md 3.3" for the pad rule mean 3.4's key-residue bullets: nobody sets or sweeps a pad.
 
 #### 3.3.2 Look up
 
@@ -1852,16 +1851,14 @@ are in 3.0.
   the global lock for everything (safe; it waits only for the other old-code runs, landings and main-tree runs). A
   ticket untouched for 120 s loses its place. Two runs in one tree still wait for each other; `vc6.vm_lock` makes
   two processes on one VM wait too (a VM shared by hand: `vc6: VM ... in use by another process`). The
-  default wait (600 s, vc6lock, `ENB_LOCK_WAIT`) gives up. Pass `--lock-wait 6000` to verify.py (it has no `--allow-dirty`; build.py has) and (never wrap a verify in `timeout`: the queue wait counts, and verify's own 600 s default expires behind a `--hold` sweep)
-  `wt.py bring-over` (wt.py's default is 3000; it passes it on to its report.py step), set `ENB_LOCK_WAIT` for auxpad.py, iterate with the lock-free
+  default wait (600 s, vc6lock, `ENB_LOCK_WAIT`) gives up. Pass `--lock-wait 6000` to verify.py (it has no `--allow-dirty`; build.py has) and (never wrap a verify in `timeout`: the queue wait counts, and verify's own 600 s default expires behind a long holder)
+  `wt.py bring-over` (wt.py's default is 3000; it passes it on to its report.py step), set `ENB_LOCK_WAIT` for the other importer tools, iterate with the lock-free
   `appfile.py match FILE --pool` (about 1 minute or ~20 s a form, against a 30-minute lock wait; `--allow-missing`
   runs a variant of one function in ~15 s; for draft rounds `build.py --pool 1 --allow-dirty` plus `explain.py`
   also take no lock), and run the full verify once per batch of gains. A queued verify compiles the
-  tree as it is when it starts, not when it was launched. Never wrap verify or an `auxpad.py` sweep in a shell
-  `timeout`: it kills the job while it waits, orphans a lease named importer-PID (3.5) and can leave a pad
-  variant in co.cpp. A verify started with `&` inside a foreground call is the same orphan. A `timeout` chained after a trybatch run in one command kills the verify queued behind it the same way. A pad sweep takes
-  the lock once per value unless `--hold` (once for the sweep, released in a finally); `sendpad.py --first-window`
-  tests the current pad first and stops at a run of three full values (it saves no per-value sets).
+  tree as it is when it starts, not when it was launched. Never wrap verify in a shell `timeout`: it kills the job
+  while it waits and orphans a lease named importer-PID (3.5). A verify started with `&` inside a foreground call is
+  the same orphan. A `timeout` chained after a trybatch run in one command kills the verify queued behind it the same way.
 * **Verify's match runs in worker processes (TL3, 2026-11-30):** `--match-jobs N` (default `$ENB_MATCH_JOBS`, else min(8, cores / 2)) for the pattern search, shared by the libraries; the tie rounds stay single-threaded in the verify. The pairs are the same at any N. Measured (TL3, an app verify on the same tree): match 213 s before (one process, ~790 MB) against 113 s at `--match-jobs 1` and 54-62 s at 8 (wall 128 s on 2 VMs, 161 s on 1; peak ~1.0 GB for the ~10 s the 8 workers live, ~115 MB each, then ~525 MB); two app verifies at once on one VM each: 158 / 165 s (TL2's: 366 / 370 s); a full verify on 2 VMs: 152 s (TL2's: 374 s). Several verifies at once each start their own workers: with many verifies running pass `--match-jobs 2..4`. build.py's VM folders are under `vc6.vm_lock` too.
 * **behaudit / relocaudit read `build/<lib>/obj`:** verify leaves its objects under the agent's scratch (below); copy them there before the audit. The ledger fallback of the audits (lit / rel / imm / fpu / tables) places an unnamed exact function only with at least 12 fixed bytes and one hit. `behaudit.py --only ADDR` finds nothing on stale objects: point `--objs` at a fresh directory and add `--no-stale`. (2026-12-04) `verify.py --pool` does not refresh `build/app/obj`: `unwind.py` / `objdiff.py` on it read stale objects; use `trybatch.py base FILE SYMBOL ADDR`.
 * **Verify scratch is private only with an agent:** with `--agent NAME`, `ENB_AGENT`, or inside a wt.py worktree
@@ -2025,10 +2022,9 @@ are in 3.0.
   literals and the globals / vtables it addresses (64 list heads per function, unused ones freed in bucket order, the
   freed candidate numbers reused last-in first-out). So a declaration added or removed anywhere above a function in its
   translation unit shifts its keys and can flip a tie; n and n + 64 extra symbols give identical objects, and nothing
-  crosses translation units (build order, batching, paths: no effect). The pads (co.cpp's `CoSymbolPadType`,
-  aux_roots_send.h's SEND_SYMBOL_PAD) stand for how many declarations (mod 64) our headers still lack before that
+  crosses translation units (build order, batching, paths: no effect). The symbol pads (gone) stood for how many declarations (mod 64) our headers still lack before that
   point; only the missing declarations themselves replace them. Constructors also follow the keys of the vtables
-  declared in earlier headers, so a declaration added between those headers and a pad reshapes the windows: keep the
+  declared in earlier headers, so a declaration added between those headers and a constructor reshapes its window: keep the
   guard macros (`__MONEY_MEMBERS` and the like) until they are removed as an item of their own (dropping one keeps
   every pair only when the header's addition is a multiple of 64 keys; D1's `.work/run-2026-11-29/d1/keycount.py` counts them).
   **pad-held.json is a measurement:** `python tools/vc6/residue.py run --pool 7` compiles the whole app at the 64 key
@@ -2037,61 +2033,33 @@ are in 3.0.
   pair's loss as `pad-held`, never as lost, names the measuring commit and warns when it is stale. Residue losses go to
   pad-held by measurement, not to D240 / D246 / D293 entries: builders and landers do not sweep, do not set a pad and
   do not file them. A pair exact at no shift is a real loss (never listed). The coordinator, once at the handoff with no
-  builder running: `residue.py run --pool 7`, `report` (twin and shift-0 checks), `write`, commit pad-held.json. Both
-  pads are gone (D279, D294): no sweep follows; the two pad bullets below are history.
+  builder running: `residue.py run --pool 7`, `report` (twin and shift-0 checks), `write`, commit pad-held.json.
   residue.py (2026-11-30): a function's fingerprint must strip `$gen$NNN` (else D1's count of 33 changed functions is inflated); a hard-killed parent leaves Popen workers holding claim files. Two residue-shifting changes in one header can cancel (I11: "residue changes cancel").
-* **Key probes and pad edits:** tokens after an `#include` on its own line are ignored (C4067), so a probe or pad token anchored on an include line does nothing: anchor on the next line or force-include; a pad placed after the includes does not move header-symbol ties; an inline accessor adds 3 keys. Removing a line in a pad file (co.cpp, sclient.cpp, a header they include) shifts later `__LINE__` of G_ASSERTs and the keys: turn it into a comment line (deleting co.cpp's dead find lost 11 pairs). `tools/vc6/keyshift.py sweep co|send|both` (lock-free, no tree edit, FAITHFUL MISMATCH check) finds the windows; its shift 0 needs `--keep-pads` and its `obj/` holds the last batch only. One guard alone can differ per file against the whole app.
+* **Key probes:** tokens after an `#include` on its own line are ignored (C4067), so a probe token anchored on an include line does nothing: anchor on the next line or force-include; a probe placed after the includes does not move header-symbol ties; an inline accessor adds 3 keys. Removing a line in co.cpp, sclient.cpp or a header they include shifts later `__LINE__` of G_ASSERTs and the keys: turn it into a comment line (deleting co.cpp's dead find lost 11 pairs). `tools/vc6/keyshift.py sweep FILE` (lock-free, no tree edit, FAITHFUL MISMATCH check) finds the windows of a unit's pad-held pairs; its `obj/` holds the last batch only. One guard alone can differ per file against the whole app.
 * **Which operand of a sum is called first is arithmetic on symbol numbers** (sbv 2027-01-01, read in C2.DLL, 60 of 60 controls; [attempts/0x6A1180/folded_key_order.txt](attempts/0x6A1180/folded_key_order.txt)): for operands of equal complexity C2 calls the one with the larger `(key >> 16) ^ (key & 0xFFFF)` first (the call node adds 0x3F and wraps at 16 bits), whatever the source order. "Key parity" below is this rule for keys of 65,536 to 131,071. So read the client's call order, and place the headers that declare the functions accordingly. Pairs mask relocations: a pair can be exact while its sum calls the wrong functions; compare the calls in the image.
 * **Initialisers and implicit members are written at the next top-level declaration, `$E` before `??_G`** (sbv 2027-01-01, read in C1XX.DLL; [attempts/0x68C160/flush_order.txt](attempts/0x68C160/flush_order.txt)); the flush is skipped while a function is parsed, a template instantiated or tokens replayed.
 * **The length of a path moves the symbol order** (2027-01-01): c1xx orders by more than the source text: the /I list, the source path and %TEMP% count by length. `vc6.tree_named` and the fixed-length %TEMP% keep one commit at one image in every folder; never compile a comparison outside them. Two exact links can only be compared when both used the same stage-1 commit.
+* **The length of a member's or parameter's name moves the symbol order too** (2027-01-01): every `UnknownNN` (13,938 uses) renamed to the same length leaves 769 of 769 app objects identical; six letters longer changes 34 (order of `??_G` / `??_E` / `__purecall` symbols; ui_registration.obj also its adjustor thunks) and the exact image goes 136 -> 2,016 bytes left, 125 functions worse, 0 better. The rule behind it is not known. After a naming landing run the exact link and `imageresidue.py`; a loss is bisected by file, and a synonym of another length may be chosen only if it describes as well (D319).
 * **A class rename moves the `.bss` keys of function statics in its methods** (nam 2027-01-01): their decorated names spell the class. Pairs do not show it; one swapped pair cost 25,000 image bytes. Run `imageresidue.py` after a rename.
 * **Small ones (2027-01-01):** `imagediff.py` exits non-zero when the images differ, so `&&` skips what follows; `emitorder.py client` takes the .cpp's path, and its "0 out" skips renamed symbols; in a new worktree run `budgetdev.py scan`, not `table` (which writes 0 rows), and build all libraries before the exact link; after a change to mkmss32.py run `mkmss32.py lib` in every tree that links; an include's spelled route changes the `__FILE__` of the headers it includes; a device both builds keep exact can still hold unwind data (`unwind.py`).
 * **Include order moves key parity:** including `fastallocator.h` / `wwmemlog.h` before the dx8 headers closed FrameInterfaceClass::Update_Render's key parity; probe a candidate order with `keyshift.py` and `verify.compile_objects` before editing. A key tie is told from a real form difference by an enum shift: add a leading enum of n values, sweep n, and a residue that stays the same at every n is not a key tie (0x84BE60 stayed at 23).
-* **co.cpp's aux pad (`CoSymbolPadType`, `tools/re/auxroots.py`, `tools/vc6/auxpad.py`):** the aux-data constructors are plain source in
-  co.cpp's region after 0x6F5F60, in the client's order (the generator that wrote it is retired; see the aux headers entry in 3.9).
-  aux_roots.cpp is retired: the client compiled them inside co.cpp's object. The padded ones (0x6FB1E0, 0x702240, 0x7045F0,
-  0x7014B0, 0x701D70) are exact only in a window of the 64-step cycle of tie-breaks, and the pad is co.cpp's `CoSymbolPadType`
-  enum (`auxpad.py set` writes its enumerators; never copy its value elsewhere). **What the pad counts** (measured): an enumerator,
-  a typedef, an `extern`, a forward declaration, a local variable: 1 each; a prototype 1 + its parameters; an inline definition
-  2 + its parameters; a class 8 + its members; a `#define` 0. So any header co.cpp includes that gains or loses a declaration,
-  a rename with the same count, or a rebase touching its inputs (even when the generated output is unchanged) can leave the
-  window: re-sweep 0..63 with `python tools/vc6/auxpad.py sweep --lockfree` (own VM in a worktree, no importer lock, same
-  results as the locked sweep; the window can be narrow or split; every value's exact set goes to `.work/log/auxpad-sets.json`)
-  and `auxpad.py set N` at the window's middle. A landing that touches co.cpp's headers moves it: a window found on one base
-  can be lost after a rebase (rebase, then sweep again). Declare locally in the .cpp when that is enough. No window exists when:
-  a separate `operator==` sits among the value types (a single negated `!=` expression keeps one); a template declaration such
-  as DeltaArrayClass's bounds accessor is visible (keep such helpers local); a root's classes built inline in another file go
-  into aux_roots.h instead of aux_roots_send.h (extract them with auxextract's `run(start, this, regs0={'esi': this},
-  stop=addr)`). Explicit `template class` instantiations and padding between definitions move all of them alike. A sweep
-  killed mid-run leaves its VM leased under `importer-PID` and a pad variant in co.cpp (`pool.py release VM --agent
-  importer-PID`, then check out co.cpp); a sweep whose every value fails to compile is a tree problem (`git status`), not a pad
-  one. `appfile.py match` pads through a different window than verify: use it to narrow candidates, decide with the sweep.
-  clienttest compiles co.cpp itself without the factory 0x6F6000 (its `stage_co`): no aux_roots stand-ins.
-* **SEND_SYMBOL_PAD (`tools/vc6/sendpad.py`):** aux_roots_send.h's SEND_SYMBOL_PAD keeps sclient.cpp's padded
-  constructors 0x758210 and 0x702240 exact (different instances, not twins), and 0x74D990, which sclient.cpp
-  defines after `#include "aux_roots.h"`. The window moves with any declaration or definition-order change
-  sclient.cpp sees (an extra header at its top, a class leaving aux_roots.h, FontSys's implicit destructor; the
-  headers: `python tools/vc6/sendpad.py --includes`), cycles mod 64, can split, and is unaffected by .cpp files
-  sclient.cpp does not include. Never store or copy a pad value and never sweep only a neighbourhood: after any
-  landing that touches such a header, rebase, then run `python tools/vc6/sendpad.py --pool 1 --lock-wait 6000`
-  (the 0..63 sweep through verify's path, or `--lockfree` on its own VM without the importer lock; it sets the pad to the window's middle); `wt.py bring-over NAME`
-  runs it (unless `--no-sendpad`) when the verify loses sclient.cpp pairs and the diff touches such a header. One sweep base
-  at a time: a second landing needs a rebase and a new sweep (bring-over refuses a branch losing 0x74D990 or
-  0x758210 outright). The sweep's watch set comes from HEAD's ledger (a verify that
-  already lost 0x758210 no longer drops it from the set; after a rebase with watched addresses lost the sweep's summary window is wrong: read its per-value rows and the sets file for the values where all three are exact): check 0x758210 / 0x702240 in `.work/log/sendpad.log`. `appfile.py match`, its draft compiles and single-file compiles pad and break ties through a
-  different window than verify (a constant set of false losses, tie-break pairs it cannot see): decide with sendpad.py / the full verify only.
-  A member added to a header that sclient.cpp or co.cpp includes flips pad-sensitive pairs beyond the
-  watch list (client_item_property_builder.cpp in §3.9 has the case). The window's middle is not safe either:
-  skill_data.cpp includes aux_roots_send.h, so skill_data 0x4A0880 / 0x6A4F40 follow the send pad but are not
-  watched (a middle value of 50 lost both; 57 kept them): confirm the set value with one full verify.
-* **More pad-sensitive headers:** declarations added to a header reached through sbaseview.h move sclient's send pad 0x758210 (a declaration stays local in the .cpp that needs it); replacing aux_roots.h's views with an include of a new header lost the six padded constructors (0x702240, 0x7045F0): keep co.cpp's declaration count, with money.h's guard pattern. Out-of-class definitions of member templates compile in VC6 (only explicit specialisations hit C1001): a way to add a member without changing a pad-sensitive header (a plain overload in kv_encoder_base.h cost the send pad and 0x597080). Members added to aux_roots_types.h move skill_data 0x6A4F40, client_lego_impl 0x72D5F0 and sbaseview 0x6A1180 like a pad window; `appfile.py` cannot see it, only the full verify does. (2026-11-30) A header gaining declarations moves tie-breaks in files that never include it directly: pairs_cmp the files you did not touch. One unused inline added to client.h changed registers in TUs that only reach it (key % 64): an inline layer one file needs goes in that file. One inline in a wide header undid another TU's include-order fix: re-measure include order after every header change. After an include swap an order-only loss came back by putting the include on an existing include line (no new line).
+* **The key-sensitive aux constructors:** co.cpp's (0x6FB1E0, 0x702240, 0x7045F0, 0x7014B0, 0x701D70; plain source in
+  its region after 0x6F5F60, in the client's order, aux_roots.cpp is retired) and sclient.cpp's (0x758210, 0x702240,
+  0x74D990, the last defined after `#include "aux_roots.h"`) are exact only at some key shifts (pad-held.json). Any
+  declaration or definition-order change their unit sees can move them, a rebase touching its inputs included: declare
+  locally in the .cpp when that is enough. A member added to a header sclient.cpp or co.cpp includes flips pairs beyond
+  these (client_item_property_builder.cpp in §3.9; skill_data 0x4A0880 / 0x6A4F40 follow aux_roots_send.h): pairs_cmp
+  the whole app. `appfile.py match` and single-file compiles break ties through a different window than verify: use them
+  to narrow candidates, decide with the full verify. clienttest compiles co.cpp itself without the factory 0x6F6000 (its
+  `stage_co`): no aux_roots stand-ins.
+* **More key-sensitive headers:** declarations added to a header reached through sbaseview.h move sclient's 0x758210 (a declaration stays local in the .cpp that needs it); replacing aux_roots.h's views with an include of a new header lost the six padded constructors (0x702240, 0x7045F0): keep co.cpp's declaration count, with money.h's guard pattern. Out-of-class definitions of member templates compile in VC6 (only explicit specialisations hit C1001): a way to add a member without changing a key-sensitive header (a plain overload in kv_encoder_base.h cost 0x758210 and 0x597080). Members added to aux_roots_types.h move skill_data 0x6A4F40, client_lego_impl 0x72D5F0 and sbaseview 0x6A1180 like a key shift; `appfile.py` cannot see it, only the full verify does. (2026-11-30) A header gaining declarations moves tie-breaks in files that never include it directly: pairs_cmp the files you did not touch. One unused inline added to client.h changed registers in TUs that only reach it (key % 64): an inline layer one file needs goes in that file. One inline in a wide header undid another TU's include-order fix: re-measure include order after every header change. After an include swap an order-only loss came back by putting the include on an existing include line (no new line).
 * **Names inside a header guard macro** (money.h's `__X_ALL` pattern) cannot be enumerators of a type declared outside the guard: use anonymous enums, with casts where an enum value is returned or passed (C2440 / C2665).
-* **COMDAT emission order is shift-independent evidence of definition order; a pad's missing keys can be one out-of-order function (2026-12-03, PH2-PH6):** the client's COMDAT function and vtable order does not depend on the pad, so `PH2/fnorder.py` / `vtorder.py` read it directly and our unit is placed to match; a function defined at the wrong place adds or drops keys (PH6: sclient's 0x744560 defined between Process_AI and Render, with auxdata.h, aux_ship_player.h and pkuitrigger.h moved up to it, took the pad-less send window from 9..14, 17..18, 34..36 to the whole watch set at shifts 61..14). Moving an out-of-class / in-class definition changes `??_G` emission order and keys (1 + params per prototype). Not a lever: reordering sclient.cpp's 35 definitions alone left the window unchanged (PH5); relative `__FILE__` content (PH). `keyshift.py`'s faithful text has no `#line` (anchor on code lines) and its shift cache keeps variants (`--fresh`). The co unit's pad stood for ~4 missing keys, not 59; 0x758210 follows the unit's total key count, 0x74D990 only the keys above it. A header-versus-.cpp placement of one class does not show in COMDAT order, but a definition placed before or after another header's class does: read it with fnorder on trybatch's per-form objects (2026-12-03, AX6: the policy helper classes, see 3.9 aux headers).
-* **Keeping both pads still:** put members only one file needs behind a guard macro defined only by its users
+* **COMDAT emission order is shift-independent evidence of definition order; a file's missing keys can be one out-of-order function (2026-12-03, PH2-PH6):** the client's COMDAT function and vtable order does not depend on the keys, so `PH2/fnorder.py` / `vtorder.py` read it directly and our unit is placed to match; a function defined at the wrong place adds or drops keys (PH6: sclient's 0x744560 defined between Process_AI and Render, with auxdata.h, aux_ship_player.h and pkuitrigger.h moved up to it, took the pad-less send window from 9..14, 17..18, 34..36 to the whole watch set at shifts 61..14). Moving an out-of-class / in-class definition changes `??_G` emission order and keys (1 + params per prototype). Not a lever: reordering sclient.cpp's 35 definitions alone left the window unchanged (PH5); relative `__FILE__` content (PH). `keyshift.py`'s faithful text has no `#line` (anchor on code lines) and its shift cache keeps variants (`--fresh`). The co unit's pad stood for ~4 missing keys, not 59; 0x758210 follows the unit's total key count, 0x74D990 only the keys above it. A header-versus-.cpp placement of one class does not show in COMDAT order, but a definition placed before or after another header's class does: read it with fnorder on trybatch's per-form objects (2026-12-03, AX6: the policy helper classes, see 3.9 aux headers).
+* **Keeping key-sensitive files still:** put members only one file needs behind a guard macro defined only by its users
   (money.h's pattern; a declaration added to delta_array.h reaches aux_roots and sclient: `#ifdef
-  __DELTA_ARRAY_MEMBERS`), and keep a single caller's accessor file-local. A hash_map / list / vector member in a header sclient.cpp includes can leave no pad window at all (the signal classes' members sit behind `__SIGNAL_MEMBERS` for that). A stopped sendpad.py leaves its pool lease: release it.
+  __DELTA_ARRAY_MEMBERS`), and keep a single caller's accessor file-local. A hash_map / list / vector member in a header sclient.cpp includes can leave no key shift at which all its pairs are exact (the signal classes' members sit behind `__SIGNAL_MEMBERS` for that).
 * **Retypes and guard removals:** a retyped signature drops the short-function credits of its name (`symbols_named.json` replaces the row: re-add it); a guard removed from a header leaves its stand-in index rows in the tests alive (grep for them); verify has no kernel library, so kerneltest / movietest are linked by the handoff checker; compare `pairs_cmp.py` against the branch's own base; the main tree's build/app/obj goes stale between landings.
-* **An explicit cast at an argument changes no byte but moves the unit's key numbering:** a pad-held pair moves when casts are added or drained; never keep or add a cast for its key, and expect pad-held movement from any cast drain (the handoff's pad sweep decides).
+* **An explicit cast at an argument changes no byte but moves the unit's key numbering:** a pad-held pair moves when casts are added or drained; never keep or add a cast for its key, and expect pad-held movement from any cast drain (the handoff's `residue.py` measurement decides).
 * **trybatch is not key-faithful for a pad-held pair:** its verdict on such a pair does not carry the file's key numbering; take that pair's verdict from verify or `keyshift.py` only.
 * **Locating a key-count hang of a pad-held pair:** `keymap.py measure FILE @LINE:N` localises a key deficit (about 40 s a variant on a held VM); a pair can hang on the key parity of one declaration in a library header (a probe typedef per line plus `keyshift 0:0 --fresh` finds it); per-commit keyshift profile totals plus `shift UNIT 0:0 --fresh` find the commit that moved a pair out of its window; keyshift probes need their own worktree (preprocessing starts at the lease). Friend declarations in class templates add keys per instantiation (measure each unit with `keyshift profile`). Before adding an inline member to a key-count header measure the pad-held pairs app-wide, and before acting on a reported app-wide loss for a header edit re-measure in a clean worktree and separate key count from inline budget (`keyshift.py shift FILE 0:N` on the base, about 2 min); trybatch cannot show what a header edit costs other files (base and form both compile with it): verify the whole app before keeping any header change. A total-count insert (`keyshift` `0:N`) hides a split point: sweep a positional insert too (`0:P,IDX:N`); co's four DeltaItemArrayClass constructors want 35..37 extra keys in all, 0x6FB1E0 wants 8..34 of them after aux_manu.h:122 (2026-12-13, FO3). A plain detached git worktree is safe for an old-commit keyshift bisect.
 * **An object's CRT initialisers are include evidence:** one side having `__PermStringInit` or a header static's `_$E` pair settles whether a header is included (`tools/re/initscan.py`; retail's gadget object has no `_PermStringInit`, so gadget.cpp includes a smaller header than auxdata.h; auxdata's own object has only one). CRT table zero slots are not object boundaries. A 6-byte `mov eax,X; ret` pad-held pair can be a crediting dependency that follows the function that resolves its type_info.
@@ -2123,7 +2091,7 @@ are in 3.0.
   build.py `--pool 1` (without it build / link failed with FileNotFoundError on cl.log). A build on a
   just-released lease fails every file and deletes app.lib, and the POC then silently runs the old exe: check the
   build output says 'compiled'. Without `--pool` it also compiles on a VM lacking the worktree's programs/ files (C1083, then LNK2005s; L2, 2026-11-14). An app build on shared leases can die partway with "no object, no error": a private `build.py --pool 1` lease compiles the whole app. A fresh worktree whose app build fails with "no object" is on the shared, stale `.work/vc6_hosts.json`: use `--pool 1`.
-* **A killed or stopped job keeps its pool lease:** a killed verify, auxpad sweep or `appfile.py match` stays
+* **A killed or stopped job keeps its pool lease:** a killed verify, `keyshift.py` run or `appfile.py match` stays
   leased (under its agent, or `importer-PID`): `pool.py release --agent NAME` (releases every lease of that agent); killing verify's bash wrapper leaves verify.py running and holding its lease. Never TaskStop a verify queued for the importer lock: its Windows python keeps its place, later dies on ssh 0xC0000142 and leaves an `importer-PID` lease whose holder pid is claude.exe (it looks alive): kill the python pid. TaskStop on a Git Bash loop of
   `appfile.py --pool` runs leaves the Windows python children re-leasing VMs as the agent: kill them by PID
   (`Get-CimInstance Win32_Process`) and release. A builder stopped mid-verify leaves its VMs leased and
@@ -2166,7 +2134,7 @@ are in 3.0.
 * **An app build that compiles "0/690" after a chained binkmovie build (2026-11-14, O25):** a transient tool failure,
   not your source: rerun the app build alone (the chained command is the trigger).
 * **A pool VM failing with "tar: Can't unlink" during the source sync:** rerun once; it passed the second time.
-* **Never edit or sweep a worktree while another compile syncs it (2026-11-30):** the sync tars the tree as it is, so an edit or a pad write made meanwhile lands in that compile's objects.
+* **Never edit or sweep a worktree while another compile syncs it (2026-11-30):** the sync tars the tree as it is, so an edit made meanwhile lands in that compile's objects.
 * **Background jobs:** a Bash `&` job is killed when the tool call ends (`cmd &` also leaves a verify detached):
   use the tool's run_in_background. Claude
   Code's memory reaper can kill background shells (lease-wait loops); a process started detached (PowerShell
@@ -2176,7 +2144,7 @@ are in 3.0.
 * **The IDE build (`dsp.py` / `msdev.py`, D248, 2026-11-16):** (a) give cl the include directories as build.py does,
   absolute real paths: relative ones (`..\..\wwlib`, reached through the E: alias) changed the code of 10 app
   objects (aux_roots.obj's register choice and frame offsets; its tie-breaks follow cl's internal state, see
-  "co.cpp's aux pad"). (b) `msdev /MAKE` does not build a project whose dependency failed: `main` (the
+  "The key-sensitive aux constructors"). (b) `msdev /MAKE` does not build a project whose dependency failed: `main` (the
   client) depends on every library, so one library's compile error stops the exe. (c) Compare objects with `objcmp.py`, not bytes: the symbol table holds the source path (the
   `.file` record) and compiler label numbers (`$L`, `$T`) that differ between any two builds, and moves every
   relocation's symbol index; COMDAT order can differ with the same code. (d) Over SSH, `cmd /c cd /d X && tool`
@@ -3009,7 +2977,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   inline-budget pairs flip with any change to duration.h / delta_template.h (see there).
 * aux_roots.h's blank lines are `__LINE__` padding: put NAME comments on existing comment lines, never on a new
   line (2026-11-16, SD, the InvSlotStruct rename across 19 `replaces` rows).
-* A new header a unit sees, and every split or move of a class between aux headers, moves the aux pad window: sweep (`auxpad.py sweep`) after each. A file includes its object's family header only when the client's object numbers that family's types.
+* A new header a unit sees, and every split or move of a class between aux headers, moves the key-sensitive aux constructors (3.4): pairs_cmp after each. A file includes its object's family header only when the client's object numbers that family's types.
 * **`auto_inline(off)` left on at a file's end stops VC6 merging numbering initialisers:** close every `auto_inline(off)` with `(on)` on an existing blank line. `crtnum.py`'s attribution of a CRT table entry to a file can be wrong: check an entry's file against its own bytes before placing a function on it.
 
 #### avatar.cpp
@@ -3072,7 +3040,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 #### co.cpp
 
 * 0x6FDBD0 is exact (2026-11-26): the client inlines `Find_Valid<bool>` at 0x6FDBD0, and 0x6FCB70 is the one client caller of the out-of-line copy 0x705450 (D240 entry; 0x705450 exact again by 2026-12-02).
-* **The aux constructors and the CREATE factory (0x6F6000-0x6FBEF0) sit in co.cpp's region near its end** (plain source; the generator that wrote it is retired). The enum `CoSymbolPadType` after it is the aux pad (3.4).
+* **The aux constructors and the CREATE factory (0x6F6000-0x6FBEF0) sit in co.cpp's region near its end** (plain source; the generator that wrote it is retired).
 
 * The inline budget cuts the bigger callee first and same-size callees in source order, so earlier finds go
   out of line first. auxdata.h's find is the client's early-return form (rtti.h's test inverted: `!= global ->
@@ -3089,11 +3057,11 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   one static inline helper around the three finds sends all three Casts out with no dead code; two helpers
   (Spot, Line) with Blotch's find explicit gave the client's calls. A dead find at the top of 0x6F3FA0 sends
   Rotate_X out; as the last statement it gives the client's calls.
-* **Dead code in a callee cuts its inline sites; dead reads in the caller add them (history: since marked devices, never a lever, D302):** a dead `child->DeltaClass::As_Delta()` read in Ship's narrow Add 0x6F8C70 (in aux_roots_ship.h) makes the callee's IL bigger and gives the client's 4 inlined Adds in DeltaShipClass's constructor 0x6F66E0 where we had 5. The change is aux-pad-adjacent: the verify decides.
+* **Dead code in a callee cuts its inline sites; dead reads in the caller add them (history: since marked devices, never a lever, D302):** a dead `child->DeltaClass::As_Delta()` read in Ship's narrow Add 0x6F8C70 (in aux_roots_ship.h) makes the callee's IL bigger and gives the client's 4 inlined Adds in DeltaShipClass's constructor 0x6F66E0 where we had 5. The change is key-sensitive: the verify decides.
 * Its constructor calls the aux-root factory 0x6F6000 (test links: §3.7); its loader reads basset.ini /
   cbasset.ini from the working directory (§3.7 clienttest's data files).
 
-* **co's definition order is the client's COMDAT order (2026-12-03, PH2, PH3, D16):** the aux headers place Starbase / Planet / Hulk dtors in class after Ship's group, Stargate's after Decoration's; Stats / Lego / ShipInv / Shake ctors out of class in the client's order; Ship's Add in its class (its dead read moves with it, marked, holds 0x6F66E0); the lab's PrimaryCategories / KnownFormula ctors before the lab ctor; the unit now lacks 0 keys: without the pad all six watched pairs are exact at shifts 62, 63, 0 (0x6FD310 exact at any pad). Harvestable's `??_G` / `~` order is the one difference left. D16's removed helpers moved the window 55-58 -> 25-28 (pad-held flux: the handoff sweep sets it). 0x6FEF70's dead `size()` -> `Get_Client()`; 0x6FE1E0's 4 dead finds gone; 0x6FDBD0's 3 helpers -> auxdata.h By_Name / Set_Field; 0x6FCB70 9 -> 6 reads (Get_Client, Get_Game_ID; C44).
+* **co's definition order is the client's COMDAT order (2026-12-03, PH2, PH3, D16):** the aux headers place Starbase / Planet / Hulk dtors in class after Ship's group, Stargate's after Decoration's; Stats / Lego / ShipInv / Shake ctors out of class in the client's order; Ship's Add in its class (its dead read moves with it, marked, holds 0x6F66E0); the lab's PrimaryCategories / KnownFormula ctors before the lab ctor; the unit now lacks 0 keys: without the pad all six watched pairs are exact at shifts 62, 63, 0 (0x6FD310 exact at any pad). Harvestable's `??_G` / `~` order is the one difference left. D16's removed helpers moved the window 55-58 -> 25-28 (pad-held flux). 0x6FEF70's dead `size()` -> `Get_Client()`; 0x6FE1E0's 4 dead finds gone; 0x6FDBD0's 3 helpers -> auxdata.h By_Name / Set_Field; 0x6FCB70 9 -> 6 reads (Get_Client, Get_Game_ID; C44).
 
 #### connect (Key_Exchange 0x829180)
 
@@ -3133,7 +3101,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 
 #### duration.h / delta_template.h
 
-* A member added to the DeltaItemArrayClass template cannot be padded (no send pad restores sclient's addresses):
+* A member added to the DeltaItemArrayClass template moves sclient's addresses whatever keys are added:
   put it on the base DeltaCompoundClass (`Get_Size()`, from the client's FAIL_IF texts).
 * Any change, even an unused declaration, flips aux_roots' 8 inline-budget pairs and slot_data_render
   0x6A7C00: draft and full verify first.
@@ -3278,10 +3246,10 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 
 #### sclient.cpp / sclient.h / client.h
 
-* Readers outside sclient.cpp (the group units) take `SpaceClientClass::AuxData` as `(DeltaContainer *)`, cast on the line of their aux include (line counts held); sclient.h's shared pad-sensitive header gains no accessor for it.
+* Readers outside sclient.cpp (the group units) take `SpaceClientClass::AuxData` as `(DeltaContainer *)`, cast on the line of their aux include (line counts held); sclient.h's shared key-sensitive header gains no accessor for it.
 * A class sclient.cpp newly sees whole (six audio classes; BridgeInterface's enums and uncalled members) can leave
-  no pad window: BridgeInterface's first answer was a member guard in the header; the unguarded form worked once
-  its deleted `#define` lines became blank lines (a removed line costs `__LINE__`). sendpad's "no value" line reads as if the pad moved; appfile is no predictor for sclient's pad.
+  no key shift at which all pairs were exact: BridgeInterface's first answer was a member guard in the header; the unguarded form worked once
+  its deleted `#define` lines became blank lines (a removed line costs `__LINE__`). appfile is no predictor for sclient's ties.
 * Any declaration added to charview.h or avatar.h, even an inline accessor, moves the 0x702240 window (tsk_login.h
   includes charview.h): guard a file-specific addition with a macro only that file defines, defined before
   `tasks\tsk_login.h`.
@@ -3296,7 +3264,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   with `// @0xADDR` marker lines (~3 min).
 * A plain member test (sclient 0x744C10's +0x34 flag) in the wrong register: a file-static inline accessor for the member read last gives the client's register; the form is provisional (the bytes are its only evidence).
 
-* **The send pad and the unit's order (2026-12-03, PH4, PH5, PH6, D15):** the aux headers' order (Player's tree children first; Hull / Reputation ctors out of class in aux_player.h's objects) puts all 37 functions of 0x7518A0-0x7551D0 in the client's order; sclient.cpp's 35 definitions are in client order (asserts' lines kept; Unknown_73FEF0 / 0x740050 not static: the client emits them first) and 0x744560 sits between Process_AI and Render (client order 0x744260 / 0x744560 / 0x744670 / 0x744690). The pad-less window then holds sendpad.py's whole watch set around 0 (the send pad looks removable; the handoff sweep decides). Moving auxdata.h earlier in sclient.cpp moves the window; sclient's copies of 0x701D70 / 0x702240 are not pad evidence (co.obj supplies them). D15: Init 0x741180 9 -> 4 reads (`Peek_Environment_Map_Manager`, `Get_Player_Chase_Camera_Module`), 0x744560 12 -> 2 (`Unknown_Find_Set_Field`), 0x74C3B0's dead `size()` -> AvatarClass `Get_Desc()`, 0x74DFF0's layer -> `lines.clear()` + `Is_Active()`. ScriptedMovieCameraStruct::operator= 0x80B100 is client code (called at 0x800C9C).
+* **The send pad and the unit's order (2026-12-03, PH4, PH5, PH6, D15):** the aux headers' order (Player's tree children first; Hull / Reputation ctors out of class in aux_player.h's objects) puts all 37 functions of 0x7518A0-0x7551D0 in the client's order; sclient.cpp's 35 definitions are in client order (asserts' lines kept; Unknown_73FEF0 / 0x740050 not static: the client emits them first) and 0x744560 sits between Process_AI and Render (client order 0x744260 / 0x744560 / 0x744670 / 0x744690). The pad-less window then holds sclient's whole watched set around shift 0. Moving auxdata.h earlier in sclient.cpp moves the window; sclient's copies of 0x701D70 / 0x702240 are not pad evidence (co.obj supplies them). D15: Init 0x741180 9 -> 4 reads (`Peek_Environment_Map_Manager`, `Get_Player_Chase_Camera_Module`), 0x744560 12 -> 2 (`Unknown_Find_Set_Field`), 0x74C3B0's dead `size()` -> AvatarClass `Get_Desc()`, 0x74DFF0's layer -> `lines.clear()` + `Is_Active()`. ScriptedMovieCameraStruct::operator= 0x80B100 is client code (called at 0x800C9C).
 * sclient.h's `Unknown11AC` / `Unknown120C` are `std::deque<unsigned int>[2]` (the thunk order puts all twelve deque slots on `deque<unsigned int>`, `int` / `long` / `unsigned long` miss every one); the id parameters of 0x74E710 / 0x74EB00 are `unsigned`. 0x7436A0 stores through a reference to `Unknown28` (`T &r = M; r = ...;`): the client rereads +0x117C / +0x1178 after the store, which a volatile cast only imitates.
 
 #### settings_store.cpp / unknown_6af220.cpp
@@ -3310,7 +3278,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
 #### sgistl hash_map (attrib_dir.cpp, ini_manager.cpp)
 
 * **The hash containers' source (libs/sgistl/hash_map.h, stl_*.h rebased by `tools/vc6/sgistl_adapt.py` onto `roots.SGI_STL30`):** `_Bucket_allocator` derives from `allocator<_Ty>` and has a static `allocate()` (ordinary source, no D302 device: SGI's allocators have it static); nodes and buckets are built through `std::__construct` (thunk-proven: `std::_Construct` misses the order) and destroyed through `std::__destroy` (SGI's `destroy()`) behind `_M_destroy_val`; `select1st` and `identity` stand in SGI's own stl_function.h, cut to what VC6's `<functional>` lacks (2027-01-01). There is no `simple_alloc` / `node_allocator` typedef: `_M_get_node` and `_M_put_node` are SGI 3.2's member form, calling a node allocator held as a table member (VC6 has no rebind: `_Charalloc(sizeof(node))`; the client's thunk-confirmed hashtable names take `allocator<T>`, SGI's `__STL_USE_STD_ALLOCATORS` form), placed after the three functors (the client addresses them at +0..+2). Only `_M_destroy_val` stays a D302 layer (load-bearing: it keeps `delete_node()` emitted rather than inlined into callers; a member call inside `delete_node` keeps it out of line, call depth does not matter, but only while both of its callees are hashtable member calls: a static `simple_alloc` or a free-function layer lets VC6 inline it into about 70 functions. Retail is SGI 3.0 plus Westwood's own changes: no SGI release (3.0 to 3.3) has `_M_destroy_val` or `__construct`, 3.11 on rename every identifier the thunk order proves, and SGI-text node forms lose about 70 hash-unit functions outright). SGI's five friend `operator==` are restored (`__STL_NULL_TMPL_ARGS` is empty under VC6 in SGI's own stl_config.h). SGI 3.0's own `new_node` / `delete_node` text puts the three hash units in their key windows but inlines `~pair` where the client calls 0x83BEA0 out of line, losing many pairs: refused. The explicit `hash_map` / `insert_unique_noresize` specialization hacks are gone from attrib_dir.cpp, ini_manager.cpp and the hashtable units; 0x677410, 0x71D2F0 and 0x7F1470 are exact. An allocator whose `deallocate` comes from a base made 0x677410 and 0x7F1470 exact but lost 19 pairs elsewhere: not kept. The bucket vector's own allocator name is still unknown (`_Bucket_allocator` is ours).
-* **A declaration added to `hash_map.h` moves pad-sensitive pairs app-wide:** run `tryv2.py` over the 43 hash users (about 35 s a form) before keeping a header edit there; it catches the header's losses (3-4 variants over the 11 hash units take about 2 min).
+* **A declaration added to `hash_map.h` moves key-sensitive pairs app-wide:** run `tryv2.py` over the 43 hash users (about 35 s a form) before keeping a header edit there; it catches the header's losses (3-4 variants over the 11 hash units take about 2 min).
 * **`_M_destroy_val` is the form for the hash_map's pair destruction:** stl_hashtable.h's `_M_destroy_val` fits 110 of the 114 client pair callers; a `push 1; call _Tidy` beside a `??_G(0)` site is an inlined `~pair` (inline budget), not the deletion form (FontDatabaseClass::Remove_String 0x6C3030).
 * ini_manager's `SingletonClass<INIManager>` destructor is the implicit one (the user-declared empty line is commented out, line-neutral): 0x4EAB00 / 0x4EAB30 / 0x4EAB60 stand in the client's order. attrib_dir's `AttribDirCollective::MemberStruct` has the implicit constructor (retail's thunk table has no `??0MemberStruct`; keep the line count with a comment, FAIL_IF's `__LINE__` moved Value_Changed 0x4DCD40 once); the client emits both list destructors before both vector destructors, and an explicit inline `~ActiveIteratorsClass` is refuted.
 

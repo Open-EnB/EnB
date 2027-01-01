@@ -145,7 +145,7 @@ def hold_lock(wait=None, vms=True):
 
 
 def release_lock():
-    """Give the lock back before the process exits (auxpad.py's per-variant lock)."""
+    """Give the lock back before the process exits (a per-variant lock)."""
     global _lock_held
     with _lock_guard:
         _release_lock()

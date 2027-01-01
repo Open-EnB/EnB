@@ -1,4 +1,4 @@
-"""Tests for tools/re/matchaudit.py (D240's match audit) and the sweep sets sendpad.py / auxpad.py save.
+"""Tests for tools/re/matchaudit.py (D240's match audit).
 
     python -m unittest discover -s tools -p "test_*.py"
 
@@ -17,46 +17,19 @@ sys.path.insert(0, os.path.join(HERE, 're'))
 sys.path.insert(0, os.path.join(HERE, 'vc6'))
 
 import matchaudit as ma  # noqa: E402
-import sendpad  # noqa: E402
 
 
 class PadTest(unittest.TestCase):
-    def test_pad_rows_label_pairs_not_exact_at_every_value(self):
-        sets = {'values': {'0': ['0x10', '0x20'], '1': ['0x10'], '2': ['0x10'], '3': ['0x10', '0x20']}}
-        ledger = {('app', 'sclient', '0x10'), ('app', 'sclient', '0x20'), ('app', 'other', '0x30')}
-        rows = ma.pad_rows(sets, 'app', 'sclient', ledger, 'SEND_SYMBOL_PAD')
-        self.assertEqual([r['address'] for r in rows], ['0x20'])
-        self.assertIn('exact at 2/4 values (0..3); not at 1..2', rows[0]['evidence'])
-
-    def test_never_exact_is_no_flip(self):
-        sets = {'values': {'0': ['0x10'], '1': ['0x10']}}
-        rows = ma.pad_rows(sets, 'app', 'sclient', {('app', 'sclient', '0x30')}, 'P')
-        self.assertEqual(rows, [])
-
-    def test_sets_from_log_judge_the_watched_addresses_only(self):
-        log = ("watch set from HEAD's ledger: 0x74D990 0x758210\n"
-               '  0  1/2  0x74D990- 0x758210+  total 462\n'
-               '  1  2/2  0x74D990+ 0x758210+  total 463\n'
-               'sendpad: window 1; was 44; dry run, pad stays 44\n')
-        sets = ma.sets_from_log(log, 'log x')
-        self.assertEqual(sets['values'], {'0': ['0x758210'], '1': ['0x74D990', '0x758210']})
-        ledger = {('app', 'sclient', '0x74D990'), ('app', 'sclient', '0x758210'), ('app', 'sclient', '0x111111')}
-        rows = ma.pad_rows(sets, 'app', 'sclient', ledger, 'SEND_SYMBOL_PAD')
-        self.assertEqual([r['address'] for r in rows], ['0x74D990'])
-        self.assertTrue(rows[0]['evidence'].endswith('[log x]'))
+    def test_pad_rows_come_from_pad_held_json(self):
+        data = {'measured': {'commit': 'abcdef0123', 'date': '2027-01-01', 'shifts': {'app': 64}},
+                'pairs': [{'lib': 'app', 'file': 'sclient', 'address': '0x74d990', 'exact_shifts': [2, 0, 1, 9]}]}
+        rows, source = ma.pad_rows(data)
+        self.assertEqual(rows, [{'lib': 'app', 'file': 'sclient', 'address': '0x74D990', 'class': 'pad-held',
+                                 'evidence': 'exact at 4/64 key shifts (0..2, 9)'}])
+        self.assertEqual(source, 'docs/data/pad-held.json (tools/vc6/residue.py, abcdef01, 2027-01-01)')
 
     def test_compress(self):
         self.assertEqual(ma.compress([0, 1, 2, 5, 7, 8]), '0..2, 5, 7..8')
-
-    def test_save_sets_writes_every_value(self):
-        td = tempfile.mkdtemp(prefix='padsets_')
-        self.addCleanup(shutil.rmtree, td, True)
-        p = os.path.join(td, 'x', 'sets.json')
-        sendpad.save_sets(p, 'app/client/sclient.cpp', {1: {'0xB', '0xA'}, 0: set()}, {0: ['e'], 1: []}, HERE)
-        d = json.load(open(p))
-        self.assertEqual(d['values'], {'0': [], '1': ['0xA', '0xB']})
-        self.assertEqual(d['errors'], {'0': ['e']})
-        self.assertEqual(d['file'], 'app/client/sclient.cpp')
 
 
 class DeviceTest(unittest.TestCase):

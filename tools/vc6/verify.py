@@ -42,7 +42,7 @@ from vc6lock import hold_lock, pool_lease, set_agent  # noqa: E402
 
 _img = None
 # credit's objmatch jobs: main() sets --match-jobs (default objmatch.default_jobs(): $ENB_MATCH_JOBS, else min(8,
-# cores / 2)); other importers of credit (residue.py, sendpad.py, trybatch.py ...) run their own matches at once, so
+# cores / 2)); other importers of credit (residue.py, keyshift.py, trybatch.py ...) run their own matches at once, so
 # for them None means $ENB_MATCH_JOBS, else 1 (in-process)
 MATCH_JOBS = None
 # D246 (CR6): each library's call map (the relocated calls its exact functions make to symbols it does not define),

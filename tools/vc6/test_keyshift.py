@@ -1,4 +1,4 @@
-"""Tests for keyshift.py's text side (no VM): the faithful rewrite, the pad line, variants, windows, the profile.
+"""Tests for keyshift.py's text side (no VM): the faithful rewrite, variants, windows, the profile.
 
     python -m unittest discover -s tools/vc6 -p "test_keyshift.py"
 """
@@ -44,35 +44,6 @@ class FaithfulTests(unittest.TestCase):
         # boundaries only at brace depth 0: x.cpp, a.h, b.h, a.h, x.cpp (inner.h and a.h's return inside B are not)
         self.assertEqual([b[1].split('\\')[-1] for b in bounds], ['x.cpp', 'a.h', 'b.h', 'a.h', 'x.cpp'])
 
-    def test_pads_blanked_or_kept(self):
-        kept, _, _ = keyshift.faithful(UNIT, keep_pads=True)
-        gone, _, _ = keyshift.faithful(UNIT, keep_pads=False)
-        self.assertTrue(any('CO_PAD_00' in l for l in kept))
-        self.assertFalse(any('CO_PAD_' in l or 'AUX_ROOTS_SEND_PAD_' in l for l in gone))
-
-
-class PadTests(unittest.TestCase):
-    def test_pad_value_and_rewrite(self):
-        lines, _, _ = keyshift.faithful(UNIT)
-        at = keyshift.find_pad(lines, 'CoSymbolPadType')
-        self.assertEqual(keyshift.pad_value(lines[at], 'CO_PAD_'), 3)
-        five = keyshift.with_pad_line(lines[at], 'CoSymbolPadType', 'CO_PAD_', 5)
-        self.assertEqual(five, 'enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04 };')
-        self.assertEqual(keyshift.with_pad_line(lines[at], 'CoSymbolPadType', 'CO_PAD_', 0), 'enum CoSymbolPadType { };')
-        at = keyshift.find_pad(lines, 'AuxRootsSendSymbolPadType')
-        self.assertEqual(keyshift.pad_value(lines[at], 'AUX_ROOTS_SEND_PAD_'), 2)
-
-    def test_find_pad_wants_one_line(self):
-        with self.assertRaises(SystemExit):
-            keyshift.find_pad(['int x;'], 'CoSymbolPadType')
-
-    def test_sendpad_and_auxpad_write_the_same_form(self):
-        import sendpad
-        line = 'enum AuxRootsSendSymbolPadType { AUX_ROOTS_SEND_PAD_00 };'
-        for n in (0, 1, 7):
-            self.assertEqual(keyshift.with_pad_line(line, 'AuxRootsSendSymbolPadType', 'AUX_ROOTS_SEND_PAD_', n),
-                             sendpad.with_pad(line, n))
-
 
 class VariantTests(unittest.TestCase):
     def test_render(self):
@@ -90,12 +61,9 @@ class VariantTests(unittest.TestCase):
 
 
 class WindowTests(unittest.TestCase):
-    def test_windows_and_pick(self):
+    def test_windows(self):
         runs = keyshift.windows([30, 31, 32, 33, 34, 5, 6, 40])
         self.assertEqual(runs, [(5, 6), (30, 34), (40, 40)])
-        self.assertEqual(keyshift.pick(runs), 32)
-        self.assertEqual(keyshift.pick([(2, 3), (10, 11)]), 2)       # a tie: the lowest, its lower middle
-        self.assertIsNone(keyshift.pick([]))
         self.assertEqual(keyshift.fmt_runs(runs), '5..6, 30..34, 40')
 
 

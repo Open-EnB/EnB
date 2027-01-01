@@ -20,6 +20,7 @@
 | [milestones.md](milestones.md) | Milestones M1 (capture harness) and M2 (working VIDTEST): spec per work item, link procedure |
 | [vidtest.md](vidtest.md) | VIDTEST.EXE's functional spec: program flow, scenes, tests and results.ini, E&B scene classes, library API, function table (M2.0) |
 | [CSC.md](CSC.md) | The Character and Starship Creator (2002-09-13): what it tells us about the client, its program flow, and whether the tree could rebuild it |
+| [naming-guide.md](naming-guide.md) | Replacing placeholder names, step by step; its board is [data/describe.md](data/describe.md) |
 | [builders.md](builders.md) | Builder subagents: startup set per kind, rules, models (D72), report format |
 | [pipeline-plan.md](pipeline-plan.md) | Plan of 2026-11-07: the integration pipeline's failures and tooling, the EA libraries' freeze as plain source, importer.py's split and the sharded ledger; builder-side integration and the spread rule recorded for later |
 | [archive/progress-log-2026-10-22-to-2026-11-22.md](archive/progress-log-2026-10-22-to-2026-11-22.md) | progress.md's log entries from the first session to run 2026-11-22 (archived 2026-12-02) |

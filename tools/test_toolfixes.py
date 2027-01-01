@@ -6,8 +6,6 @@
   6  appfile.py's markers() skips #pragma lines between a marker and its definition
   7  symbols.py with no arguments refuses
   8  explain.py takes a name that equals before names that contain
-  9  sendpad.py reads its watch set from HEAD's ledger
-  10 auxpad.py sweep accepts --pool
 
     python -m unittest discover -s tools -p "test_*.py"
 
@@ -15,8 +13,6 @@ Standard library only, but explain.py's cases need capstone (requirements.txt) a
 no verify.
 """
 import argparse
-import contextlib
-import io
 import os
 import shutil
 import subprocess
@@ -212,51 +208,8 @@ class ExplainPick(unittest.TestCase):
         self.assertIn('?pump@Other@@QAEXXZ', str(e.exception))
 
 
-class SendpadWatch(unittest.TestCase):
-    """9: after the verify that lost sclient's pairs the working ledger no longer holds them: the sweep then watched
-    only what was left and called any pad a window."""
-
-    def test_reads_head(self):
-        import ledger
-        import sendpad
-        asked = []
-
-        def load(src=None, repo=None):
-            asked.append(src)
-            held = sendpad.WATCH[:3] if src == 'HEAD' else sendpad.WATCH[:1]
-            return {'app': {'files': {'sclient': {'in_tree': held}}}}
-        old = ledger.load
-        ledger.load = load
-        self.addCleanup(setattr, ledger, 'load', old)
-        self.assertEqual(sendpad.watch_list(), sendpad.WATCH[:3])
-        self.assertEqual(asked, ['HEAD'])
-
-    def test_no_entry_watches_all(self):
-        import ledger
-        import sendpad
-        old = ledger.load
-        ledger.load = lambda src=None, repo=None: {'app': {'files': {}}}
-        self.addCleanup(setattr, ledger, 'load', old)
-        self.assertEqual(sendpad.watch_list(), sendpad.WATCH)
-
-
-class AuxpadPool(unittest.TestCase):
-    """10: the docstring listed `--pool`; the parser rejected it."""
-
-    def test_pool_accepted(self):
-        import auxpad
-        p = auxpad.parser()
-        self.assertEqual(p.parse_args(['sweep', '--pool']).pool, 1)
-        self.assertEqual(p.parse_args(['sweep', '--pool', '1', '--from', '3']).lo, 3)
-        self.assertIsNone(p.parse_args(['sweep']).pool)
-        self.assertEqual(p.parse_args(['sweep', '--host', '10.0.0.1']).host, '10.0.0.1')
-        for bad in (['sweep', '--pool', '2'], ['sweep', '--pool', '--host', '10.0.0.1']):
-            with self.subTest(bad=bad), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-                p.parse_args(bad)
-
-
 class BringOverDefaults(unittest.TestCase):
-    """2: no --target is the main tree's run branch, never master; 3: the pad retune is off unless --sendpad (D279)."""
+    """2: no --target is the main tree's run branch, never master."""
 
     def on(self, branch):
         old = wt.current_branch
@@ -283,9 +236,6 @@ class BringOverDefaults(unittest.TestCase):
         p = wt.parser()
         a = p.parse_args(['bring-over', 'A'])
         self.assertIsNone(a.target)
-        self.assertFalse(a.sendpad)
-        self.assertTrue(p.parse_args(['bring-over', 'A', '--sendpad']).sendpad)
-        self.assertFalse(p.parse_args(['bring-over', 'A', '--no-sendpad', '--target', 'run/x']).sendpad)
 
 
 class PacingRates(unittest.TestCase):

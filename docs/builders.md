@@ -19,6 +19,7 @@ everyone); the newest log entry of `docs/progress.md`; your item's own section i
 |---|---|
 | **App code** (`app/`) | workflow.md §3.1.1 (VC6) and §3.3.1 (app code); conventions.md §1 |
 | **`.bss` order** | `docs/data/bss-order.md`'s section for your object; `tools/re/bsskey.py`'s docstring |
+| **Describing placeholders** | `docs/naming-guide.md`; your unit's rows from `describeboard.py show` |
 | **Names** | `docs/data/name-bounties.md`; `tools/re/thunknames/bounty.py`'s docstring; the `naming` skill |
 | **Westwood library** (`ww3d2`, `wwlib`, ...) | workflow.md §3.1.1; `docs/library-matching.md` §3.6.1 (your library's rows) |
 | **Harness, test or program** | workflow.md §3.7; the rows you need in `tools/tests/README.md` or EnB-TestBench's |
