@@ -157,7 +157,8 @@ def link_notes(text):
     m = STALE.search(text)
     odd = []
     if 'installed LINK.EXE' in text:
-        odd.append('linked with the installed LINK.EXE (mkenbcrt.py build is missing on the host)')
+        odd.append('linked with the installed LINK.EXE (its tools predate 39e258e04, or '
+                   'mkenbcrt.py\'s build is missing on the host)')
     if 'a FULL link' in text:
         odd.append('stage 2 was a full link')
     return (m.group(1).split(', ') if m else []), odd
