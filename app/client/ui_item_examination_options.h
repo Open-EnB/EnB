@@ -33,7 +33,7 @@ class ItemOptionObject;  // NAME 5 [ItemOptionObject]: forward decl
 class ItemExaminationInterfaceOptionsWindow : public VerticalDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; class from file (D24), ui_item_examination_options.cpp
 {
 public:
-	ItemExaminationInterfaceOptionsWindow(GadgetCollectionInterface *listener);			// 0x5352D0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
+	ItemExaminationInterfaceOptionsWindow(GadgetCollectionInterface &listener);			// 0x5352D0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
 	virtual ~ItemExaminationInterfaceOptionsWindow();											// +0x04 0x5357E0  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Add_Option(ClientItemOptionProperty *option);								// 0x535970  // NAME 1 [Add_Option, option]: appends to Options
@@ -50,7 +50,7 @@ protected:
 class ItemOptionObject : public HorizontalDynamicWindow  // NAME 5 [ItemOptionObject]: the client's RTTI (the receiver of the callback 0xAEE684: MemberCallback<ToggleButtonDynamicWindow, ItemOptionObject, ...>)
 {
 public:
-	ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &option, GadgetCollectionInterface *listener);	// 0x535CB0  // NAME 1 [ItemOptionObject, option, listener]: client ctor
+	ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &option, GadgetCollectionInterface &listener);	// 0x535CB0  // NAME 1 [ItemOptionObject, option, listener]: client ctor
 	virtual ~ItemOptionObject();												// +0x04 0x5362F0 (deleting 0x5362C0)  // NAME 1 [~ItemOptionObject]: virtual dtor
 
 protected:

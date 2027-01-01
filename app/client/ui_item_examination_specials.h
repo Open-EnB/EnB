@@ -42,7 +42,7 @@ protected:
 class ItemExaminationInterfaceSpecialsWindow : public BackgroundDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; from 'ITEM_EXAMINATION_SPECIALS', as ItemExaminationInterfaceOptionsWindow
 {
 public:
-	ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface *listener);		// 0x537AD0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
+	ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface &listener);		// 0x537AD0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
 	virtual ~ItemExaminationInterfaceSpecialsWindow();											// +0x04 0x537F00 (deleting 0x537ED0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Add_Special(ClientItemSpecialProperty *special);						// 0x5380B0  // NAME 1 [Add_Special, special]: appends to Specials

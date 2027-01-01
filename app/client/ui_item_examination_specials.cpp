@@ -6,9 +6,9 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
+ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface &listener) :  // NAME 2 builder [listener 2]: what they hold
 	BackgroundDynamicWindow("ITEM_EXAMINATION_SPECIALS", 6),
-	Listener(listener)
+	Listener(&listener)
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("SPECIALS_IEI00", "Specials", 0);

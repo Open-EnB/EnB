@@ -27,7 +27,9 @@ class ClientItemEffectProperty : public ClientItemSpecialProperty  // NAME 3 agr
 public:
 	static RefCountPtr<ClientItemEffectProperty> Create(const EffectGeneratorSummary &effect);	// 0x52B840  // NAME 3 agree qwen+sonnet [effect 1 neutral]: as the icon's / what the builder passes
 
-	ClientItemEffectProperty(const std::string &text, const std::string &tooltip);	// 0x52B9C0 (sort order 100)  // NAME 3 agree qwen+sonnet [text 1 neutral, tooltip 1 neutral]: the members they fill
+private:
+	ClientItemEffectProperty(const std::string &text, const std::string &tooltip);	// 0x52B9C0 (sort order 100)  // NAME 3 agree qwen+sonnet [text 1 neutral, tooltip 1 neutral]: the members they fill; NAME 5 thunk probable: private (sigpass.py, 2027-01-01)
+public:
 	virtual ~ClientItemEffectProperty();										// 0x52BBC0 (deleting 0x52BB90)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52BC30 ('Effect: ' in bold, then Text)
 	virtual bool Is_Usable();																// +0x18 0x52BF50 (always)

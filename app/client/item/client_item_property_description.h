@@ -25,7 +25,9 @@ class ClientItemDescriptionProperty : public ClientItemPropertyClass  // NAME 5 
 public:
 	static RefCountPtr<ClientItemDescriptionProperty> Create(const std::string &description);	// 0x529AE0  // NAME 1 [Create, description]: as the icon's
 
-	ClientItemDescriptionProperty(const std::string &description);						// 0x529BB0	// NAME 3 agree qwen+sonnet [description 2]
+private:
+	ClientItemDescriptionProperty(const std::string &description);						// 0x529BB0	// NAME 3 agree qwen+sonnet [description 2]; NAME 5 thunk probable: private (sigpass.py, 2027-01-01)
+public:
 	virtual ~ClientItemDescriptionProperty();											// 0x529DA0 (deleting 0x529D70)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x529E10  // NAME 1: neutral (D10)
 	virtual std::string Get_Tooltip();														// +0x0C 0x529E30 ('description')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
