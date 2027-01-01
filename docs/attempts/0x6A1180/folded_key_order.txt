@@ -1,0 +1,22 @@
+What orders the operands of a sum (sbv, 2027-01-01; C2.DLL 12.00.8804, read, then measured)
+
+C1XX numbers every symbol of a unit (its key). For the operands of a + or - of equal complexity C2 calls the one with the
+larger hash first; the order in the source does not matter. Hash 0x10708766, weights 0x107086A7.
+  directly called function (0x10708835)   h = (key >> 16) ^ (key & 0xFFFF)     other symbol kinds: h rotated left by 5
+  the call node (0x1070889C)              (h + opcode - 0x145) & 0xFFFF        measured: + 0x3F, so h >= 0xFFC1 wraps to small
+So, for two neighbours K and K+1:
+  below 65,536 keys       the later declared one is called first
+  65,536 to 131,071       swapped when K is even (the "key parity" of NX1 and N32)
+  from 131,072            swapped when K % 4 == 1 (derived from the same formula, not measured: C1076 stops the test unit)
+
+Control: units whose two keys were chosen so that a null predicts the other call, keys read back from the symbol file.
+  null "larger plain key first"     30 units: fold right 28, null right 2
+  null "fold, rotated left by 5"    30 units: fold right 30, null right 0
+  The two misses have h = 0xFFDC and 0xFFC8. A search for the boundary gives 0xFFC0 first, 0xFFC1 last: the wrap. With it 60 of 60.
+(An earlier set of 66 random units, fold right 65, separates little: its nulls are right 60 and 62 times.)
+
+In StarbaseViewClass::Unknown_6A1180 the client's order needs the dx8 buffer headers' keys behind the texture functions' and an
+even shift of the font pair. sbaseview.cpp: dx8vertexbuffer.h and dx8indexbuffer.h directly before camera.h; the unused
+Unknown_Model() out. ui_group.h's Get_Group_Info and ui_manu.h's Get_Target_Aux_Data were two pads: out together (even), each
+alone swaps the font pair. soundlib.h's unused Get_Type() is a third one: it can go only with another odd change.
+Pairs mask relocations: a pair can be exact while its sum calls the wrong functions in the image. Compare the calls.

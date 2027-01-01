@@ -110,7 +110,6 @@ public:
 	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'  // NAME 1 neutral
 	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)  // NAME 1 neutral
 	void Set_Selection(int level1, int level2, int level3) { Unknown0B80[0] = level1; Unknown0B80[1] = level2; Unknown0B80[2] = level3; }	// (inline in 0x5B4680) the pick on each of the three levels  // NAME 2 builder [level1 2, level2 2, level3 2]: what it sets
-	AuxDataClass *Get_Target_Aux_Data() { return(TargetAuxData); }	// unused. Removing this declaration changes 0x6A1180 in sbaseview.cpp  // NAME 2 builder
 	void Clear_All_Picks() { for (int i = 0; i < 4; i++) { Unknown0B80[i] = -1; } }	// (inline in 0x5B2820, 0x5B3640) no pick on the three levels nor in the list; in 0x5B3640 it is the one inline call between the two 'PreviousAttempts' finds that the client's code needs (the loop written out there: the first Cast inline)  // NAME 2 builder [i 1]
 
 	void Unknown_5B39B0(int item_id);	// NAME 3 agree qwen+sonnet [item_id]

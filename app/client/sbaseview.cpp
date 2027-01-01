@@ -11,9 +11,11 @@
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwaudio\AudibleSound.h"
 #include "..\audio\soundlib.h"
+#include "dx8vertexbuffer.h"	// the VB totals (0x6A1180; both before fontmanager.h: its dx8wrapper.h would put them 68,000 symbols behind texture.h, see 0x6A1180)
+#include "dx8indexbuffer.h"	// the IB totals (0x6A1180)
 #include "..\..\ww3d2\camera.h"
 #include "fontdatabase.h"
-#include "sbaseview.h"	// after fastallocator.h, before texture.h: in another order 0x6A1180 calls a difference's right operand first (B30)
+#include "sbaseview.h"
 #include "ui_group.h"
 #include "fontmanager.h"	// (after sclient.h: the client emits RefCountPtr<CameraClass>'s release 0x6A2530 before RefCountPtr<FontSys>'s 0x6A2570)
 #include "local_interface_sort.h"
@@ -41,8 +43,6 @@
 #include "ui_avatar_cust.h"	// AvatarUI (+0x19C, 0x69F8F0)
 #include "render2d.h"	// SClient's Text (0x6A1180)
 #include "sclient.h"
-#include "dx8vertexbuffer.h"	// the VB totals (0x6A1180)
-#include "dx8indexbuffer.h"	// the IB totals (0x6A1180)
 #include "wwstring.h"
 #include "wwmemlog.h"	// the categories (0x6A1180)
 #include "texture.h"	// the texture totals (0x6A1180)
@@ -1384,7 +1384,7 @@ void StarbaseViewClass::Unknown_6A1130()
 inline unsigned StarbaseViewClass::Fast_Allocated_Size(FastAllocatorGeneral *allocator) { int size=0; for (int i=0;i<FastAllocatorGeneral::MAX_ALLOC_SIZE/FastAllocatorGeneral::ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(allocator->CriticalSections[i]); size+=allocator->allocators[i].Get_Allocated_Size(); } return size; }
 inline unsigned StarbaseViewClass::Fast_Allocation_Count(FastAllocatorGeneral *allocator) { int count=0; for (int i=0;i<FastAllocatorGeneral::MAX_ALLOC_SIZE/FastAllocatorGeneral::ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(allocator->CriticalSections[i]); count+=allocator->allocators[i].Get_Allocation_Count(); } return count; }
 
-// The include order (fastallocator.h first, sbaseview.h, then texture.h last) sets the call order of 0x6A1180's three differences
+// 0x6A1180's sum and differences: C2.DLL (0x10708835) calls the operand with the larger symbol number n first, n folded to (n >> 16) ^ (n & 0xFFFF), whatever the source order: the client's order gives the headers' places
 // 0x6A1180: the frame rate kept; the client's debug pages (Unknown14EC 4: memory, as frameint.cpp's; 1: the frame
 // rate), its audio page, and its text rendered and reset (0x69C5E0 calls it before End_Render)
 void StarbaseViewClass::Unknown_6A1180()

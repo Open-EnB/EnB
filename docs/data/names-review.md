@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5400 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5841 | 25 |
-| 2 | one namer's description of what it is or does | 16545 | 2878 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15795 | 3994 |
+| 2 | one namer's description of what it is or does | 16543 | 2878 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15794 | 3994 |
 
 ## For review (score 3 and below)
 
@@ -4538,285 +4538,284 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `arg` | `app/client/sbaseview.h:132` | neutral: parameter of Change_View |
 | 1 | `Unknown_88` | `app/client/sbaseview.h:133` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/sbaseview.h:134` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/sbaseview.h:137` | neutral: the interface mesh model (D10) |
-| 1 | `UnknownB0` | `app/client/sbaseview.h:139` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/sbaseview.h:141` | untagged neutral name |
-| 1 | `UnknownC0Struct` | `app/client/sbaseview.h:143` | neutral (D10) |
-| 1 | `UnknownC0` | `app/client/sbaseview.h:143` | untagged neutral name |
-| 1 | `UnknownD4` | `app/client/sbaseview.h:144` | neutral: the avatars by id; offset name kept (shared header) |
-| 1 | `UnknownEC` | `app/client/sbaseview.h:145` | neutral (D10) |
-| 1 | `UnknownF8` | `app/client/sbaseview.h:146` | untagged neutral name |
-| 1 | `Unknown108` | `app/client/sbaseview.h:147` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/sbaseview.h:148` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/sbaseview.h:149` | untagged neutral name |
-| 1 | `Unknown138` | `app/client/sbaseview.h:150` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/sbaseview.h:151` | untagged neutral name |
-| 1 | `Unknown174` | `app/client/sbaseview.h:152` | neutral (D10): element type unknown |
-| 1 | `Unknown180` | `app/client/sbaseview.h:153` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/sbaseview.h:154` | untagged neutral name |
-| 1 | `Unknown188` | `app/client/sbaseview.h:154` | untagged neutral name |
-| 1 | `Unknown18C` | `app/client/sbaseview.h:155` | untagged neutral name |
-| 1 | `Unknown190` | `app/client/sbaseview.h:156` | neutral: the ship model object (neutral, D10) |
-| 1 | `Unknown194` | `app/client/sbaseview.h:157` | untagged neutral name |
-| 1 | `Unknown1A0` | `app/client/sbaseview.h:157` | untagged neutral name |
-| 1 | `Unknown1AC` | `app/client/sbaseview.h:158` | untagged neutral name |
-| 1 | `Unknown1B0` | `app/client/sbaseview.h:159` | untagged neutral name |
-| 1 | `Unknown1B1` | `app/client/sbaseview.h:159` | untagged neutral name |
-| 1 | `Unknown1B2` | `app/client/sbaseview.h:159` | untagged neutral name |
-| 1 | `Unknown1B3` | `app/client/sbaseview.h:159` | untagged neutral name |
-| 1 | `Unknown1B4` | `app/client/sbaseview.h:160` | untagged neutral name |
-| 1 | `Unknown1B8` | `app/client/sbaseview.h:160` | untagged neutral name |
-| 1 | `Unknown1BC` | `app/client/sbaseview.h:161` | untagged neutral name |
-| 1 | `Unknown1EC` | `app/client/sbaseview.h:162` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/client/sbaseview.h:163` | neutral: parameter of Unknown1F8 |
-| 1 | `Unknown1FC` | `app/client/sbaseview.h:164` | untagged neutral name |
-| 1 | `Unknown1FD` | `app/client/sbaseview.h:164` | untagged neutral name |
-| 1 | `Unknown1FE` | `app/client/sbaseview.h:164` | untagged neutral name |
-| 1 | `Unknown1FF` | `app/client/sbaseview.h:164` | untagged neutral name |
-| 1 | `Unknown200` | `app/client/sbaseview.h:164` | untagged neutral name |
-| 1 | `Unknown201` | `app/client/sbaseview.h:164` | untagged neutral name |
-| 1 | `Lights` | `app/client/sbaseview.h:165` | neutral |
-| 1 | `Unknown214` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown215` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown216` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown217` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown218` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown219` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown21A` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown21B` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown21C` | `app/client/sbaseview.h:166` | untagged neutral name |
-| 1 | `Unknown220` | `app/client/sbaseview.h:167` | untagged neutral name |
-| 1 | `name` | `app/client/sbaseview.h:168` | what 0x750F70 passes |
-| 1 | `color` | `app/client/sbaseview.h:168` | what 0x750F70 passes |
-| 1 | `Unknown_640150` | `app/client/sbaseview.h:168` | untagged neutral name |
-| 1 | `Unknown_6425D0` | `app/client/sbaseview.h:168` | untagged neutral name |
-| 1 | `unknown` | `app/client/sbaseview.h:169` | the packet's fields |
-| 1 | `desc` | `app/client/sbaseview.h:169` | the packet's fields |
-| 1 | `Unknown_6437A0` | `app/client/sbaseview.h:169` | untagged neutral name |
-| 1 | `state` | `app/client/sbaseview.h:170` | neutral |
-| 1 | `Unknown_640110` | `app/client/sbaseview.h:170` | untagged neutral name |
-| 1 | `Unknown_640810` | `app/client/sbaseview.h:172` | untagged neutral name |
-| 1 | `Unknown_640CC0` | `app/client/sbaseview.h:173` | untagged neutral name |
-| 1 | `a` | `app/client/sbaseview.h:174` | neutral |
-| 1 | `b` | `app/client/sbaseview.h:174` | neutral |
-| 1 | `c` | `app/client/sbaseview.h:174` | neutral |
-| 1 | `Unknown_640D80` | `app/client/sbaseview.h:174` | untagged neutral name |
-| 1 | `Unknown_640F10` | `app/client/sbaseview.h:174` | untagged neutral name |
-| 1 | `Unknown_640DF0` | `app/client/sbaseview.h:175` | untagged neutral name |
-| 1 | `fill` | `app/client/sbaseview.h:176` | what 0x646F70 passes |
-| 1 | `index` | `app/client/sbaseview.h:176` | what 0x646F70 passes |
-| 1 | `range` | `app/client/sbaseview.h:176` | what 0x646F70 passes |
-| 1 | `Unknown_640E90` | `app/client/sbaseview.h:176` | untagged neutral name |
-| 1 | `Unknown_640EC0` | `app/client/sbaseview.h:176` | untagged neutral name |
-| 1 | `Unknown_640EF0` | `app/client/sbaseview.h:176` | untagged neutral name |
-| 1 | `Unknown_640F30` | `app/client/sbaseview.h:176` | untagged neutral name |
-| 1 | `transform` | `app/client/sbaseview.h:177` | what 0x6435E0 / 0x6390A0 pass |
-| 1 | `Unknown_63BDB0` | `app/client/sbaseview.h:177` | untagged neutral name |
-| 1 | `name` | `app/client/sbaseview.h:178` | what 0x6366A0 / 0x6390A0 pass |
-| 1 | `a` | `app/client/sbaseview.h:178` | what 0x6366A0 / 0x6390A0 pass |
-| 1 | `b` | `app/client/sbaseview.h:178` | what 0x6366A0 / 0x6390A0 pass |
-| 1 | `Unknown_63C080` | `app/client/sbaseview.h:178` | untagged neutral name |
-| 1 | `index` | `app/client/sbaseview.h:179` | neutral |
-| 1 | `Unknown_63D2F0` | `app/client/sbaseview.h:179` | untagged neutral name |
-| 1 | `Unknown_63E2B0` | `app/client/sbaseview.h:180` | untagged neutral name |
-| 1 | `avatar` | `app/client/sbaseview.h:181` | neutral |
-| 1 | `Unknown_640F50` | `app/client/sbaseview.h:181` | untagged neutral name |
-| 1 | `Unknown_63B5A0` | `app/client/sbaseview.h:182` | untagged neutral name |
-| 1 | `id` | `app/client/sbaseview.h:183` | neutral |
-| 1 | `Unknown_63E8F0` | `app/client/sbaseview.h:183` | untagged neutral name |
-| 1 | `Unknown_641AB0` | `app/client/sbaseview.h:184` | untagged neutral name |
+| 1 | `UnknownB0` | `app/client/sbaseview.h:138` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/sbaseview.h:140` | untagged neutral name |
+| 1 | `UnknownC0Struct` | `app/client/sbaseview.h:142` | neutral (D10) |
+| 1 | `UnknownC0` | `app/client/sbaseview.h:142` | untagged neutral name |
+| 1 | `UnknownD4` | `app/client/sbaseview.h:143` | neutral: the avatars by id; offset name kept (shared header) |
+| 1 | `UnknownEC` | `app/client/sbaseview.h:144` | neutral (D10) |
+| 1 | `UnknownF8` | `app/client/sbaseview.h:145` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/sbaseview.h:146` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/sbaseview.h:147` | untagged neutral name |
+| 1 | `Unknown128` | `app/client/sbaseview.h:148` | untagged neutral name |
+| 1 | `Unknown138` | `app/client/sbaseview.h:149` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/sbaseview.h:150` | untagged neutral name |
+| 1 | `Unknown174` | `app/client/sbaseview.h:151` | neutral (D10): element type unknown |
+| 1 | `Unknown180` | `app/client/sbaseview.h:152` | untagged neutral name |
+| 1 | `Unknown184` | `app/client/sbaseview.h:153` | untagged neutral name |
+| 1 | `Unknown188` | `app/client/sbaseview.h:153` | untagged neutral name |
+| 1 | `Unknown18C` | `app/client/sbaseview.h:154` | untagged neutral name |
+| 1 | `Unknown190` | `app/client/sbaseview.h:155` | neutral: the ship model object (neutral, D10) |
+| 1 | `Unknown194` | `app/client/sbaseview.h:156` | untagged neutral name |
+| 1 | `Unknown1A0` | `app/client/sbaseview.h:156` | untagged neutral name |
+| 1 | `Unknown1AC` | `app/client/sbaseview.h:157` | untagged neutral name |
+| 1 | `Unknown1B0` | `app/client/sbaseview.h:158` | untagged neutral name |
+| 1 | `Unknown1B1` | `app/client/sbaseview.h:158` | untagged neutral name |
+| 1 | `Unknown1B2` | `app/client/sbaseview.h:158` | untagged neutral name |
+| 1 | `Unknown1B3` | `app/client/sbaseview.h:158` | untagged neutral name |
+| 1 | `Unknown1B4` | `app/client/sbaseview.h:159` | untagged neutral name |
+| 1 | `Unknown1B8` | `app/client/sbaseview.h:159` | untagged neutral name |
+| 1 | `Unknown1BC` | `app/client/sbaseview.h:160` | untagged neutral name |
+| 1 | `Unknown1EC` | `app/client/sbaseview.h:161` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/client/sbaseview.h:162` | neutral: parameter of Unknown1F8 |
+| 1 | `Unknown1FC` | `app/client/sbaseview.h:163` | untagged neutral name |
+| 1 | `Unknown1FD` | `app/client/sbaseview.h:163` | untagged neutral name |
+| 1 | `Unknown1FE` | `app/client/sbaseview.h:163` | untagged neutral name |
+| 1 | `Unknown1FF` | `app/client/sbaseview.h:163` | untagged neutral name |
+| 1 | `Unknown200` | `app/client/sbaseview.h:163` | untagged neutral name |
+| 1 | `Unknown201` | `app/client/sbaseview.h:163` | untagged neutral name |
+| 1 | `Lights` | `app/client/sbaseview.h:164` | neutral |
+| 1 | `Unknown214` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown215` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown216` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown217` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown218` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown219` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown21A` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown21B` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown21C` | `app/client/sbaseview.h:165` | untagged neutral name |
+| 1 | `Unknown220` | `app/client/sbaseview.h:166` | untagged neutral name |
+| 1 | `name` | `app/client/sbaseview.h:167` | what 0x750F70 passes |
+| 1 | `color` | `app/client/sbaseview.h:167` | what 0x750F70 passes |
+| 1 | `Unknown_640150` | `app/client/sbaseview.h:167` | untagged neutral name |
+| 1 | `Unknown_6425D0` | `app/client/sbaseview.h:167` | untagged neutral name |
+| 1 | `unknown` | `app/client/sbaseview.h:168` | the packet's fields |
+| 1 | `desc` | `app/client/sbaseview.h:168` | the packet's fields |
+| 1 | `Unknown_6437A0` | `app/client/sbaseview.h:168` | untagged neutral name |
+| 1 | `state` | `app/client/sbaseview.h:169` | neutral |
+| 1 | `Unknown_640110` | `app/client/sbaseview.h:169` | untagged neutral name |
+| 1 | `Unknown_640810` | `app/client/sbaseview.h:171` | untagged neutral name |
+| 1 | `Unknown_640CC0` | `app/client/sbaseview.h:172` | untagged neutral name |
+| 1 | `a` | `app/client/sbaseview.h:173` | neutral |
+| 1 | `b` | `app/client/sbaseview.h:173` | neutral |
+| 1 | `c` | `app/client/sbaseview.h:173` | neutral |
+| 1 | `Unknown_640D80` | `app/client/sbaseview.h:173` | untagged neutral name |
+| 1 | `Unknown_640F10` | `app/client/sbaseview.h:173` | untagged neutral name |
+| 1 | `Unknown_640DF0` | `app/client/sbaseview.h:174` | untagged neutral name |
+| 1 | `fill` | `app/client/sbaseview.h:175` | what 0x646F70 passes |
+| 1 | `index` | `app/client/sbaseview.h:175` | what 0x646F70 passes |
+| 1 | `range` | `app/client/sbaseview.h:175` | what 0x646F70 passes |
+| 1 | `Unknown_640E90` | `app/client/sbaseview.h:175` | untagged neutral name |
+| 1 | `Unknown_640EC0` | `app/client/sbaseview.h:175` | untagged neutral name |
+| 1 | `Unknown_640EF0` | `app/client/sbaseview.h:175` | untagged neutral name |
+| 1 | `Unknown_640F30` | `app/client/sbaseview.h:175` | untagged neutral name |
+| 1 | `transform` | `app/client/sbaseview.h:176` | what 0x6435E0 / 0x6390A0 pass |
+| 1 | `Unknown_63BDB0` | `app/client/sbaseview.h:176` | untagged neutral name |
+| 1 | `name` | `app/client/sbaseview.h:177` | what 0x6366A0 / 0x6390A0 pass |
+| 1 | `a` | `app/client/sbaseview.h:177` | what 0x6366A0 / 0x6390A0 pass |
+| 1 | `b` | `app/client/sbaseview.h:177` | what 0x6366A0 / 0x6390A0 pass |
+| 1 | `Unknown_63C080` | `app/client/sbaseview.h:177` | untagged neutral name |
+| 1 | `index` | `app/client/sbaseview.h:178` | neutral |
+| 1 | `Unknown_63D2F0` | `app/client/sbaseview.h:178` | untagged neutral name |
+| 1 | `Unknown_63E2B0` | `app/client/sbaseview.h:179` | untagged neutral name |
+| 1 | `avatar` | `app/client/sbaseview.h:180` | neutral |
+| 1 | `Unknown_640F50` | `app/client/sbaseview.h:180` | untagged neutral name |
+| 1 | `Unknown_63B5A0` | `app/client/sbaseview.h:181` | untagged neutral name |
+| 1 | `id` | `app/client/sbaseview.h:182` | neutral |
+| 1 | `Unknown_63E8F0` | `app/client/sbaseview.h:182` | untagged neutral name |
+| 1 | `Unknown_641AB0` | `app/client/sbaseview.h:183` | untagged neutral name |
+| 1 | `id` | `app/client/sbaseview.h:184` | neutral |
+| 1 | `Unknown_63D060` | `app/client/sbaseview.h:184` | untagged neutral name |
 | 1 | `id` | `app/client/sbaseview.h:185` | neutral |
-| 1 | `Unknown_63D060` | `app/client/sbaseview.h:185` | untagged neutral name |
-| 1 | `id` | `app/client/sbaseview.h:186` | neutral |
-| 1 | `transform` | `app/client/sbaseview.h:186` | neutral |
-| 1 | `flags` | `app/client/sbaseview.h:186` | neutral |
-| 1 | `Unknown_63D1F0` | `app/client/sbaseview.h:186` | untagged neutral name |
-| 1 | `new_room` | `app/client/sbaseview.h:187` | the packet's |
-| 1 | `old_room` | `app/client/sbaseview.h:187` | the packet's |
-| 1 | `Unknown_63E4B0` | `app/client/sbaseview.h:187` | untagged neutral name |
-| 1 | `id` | `app/client/sbaseview.h:188` | neutral |
-| 1 | `transform` | `app/client/sbaseview.h:188` | neutral |
-| 1 | `flags` | `app/client/sbaseview.h:188` | neutral |
-| 1 | `Unknown_63CA50` | `app/client/sbaseview.h:188` | untagged neutral name |
-| 1 | `Unknown_63A100` | `app/client/sbaseview.h:189` | untagged neutral name |
-| 1 | `Unknown_63E770` | `app/client/sbaseview.h:190` | untagged neutral name |
-| 1 | `Unknown_63FF80` | `app/client/sbaseview.h:191` | untagged neutral name |
-| 1 | `Unknown_63BB10` | `app/client/sbaseview.h:192` | untagged neutral name |
-| 1 | `Unknown_641FA0` | `app/client/sbaseview.h:193` | untagged neutral name |
-| 1 | `npc` | `app/client/sbaseview.h:194` | neutral |
-| 1 | `Unknown_642740` | `app/client/sbaseview.h:194` | neutral: parameter of npc |
-| 1 | `Unknown_640360` | `app/client/sbaseview.h:195` | untagged neutral name |
-| 1 | `Unknown_6415B0` | `app/client/sbaseview.h:195` | untagged neutral name |
-| 1 | `Unknown_6417D0` | `app/client/sbaseview.h:195` | untagged neutral name |
-| 1 | `Unknown_6418F0` | `app/client/sbaseview.h:195` | untagged neutral name |
-| 1 | `Unknown_641C00` | `app/client/sbaseview.h:195` | untagged neutral name |
-| 1 | `type` | `app/client/sbaseview.h:196` | neutral |
-| 1 | `index` | `app/client/sbaseview.h:196` | neutral |
-| 1 | `Unknown_6390A0` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_639630` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_63AC60` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_63DFE0` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_63FCB0` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_63B630` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_63F490` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `Unknown_63F0D0` | `app/client/sbaseview.h:196` | untagged neutral name |
-| 1 | `savatar` | `app/client/sbaseview.h:197` | as the FAIL_IFs' |
-| 1 | `Unknown_641EB0` | `app/client/sbaseview.h:197` | untagged neutral name |
-| 1 | `Unknown_63AAF0` | `app/client/sbaseview.h:198` | untagged neutral name |
-| 1 | `Unknown_63B310` | `app/client/sbaseview.h:199` | untagged neutral name |
-| 1 | `a` | `app/client/sbaseview.h:200` | neutral |
-| 1 | `b` | `app/client/sbaseview.h:200` | neutral |
-| 1 | `radius` | `app/client/sbaseview.h:200` | neutral |
-| 1 | `Unknown_63BA70` | `app/client/sbaseview.h:200` | untagged neutral name |
-| 1 | `avatar` | `app/client/sbaseview.h:201` | neutral |
-| 1 | `Unknown_63BC30` | `app/client/sbaseview.h:201` | untagged neutral name |
-| 1 | `obj` | `app/client/sbaseview.h:202` | neutral |
-| 1 | `bone` | `app/client/sbaseview.h:202` | neutral |
-| 1 | `Unknown_63C4B0` | `app/client/sbaseview.h:202` | untagged neutral name |
-| 1 | `Unknown_63C590` | `app/client/sbaseview.h:203` | untagged neutral name |
-| 1 | `Unknown_63C890` | `app/client/sbaseview.h:204` | untagged neutral name |
-| 1 | `Unknown_63DCD0` | `app/client/sbaseview.h:205` | untagged neutral name |
-| 1 | `id` | `app/client/sbaseview.h:206` | neutral |
-| 1 | `Unknown_63D280` | `app/client/sbaseview.h:206` | untagged neutral name |
-| 1 | `tm` | `app/client/sbaseview.h:207` | neutral |
-| 1 | `Unknown_63E930` | `app/client/sbaseview.h:207` | untagged neutral name |
-| 1 | `Unknown_641B00` | `app/client/sbaseview.h:208` | untagged neutral name |
-| 1 | `Unknown_641B70` | `app/client/sbaseview.h:208` | untagged neutral name |
-| 1 | `SBaseViewChannelStruct` | `app/client/sbaseview.h:244` | neutral (D10) |
-| 1 | `task` | `app/client/sbaseview.h:269` | what the base / +0x1F4 get |
-| 1 | `arg` | `app/client/sbaseview.h:269` | what the base / +0x1F4 get |
-| 1 | `on` | `app/client/sbaseview.h:272` | neutral: parameter of Render |
-| 1 | `Unknown_30` | `app/client/sbaseview.h:275` | neutral: returns this (what the slot is for is not shown) |
-| 1 | `Unknown_5C` | `app/client/sbaseview.h:276` | neutral: the views' +0x5C slot (the scene they render), placeholder shared by the hierarchy (charview, mv3dview, sclient, scriptedmovie); Get_Scene / Peek_Scene miss the thunk order |
-| 1 | `arg` | `app/client/sbaseview.h:277` | neutral: parameter of On_Focus |
+| 1 | `transform` | `app/client/sbaseview.h:185` | neutral |
+| 1 | `flags` | `app/client/sbaseview.h:185` | neutral |
+| 1 | `Unknown_63D1F0` | `app/client/sbaseview.h:185` | untagged neutral name |
+| 1 | `new_room` | `app/client/sbaseview.h:186` | the packet's |
+| 1 | `old_room` | `app/client/sbaseview.h:186` | the packet's |
+| 1 | `Unknown_63E4B0` | `app/client/sbaseview.h:186` | untagged neutral name |
+| 1 | `id` | `app/client/sbaseview.h:187` | neutral |
+| 1 | `transform` | `app/client/sbaseview.h:187` | neutral |
+| 1 | `flags` | `app/client/sbaseview.h:187` | neutral |
+| 1 | `Unknown_63CA50` | `app/client/sbaseview.h:187` | untagged neutral name |
+| 1 | `Unknown_63A100` | `app/client/sbaseview.h:188` | untagged neutral name |
+| 1 | `Unknown_63E770` | `app/client/sbaseview.h:189` | untagged neutral name |
+| 1 | `Unknown_63FF80` | `app/client/sbaseview.h:190` | untagged neutral name |
+| 1 | `Unknown_63BB10` | `app/client/sbaseview.h:191` | untagged neutral name |
+| 1 | `Unknown_641FA0` | `app/client/sbaseview.h:192` | untagged neutral name |
+| 1 | `npc` | `app/client/sbaseview.h:193` | neutral |
+| 1 | `Unknown_642740` | `app/client/sbaseview.h:193` | neutral: parameter of npc |
+| 1 | `Unknown_640360` | `app/client/sbaseview.h:194` | untagged neutral name |
+| 1 | `Unknown_6415B0` | `app/client/sbaseview.h:194` | untagged neutral name |
+| 1 | `Unknown_6417D0` | `app/client/sbaseview.h:194` | untagged neutral name |
+| 1 | `Unknown_6418F0` | `app/client/sbaseview.h:194` | untagged neutral name |
+| 1 | `Unknown_641C00` | `app/client/sbaseview.h:194` | untagged neutral name |
+| 1 | `type` | `app/client/sbaseview.h:195` | neutral |
+| 1 | `index` | `app/client/sbaseview.h:195` | neutral |
+| 1 | `Unknown_6390A0` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_639630` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_63AC60` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_63DFE0` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_63FCB0` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_63B630` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_63F490` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `Unknown_63F0D0` | `app/client/sbaseview.h:195` | untagged neutral name |
+| 1 | `savatar` | `app/client/sbaseview.h:196` | as the FAIL_IFs' |
+| 1 | `Unknown_641EB0` | `app/client/sbaseview.h:196` | untagged neutral name |
+| 1 | `Unknown_63AAF0` | `app/client/sbaseview.h:197` | untagged neutral name |
+| 1 | `Unknown_63B310` | `app/client/sbaseview.h:198` | untagged neutral name |
+| 1 | `a` | `app/client/sbaseview.h:199` | neutral |
+| 1 | `b` | `app/client/sbaseview.h:199` | neutral |
+| 1 | `radius` | `app/client/sbaseview.h:199` | neutral |
+| 1 | `Unknown_63BA70` | `app/client/sbaseview.h:199` | untagged neutral name |
+| 1 | `avatar` | `app/client/sbaseview.h:200` | neutral |
+| 1 | `Unknown_63BC30` | `app/client/sbaseview.h:200` | untagged neutral name |
+| 1 | `obj` | `app/client/sbaseview.h:201` | neutral |
+| 1 | `bone` | `app/client/sbaseview.h:201` | neutral |
+| 1 | `Unknown_63C4B0` | `app/client/sbaseview.h:201` | untagged neutral name |
+| 1 | `Unknown_63C590` | `app/client/sbaseview.h:202` | untagged neutral name |
+| 1 | `Unknown_63C890` | `app/client/sbaseview.h:203` | untagged neutral name |
+| 1 | `Unknown_63DCD0` | `app/client/sbaseview.h:204` | untagged neutral name |
+| 1 | `id` | `app/client/sbaseview.h:205` | neutral |
+| 1 | `Unknown_63D280` | `app/client/sbaseview.h:205` | untagged neutral name |
+| 1 | `tm` | `app/client/sbaseview.h:206` | neutral |
+| 1 | `Unknown_63E930` | `app/client/sbaseview.h:206` | untagged neutral name |
+| 1 | `Unknown_641B00` | `app/client/sbaseview.h:207` | untagged neutral name |
+| 1 | `Unknown_641B70` | `app/client/sbaseview.h:207` | untagged neutral name |
+| 1 | `SBaseViewChannelStruct` | `app/client/sbaseview.h:243` | neutral (D10) |
+| 1 | `task` | `app/client/sbaseview.h:268` | what the base / +0x1F4 get |
+| 1 | `arg` | `app/client/sbaseview.h:268` | what the base / +0x1F4 get |
+| 1 | `on` | `app/client/sbaseview.h:271` | neutral: parameter of Render |
+| 1 | `Unknown_30` | `app/client/sbaseview.h:274` | neutral: returns this (what the slot is for is not shown) |
+| 1 | `Unknown_5C` | `app/client/sbaseview.h:275` | neutral: the views' +0x5C slot (the scene they render), placeholder shared by the hierarchy (charview, mv3dview, sclient, scriptedmovie); Get_Scene / Peek_Scene miss the thunk order |
+| 1 | `arg` | `app/client/sbaseview.h:276` | neutral: parameter of On_Focus |
+| 1 | `index` | `app/client/sbaseview.h:277` | neutral |
+| 1 | `Unknown_69D030` | `app/client/sbaseview.h:277` | untagged neutral name |
 | 1 | `index` | `app/client/sbaseview.h:278` | neutral |
-| 1 | `Unknown_69D030` | `app/client/sbaseview.h:278` | untagged neutral name |
-| 1 | `index` | `app/client/sbaseview.h:279` | neutral |
-| 1 | `Unknown_6A2120` | `app/client/sbaseview.h:279` | untagged neutral name |
-| 1 | `Unknown_69ED80` | `app/client/sbaseview.h:280` | untagged neutral name |
-| 1 | `Unknown_6A1180` | `app/client/sbaseview.h:283` | untagged neutral name |
-| 1 | `Unknown_6A1B80` | `app/client/sbaseview.h:284` | untagged neutral name |
-| 1 | `name` | `app/client/sbaseview.h:285` | what SoundLibrary::Play_2D_Sound gets |
-| 1 | `Unknown_6A1000` | `app/client/sbaseview.h:285` | untagged neutral name |
-| 1 | `Unknown_6A1130` | `app/client/sbaseview.h:286` | untagged neutral name |
-| 1 | `Unknown_6A2480` | `app/client/sbaseview.h:287` | untagged neutral name |
-| 1 | `packet` | `app/client/sbaseview.h:288` | the handler's packet |
-| 1 | `Unknown_6A0FD0` | `app/client/sbaseview.h:288` | untagged neutral name |
-| 1 | `Unknown_69CBE0` | `app/client/sbaseview.h:291` | untagged neutral name |
-| 1 | `Unknown_69CC10` | `app/client/sbaseview.h:292` | untagged neutral name |
-| 1 | `Unknown_69CCD0` | `app/client/sbaseview.h:293` | untagged neutral name |
-| 1 | `Unknown_69CDE0` | `app/client/sbaseview.h:294` | untagged neutral name |
-| 1 | `type` | `app/client/sbaseview.h:295` | the assert's index |
-| 1 | `Unknown_69D930` | `app/client/sbaseview.h:295` | untagged neutral name |
-| 1 | `name` | `app/client/sbaseview.h:296` | what 0x69DC40 passes |
-| 1 | `Unknown_69D9D0` | `app/client/sbaseview.h:296` | untagged neutral name |
-| 1 | `Unknown_69DB50` | `app/client/sbaseview.h:297` | untagged neutral name |
-| 1 | `obj` | `app/client/sbaseview.h:298` | neutral |
-| 1 | `Unknown_69DBA0` | `app/client/sbaseview.h:298` | untagged neutral name |
-| 1 | `Unknown_69DC40` | `app/client/sbaseview.h:299` | untagged neutral name |
-| 1 | `Unknown_69DC60` | `app/client/sbaseview.h:300` | untagged neutral name |
+| 1 | `Unknown_6A2120` | `app/client/sbaseview.h:278` | untagged neutral name |
+| 1 | `Unknown_69ED80` | `app/client/sbaseview.h:279` | untagged neutral name |
+| 1 | `Unknown_6A1180` | `app/client/sbaseview.h:282` | untagged neutral name |
+| 1 | `Unknown_6A1B80` | `app/client/sbaseview.h:283` | untagged neutral name |
+| 1 | `name` | `app/client/sbaseview.h:284` | what SoundLibrary::Play_2D_Sound gets |
+| 1 | `Unknown_6A1000` | `app/client/sbaseview.h:284` | untagged neutral name |
+| 1 | `Unknown_6A1130` | `app/client/sbaseview.h:285` | untagged neutral name |
+| 1 | `Unknown_6A2480` | `app/client/sbaseview.h:286` | untagged neutral name |
+| 1 | `packet` | `app/client/sbaseview.h:287` | the handler's packet |
+| 1 | `Unknown_6A0FD0` | `app/client/sbaseview.h:287` | untagged neutral name |
+| 1 | `Unknown_69CBE0` | `app/client/sbaseview.h:290` | untagged neutral name |
+| 1 | `Unknown_69CC10` | `app/client/sbaseview.h:291` | untagged neutral name |
+| 1 | `Unknown_69CCD0` | `app/client/sbaseview.h:292` | untagged neutral name |
+| 1 | `Unknown_69CDE0` | `app/client/sbaseview.h:293` | untagged neutral name |
+| 1 | `type` | `app/client/sbaseview.h:294` | the assert's index |
+| 1 | `Unknown_69D930` | `app/client/sbaseview.h:294` | untagged neutral name |
+| 1 | `name` | `app/client/sbaseview.h:295` | what 0x69DC40 passes |
+| 1 | `Unknown_69D9D0` | `app/client/sbaseview.h:295` | untagged neutral name |
+| 1 | `Unknown_69DB50` | `app/client/sbaseview.h:296` | untagged neutral name |
+| 1 | `obj` | `app/client/sbaseview.h:297` | neutral |
+| 1 | `Unknown_69DBA0` | `app/client/sbaseview.h:297` | untagged neutral name |
+| 1 | `Unknown_69DC40` | `app/client/sbaseview.h:298` | untagged neutral name |
+| 1 | `Unknown_69DC60` | `app/client/sbaseview.h:299` | untagged neutral name |
+| 1 | `avatar` | `app/client/sbaseview.h:300` | neutral |
+| 1 | `bone` | `app/client/sbaseview.h:300` | neutral |
+| 1 | `offset` | `app/client/sbaseview.h:300` | neutral |
+| 1 | `Unknown_69DC80` | `app/client/sbaseview.h:300` | untagged neutral name |
 | 1 | `avatar` | `app/client/sbaseview.h:301` | neutral |
-| 1 | `bone` | `app/client/sbaseview.h:301` | neutral |
+| 1 | `tm` | `app/client/sbaseview.h:301` | neutral |
 | 1 | `offset` | `app/client/sbaseview.h:301` | neutral |
-| 1 | `Unknown_69DC80` | `app/client/sbaseview.h:301` | untagged neutral name |
-| 1 | `avatar` | `app/client/sbaseview.h:302` | neutral |
-| 1 | `tm` | `app/client/sbaseview.h:302` | neutral |
-| 1 | `offset` | `app/client/sbaseview.h:302` | neutral |
-| 1 | `Unknown_69DFC0` | `app/client/sbaseview.h:302` | untagged neutral name |
-| 1 | `Unknown_69F440` | `app/client/sbaseview.h:303` | untagged neutral name |
-| 1 | `arg` | `app/client/sbaseview.h:304` | neutral |
-| 1 | `Unknown_69F460` | `app/client/sbaseview.h:304` | untagged neutral name |
+| 1 | `Unknown_69DFC0` | `app/client/sbaseview.h:301` | untagged neutral name |
+| 1 | `Unknown_69F440` | `app/client/sbaseview.h:302` | untagged neutral name |
+| 1 | `arg` | `app/client/sbaseview.h:303` | neutral |
+| 1 | `Unknown_69F460` | `app/client/sbaseview.h:303` | untagged neutral name |
+| 1 | `index` | `app/client/sbaseview.h:304` | neutral |
+| 1 | `Unknown_69F480` | `app/client/sbaseview.h:304` | untagged neutral name |
+| 1 | `model` | `app/client/sbaseview.h:305` | neutral |
+| 1 | `name` | `app/client/sbaseview.h:305` | neutral |
 | 1 | `index` | `app/client/sbaseview.h:305` | neutral |
-| 1 | `Unknown_69F480` | `app/client/sbaseview.h:305` | untagged neutral name |
-| 1 | `model` | `app/client/sbaseview.h:306` | neutral |
-| 1 | `name` | `app/client/sbaseview.h:306` | neutral |
-| 1 | `index` | `app/client/sbaseview.h:306` | neutral |
-| 1 | `once` | `app/client/sbaseview.h:306` | neutral |
-| 1 | `backward` | `app/client/sbaseview.h:306` | neutral |
-| 1 | `Unknown_69F540` | `app/client/sbaseview.h:306` | untagged neutral name |
-| 1 | `Unknown_6A0EC0` | `app/client/sbaseview.h:307` | untagged neutral name |
-| 1 | `bone` | `app/client/sbaseview.h:308` | neutral |
-| 1 | `Unknown_69E260` | `app/client/sbaseview.h:308` | untagged neutral name |
-| 1 | `tm` | `app/client/sbaseview.h:309` | neutral |
-| 1 | `Unknown_69E510` | `app/client/sbaseview.h:309` | untagged neutral name |
+| 1 | `once` | `app/client/sbaseview.h:305` | neutral |
+| 1 | `backward` | `app/client/sbaseview.h:305` | neutral |
+| 1 | `Unknown_69F540` | `app/client/sbaseview.h:305` | untagged neutral name |
+| 1 | `Unknown_6A0EC0` | `app/client/sbaseview.h:306` | untagged neutral name |
+| 1 | `bone` | `app/client/sbaseview.h:307` | neutral |
+| 1 | `Unknown_69E260` | `app/client/sbaseview.h:307` | untagged neutral name |
+| 1 | `tm` | `app/client/sbaseview.h:308` | neutral |
+| 1 | `Unknown_69E510` | `app/client/sbaseview.h:308` | untagged neutral name |
+| 1 | `room` | `app/client/sbaseview.h:309` | what 0x634140 passes |
+| 1 | `model` | `app/client/sbaseview.h:309` | what 0x634140 passes |
+| 1 | `name` | `app/client/sbaseview.h:309` | what 0x634140 passes |
+| 1 | `Unknown_6A24C0` | `app/client/sbaseview.h:309` | untagged neutral name |
 | 1 | `room` | `app/client/sbaseview.h:310` | what 0x634140 passes |
-| 1 | `model` | `app/client/sbaseview.h:310` | what 0x634140 passes |
+| 1 | `robj` | `app/client/sbaseview.h:310` | what 0x634140 passes |
 | 1 | `name` | `app/client/sbaseview.h:310` | what 0x634140 passes |
-| 1 | `Unknown_6A24C0` | `app/client/sbaseview.h:310` | untagged neutral name |
-| 1 | `room` | `app/client/sbaseview.h:311` | what 0x634140 passes |
-| 1 | `robj` | `app/client/sbaseview.h:311` | what 0x634140 passes |
-| 1 | `name` | `app/client/sbaseview.h:311` | what 0x634140 passes |
-| 1 | `Unknown_6A2500` | `app/client/sbaseview.h:311` | untagged neutral name |
-| 1 | `text` | `app/client/sbaseview.h:312` | neutral |
-| 1 | `kind` | `app/client/sbaseview.h:312` | neutral |
-| 1 | `Unknown_6A1880` | `app/client/sbaseview.h:312` | untagged neutral name |
-| 1 | `bone` | `app/client/sbaseview.h:313` | neutral |
-| 1 | `seconds` | `app/client/sbaseview.h:313` | neutral |
-| 1 | `keep` | `app/client/sbaseview.h:313` | neutral |
-| 1 | `lift` | `app/client/sbaseview.h:313` | neutral |
-| 1 | `Unknown_69E6E0` | `app/client/sbaseview.h:313` | untagged neutral name |
-| 1 | `mode` | `app/client/sbaseview.h:314` | neutral |
-| 1 | `speed` | `app/client/sbaseview.h:314` | neutral |
-| 1 | `Unknown_69EF00` | `app/client/sbaseview.h:314` | untagged neutral name |
-| 1 | `tm` | `app/client/sbaseview.h:315` | neutral |
-| 1 | `seconds` | `app/client/sbaseview.h:315` | neutral |
-| 1 | `restart` | `app/client/sbaseview.h:315` | neutral |
-| 1 | `Unknown_69EB20` | `app/client/sbaseview.h:315` | untagged neutral name |
-| 1 | `Unknown_69F710` | `app/client/sbaseview.h:316` | untagged neutral name |
-| 1 | `index` | `app/client/sbaseview.h:317` | neutral |
-| 1 | `Unknown_69F850` | `app/client/sbaseview.h:317` | untagged neutral name |
-| 1 | `type` | `app/client/sbaseview.h:318` | neutral |
-| 1 | `arg` | `app/client/sbaseview.h:318` | neutral |
-| 1 | `Unknown_69F8F0` | `app/client/sbaseview.h:318` | untagged neutral name |
-| 1 | `Unknown_6A0540` | `app/client/sbaseview.h:319` | untagged neutral name |
-| 1 | `name` | `app/client/sbaseview.h:320` | what INIClass::Load gets |
-| 1 | `Unknown_6A0590` | `app/client/sbaseview.h:320` | untagged neutral name |
-| 1 | `Unknown_6A1C90` | `app/client/sbaseview.h:321` | untagged neutral name |
-| 1 | `Unknown_6A0E00` | `app/client/sbaseview.h:322` | untagged neutral name |
-| 1 | `Unknown_6A0E50` | `app/client/sbaseview.h:323` | untagged neutral name |
-| 1 | `text` | `app/client/sbaseview.h:324` | what FontSys::Change_Text gets |
-| 1 | `Unknown_6A0E80` | `app/client/sbaseview.h:324` | untagged neutral name |
-| 1 | `Unknown_6A20C0` | `app/client/sbaseview.h:325` | untagged neutral name |
-| 1 | `Unknown_6A2100` | `app/client/sbaseview.h:326` | untagged neutral name |
+| 1 | `Unknown_6A2500` | `app/client/sbaseview.h:310` | untagged neutral name |
+| 1 | `text` | `app/client/sbaseview.h:311` | neutral |
+| 1 | `kind` | `app/client/sbaseview.h:311` | neutral |
+| 1 | `Unknown_6A1880` | `app/client/sbaseview.h:311` | untagged neutral name |
+| 1 | `bone` | `app/client/sbaseview.h:312` | neutral |
+| 1 | `seconds` | `app/client/sbaseview.h:312` | neutral |
+| 1 | `keep` | `app/client/sbaseview.h:312` | neutral |
+| 1 | `lift` | `app/client/sbaseview.h:312` | neutral |
+| 1 | `Unknown_69E6E0` | `app/client/sbaseview.h:312` | untagged neutral name |
+| 1 | `mode` | `app/client/sbaseview.h:313` | neutral |
+| 1 | `speed` | `app/client/sbaseview.h:313` | neutral |
+| 1 | `Unknown_69EF00` | `app/client/sbaseview.h:313` | untagged neutral name |
+| 1 | `tm` | `app/client/sbaseview.h:314` | neutral |
+| 1 | `seconds` | `app/client/sbaseview.h:314` | neutral |
+| 1 | `restart` | `app/client/sbaseview.h:314` | neutral |
+| 1 | `Unknown_69EB20` | `app/client/sbaseview.h:314` | untagged neutral name |
+| 1 | `Unknown_69F710` | `app/client/sbaseview.h:315` | untagged neutral name |
+| 1 | `index` | `app/client/sbaseview.h:316` | neutral |
+| 1 | `Unknown_69F850` | `app/client/sbaseview.h:316` | untagged neutral name |
+| 1 | `type` | `app/client/sbaseview.h:317` | neutral |
+| 1 | `arg` | `app/client/sbaseview.h:317` | neutral |
+| 1 | `Unknown_69F8F0` | `app/client/sbaseview.h:317` | untagged neutral name |
+| 1 | `Unknown_6A0540` | `app/client/sbaseview.h:318` | untagged neutral name |
+| 1 | `name` | `app/client/sbaseview.h:319` | what INIClass::Load gets |
+| 1 | `Unknown_6A0590` | `app/client/sbaseview.h:319` | untagged neutral name |
+| 1 | `Unknown_6A1C90` | `app/client/sbaseview.h:320` | untagged neutral name |
+| 1 | `Unknown_6A0E00` | `app/client/sbaseview.h:321` | untagged neutral name |
+| 1 | `Unknown_6A0E50` | `app/client/sbaseview.h:322` | untagged neutral name |
+| 1 | `text` | `app/client/sbaseview.h:323` | what FontSys::Change_Text gets |
+| 1 | `Unknown_6A0E80` | `app/client/sbaseview.h:323` | untagged neutral name |
+| 1 | `Unknown_6A20C0` | `app/client/sbaseview.h:324` | untagged neutral name |
+| 1 | `Unknown_6A2100` | `app/client/sbaseview.h:325` | untagged neutral name |
+| 1 | `a` | `app/client/sbaseview.h:326` | neutral |
+| 1 | `b` | `app/client/sbaseview.h:326` | neutral |
+| 1 | `c` | `app/client/sbaseview.h:326` | neutral |
+| 1 | `d` | `app/client/sbaseview.h:326` | neutral |
+| 1 | `e` | `app/client/sbaseview.h:326` | neutral |
+| 1 | `Unknown_6A23E0` | `app/client/sbaseview.h:326` | untagged neutral name |
 | 1 | `a` | `app/client/sbaseview.h:327` | neutral |
 | 1 | `b` | `app/client/sbaseview.h:327` | neutral |
 | 1 | `c` | `app/client/sbaseview.h:327` | neutral |
 | 1 | `d` | `app/client/sbaseview.h:327` | neutral |
 | 1 | `e` | `app/client/sbaseview.h:327` | neutral |
-| 1 | `Unknown_6A23E0` | `app/client/sbaseview.h:327` | untagged neutral name |
-| 1 | `a` | `app/client/sbaseview.h:328` | neutral |
-| 1 | `b` | `app/client/sbaseview.h:328` | neutral |
-| 1 | `c` | `app/client/sbaseview.h:328` | neutral |
-| 1 | `d` | `app/client/sbaseview.h:328` | neutral |
-| 1 | `e` | `app/client/sbaseview.h:328` | neutral |
-| 1 | `Unknown_6A2430` | `app/client/sbaseview.h:328` | untagged neutral name |
-| 1 | `Unknown50` | `app/client/sbaseview.h:330` | untagged neutral name |
-| 1 | `Unknown54` | `app/client/sbaseview.h:331` | untagged neutral name |
-| 1 | `Unknown58` | `app/client/sbaseview.h:332` | untagged neutral name |
-| 1 | `Unknown5C` | `app/client/sbaseview.h:333` | untagged neutral name |
-| 1 | `Unknown68` | `app/client/sbaseview.h:336` | untagged neutral name |
-| 1 | `Unknown6C` | `app/client/sbaseview.h:337` | untagged neutral name |
-| 1 | `Unknown74` | `app/client/sbaseview.h:339` | untagged neutral name |
-| 1 | `Unknown78` | `app/client/sbaseview.h:340` | untagged neutral name |
-| 1 | `Unknown7C` | `app/client/sbaseview.h:341` | untagged neutral name |
-| 1 | `Get_Unknown80` | `app/client/sbaseview.h:342` | neutral (D10), the member it returns |
-| 1 | `Unknown80` | `app/client/sbaseview.h:342` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/sbaseview.h:345` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/sbaseview.h:346` | untagged neutral name |
-| 1 | `UnknownE8` | `app/client/sbaseview.h:347` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/sbaseview.h:350` | untagged neutral name |
-| 1 | `Unknown178` | `app/client/sbaseview.h:352` | untagged neutral name |
-| 1 | `Unknown17C` | `app/client/sbaseview.h:352` | untagged neutral name |
-| 1 | `Unknown198` | `app/client/sbaseview.h:355` | neutral: parameter of Jobs |
-| 1 | `Unknown1A8` | `app/client/sbaseview.h:357` | untagged neutral name |
-| 1 | `Unknown1C0` | `app/client/sbaseview.h:363` | untagged neutral name |
-| 1 | `Unknown1C4` | `app/client/sbaseview.h:364` | untagged neutral name |
-| 1 | `Unknown1D4` | `app/client/sbaseview.h:368` | neutral; the type from the store order only |
-| 1 | `Unknown1E0` | `app/client/sbaseview.h:369` | neutral; as Unknown1D4 |
-| 1 | `Unknown1ED` | `app/client/sbaseview.h:370` | untagged neutral name |
-| 1 | `Unknown1EE` | `app/client/sbaseview.h:370` | untagged neutral name |
-| 1 | `Unknown1EF` | `app/client/sbaseview.h:370` | untagged neutral name |
-| 1 | `Unknown1F0` | `app/client/sbaseview.h:370` | untagged neutral name |
+| 1 | `Unknown_6A2430` | `app/client/sbaseview.h:327` | untagged neutral name |
+| 1 | `Unknown50` | `app/client/sbaseview.h:329` | untagged neutral name |
+| 1 | `Unknown54` | `app/client/sbaseview.h:330` | untagged neutral name |
+| 1 | `Unknown58` | `app/client/sbaseview.h:331` | untagged neutral name |
+| 1 | `Unknown5C` | `app/client/sbaseview.h:332` | untagged neutral name |
+| 1 | `Unknown68` | `app/client/sbaseview.h:335` | untagged neutral name |
+| 1 | `Unknown6C` | `app/client/sbaseview.h:336` | untagged neutral name |
+| 1 | `Unknown74` | `app/client/sbaseview.h:338` | untagged neutral name |
+| 1 | `Unknown78` | `app/client/sbaseview.h:339` | untagged neutral name |
+| 1 | `Unknown7C` | `app/client/sbaseview.h:340` | untagged neutral name |
+| 1 | `Get_Unknown80` | `app/client/sbaseview.h:341` | neutral (D10), the member it returns |
+| 1 | `Unknown80` | `app/client/sbaseview.h:341` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/sbaseview.h:344` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/sbaseview.h:345` | untagged neutral name |
+| 1 | `UnknownE8` | `app/client/sbaseview.h:346` | untagged neutral name |
+| 1 | `Unknown170` | `app/client/sbaseview.h:349` | untagged neutral name |
+| 1 | `Unknown178` | `app/client/sbaseview.h:351` | untagged neutral name |
+| 1 | `Unknown17C` | `app/client/sbaseview.h:351` | untagged neutral name |
+| 1 | `Unknown198` | `app/client/sbaseview.h:354` | neutral: parameter of Jobs |
+| 1 | `Unknown1A8` | `app/client/sbaseview.h:356` | untagged neutral name |
+| 1 | `Unknown1C0` | `app/client/sbaseview.h:362` | untagged neutral name |
+| 1 | `Unknown1C4` | `app/client/sbaseview.h:363` | untagged neutral name |
+| 1 | `Unknown1D4` | `app/client/sbaseview.h:367` | neutral; the type from the store order only |
+| 1 | `Unknown1E0` | `app/client/sbaseview.h:368` | neutral; as Unknown1D4 |
+| 1 | `Unknown1ED` | `app/client/sbaseview.h:369` | untagged neutral name |
+| 1 | `Unknown1EE` | `app/client/sbaseview.h:369` | untagged neutral name |
+| 1 | `Unknown1EF` | `app/client/sbaseview.h:369` | untagged neutral name |
+| 1 | `Unknown1F0` | `app/client/sbaseview.h:369` | untagged neutral name |
 | 1 | `Unknown_74CA90` | `app/client/sclient.cpp:38` | untagged neutral name |
 | 1 | `StarbaseViewClass::PTrade` | `app/client/sclient.cpp:128` | neutral (D10) |
 | 1 | `SClientCallbackBaseClass` | `app/client/sclient.cpp:262` | neutral (D10) |
@@ -8120,11 +8119,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5981B0` | `app/client/ui_group.h:123` | untagged neutral name |
 | 1 | `Unknown_598200` | `app/client/ui_group.h:124` | untagged neutral name |
 | 1 | `Unknown_5982A0` | `app/client/ui_group.h:125` | untagged neutral name |
-| 1 | `Unknown0E4` | `app/client/ui_group.h:130` | untagged neutral name |
-| 1 | `Unknown0E8` | `app/client/ui_group.h:131` | untagged neutral name |
-| 1 | `Unknown0EC` | `app/client/ui_group.h:132` | untagged neutral name |
-| 1 | `Unknown0F0` | `app/client/ui_group.h:133` | untagged neutral name |
-| 1 | `Unknown0F1` | `app/client/ui_group.h:134` | untagged neutral name |
+| 1 | `Unknown0E4` | `app/client/ui_group.h:129` | untagged neutral name |
+| 1 | `Unknown0E8` | `app/client/ui_group.h:130` | untagged neutral name |
+| 1 | `Unknown0EC` | `app/client/ui_group.h:131` | untagged neutral name |
+| 1 | `Unknown0F0` | `app/client/ui_group.h:132` | untagged neutral name |
+| 1 | `Unknown0F1` | `app/client/ui_group.h:133` | untagged neutral name |
 | 1 | `Unknown_B7FB40` | `app/client/ui_groupfind.cpp:39` | neutral (D10) |
 | 1 | `Unknown_B7FB54` | `app/client/ui_groupfind.cpp:42` | neutral (D10) |
 | 1 | `Unknown148` | `app/client/ui_groupfind.cpp:54` | untagged neutral name |
@@ -8732,35 +8731,35 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B4680` | `app/client/ui_manu.h:110` | neutral |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.h:111` | neutral |
 | 1 | `Unknown0B80` | `app/client/ui_manu.h:112` | untagged neutral name |
-| 1 | `i` | `app/client/ui_manu.h:114` | neutral: parameter of Clear_All_Picks |
-| 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:116` | untagged neutral name |
-| 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:117` | neutral |
-| 1 | `Unknown_5B4B10` | `app/client/ui_manu.h:118` | untagged neutral name |
-| 1 | `tree` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Category_Empty |
-| 1 | `a` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Category_Empty |
-| 1 | `tree` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `a` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `b` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `tree` | `app/client/ui_manu.h:122` | neutral |
-| 1 | `a` | `app/client/ui_manu.h:122` | neutral |
-| 1 | `b` | `app/client/ui_manu.h:122` | neutral |
-| 1 | `c` | `app/client/ui_manu.h:122` | neutral |
-| 1 | `Unknown_5B3D70` | `app/client/ui_manu.h:122` | untagged neutral name |
-| 1 | `id` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `tech_level` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `plain` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of Set_Tech_Level_Filter |
-| 1 | `on` | `app/client/ui_manu.h:126` | neutral: parameter of source |
-| 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:126` | untagged neutral name |
-| 1 | `Unknown_5B6D30` | `app/client/ui_manu.h:128` | neutral |
-| 1 | `Unknown0B4` | `app/client/ui_manu.h:132` | neutral: +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on) |
-| 1 | `Unknown0CC` | `app/client/ui_manu.h:136` | neutral: +0x0CC (+0xD0..+0xE4: slot +0x54's buttons 'exit', the category columns 'item00' / 'cat00' / 'sub00', 'recent00', 'go') |
-| 1 | `Unknown98C` | `app/client/ui_manu.h:143` | untagged neutral name |
-| 1 | `Unknown0BA4` | `app/client/ui_manu.h:150` | untagged neutral name |
-| 1 | `Unknown0BA8` | `app/client/ui_manu.h:151` | untagged neutral name |
-| 1 | `Unknown0BAD` | `app/client/ui_manu.h:153` | untagged neutral name |
-| 1 | `Unknown0BAE` | `app/client/ui_manu.h:154` | untagged neutral name |
-| 1 | `Unknown0BB4` | `app/client/ui_manu.h:156` | untagged neutral name |
+| 1 | `i` | `app/client/ui_manu.h:113` | neutral: parameter of Clear_All_Picks |
+| 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:115` | untagged neutral name |
+| 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:116` | neutral |
+| 1 | `Unknown_5B4B10` | `app/client/ui_manu.h:117` | untagged neutral name |
+| 1 | `tree` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
+| 1 | `a` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
+| 1 | `tree` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
+| 1 | `a` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
+| 1 | `b` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
+| 1 | `tree` | `app/client/ui_manu.h:121` | neutral |
+| 1 | `a` | `app/client/ui_manu.h:121` | neutral |
+| 1 | `b` | `app/client/ui_manu.h:121` | neutral |
+| 1 | `c` | `app/client/ui_manu.h:121` | neutral |
+| 1 | `Unknown_5B3D70` | `app/client/ui_manu.h:121` | untagged neutral name |
+| 1 | `id` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
+| 1 | `tech_level` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
+| 1 | `plain` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
+| 1 | `on` | `app/client/ui_manu.h:124` | neutral: parameter of Set_Tech_Level_Filter |
+| 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of source |
+| 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:125` | untagged neutral name |
+| 1 | `Unknown_5B6D30` | `app/client/ui_manu.h:127` | neutral |
+| 1 | `Unknown0B4` | `app/client/ui_manu.h:131` | neutral: +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on) |
+| 1 | `Unknown0CC` | `app/client/ui_manu.h:135` | neutral: +0x0CC (+0xD0..+0xE4: slot +0x54's buttons 'exit', the category columns 'item00' / 'cat00' / 'sub00', 'recent00', 'go') |
+| 1 | `Unknown98C` | `app/client/ui_manu.h:142` | untagged neutral name |
+| 1 | `Unknown0BA4` | `app/client/ui_manu.h:149` | untagged neutral name |
+| 1 | `Unknown0BA8` | `app/client/ui_manu.h:150` | untagged neutral name |
+| 1 | `Unknown0BAD` | `app/client/ui_manu.h:152` | untagged neutral name |
+| 1 | `Unknown0BAE` | `app/client/ui_manu.h:153` | untagged neutral name |
+| 1 | `Unknown0BB4` | `app/client/ui_manu.h:155` | untagged neutral name |
 | 1 | `Unknown_B81E78` | `app/client/ui_manu_util.cpp:13` | neutral: unread, client 0xB81E78 |
 | 1 | `Unknown48` | `app/client/ui_manu_util.cpp:19` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu_util.cpp:42` | untagged neutral name |
@@ -20779,39 +20778,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/sbaseview.h:130` | builder: parameter of Deactivate |
 | 2 | `manager` | `app/client/sbaseview.h:131` | builder: parameter of Process_Input |
 | 2 | `manager` | `app/client/sbaseview.h:131` | builder: parameter of Process_Input |
-| 2 | `Room` | `app/client/sbaseview.h:138` | what the handler compares with the packet's Room |
-| 2 | `RoomInfo` | `app/client/sbaseview.h:140` | what it holds |
-| 2 | `ExtraBones` | `app/client/sbaseview.h:142` | builder: 0x634140's G_ASSERT 'ExtraBones' (l.862) |
-| 2 | `Unknown1F8` | `app/client/sbaseview.h:163` | builder |
-| 2 | `facility` | `app/client/sbaseview.h:205` | builder: its FAIL_IF's |
-| 2 | `Anim` | `app/client/sbaseview.h:249` | what it holds |
-| 2 | `Model` | `app/client/sbaseview.h:250` | what it holds |
-| 2 | `Mode` | `app/client/sbaseview.h:251` | Set_Animation's argument |
-| 2 | `Frame` | `app/client/sbaseview.h:252` | what it holds |
-| 2 | `Backward` | `app/client/sbaseview.h:253` | what it does |
-| 2 | `Fast_Allocated_Size` | `app/client/sbaseview.h:281` | as FastAllocatorGeneral::Get_Fast_Allocated_Size |
-| 2 | `Fast_Allocation_Count` | `app/client/sbaseview.h:282` | as FastAllocatorGeneral::Get_Fast_Allocation_Count |
-| 2 | `Get_Jobs` | `app/client/sbaseview.h:289` | what it returns |
-| 2 | `Get_Starbase` | `app/client/sbaseview.h:290` | what it returns |
-| 2 | `color` | `app/client/sbaseview.h:325` | SceneClass's Set_Fog_Color / Set_Fog_Range |
-| 2 | `start` | `app/client/sbaseview.h:325` | SceneClass's Set_Fog_Color / Set_Fog_Range |
-| 2 | `end` | `app/client/sbaseview.h:325` | SceneClass's Set_Fog_Color / Set_Fog_Range |
-| 2 | `Starbase` | `app/client/sbaseview.h:334` | what it holds |
-| 2 | `Unknown64` | `app/client/sbaseview.h:335` | builder |
-| 2 | `Unknown70` | `app/client/sbaseview.h:338` | builder |
-| 2 | `ViewRObjs` | `app/client/sbaseview.h:348` | builder: the assert's 'ViewRObjs[type]' |
-| 2 | `Channels` | `app/client/sbaseview.h:349` | what it holds |
-| 2 | `Refinery` | `app/client/sbaseview.h:353` | builder: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C |
-| 2 | `Analyze` | `app/client/sbaseview.h:353` | builder: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C |
-| 2 | `Manufacturing` | `app/client/sbaseview.h:353` | builder: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C |
-| 2 | `Jobs` | `app/client/sbaseview.h:355` | builder: what it holds; +0x19C / +0x1A0 |
-| 2 | `Jobs` | `app/client/sbaseview.h:355` | builder: parameter of Jobs |
-| 2 | `AvatarUI` | `app/client/sbaseview.h:355` | builder: parameter of Jobs |
-| 2 | `ShipUI` | `app/client/sbaseview.h:355` | builder: parameter of Jobs |
-| 2 | `PTrade` | `app/client/sbaseview.h:356` | builder: its class's file (ui_ptrade.cpp) |
-| 2 | `Info` | `app/client/sbaseview.h:360` | what it holds |
-| 2 | `FrameRate` | `app/client/sbaseview.h:365` | 'Frame Rate = %4.0f' (as frameint.cpp's) |
-| 2 | `StarbaseSound` | `app/client/sbaseview.h:371` | what it holds |
+| 2 | `Room` | `app/client/sbaseview.h:137` | what the handler compares with the packet's Room |
+| 2 | `RoomInfo` | `app/client/sbaseview.h:139` | what it holds |
+| 2 | `ExtraBones` | `app/client/sbaseview.h:141` | builder: 0x634140's G_ASSERT 'ExtraBones' (l.862) |
+| 2 | `Unknown1F8` | `app/client/sbaseview.h:162` | builder |
+| 2 | `facility` | `app/client/sbaseview.h:204` | builder: its FAIL_IF's |
+| 2 | `Anim` | `app/client/sbaseview.h:248` | what it holds |
+| 2 | `Model` | `app/client/sbaseview.h:249` | what it holds |
+| 2 | `Mode` | `app/client/sbaseview.h:250` | Set_Animation's argument |
+| 2 | `Frame` | `app/client/sbaseview.h:251` | what it holds |
+| 2 | `Backward` | `app/client/sbaseview.h:252` | what it does |
+| 2 | `Fast_Allocated_Size` | `app/client/sbaseview.h:280` | as FastAllocatorGeneral::Get_Fast_Allocated_Size |
+| 2 | `Fast_Allocation_Count` | `app/client/sbaseview.h:281` | as FastAllocatorGeneral::Get_Fast_Allocation_Count |
+| 2 | `Get_Jobs` | `app/client/sbaseview.h:288` | what it returns |
+| 2 | `Get_Starbase` | `app/client/sbaseview.h:289` | what it returns |
+| 2 | `color` | `app/client/sbaseview.h:324` | SceneClass's Set_Fog_Color / Set_Fog_Range |
+| 2 | `start` | `app/client/sbaseview.h:324` | SceneClass's Set_Fog_Color / Set_Fog_Range |
+| 2 | `end` | `app/client/sbaseview.h:324` | SceneClass's Set_Fog_Color / Set_Fog_Range |
+| 2 | `Starbase` | `app/client/sbaseview.h:333` | what it holds |
+| 2 | `Unknown64` | `app/client/sbaseview.h:334` | builder |
+| 2 | `Unknown70` | `app/client/sbaseview.h:337` | builder |
+| 2 | `ViewRObjs` | `app/client/sbaseview.h:347` | builder: the assert's 'ViewRObjs[type]' |
+| 2 | `Channels` | `app/client/sbaseview.h:348` | what it holds |
+| 2 | `Refinery` | `app/client/sbaseview.h:352` | builder: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C |
+| 2 | `Analyze` | `app/client/sbaseview.h:352` | builder: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C |
+| 2 | `Manufacturing` | `app/client/sbaseview.h:352` | builder: the refinery, analyze and manufacturing windows (their types, 0x69F8F0 cases 5 / 6 / 7); was Unknown184, Unknown188, Unknown18C |
+| 2 | `Jobs` | `app/client/sbaseview.h:354` | builder: what it holds; +0x19C / +0x1A0 |
+| 2 | `Jobs` | `app/client/sbaseview.h:354` | builder: parameter of Jobs |
+| 2 | `AvatarUI` | `app/client/sbaseview.h:354` | builder: parameter of Jobs |
+| 2 | `ShipUI` | `app/client/sbaseview.h:354` | builder: parameter of Jobs |
+| 2 | `PTrade` | `app/client/sbaseview.h:355` | builder: its class's file (ui_ptrade.cpp) |
+| 2 | `Info` | `app/client/sbaseview.h:359` | what it holds |
+| 2 | `FrameRate` | `app/client/sbaseview.h:364` | 'Frame Rate = %4.0f' (as frameint.cpp's) |
+| 2 | `StarbaseSound` | `app/client/sbaseview.h:370` | what it holds |
 | 2 | `text` | `app/client/sclient.cpp:267` | builder: parameter of Unknown_73FEF0 |
 | 2 | `text` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
 | 2 | `delimiters` | `app/client/sclient.cpp:273` | builder: parameter of Unknown_740050 |
@@ -22825,8 +22824,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `end` | `app/client/ui_group.h:96` | builder: the asserts' |
 | 2 | `name` | `app/client/ui_group.h:96` | builder: parameter of end |
 | 2 | `it` | `app/client/ui_group.h:106` | builder: parameter of end |
-| 2 | `Get_Group_Info` | `app/client/ui_group.h:126` | builder: the set GroupInfo field |
-| 2 | `Members` | `app/client/ui_group.h:128` | builder: the asserts' |
+| 2 | `Members` | `app/client/ui_group.h:127` | builder: the asserts' |
 | 2 | `UIGroupFindPlayerInfoClass` | `app/client/ui_groupfind.h:17` | what PlayersInfo holds (the assert's 'PlayersInfo') |
 | 2 | `Name` | `app/client/ui_groupfind.h:23` | its style's |
 | 2 | `Level` | `app/client/ui_groupfind.h:25` | its style's |
@@ -23277,12 +23275,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `level1` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level2` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level3` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
-| 2 | `Get_Target_Aux_Data` | `app/client/ui_manu.h:113` | builder |
-| 2 | `Clear_All_Picks` | `app/client/ui_manu.h:114` | builder |
-| 2 | `item_id` | `app/client/ui_manu.h:118` | the packet's ItemID |
-| 2 | `bttn_name` | `app/client/ui_manu.h:123` | builder: parameter of Create_Tech_Level_Button |
-| 2 | `tech_level` | `app/client/ui_manu.h:125` | builder: parameter of Set_Tech_Level_Filter |
-| 2 | `Update_Category_Icons` | `app/client/ui_manu.h:129` | builder: what it does |
+| 2 | `Clear_All_Picks` | `app/client/ui_manu.h:113` | builder |
+| 2 | `item_id` | `app/client/ui_manu.h:117` | the packet's ItemID |
+| 2 | `bttn_name` | `app/client/ui_manu.h:122` | builder: parameter of Create_Tech_Level_Button |
+| 2 | `tech_level` | `app/client/ui_manu.h:124` | builder: parameter of Set_Tech_Level_Filter |
+| 2 | `Update_Category_Icons` | `app/client/ui_manu.h:128` | builder: what it does |
 | 2 | `primary` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
@@ -35096,7 +35093,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `value` | `app/client/ui_group.h:121` | agree: parameter of Set_Formation_Buttons_Visible |
 | 3 | `on` | `app/client/ui_group.h:124` | agree qwen+sonnet: what the handler passes |
 | 3 | `avatar_id` | `app/client/ui_group.h:125` | agree qwen+sonnet: the packet's AvatarID |
-| 3 | `FormationButtons` | `app/client/ui_group.h:129` | agree qwen+sonnet; was Unknown0C0 |
+| 3 | `FormationButtons` | `app/client/ui_group.h:128` | agree qwen+sonnet; was Unknown0C0 |
 | 3 | `FindMembersInterface` | `app/client/ui_groupfind.h:46` | agree qwen+sonnet: ChatPanelUIBase's |
 | 3 | `client` | `app/client/ui_groupfind.h:46` | agree: parameter of FindMembersInterface |
 | 3 | `key` | `app/client/ui_groupfind.h:52` | agree: parameter of Process_Input |
@@ -35331,33 +35328,33 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_List` | `app/client/ui_manu.h:99` | agree qwen+sonnet; was Unknown_5B2B40 |
 | 3 | `Update_Category_Icon` | `app/client/ui_manu.h:103` | agree qwen+sonnet; was Unknown_5B42F0: neutral |
 | 3 | `Show_Previous_Attempts` | `app/client/ui_manu.h:107` | agree qwen+sonnet; was Unknown_5B3640: neutral |
-| 3 | `item_id` | `app/client/ui_manu.h:116` | agree qwen+sonnet |
-| 3 | `Start_Manufacture` | `app/client/ui_manu.h:119` | agree qwen+sonnet; was Unknown_5B3A70 |
-| 3 | `Is_Category_Empty` | `app/client/ui_manu.h:120` | agree qwen+sonnet; was Unknown_5B3B90: neutral |
-| 3 | `Is_Subcategory_Empty` | `app/client/ui_manu.h:121` | agree qwen+sonnet; was Unknown_5B3CA0: neutral |
-| 3 | `Create_Tech_Level_Button` | `app/client/ui_manu.h:123` | agree qwen+sonnet; was Unknown_5B6410: the FAIL_IF's / neutral |
-| 3 | `Set_Tech_Level_Filter` | `app/client/ui_manu.h:125` | agree qwen+sonnet; was Unknown_5B67C0: the asserts' / neutral |
-| 3 | `source` | `app/client/ui_manu.h:125` | agree: parameter of Set_Tech_Level_Filter |
-| 3 | `source` | `app/client/ui_manu.h:126` | agree qwen+sonnet: the assert's / neutral |
-| 3 | `StarbaseView` | `app/client/ui_manu.h:130` | agree qwen+sonnet; was Unknown0AC |
-| 3 | `ListSlider` | `app/client/ui_manu.h:131` | agree qwen+sonnet; was Unknown0B0 |
-| 3 | `ResultStrip` | `app/client/ui_manu.h:133` | agree qwen+sonnet; was Unknown0B8 |
-| 3 | `OverStrip` | `app/client/ui_manu.h:134` | agree qwen+sonnet; was Unknown0BC |
-| 3 | `CategoryColumns` | `app/client/ui_manu.h:135` | agree qwen+sonnet; was Unknown0C0 |
-| 3 | `RowButtons` | `app/client/ui_manu.h:137` | agree qwen+sonnet; was Unknown0E8 |
-| 3 | `ColumnIcons` | `app/client/ui_manu.h:138` | agree qwen+sonnet; was Unknown110 |
-| 3 | `TechLevelFilters` | `app/client/ui_manu.h:139` | agree qwen+sonnet; was Unknown11C |
-| 3 | `RowNameTexts` | `app/client/ui_manu.h:140` | agree qwen+sonnet; was Unknown16C |
-| 3 | `RowValueTexts` | `app/client/ui_manu.h:141` | agree qwen+sonnet; was Unknown194 |
-| 3 | `ListNames` | `app/client/ui_manu.h:142` | agree qwen+sonnet; was Unknown1BC |
-| 3 | `FirstRow` | `app/client/ui_manu.h:145` | agree qwen+sonnet; was Unknown0B90 |
-| 3 | `ListCount` | `app/client/ui_manu.h:146` | agree qwen+sonnet; was Unknown0B94 |
-| 3 | `CurrentLevel` | `app/client/ui_manu.h:147` | agree qwen+sonnet; was Unknown0B98 |
-| 3 | `TargetAuxData` | `app/client/ui_manu.h:149` | agree qwen+sonnet; was Unknown0BA0 |
-| 3 | `PDAWasOpen` | `app/client/ui_manu.h:152` | agree qwen+sonnet; was Unknown0BAC |
-| 3 | `PendingItemId` | `app/client/ui_manu.h:155` | agree qwen+sonnet; was Unknown0BB0 |
-| 3 | `NextFilterTime` | `app/client/ui_manu.h:157` | agree qwen+sonnet; was Unknown0BB8 |
-| 3 | `FilterRequestCount` | `app/client/ui_manu.h:158` | agree qwen+sonnet; was Unknown0BC0 |
+| 3 | `item_id` | `app/client/ui_manu.h:115` | agree qwen+sonnet |
+| 3 | `Start_Manufacture` | `app/client/ui_manu.h:118` | agree qwen+sonnet; was Unknown_5B3A70 |
+| 3 | `Is_Category_Empty` | `app/client/ui_manu.h:119` | agree qwen+sonnet; was Unknown_5B3B90: neutral |
+| 3 | `Is_Subcategory_Empty` | `app/client/ui_manu.h:120` | agree qwen+sonnet; was Unknown_5B3CA0: neutral |
+| 3 | `Create_Tech_Level_Button` | `app/client/ui_manu.h:122` | agree qwen+sonnet; was Unknown_5B6410: the FAIL_IF's / neutral |
+| 3 | `Set_Tech_Level_Filter` | `app/client/ui_manu.h:124` | agree qwen+sonnet; was Unknown_5B67C0: the asserts' / neutral |
+| 3 | `source` | `app/client/ui_manu.h:124` | agree: parameter of Set_Tech_Level_Filter |
+| 3 | `source` | `app/client/ui_manu.h:125` | agree qwen+sonnet: the assert's / neutral |
+| 3 | `StarbaseView` | `app/client/ui_manu.h:129` | agree qwen+sonnet; was Unknown0AC |
+| 3 | `ListSlider` | `app/client/ui_manu.h:130` | agree qwen+sonnet; was Unknown0B0 |
+| 3 | `ResultStrip` | `app/client/ui_manu.h:132` | agree qwen+sonnet; was Unknown0B8 |
+| 3 | `OverStrip` | `app/client/ui_manu.h:133` | agree qwen+sonnet; was Unknown0BC |
+| 3 | `CategoryColumns` | `app/client/ui_manu.h:134` | agree qwen+sonnet; was Unknown0C0 |
+| 3 | `RowButtons` | `app/client/ui_manu.h:136` | agree qwen+sonnet; was Unknown0E8 |
+| 3 | `ColumnIcons` | `app/client/ui_manu.h:137` | agree qwen+sonnet; was Unknown110 |
+| 3 | `TechLevelFilters` | `app/client/ui_manu.h:138` | agree qwen+sonnet; was Unknown11C |
+| 3 | `RowNameTexts` | `app/client/ui_manu.h:139` | agree qwen+sonnet; was Unknown16C |
+| 3 | `RowValueTexts` | `app/client/ui_manu.h:140` | agree qwen+sonnet; was Unknown194 |
+| 3 | `ListNames` | `app/client/ui_manu.h:141` | agree qwen+sonnet; was Unknown1BC |
+| 3 | `FirstRow` | `app/client/ui_manu.h:144` | agree qwen+sonnet; was Unknown0B90 |
+| 3 | `ListCount` | `app/client/ui_manu.h:145` | agree qwen+sonnet; was Unknown0B94 |
+| 3 | `CurrentLevel` | `app/client/ui_manu.h:146` | agree qwen+sonnet; was Unknown0B98 |
+| 3 | `TargetAuxData` | `app/client/ui_manu.h:148` | agree qwen+sonnet; was Unknown0BA0 |
+| 3 | `PDAWasOpen` | `app/client/ui_manu.h:151` | agree qwen+sonnet; was Unknown0BAC |
+| 3 | `PendingItemId` | `app/client/ui_manu.h:154` | agree qwen+sonnet; was Unknown0BB0 |
+| 3 | `NextFilterTime` | `app/client/ui_manu.h:156` | agree qwen+sonnet; was Unknown0BB8 |
+| 3 | `FilterRequestCount` | `app/client/ui_manu.h:157` | agree qwen+sonnet; was Unknown0BC0 |
 | 3 | `CategoryColumnClass` | `app/client/ui_manu_util.h:12` | agree qwen+sonnet; was UIManuUnknownC0Class: neutral (D10) |
 | 3 | `column` | `app/client/ui_manu_util.h:15` | agree qwen+sonnet: neutral |
 | 3 | `Show_All` | `app/client/ui_manu_util.h:17` | agree qwen+sonnet; was Unknown_5B74A0 |
@@ -39270,7 +39267,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `parent` | `app/client/co_subtypes.h:78` |
 | probable | `parent` | `app/client/co_subtypes.h:79` |
 | probable | `pass` | `app/client/scriptedmovie.h:68` |
-| probable | `pending` | `app/client/ui_manu.h:127` |
+| probable | `pending` | `app/client/ui_manu.h:126` |
 | probable | `pipes` | `app/common/memconn.h:59` |
 | probable | `played` | `app/client/eff_o.h:71` |
 | probable | `protected:` | `app/shared/land.h:200` |
