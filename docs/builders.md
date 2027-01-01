@@ -87,7 +87,8 @@ LIMIT REACHED, its second round includes a tryv2 sweep of loop forms in the inli
 
 **Build VMs (D30, D31).** You are one of several builders, so compile on the pool: `verify.py --lib X --pool 1`; the exact image
 by `build.py build --pool 1 --allow-dirty` and `build.py link --program client-exact --pool 1`, then `imagediff.py --exact`
-(compare with a base measured on a VM too: tools/vc6/README.md, "One difference"). Do
+(compare with a base from the same worktree: a few objects change with the tree's path;
+tools/vc6/README.md, "The same image from both"). Do
 not set `ENB_VC6_LOCAL=1` unless your brief says you are the only one compiling: the workstation runs one job at a time for
 everybody (`imageloop.py` and `build.py --incremental` are local only). Several commands on one VM: lease it
 (`python tools/vc6/pool.py lease ...`); release everything you leased before you finish. Never use the
