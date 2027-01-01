@@ -147,7 +147,7 @@ void CharacterInfoClass::Add_Pairs(KVEncoderClass *object)	// NAME 5 thunk proba
 **
 **	The module's other functions, 0x8C0C40-0x8C1570, are the key/value templates the slot's
 **	visitor instantiates (the encoder's adds for __int64 0x8C0C40 and a 4-byte value 0x8C0D80,
-**	their pairs and pointer accessors: vtables 0xB0C570-0xB0C5CC); not rebuilt (unknown_packetdata.h
+**	their pairs and pointer accessors: vtables 0xB0C570-0xB0C5CC); not rebuilt (kv_encoder_base.h
 **	declares the adds).
 **	CharacterTicketClass (0x8C15F0-0x8C1B40) lives in unknown_login_ticket.cpp by object boundary.
 */

@@ -7,7 +7,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -15,7 +14,8 @@
 #ifndef UNKNOWN_GALAXY_H  // NAME 1 [unknown_galaxy.h]: neutral file name (D10)
 #define UNKNOWN_GALAXY_H
 
-#include "..\shared\unknown_packetdata.h"
+#include "..\packets\packet_data.h"
+#include "..\shared\auxdata\unknown_aeadc8.h"
 
 // A galaxy of the login's list (vtable 0xAEFBD0, 0x60 bytes): written and read raw (no byte swap)
 class GalaxyInfoClass : public Unknown_PacketDataClass	// NAME 5 thunk confirmed; was LoginGalaxyClass
