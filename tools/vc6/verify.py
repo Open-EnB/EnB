@@ -301,6 +301,7 @@ def verify(state, libs=None):
         finally:
             for h in mine:
                 free.put(h)
+        print(f'compiled: {lib}', flush=True)       # verify_image.py waits for these lines
         t1 = time.time()
         if CREDIT_PROCS:
             found = credit_proc(objs, paths, amb, tie, sha, ext, out)
