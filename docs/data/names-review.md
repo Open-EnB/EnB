@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5423 | 207 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5827 | 25 |
-| 2 | one namer's description of what it is or does | 16614 | 2869 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15702 | 3981 |
+| 3 | two models agree, and the name follows the conventions | 5825 | 25 |
+| 2 | one namer's description of what it is or does | 16674 | 2868 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15634 | 3967 |
 
 ## For review (score 3 and below)
 
@@ -8025,6 +8025,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_28` | `app/client/ui_group.cpp:1099` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/ui_group.cpp:1118` | untagged neutral name |
 | 1 | `next` | `app/client/ui_group.cpp:1201` | neutral: placeholder or filler name, not examined in the class rename |
+| 1 | `Unknown34` | `app/client/ui_group.cpp:1519` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_group.cpp:1533` | untagged neutral name |
 | 1 | `Unknown_5978A0` | `app/client/ui_group.cpp:1577` | untagged neutral name |
 | 1 | `Unknown13C0` | `app/client/ui_group.cpp:1669` | untagged neutral name |
@@ -8524,14 +8525,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0D9` | `app/client/ui_login.h:63` | neutral |
 | 1 | `Unknown_B81840` | `app/client/ui_manu.cpp:90` | neutral (D10) |
 | 1 | `Unknown_AF2D18` | `app/client/ui_manu.cpp:92` | neutral (D10): what 0x5B3A70 stores (read from .rdata) |
-| 1 | `Unknown0BA4` | `app/client/ui_manu.cpp:103` | untagged neutral name |
-| 1 | `Unknown0BA8` | `app/client/ui_manu.cpp:104` | untagged neutral name |
-| 1 | `Unknown0BAD` | `app/client/ui_manu.cpp:106` | untagged neutral name |
-| 1 | `Unknown0BAE` | `app/client/ui_manu.cpp:107` | untagged neutral name |
-| 1 | `Unknown0BB4` | `app/client/ui_manu.cpp:109` | untagged neutral name |
-| 1 | `Unknown0B80` | `app/client/ui_manu.cpp:113` | untagged neutral name |
 | 1 | `Unknown0CC` | `app/client/ui_manu.cpp:115` | untagged neutral name |
-| 1 | `Unknown98C` | `app/client/ui_manu.cpp:121` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_manu.cpp:123` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/ui_manu.cpp:150` | untagged neutral name |
 | 1 | `Unknown0B4` | `app/client/ui_manu.cpp:151` | untagged neutral name |
@@ -8560,124 +8554,62 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_06` | `app/client/ui_manu.cpp:309` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu.cpp:325` | untagged neutral name |
 | 1 | `ManufacturingInterface::Change_View` | `app/client/ui_manu.cpp:378` | neutral |
-| 1 | `Unknown_5B2820` | `app/client/ui_manu.cpp:410` | untagged neutral name |
 | 1 | `Unknown_69DC40` | `app/client/ui_manu.cpp:431` | untagged neutral name |
 | 1 | `Unknown_74BF80` | `app/client/ui_manu.cpp:436` | untagged neutral name |
-| 1 | `Unknown_5B3E00` | `app/client/ui_manu.cpp:441` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_manu.cpp:445` | untagged neutral name |
 | 1 | `Unknown_69DC60` | `app/client/ui_manu.cpp:453` | untagged neutral name |
 | 1 | `Unknown_695A00` | `app/client/ui_manu.cpp:462` | untagged neutral name |
-| 1 | `Unknown_5B5320` | `app/client/ui_manu.cpp:481` | untagged neutral name |
-| 1 | `Unknown_5B4680` | `app/client/ui_manu.cpp:498` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_manu.cpp:501` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu.cpp:534` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_manu.cpp:555` | untagged neutral name |
-| 1 | `Unknown_5B3850` | `app/client/ui_manu.cpp:577` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B1AF0` | `app/client/ui_manu.cpp:648` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B1C20` | `app/client/ui_manu.cpp:657` | neutral |
 | 1 | `Unknown4E4` | `app/client/ui_manu.cpp:674` | untagged neutral name |
-| 1 | `Unknown_5B3260` | `app/client/ui_manu.cpp:686` | untagged neutral name |
-| 1 | `Unknown_5B4850` | `app/client/ui_manu.cpp:689` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B1ED0` | `app/client/ui_manu.cpp:705` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B2060` | `app/client/ui_manu.cpp:720` | neutral |
-| 1 | `Unknown_5B2FE0` | `app/client/ui_manu.cpp:731` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu.cpp:777` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B2A80` | `app/client/ui_manu.cpp:865` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B2BD0` | `app/client/ui_manu.cpp:890` | neutral |
-| 1 | `Unknown084` | `app/client/ui_manu.cpp:901` | untagged neutral name |
-| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:907` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/ui_manu.cpp:913` | untagged neutral name |
-| 1 | `Unknown_5B2F20` | `app/client/ui_manu.cpp:928` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
+| 1 | `Unknown1A8` | `app/client/ui_manu.cpp:974` | untagged neutral name |
 | 1 | `for` | `app/client/ui_manu.cpp:1018` | neutral |
-| 1 | `ManufacturingInterface::Unknown_5B39B0` | `app/client/ui_manu.cpp:1048` | neutral |
 | 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1072` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B3D70` | `app/client/ui_manu.cpp:1107` | neutral |
 | 1 | `a` | `app/client/ui_manu.cpp:1136` | neutral: existing primary-category scan index |
 | 1 | `b` | `app/client/ui_manu.cpp:1162` | neutral: existing category scan index |
 | 1 | `c` | `app/client/ui_manu.cpp:1186` | neutral: existing subcategory scan index |
-| 1 | `ManufacturingInterface::Unknown_5B4B10` | `app/client/ui_manu.cpp:1452` | neutral |
-| 1 | `unknown_item` | `app/client/ui_manu.cpp:1516` | untagged neutral name |
 | 1 | `validity` | `app/client/ui_manu.cpp:1534` | neutral: parameter of Get_Validity_Message |
 | 1 | `Unknown_74D990` | `app/client/ui_manu.cpp:1570` | untagged neutral name |
-| 1 | `Unknown_5B6D30` | `app/client/ui_manu.cpp:1763` | untagged neutral name |
-| 1 | `ManufacturingInterface::Unknown_5B6A80` | `app/client/ui_manu.cpp:1793` | neutral |
 | 1 | `ui_manu.h` | `app/client/ui_manu.h:4` | provisional header name for ui_manu.cpp |
 | 1 | `UIManuRowStruct` | `app/client/ui_manu.h:24` | neutral (D10) |
 | 1 | `DeltaItem` | `app/client/ui_manu.h:31` | neutral (D10): the bottom level |
-| 1 | `Unknown000` | `app/client/ui_manu.h:34` | untagged neutral name |
-| 1 | `Unknown084` | `app/client/ui_manu.h:35` | neutral |
-| 1 | `Unknown094` | `app/client/ui_manu.h:36` | untagged neutral name |
-| 1 | `Unknown1A8` | `app/client/ui_manu.h:37` | untagged neutral name |
-| 1 | `Unknown1AC` | `app/client/ui_manu.h:38` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/ui_manu.h:39` | untagged neutral name |
+| 1 | `Unknown000` | `app/client/ui_manu.h:34` | neutral: padding to the next offset read |
+| 1 | `Unknown094` | `app/client/ui_manu.h:36` | neutral: padding to the next offset read |
+| 1 | `Unknown1AC` | `app/client/ui_manu.h:38` | neutral: padding to the next offset read |
 | 1 | `UIManuLevel2Class` | `app/client/ui_manu.h:41` | neutral (D10) |
+| 1 | `Unknown000` | `app/client/ui_manu.h:44` | neutral: padding to the next offset read |
 | 1 | `UIManuLevel1Class` | `app/client/ui_manu.h:47` | neutral (D10) |
+| 1 | `Unknown000` | `app/client/ui_manu.h:50` | neutral: padding to the next offset read |
 | 1 | `UIManuNodeClass` | `app/client/ui_manu.h:53` | neutral (D10): the tree's root |
+| 1 | `Unknown000` | `app/client/ui_manu.h:56` | neutral: padding to the next offset read |
 | 1 | `UI_OPEN` | `app/client/ui_manu.h:71` | neutral (D10) |
 | 1 | `key` | `app/client/ui_manu.h:86` | InterfaceMemberClass's |
 | 1 | `view` | `app/client/ui_manu.h:87` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_manu.h:87` | neutral: parameter of Change_View |
-| 1 | `index` | `app/client/ui_manu.h:88` | neutral |
-| 1 | `show` | `app/client/ui_manu.h:88` | neutral |
-| 1 | `text` | `app/client/ui_manu.h:88` | neutral |
-| 1 | `Unknown_5B1AF0` | `app/client/ui_manu.h:88` | untagged neutral name |
-| 1 | `level` | `app/client/ui_manu.h:89` | neutral |
-| 1 | `Unknown_5B1C20` | `app/client/ui_manu.h:89` | untagged neutral name |
-| 1 | `row` | `app/client/ui_manu.h:90` | neutral |
-| 1 | `Unknown_5B1ED0` | `app/client/ui_manu.h:90` | untagged neutral name |
-| 1 | `index` | `app/client/ui_manu.h:91` | neutral |
-| 1 | `Unknown_5B2060` | `app/client/ui_manu.h:91` | untagged neutral name |
 | 1 | `row` | `app/client/ui_manu.h:92` | neutral: parameter of Highlight_Row |
-| 1 | `Unknown_5B2820` | `app/client/ui_manu.h:94` | neutral |
 | 1 | `top` | `app/client/ui_manu.h:95` | neutral: parameter of top |
-| 1 | `name` | `app/client/ui_manu.h:98` | neutral |
-| 1 | `text` | `app/client/ui_manu.h:98` | neutral |
-| 1 | `index` | `app/client/ui_manu.h:98` | neutral |
-| 1 | `Unknown_5B2A80` | `app/client/ui_manu.h:98` | untagged neutral name |
-| 1 | `arg` | `app/client/ui_manu.h:100` | what 0x5B2060 passes |
-| 1 | `Unknown_5B2BD0` | `app/client/ui_manu.h:100` | untagged neutral name |
-| 1 | `Unknown_5B2FE0` | `app/client/ui_manu.h:101` | neutral |
 | 1 | `level` | `app/client/ui_manu.h:103` | neutral: parameter of Update_Category_Icon |
-| 1 | `Unknown_5B2F20` | `app/client/ui_manu.h:104` | neutral |
-| 1 | `Unknown_5B3260` | `app/client/ui_manu.h:105` | neutral: (D10); not testable against the thunk order (the class has no anchor) |
-| 1 | `list` | `app/client/ui_manu.h:105` | neutral: parameter of Unknown_5B3260 |
 | 1 | `force` | `app/client/ui_manu.h:106` | neutral: parameter of listed |
 | 1 | `all` | `app/client/ui_manu.h:107` | neutral: parameter of Show_Previous_Attempts |
-| 1 | `Unknown_5B3850` | `app/client/ui_manu.h:108` | neutral |
-| 1 | `Unknown_5B5320` | `app/client/ui_manu.h:109` | neutral |
-| 1 | `Unknown_5B4680` | `app/client/ui_manu.h:110` | neutral |
-| 1 | `Unknown_5B4850` | `app/client/ui_manu.h:111` | neutral |
-| 1 | `Unknown0B80` | `app/client/ui_manu.h:112` | untagged neutral name |
 | 1 | `i` | `app/client/ui_manu.h:113` | neutral: parameter of Clear_All_Picks |
-| 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:115` | untagged neutral name |
-| 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:116` | neutral |
-| 1 | `Unknown_5B4B10` | `app/client/ui_manu.h:117` | untagged neutral name |
 | 1 | `tree` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
 | 1 | `a` | `app/client/ui_manu.h:119` | neutral: parameter of Is_Category_Empty |
 | 1 | `tree` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
 | 1 | `a` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
 | 1 | `b` | `app/client/ui_manu.h:120` | neutral: parameter of Is_Subcategory_Empty |
-| 1 | `tree` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `a` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `b` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `c` | `app/client/ui_manu.h:121` | neutral |
-| 1 | `Unknown_5B3D70` | `app/client/ui_manu.h:121` | untagged neutral name |
+| 1 | `tree` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
+| 1 | `a` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
+| 1 | `b` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
+| 1 | `c` | `app/client/ui_manu.h:121` | neutral: parameter of Is_Item_Type_Empty |
 | 1 | `id` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `tech_level` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `plain` | `app/client/ui_manu.h:122` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `on` | `app/client/ui_manu.h:124` | neutral: parameter of Set_Tech_Level_Filter |
-| 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of source |
-| 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:125` | untagged neutral name |
-| 1 | `Unknown_5B6D30` | `app/client/ui_manu.h:127` | neutral |
 | 1 | `Unknown0B4` | `app/client/ui_manu.h:131` | neutral: +0x0B4 'TSM01A.E%02d' (slots +0x58 / +0x5C / +0x7C passed on) |
 | 1 | `Unknown0CC` | `app/client/ui_manu.h:135` | neutral: +0x0CC (+0xD0..+0xE4: slot +0x54's buttons 'exit', the category columns 'item00' / 'cat00' / 'sub00', 'recent00', 'go') |
-| 1 | `Unknown98C` | `app/client/ui_manu.h:142` | untagged neutral name |
-| 1 | `Unknown0BA4` | `app/client/ui_manu.h:149` | untagged neutral name |
-| 1 | `Unknown0BA8` | `app/client/ui_manu.h:150` | untagged neutral name |
-| 1 | `Unknown0BAD` | `app/client/ui_manu.h:152` | untagged neutral name |
-| 1 | `Unknown0BAE` | `app/client/ui_manu.h:153` | untagged neutral name |
-| 1 | `Unknown0BB4` | `app/client/ui_manu.h:155` | untagged neutral name |
 | 1 | `Unknown_B81E78` | `app/client/ui_manu_util.cpp:13` | neutral: unread, client 0xB81E78 |
 | 1 | `Unknown48` | `app/client/ui_manu_util.cpp:19` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_manu_util.cpp:42` | untagged neutral name |
@@ -23175,9 +23107,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field, when set |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder |
 | 2 | `valid` | `app/client/ui_manu.cpp:802` | builder: parameter of valid |
-| 2 | `force` | `app/client/ui_manu.cpp:890` | builder: parameter of ManufacturingInterface::Unknown_5B2BD0 |
+| 2 | `pick` | `app/client/ui_manu.cpp:852` | builder: the picked list entry |
+| 2 | `ManufacturingInterface::Update_Category_List` | `app/client/ui_manu.cpp:890` | builder |
+| 2 | `force` | `app/client/ui_manu.cpp:890` | builder: parameter of ManufacturingInterface::Update_Category_List |
 | 2 | `categories` | `app/client/ui_manu.cpp:893` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `a` | `app/client/ui_manu.cpp:906` | builder: the pick on level 0 |
+| 2 | `a` | `app/client/ui_manu.cpp:912` | builder: the picks on levels 0 and 1 |
+| 2 | `b` | `app/client/ui_manu.cpp:912` | builder: the picks on levels 0 and 1 |
 | 2 | `list` | `app/client/ui_manu.cpp:932` | builder |
+| 2 | `a` | `app/client/ui_manu.cpp:943` | builder: the pick on level 0 |
+| 2 | `b` | `app/client/ui_manu.cpp:944` | builder: the pick on level 1 |
+| 2 | `c` | `app/client/ui_manu.cpp:945` | builder: the pick on level 2 |
 | 2 | `categories` | `app/client/ui_manu.cpp:947` | builder |
 | 2 | `id` | `app/client/ui_manu.cpp:949` | builder: selected manufacturing subcategory identifier |
 | 2 | `entry` | `app/client/ui_manu.cpp:966` | builder |
@@ -23197,6 +23137,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pick` | `app/client/ui_manu.cpp:1180` | builder: the selected index at this level |
 | 2 | `current` | `app/client/ui_manu.cpp:1261` | builder: the 'CurrentItemCategory' field, when set |
 | 2 | `categories` | `app/client/ui_manu.cpp:1263` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `for` | `app/client/ui_manu.cpp:1266` | builder: primary category index |
+| 2 | `level1` | `app/client/ui_manu.cpp:1267` | builder: primary category |
+| 2 | `for` | `app/client/ui_manu.cpp:1268` | builder: category index |
+| 2 | `level2` | `app/client/ui_manu.cpp:1269` | builder: category |
+| 2 | `for` | `app/client/ui_manu.cpp:1270` | builder: subcategory index |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1455` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1461` | builder |
@@ -23210,6 +23155,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Selected_Item_Name` | `app/client/ui_manu.cpp:1514` | builder; was Unknown_5B5CD0: order-fit (D319); the name of the item selected for manufacture; about 2,000 function names tried, chosen because it orders ui_refinery's copy too |
 | 2 | `auxdata` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Selected_Item_Name |
 | 2 | `client` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Selected_Item_Name |
+| 2 | `unknown_item` | `app/client/ui_manu.cpp:1516` | builder: the static "Unknown Item" string |
 | 2 | `target_item_auxdata_set` | `app/client/ui_manu.cpp:1520` | builder |
 | 2 | `item_template_id` | `app/client/ui_manu.cpp:1525` | builder |
 | 2 | `item_template` | `app/client/ui_manu.cpp:1528` | builder |
@@ -23232,22 +23178,68 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/client/ui_manu.cpp:1653` | builder |
 | 2 | `button` | `app/client/ui_manu.cpp:1727` | builder |
 | 2 | `i` | `app/client/ui_manu.cpp:1767` | builder: the first tech level filter not checked |
+| 2 | `on` | `app/client/ui_manu.cpp:1819` | builder: the filter buttons are usable |
+| 2 | `Items` | `app/client/ui_manu.h:35` | builder; was Unknown084: the subcategory's items |
+| 2 | `ID` | `app/client/ui_manu.h:37` | builder; was Unknown1A8: the subcategory ID |
+| 2 | `IsVisible` | `app/client/ui_manu.h:39` | builder; was Unknown230: the Visible field |
+| 2 | `Subcategories` | `app/client/ui_manu.h:45` | builder; was Unknown230 |
+| 2 | `Categories` | `app/client/ui_manu.h:51` | builder; was Unknown1A8 |
+| 2 | `PrimaryCategories` | `app/client/ui_manu.h:57` | builder; was Unknown084: PrimaryCategories |
 | 2 | `USER_INPUT` | `app/client/ui_manu.h:64` | builder: the asserts' |
 | 2 | `UI_CLOSED` | `app/client/ui_manu.h:70` | builder: the assert's |
 | 2 | `view` | `app/client/ui_manu.h:80` | builder: parameter of ManufacturingInterface |
 | 2 | `layer` | `app/client/ui_manu.h:80` | builder: parameter of ManufacturingInterface |
 | 2 | `Activate` | `app/client/ui_manu.h:83` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_manu.h:86` | d24: override of the NAME 5 virtual |
-| 2 | `list` | `app/client/ui_manu.h:89` | builder: the assert's |
+| 2 | `Set_Info_Text` | `app/client/ui_manu.h:88` | builder; was Unknown_5B1AF0: sets one of the Unknown_B81868 texts |
+| 2 | `index` | `app/client/ui_manu.h:88` | builder: parameter of Set_Info_Text |
+| 2 | `show` | `app/client/ui_manu.h:88` | builder: parameter of Set_Info_Text |
+| 2 | `text` | `app/client/ui_manu.h:88` | builder: parameter of Set_Info_Text |
+| 2 | `Select_Category_Level` | `app/client/ui_manu.h:89` | builder; was Unknown_5B1C20: a category column picked |
+| 2 | `level` | `app/client/ui_manu.h:89` | builder: parameter of Select_Category_Level |
+| 2 | `Select_Row` | `app/client/ui_manu.h:90` | builder; was Unknown_5B1ED0 |
+| 2 | `row` | `app/client/ui_manu.h:90` | builder: parameter of Select_Row |
+| 2 | `Select_Category` | `app/client/ui_manu.h:91` | builder; was Unknown_5B2060: an entry of the current category level picked |
+| 2 | `index` | `app/client/ui_manu.h:91` | builder: parameter of Select_Category |
+| 2 | `Reset_Selection` | `app/client/ui_manu.h:94` | builder; was Unknown_5B2820 |
+| 2 | `Get_List_Entry` | `app/client/ui_manu.h:98` | builder; was Unknown_5B2A80 |
+| 2 | `name` | `app/client/ui_manu.h:98` | builder: parameter of Get_List_Entry |
+| 2 | `text` | `app/client/ui_manu.h:98` | builder: parameter of Get_List_Entry |
+| 2 | `index` | `app/client/ui_manu.h:98` | builder: parameter of Get_List_Entry |
+| 2 | `Update_Category_List` | `app/client/ui_manu.h:100` | builder; was Unknown_5B2BD0: the category columns' entries from PrimaryCategories |
+| 2 | `force` | `app/client/ui_manu.h:100` | builder: parameter of Update_Category_List |
+| 2 | `Send_Item_Category` | `app/client/ui_manu.h:101` | builder; was Unknown_5B2FE0: sends the picked subcategory's ID |
+| 2 | `Update_Formula_List` | `app/client/ui_manu.h:104` | builder; was Unknown_5B2F20: the known formulas, when changed |
+| 2 | `Fill_Formula_List` | `app/client/ui_manu.h:105` | builder; was Unknown_5B3260 |
+| 2 | `list` | `app/client/ui_manu.h:105` | builder: parameter of Fill_Formula_List |
+| 2 | `Request_Selected_Item` | `app/client/ui_manu.h:108` | builder; was Unknown_5B3850: the item ID of the picked formula asked for |
+| 2 | `Update_Target_Texts` | `app/client/ui_manu.h:109` | builder; was Unknown_5B5320: the changed Validity, cost and quality texts |
+| 2 | `Select_Current_Category` | `app/client/ui_manu.h:110` | builder; was Unknown_5B4680: the picks from CurrentItemCategory |
+| 2 | `Cancel_Manufacture` | `app/client/ui_manu.h:111` | builder; was Unknown_5B4850: MANUFACTURE_ACTION 0 sent, go dimmed |
 | 2 | `Set_Selection` | `app/client/ui_manu.h:112` | builder: what it sets |
 | 2 | `level1` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level2` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `level3` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `Clear_All_Picks` | `app/client/ui_manu.h:113` | builder |
-| 2 | `item_id` | `app/client/ui_manu.h:117` | the packet's ItemID |
+| 2 | `Request_Item` | `app/client/ui_manu.h:115` | builder; was Unknown_5B39B0: MANUFACTURE_ITEM_ID sent |
+| 2 | `item_id` | `app/client/ui_manu.h:115` | builder: parameter of Request_Item |
+| 2 | `Select_Single_Categories` | `app/client/ui_manu.h:116` | builder; was Unknown_5B3E00: picks every level that has one visible choice |
+| 2 | `Show_Cost_And_Quality` | `app/client/ui_manu.h:117` | builder; was Unknown_5B4B10 |
+| 2 | `Is_Item_Type_Empty` | `app/client/ui_manu.h:121` | builder; was Unknown_5B3D70: no visible item under the subcategory |
 | 2 | `bttn_name` | `app/client/ui_manu.h:122` | builder: parameter of Create_Tech_Level_Button |
 | 2 | `tech_level` | `app/client/ui_manu.h:124` | builder: parameter of Set_Tech_Level_Filter |
+| 2 | `Set_All_Tech_Level_Filters` | `app/client/ui_manu.h:125` | builder; was Unknown_5B6A80 |
+| 2 | `on` | `app/client/ui_manu.h:125` | builder: parameter of Set_All_Tech_Level_Filters |
+| 2 | `source` | `app/client/ui_manu.h:125` | builder: parameter of Set_All_Tech_Level_Filters |
+| 2 | `Show_Filter_Warning` | `app/client/ui_manu.h:127` | builder; was Unknown_5B6D30: the exceeded-filter-count warning |
 | 2 | `Update_Category_Icons` | `app/client/ui_manu.h:128` | builder: what it does |
+| 2 | `IsEntryEmpty` | `app/client/ui_manu.h:142` | builder; was Unknown98C: entry i of the current list or column cannot be picked |
+| 2 | `Picks` | `app/client/ui_manu.h:143` | builder; was Unknown0B80 |
+| 2 | `PendingRequest` | `app/client/ui_manu.h:149` | builder; was Unknown0BA4: 1 item ID asked, 2 manufacture sent |
+| 2 | `ManufactureDelay` | `app/client/ui_manu.h:150` | builder; was Unknown0BA8: seconds left of the manufacture animation, input ignored |
+| 2 | `ShowingPreviousAttempts` | `app/client/ui_manu.h:152` | builder; was Unknown0BAD: the list shows PreviousAttempts |
+| 2 | `IsComponentPanelShown` | `app/client/ui_manu.h:153` | builder; was Unknown0BAE: set once the tsm01a-1 animation was started |
+| 2 | `IsManufacturePressed` | `app/client/ui_manu.h:155` | builder; was Unknown0BB4: the go button was pressed (no 'Unable to create' message) |
 | 2 | `primary` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
@@ -35296,14 +35288,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear_List` | `app/client/ui_manu.h:99` | agree qwen+sonnet; was Unknown_5B2B40 |
 | 3 | `Update_Category_Icon` | `app/client/ui_manu.h:103` | agree qwen+sonnet; was Unknown_5B42F0: neutral |
 | 3 | `Show_Previous_Attempts` | `app/client/ui_manu.h:107` | agree qwen+sonnet; was Unknown_5B3640: neutral |
-| 3 | `item_id` | `app/client/ui_manu.h:115` | agree qwen+sonnet |
 | 3 | `Start_Manufacture` | `app/client/ui_manu.h:118` | agree qwen+sonnet; was Unknown_5B3A70 |
 | 3 | `Is_Category_Empty` | `app/client/ui_manu.h:119` | agree qwen+sonnet; was Unknown_5B3B90: neutral |
 | 3 | `Is_Subcategory_Empty` | `app/client/ui_manu.h:120` | agree qwen+sonnet; was Unknown_5B3CA0: neutral |
 | 3 | `Create_Tech_Level_Button` | `app/client/ui_manu.h:122` | agree qwen+sonnet; was Unknown_5B6410: the FAIL_IF's / neutral |
 | 3 | `Set_Tech_Level_Filter` | `app/client/ui_manu.h:124` | agree qwen+sonnet; was Unknown_5B67C0: the asserts' / neutral |
 | 3 | `source` | `app/client/ui_manu.h:124` | agree: parameter of Set_Tech_Level_Filter |
-| 3 | `source` | `app/client/ui_manu.h:125` | agree qwen+sonnet: the assert's / neutral |
 | 3 | `StarbaseView` | `app/client/ui_manu.h:129` | agree qwen+sonnet; was Unknown0AC |
 | 3 | `ListSlider` | `app/client/ui_manu.h:130` | agree qwen+sonnet; was Unknown0B0 |
 | 3 | `ResultStrip` | `app/client/ui_manu.h:132` | agree qwen+sonnet; was Unknown0B8 |
