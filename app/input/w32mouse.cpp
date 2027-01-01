@@ -36,7 +36,7 @@ Win32MouseHandlerClass::Win32MouseHandlerClass(KeyQueueClass *queue) : MouseHand
 {
 	G_ASSERT(Mouse == NULL);
 	Mouse = this;
-	Unknown_04();
+	Add_Message_Handlers();
 	int count = ShowCursor(FALSE);
 	StringClass text;
 	text.Format("ShowCursor(FALSE) returned %d\n", count);
@@ -46,11 +46,11 @@ Win32MouseHandlerClass::Win32MouseHandlerClass(KeyQueueClass *queue) : MouseHand
 
 Win32MouseHandlerClass::~Win32MouseHandlerClass()
 {
-	Unknown_08();
+	Remove_Message_Handlers();
 	Mouse = NULL;
 }
 
-void Win32MouseHandlerClass::Unknown_04()
+void Win32MouseHandlerClass::Add_Message_Handlers()
 {
 	Unknown_42F940(WM_LBUTTONDOWN, (int (*)(int, int))Unknown_4316A0);
 	Unknown_42F940(WM_LBUTTONDBLCLK, (int (*)(int, int))Unknown_4316A0);
@@ -75,7 +75,7 @@ void Win32MouseHandlerClass::Unknown_04()
 	Unknown_42F940(WM_ACTIVATEAPP, Unknown_4312C0);
 }
 
-void Win32MouseHandlerClass::Unknown_08()
+void Win32MouseHandlerClass::Remove_Message_Handlers()
 {
 	Remove_Message_Handler(WM_LBUTTONDOWN, (int (*)(int, int))Unknown_4316A0);
 	Remove_Message_Handler(WM_LBUTTONDBLCLK, (int (*)(int, int))Unknown_4316A0);
@@ -153,7 +153,7 @@ int Unknown_431490(int message, int wparam)	// NAME 1 [Unknown_431490, message, 
 
 int Unknown_4314C0(unsigned short button, bool up)
 {
-	if (!Unknown_42EE90()) {
+	if (!Window_Has_Focus()) {
 		return 0;
 	}
 	unsigned short flags = up ? 0x1000 : 0;
@@ -196,7 +196,7 @@ int Unknown_4314C0(unsigned short button, bool up)
 
 int Unknown_4316A0(unsigned int message, int wparam)
 {
-	if (!Unknown_42EE90()) {
+	if (!Window_Has_Focus()) {
 		return 0;
 	}
 	int result = -1;

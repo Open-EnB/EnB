@@ -57,8 +57,8 @@ static void Debug_Assert(const char *message) { Movie_Log("[wwassert] %s\n", mes
 static DWORD Ticks_Start;
 unsigned int Get_Milliseconds() { return timeGetTime() - Ticks_Start; }	// the client's 0x4A3B40
 int Unknown_9179D0() { return 0; }											// WW3D's device check: fine
-bool Unknown_42EA80(KernelEventClass *) { return false; }					// no input events
-void Unknown_42E8A0(KernelEventClass *) {}
+bool Peek_Event(KernelEventClass *) { return false; }					// no input events
+void Get_Event(KernelEventClass *) {}
 // 0xBDADC0's object as raw storage (ENBAssetManager is 0x408C bytes): kernel.cpp only sets its +0x4074, the base's
 // WW3D_Load_On_Demand, through an inline accessor; an ENBAssetManager instance would pull ww3d2's WW3DAssetManager
 // (assetmgr.obj, ww3d.obj) into the link

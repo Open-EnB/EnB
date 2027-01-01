@@ -398,7 +398,7 @@ void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknow
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		int selected = (Top + i == Selection);
 		if (Unknown0F0[i]->Is_Over(x, y) || selected) {

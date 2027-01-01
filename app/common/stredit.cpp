@@ -275,7 +275,7 @@ bool StringEditClass::Process_Key(KernelEventClass *event)
 				}
 				c = '\n';
 			} else {
-				c = (unsigned char)Unknown_42EB80(event);
+				c = (unsigned char)Get_Event_Char(event);
 				if (c == 0) { break; }
 				if (!isprint(c)) { break; }
 

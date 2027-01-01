@@ -203,7 +203,7 @@ void GMViewMissionsInterfaceClass::Update_Highlights()	// NAME 5 thunk probable;
 {
 	float x = 0.0f;
 	float y = 0.0f;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selected) {
 			RowTexts[i]->Set_Has_Focus(true);

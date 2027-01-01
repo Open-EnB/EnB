@@ -18,15 +18,15 @@ int KeyRepeatCount = 0;	// 0xBDAA84  // NAME 5 assert: 'KeyRepeatCount'
 // KeyboardHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 // MouseHandlerClass::Queue: unknown_42f360.cpp (its .bss slot, client 0xBDAAC4)
 
-int Unknown_42E390(int unknown1, int unknown2)
+int On_Destroy_Message(int message, int wparam)  // NAME 2 builder [message 2, wparam 2]: WM_DESTROY's handler
 {
 	PostQuitMessage(0);
 	return -1;
 }
 
-int Unknown_42E3B0(int unknown1, int unknown2)
+int Raise_Or_Lower_Window(int message, int raise)  // NAME 2 builder [message 2, raise 2]
 {
-	if (unknown2) {
+	if (raise) {
 		WINDOWPLACEMENT placement;
 		placement.length = sizeof(placement);
 		GetWindowPlacement(Main_Window, &placement);
@@ -44,7 +44,7 @@ int Unknown_42E3B0(int unknown1, int unknown2)
 	}
 }
 
-void Unknown_42E4A0(HWND window)
+void Init_Input(HWND window)  // NAME 2 builder [window 2]: makes the queue, keyboard, mouse and joystick
 {
 	INIClass ini;
 	ini.Load("..\\data\\input.ini");
@@ -65,14 +65,14 @@ void Unknown_42E4A0(HWND window)
 	else
 		Unknown_BDAA78 = new InputUnknownBDAA78Class;
 	std::fill_n(Unknown_BDA96C, INPUT_KEY_COUNT, 0);
-	Unknown_42F940(WM_DESTROY, Unknown_42E390);
+	Unknown_42F940(WM_DESTROY, On_Destroy_Message);
 	KeyRepeatCount = 0;
-	Unknown_42EE00(true);
+	Enable_Key_Repeat(true);
 }
 
-void Unknown_42E7B0()
+void Shutdown_Input()  // NAME 2 builder: deletes them
 {
-	Remove_Message_Handler(WM_DESTROY, Unknown_42E390);
+	Remove_Message_Handler(WM_DESTROY, On_Destroy_Message);
 	if (Unknown_BDA968)
 		delete Unknown_BDA968;
 	if (Unknown_BDAA70)
@@ -83,12 +83,12 @@ void Unknown_42E7B0()
 		delete Unknown_BDAA78;
 }
 
-void Unknown_42E820() { Unknown_BDAA74->Unknown_04(); }	// the mouse's slot +0x04, no caller  // NAME 1 [Unknown_42E820]: neutral (D10)
-void Unknown_42E840() { Unknown_BDAA74->Unknown_08(); }	// the mouse's slot +0x08, no caller  // NAME 1 [Unknown_42E840]: neutral (D10)
-void Unknown_42E860() { Unknown_BDAA70->Unknown_04(); }	// the keyboard's slot +0x04, no caller  // NAME 1 [Unknown_42E860]: neutral (D10)
-void Unknown_42E880() { Unknown_BDAA70->Unknown_08(); }	// the keyboard's slot +0x08, no caller  // NAME 1 [Unknown_42E880]: neutral (D10)
+void Add_Mouse_Handlers() { Unknown_BDAA74->Add_Message_Handlers(); }	// the mouse's slot +0x04, no caller  // NAME 2 builder: the mouse's handlers, no caller; was Unknown_42E820
+void Remove_Mouse_Handlers() { Unknown_BDAA74->Remove_Message_Handlers(); }	// the mouse's slot +0x08, no caller  // NAME 2 builder: the mouse's handlers, no caller; was Unknown_42E840
+void Add_Keyboard_Handlers() { Unknown_BDAA70->Add_Message_Handlers(); }	// the keyboard's slot +0x04, no caller  // NAME 2 builder: the keyboard's handlers, no caller; was Unknown_42E860
+void Remove_Keyboard_Handlers() { Unknown_BDAA70->Remove_Message_Handlers(); }	// the keyboard's slot +0x08, no caller  // NAME 2 builder: the keyboard's handlers, no caller; was Unknown_42E880
 
-void Unknown_42E8A0(KernelEventClass *event)
+void Get_Event(KernelEventClass *event)  // NAME 2 builder [event 2]: takes the next event, waiting for one
 {
 	if (TrackMouseCounter > 0) {
 		if (Unknown_BDA968->Peek(*event)) {
@@ -101,12 +101,12 @@ void Unknown_42E8A0(KernelEventClass *event)
 		event->Unknown0C = GetTickCount();
 		return;
 	}
-	while (!Unknown_42EA80(event)) {
+	while (!Peek_Event(event)) {
 	}
 	Unknown_BDA968->Get(*event);
 }
 
-bool Unknown_42EA80(KernelEventClass *event)
+bool Peek_Event(KernelEventClass *event)  // NAME 2 builder [event 2]: the next event, kept in the queue
 {
 	if (Unknown_BDA968->Peek(*event))
 		return true;
@@ -127,7 +127,7 @@ bool Add_Event(KernelEventClass *event)
 	return Unknown_BDA968->Add(*event);
 }
 
-char Unknown_42EB80(KernelEventClass *event)
+char Get_Event_Char(KernelEventClass *event)  // NAME 2 builder [event 2]: ToAscii of a key press
 {
 	if (event->Flags & 0x1000)
 		return 0;
@@ -151,12 +151,12 @@ char Unknown_42EB80(KernelEventClass *event)
 	return buffer[0];
 }
 
-bool Unknown_42EC60(int key, int unknown2)	// NAME 3 agree qwen+sonnet [key, unknown2 1 neutral]: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1
+bool Is_Key_Down(int key, int check_modifiers)	// NAME 2 builder [key 2, check_modifiers 2]
 {
-	return Unknown_BDAA70->Unknown_0C(key, unknown2);
+	return Unknown_BDAA70->Is_Key_Down(key, check_modifiers);
 }
 
-float Unknown_42EC90()
+float Get_Pointer_X()  // NAME 2 builder: 0..1 of the window
 {
 	float x;
 	float y;
@@ -164,7 +164,7 @@ float Unknown_42EC90()
 	return(x);
 }
 
-float Unknown_42ECC0()
+float Get_Pointer_Y()  // NAME 2 builder: 0..1 of the window
 {
 	float x;
 	float y;
@@ -172,22 +172,22 @@ float Unknown_42ECC0()
 	return(y);
 }
 
-void Unknown_42ECF0(float *x, float *y)
+void Get_Pointer_Position(float *x, float *y)  // NAME 2 builder [x 2, y 2]: 0..1 of the window
 {
 	Unknown_BDAA74->Get_Position(x, y);
 }
 
-void Unknown_42ED20(float x, float y)
+void Set_Pointer_Position(float x, float y)  // NAME 2 builder [x 2, y 2]: the mouse's Set_Pos
 {
 	Unknown_BDAA74->Set_Pos(x, y);
 }
 
-void Unknown_42ED80()
+void Center_Pointer()  // NAME 2 builder: Set_Pos(0.5, 0.5)
 {
 	Unknown_BDAA74->Set_Pos(0.5f, 0.5f);
 }
 
-void Unknown_42EDB0()
+void Update_Pointer()  // NAME 2 builder: confines the mouse once a frame while the window has the focus
 {
 	if (GetForegroundWindow() == Main_Window) {
 		KernelClass *kernel = KernelClass::Get_Instance();
@@ -287,7 +287,7 @@ void Unknown_42EDB0()
 
 
 
-bool Unknown_42EE00(bool enable)
+bool Enable_Key_Repeat(bool enable)  // NAME 2 builder [enable 2]: counted
 {
 	if (enable)
 		KeyRepeatCount++;
@@ -300,7 +300,7 @@ bool Unknown_42EE00(bool enable)
 	return Unknown_BDAA70->Set_Key_Repeat(enable);
 }
 
-bool Unknown_42EE90()
+bool Window_Has_Focus()  // NAME 2 builder
 {
 	return GetForegroundWindow() == Main_Window;
 }
@@ -332,7 +332,7 @@ bool KeyQueueClass::Add(KernelEventClass &event)
 **	zeroing): the client calls it from Init's new[] loop. A body of the precompiled header (/YX): it stands there
 **	with <windows.h> and ini.h ahead of input.h, as in inpdsp.cpp, and one-statement ifs without braces. At 0x42E6AA it clears the 0x103 key bytes,
 **	then at 0x42E6D3 sets KeyRepeatCount to 1 and calls the keyboard's slot +0x10 with true.
-**	Unknown_42EE00(true) inlines that increment and call after the reset.
+**	Enable_Key_Repeat(true) inlines that increment and call after the reset.
 **	0x42EC60 (the button-down query: the keyboard's slot +0x0C) is FontSys 0x6CD6F0's and
 **	the gadgets' click test.
 **	The key table's bound is sizeof (0x40C bytes) where the table has 0x103 dwords: the client's.

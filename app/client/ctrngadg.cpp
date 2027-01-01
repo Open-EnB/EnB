@@ -68,7 +68,7 @@ bool CameraTurnGadget::Is_Over(float x, float y)
 {
 	if (Gadget2DClass::Is_Over(x, y)) {
 		if (!Unknown44) return(true);
-		if (!Unknown_42EC60(0x12, 0) && (Unknown_42EC60(0x10, 0) || Unknown_42EC60(0x11, 0))) return(true);	// VK_MENU; VK_SHIFT, VK_CONTROL
+		if (!Is_Key_Down(0x12, 0) && (Is_Key_Down(0x10, 0) || Is_Key_Down(0x11, 0))) return(true);	// VK_MENU; VK_SHIFT, VK_CONTROL
 	}
 	return(false);
 }
@@ -119,10 +119,10 @@ bool CameraTurnGadget::Is_Over(float x, float y)
 // @0x50ABC0
 bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
-	if (!Unknown_42EE90() || !((SpaceClientClass *)Client)->Has_Focus()) return(false);
-	bool alt = Unknown_42EC60(0x12, 0);					// VK_MENU
-	bool shift = !alt && Unknown_42EC60(0x10, 0);		// VK_SHIFT
-	bool ctrl = !alt && Unknown_42EC60(0x11, 0);		// VK_CONTROL
+	if (!Window_Has_Focus() || !((SpaceClientClass *)Client)->Has_Focus()) return(false);
+	bool alt = Is_Key_Down(0x12, 0);					// VK_MENU  // NAME 2 builder
+	bool shift = !alt && Is_Key_Down(0x10, 0);		// VK_SHIFT  // NAME 2 builder
+	bool ctrl = !alt && Is_Key_Down(0x11, 0);		// VK_CONTROL  // NAME 2 builder
 	if (LastX == x && LastY == y) return(false);
 	LastX = x;
 	LastY = y;
@@ -183,7 +183,7 @@ bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigne
 			else if (zoom > 10.0f) zoom = 10.0f;
 			((SpaceClientClass *)Client)->CameraManager->Set_Distance(zoom);
 			((SpaceClientClass *)Client)->CameraManager->Unknown28 = true;
-			Unknown_42ED20(0.5f, 0.5f);
+			Set_Pointer_Position(0.5f, 0.5f);
 			Client->As_Space_Client()->Mouse->Unknown_5153B0();
 			return(true);
 		} else {
@@ -205,7 +205,7 @@ bool CameraTurnGadget::Action(KernelEventClass *event, float x, float y, unsigne
 			((SpaceClientClass *)Client)->CameraManager->Unknown28 = true; } else goto release;
 		}
 	}
-	Unknown_42ED20(0.5f, 0.5f);
+	Set_Pointer_Position(0.5f, 0.5f);
 	Client->As_Space_Client()->Mouse->Unknown_5153B0();
 	return(true);
 release:

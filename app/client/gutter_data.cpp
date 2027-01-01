@@ -467,7 +467,7 @@ void GutterDataClass::Update_Labels()
 	float offset_x;
 	float offset_y;
 	if (cursor) {
-		Unknown_42ECF0(&label_pos.X, &label_pos.Y);
+		Get_Pointer_Position(&label_pos.X, &label_pos.Y);
 		float mouse_height = mouse->Unknown20;
 		label_pos.X -= mouse->HotSpotX * 0.5f; label_pos.Y += mouse_height * 0.5f;
 		horizontal = Pick_Justify(old_horizontal, label_pos.X, 3, 4);

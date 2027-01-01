@@ -1056,7 +1056,7 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 		float x;
 		float y;
 		float top, left, width, height;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -1139,7 +1139,7 @@ void StarbaseAvatarCreationInterface::Update_Color()
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);

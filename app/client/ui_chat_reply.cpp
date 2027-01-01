@@ -12,7 +12,7 @@
 #include "vector2.h"
 #include "sclient.h"
 #include "..\shared\auth_product.h"
-#include "..\input\input.h"	// Unknown_42ECF0
+#include "..\input\input.h"	// Get_Pointer_Position
 
 // 0x56E170
 UIChatReplyListOptionStruct::UIChatReplyListOptionStruct() :
@@ -123,7 +123,7 @@ void ChatReplyInterface::Activate()
 		InterfaceSortScopeClass scope(this);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));

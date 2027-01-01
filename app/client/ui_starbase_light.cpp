@@ -54,7 +54,7 @@
 
 
 #include "..\shared\ro_funcs.h"	// 0x496AE0, 0x496C00, 0x497300
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0: the pointer, 0..1)
 
 
 
@@ -523,7 +523,7 @@ void StarbaseLightInterface::Unknown_647B30()
 		ColorPad->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);

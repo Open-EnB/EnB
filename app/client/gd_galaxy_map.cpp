@@ -97,7 +97,7 @@ bool GalaxyMapGadgetClass::Action(KernelEventClass *event, float x, float y, uns
 		}
 		if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this)) {
 			PIPSceneGadget::Action(event, x, y, mask);
-			if (Unknown_42EC60(0x11, 0)) {
+			if (Is_Key_Down(0x11, 0)) {
 				Unknown_6692E0();
 			} else if (mask & LEFTHELD) {
 				Unknown_6693A0();

@@ -1342,7 +1342,7 @@ void StarbaseViewClass::Update_Mouse_Text()
 	if (MouseText) {
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		if (Client->As_Space_Client()->Mouse->Get_Cursor() == 5) {
 			y = WWMath::Min(1.0f, y + 0.02f);
 		} else {

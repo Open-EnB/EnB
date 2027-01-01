@@ -2097,10 +2097,10 @@ int main(int argc, char **argv)
 	}
 	Hook_Get_Ticks();
 	Hook_Audio_Functions();
-	// Unknown_42EDB0 (input.cpp, real now) polls the mouse only when GetForegroundWindow() is the game window
+	// Update_Pointer (input.cpp, real now) polls the mouse only when GetForegroundWindow() is the game window
 	// Main_Window; a window that is never the foreground one keeps it from the mouse object (not created here)
 	Main_Window = (HWND)1;
-	// Unknown_42EA80 (input.cpp, real now) peeks the key queue: an empty real one (no events, no mouse tracking)
+	// Peek_Event (input.cpp, real now) peeks the key queue: an empty real one (no events, no mouse tracking)
 	Unknown_BDA968 = new KeyQueueClass;
 	SetUnhandledExceptionFilter(Crash_Filter);
 	{

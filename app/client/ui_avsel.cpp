@@ -728,7 +728,7 @@ void AvatarSelectionInterface::Update_Highlight()
 	if (!Unknown0F8 && !Unknown0F9 && !Unknown0FA && !Unknown0FB && !Unknown0FC && !Unknown0FD && DeletingSlot == -1 &&
 		CooldownTimer == 0.0f && !Unknown095 && !Unknown094 && !BuddyReferralUI) {
 		float x, y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		for (int i = 0; i < 5; i++) {
 			if (AvatarGadgets[i] && AvatarGadgets[i]->Is_Over(x, y) && SelectedSlot != i && y < 0.85f) {
 				highlighted = true;

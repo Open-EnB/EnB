@@ -215,7 +215,7 @@ void RadioAdminInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unk
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selection) {
 			Texts[i]->Set_Has_Focus(true);

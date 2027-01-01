@@ -39,9 +39,9 @@ bool KeyPressGadget::Action(KernelEventClass *event, float x, float y, unsigned 
 	}
 	if (Event.Key == 0) {
 		Event.Flags = 0;
-		if (Unknown_42EC60(0x10, 0)) Event.Flags |= 0x100;
-		if (Unknown_42EC60(0x11, 0)) Event.Flags |= 0x200;
-		if (Unknown_42EC60(0x12, 0)) Event.Flags |= 0x400;
+		if (Is_Key_Down(0x10, 0)) Event.Flags |= 0x100;
+		if (Is_Key_Down(0x11, 0)) Event.Flags |= 0x200;
+		if (Is_Key_Down(0x12, 0)) Event.Flags |= 0x400;
 	}
 	if (Unknown44 && Event.Flags == 0 && Event.Key == 0) {
 		Enable(false);

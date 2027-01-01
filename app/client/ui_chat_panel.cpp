@@ -76,7 +76,7 @@
 
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
-#include "..\input\input.h"	// Unknown_42EC60 (0x42EC60): *0xBDAA70's slot +0x0C
+#include "..\input\input.h"	// Is_Key_Down (0x42EC60): *0xBDAA70's slot +0x0C
 
 
 
@@ -1255,7 +1255,7 @@ void ChatPanelInterface::Unknown_567760()
 			ReplyList->Deactivate();
 			ReplyListMode = 0;
 		}
-		if (!Unknown_42EC60(1, 0) && !Unknown_42EC60(2, 0)) {
+		if (!Is_Key_Down(1, 0) && !Is_Key_Down(2, 0)) {
 			Unknown1F0 = true;
 			return;
 		}

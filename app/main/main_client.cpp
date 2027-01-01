@@ -64,7 +64,7 @@
 
 // input.cpp, the window, the render state, display.cpp, deffont.cpp
 #include "..\input\w32window.h"	// Create_Main_Window: the 'Earth & Beyond' window
-#include "..\input\input.h"	// Unknown_42E4A0 (start-up), Unknown_42EE00 (key repeat), Unknown_42E7B0 (shut-down)
+#include "..\input\input.h"	// Init_Input (start-up), Enable_Key_Repeat (key repeat), Shutdown_Input (shut-down)
 
 
 #include "..\input\winmsg.h"	// Unknown_42F940 / Remove_Message_Handler: the window-message handlers
@@ -478,8 +478,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	}
 
 	Unknown_Debug_Begin_Step("initializing input handler");
-	Unknown_42E4A0(MainWindow);
-	Unknown_42EE00(0);
+	Init_Input(MainWindow);
+	Enable_Key_Repeat(0);
 	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("starting winsock services");
@@ -662,7 +662,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("uninitializing input handler");
-	Unknown_42E7B0();
+	Shutdown_Input();
 	Debug_End_Step("ok");
 
 	Unknown_Debug_Begin_Step("shutting down winsock services");

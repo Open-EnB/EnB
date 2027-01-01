@@ -7,7 +7,7 @@
 #include "vector3.h"
 #include "..\shared\g_assert.h"
 #include <math.h>
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0): the pointer's position, 0..1
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0): the pointer's position, 0..1
 #include "..\shared\auth_product.h"
 // mousetbl.cpp's table (0xBE7C70, filled by 0x7228C0: 'arrow_blank.tga', 'arrow.tga', 'cursor_w.tga' ...)
 #include "mousetbl.h"
@@ -142,7 +142,7 @@ void LoginUnknown18Class::Update()
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	if (fabs(Unknown14 - x) > 0.0001f || fabs(Y - y) > 0.0001f) {
 		Unknown14 = x;
 		Y = y;

@@ -305,7 +305,7 @@ void ComboboxInterface::Update_Render() {
 	Update_Drop_Down();
 	if (ArrowHidden && State == 3) {
 		if (!Is_Pointer_Over()) {
-			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
+			if (Is_Key_Down(1, 0) || Is_Key_Down(2, 0)) {
 				Toggle_Drop_Down();
 			}
 		}
@@ -607,7 +607,7 @@ void ComboboxInterface::Set_Hover_Only(int first, int last)
 bool ComboboxInterface::Is_Pointer_Over()
 {
 	float x, y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	if (TextField->Is_Over(x, y)) {
 		return(true);
 	}

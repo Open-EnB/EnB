@@ -61,7 +61,7 @@
 
 
 
-#include "..\input\input.h"	// Unknown_42EC60 (cdecl: the input object *0xBDAA70's slot +0x0C)
+#include "..\input\input.h"	// Is_Key_Down (cdecl: the input object *0xBDAA70's slot +0x0C)
 
 
 
@@ -166,7 +166,7 @@ void ShortcutInterface::Update_Render()
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_612430();
 	}
-	bool down = Unknown_42EC60(0x12, 0);
+	bool down = Is_Key_Down(0x12, 0);  // NAME 2 builder
 	if (down != UnknownB4) {
 		UnknownB4 = down;
 		if (down) {

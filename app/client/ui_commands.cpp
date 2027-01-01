@@ -179,7 +179,7 @@ void CommandsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Upda
 void CommandsInterface::Update_Selection_Highlight()
 {
 	float x, y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Top + i == Selected) {
 			RowFonts[i]->Set_Has_Focus(true);

@@ -525,7 +525,7 @@ void TextEditorGadget::Activate()
 			LastEventMask = 1;
 		}
 		Sticky_Acquire();
-		Unknown_A8 = Unknown_42EE00(true);
+		Unknown_A8 = Enable_Key_Repeat(true);
 		if (Unknown60) {
 			Edit->Clear();
 			Unknown60 = false;
@@ -540,7 +540,7 @@ void TextEditorGadget::Drop_Focus()
 {
 	if (LeftStuckOn == this) {
 		Sticky_Release();
-		Unknown_42EE00(Unknown_A8);
+		Enable_Key_Repeat(Unknown_A8);
 	}
 }
 
@@ -557,7 +557,7 @@ bool TextEditorGadget::Unknown_6732A0()
 		LastEventMask = 1;
 		Clear_Sticky();
 		Sticky_Acquire();
-		Unknown_A8 = Unknown_42EE00(true);
+		Unknown_A8 = Enable_Key_Repeat(true);
 		return true;
 	}
 	return false;

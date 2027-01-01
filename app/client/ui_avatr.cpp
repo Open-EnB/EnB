@@ -79,7 +79,7 @@ class AABoxClass;
 // (the client's 0x5860B0 reads the pointer from its first slot and returns nothing in eax)
 
 
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0: the pointer, 0..1)
 
 #include "..\shared\ro_funcs.h"	// 0x495FD0, 0x496AE0, 0x496C00, 0x497300
 #include "..\main\unknown_4441e0.h"	// GlobalRandom (0xBDBB84)
@@ -1497,7 +1497,7 @@ void AvatarCreationInterface::Update_Morph_Pull(int which)
 		gadget->Get_Bounding_Box(box);
 		float x;
 		float y; float top, left, width, height;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -1593,7 +1593,7 @@ void AvatarCreationInterface::Update_Color()
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);

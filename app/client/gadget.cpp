@@ -442,18 +442,18 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 	KernelEventClass event;	// NAME 3 agree qwen+sonnet
 	LastEventGadget = NULL;
 	LastEventMask = 0;
-	bool got = Unknown_42EA80(&event);
+	bool got = Peek_Event(&event);  // NAME 2 builder
 	while (got) {
-		Unknown_42E8A0(&event);
+		Get_Event(&event);
 		if (event.Key != 0x10 && event.Key != 0x11 && event.Key != 0x12) {
 			break;
 		}
-		got = Unknown_42EA80(&event);
+		got = Peek_Event(&event);
 	}
 	if (event.Key == 0) {
 		event.Key = 0;
 		event.Flags = 0;
-		Unknown_42ECF0(&event.Unknown04, &event.Unknown08);
+		Get_Pointer_Position(&event.Unknown04, &event.Unknown08);
 		event.Unknown0C = 0;
 	}
 	LastProcessedEvent = event;
@@ -479,8 +479,8 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 
 	}
 	if (event.Key == 0 || event.Key == 1 || event.Key == 2 || event.Key == 0x10 || event.Key == 0x11 || event.Key == 0x12) {
-		if (Unknown_42EC60(1, 0)) { mask |= LEFTHELD; } else { mask |= LEFTUP; }
-		if (Unknown_42EC60(2, 0)) { mask |= RIGHTHELD; } else { mask |= RIGHTUP; }
+		if (Is_Key_Down(1, 0)) { mask |= LEFTHELD; } else { mask |= LEFTUP; }
+		if (Is_Key_Down(2, 0)) { mask |= RIGHTHELD; } else { mask |= RIGHTUP; }
 	}
 
 	GadgetClass *handled = NULL;

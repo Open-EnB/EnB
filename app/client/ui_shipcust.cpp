@@ -1363,7 +1363,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 		Unknown24C->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		float px = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		px = WWMath::Min(px, box.Center.X + box.Extent.X);

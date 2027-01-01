@@ -40,7 +40,7 @@ void Load_Test_Effects(const char *ini);					// 0x74CA90 (sclient.cpp's attribut
 #include "co_player_relationship.h"				// Unknown_70A7E0 (gutter_color.ini), Unknown_70AD70, Unknown_70BAC0
 #include "client_lego_impl.h"							// the bone maps of cbasset.ini: Init_Bone_Maps 0x729BF0, Shutdown_Bone_Maps 0x729D60
 #include "mv3dview.h"									// Movie3DViewClass: view mode 3
-#include "..\input\input.h"						// Main_Window 0xBDAA7C, Unknown_42EDB0 / 42EA80 / 42E8A0
+#include "..\input\input.h"						// Main_Window 0xBDAA7C, Update_Pointer / 42EA80 / 42E8A0
 #include "..\shared\auth_product.h"
 // The object at 0xC404D8 is WWAudioClass::_theInstance (WWAudioClass's ctor and dtor set it): the constructor
 // sets its +0x19A5, which queues sounds started during the load
@@ -840,7 +840,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 			// The two calls are direct in the client. Grouping the handlers here is inferred.
 			const std::pair<void (SpaceClientClass::*)(KernelEventClass), void (SpaceClientClass::*)(KernelEventClass *)>
 				handlers(&SpaceClientClass::Handle_Unused_Event, &SpaceClientClass::Dispatch_Event);  // NAME 2 [handlers 2]: 0x742EDC and 0x742F1C
-			Unknown_42EDB0();
+			Update_Pointer();
 			if (GadgetList) {
 				int i = 0;
 				do {
@@ -854,8 +854,8 @@ int SpaceClientClass::Do_Frame(bool focused)
 					}
 				} while ((LastEventMask & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
 			} else {
-				if (Unknown_42EA80(&event)) {
-					Unknown_42E8A0(&event);
+				if (Peek_Event(&event)) {
+					Get_Event(&event);
 				}
 				(this->*handlers.second)(&event);
 			}
@@ -1063,13 +1063,13 @@ void SpaceClientClass::Dispatch_Event(KernelEventClass *event)
 // 0x743440 (no caller in the client: dead code kept): Do_Frame's input block as a function; 0x7436A0's answer unused
 void SpaceClientClass::Process_Input_Events() {
 	if (LoadingView && LoadingView->IsLoading) return;
-	KernelEventClass event; Unknown_42EDB0();
+	KernelEventClass event; Update_Pointer();  // NAME 2 builder
 	if (GadgetList) { int i = 0;	// NAME 1 neutral: the loop's counter
 		do { event = GadgetClass::Process_Input(GadgetList);
 			if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else On_Key_Event(event); }
 		} while ((LastEventMask & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
-	} else { if (Unknown_42EA80(&event)) Unknown_42E8A0(&event);
+	} else { if (Peek_Event(&event)) Get_Event(&event);
 		if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 			if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else On_Key_Event(event); } } }
 

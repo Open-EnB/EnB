@@ -287,7 +287,7 @@ void FindMembersInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Un
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 8; i++) {
 		if (RowButtons[i]->Is_Over(x, y)) {
 			RowTexts[i].Name->Set_Has_Focus(true);

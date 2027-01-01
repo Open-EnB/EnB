@@ -20166,21 +20166,21 @@
  },
  {
   "address": "0x42EF90",
-  "symbol": "?Unknown_04@NullKeyboardHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_04",
-  "replaces": "?Unknown_04@InputUnknownAE7160Class@@UAEXXZ"
+  "symbol": "?Add_Message_Handlers@NullKeyboardHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_04; name by description (2027-01-02, nam4): Add_Message_Handlers for 0x42EF90; was Unknown_04",
+  "replaces": "?Unknown_04@NullKeyboardHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42EFB0",
-  "symbol": "?Unknown_08@NullKeyboardHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_08",
-  "replaces": "?Unknown_08@InputUnknownAE7160Class@@UAEXXZ"
+  "symbol": "?Remove_Message_Handlers@NullKeyboardHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_08; name by description (2027-01-02, nam4): Remove_Message_Handlers for 0x42EFB0; was Unknown_08",
+  "replaces": "?Unknown_08@NullKeyboardHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42EFD0",
-  "symbol": "?Unknown_0C@NullKeyboardHandlerClass@@UAE_NHH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_0C",
-  "replaces": "?Unknown_0C@InputUnknownAE7160Class@@UAE_NHH@Z"
+  "symbol": "?Is_Key_Down@NullKeyboardHandlerClass@@UAE_NHH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_0C; name by description (2027-01-02, nam4): Is_Key_Down for 0x42EFD0; was Unknown_0C",
+  "replaces": "?Unknown_0C@NullKeyboardHandlerClass@@UAE_NHH@Z"
  },
  {
   "address": "0x42EFF0",
@@ -20202,15 +20202,15 @@
  },
  {
   "address": "0x42F090",
-  "symbol": "?Unknown_04@DirectMouseHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_04",
-  "replaces": "?Unknown_04@InputUnknownAE7134Class@@UAEXXZ"
+  "symbol": "?Add_Message_Handlers@DirectMouseHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_04; name by description (2027-01-02, nam4): Add_Message_Handlers for 0x42F090; was Unknown_04",
+  "replaces": "?Unknown_04@DirectMouseHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42F0B0",
-  "symbol": "?Unknown_08@DirectMouseHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_08",
-  "replaces": "?Unknown_08@InputUnknownAE7134Class@@UAEXXZ"
+  "symbol": "?Remove_Message_Handlers@DirectMouseHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_08; name by description (2027-01-02, nam4): Remove_Message_Handlers for 0x42F0B0; was Unknown_08",
+  "replaces": "?Unknown_08@DirectMouseHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42F0D0",

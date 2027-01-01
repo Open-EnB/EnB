@@ -245,7 +245,7 @@ void PlayerOptionsInterface::Update_Highlights()
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown0DC[i]->Is_Over(x, y) || Top + i == Selection) {
 			Unknown0F8[i]->Set_Has_Focus(true);

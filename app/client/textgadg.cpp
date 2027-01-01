@@ -299,7 +299,7 @@ void TextGadgetClass::Activate(bool on)
 		} else if (_ActiveUI == this) {
 			_ActiveUI = NULL;
 		}
-		Unknown_42EE00(Active);
+		Enable_Key_Repeat(Active);
 		Dirty = true;
 	}
 }

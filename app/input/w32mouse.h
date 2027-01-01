@@ -25,8 +25,8 @@ class Win32MouseHandlerClass : public MouseHandlerClass
 public:
 	Win32MouseHandlerClass(KeyQueueClass *queue);									// 0x430D90
 	virtual ~Win32MouseHandlerClass();												// 0x430EB0 (scalar deleting)
-	virtual void Unknown_04();														// 0x430F50
-	virtual void Unknown_08();														// 0x4310E0
+	virtual void Add_Message_Handlers();														// 0x430F50  // NAME 2 builder: the base's; was Unknown_04
+	virtual void Remove_Message_Handlers();														// 0x4310E0  // NAME 2 builder: the base's; was Unknown_08
 	protected: virtual void Get_Pixel_Pos(int *x, int *y); public:								// 0x431900  // NAME 5 thunk probable [x 1, y 1] ; was Get_Pixel_Position
 	virtual void Get_Position(float *x, float *y);									// 0x431950
 	virtual void Set_Pixel_Position(int x, int y);									// 0x431C30

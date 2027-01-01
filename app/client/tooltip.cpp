@@ -18,7 +18,7 @@
 #include "..\shared\g_assert.h"
 #include "aabox.h"
 #include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's tooltip.obj has no _PermStringInit initialiser (auxdata.h's permstr.h); PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
-#include "..\input\input.h"	// Unknown_42EC60
+#include "..\input\input.h"	// Is_Key_Down
 
 
 // 0x51C800's element: unknown_51c800.h (the line count kept for the FAIL_IFs below)
@@ -252,7 +252,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 		}
 		ShowTime += delay;
 		GadgetClass::Get_Gadget_Signals().Add(CurGadget, this, &ToolTipClass::On_Destroy_Gadget);
-		if (Unknown_42EC60(0x12, 0)) {
+		if (Is_Key_Down(0x12, 0)) {
 			if (CurGadget->TooltipName) {
 				UIViewClass *view = View->Unknown_20();	// NAME 2 builder: the client view, if available
 				if (view && ((UIClientViewClass *)view)->Get_Client()) {

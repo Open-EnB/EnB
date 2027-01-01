@@ -457,7 +457,7 @@ void GuildInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown11C[i]->Is_Over(x, y) || Top + i == Selection) {
 			NameFonts[i]->Set_Has_Focus(true);

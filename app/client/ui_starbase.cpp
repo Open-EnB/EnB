@@ -54,7 +54,7 @@
 
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
-#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+#include "..\input\input.h"	// Get_Pointer_Position / Is_Key_Down (input.cpp)
 
 
 
@@ -2008,7 +2008,7 @@ void StarbaseInterface::Update_Movement()
 		busy = Settings_Accessor()->Unknown34 || panel->UnknownEC;
 
 	}
-	if (!Unknown_42EC60(2, 0)) {
+	if (!Is_Key_Down(2, 0)) {
 		IsMouseSteering = false;
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting
@@ -2041,8 +2041,8 @@ void StarbaseInterface::Update_Movement()
 	}
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
-	bool key = Unknown_42EC60(0x11, 0);
+	Get_Pointer_Position(&x, &y);
+	bool key = Is_Key_Down(0x11, 0);  // NAME 2 builder
 	if (OptionManagerClass::Instance->Get_Bool("Starbase_Default_Run")) {
 		UnknownC0.D->Avatar->Set_Running(true);
 	} else {
@@ -2527,7 +2527,7 @@ void StarbaseInterface::Place_Own_Avatar(const Matrix3D &transform)
 	TiltDownHeld = false;
 	IsMouseSteering = false;
 	IsAutoForward = false;
-	if (Unknown_42EC60(2, 0)) {
+	if (Is_Key_Down(2, 0)) {
 		IsMouseSteering = true;
 	}
 	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
@@ -2580,7 +2580,7 @@ void StarbaseInterface::Place_Own_Avatar_At_Bone(const char *name, bool snap_cam
 	TiltDownHeld = false;
 	IsMouseSteering = false;
 	IsAutoForward = false;
-	if (Unknown_42EC60(2, 0)) {
+	if (Is_Key_Down(2, 0)) {
 		IsMouseSteering = true;
 	}
 	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
@@ -3873,7 +3873,7 @@ void StarbaseInterface::Stop_Movement()
 // 0x641B70
 void StarbaseInterface::Restore_Movement_Keys()
 {
-	if (Unknown_42EC60(2, 0)) {
+	if (Is_Key_Down(2, 0)) {
 		IsMouseSteering = true;
 	}
 	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);

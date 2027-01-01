@@ -724,7 +724,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 #include "wwprofile.h"
 #include "..\..\wwlib\wwstring.h"
 #include <string.h>
-#include "..\input\input.h"	// Unknown_42EC60, Unknown_42ECF0
+#include "..\input\input.h"	// Is_Key_Down, Get_Pointer_Position
 
 // (ColorInfo / EffectsInfo: fontdatabase.h's; blank lines keep the assert's __LINE__)
 
@@ -802,7 +802,7 @@ bool FontSys::Is_Mouse_Over()
 	float sy = (float)Height * 0.0020833334f;	// 1 / 480  // NAME 2 builder
 	float x;	// NAME 2 builder
 	float y;	// NAME 2 builder
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	x = (float)Width * x - (float)(Width / 2);
 	y = (float)(Height / 2) - (float)Height * y;
 	if (Unknown250 == 1) {
@@ -876,7 +876,7 @@ bool FontSys::Unknown_6CD6F0()
 		Unknown274[8] = 0;
 		return false;
 	}
-	if ((Unknown250 == 1 && Unknown301) || (Unknown250 == 2 && Unknown_42EC60(1, 0) && Unknown274[7] > 0)) {
+	if ((Unknown250 == 1 && Unknown301) || (Unknown250 == 2 && Is_Key_Down(1, 0) && Unknown274[7] > 0)) {
 		Unknown274[8] = (int)(Info.TriggerTime * 1000.0f);
 		Unknown270 = 0;
 		Unknown274[0] = 0;

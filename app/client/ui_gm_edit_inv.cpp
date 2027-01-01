@@ -225,7 +225,7 @@ void GMEditInvInterfaceClass::Update_Highlights()	// NAME 5 thunk probable; was 
 	float x = 0.0f;
 	float y = 0.0f;
 
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) != false || Top + i == Selected || Is_Heading(Top + i)) {	// (the over test spelt != false: slot +0x60 0x6B0040 calls this function out of line, as the client)
 			RowTexts[i]->Set_Has_Focus(true);

@@ -18,7 +18,7 @@
 #include "vector4.h"
 #include "wwmath.h"
 #include "..\shared\auth_product.h"
-#include "..\input\input.h"	// Unknown_42ECF0
+#include "..\input\input.h"	// Get_Pointer_Position
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0, Unknown_496C00
 #include "unknown_585920.h"	// UIAvatrPullClass
 
@@ -263,7 +263,7 @@ void DebugLightInterface::Update_Color_Pad()
 		Pull->Gadget->Get_Bounding_Box(box);
 		float y;
 		float x;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
