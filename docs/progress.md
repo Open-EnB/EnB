@@ -4,6 +4,20 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2027-01-01 (day; coordinator session on run/2027-01-01-day, PR #872, the user at hand): the last three budget devices without client evidence are gone; VC6's inline rule read out of C2.DLL
+
+- **Landed first:** contributors' #865, #866, #867 on master, master into #864, #864 merged by the user; build/2004-02-05 pushed at b0f8a50a3.
+- **0x5F3770 exact without its seven dead reads** (reg): the two card type searches are `std::find_if` with a predicate. Measured: 0 pairs lost, image unchanged. A second witness:
+  without case 0x17 the function is 15,072 bytes, the size the stage-1 slot (18,848) asks of February's. Inferred: that case 0x17 (the X3 card's four literals) is what March added.
+- **0x6987A0 exact without Apply_Room_Flag** (dev): the packet's table translations are functions; the assert lines of retail and of EA's 2002 build leave no room for them in the body, and one
+  source gives both (0x6523B0 but for its entry's size and the line numbers).
+- **ProjectedDecalClass holds a Vector3** (dev): its two written copy members were the implicit ones.
+- **The inline rule** (reg and dev, read independently and agreeing): workflow.md §3.1, `tools/vc6/inlinetrace.py` (5,797 of 5,797 budgets replayed, nulls 10 to 47 %).
+- **Symbol pads** (pad): already gone (D279); comments corrected. Folding kv_string_encoder.h into kv_encoder_base.h costs 20 image bytes: parked under 0x4B4C50.
+- **Calls:** 'assert lines' is an evidence kind of the budget board. The translation functions that #752, #798 and #809 removed are back, on two builds' assert lines. The stage-1 stand-in of
+  ui_registration.cpp keeps its filler (737 gives 15,072): dropping case 0x17 there instead would give nothing more.
+- **Image:** 8,047,287 of 8,053,720 outside the thunk table, 136 bytes left, the same functions as at #864.
+
 ### 2027-01-01 (overnight coordinator run on run/2027-01-01, PR #864, the user away): one commit gives one image in every folder; 3,604 -> 136 bytes left outside the thunks
 
 - **Image** (`no-thunk`, strict two-stage link): 8,047,287 of 8,053,720 equal; `imageresidue.py`: 3,604 (22 December) -> 2,895 (baseline) -> 136 bytes. Pairs: 0 lost, 2 net (0x6A1180, 0x920E60) gained.
@@ -342,12 +356,12 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
    ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control); 0x68C160 (22, and about 33 that follow it: only a
    parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
    tried, placeholders stay, D319); skill_ability_names (the struct's name).
-2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. Check with
+2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. 0x5F3770 has no room for 2 more units of cost (`inlinetrace.py`). Check with
    `emitorder.py client app/input/inpkeys.cpp` and an exact link after such an edit.
 3. **Names** ([data/name-bounties.md](data/name-bounties.md)): `wordsearch.py` and the near hits of run 2027-01-01 (sigpass: 256 against 52.8 expected by
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
-4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): all rows settled. Without client evidence: 0x5F3770, aux_projected_decal.h's `operator=`, Apply_Room_Flag.
+4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): no device without client evidence is left (D302).
 5. **Contributors' work:** the boards are nearly drained; new kinds of rows with a clear end are needed (D334).
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
    parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.
