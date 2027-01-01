@@ -1247,8 +1247,8 @@ void CockpitInterface::Unknown_582190(ClientObjectClass *object, int arg)
 
 
 
-// 0x5821C0's inline copy of 0x584000
-inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >((AuxDataClass *)avatar->AuxData, "MaxSpeed"); bool ok = (t && t->Get_Value() != 0.0f); if (!ok) { sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper, holds 0x5821C0 (a copy of 0x584000)  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
+
+
 
 
 
@@ -1286,7 +1286,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 			if (max_speed && !lock_speed) {
 				lock_speed = Find_Valid<DeltaTemplate<bool> >(aux, "LockSpeed");
 			}
-			bool engine = Unknown_Cpit_Engine(this);
+			bool engine = Unknown_584000(true);	// NAME 2 builder: the avatar's engine is available
 			bool locked = lock_speed ? lock_speed->Get_Value() : false;	// NAME 2 builder: the speed lock's value (false without the field)
 			bool on = engine && !locked;	// NAME 3 agree qwen+sonnet
 			ThrottleButton->Enable(on);
