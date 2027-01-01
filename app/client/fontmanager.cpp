@@ -34,7 +34,7 @@ FontGroup::FontGroup(const char *name, RenderObjClass *object)  // NAME 2 builde
 FontGroup::~FontGroup()  // NAME 2 builder
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
-		style->second->Unknown_6D5140();
+		style->second->Destroy();
 	}
 	Styles.clear();
 	Id = 0;
@@ -83,8 +83,8 @@ void FontGroup::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *object)  
 		FontSys *style = new FontSys(copy, Id, 0);
 		style->ShowDelay = (int)((i * def->TimeSpacing + def->Wait) * 1000.0f);
 		style->Position.Y += i * def->Spacing * font_height;
-		style->Unknown470 = style->Position;
-		style->Unknown454 = WWMath::Max(style->Position.Y, lines_height - box_height + style->Position.Y);
+		style->HomePosition = style->Position;
+		style->LineStopY = WWMath::Max(style->Position.Y, lines_height - box_height + style->Position.Y);
 		style->LineCount = count;
 		style->CurrentLine = i + 1;
 		Add_Style(style);
@@ -140,14 +140,14 @@ void FontGroup::Set_State(int value)  // NAME 5 thunk probable [value 1]; was Un
 {
 	for (std::hash_map<std::string, FontSys *>::iterator it = Styles.begin(); it != Styles.end(); ++it) {	// NAME 2 builder [it 2]: walks Styles
 		std::hash_map<std::string, FontSys *>::const_iterator style = it;	// NAME 2 builder [style 2]: reads the current style at 0x6D2901
-		style->second->Unknown250 = value;
+		style->second->MouseArea = value;
 	}
 }
 
 void FontGroup::Unknown_6D07D0(int unknown)  // NAME 3 agree qwen+sonnet [unknown 1]
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
-		style->second->Unknown_6CE7D0(unknown);
+		style->second->Set_Effect_Phase(unknown);
 	}
 }
 
@@ -180,7 +180,7 @@ void FontGroup::Unknown_6D0A70(const char *name, const char *text)  // NAME 3 ag
 		std::hash_map<std::string, FontSys *>::iterator next = ++it;
 		if (strcmp(name, style->Info.StringID) == 0) {
 			def = style->Info;
-			style->Unknown_6D5140();
+			style->Destroy();
 			std::string key = "";
 			key = def.Unknown04.Is_Empty() ? (const char *)def.StringID : (const char *)def.Unknown04;
 			Styles.erase(key);

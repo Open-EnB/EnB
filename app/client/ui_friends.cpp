@@ -411,7 +411,7 @@ void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknow
 		} else {
 			Unknown114[i]->Set_Has_Focus(false);
 			Unknown130[i]->Set_Has_Focus(false);
-			if (stricmp(Unknown130[i]->Unknown_6D87D0(), "offline") == 0) {
+			if (stricmp(Unknown130[i]->Peek_Text(), "offline") == 0) {
 				Unknown114[i]->Set_Alpha(0.5f);
 				Unknown130[i]->Set_Alpha(0.5f);
 			}

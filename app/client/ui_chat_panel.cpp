@@ -709,7 +709,7 @@ void ChatPanelInterface::Show_Avatar_Name(bool on)
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("avatar_name_TSI05B", Interface_Mesh()));
 	FAIL_IF(!font) return;
 	if (on) {
-		if (strcmp(AvatarName.c_str(), font->Unknown_6D87D0()) != 0) font->Change_Text(AvatarName.c_str(), 0);
+		if (strcmp(AvatarName.c_str(), font->Peek_Text()) != 0) font->Change_Text(AvatarName.c_str(), 0);
 		if (Unknown120) {
 			Unknown_564150(true);
 			Unknown_564400(false);

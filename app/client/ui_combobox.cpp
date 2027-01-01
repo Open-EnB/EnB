@@ -80,8 +80,8 @@ void ComboboxTextGadget::Init()
 	Unknown_497240(Mesh->Peek_Object(), false);
 	Vector3 pos = Text->Get_Position();
 	AABoxClass box = Text->Get_Bounding_Box();  // NAME 2 builder
-	Text->Unknown4E4 = false;
-	Text->Unknown_6D88F0((int)pos.X, (int)(pos.Y + box.Extent.Y), (int)(Width + pos.X), (int)(pos.Y - box.Extent.Y));
+	Text->IsMouseEnabled = false;
+	Text->Set_Clip_Rect((int)pos.X, (int)(pos.Y + box.Extent.Y), (int)(Width + pos.X), (int)(pos.Y - box.Extent.Y));
 }
 
 // 0x578490: the pointer (0..1 across the screen) in the 640 x 480 layout the text sits in
@@ -97,7 +97,7 @@ bool ComboboxTextGadget::Is_Over(float x, float y)  // NAME 2 d24 [x 1, y 1]
 		} else {
 			IsHovered = false;
 		}
-		if ((!Selected || HoverOnly) && !IsHovered && strcmp(Text->Unknown_6D87D0(), "-send to:-") != 0) {
+		if ((!Selected || HoverOnly) && !IsHovered && strcmp(Text->Peek_Text(), "-send to:-") != 0) {
 			Text->Set_Has_Focus(false);
 		} else {
 			Text->Set_Has_Focus(true);

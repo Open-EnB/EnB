@@ -476,7 +476,7 @@ void Update_Name_Decal(RenderObjClass *model, const char *name, const Vector3 &c
 
 	FAIL_IF(font_32bit.Peek()->Get_Height() != 16) return;
 	Unknown_6D8B90Class *text = new Unknown_6D8B90Class;
-	text->Unknown_6D8DC0(&font_32bit, name, 4);
+	text->Print_Text(&font_32bit, name, 4);
 	TextureClass *name_texture = text->Texture;
 
 

@@ -2012,7 +2012,7 @@ void CockpitInterface::Unknown_5845A0()
 		} else {
 			(font = style.Peek())->ScaleRotationAlpha[2] = 0.5f;
 		}
-		font->Unknown4C5 = false;
+		font->IsMeshCurrent = false;
 	}
 }
 

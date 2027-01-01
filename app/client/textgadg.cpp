@@ -432,7 +432,7 @@ void FontSysEditGadget::Update()
 				}
 			}
 			Vector3 pos = Text->Get_Position();
-			Text->Unknown_6D88F0(Box.Center.X - Box.Extent.X + Unknown78, pos.Y + Box.Extent.Y, Box.Extent.X + Box.Center.X - Unknown78, pos.Y - Box.Extent.Y);
+			Text->Set_Clip_Rect(Box.Center.X - Box.Extent.X + Unknown78, pos.Y + Box.Extent.Y, Box.Extent.X + Box.Center.X - Unknown78, pos.Y - Box.Extent.Y);
 		}
 		Text->Change_Text(string, 0);
 		Unknown54 = 0;

@@ -68,7 +68,7 @@ GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapClass::Syste
 	Name->Change_Text(system->Name.c_str(), 0);
 	Name->Change_Color(Color);
 	Name->Set_Height(_name_scale);
-	Name->Unknown450 = 1;
+	Name->EndAction = 1;
 	switch (Placement) {
 		case GalaxyMapClass::SystemData::NAME_ABOVE: Name->Set_Justify(2, 0); break;
 		case GalaxyMapClass::SystemData::NAME_LEFT: Name->Set_Justify(0, 4); break;
@@ -103,7 +103,7 @@ void GalaxyMapSystemRObj::Set_Position(const Vector3 &v)
 void GalaxyMapSystemRObj::Add(SceneClass *scene)
 {
 	Name->Set_Hidden(0);
-	Name->Unknown_6CE7D0(0);
+	Name->Set_Effect_Phase(0);
 	Name->Add(scene);
 	DynamicMeshClass::Add(scene);
 }
@@ -195,10 +195,10 @@ void GalaxyMapSystemRObj::Unknown_7B3700(bool on)
 	if (on) {
 		Name->Set_Hidden(0);
 		if (Name->Get_Effect_Phase() == 2) {
-			Name->Unknown_6CE7D0(0);
+			Name->Set_Effect_Phase(0);
 		}
 	} else if (Name->Get_Effect_Phase() != 2) {
-		Name->Unknown_6CE7D0(2);
+		Name->Set_Effect_Phase(2);
 	}
 }
 

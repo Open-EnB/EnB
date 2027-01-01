@@ -129,7 +129,7 @@ void UIStarbaseUnknownCCClass::Update_Chat_Bubble()
 		if (ChatBubbleTime < 0.0f) {
 			ChatBubbleTime = 0;
 			NameTag->Change_Text(Avatar->Desc.First_Name, 0);
-			NameTag->Unknown_6D8A80(false);
+			NameTag->Set_Flashing(false);
 		}
 	}
 }
@@ -142,7 +142,7 @@ void UIStarbaseUnknownCCClass::Show_Chat_Bubble(const Vector3 &color)
 	FontSys *tag = (FontSys *)NameTag.Peek();	// NAME 2: NameTag
 	tag->Change_Color(color);
 
-	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
+	((FontSys *)NameTag.Peek())->Set_Flashing(true);
 }
 
 
@@ -375,11 +375,11 @@ void UIStarbaseUnknownCCClass::Update_Name_Text()
 	}
 	NameTag->Change_Text(name.c_str(), 0);
 	NameTag->Set_Hidden(true);
-	NameTag->Unknown_6CE7D0(2);
+	NameTag->Set_Effect_Phase(2);
 	if (GuildText) {
 		GuildText->Change_Text(GuildName.c_str(), 0);
 		GuildText->Set_Hidden(true);
-		GuildText->Unknown_6CE7D0(2);
+		GuildText->Set_Effect_Phase(2);
 	}
 }
 
@@ -718,7 +718,7 @@ void StarbaseInterface::One_Time()
 		}
 		UnknownC0.D->GuildText->Change_Text(UnknownC0.D->GuildName.c_str(), 0);
 		UnknownC0.D->GuildText->Set_Hidden(true);
-		UnknownC0.D->GuildText->Unknown_6CE7D0(2);
+		UnknownC0.D->GuildText->Set_Effect_Phase(2);
 		char name[32];
 		char model[32];
 		int i;	// NAME 1 neutral: the loops' slot counter
@@ -2321,8 +2321,8 @@ void StarbaseInterface::Update_Name_Tags()
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 		if (StarbaseView->Is_Any_Interface_Active()) {
-			if (savatar->NameTag->Unknown440 == 1) {
-				savatar->NameTag->Unknown_6CE7D0(2);
+			if (savatar->NameTag->EffectPhase == 1) {
+				savatar->NameTag->Set_Effect_Phase(2);
 			}
 			continue;
 		}
@@ -3248,28 +3248,28 @@ void StarbaseInterface::Position_Name_Tags(UIStarbaseUnknownCCClass *savatar)
 	Matrix3D camera_tm = StarbaseView->RoomCamera->Get_Transform();	// NAME 2 builder
 	float distance = (tm.Get_Translation() - camera_tm.Get_Translation()).Length();
 	float scale = WWMath::Min(2.0f, 25.0f / distance);
-	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->Unknown4C5 = false;	// NAME 2 builder: the avatar's name tag
+	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->IsMeshCurrent = false;	// NAME 2 builder: the avatar's name tag
 	if (savatar->GuildText) {
-		FontSys *text = savatar->GuildText.Peek(); text->ScaleRotationAlpha[0] = scale; text->Unknown4C5 = false;	// NAME 2 builder: the second name text (+0x10)
+		FontSys *text = savatar->GuildText.Peek(); text->ScaleRotationAlpha[0] = scale; text->IsMeshCurrent = false;	// NAME 2 builder: the second name text (+0x10)
 	}
 	bool hidden = Is_View_Blocked(camera_tm.Get_Translation(), tm.Get_Translation());	// NAME 2 builder
 	if (scale < 0.5f || hidden) {
-		if (savatar->NameTag->Unknown440 == 1) {
-			savatar->NameTag->Unknown_6CE7D0(2);
+		if (savatar->NameTag->EffectPhase == 1) {
+			savatar->NameTag->Set_Effect_Phase(2);
 		}
-		if (savatar->GuildText && savatar->GuildText->Unknown440 == 1) {
-			savatar->GuildText->Unknown_6CE7D0(2);
+		if (savatar->GuildText && savatar->GuildText->EffectPhase == 1) {
+			savatar->GuildText->Set_Effect_Phase(2);
 		}
 	} else {
 		savatar->NameTag->Set_Hidden(false);
-		if (savatar->NameTag->Unknown440 == 2) {
-			savatar->NameTag->Unknown_6CE7D0(0);
+		if (savatar->NameTag->EffectPhase == 2) {
+			savatar->NameTag->Set_Effect_Phase(0);
 		}
 		if (savatar->GuildText) {
 			savatar->GuildText->Set_Hidden(false);
 		}
-		if (savatar->GuildText && savatar->GuildText->Unknown440 == 2) {
-			savatar->GuildText->Unknown_6CE7D0(0);
+		if (savatar->GuildText && savatar->GuildText->EffectPhase == 2) {
+			savatar->GuildText->Set_Effect_Phase(0);
 		}
 	}
 }
@@ -4018,7 +4018,7 @@ void StarbaseInterface::Show_Avatar_Chat_Bubble(const char *name, const Vector3 
 			FontSys *tag = (FontSys *)savatar->NameTag.Peek();
 			tag->Change_Color(color);
 
-			((FontSys *)savatar->NameTag.Peek())->Unknown_6D8A80(true);
+			((FontSys *)savatar->NameTag.Peek())->Set_Flashing(true);
 			return;
 		}
 	}

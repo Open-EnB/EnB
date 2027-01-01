@@ -711,7 +711,7 @@ void LoginInterface::Unknown_5AE320()
 {
 	FontSys *textptr = TheFontManager->Get_Style("Banner_fe01a", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	textptr->Unknown_6CE7D0(2);
+	textptr->Set_Effect_Phase(2);
 }
 
 

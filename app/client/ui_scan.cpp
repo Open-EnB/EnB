@@ -687,10 +687,10 @@ void ScannerInterface::Unknown_60ED60(ClientObjectClass *target, const std::stri
 	}
 	if (assessment.empty()) {
 		ConFont->Set_Hidden(1);
-		ConFont->Unknown_6CE7D0(1);
+		ConFont->Set_Effect_Phase(1);
 		return;
 	}
-	ConFont->Unknown_6CE7D0(2);
+	ConFont->Set_Effect_Phase(2);
 	ConFont->Set_Hidden(0);
 	std::string text = assessment;
 	if (level >= 0) {
@@ -710,7 +710,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 {
 	if (!object) {
 		ConFont->Set_Hidden(1);
-		ConFont->Unknown_6CE7D0(1);
+		ConFont->Set_Effect_Phase(1);
 		return;
 	}
 

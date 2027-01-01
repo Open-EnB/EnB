@@ -243,7 +243,7 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 		break;
 	}
 	if (font) {
-		font->Unknown301 = false;
+		font->IsSelected = false;
 		font = NULL;
 	}
 	CurrentTab = tab;
@@ -270,7 +270,7 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 		break;
 	}
 	if (font) {
-		font->Unknown301 = true;
+		font->IsSelected = true;
 	}
 }
 
@@ -284,9 +284,9 @@ void CharacterInfoInterface::Update_Menu_Fonts()
 			FontSys *font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 			if (font) {
 				if (CurrentTab - 1 == i) {
-					font->Unknown_6CE7D0(0);
+					font->Set_Effect_Phase(0);
 				} else {
-					font->Unknown_6CE7D0(1);
+					font->Set_Effect_Phase(1);
 				}
 			}
 		}

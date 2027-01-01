@@ -82,7 +82,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 	}
 
 
-	const char *text = line->Unknown_6D87D0();
+	const char *text = line->Peek_Text();	// NAME 2 builder [text 2]
 	FAIL_IF(!text) return;
 
 	FontSys *style = line.Peek();
@@ -101,7 +101,7 @@ void FontSysCursor::Unknown_685AB0(const RefCountPtr<FontSys> &line, int cursorp
 	int x = (int)style->Font->Get_Text_Width(buffer, 640.0f);
 	float height = style->Font->Get_Char_Height(480.0f);
 
-	Vector3 pos = line->Unknown_6D8650();
+	Vector3 pos = line->Get_Text_Position();	// NAME 2 builder [pos 2]
 	if (center) {
 		pos.X -= (float)((int)style->Font->Get_Text_Width(text, 640.0f) / 2);
 	}

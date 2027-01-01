@@ -181,7 +181,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		Split->Set_Font(first->Font);
 		float width = 0;
 		float height = 0;
-		first->Unknown_6D5B10(width, height);
+		first->Get_Text_Size(width, height);
 		height = height + 1.0f;
 		height = floor(height);
 		LineHeight = height;
@@ -596,7 +596,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 		strncpy(buffer, line, i);
 		buffer[i] = '\0';
 		measure->Change_Text(buffer, 0);
-		measure->Unknown_6D5B10(width, height);
+		measure->Get_Text_Size(width, height);
 		column = i;
 		if (width >= Offset_From_First_Line(this, px)) {
 			break;

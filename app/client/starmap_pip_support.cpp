@@ -30,7 +30,7 @@ Unknown_7C3220Class::Unknown_7C3220Class(const RefCountPtr<SceneClass> &scene, b
 		case 3:
 			Text = Create_NEW(new FontSys("RADAR_JUMPSTART", 0, 0));
 			Text->Set_Sort_Level(3);
-			Text->Unknown_6D8A80(true);
+			Text->Set_Flashing(true);
 			break;
 		case 0:
 			Text = Create_NEW(new FontSys("RADAR_GROUP", 0, 0));
@@ -63,7 +63,7 @@ void Unknown_7C3220Class::Set_Object(ClientObjectClass *co)
 		unsigned id = co->Get_Game_ID();
 		std::string name("");
 		co->Get_Display_Name(name);
-		if (ObjectID != id || strcmp(Text->Unknown_6D87D0(), name.c_str()) != 0) {
+		if (ObjectID != id || strcmp(Text->Peek_Text(), name.c_str()) != 0) {
 			ObjectID = id;
 			if (name.compare("Unknown") == 0 && Name.length()) {
 				name = Name;
@@ -92,7 +92,7 @@ void Unknown_7C3220Class::Set_Object(ClientObjectClass *co)
 // @0x7C3A90
 void Unknown_7C3220Class::Unknown_7C3A90(int left, int top, int right, int bottom)
 {
-	Text->Unknown_6D88F0(left, top, right, bottom);
+	Text->Set_Clip_Rect(left, top, right, bottom);
 }
 
 

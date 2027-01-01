@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5432 | 207 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5433 | 207 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5809 | 25 |
-| 2 | one namer's description of what it is or does | 17913 | 2843 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 13845 | 3679 |
+| 3 | two models agree, and the name follows the conventions | 5808 | 25 |
+| 2 | one namer's description of what it is or does | 18082 | 2843 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 13662 | 3622 |
 
 ## For review (score 3 and below)
 
@@ -1099,7 +1099,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_75B170` | `app/client/cpacket.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_64D230` | `app/client/cpacket.cpp:1621` | untagged neutral name |
 | 1 | `Unknown_583DC0` | `app/client/cpacket.cpp:1776` | untagged neutral name |
-| 1 | `Unknown_6D8780` | `app/client/cpacket.cpp:1780` | untagged neutral name |
 | 1 | `Unknown6EF4C0EffectClass` | `app/client/cpacket.cpp:1782` | untagged neutral name |
 | 1 | `Unknown_48` | `app/client/cpacket.cpp:1785` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/cpacket.cpp:1853` | untagged neutral name |
@@ -1278,7 +1277,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_51A9C0` | `app/client/dynamic_window_move.h:36` | neutral: neutral |
 | 1 | `window` | `app/client/dynamic_window_move.h:36` | neutral: parameter of Unknown_51A9C0 |
 | 1 | `Unknown78` | `app/client/dynamic_window_multi_line_text.cpp:58` | untagged neutral name |
-| 1 | `Unknown_6D5A80` | `app/client/dynamic_window_multi_line_text.cpp:63` | untagged neutral name |
 | 1 | `font_name` | `app/client/dynamic_window_multi_line_text.h:29` | neutral: parameter of MultiLineTextDynamicWindow |
 | 1 | `sample_font` | `app/client/dynamic_window_multi_line_text.h:29` | neutral: parameter of MultiLineTextDynamicWindow |
 | 1 | `min_size` | `app/client/dynamic_window_multi_line_text.h:29` | neutral: parameter of MultiLineTextDynamicWindow |
@@ -1564,14 +1562,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Unknown98` | `app/client/fontdatabase.h:137` | neutral (D10) |
 | 1 | `Unknown_6C49C0` | `app/client/fontdatabase.h:142` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/fontdatabase.h:175` | neutral (D10) |
-| 1 | `Unknown_6D5140` | `app/client/fontmanager.cpp:37` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/fontmanager.cpp:81` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/fontmanager.cpp:86` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/fontmanager.cpp:87` | untagged neutral name |
 | 1 | `value` | `app/client/fontmanager.cpp:139` | neutral: parameter of FontGroup::Set_State |
-| 1 | `Unknown250` | `app/client/fontmanager.cpp:143` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontmanager.cpp:147` | neutral: parameter of FontGroup::Unknown_6D07D0 |
-| 1 | `Unknown_6CE7D0` | `app/client/fontmanager.cpp:150` | untagged neutral name |
 | 1 | `Unknown_6D0890` | `app/client/fontmanager.cpp:154` | untagged neutral name |
 | 1 | `unknown` | `app/client/fontmanager.cpp:168` | neutral: parameter of FontGroup::Change_Style_Text |
 | 1 | `for` | `app/client/fontmanager.cpp:414` | neutral |
@@ -1603,139 +1596,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `object` | `app/client/fontmanager.h:84` | neutral: parameter of Unknown_6D2AE0 |
 | 1 | `fontstring.h` | `app/client/fontstring.h:11` | neutral, what it declares (D10) |
 | 1 | `Unknown04` | `app/client/fontstring.h:63` | neutral (D10) |
-| 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:34` | untagged neutral name |
-| 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:35` | untagged neutral name |
-| 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:59` | untagged neutral name |
-| 1 | `UnknownFontSys2B4Struct` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
-| 1 | `Init` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
-| 1 | `Unknown10` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
-| 1 | `Unknown14` | `app/client/fontsys.cpp:65` | neutral: parameter of Scale |
-| 1 | `UnknownFontSys430Struct` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Set` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown00` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown10` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown95` | `app/client/fontsys.cpp:66` | neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
-| 1 | `Unknown4DC` | `app/client/fontsys.cpp:71` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/fontsys.cpp:72` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/fontsys.cpp:75` | untagged neutral name |
+| 1 | `Scale` | `app/client/fontsys.cpp:65` | neutral: parameter of Width |
+| 1 | `UnknownFontSys2B4Struct` | `app/client/fontsys.cpp:65` | neutral: parameter of Width |
+| 1 | `Init` | `app/client/fontsys.cpp:65` | neutral: parameter of Width |
+| 1 | `UnknownFontSys430Struct` | `app/client/fontsys.cpp:66` | neutral: parameter of ClipRect |
+| 1 | `Set` | `app/client/fontsys.cpp:66` | neutral: parameter of ClipRect |
+| 1 | `Unknown10` | `app/client/fontsys.cpp:66` | neutral: parameter of ClipRect |
 | 1 | `Unknown402` | `app/client/fontsys.cpp:76` | untagged neutral name |
-| 1 | `Unknown406` | `app/client/fontsys.cpp:80` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/fontsys.cpp:83` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/fontsys.cpp:85` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/fontsys.cpp:86` | untagged neutral name |
 | 1 | `Unknown410` | `app/client/fontsys.cpp:87` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/fontsys.cpp:88` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/fontsys.cpp:92` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/fontsys.cpp:93` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/fontsys.cpp:97` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/fontsys.cpp:103` | untagged neutral name |
-| 1 | `Unknown430` | `app/client/fontsys.cpp:106` | untagged neutral name |
-| 1 | `Unknown4C8` | `app/client/fontsys.cpp:108` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/fontsys.cpp:117` | untagged neutral name |
 | 1 | `UnknownFontSys254Struct` | `app/client/fontsys.cpp:120` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/fontsys.cpp:120` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/fontsys.cpp:169` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/fontsys.cpp:171` | untagged neutral name |
-| 1 | `Unknown4E4` | `app/client/fontsys.cpp:172` | untagged neutral name |
-| 1 | `Unknown4E6` | `app/client/fontsys.cpp:173` | untagged neutral name |
-| 1 | `Unknown_6D5A80` | `app/client/fontsys.cpp:222` | untagged neutral name |
-| 1 | `FontSys::Unknown_6D5B10` | `app/client/fontsys.cpp:231` | neutral |
-| 1 | `Unknown_6D5EF0` | `app/client/fontsys.cpp:295` | untagged neutral name |
-| 1 | `Unknown_6D5F40` | `app/client/fontsys.cpp:303` | untagged neutral name |
-| 1 | `Unknown_6D60C0` | `app/client/fontsys.cpp:347` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/fontsys.cpp:349` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/fontsys.cpp:354` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/fontsys.cpp:395` | untagged neutral name |
-| 1 | `unknown` | `app/client/fontsys.cpp:426` | untagged neutral name |
-| 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:448` | untagged neutral name |
-| 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:480` | untagged neutral name |
-| 1 | `Unknown_6CCE60` | `app/client/fontsys.cpp:516` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/fontsys.cpp:948` | untagged neutral name |
-| 1 | `Unknown_6D8780` | `app/client/fontsys.cpp:955` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/fontsys.cpp:962` | untagged neutral name |
-| 1 | `Unknown_6D88F0` | `app/client/fontsys.cpp:987` | untagged neutral name |
-| 1 | `Unknown_6D89C0` | `app/client/fontsys.cpp:1011` | untagged neutral name |
-| 1 | `Unknown_6D8A80` | `app/client/fontsys.cpp:1024` | untagged neutral name |
 | 1 | `fontsys.h` | `app/client/fontsys.h:11` | neutral, what it declares (D10) |
 | 1 | `FontStyleColorStruct` | `app/client/fontsys.h:25` | neutral (D10): 16 bytes, a colour r, g, b (0..1) and its alpha (0x6D5170, Update_Text, 0x6CA0C0); not a Vector4: its copy is the client's inline cost (0x63AC60 holds only with it, 2026-12-05) |
 | 1 | `Unknown_6D8B90Class` | `app/client/fontsys.h:45` | neutral (D10): 16 bytes, a 32 x 32 texture; counted in 0xBE67CC (FontSys +0x2D0 / +0x2E0) |
-| 1 | `Unknown_6D8DC0` | `app/client/fontsys.h:51` | neutral (D10) |
-| 1 | `unknown` | `app/client/fontsys.h:51` | neutral (D10) |
-| 1 | `Unknown_BE67D8` | `app/client/fontsys.h:59` | neutral (D10) |
 | 1 | `object` | `app/client/fontsys.h:65` | neutral (D10) |
 | 1 | `def` | `app/client/fontsys.h:66` | neutral (D10) |
 | 1 | `object` | `app/client/fontsys.h:66` | neutral (D10) |
-| 1 | `Unknown_6D5170` | `app/client/fontsys.h:80` | neutral (D10) |
-| 1 | `object` | `app/client/fontsys.h:80` | neutral (D10) |
-| 1 | `Unknown_6D6390` | `app/client/fontsys.h:81` | neutral (D10) |
+| 1 | `object` | `app/client/fontsys.h:80` | neutral: parameter of Init_Style |
 | 1 | `unknown` | `app/client/fontsys.h:83` | neutral (D10) |
 | 1 | `i` | `app/client/fontsys.h:87` | neutral: parameter of Clear_Revealed_Letters |
-| 1 | `Unknown_6D5140` | `app/client/fontsys.h:90` | neutral (D10) |
-| 1 | `Unknown_6CE7D0` | `app/client/fontsys.h:91` | neutral (D10) |
-| 1 | `Unknown_6D5A80` | `app/client/fontsys.h:93` | neutral (D10) |
-| 1 | `Unknown_6D5EF0` | `app/client/fontsys.h:95` | neutral (D10), onoff as Set_Hidden's |
-| 1 | `onoff` | `app/client/fontsys.h:95` | neutral (D10), onoff as Set_Hidden's |
 | 1 | `index` | `app/client/fontsys.h:96` | neutral: parameter of Trigger_Effect |
 | 1 | `time` | `app/client/fontsys.h:96` | neutral: parameter of Trigger_Effect |
 | 1 | `on` | `app/client/fontsys.h:97` | neutral: parameter of Set_Has_Focus |
-| 1 | `Unknown_6D89C0` | `app/client/fontsys.h:97` | untagged neutral name |
-| 1 | `left` | `app/client/fontsys.h:98` | what textgadg.cpp passes |
-| 1 | `top` | `app/client/fontsys.h:98` | what textgadg.cpp passes |
-| 1 | `right` | `app/client/fontsys.h:98` | what textgadg.cpp passes |
-| 1 | `bottom` | `app/client/fontsys.h:98` | what textgadg.cpp passes |
-| 1 | `Unknown_6D88F0` | `app/client/fontsys.h:98` | untagged neutral name |
-| 1 | `Unknown_6D8650` | `app/client/fontsys.h:99` | neutral (D10) |
-| 1 | `Unknown_6D8780` | `app/client/fontsys.h:100` | neutral (D10) |
-| 1 | `x` | `app/client/fontsys.h:100` | neutral (D10) |
-| 1 | `y` | `app/client/fontsys.h:100` | neutral (D10) |
-| 1 | `Unknown_6D8A80` | `app/client/fontsys.h:103` | neutral (D10) |
-| 1 | `on` | `app/client/fontsys.h:103` | neutral (D10) |
-| 1 | `Unknown_6D87D0` | `app/client/fontsys.h:104` | neutral (D10) |
 | 1 | `on` | `app/client/fontsys.h:105` | neutral: parameter of Set_Height |
-| 1 | `Unknown_6D5F40` | `app/client/fontsys.h:106` | neutral (D10) |
-| 1 | `Unknown_6D60C0` | `app/client/fontsys.h:107` | neutral (D10) |
-| 1 | `Unknown_6CD6F0` | `app/client/fontsys.h:109` | neutral (D10) |
-| 1 | `Unknown_6CCE60` | `app/client/fontsys.h:110` | neutral (D10) |
-| 1 | `Unknown_6CDAB0` | `app/client/fontsys.h:111` | neutral (D10) |
-| 1 | `Unknown_6D5B10` | `app/client/fontsys.h:113` | neutral: neutral (D10) |
-| 1 | `Unknown_6CE4E0` | `app/client/fontsys.h:115` | neutral (D10) |
-| 1 | `font_index` | `app/client/fontsys.h:115` | neutral (D10) |
-| 1 | `unknown` | `app/client/fontsys.h:116` | neutral: parameter of Set_Text |
 | 1 | `format` | `app/client/fontsys.h:116` | neutral: parameter of Set_Text |
-| 1 | `Unknown250` | `app/client/fontsys.h:123` | neutral (D10) |
-| 1 | `Unknown254` | `app/client/fontsys.h:124` | neutral (D10) |
-| 1 | `Unknown270` | `app/client/fontsys.h:126` | neutral (D10) |
-| 1 | `Unknown274` | `app/client/fontsys.h:127` | neutral (D10) |
-| 1 | `Unknown301` | `app/client/fontsys.h:140` | neutral (D10) |
 | 1 | `Unknown402` | `app/client/fontsys.h:143` | neutral (D10) |
 | 1 | `Unknown403` | `app/client/fontsys.h:144` | neutral (D10) |
-| 1 | `Unknown406` | `app/client/fontsys.h:147` | neutral (D10) |
 | 1 | `Unknown409` | `app/client/fontsys.h:150` | neutral (D10) |
 | 1 | `Unknown410` | `app/client/fontsys.h:152` | neutral (D10) |
-| 1 | `Unknown418` | `app/client/fontsys.h:154` | neutral (D10) |
-| 1 | `Unknown430` | `app/client/fontsys.h:157` | neutral (D10) |
-| 1 | `Unknown440` | `app/client/fontsys.h:158` | neutral (D10) |
-| 1 | `Unknown444` | `app/client/fontsys.h:159` | neutral (D10) |
-| 1 | `Unknown448` | `app/client/fontsys.h:160` | neutral (D10) |
-| 1 | `Unknown450` | `app/client/fontsys.h:162` | neutral (D10) |
-| 1 | `Unknown454` | `app/client/fontsys.h:163` | neutral (D10) |
-| 1 | `Unknown464` | `app/client/fontsys.h:167` | neutral (D10) |
-| 1 | `Unknown470` | `app/client/fontsys.h:168` | neutral (D10) |
-| 1 | `Unknown488` | `app/client/fontsys.h:170` | neutral (D10) |
-| 1 | `Unknown4C4` | `app/client/fontsys.h:174` | neutral (D10) |
-| 1 | `Unknown4C5` | `app/client/fontsys.h:175` | neutral (D10) |
 | 1 | `Unknown4C6` | `app/client/fontsys.h:176` | neutral (D10) |
-| 1 | `Unknown4C8` | `app/client/fontsys.h:177` | neutral (D10) |
-| 1 | `Unknown4DC` | `app/client/fontsys.h:179` | neutral (D10) |
-| 1 | `Unknown4E0` | `app/client/fontsys.h:180` | neutral (D10) |
-| 1 | `Unknown4E4` | `app/client/fontsys.h:181` | neutral (D10) |
-| 1 | `Unknown4E6` | `app/client/fontsys.h:183` | neutral (D10) |
 | 1 | `Unknown4E7` | `app/client/fontsys.h:184` | neutral (D10) |
 | 1 | `Unknown_685680` | `app/client/fontsys_cursor.cpp:19` | neutral |
 | 1 | `unknown` | `app/client/fontsys_cursor.cpp:19` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/fontsys_cursor.cpp:50` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/fontsys_cursor.cpp:85` | untagged neutral name |
-| 1 | `Unknown_6D8650` | `app/client/fontsys_cursor.cpp:104` | untagged neutral name |
 | 1 | `FontSysCursor` | `app/client/fontsys_cursor.h:28` | neutral: parameter of FontSysCursor |
 | 1 | `unknown` | `app/client/fontsys_cursor.h:31` | neutral: parameter of FontSysCursor |
 | 1 | `cursorpos` | `app/client/fontsys_cursor.h:35` | what it does with them |
@@ -1747,9 +1639,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D8B90Class` | `app/client/fonttexture.cpp:13` | untagged neutral name |
 | 1 | `Unknown_BE67D0` | `app/client/fonttexture.cpp:14` | neutral (D10) |
 | 1 | `Unknown_BE67D4` | `app/client/fonttexture.cpp:15` | neutral (D10) |
-| 1 | `Unknown_BE67D8` | `app/client/fonttexture.cpp:17` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/fonttexture.cpp:90` | untagged neutral name |
-| 1 | `unknown` | `app/client/fonttexture.cpp:90` | untagged neutral name |
 | 1 | `UnknownE20` | `app/client/frameint.cpp:193` | untagged neutral name |
 | 1 | `Unknown_Get_Textures_Applied_Last_Frame` | `app/client/frameint.cpp:226` | untagged neutral name |
 | 1 | `Unknown_Reset_Statistics` | `app/client/frameint.cpp:256` | untagged neutral name |
@@ -1928,11 +1817,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7B3440` | `app/client/galaxy_map_render.cpp:1266` | untagged neutral name |
 | 1 | `GalaxyMapRender::SystemRender::Unknown_7AAED0` | `app/client/galaxy_map_render.cpp:1303` | neutral |
 | 1 | `Unknown_7B3700` | `app/client/galaxy_map_render.cpp:1307` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/galaxy_map_render.cpp:1351` | untagged neutral name |
-| 1 | `Unknown_6D88F0` | `app/client/galaxy_map_render.cpp:1352` | untagged neutral name |
 | 1 | `Unknown_7A54F0` | `app/client/galaxy_map_render.cpp:1410` | untagged neutral name |
 | 1 | `GalaxyMapRender::SectorRender::Unknown_7AC130` | `app/client/galaxy_map_render.cpp:1510` | neutral |
-| 1 | `Unknown_6CE7D0` | `app/client/galaxy_map_render.cpp:1565` | untagged neutral name |
 | 1 | `GalaxyMapRender::GateRender::Unknown_7ACEF0` | `app/client/galaxy_map_render.cpp:1680` | neutral |
 | 1 | `Unknown_7B3F00` | `app/client/galaxy_map_render.cpp:1689` | untagged neutral name |
 | 1 | `GalaxyMapRender::GateRender::Unknown_7AD090` | `app/client/galaxy_map_render.cpp:1704` | neutral |
@@ -1997,10 +1883,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `a` | `app/client/galaxy_map_render.h:303` | neutral: parameter of Update_Flip |
 | 1 | `b` | `app/client/galaxy_map_render.h:303` | neutral: parameter of Update_Flip |
 | 1 | `Flipped` | `app/client/galaxy_map_render.h:310` | which end is the near one |
-| 1 | `Unknown450` | `app/client/galaxy_map_robj.cpp:71` | untagged neutral name |
 | 1 | `Unknown_7B3770` | `app/client/galaxy_map_robj.cpp:87` | untagged neutral name |
 | 1 | `Unknown_7B3C60` | `app/client/galaxy_map_robj.cpp:99` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/galaxy_map_robj.cpp:106` | untagged neutral name |
 | 1 | `f` | `app/client/galaxy_map_robj.cpp:127` | neutral: a time fraction, its use not named |
 | 1 | `Unknown_7B3440` | `app/client/galaxy_map_robj.cpp:136` | untagged neutral name |
 | 1 | `Unknown_7B3700` | `app/client/galaxy_map_robj.cpp:193` | untagged neutral name |
@@ -2380,7 +2264,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_A8` | `app/client/gd_text_editor.cpp:131` | untagged neutral name |
 | 1 | `Unknown5C_03` | `app/client/gd_text_editor.cpp:137` | untagged neutral name |
 | 1 | `Unknown_685680` | `app/client/gd_text_editor.cpp:143` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/gd_text_editor.cpp:184` | untagged neutral name |
 | 1 | `Unknown_6735A0` | `app/client/gd_text_editor.cpp:268` | untagged neutral name |
 | 1 | `Unknown_6732F0` | `app/client/gd_text_editor.cpp:271` | untagged neutral name |
 | 1 | `Unknown_672A60` | `app/client/gd_text_editor.cpp:359` | untagged neutral name |
@@ -2531,14 +2414,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Flash` | `app/client/gd_warp.h:22` | what slot +0xAC does with it |
 | 1 | `Unknown_495FD0` | `app/client/gutter_data.cpp:77` | untagged neutral name |
 | 1 | `co` | `app/client/gutter_data.cpp:82` | neutral: parameter of GutterDataClass::Update_Name |
-| 1 | `Unknown_6D8A80` | `app/client/gutter_data.cpp:100` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/gutter_data.cpp:105` | untagged neutral name |
 | 1 | `Unknown_7283F0` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_6B3F50` | `app/client/gutter_data.cpp:382` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/gutter_data.cpp:452` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/gutter_data.cpp:456` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/gutter_data.cpp:471` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/gutter_data.cpp:482` | untagged neutral name |
 | 1 | `Set_Sort_Group` | `app/client/gutter_data.h:38` | what it does; the first is never read |
 | 1 | `unused` | `app/client/gutter_data.h:38` | what it does; the first is never read |
 | 1 | `group` | `app/client/gutter_data.h:38` | what it does; the first is never read |
@@ -4654,7 +4534,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `skin` | `app/client/shiputils.cpp:463` | neutral: 0x80FD10 with the manager's axis |
 | 1 | `robj` | `app/client/shiputils.cpp:463` | neutral: parameter of skin |
 | 1 | `Unknown_6D8B90Class` | `app/client/shiputils.cpp:478` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/shiputils.cpp:479` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/shiputils.cpp:925` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/shiputils.cpp:925` | untagged neutral name |
 | 1 | `Unknown_812390` | `app/client/shiputils.cpp:935` | neutral (D10) |
@@ -5050,10 +4929,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownBC` | `app/client/starmap_pip.h:129` | untagged neutral name |
 | 1 | `Unknown_7C3220Class` | `app/client/starmap_pip_support.cpp:18` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/starmap_pip_support.cpp:23` | untagged neutral name |
-| 1 | `Unknown_6D8A80` | `app/client/starmap_pip_support.cpp:33` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/starmap_pip_support.cpp:66` | untagged neutral name |
 | 1 | `Unknown_7C3A90` | `app/client/starmap_pip_support.cpp:93` | untagged neutral name |
-| 1 | `Unknown_6D88F0` | `app/client/starmap_pip_support.cpp:95` | untagged neutral name |
 | 1 | `Unknown_466920Class` | `app/client/starmap_pip_support.cpp:100` | untagged neutral name |
 | 1 | `Unknown10C` | `app/client/starmap_pip_support.cpp:101` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/starmap_pip_support.cpp:102` | untagged neutral name |
@@ -5201,8 +5077,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE67BC` | `app/client/target_reticle.cpp:36` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/target_reticle.cpp:88` | untagged neutral name |
 | 1 | `Unknown_7E6060` | `app/client/target_reticle.cpp:283` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/target_reticle.cpp:307` | untagged neutral name |
-| 1 | `Unknown_6D8650` | `app/client/target_reticle.cpp:308` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/targeting.cpp:11` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/targeting.cpp:12` | untagged neutral name |
 | 1 | `co` | `app/client/targeting.h:25` | neutral: parameter of already |
@@ -5385,7 +5259,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `self` | `app/client/textgadg.cpp:395` | neutral (D10) |
 | 1 | `box` | `app/client/textgadg.cpp:414` | neutral (D10) |
 | 1 | `Unknown_B08CB8` | `app/client/textgadg.cpp:416` | untagged neutral name |
-| 1 | `Unknown_6D88F0` | `app/client/textgadg.cpp:435` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/textgadg.cpp:439` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/textgadg.cpp:439` | untagged neutral name |
 | 1 | `Unknown_B08CC0` | `app/client/textgadg.cpp:442` | untagged neutral name |
@@ -5921,7 +5794,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5638E0` | `app/client/ui_chat_panel.cpp:635` | untagged neutral name |
 | 1 | `Unknown_B8` | `app/client/ui_chat_panel.cpp:638` | untagged neutral name |
 | 1 | `Unknown_563910` | `app/client/ui_chat_panel.cpp:642` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/ui_chat_panel.cpp:712` | untagged neutral name |
 | 1 | `Unknown_564150` | `app/client/ui_chat_panel.cpp:714` | untagged neutral name |
 | 1 | `Unknown_564400` | `app/client/ui_chat_panel.cpp:715` | untagged neutral name |
 | 1 | `ChatChannelStruct` | `app/client/ui_chat_panel.cpp:762` | neutral (D10) |
@@ -6212,8 +6084,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownC0` | `app/client/ui_cinfo.cpp:96` | untagged neutral name |
 | 1 | `Unknown_573E80` | `app/client/ui_cinfo.cpp:117` | untagged neutral name |
 | 1 | `Unknown_695A00` | `app/client/ui_cinfo.cpp:153` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/ui_cinfo.cpp:246` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/ui_cinfo.cpp:287` | untagged neutral name |
 | 1 | `Unknown_574220` | `app/client/ui_cinfo.cpp:322` | untagged neutral name |
 | 1 | `Unknown_5742B0` | `app/client/ui_cinfo.cpp:354` | untagged neutral name |
 | 1 | `ui_cinfo.h` | `app/client/ui_cinfo.h:4` | provisional header name for ui_cinfo.cpp |
@@ -6299,11 +6169,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown574710InterfaceClass` | `app/client/ui_class.h:77` | transition alias |
 | 1 | `Unknown_Clamp` | `app/client/ui_combobox.cpp:23` | neutral (D10): WWMath::Clamp_Int's form, unsigned (0x57A330's top row) |
 | 1 | `Unknown_497240` | `app/client/ui_combobox.cpp:80` | untagged neutral name |
-| 1 | `Unknown4E4` | `app/client/ui_combobox.cpp:83` | untagged neutral name |
-| 1 | `Unknown_6D88F0` | `app/client/ui_combobox.cpp:84` | untagged neutral name |
 | 1 | `x` | `app/client/ui_combobox.cpp:88` | neutral: parameter of ComboboxTextGadget::Is_Over |
 | 1 | `y` | `app/client/ui_combobox.cpp:88` | neutral: parameter of ComboboxTextGadget::Is_Over |
-| 1 | `Unknown_6D87D0` | `app/client/ui_combobox.cpp:100` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_combobox.cpp:190` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_combobox.cpp:202` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_combobox.cpp:256` | untagged neutral name |
@@ -6430,7 +6297,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1866` | untagged neutral name |
 | 1 | `Unknown_75B0D0` | `app/client/ui_cpit.cpp:1885` | untagged neutral name |
 | 1 | `t` | `app/client/ui_cpit.cpp:1925` | neutral: the field the aux lookup found (named by its type) |
-| 1 | `Unknown4C5` | `app/client/ui_cpit.cpp:2015` | untagged neutral name |
 | 1 | `Unknown_552FC0` | `app/client/ui_cpit.cpp:2036` | untagged neutral name |
 | 1 | `Unknown128` | `app/client/ui_cpit.cpp:2037` | untagged neutral name |
 | 1 | `Unknown_584A20` | `app/client/ui_cpit.cpp:2057` | untagged neutral name |
@@ -6644,7 +6510,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5908B0` | `app/client/ui_friends.cpp:251` | untagged neutral name |
 | 1 | `Unknown_591C30` | `app/client/ui_friends.cpp:262` | untagged neutral name |
 | 1 | `FriendsInterface::Change_View` | `app/client/ui_friends.cpp:279` | neutral |
-| 1 | `Unknown_6D87D0` | `app/client/ui_friends.cpp:414` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_friends.cpp:446` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_friends.cpp:449` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_friends.cpp:452` | untagged neutral name |
@@ -7067,7 +6932,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/ui_jobs.cpp:667` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/ui_jobs.cpp:668` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/ui_jobs.cpp:669` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/ui_jobs.cpp:832` | untagged neutral name |
 | 1 | `for` | `app/client/ui_jobs.cpp:880` | neutral: loop iterator |
 | 1 | `ui_jobs.h` | `app/client/ui_jobs.h:4` | provisional header name for ui_jobs.cpp |
 | 1 | `Unknown04` | `app/client/ui_jobs.h:24` | untagged neutral name |
@@ -7103,7 +6967,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0F8` | `app/client/ui_jobs.h:99` | neutral: +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept') |
 | 1 | `UnknownAD` | `app/client/ui_line_display.cpp:165` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_line_display.cpp:170` | untagged neutral name |
-| 1 | `Unknown_6D89C0` | `app/client/ui_line_display.cpp:358` | untagged neutral name |
 | 1 | `object` | `app/client/ui_line_display.cpp:409` | neutral: parameter of panel |
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_line_display.cpp:688` | untagged neutral name |
 | 1 | `i` | `app/client/ui_line_display.cpp:770` | neutral: parameter of i |
@@ -7181,7 +7044,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5890B0` | `app/client/ui_login.cpp:625` | untagged neutral name |
 | 1 | `Unknown_7CB2E0` | `app/client/ui_login.cpp:629` | untagged neutral name |
 | 1 | `Unknown_5AE8E0` | `app/client/ui_login.cpp:659` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/ui_login.cpp:714` | untagged neutral name |
 | 1 | `Unknown_4C` | `app/client/ui_login.cpp:754` | untagged neutral name |
 | 1 | `view` | `app/client/ui_login.h:21` | what 0x679160 passes |
 | 1 | `layer` | `app/client/ui_login.h:21` | what 0x679160 passes |
@@ -7239,12 +7101,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_695A00` | `app/client/ui_manu.cpp:462` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_manu.cpp:501` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu.cpp:534` | untagged neutral name |
-| 1 | `Unknown4E4` | `app/client/ui_manu.cpp:674` | untagged neutral name |
 | 1 | `Unknown_5B7570` | `app/client/ui_manu.cpp:777` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_manu.cpp:967` | untagged neutral name |
 | 1 | `Unknown1A8` | `app/client/ui_manu.cpp:974` | untagged neutral name |
 | 1 | `for` | `app/client/ui_manu.cpp:1018` | neutral |
-| 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1072` | untagged neutral name |
 | 1 | `a` | `app/client/ui_manu.cpp:1136` | neutral: existing primary-category scan index |
 | 1 | `b` | `app/client/ui_manu.cpp:1162` | neutral: existing category scan index |
 | 1 | `c` | `app/client/ui_manu.cpp:1186` | neutral: existing subcategory scan index |
@@ -8104,7 +7964,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE67BC` | `app/client/ui_pterm.cpp:38` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/ui_pterm.cpp:62` | untagged neutral name |
 | 1 | `Unknown_5DE880` | `app/client/ui_pterm.cpp:149` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/ui_pterm.cpp:167` | untagged neutral name |
 | 1 | `ui_pterm.h` | `app/client/ui_pterm.h:14` | provisional header name for ui_pterm.cpp |
 | 1 | `view` | `app/client/ui_pterm.h:32` | neutral: parameter of PublicTerminalInterface |
 | 1 | `layer` | `app/client/ui_pterm.h:32` | neutral: parameter of PublicTerminalInterface |
@@ -8189,7 +8048,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64A220` | `app/client/ui_ptrade.cpp:458` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_ptrade.cpp:461` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:464` | neutral: a filler name |
-| 1 | `Unknown_6D87D0` | `app/client/ui_ptrade.cpp:487` | untagged neutral name |
 | 1 | `Unknown_B85344` | `app/client/ui_radio_admin.cpp:23` | neutral (D10) |
 | 1 | `Unknown_5E4E70` | `app/client/ui_radio_admin.cpp:80` | untagged neutral name |
 | 1 | `Unknown_5E5B10` | `app/client/ui_radio_admin.cpp:83` | untagged neutral name |
@@ -8373,7 +8231,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5ED5F0` | `app/client/ui_refinery.cpp:314` | untagged neutral name |
 | 1 | `Unknown_5ED470` | `app/client/ui_refinery.cpp:400` | untagged neutral name |
 | 1 | `RefineryInterface::Unknown_5ECDD0` | `app/client/ui_refinery.cpp:407` | neutral |
-| 1 | `Unknown4E4` | `app/client/ui_refinery.cpp:429` | untagged neutral name |
 | 1 | `Unknown1A8` | `app/client/ui_refinery.cpp:535` | untagged neutral name |
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_refinery.cpp:593` | untagged neutral name |
@@ -8566,8 +8423,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5F89F0` | `app/client/ui_registration.cpp:1884` | untagged neutral name |
 | 1 | `Unknown_67A8D0` | `app/client/ui_registration.cpp:1912` | untagged neutral name |
 | 1 | `Unknown_5F8A90` | `app/client/ui_registration.cpp:1931` | untagged neutral name |
-| 1 | `Unknown4E4` | `app/client/ui_registration.cpp:1993` | untagged neutral name |
-| 1 | `Unknown_6D5EF0` | `app/client/ui_registration.cpp:1995` | untagged neutral name |
 | 1 | `Unknown_5F8EA0` | `app/client/ui_registration.cpp:2011` | untagged neutral name |
 | 1 | `Unknown_5F8F60` | `app/client/ui_registration.cpp:2036` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/ui_registration.cpp:2063` | untagged neutral name |
@@ -8841,7 +8696,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown30` | `app/client/ui_scan.cpp:574` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_scan.cpp:577` | untagged neutral name |
 | 1 | `Unknown_59E600` | `app/client/ui_scan.cpp:587` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/ui_scan.cpp:690` | untagged neutral name |
 | 1 | `Unknown_70B0A0` | `app/client/ui_scan.cpp:724` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/ui_scan.cpp:772` | untagged neutral name |
 | 1 | `Unknown_Refresh` | `app/client/ui_scan.cpp:814` | untagged neutral name |
@@ -9426,8 +9280,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8A928` | `app/client/ui_starbase.cpp:93` | neutral (D10) |
 | 1 | `Unknown_B8A950` | `app/client/ui_starbase.cpp:94` | neutral (D10) |
 | 1 | `r` | `app/client/ui_starbase.cpp:119` | neutral |
-| 1 | `Unknown_6D8A80` | `app/client/ui_starbase.cpp:132` | untagged neutral name |
-| 1 | `Unknown_6CE7D0` | `app/client/ui_starbase.cpp:378` | untagged neutral name |
 | 1 | `StarbaseInterface::StarbaseInterface` | `app/client/ui_starbase.cpp:391` | neutral |
 | 1 | `UnknownD4` | `app/client/ui_starbase.cpp:398` | untagged neutral name |
 | 1 | `Unknown188` | `app/client/ui_starbase.cpp:401` | untagged neutral name |
@@ -9483,7 +9335,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownEC` | `app/client/ui_starbase.cpp:1884` | untagged neutral name |
 | 1 | `UIStarbaseUnknownD4Map` | `app/client/ui_starbase.cpp:1901` | untagged neutral name |
 | 1 | `Unknown_570F20` | `app/client/ui_starbase.cpp:2034` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/ui_starbase.cpp:2324` | untagged neutral name |
 | 1 | `object` | `app/client/ui_starbase.cpp:2340` | neutral: restates the type |
 | 1 | `Unknown_831E90` | `app/client/ui_starbase.cpp:2454` | untagged neutral name |
 | 1 | `id` | `app/client/ui_starbase.cpp:2555` | neutral: the client's AvatarID, a bare id |
@@ -9495,7 +9346,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_744E70` | `app/client/ui_starbase.cpp:2999` | untagged neutral name |
 | 1 | `it` | `app/client/ui_starbase.cpp:3111` | neutral |
 | 1 | `Unknown_585FD0` | `app/client/ui_starbase.cpp:3214` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/ui_starbase.cpp:3251` | untagged neutral name |
 | 1 | `name` | `app/client/ui_starbase.cpp:3529` | neutral |
 | 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3544` | untagged neutral name |
 | 1 | `Fraction` | `app/client/ui_starbase.cpp:3641` | neutral |
@@ -10050,44 +9900,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:30` | neutral: parameter of Add_Pass |
 | 1 | `flag` | `app/client/unknown_6bb7e0.h:30` | neutral: parameter of Add_Pass |
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:31` | neutral: parameter of Remove_Pass |
-| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:42` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:43` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:58` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:225` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:230` | untagged neutral name |
-| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:244` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:258` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:289` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:477` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:520` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:545` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:559` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:623` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:666` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:669` | untagged neutral name |
-| 1 | `Unknown_6CCE60` | `app/client/unknown_6ca0c0.cpp:755` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/unknown_6ca0c0.cpp:798` | untagged neutral name |
-| 1 | `Unknown4E4` | `app/client/unknown_6ca0c0.cpp:798` | untagged neutral name |
-| 1 | `Unknown430` | `app/client/unknown_6ca0c0.cpp:809` | untagged neutral name |
 | 1 | `a` | `app/client/unknown_6ca0c0.cpp:820` | neutral: one box edge, its use not shown |
 | 1 | `b` | `app/client/unknown_6ca0c0.cpp:821` | neutral: one box edge, its use not shown |
 | 1 | `t` | `app/client/unknown_6ca0c0.cpp:823` | neutral: a swap temporary |
-| 1 | `Unknown_6CD6F0` | `app/client/unknown_6ca0c0.cpp:861` | untagged neutral name |
-| 1 | `Unknown301` | `app/client/unknown_6ca0c0.cpp:873` | untagged neutral name |
-| 1 | `FontSys::Unknown_6CDAB0` | `app/client/unknown_6ca0c0.cpp:943` | neutral: fontsys.h names the function |
-| 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:995` | neutral: parameter of FontSys::Change_Text |
 | 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.cpp:1056` | untagged neutral name |
-| 1 | `FontSys::Unknown_6CE7D0` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: fontsys.h names the function |
-| 1 | `unknown` | `app/client/unknown_6ca0c0.cpp:1151` | neutral: parameter of FontSys::Unknown_6CE7D0 |
 | 1 | `UnknownFontSys254Struct` | `app/client/unknown_6ca0c0.h:47` | neutral: the client's name for this part of FontSys is unknown |
-| 1 | `Unknown00` | `app/client/unknown_6ca0c0.h:49` | neutral: effect states at +0x254 |
-| 1 | `Unknown18` | `app/client/unknown_6ca0c0.h:50` | neutral: ShowDelay at +0x26C |
-| 1 | `Unknown1C` | `app/client/unknown_6ca0c0.h:51` | neutral: elapsed time at +0x270 |
-| 1 | `Unknown20` | `app/client/unknown_6ca0c0.h:52` | neutral: clocks and flags at +0x274, then four timers at +0x2A4 |
 | 1 | `unknown_6e1ab0.h` | `app/client/unknown_6e1ab0.h:19` | neutral (D10): the object's file is not known |
 | 1 | `color` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
 | 1 | `position` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
@@ -16940,25 +16757,46 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Initial` | `app/client/fontstring.h:121` | the ini key |
 | 2 | `Speed` | `app/client/fontstring.h:123` | the ini key |
 | 2 | `Time` | `app/client/fontstring.h:124` | the ini key |
+| 2 | `Width` | `app/client/fontsys.cpp:65` | builder: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 2 | `Height` | `app/client/fontsys.cpp:65` | builder: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 2 | `Bits` | `app/client/fontsys.cpp:65` | builder: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 2 | `Windowed` | `app/client/fontsys.cpp:65` | builder: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 2 | `TextWidth` | `app/client/fontsys.cpp:65` | builder: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 2 | `TextHeight` | `app/client/fontsys.cpp:65` | builder: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
+| 2 | `ClipRect` | `app/client/fontsys.cpp:66` | builder: FontSys's names for the same bytes; FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
+| 2 | `IsMeshCurrent` | `app/client/fontsys.cpp:66` | builder: FontSys's names for the same bytes; FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known) |
 | 2 | `rect` | `app/client/fontsys.cpp:106` | builder: screen rectangle and its flag |
 | 2 | `offset` | `app/client/fontsys.cpp:114` | builder: offset from the string definition |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: the ini colour read |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: parameter of info |
-| 2 | `width` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
-| 2 | `height` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
+| 2 | `FontSys::Get_Text_Size` | `app/client/fontsys.cpp:231` | builder |
+| 2 | `width` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Get_Text_Size |
+| 2 | `height` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Get_Text_Size |
 | 2 | `x` | `app/client/fontsys.cpp:249` | builder: the half width |
 | 2 | `y` | `app/client/fontsys.cpp:250` | builder: the half height |
+| 2 | `time` | `app/client/fontsys.cpp:354` | builder |
+| 2 | `time` | `app/client/fontsys.cpp:354` | builder: parameter of time |
 | 2 | `text` | `app/client/fontsys.cpp:393` | builder |
+| 2 | `FontSys::Update_Text` | `app/client/fontsys.cpp:426` | builder |
+| 2 | `advance` | `app/client/fontsys.cpp:426` | builder: parameter of FontSys::Update_Text |
 | 2 | `color` | `app/client/fontsys.cpp:429` | builder |
 | 2 | `color` | `app/client/fontsys.cpp:429` | builder: parameter of color |
 | 2 | `target` | `app/client/fontsys.cpp:430` | builder |
 | 2 | `target` | `app/client/fontsys.cpp:430` | builder: parameter of target |
-| 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
+| 2 | `pos` | `app/client/fontsys.cpp:432` | builder: the text's place, set with advance == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
 | 2 | `pos` | `app/client/fontsys.cpp:432` | builder: parameter of pos |
+| 2 | `limit` | `app/client/fontsys.cpp:453` | builder |
+| 2 | `limit` | `app/client/fontsys.cpp:453` | builder: parameter of limit |
 | 2 | `alpha` | `app/client/fontsys.cpp:495` | builder |
+| 2 | `elapsed` | `app/client/fontsys.cpp:502` | builder |
+| 2 | `elapsed` | `app/client/fontsys.cpp:502` | builder: parameter of elapsed |
+| 2 | `left` | `app/client/fontsys.cpp:512` | builder |
+| 2 | `left` | `app/client/fontsys.cpp:512` | builder: parameter of left |
 | 2 | `height` | `app/client/fontsys.cpp:524` | builder: height in pixels of each stacked strip |
 | 2 | `strips` | `app/client/fontsys.cpp:527` | builder: horizontal strips covering TextWidth |
-| 2 | `shader` | `app/client/fontsys.cpp:561` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
+| 2 | `quads` | `app/client/fontsys.cpp:546` | builder |
+| 2 | `quads` | `app/client/fontsys.cpp:546` | builder: parameter of quads |
+| 2 | `shader` | `app/client/fontsys.cpp:561` | builder: the pass shader (Get_Blend_Shader fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
 | 2 | `shader` | `app/client/fontsys.cpp:561` | builder: parameter of shader |
 | 2 | `blue` | `app/client/fontsys.cpp:564` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
 | 2 | `blue` | `app/client/fontsys.cpp:564` | builder: parameter of blue |
@@ -16992,6 +16830,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `xs` | `app/client/fontsys.cpp:648` | builder: the cell's x / y scale |
 | 2 | `xs` | `app/client/fontsys.cpp:648` | builder: parameter of xs |
 | 2 | `ys` | `app/client/fontsys.cpp:648` | builder: parameter of xs |
+| 2 | `w` | `app/client/fontsys.cpp:654` | builder |
+| 2 | `w` | `app/client/fontsys.cpp:654` | builder: parameter of w |
+| 2 | `h` | `app/client/fontsys.cpp:656` | builder |
+| 2 | `h` | `app/client/fontsys.cpp:656` | builder: parameter of h |
 | 2 | `lift` | `app/client/fontsys.cpp:660` | builder: how far the cell's corners rise and fall (the rotation) |
 | 2 | `lift` | `app/client/fontsys.cpp:660` | builder: parameter of lift |
 | 2 | `cell` | `app/client/fontsys.cpp:683` | builder: the underline cell's size as read and as a float (the client copies +0x2E0 to a slot before the fild, 0x6D7639: an int local; converted straight from the member the residue is 78) |
@@ -17012,9 +16854,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `target` | `app/client/fontsys.h:33` | builder: parameter of Approach |
 | 2 | `step` | `app/client/fontsys.h:33` | builder: parameter of Approach |
 | 2 | `Is_Printed` | `app/client/fontsys.h:50` | what it tests |
+| 2 | `Print_Text` | `app/client/fontsys.h:51` | builder: prints the string into the texture; was Unknown_6D8DC0 |
+| 2 | `Print_Text` | `app/client/fontsys.h:51` | builder: parameter of Print_Text |
+| 2 | `strips` | `app/client/fontsys.h:51` | builder: parameter of Print_Text |
+| 2 | `font` | `app/client/fontsys.h:51` | builder: parameter of Print_Text |
+| 2 | `str` | `app/client/fontsys.h:51` | builder: parameter of Print_Text |
 | 2 | `Size` | `app/client/fontsys.h:53` | what the constructor gives the texture |
 | 2 | `Text` | `app/client/fontsys.h:54` | what it holds |
 | 2 | `Font` | `app/client/fontsys.h:55` | what it holds |
+| 2 | `CreatedCount` | `app/client/fontsys.h:59` | builder: counted up by the constructor only; was Unknown_BE67D8 |
+| 2 | `CreatedCount` | `app/client/fontsys.h:59` | builder: parameter of CreatedCount |
 | 2 | `Is_Complete` | `app/client/fontsys.h:69` | RenderObjClass's |
 | 2 | `Class_ID` | `app/client/fontsys.h:70` | RenderObjClass's |
 | 2 | `Render` | `app/client/fontsys.h:73` | RenderObjClass's |
@@ -17023,9 +16872,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Position` | `app/client/fontsys.h:76` | RenderObjClass's |
 | 2 | `Get_Obj_Space_Bounding_Sphere` | `app/client/fontsys.h:77` | RenderObjClass's |
 | 2 | `Get_Obj_Space_Bounding_Box` | `app/client/fontsys.h:78` | RenderObjClass's |
+| 2 | `Init_Style` | `app/client/fontsys.h:80` | builder: the style reset from Info; was Unknown_6D5170 |
+| 2 | `Init_Style` | `app/client/fontsys.h:80` | builder: parameter of Init_Style |
+| 2 | `Init_Text` | `app/client/fontsys.h:81` | builder: the text printed, sized and attached; was Unknown_6D6390 |
+| 2 | `Init_Text` | `app/client/fontsys.h:81` | builder: parameter of Init_Text |
 | 2 | `Append_Ellipsis` | `app/client/fontsys.h:82` | builder: what it does |
 | 2 | `text` | `app/client/fontsys.h:82` | builder: parameter of Append_Ellipsis |
 | 2 | `Update_Text` | `app/client/fontsys.h:83` | builder: the client's label |
+| 2 | `advance` | `app/client/fontsys.h:83` | builder: parameter of Update_Text |
 | 2 | `color` | `app/client/fontsys.h:84` | builder: parameter of Change_Color |
 | 2 | `value` | `app/client/fontsys.h:85` | builder: parameter of Set_Alpha |
 | 2 | `Set_Complete` | `app/client/fontsys.h:86` | builder: what it sets |
@@ -17033,28 +16887,128 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Clear_Revealed_Letters` | `app/client/fontsys.h:87` | builder: what it clears |
 | 2 | `Get_Effect_Phase` | `app/client/fontsys.h:88` | builder: what it returns |
 | 2 | `Is_Shown` | `app/client/fontsys.h:89` | builder: what it tells |
-| 2 | `Change_Text` | `app/client/fontsys.h:92` | builder: the client's label |
+| 2 | `Destroy` | `app/client/fontsys.h:90` | builder: out of its container, reference dropped; thunk miss; was Unknown_6D5140 |
+| 2 | `Destroy` | `app/client/fontsys.h:90` | builder: parameter of Destroy |
+| 2 | `Set_Effect_Phase` | `app/client/fontsys.h:91` | builder: restarted in that effect list; was Unknown_6CE7D0 |
+| 2 | `Set_Effect_Phase` | `app/client/fontsys.h:91` | builder: parameter of Set_Effect_Phase |
+| 2 | `phase` | `app/client/fontsys.h:91` | builder: parameter of Set_Effect_Phase |
+| 2 | `Change_Text` | `app/client/fontsys.h:92` | builder: the client's label; restart 1 / 2 the effects start over, 0 the text is replaced in place |
+| 2 | `restart` | `app/client/fontsys.h:92` | builder: parameter of Change_Text |
+| 2 | `Get_Scaled_Text_Size` | `app/client/fontsys.h:93` | builder: the text rectangle times Scale; thunk miss; was Unknown_6D5A80 |
+| 2 | `Get_Scaled_Text_Size` | `app/client/fontsys.h:93` | builder: parameter of Get_Scaled_Text_Size |
+| 2 | `width` | `app/client/fontsys.h:93` | builder: parameter of Get_Scaled_Text_Size |
+| 2 | `height` | `app/client/fontsys.h:93` | builder: parameter of Get_Scaled_Text_Size |
+| 2 | `Set_Hidden_If_Shown` | `app/client/fontsys.h:95` | builder: showing only while not hidden by Set_Hidden; was Unknown_6D5EF0 |
+| 2 | `Set_Hidden_If_Shown` | `app/client/fontsys.h:95` | builder: parameter of Set_Hidden_If_Shown |
+| 2 | `onoff` | `app/client/fontsys.h:95` | builder: parameter of Set_Hidden_If_Shown |
+| 2 | `Has_No_Phase_Effects` | `app/client/fontsys.h:97` | builder: parameter of Set_Has_Focus |
+| 2 | `Set_Clip_Rect` | `app/client/fontsys.h:98` | builder: ClipRect set; thunk miss; was Unknown_6D88F0 |
+| 2 | `Set_Clip_Rect` | `app/client/fontsys.h:98` | builder: parameter of Set_Clip_Rect |
+| 2 | `left` | `app/client/fontsys.h:98` | builder: parameter of Set_Clip_Rect |
+| 2 | `top` | `app/client/fontsys.h:98` | builder: parameter of Set_Clip_Rect |
+| 2 | `right` | `app/client/fontsys.h:98` | builder: parameter of Set_Clip_Rect |
+| 2 | `bottom` | `app/client/fontsys.h:98` | builder: parameter of Set_Clip_Rect |
+| 2 | `Get_Text_Position` | `app/client/fontsys.h:99` | builder: where the text is placed; thunk miss; was Unknown_6D8650 |
+| 2 | `Get_Text_Position` | `app/client/fontsys.h:99` | builder: parameter of Get_Text_Position |
+| 2 | `Set_Coordinate_Scale` | `app/client/fontsys.h:100` | builder: the scales Render multiplies the place by and divides the cells by; was Unknown_6D8780 |
+| 2 | `Set_Coordinate_Scale` | `app/client/fontsys.h:100` | builder: parameter of Set_Coordinate_Scale |
+| 2 | `x` | `app/client/fontsys.h:100` | builder: parameter of Set_Coordinate_Scale |
+| 2 | `y` | `app/client/fontsys.h:100` | builder: parameter of Set_Coordinate_Scale |
 | 2 | `vertical` | `app/client/fontsys.h:102` | 1 / 2 and 3 / 4 |
 | 2 | `horizontal` | `app/client/fontsys.h:102` | 1 / 2 and 3 / 4 |
+| 2 | `Set_Flashing` | `app/client/fontsys.h:103` | builder: Update_Text cycles the alpha while set; was Unknown_6D8A80 |
+| 2 | `Set_Flashing` | `app/client/fontsys.h:103` | builder: parameter of Set_Flashing |
+| 2 | `on` | `app/client/fontsys.h:103` | builder: parameter of Set_Flashing |
+| 2 | `Get_Blend_Shader` | `app/client/fontsys.h:106` | builder: the shader for the blend type; thunk miss; was Unknown_6D5F40 |
+| 2 | `Get_Blend_Shader` | `app/client/fontsys.h:106` | builder: parameter of Get_Blend_Shader |
+| 2 | `shader` | `app/client/fontsys.h:106` | builder: parameter of Get_Blend_Shader |
+| 2 | `Update_Show_Delay` | `app/client/fontsys.h:107` | builder: counts the delay down, true while it lasts; was Unknown_6D60C0 |
+| 2 | `Update_Show_Delay` | `app/client/fontsys.h:107` | builder: parameter of Update_Show_Delay |
+| 2 | `Is_Mouse_Clicked` | `app/client/fontsys.h:109` | builder: true while the click effects run, starting them on a click; was Unknown_6CD6F0 |
+| 2 | `Is_Mouse_Clicked` | `app/client/fontsys.h:109` | builder: parameter of Is_Mouse_Clicked |
+| 2 | `Update_Effect_Timers` | `app/client/fontsys.h:110` | builder: counts ChangeTimers down and restores what ran out; was Unknown_6CCE60 |
+| 2 | `Update_Effect_Timers` | `app/client/fontsys.h:110` | builder: parameter of Update_Effect_Timers |
+| 2 | `Init_Effect` | `app/client/fontsys.h:111` | builder: the effect's starting state; was Unknown_6CDAB0 |
+| 2 | `Init_Effect` | `app/client/fontsys.h:111` | builder: parameter of Init_Effect |
+| 2 | `effect` | `app/client/fontsys.h:111` | builder: parameter of Init_Effect |
 | 2 | `effect` | `app/client/fontsys.h:112` | builder: parameter of Update_Effect |
-| 2 | `width` | `app/client/fontsys.h:113` | builder: parameter of Unknown_6D5B10 |
-| 2 | `height` | `app/client/fontsys.h:113` | builder: parameter of Unknown_6D5B10 |
+| 2 | `Get_Text_Size` | `app/client/fontsys.h:113` | builder: the text rectangle in screen units; thunk miss; was Unknown_6D5B10 |
+| 2 | `Get_Text_Size` | `app/client/fontsys.h:113` | builder: parameter of Get_Text_Size |
+| 2 | `width` | `app/client/fontsys.h:113` | builder: parameter of Get_Text_Size |
+| 2 | `height` | `app/client/fontsys.h:113` | builder: parameter of Get_Text_Size |
+| 2 | `Set_Font` | `app/client/fontsys.h:115` | builder: the other of Info.FontType and the text printed again; was Unknown_6CE4E0 |
+| 2 | `Set_Font` | `app/client/fontsys.h:115` | builder: parameter of Set_Font |
+| 2 | `font_index` | `app/client/fontsys.h:115` | builder: parameter of Set_Font |
+| 2 | `restart` | `app/client/fontsys.h:116` | builder: parameter of Set_Text |
 | 2 | `Get_Justify` | `app/client/fontsys.h:117` | builder: Set_Justify's pair, one at a time |
 | 2 | `i` | `app/client/fontsys.h:117` | builder: Set_Justify's pair, one at a time |
 | 2 | `Info` | `app/client/fontsys.h:118` | what it holds |
 | 2 | `Colors` | `app/client/fontsys.h:119` | what 0x6D5170 stores |
 | 2 | `Object` | `app/client/fontsys.h:121` | what the constructors pass |
 | 2 | `Font` | `app/client/fontsys.h:122` | builder: the assert's |
+| 2 | `MouseArea` | `app/client/fontsys.h:123` | builder: what the pointer is tested against: 1 ClipRect, 2 the text box, 0 nothing; was Unknown250 |
+| 2 | `MouseArea` | `app/client/fontsys.h:123` | builder: parameter of MouseArea |
+| 2 | `ChangeTimers` | `app/client/fontsys.h:124` | builder: one per changed property, counted down by Update_Effect_Timers; was Unknown254 |
+| 2 | `ChangeTimers` | `app/client/fontsys.h:124` | builder: parameter of ChangeTimers |
+| 2 | `EffectTime` | `app/client/fontsys.h:126` | builder: the effect clock in ms; was Unknown270 |
+| 2 | `EffectTime` | `app/client/fontsys.h:126` | builder: parameter of EffectTime |
+| 2 | `EffectClocks` | `app/client/fontsys.h:127` | builder: the per-effect clocks, flags and four triggered timers; was Unknown274 |
+| 2 | `EffectClocks` | `app/client/fontsys.h:127` | builder: parameter of EffectClocks |
 | 2 | `Width` | `app/client/fontsys.h:128` | what it holds |
 | 2 | `Height` | `app/client/fontsys.h:129` | what it holds |
 | 2 | `Bits` | `app/client/fontsys.h:130` | what it holds |
 | 2 | `Windowed` | `app/client/fontsys.h:131` | what it holds |
 | 2 | `ScaleRotationAlpha` | `app/client/fontsys.h:138` | builder; was Unknown2F4 |
+| 2 | `IsSelected` | `app/client/fontsys.h:140` | builder: set on the current tab of a menu: holds the click effects; was Unknown301 |
+| 2 | `IsSelected` | `app/client/fontsys.h:140` | builder: parameter of IsSelected |
+| 2 | `IsTruncated` | `app/client/fontsys.h:147` | builder: the last visible line, shown with "..."; was Unknown406 |
+| 2 | `IsTruncated` | `app/client/fontsys.h:147` | builder: parameter of IsTruncated |
+| 2 | `DropOffsetX` | `app/client/fontsys.h:154` | builder: the second layer's x offset, beside DropOffsetY; was Unknown418 |
+| 2 | `DropOffsetX` | `app/client/fontsys.h:154` | builder: parameter of DropOffsetX |
+| 2 | `ClipRect` | `app/client/fontsys.h:157` | builder: left, right, top, bottom of the screen rectangle the text is clipped to; was Unknown430 |
+| 2 | `ClipRect` | `app/client/fontsys.h:157` | builder: parameter of ClipRect |
+| 2 | `EffectPhase` | `app/client/fontsys.h:158` | builder: which effect list runs, Get_Effect_Phase; was Unknown440 |
+| 2 | `EffectPhase` | `app/client/fontsys.h:158` | builder: parameter of EffectPhase |
+| 2 | `DropLayer` | `app/client/fontsys.h:159` | builder: the top layer index: 1 draws the second colour under the text; was Unknown444 |
+| 2 | `DropLayer` | `app/client/fontsys.h:159` | builder: parameter of DropLayer |
+| 2 | `StretchSpacing` | `app/client/fontsys.h:160` | builder: STRETCH's letter spacing; was Unknown448 |
+| 2 | `StretchSpacing` | `app/client/fontsys.h:160` | builder: parameter of StretchSpacing |
+| 2 | `EndAction` | `app/client/fontsys.h:162` | builder: after the last phase: 0 again, 1 hide, 2 remove; was Unknown450 |
+| 2 | `EndAction` | `app/client/fontsys.h:162` | builder: parameter of EndAction |
+| 2 | `LineStopY` | `app/client/fontsys.h:163` | builder: where a moving line of a wrapped text stops; was Unknown454 |
+| 2 | `LineStopY` | `app/client/fontsys.h:163` | builder: parameter of LineStopY |
+| 2 | `AbsolutePosition` | `app/client/fontsys.h:167` | builder: used in place of the transform with UseAbsolutePosition; was Unknown464 |
+| 2 | `AbsolutePosition` | `app/client/fontsys.h:167` | builder: parameter of AbsolutePosition |
+| 2 | `HomePosition` | `app/client/fontsys.h:168` | builder: Position as first placed, restored by effects; was Unknown470 |
+| 2 | `HomePosition` | `app/client/fontsys.h:168` | builder: parameter of HomePosition |
+| 2 | `EffectOffset` | `app/client/fontsys.h:170` | builder: the effects' offset on the position; was Unknown488 |
+| 2 | `EffectOffset` | `app/client/fontsys.h:170` | builder: parameter of EffectOffset |
+| 2 | `TextureChanged` | `app/client/fontsys.h:174` | builder: Print_Text's answer, cleared by Render; was Unknown4C4 |
+| 2 | `TextureChanged` | `app/client/fontsys.h:174` | builder: parameter of TextureChanged |
+| 2 | `IsMeshCurrent` | `app/client/fontsys.h:175` | builder: cleared when the mesh must be rebuilt; was Unknown4C5 |
+| 2 | `IsMeshCurrent` | `app/client/fontsys.h:175` | builder: parameter of IsMeshCurrent |
+| 2 | `MeshPolys` | `app/client/fontsys.h:177` | builder: polygons of the last build and the allocated count; was Unknown4C8 |
+| 2 | `MeshPolys` | `app/client/fontsys.h:177` | builder: parameter of MeshPolys |
+| 2 | `CoordinateScaleX` | `app/client/fontsys.h:179` | builder: Set_Coordinate_Scale's x; was Unknown4DC |
+| 2 | `CoordinateScaleX` | `app/client/fontsys.h:179` | builder: parameter of CoordinateScaleX |
+| 2 | `CoordinateScaleY` | `app/client/fontsys.h:180` | builder: Set_Coordinate_Scale's y; was Unknown4E0 |
+| 2 | `CoordinateScaleY` | `app/client/fontsys.h:180` | builder: parameter of CoordinateScaleY |
+| 2 | `IsMouseEnabled` | `app/client/fontsys.h:181` | builder: Is_Mouse_Over answers only while set; was Unknown4E4 |
+| 2 | `IsMouseEnabled` | `app/client/fontsys.h:181` | builder: parameter of IsMouseEnabled |
+| 2 | `IsFlashing` | `app/client/fontsys.h:183` | builder: Set_Flashing's; was Unknown4E6 |
+| 2 | `IsFlashing` | `app/client/fontsys.h:183` | builder: parameter of IsFlashing |
 | 2 | `FontSysCursor::FontSysCursor` | `app/client/fontsys_cursor.cpp:24` | builder |
+| 2 | `text` | `app/client/fontsys_cursor.cpp:85` | builder |
+| 2 | `text` | `app/client/fontsys_cursor.cpp:85` | builder: parameter of text |
+| 2 | `pos` | `app/client/fontsys_cursor.cpp:104` | builder |
+| 2 | `pos` | `app/client/fontsys_cursor.cpp:104` | builder: parameter of pos |
 | 2 | `fontsys_cursor.h` | `app/client/fontsys_cursor.h:18` | d24: the header of fontsys_cursor.cpp |
 | 2 | `iface` | `app/client/fontsys_cursor.h:31` | builder: parameter of FontSysCursor |
 | 2 | `line` | `app/client/fontsys_cursor.h:35` | the FAIL_IF's '!line' |
 | 2 | `iface` | `app/client/fontsys_cursor.h:42` | builder: parameter of Unknown_685680 |
+| 2 | `Unknown_6D8B90Class::Print_Text` | `app/client/fonttexture.cpp:90` | builder |
+| 2 | `font` | `app/client/fonttexture.cpp:90` | builder: parameter of Unknown_6D8B90Class::Print_Text |
+| 2 | `str` | `app/client/fonttexture.cpp:90` | builder: parameter of Unknown_6D8B90Class::Print_Text |
 | 2 | `frame_allocs` | `app/client/frameint.cpp:193` | builder: 'Frame: %d (%d)' second |
 | 2 | `frame_count` | `app/client/frameint.cpp:194` | builder: 'Frame: %d (%d)' first |
 | 2 | `malloc_size` | `app/client/frameint.cpp:195` | builder: 'Mallocs' megabytes |
@@ -20766,6 +20720,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `shown` | `app/client/target_reticle.cpp:302` | builder: the label shown |
 | 2 | `j0` | `app/client/target_reticle.cpp:304` | builder: the label's two justify values |
 | 2 | `j1` | `app/client/target_reticle.cpp:304` | builder: the label's two justify values |
+| 2 | `text_pos` | `app/client/target_reticle.cpp:308` | builder |
+| 2 | `text_pos` | `app/client/target_reticle.cpp:308` | builder: parameter of text_pos |
 | 2 | `target_reticle.h` | `app/client/target_reticle.h:15` | d24: header name assumed from the client's target_reticle.cpp |
 | 2 | `CORNER_COUNT` | `app/client/target_reticle.h:32` | UL, UR, BR, BL |
 | 2 | `sort_level` | `app/client/target_reticle.h:34` | builder: parameter of TargetReticleClass |
@@ -22919,6 +22875,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `offered` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
 | 2 | `id` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
+| 2 | `text` | `app/client/ui_ptrade.cpp:487` | builder |
+| 2 | `text` | `app/client/ui_ptrade.cpp:487` | builder: parameter of text |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:490` | builder: avatar holds Create_NEW(sclient->Get_Avatar_Object(the trade partner)) |
 | 2 | `result` | `app/client/ui_radio_admin.cpp:196` | builder: the collation order of the two names |
 | 2 | `packet` | `app/client/ui_radio_admin.cpp:257` | builder |
@@ -23908,9 +23866,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:15` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
 | 2 | `FontSys::Update_Effect` | `app/client/unknown_6ca0c0.cpp:31` | builder |
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:31` | builder: parameter of FontSys::Update_Effect |
+| 2 | `now` | `app/client/unknown_6ca0c0.cpp:42` | builder |
+| 2 | `now` | `app/client/unknown_6ca0c0.cpp:42` | builder: parameter of now |
+| 2 | `delta` | `app/client/unknown_6ca0c0.cpp:43` | builder |
+| 2 | `delta` | `app/client/unknown_6ca0c0.cpp:43` | builder: parameter of delta |
 | 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:63` | builder: the first step resets the blink clock |
+| 2 | `phase` | `app/client/unknown_6ca0c0.cpp:69` | builder |
+| 2 | `phase` | `app/client/unknown_6ca0c0.cpp:69` | builder: parameter of phase |
+| 2 | `angle` | `app/client/unknown_6ca0c0.cpp:86` | builder |
+| 2 | `angle` | `app/client/unknown_6ca0c0.cpp:86` | builder: parameter of angle |
 | 2 | `rate` | `app/client/unknown_6ca0c0.cpp:108` | builder |
 | 2 | `length` | `app/client/unknown_6ca0c0.cpp:137` | builder: source text character count |
+| 2 | `target` | `app/client/unknown_6ca0c0.cpp:138` | builder |
+| 2 | `target` | `app/client/unknown_6ca0c0.cpp:138` | builder: parameter of target |
 | 2 | `shown` | `app/client/unknown_6ca0c0.cpp:139` | builder: revealed character count |
 | 2 | `head` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
 | 2 | `count` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
@@ -23918,8 +23886,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `count` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:205` | builder: the text 0x6D8DC0 prints |
 | 2 | `step` | `app/client/unknown_6ca0c0.cpp:220` | builder |
+| 2 | `move` | `app/client/unknown_6ca0c0.cpp:244` | builder |
+| 2 | `move` | `app/client/unknown_6ca0c0.cpp:244` | builder: parameter of move |
 | 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:256` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
 | 2 | `box` | `app/client/unknown_6ca0c0.cpp:259` | builder: the box's width on screen, 1.9 times its X extent |
+| 2 | `move` | `app/client/unknown_6ca0c0.cpp:261` | builder |
+| 2 | `move` | `app/client/unknown_6ca0c0.cpp:261` | builder: parameter of move |
 | 2 | `sum` | `app/client/unknown_6ca0c0.cpp:266` | builder: total wrap shift (width + the box's width) |
 | 2 | `step` | `app/client/unknown_6ca0c0.cpp:286` | builder |
 | 2 | `pos` | `app/client/unknown_6ca0c0.cpp:287` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
@@ -23932,6 +23904,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `growing` | `app/client/unknown_6ca0c0.cpp:314` | builder: initial scale is below the target |
 | 2 | `at_target` | `app/client/unknown_6ca0c0.cpp:328` | builder: current scale has reached the target |
 | 2 | `value` | `app/client/unknown_6ca0c0.cpp:344` | builder |
+| 2 | `target` | `app/client/unknown_6ca0c0.cpp:348` | builder |
+| 2 | `target` | `app/client/unknown_6ca0c0.cpp:348` | builder: parameter of target |
 | 2 | `shown` | `app/client/unknown_6ca0c0.cpp:349` | builder: revealed character count |
 | 2 | `old` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
 | 2 | `val` | `app/client/unknown_6ca0c0.cpp:362` | builder: previous clip edge and clamped wipe height |
@@ -23947,6 +23921,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `first_step` | `app/client/unknown_6ca0c0.cpp:487` | builder: the first step resets the color cycle clock |
 | 2 | `second` | `app/client/unknown_6ca0c0.cpp:491` | builder |
 | 2 | `current` | `app/client/unknown_6ca0c0.cpp:492` | builder |
+| 2 | `wave` | `app/client/unknown_6ca0c0.cpp:493` | builder |
+| 2 | `wave` | `app/client/unknown_6ca0c0.cpp:493` | builder: parameter of wave |
 | 2 | `mid` | `app/client/unknown_6ca0c0.cpp:495` | builder: midpoint RGB between second and current color |
 | 2 | `second` | `app/client/unknown_6ca0c0.cpp:506` | builder |
 | 2 | `step` | `app/client/unknown_6ca0c0.cpp:507` | builder |
@@ -23967,7 +23943,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rate` | `app/client/unknown_6ca0c0.cpp:612` | builder |
 | 2 | `xs` | `app/client/unknown_6ca0c0.cpp:624` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:629` | builder: the text 0x6D8DC0 prints |
-| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:637` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
+| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:637` | builder: alias store pins IsMeshCurrent = false below ~StringClass's lea (0x6CC097) |
 | 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:644` | builder: whether positive stay time has elapsed |
 | 2 | `elapsed` | `app/client/unknown_6ca0c0.cpp:649` | builder: time accumulated in STAY |
 | 2 | `phase` | `app/client/unknown_6ca0c0.cpp:663` | builder: current effect phase |
@@ -23975,6 +23951,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `next_phase` | `app/client/unknown_6ca0c0.cpp:679` | builder: the next of the three effect phases |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:685` | builder |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:689` | builder: the text 0x6D8DC0 prints |
+| 2 | `changed` | `app/client/unknown_6ca0c0.cpp:705` | builder |
+| 2 | `changed` | `app/client/unknown_6ca0c0.cpp:705` | builder: parameter of changed |
 | 2 | `color` | `app/client/unknown_6ca0c0.cpp:766` | builder |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:780` | builder |
 | 2 | `buf` | `app/client/unknown_6ca0c0.cpp:784` | builder |
@@ -23988,10 +23966,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `slot` | `app/client/unknown_6ca0c0.cpp:905` | builder: the effect's slot and the index clamped to 0..3 |
 | 2 | `clamped` | `app/client/unknown_6ca0c0.cpp:905` | builder: the effect's slot and the index clamped to 0..3 |
 | 2 | `effect` | `app/client/unknown_6ca0c0.cpp:907` | builder |
-| 2 | `effect` | `app/client/unknown_6ca0c0.cpp:943` | builder: parameter of FontSys::Unknown_6CDAB0 |
+| 2 | `FontSys::Init_Effect` | `app/client/unknown_6ca0c0.cpp:943` | builder |
+| 2 | `effect` | `app/client/unknown_6ca0c0.cpp:943` | builder: parameter of FontSys::Init_Effect |
 | 2 | `for` | `app/client/unknown_6ca0c0.cpp:968` | builder |
 | 2 | `FontSys::Change_Text` | `app/client/unknown_6ca0c0.cpp:995` | builder: the client's profile label |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:995` | builder: parameter of FontSys::Change_Text |
+| 2 | `restart` | `app/client/unknown_6ca0c0.cpp:995` | builder: parameter of FontSys::Change_Text |
 | 2 | `color` | `app/client/unknown_6ca0c0.cpp:1039` | builder: the style colour restored from the font definition |
 | 2 | `for` | `app/client/unknown_6ca0c0.cpp:1053` | builder |
 | 2 | `font` | `app/client/unknown_6ca0c0.cpp:1061` | builder: the font it prints with |
@@ -24002,10 +23982,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:1137` | builder |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:1139` | builder |
 | 2 | `font` | `app/client/unknown_6ca0c0.cpp:1140` | builder |
+| 2 | `FontSys::Set_Effect_Phase` | `app/client/unknown_6ca0c0.cpp:1151` | builder: the value EffectPhase takes |
+| 2 | `phase` | `app/client/unknown_6ca0c0.cpp:1151` | builder: parameter of FontSys::Set_Effect_Phase |
 | 2 | `i` | `app/client/unknown_6ca0c0.cpp:1153` | builder |
 | 2 | `old` | `app/client/unknown_6ca0c0.cpp:1189` | builder |
 | 2 | `EffectsInfo::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectsInfo::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
+| 2 | `ChangeTimers` | `app/client/unknown_6ca0c0.h:49` | builder: FontSys's, +0x254 |
+| 2 | `ShowDelay` | `app/client/unknown_6ca0c0.h:50` | builder: FontSys's, +0x26C |
+| 2 | `EffectTime` | `app/client/unknown_6ca0c0.h:51` | builder: FontSys's, +0x270 |
+| 2 | `EffectClocks` | `app/client/unknown_6ca0c0.h:52` | builder: FontSys's, +0x274, then four timers at +0x2A4 |
 | 2 | `Reset` | `app/client/unknown_6ca0c0.h:54` | builder: clears the clocks and effect state |
 | 2 | `k` | `app/client/unknown_6ca0c0.h:70` | builder: timer index |
 | 2 | `Rectangle2DClass::Rectangle2DClass` | `app/client/unknown_6e1ab0.cpp:8` | builder |
@@ -32592,7 +32578,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Intensity` | `app/client/fontstring.h:122` | agree qwen+sonnet: the ini key |
 | 3 | `Direction` | `app/client/fontstring.h:125` | agree qwen+sonnet: the ini key |
 | 3 | `Offset` | `app/client/fontstring.h:126` | agree qwen+sonnet: the ini key |
-| 3 | `Scale` | `app/client/fontsys.cpp:65` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
 | 3 | `Color` | `app/client/fontsys.h:27` | agree qwen+sonnet: what 0x6D1010 stores |
 | 3 | `Texture` | `app/client/fontsys.h:56` | agree qwen+sonnet: what it holds |
 | 3 | `Count` | `app/client/fontsys.h:58` | agree qwen+sonnet: what 0x6D8B90 / 0x6D8C50 do with it |
@@ -37609,7 +37594,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1091 |
+| thunk probable | 1092 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -38269,6 +38254,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Skill_Data` | `app/client/skill_render.h:44` |
 | probable | `Peek_Skill_Data` | `app/client/ui_skill_info.h:30` |
 | probable | `Peek_Slot_Data` | `app/client/ui_item_examination.h:36` |
+| probable | `Peek_Text` | `app/client/fontsys.h:104` |
 | probable | `Peek_Texture` | `app/client/gd_robj.h:62` |
 | probable | `PersonalityClass::Get_Mood` | `app/client/personality.cpp:38` |
 | probable | `PersonalityClass::Load_Data` | `app/client/personality.cpp:63` |
