@@ -436,7 +436,7 @@ class AccuracyTest(unittest.TestCase):
 
     def test_evidence_rows_carry_their_kind(self):
         r = {'kind': 'inline-helper', 'file': 'app/client/starmap_pip.cpp', 'function': 'Delete_Labels'}
-        self.assertTrue(B.evidence_of(r).startswith('shape at 2 sites: '))
+        self.assertTrue(B.evidence_of(r).startswith('inline rule: '))
         self.assertTrue(all(isinstance(v, tuple) and len(v) == 2 for v in B.EVIDENCE.values()))
 
     def test_chat_panel_evidence_covers_only_the_single_sort_call(self):
