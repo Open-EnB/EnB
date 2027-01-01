@@ -16,7 +16,7 @@ int ClientItemOptionProperty::Unknown_08()
 	return(Unknown2C);
 }
 
-std::string ClientItemOptionProperty::Get_Tooltip()
+std::string ClientItemOptionProperty::Get_Tooltip_Text() const
 {
 	return(Tooltip);
 }

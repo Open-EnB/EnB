@@ -28,10 +28,12 @@ class ClientItemIconProperty : public ClientItemPropertyClass  // NAME 5 thunk c
 public:
 	static RefCountPtr<ClientItemIconProperty> Create(const RefCountPtr<TextureClass> &icon_texture);	// 0x529FC0 (FAIL_IF '!icon_texture', line 28)  // NAME 2 builder [icon_texture]: the FAIL_IF's; NAME 1 [Create]: what it does
 
-	ClientItemIconProperty(const RefCountPtr<TextureClass> &icon_texture);				// 0x52A0B0	// NAME 3 agree qwen+sonnet [icon_texture 2]
+private:
+	ClientItemIconProperty(const RefCountPtr<TextureClass> &icon_texture);				// 0x52A0B0	// NAME 3 agree qwen+sonnet [icon_texture 2]; NAME 5 thunk probable: private (sigpass.py, 2027-01-01)
+public:
 	virtual ~ClientItemIconProperty();													// 0x52A120 (deleting 0x52A0F0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x52A1B0 (0)  // NAME 1: neutral (D10)
-	virtual std::string Get_Tooltip();														// +0x0C 0x52A1D0 ('category tooltip')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
+	virtual std::string Get_Tooltip_Text() const;														// +0x0C 0x52A1D0 ('category tooltip')  // NAME 5 thunk probable: 8 overrides on order, gapguess na2c; was Get_Tooltip
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x52A2E0 (the visitor's +0x18)
 
 	RefCountPtr<TextureClass> IconTexture;													// +0x08  // NAME 2 [IconTexture]: the FAIL_IF's icon_texture

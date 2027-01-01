@@ -98,13 +98,13 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	}
 	Add_Element(CloseButton, 0);
 
-	Attributes = Create_NEW(new ItemExaminationInterfaceAttributesWindow(this));
+	Attributes = Create_NEW(new ItemExaminationInterfaceAttributesWindow(*this));
 	left->Insert_Element(Attributes, 0);
 	Description = Create_NEW(new ItemExaminationInterfaceDescriptionWindow());
 	left->Insert_Element(Description, 1);
-	Specials = Create_NEW(new ItemExaminationInterfaceSpecialsWindow(this));
+	Specials = Create_NEW(new ItemExaminationInterfaceSpecialsWindow(*this));
 	right->Insert_Element(Specials, 0);
-	Options = Create_NEW(new ItemExaminationInterfaceOptionsWindow(this));
+	Options = Create_NEW(new ItemExaminationInterfaceOptionsWindow(*this));
 	right->Insert_Element(Options, 1);
 	Add_Element(left, 1);
 	Add_Element(right, 1);

@@ -9,9 +9,9 @@
 #include <algorithm>
 #include "rect.h"
 
-ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
+ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow(GadgetCollectionInterface &listener) :  // NAME 2 builder [listener 2]: what they hold
 	VerticalDynamicWindow(0x82),
-	Listener(listener)
+	Listener(&listener)
 {
 	Frame = Create_NEW(new BackgroundDynamicWindow("ITEM_EXAMINATION_OPTIONS", 2));
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
@@ -43,7 +43,7 @@ void ItemExaminationInterfaceOptionsWindow::Rebuild()
 		Add_Element(Frame);
 		std::sort(Options.begin(), Options.end());
 		for (std::vector< RefCountPtr<ClientItemOptionProperty> >::iterator it = Options.begin(); it != Options.end(); ++it) {  // NAME 2 builder: what it holds
-			RefCountPtr<ItemOptionObject> option = Create_NEW(new ItemOptionObject(*it, Listener));
+			RefCountPtr<ItemOptionObject> option = Create_NEW(new ItemOptionObject(*it, *Listener));	// NAME 2 builder: the row made for it
 			List->Add_Element(option);
 		}
 	}
@@ -56,28 +56,28 @@ void ItemExaminationInterfaceOptionsWindow::Clear()
 	Options.clear();
 }
 
-ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &option, GadgetCollectionInterface *listener) :
+ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &option, GadgetCollectionInterface &listener) :
 	HorizontalDynamicWindow(6),
 	Option(option),
-	Listener(listener),
+	Listener(&listener),
 	Gadget(NULL)
 {
 	const RectClass minimum(0, 0, 24.0f, 0.0f);	// NAME 2 builder: minimum width with no height requirement
 	static Vector2 minimum_size = minimum.Lower_Right() - minimum.Upper_Left();	// NAME 2 builder: order-fit, provisional (.bss key before icon_size, 0x535CB0 passes this to Set_Desired_Size); was min_size
 	const RectClass button(0, 0, 16.0f, 16.0f);	// NAME 2 builder: bounds of the toggle passed to Create
-	static Vector2 icon_size = button.Lower_Right() - button.Upper_Left();	// NAME 2 builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak)
+	static Vector2 toggle_icon_size = button.Lower_Right() - button.Upper_Left();	// NAME 2 builder: order-fit, provisional (.bss key between minimum_size and the guard); was icon_size
 	std::vector<std::string> textures;
 
 	textures.push_back("if_check_off.tga");
 	textures.push_back("if_check_on.tga");
-	Toggle = ToggleButtonDynamicWindow::Create(textures, icon_size, listener, 0);
+	Toggle = ToggleButtonDynamicWindow::Create(textures, toggle_icon_size, &listener, 0);
 	Toggle->Set_Desired_Size(minimum_size);
 	Toggle->Set_State(option->Unknown_14() ? 1 : 0);
 	Get_Signal_Map_Instance().Add(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
 	Add_Element(Toggle);
 	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("OPTION00_IEI00", option->Label, 0x12);
 	Add_Element(label);
-	std::string tooltip = option->Get_Tooltip();
+	std::string tooltip = option->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());

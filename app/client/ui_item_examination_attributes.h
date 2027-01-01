@@ -31,7 +31,7 @@ class DynamicWindowElementGadgetClass;
 class ItemAttributeObject : public HorizontalDynamicWindow  // NAME 5 thunk confirmed: 2/2 slots, its guard .bss key; was UIItemExaminationAttributeClass
 {
 public:
-	ItemAttributeObject(const RefCountPtr<ClientItemAttributeProperty> &attribute, GadgetCollectionInterface *listener);	// 0x533450  // NAME 5 thunk confirmed [attribute 1 neutral, listener 1 neutral]: as the class
+	ItemAttributeObject(const RefCountPtr<ClientItemAttributeProperty> &attribute, GadgetCollectionInterface &listener);	// 0x533450  // NAME 5 thunk confirmed [attribute 1 neutral, listener 1 neutral]: as the class
 	virtual ~ItemAttributeObject();												// +0x04 0x533AC0 (deleting 0x533A90)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 protected:
@@ -42,7 +42,7 @@ protected:
 class ItemExaminationInterfaceAttributesWindow : public BackgroundDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; from 'ITEM_EXAMINATION_ATTRIBUTES', as ItemExaminationInterfaceOptionsWindow
 {
 public:
-	ItemExaminationInterfaceAttributesWindow(GadgetCollectionInterface *listener);		// 0x532BA0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
+	ItemExaminationInterfaceAttributesWindow(GadgetCollectionInterface &listener);		// 0x532BA0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
 	virtual ~ItemExaminationInterfaceAttributesWindow();											// +0x04 0x533000 (deleting 0x532FD0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Add_Attribute(ClientItemAttributeProperty *attribute);						// 0x5331B0  // NAME 1 [Add_Attribute, attribute]: appends to Attributes

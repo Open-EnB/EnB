@@ -6,9 +6,9 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-ItemExaminationInterfaceAttributesWindow::ItemExaminationInterfaceAttributesWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
+ItemExaminationInterfaceAttributesWindow::ItemExaminationInterfaceAttributesWindow(GadgetCollectionInterface &listener) :  // NAME 2 builder [listener 2]: what they hold
 	BackgroundDynamicWindow("ITEM_EXAMINATION_ATTRIBUTES", 6),
-	Listener(listener)
+	Listener(&listener)
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	Vector2 min_size(120.0f, 40.0f);
@@ -38,7 +38,7 @@ void ItemExaminationInterfaceAttributesWindow::Rebuild()
 {
 	std::sort(Attributes.begin(), Attributes.end());
 	for (std::vector< RefCountPtr<ClientItemAttributeProperty> >::iterator it = Attributes.begin(); it != Attributes.end(); ++it) {  // NAME 2 builder: what it holds
-		RefCountPtr<ItemAttributeObject> row = Create_NEW(new ItemAttributeObject(*it, Listener));  // NAME 2 builder: what it holds
+		RefCountPtr<ItemAttributeObject> row = Create_NEW(new ItemAttributeObject(*it, *Listener));  // NAME 2 builder: what it holds
 		List->Add_Element(row);
 	}
 }
@@ -49,22 +49,22 @@ void ItemExaminationInterfaceAttributesWindow::Clear()
 	Attributes.clear();
 }
 
-ItemAttributeObject::ItemAttributeObject(const RefCountPtr<ClientItemAttributeProperty> &attribute, GadgetCollectionInterface *listener) :
+ItemAttributeObject::ItemAttributeObject(const RefCountPtr<ClientItemAttributeProperty> &attribute, GadgetCollectionInterface &listener) :
 	HorizontalDynamicWindow(6),
-	Listener(listener),
+	Listener(&listener),
 	Gadget(NULL)
 {
 	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("ATTRIBUTE00_IEI00", attribute->Label, 0x12);
 	Add_Element(label);
-	static Vector2 value_column_size(65.0f, 0.0f);	// NAME 2 builder: order-fit, provisional (.bss key after the guard); was value_size
+	static Vector2 value_size(65.0f, 0.0f);	// NAME 2 builder: order-fit, provisional (.bss key after the guard); was value_column_size
 	RefCountPtr<HorizontalDynamicWindow> value = Create_NEW(new HorizontalDynamicWindow(0));
-	value->Set_Desired_Size(value_column_size);
+	value->Set_Desired_Size(value_size);
 	RefCountPtr<DynamicWindowTextClass> amount = DynamicWindowTextClass::Create("ATTRIBUTE00_VAR_IEI00", attribute->Unknown_14() + " ", 0x10);
 	value->Add_Element(amount);
 	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);
 	value->Add_Element(units);
 	Add_Element(value);
-	std::string tooltip = attribute->Get_Tooltip();
+	std::string tooltip = attribute->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());

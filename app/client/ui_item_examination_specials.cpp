@@ -6,9 +6,9 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
+ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface &listener) :  // NAME 2 builder [listener 2]: what they hold
 	BackgroundDynamicWindow("ITEM_EXAMINATION_SPECIALS", 6),
-	Listener(listener)
+	Listener(&listener)
 {
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("SPECIALS_IEI00", "Specials", 0);
@@ -65,7 +65,7 @@ UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCoun
 		RefCountPtr<DynamicWindowTextClass> text = DynamicWindowTextClass::Create(font.c_str(), it->Text, 0x90);
 		Add_Element(text);
 	}
-	std::string tooltip = special->Get_Tooltip();
+	std::string tooltip = special->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());
