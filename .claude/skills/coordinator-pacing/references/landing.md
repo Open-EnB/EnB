@@ -43,25 +43,11 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   run. At the handoff, with no builder running, re-measure the list once (D294): `tools/vc6/residue.py run
   --pool 7 --match-jobs 10`, `report`, `write` (35-45 min; the pool must be quiet: no builder, no verify service
   run; it aborts if HEAD moves, so commit nothing meanwhile), then drop each accepted-corrections entry the list
-  now holds. The pad bullets below are history.
-- **A branch that commits its own SEND_SYMBOL_PAD cannot land once that value does not hold on the run head:** the
-  landing's retune leaves tools/re/auxroots.py dirty and wt.py's regen_and_commit refuses ("regenerating changed other
-  files as well"). Repair: `wt.py rebase ID`, commit in the branch the pad that holds on the run head, land. Briefs
-  should forbid committing a pad, or say this.
-- **A pad-only loss in a branch's committed ledger record is refused at the record check, whether or not the target
-  moved:** bring-over reads the committed record before any retune (the fast-forward path, target still at the base,
-  and a moved target alike), so a branch whose header change needs a new pad is refused "lost outright" and a pad
-  commit alone does not fix it (the record still says lost). Remedy: `wt.py rebase ID`, then if the three pad
-  addresses are still lost `tools/vc6/sendpad.py --watch-from run/<date>` (the target branch, or the last commit
-  before the loss; not HEAD: after the rebase HEAD is the rebase record, which already recorded the loss, and a sweep
-  watching it, like a plain sweep, picks a wrong value), then verify and commit the shards. Or land a
-  pad-neutral branch first. Every later branch leaves the pad uncommitted and the landing retunes it.
+  now holds.
 - **A link check refused for "D2022 cannot open ...stubs.rsp", "Failed to open ...sync.tar" or a burst of unresolved
   symbols the branches do not touch is a VM sync flake:** the identical batch rerun once has passed each time. Tell the
   lander to retry once before treating such a refusal as real.
 - **A landing that adds a definition to a library (wwlib/_mono.cpp) needs that library rebuilt in the main tree before the next landing's link check:** the check copies the main tree's built libraries, and a stale one refuses the next branch for an unresolved symbol it does not touch (`build.py build --lib wwlib` at the run head). The same holds after a landing that renames a symbol a library defines (a field or class rename): the main tree's stale library keeps the old name and the next link refuses; rebuild that library at the run head.
-- **Bring-over retunes only the send pad:** an aux-pad loss (aux_roots' padded constructors) needs a builder's `auxpad.py sweep` before the landing.
-- **A builder may file a send-pad address (0x758210, 0x702240, 0x74D990) as a D240 loss:** those are the pad, retuned at the landing, never `accepted-corrections.json` entries: say so in the brief.
 - **A verify that reports "0 client functions" is a tool failure, never a loss:** a bring-over that then reports
   thousands lost outright compared against an empty app. The cause was app's `cl` command line passing Windows'
   32767-character limit (664 sources); `tools/vc6/vc6.py` now uses a response file over 8000 characters.
@@ -75,13 +61,6 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   (global lock for everything, safe) until rebased: tell builders started earlier to `wt.py rebase`. Builders must
   pass `--pool` (an unleased verify takes the global lock and shares VMs). Briefs still point at the lock-free loops
   (workflow.md §3.4) and one verify per commit.
-- **A landing's pad sweep holds the lock for the whole sweep** (`sendpad.py` / `auxpad.py --hold`, and
-  `--first-window` for the send pad: the current pad first, then outward). Without `--hold` a sweep re-queued per
-  value behind a round of builders (the landing had to be stopped). It saves no per-value sets
-  JSON, so the match audit's class 1 needs a full sweep now and then. **Builders run no pad sweeps** (briefs say so):
-  a loss of only the three send pad addresses (0x758210, 0x702240, 0x74D990) is the pad, and the landing's retune
-  confirms it. The lone-file sweep and the full verify can disagree for a branch (the audio branch: a window found,
-  the verify after it still lost a pad address): the landing refuses that branch.
 - **A local fast-forward `git push . A:B` runs the pre-push check (2026-11-27):** use `git update-ref` with the old value, or `git branch -f` when B is not checked out.
 - **Run `linkgate.py check --tree .` (it needs a path) after any rebase of a header-changing branch** (the rebase's verify builds app
   only). A rename in one branch breaks files landed meanwhile that call the old names: it shows as "N lost outright"
@@ -123,11 +102,6 @@ Landing and bring-over (the lander does the landing; these are what you see arou
 - **Parallel items on one tree need fence lists** (each item's files, written once; a re-derive script that
   rewrites the item lists shifts the sets). Two items sharing a file conflict at landing: the later one rebases and
   takes the landed side.
-- **After `wt.py rebase`, HEAD's ledger is the record commit that already recorded sclient.cpp's loss,** so sendpad.py's
-  watch set misses the lost addresses and its printed window is wrong: read the per-value table in
-  `.work/log/sendpad.log` for the values where 0x758210, 0x702240 and 0x74D990 are all exact, and set the middle of that window.
-  The watch set also misses a pad address that moved files in the branch (0x702240 went from aux_roots to sclient): `--first-window`
-  or the middle of a window then picks a value that loses it. Read `.work/log/sendpad-sets.json` (every value's whole exact set) for the window where all three are exact.
 - **A checker's logs vanish with its worktree:** tell it to keep its check logs in the main tree's `.work/log`, not under the worktree it removes.
 - **A checker that removes its worktree while e2e still runs kills the client exe:** the scenario then fails 'client exited' and the rest report 'client.exe missing'. Say in the brief: remove the worktree only after e2e's count line and live.py's lock release.
 - **A stale `%TEMP%\enb_vc6_synccache_<ip>.json` left by an older worktree of the same name fails every compile of the new one:** delete the file (workflow.md §3.5).
@@ -152,9 +126,6 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   branch's file) as a flake, holding the lock for a verify that fails the same way. Name the flake signs (stubs.rsp,
   sync.tar, unresolved symbols the branches do not touch) and say "any other refusal: skip that branch, go on". A
   refused batch lands nothing: re-batch the branches the error does not name.
-- **Several branches whose committed records show the send pad lost** (each verified against an older head): one lander,
-  one at a time, each `wt.py rebase` first; often only the first needs the `sendpad.py --watch-from run/<date>` sweep,
-  and the later rebases show no pad warning once its pad landed.
 - **A worktree dirty only by line endings** (the Write tool's CRLF against `eol=lf`, an empty `git diff`) makes the
   lander refuse at step 1: `git checkout --` those files in the worktree (the commit holds the content), relaunch.
 - **A safety-classifier outage** ("no verdict", transient) blocks every shell call for the coordinator and every builder
@@ -162,11 +133,9 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   it: read `.work/log/land-<ID>.log` for a `landed:` line, `importer.py lock-status`, and `pool.py list` for
   `importer-<pid>` leases whose pid is gone (`pool.py release --agent importer-<pid>`), commit or discard a builder's
   verified but uncommitted edit by its pairs_cmp, then resume the cut-off builders by SendMessage.
-- **Landing capacity:** since TL2 a landing holds the global lock only for its compare-and-swap; its verify, report
-  and any pad sweep run in the `.bo` worktree under that tree's lock, in parallel with builders' verifies. Landings
-  still go one after another (a target moved by a landing that touched generated files refuses the next: rerun); a
-  batch with a pad sweep takes 25-40 minutes
-  of VM and host time. Close the launch window when the queue of unlanded branches will fill the time to the drain.
+- **Landing capacity:** since TL2 a landing holds the global lock only for its compare-and-swap; its verify and report
+  run in the `.bo` worktree under that tree's lock, in parallel with builders' verifies. Landings
+  still go one after another (a target moved by a landing that touched generated files refuses the next: rerun). Close the launch window when the queue of unlanded branches will fill the time to the drain.
 - **Log the real clock:** take the time from `Get-Date` at each entry; times guessed between heartbeats drifted 25-35
   minutes.
 - **Lander and builder subagents leave `tail -f LOG | grep` monitors and `until ...; do sleep; done` loops running
@@ -210,7 +179,6 @@ PRs and the verify service:
   lease-retry loop. A verify waiting for the lock rmtrees its verify-<lib> scratch when it starts: builders copy objects
   aside before offline analyses beside a queued verify. `verify.py --pool K` also waits for K free VMs at the pool cap (K = 3 waited about 25 minutes with the pool leased).
 - **`TaskStop` on a background `sh` retry loop does not kill the loop** (a second verify ran): track PIDs and kill them.
-- **A bring-over that fast-forwards skips the automatic pad retune.
 - **Parallel builders on one tool file invent the same switch under one name** (three USE_CALL_TIES): give parallel tool
   builders disjoint rule names / phases in the briefs.
 

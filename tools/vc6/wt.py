@@ -2,7 +2,7 @@
 
     python tools/vc6/wt.py new NAME [--base REV]
     python tools/vc6/wt.py list [--unlanded]
-    python tools/vc6/wt.py bring-over NAME [--target BRANCH] [--lib X ...] [--pool K] [--dry] [--keep] [--no-link] [--no-sendpad]
+    python tools/vc6/wt.py bring-over NAME [--target BRANCH] [--lib X ...] [--pool K] [--dry] [--keep] [--no-link]
                                       [--preflight-only] [--skip-naming NAME] [--skip-budget NAME]
     python tools/vc6/wt.py bring-over A B..C D [--batch-name N] [--target BRANCH] [--lib X ...] [--pool K] [--trailer T]
                                       [--dry] [--picks-only] [--resume] [--keep] [--no-link]
@@ -61,11 +61,6 @@ bring-over: puts wt/NAME's commits on TARGET only when the loss rule below holds
      item 3; a coordinator's commit): when those commits touch none of the paths the landing's commits touch and no
      generated file, the landing's commits are replayed onto TARGET's tip (plumbing on a temporary index; no verify:
      nothing it verified changed) and the compare-and-swap retried; otherwise it refuses naming the overlapping paths.
-  The pad (off since D279: pad-held pairs are no loss and the handoff sweeps; --sendpad turns it on): when the verify loses sclient.cpp pairs outright and the changes
-  touch a header sclient.cpp includes, tools/vc6/sendpad.py re-sweeps SEND_SYMBOL_PAD, its output
-  (app/shared/auxdata/aux_roots_send.h; D227's second, tools/re/auxroots.py, went with the generator, R1) is committed and the verify runs once more
-  (workflow.md 3.4). sendpad always watches the target's ledger (--watch-from, D228; since P-L18-3 not only after a
-  `wt.py rebase` record commit: a builder's own verify commit can record the loss too). It costs nothing when no sclient.cpp pair is lost.
   --dry stops before landing; --keep keeps the scratch worktree; logs go to .work/wt/NAME.bo.*.log.
   Every importer call waits --lock-wait seconds (3000) for the lock.
 
@@ -1013,70 +1008,6 @@ def run_verify(a, bo, libs, target):
     short = verify_finished(bo + '.verify.log', libs)
     if short:
         sys.exit(f'wt: verify did not finish {short}: {tail}; {target} untouched')
-    return sendpad_retune(a, bo, libs, target) if getattr(a, 'sendpad', False) else False
-
-
-PAD_OUTPUTS = ('app/shared/auxdata/aux_roots_send.h',)    # what sendpad.py writes (D227; auxroots.py no more since R1)
-# record_subject's form for a rebase (sendpad.py's REBASE_RECORD): its ledger has recorded the rebase's losses
-REBASE_RECORD = re.compile(r'^Record the verified pairs of wt/\S+ after rebasing it onto (\S+) ([0-9a-f]{7,40}):')
-
-
-def carries_rebase_record(path, old):
-    """True when a commit in OLD..HEAD (in PATH) is a `wt.py rebase` record commit: from it on the ledger has dropped
-    what the rebase lost, so sendpad's watch set has to come from OLD's ledger (D228)."""
-    return any(REBASE_RECORD.match(s) for s in git('log', '--format=%s', f'{old}..HEAD', cwd=path).splitlines())
-
-
-def sendpad_retune(a, bo, libs, target):
-    """The pad retune (on unless --no-sendpad): when bo's changes touch a header sclient.cpp includes and the verify lost sclient.cpp pairs
-    outright against TARGET, sendpad.py (bo's copy) re-sweeps SEND_SYMBOL_PAD, the new pad is committed and the
-    verify runs once more. True when the pad was changed (the commits no longer record what the verify gives:
-    the caller regenerates). Nothing else is judged here; the caller's loss rule applies to the second verify."""
-    if 'app' not in libs:
-        return False
-    old = rev('refs/heads/' + target)
-    r = pairs_cmp.compare(ledger.load(old, repo=ROOT) or {}, ledger.load(None, repo=bo) or {}, corrections_at(old))
-    lost = {x[2] for x in r['lost'] if x[1] in ('sclient', 'sclient.cpp') and x[2] in set(r['lost_outright'])}
-    if not lost:
-        return False
-    paths = git('diff', '--name-only', old, 'HEAD', cwd=bo).split()
-    rc, out = run_logged([sys.executable, *tool(bo, 'sendpad.py', 'sendpad'), '--includes', *paths], bo,
-                         bo + '.sendpad-includes.log')
-    if rc:
-        print(f'sendpad: sclient.cpp lost {sorted(lost)} but no changed header is one it includes; pad not touched')
-        return False
-    print(f'sendpad: sclient.cpp lost {sorted(lost)} and the changes touch its headers: sweeping '
-          f'SEND_SYMBOL_PAD (log {bo}.sendpad.log)', flush=True)
-    watch = []
-    # Always the target's ledger (P-L18-3): any commit of the landing (a wt.py rebase record, or the builder's own
-    # verify commit) may already have recorded the pad loss in HEAD's ledger and so blinded the watch set.
-    if '--watch-from' in read_text(os.path.join(bo, 'tools', 'vc6', 'sendpad.py')):
-        watch = ['--watch-from', old]
-        why = 'a wt.py rebase record commit' if carries_rebase_record(bo, old) else 'its own commits'
-        print(f'  watch set from {target}\'s ledger (the landing\'s ledger may record the loss: {why})')
-    if '--first-window' in read_text(os.path.join(bo, 'tools', 'vc6', 'sendpad.py')):
-        watch = ['--hold', '--first-window', *watch]     # queue once for the lock, stop at the first window (D238)
-    rc, tail = run_logged([sys.executable, *tool(bo, 'sendpad.py', 'sendpad'), '--pool', str(a.pool),
-                           '--lock-wait', str(a.lock_wait), *watch], bo, bo + '.sendpad.log')
-    print('  ' + ' '.join(tail[-1:]))
-    if rc:
-        sys.exit(f'wt: sendpad found no pad keeping sclient.cpp: {tail[-1:]}; {target} untouched')
-    git('add', '--', *PAD_OUTPUTS, cwd=bo)      # the header holding the pad enum (D227)
-    if not git('diff', '--cached', '--name-only', '--', *PAD_OUTPUTS, cwd=bo).strip():
-        return False
-    msg = ('Retune SEND_SYMBOL_PAD for the changes this bring-over carries (wt.py --sendpad): ' + ' '.join(tail[-1:])
-           + '\n')
-    if getattr(a, 'trailer', None):
-        msg += '\n' + a.trailer + '\n'
-    git('commit', '-q', '-F', '-', '--', *PAD_OUTPUTS, cwd=bo, inp=msg.encode())
-    print(f'verify again --lib {" ".join(libs)} (log {bo}.verify2.log)', flush=True)
-    args = [sys.executable, *tool(bo, 'verify.py', 'verify'), '--pool', str(a.pool), '--lock-wait', str(a.lock_wait)]
-    for lib in libs:
-        args += ['--lib', lib]
-    rc, tail = run_logged(args, bo, bo + '.verify2.log')
-    if rc or verify_finished(bo + '.verify2.log', libs):
-        sys.exit(f'wt: the verify after the pad retune failed ({rc}): {tail}; {target} untouched')
-    return True
 
 
 def add_only_union(base, ours, theirs, name=IMPORTER):
@@ -1711,22 +1642,17 @@ def cmd_bring_over(a):
         cand = pairs_of(cand_rec)
         res = judge_losses(before, cand_rec, a.target, old, 'the branch\'s ledger record')
         after_rec = cand_rec
-        retuned = False
         if libs:
-            retuned = run_verify(a, bo, libs, a.target)
+            run_verify(a, bo, libs, a.target)
             verified_rec = after_rec = ledger.load(None, repo=bo)
             verified = pairs_of(verified_rec)
             res = judge_losses(before, verified_rec, a.target, old, 'the verify')
-            if verified != cand and not took and not retuned:
+            if verified != cand and not took:
                 sys.exit(f'wt: the commits record other pairs than the verify gives (verify-only '
                          f'{sorted(verified - cand)[:5]}, record-only {sorted(cand - verified)[:5]}): commit '
                          f'the verified record in the branch and rerun; {a.target} untouched')
         else:
             print('no library touched: no verify; pairs from the records')
-        if retuned:     # the SEND pad commit changed what the verify records: commit the verified record
-            regen_and_commit(a, bo, record_subject(f'of wt/{a.name} after the SEND_SYMBOL_PAD retune', res), a.target,
-                             old)
-            new = rev('HEAD', cwd=bo)
         if took:        # generated conflicts took the target's side: regenerate them and commit the result
             print(f'generated-file conflicts took {a.target}\'s side: {", ".join(sorted(took)[:8])}'
                   + (' ...' if len(took) > 8 else '') + '; regenerating')
@@ -1951,10 +1877,6 @@ def parser():
                    help='no D302 budget-device check for wt/NAME (a device the coordinator waived; repeatable)')
     p.add_argument('--no-link', action='store_true',
                    help='skip the link check (item 6b; doc-only or tools-only landings), with a warning')
-    p.add_argument('--sendpad', action=argparse.BooleanOptionalAction, default=False,
-                   help='when the verify loses sclient.cpp pairs and the changes touch a header sclient.cpp '
-                        'includes, re-sweep SEND_SYMBOL_PAD (sendpad.py), commit it and verify once more '
-                        '(default off, D279: the handoff sweeps once)')
     p = sub.add_parser('rebase')
     p.add_argument('name')
     p.add_argument('--onto', help='the branch to rebase onto (default the run branch wt/NAME was based on)')

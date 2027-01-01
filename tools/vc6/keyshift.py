@@ -1,8 +1,9 @@
-"""Key-shift measurements on one app translation unit, lock-free: the symbol pads' sweep without touching the tree.
+"""Key-shift measurements on one app translation unit, lock-free and without touching the tree.
 
 c1xx numbers every symbol of a translation unit (a key); c2 breaks some optimizer ties by key % 64, so a function can
-be exact only while the keys before it sit in a window (docs/workflow.md 3.4; .work/run-2026-11-29/d1/report.md). The
-pads (co.cpp's CoSymbolPadType, aux_roots_send.h's AuxRootsSendSymbolPadType) put two files inside their windows.
+be exact only while the keys before it sit in a window (docs/workflow.md 3.4; .work/run-2026-11-29/d1/report.md).
+tools/vc6/residue.py measures which pairs of a whole library do that (docs/data/pad-held.json); this tool looks at
+one unit.
 
 Every command preprocesses the unit verify's way (cl /P: its flags, defines, include list and __FILE__ alias), then
 rewrites the text so that compiling it gives every symbol the real compile's key (faithful(): the /P text takes a
@@ -10,32 +11,24 @@ file's key late, at its first symbol; the real compile at its first #include). V
 batches of 8 (one cl) on a leased VM and matched like verify matches one file (verify.credit: objmatch, callers on).
 The tree, the importer lock and the ledger are never touched: it runs from the main tree or a worktree alike.
 
-  keyshift.py sweep [co|send|both] [--from 0 --to 63] [--pool K | --host IP] [--set] [--sets-dir DIR] [--no-check]
-      the handoff's pad sweep (D279), auxpad.py sweep's / sendpad.py's lock-free replacement: each pad value is
-      written into the unit's pad enum in the faithful text (no tree edit); prints per value the watched addresses
-      (auxpad.py's / sendpad.py's watch sets: HEAD's ledger plus docs/data/pad-held.json), the windows where all are
-      exact and the value to set (the longest window's lower middle, sendpad.py's rule). `both` sweeps co and send
-      at once on two VMs (--pool 2, the default for both). Before the sweep the real file is compiled once verify's
-      way and its exact set compared with the faithful text's at the current pad: a difference is printed as
-      FAITHFUL MISMATCH (the sweep's windows are then not to be trusted). --set writes the pick (keyshift.py set).
-      Every value's exact set goes to DIR/auxpad-sets.json / sendpad-sets.json (default .work/log, the files
-      auxpad.py / sendpad.py write, which tools/re/matchaudit.py reads). ~8 min for 64 values of one unit.
-  keyshift.py set co|send N
-      write the pad into the source: co = auxpad.py set N (co.cpp's block); send = aux_roots_send.h's enum
-      (sendpad.py's writer). The source is the only copy of either value (auxroots.py's went with its generator, R1).
+  keyshift.py sweep FILE [--from 0 --to 63] [--pos POS] [--watch ADDR,...] [--no-check] [--fresh]
+      N extra keys for every N of the range, inserted at include boundary POS (default 0, the unit's start); prints
+      per N which watched addresses are exact (default: the file's pairs in docs/data/pad-held.json) and the windows
+      where all of them are. Before the sweep the real file is compiled once verify's way and its exact set compared
+      with the faithful text's at N = 0: a difference is printed as FAITHFUL MISMATCH (the windows are then not to be
+      trusted; --no-check skips it). Results are shift's (shift.json). ~8 min for 64 values of one unit.
   keyshift.py profile FILE
       the key counter at every include boundary of FILE (repo-relative .cpp): a marker function is put before each
       boundary of the faithful text and its first label ($L<key>) read from a /FAs listing. Writes
       .work/keyshift/<stem>/profile.tsv (index, cumulative keys, keys of the segment that follows, file, line) and
       profile.files.tsv (per file: where first entered, its own keys).
-  keyshift.py shift FILE VARIANT... [--keep-pads] [--watch ADDR,...]
+  keyshift.py shift FILE VARIANT... [--watch ADDR,...]
       positional experiments: a VARIANT is a comma list of POS:N, N extra keys (`extern int` declarations) inserted
-      before include boundary POS (profile.tsv's index; 0 the unit's start, E its end). The unit's pad enums are
-      blanked first unless --keep-pads (`0:0` is the unit with no pad). Prints per variant the exact count and the
-      watched addresses; results accumulate in .work/keyshift/<stem>/shift.json
-      while the preprocessed text stays the same (shift.json.key).
+      before include boundary POS (profile.tsv's index; 0 the unit's start, E its end; `0:0` is the unit as it is).
+      Prints per variant the exact count and the watched addresses; results accumulate in
+      .work/keyshift/<stem>/shift.json while the preprocessed text stays the same (shift.json.key).
 
-VMs: --host IP uses that VM; otherwise K are leased from pool.py (default 1, both: 2) and released at the end.
+VMs: --host IP uses that VM; otherwise K are leased from pool.py (default 1) and released at the end.
 Origin: builder PAD's ppx.py / keyprofile.py / shiftx.py (run 2026-11-30), on D1's measurements.
 """
 import argparse
@@ -60,14 +53,6 @@ BS = chr(92)
 OUT = os.path.join(REPO, '.work', 'keyshift')
 BATCH = 8
 
-UNITS = {
-    'co': {'src': 'app/client/co.cpp', 'enum': 'CoSymbolPadType', 'prefix': 'CO_PAD_', 'holder': 'app/client/co.cpp',
-           'sets': 'auxpad-sets.json'},
-    'send': {'src': 'app/client/sclient.cpp', 'enum': 'AuxRootsSendSymbolPadType', 'prefix': 'AUX_ROOTS_SEND_PAD_',
-             'holder': 'app/shared/auxdata/aux_roots_send.h', 'sets': 'sendpad-sets.json'},
-}
-PAD_ENUMS = tuple(u['enum'] for u in UNITS.values())
-
 
 # ---------------------------------------------------------------- the faithful text (pure; tested)
 
@@ -75,11 +60,7 @@ LINE = re.compile(r'^\s*#line (\d+) "(.*)"\s*$')
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[{}();=]|\b(?:class|struct|union|enum|namespace|extern)\b')
 
 
-def pad_line_re(enums=PAD_ENUMS):
-    return re.compile(r'^enum (%s) \{[^}]*\};[^\n]*$' % '|'.join(re.escape(e) for e in enums), re.M)
-
-
-def faithful(text, keep_pads=True, srcmap=None):
+def faithful(text, srcmap=None):
     """(lines, bounds, stats): cl /P text rewritten so that compiling it gives every symbol the real file's c1xx key.
 
     Measured (PAD, inckeys*.py; cmpkeys.py checked every function's first label of co.cpp and sclient.cpp): the real
@@ -92,8 +73,6 @@ def faithful(text, keep_pads=True, srcmap=None):
     first entries by brace kind ('skipped': entered mid-statement, no dummy). SRCMAP (a list) gets one row per line of
     the result: (file, source line, at top level: brace depth 0 and no statement open); dummies and dropped #line
     directives get (file, None, False). keymap.py places keys at definition boundaries with it."""
-    if not keep_pads:
-        text = pad_line_re().sub('', text)
     out, bounds, stack, stmt = [], [], [], []
     seen = set()
     cur = main = None
@@ -172,26 +151,6 @@ def faithful(text, keep_pads=True, srcmap=None):
     return out, bounds, stats
 
 
-def pad_value(line, prefix):
-    return len(re.findall(re.escape(prefix) + r'\d+', line))
-
-
-def find_pad(lines, enum):
-    """Index of the line holding ENUM's pad (exactly one, else SystemExit)."""
-    rx = re.compile(r'^enum %s \{[^}]*\};' % re.escape(enum))
-    hits = [i for i, l in enumerate(lines) if rx.match(l)]
-    if len(hits) != 1:
-        raise SystemExit(f'keyshift: {len(hits)} lines hold enum {enum} in the preprocessed unit (want 1)')
-    return hits[0]
-
-
-def with_pad_line(line, enum, prefix, n):
-    """LINE (the pad enum) holding n enumerators, as auxpad.py / sendpad.py write them."""
-    body = ', '.join(f'{prefix}{i:02d}' for i in range(n))
-    return re.sub(r'^enum %s \{[^}]*\};' % re.escape(enum),
-                  lambda m: f'enum {enum} {{ {body} }};' if n else f'enum {enum} {{ }};', line, count=1)
-
-
 def parse_variant(variant):
     res = []
     for part in variant.split(','):
@@ -229,14 +188,6 @@ def windows(ok):
             start = n
         prev = n
     return runs
-
-
-def pick(runs):
-    """sendpad.py's rule: the longest window (the lowest on a tie), its lower middle."""
-    if not runs:
-        return None
-    best = max(runs, key=lambda r: (r[1] - r[0], -r[0]))
-    return (best[0] + best[1]) // 2
 
 
 def fmt_runs(runs):
@@ -370,158 +321,6 @@ def vms(a, k):
     from vc6lock import pool_lease
     with pool_lease(k, getattr(a, 'holder_pid', None)):
         yield vc6.hosts()
-
-
-# ---------------------------------------------------------------- sweep
-
-def watch_of(name):
-    """auxpad.py's / sendpad.py's watch set (their WATCH lists as HEAD's ledger holds them) and every pad-held.json
-    pair of the unit's file (co: 0x6FD310 too; sclient: 0x701D70, which sendpad.py's WATCH lacks)."""
-    if name == 'co':
-        import auxpad as m
-        watch, held = m.watch_list(), m.pad_held(('co',))
-    else:
-        import sendpad as m
-        watch, held = m.watch_list(m.watch_source()), m.pad_held(('sclient',))
-    return watch + sorted(held - set(watch), key=lambda a: int(a, 16))
-
-
-def current_of(name):
-    u = UNITS[name]
-    with open(os.path.join(REPO, u['holder'].replace('/', os.sep)), encoding='latin1') as f:
-        m = re.search(r'^enum %s \{[^}]*\};' % re.escape(u['enum']), f.read(), re.M)
-    return pad_value(m.group(0), u['prefix']) if m else None
-
-
-def sweep_unit(name, lo, hi, check, sets_dir, host=None, say=print):
-    """{value: exact set} of one unit's pad sweep; returns a result dict."""
-    import vc6
-    if host:
-        vc6.use_host(host)
-    u = UNITS[name]
-    work = os.path.join(OUT, name)
-    os.makedirs(work, exist_ok=True)
-    watch = watch_of(name)
-    cur = current_of(name)
-    t0 = time.time()
-    lines, _, stats = faithful(preprocess(u['src'], work), keep_pads=True)
-    at = find_pad(lines, u['enum'])
-    if pad_value(lines[at], u['prefix']) != cur:
-        raise SystemExit(f'keyshift {name}: the preprocessed pad ({pad_value(lines[at], u["prefix"])}) is not the '
-                         f'tree\'s ({cur})')
-    say(f'{name}: {u["src"]} preprocessed ({len(lines)} lines, {stats["files"]} files); watch {" ".join(watch)}; '
-        f'current pad {cur} [{vc6.current_host()}]')
-    mismatch = None
-    values = list(range(lo, hi + 1))
-    if check and cur is not None and cur not in values:
-        values.append(cur)
-    sets, errs = {}, {}
-    for k in range(0, len(values), BATCH):
-        batch = values[k:k + BATCH]
-        texts = {}
-        for n in batch:
-            v = list(lines)
-            v[at] = with_pad_line(v[at], u['enum'], u['prefix'], n)
-            texts[f'{name}_pad{n:02d}'] = '\n'.join(v)
-        objs, text = compile_texts(u['src'], texts, work)
-        for n in batch:
-            o = objs.get(f'{name}_pad{n:02d}')
-            sets[n] = exact_set(o, u['src']) if o else set()
-            errs[n] = errors_of(text) if not o else []
-            if lo <= n <= hi:
-                hit = [w for w in watch if w in sets[n]]
-                say(f'{name} {n:3d}  {len(hit)}/{len(watch)}  ' + ' '.join(w + ('+' if w in sets[n] else '-')
-                                                                             for w in watch)
-                    + f'  total {len(sets[n])}' + (f'  ERRORS {errs[n]}' if errs[n] else '') + ('  (current)' if n == cur else ''))
-    if check and cur is not None:
-        real = real_set(u['src'], work)
-        if real != sets.get(cur):
-            mismatch = (sorted(real - sets.get(cur, set())), sorted(sets.get(cur, set()) - real))
-    if sets_dir:
-        import sendpad
-        sendpad.save_sets(os.path.join(sets_dir, u['sets']), u['src'], {n: s for n, s in sets.items() if lo <= n <= hi},
-                          {n: e for n, e in errs.items() if lo <= n <= hi}, REPO)
-    ok = [n for n in range(lo, hi + 1) if all(w in sets[n] for w in watch)]
-    runs = windows(ok)
-    return {'name': name, 'watch': watch, 'current': cur, 'runs': runs, 'pick': pick(runs), 'mismatch': mismatch,
-            'seconds': time.time() - t0, 'in_window': any(x <= (cur if cur is not None else -1) <= y for x, y in runs)}
-
-
-def summary(r):
-    line = (f'keyshift {r["name"]}: all {len(r["watch"])} watched exact at {fmt_runs(r["runs"])}; current {r["current"]} '
-            + ('(in a window)' if r['in_window'] else '(OUTSIDE every window)'))
-    if r['pick'] is not None:
-        line += f'; set {r["pick"]}: python tools/vc6/keyshift.py set {r["name"]} {r["pick"]}'
-    else:
-        line += '; no value keeps them all'
-    line += f'  ({r["seconds"]:.0f} s)'
-    if r['mismatch'] is not None:
-        line += (f'\n  FAITHFUL MISMATCH at the current pad: real-only {" ".join(r["mismatch"][0][:10])}; '
-                 f'text-only {" ".join(r["mismatch"][1][:10])} (the windows above are not to be trusted)')
-    return line
-
-
-def cmd_sweep(a):
-    import verify
-    names = ['co', 'send'] if a.unit == 'both' else [a.unit]
-    k = a.pool or len(names)
-    verify.image()                  # the client, loaded once before any thread
-    lock = threading.Lock()
-    log_path = os.path.join(REPO, '.work', 'log', 'keyshift-sweep.log')
-    os.makedirs(os.path.dirname(log_path), exist_ok=True)
-    with open(log_path, 'w', encoding='utf-8') as log, vms(a, k) as hosts:
-        def say(s):
-            with lock:
-                print(s, file=log, flush=True)
-                if a.verbose:
-                    print(s, flush=True)
-        results, failures = {}, {}
-
-        def one(name, host):
-            try:
-                results[name] = sweep_unit(name, a.lo, a.hi, not a.no_check, a.sets_dir, host, say)
-            except BaseException as e:      # SystemExit included
-                import traceback
-                say(traceback.format_exc())
-                failures[name] = e
-        if len(names) > 1 and len(hosts) > 1:
-            th = [threading.Thread(target=one, args=(n, hosts[i])) for i, n in enumerate(names)]
-            for t in th:
-                t.start()
-            for t in th:
-                t.join()
-        else:
-            for n in names:
-                one(n, hosts[0])
-        rc = 0
-        for n in names:
-            if n in failures:
-                print(f'keyshift {n}: failed: {failures[n]}')
-                rc = 2
-                continue
-            r = results[n]
-            s = summary(r)
-            print(s, file=log)
-            print(s)
-            if r['pick'] is None or r['mismatch'] is not None:
-                rc = max(rc, 1)
-            elif a.set and not r['in_window']:
-                set_pad(n, r['pick'])
-    print(f'  (log {os.path.relpath(log_path, REPO)})')
-    return rc
-
-
-def set_pad(name, n):
-    if name == 'co':
-        import auxpad
-        return auxpad.set_pad(argparse.Namespace(n=n))
-    import sendpad
-    with open(sendpad.H, 'rb') as f:
-        text = f.read().decode('latin-1')
-    with open(sendpad.H, 'wb') as f:
-        f.write(sendpad.with_pad(text, n).encode('latin-1'))
-    print(f'keyshift: AuxRootsSendSymbolPadType holds {n} (app/shared/auxdata/aux_roots_send.h)')
-    return 0
 
 
 # ---------------------------------------------------------------- profile
@@ -667,39 +466,56 @@ def keyed_results(path, key, fresh=False):
     return {}
 
 
-def cmd_shift(a):
+def norm_watch(text):
+    """['0x4A1B2C', ...] of a --watch list."""
+    return [w.upper().replace('0X', '0x') for w in (text.split(',') if text else [])]
+
+
+def measure(a, rel, variants, check=False):
+    """({variant: exact set}, mismatch) of REL's VARIANTS; results accumulate in shift.json. With CHECK the real file
+    is compiled too and mismatch is (real only, text only) when its exact set differs from the unshifted text's."""
     import verify
-    rel = a.file.replace('\\', '/')
     stem = os.path.splitext(os.path.basename(rel))[0].lower()
     work = os.path.join(OUT, stem)
     os.makedirs(work, exist_ok=True)
-    for v in a.variants:
+    for v in variants:
         parse_variant(v)
-    watch = [w.upper().replace('0X', '0x') for w in (a.watch.split(',') if a.watch else [])]
-    res_path = os.path.join(work, 'shift' + ('.keep' if a.keep_pads else '') + '.json')
+    res_path = os.path.join(work, 'shift.json')
+    mismatch = None
     with vms(a, 1):     # preprocessed every time: the text decides whether the saved results still hold
-        lines, bounds, _ = faithful(preprocess(rel, work), keep_pads=a.keep_pads)
+        lines, bounds, _ = faithful(preprocess(rel, work))
         res = keyed_results(res_path, unit_key(rel, lines), a.fresh)
-        todo = [v for v in dict.fromkeys(a.variants) if v not in res]
-        if todo:
+        idx = [b[0] for b in bounds]
+        base = ['0:0'] if check else []
+        todo = [v for v in dict.fromkeys(base + variants) if v not in res]
+        if todo or check:
             verify.image()
-            idx = [b[0] for b in bounds]
-            for v in todo:
-                for pos, _ in parse_variant(v):
-                    if pos != 'E' and int(pos) > len(idx):
-                        raise SystemExit(f'keyshift shift: boundary {pos} past the unit\'s {len(idx)}')
-            for k in range(0, len(todo), BATCH):
-                batch = todo[k:k + BATCH]
-                texts = {f'{stem}_v{j:02d}': render(lines, idx, v, f'{k + j:03d}') for j, v in enumerate(batch)}
-                objs, text = compile_texts(rel, texts, work)
-                for j, v in enumerate(batch):
-                    o = objs.get(f'{stem}_v{j:02d}')
-                    if not o:
-                        print(f'{v}: no object {errors_of(text)}', flush=True)
-                        continue
-                    res[v] = sorted(exact_set(o, rel))
-                    with open(res_path, 'w') as f:
-                        json.dump(res, f)
+        for v in todo:
+            for pos, _ in parse_variant(v):
+                if pos != 'E' and int(pos) > len(idx):
+                    raise SystemExit(f'keyshift: boundary {pos} past the unit\'s {len(idx)}')
+        for k in range(0, len(todo), BATCH):
+            batch = todo[k:k + BATCH]
+            texts = {f'{stem}_v{j:02d}': render(lines, idx, v, f'{k + j:03d}') for j, v in enumerate(batch)}
+            objs, text = compile_texts(rel, texts, work)
+            for j, v in enumerate(batch):
+                o = objs.get(f'{stem}_v{j:02d}')
+                if not o:
+                    print(f'{v}: no object {errors_of(text)}', flush=True)
+                    continue
+                res[v] = sorted(exact_set(o, rel))
+                with open(res_path, 'w') as f:
+                    json.dump(res, f)
+        if check and '0:0' in res:
+            real, plain = real_set(rel, work), set(res['0:0'])
+            if real != plain:
+                mismatch = (sorted(real - plain), sorted(plain - real))
+    return res, mismatch
+
+
+def cmd_shift(a):
+    watch = norm_watch(a.watch)
+    res, _ = measure(a, a.file.replace('\\', '/'), a.variants)
     for v in a.variants:
         if v in res:
             ex = set(res[v])
@@ -707,10 +523,37 @@ def cmd_shift(a):
     return 0
 
 
-# ---------------------------------------------------------------- set
+# ---------------------------------------------------------------- sweep
 
-def cmd_set(a):
-    return set_pad(a.unit, a.n)
+def held_watch(rel):
+    """The docs/data/pad-held.json addresses of REL's file, sorted."""
+    import pairs_cmp
+    stem = os.path.splitext(os.path.basename(rel))[0].lower()
+    return ['0x%X' % x for x in sorted({x for _, f, x in pairs_cmp.load_pad_held() if f.lower() == stem})]
+
+
+def cmd_sweep(a):
+    rel = a.file.replace('\\', '/')
+    watch = norm_watch(a.watch) or held_watch(rel)
+    if not watch:
+        raise SystemExit(f'keyshift sweep: {rel} has no pair in docs/data/pad-held.json: name addresses with --watch')
+    variants = [f'{a.pos}:{n}' for n in range(a.lo, a.hi + 1)]
+    res, mismatch = measure(a, rel, variants, check=not a.no_check)
+    ok = []
+    for n, v in zip(range(a.lo, a.hi + 1), variants):
+        if v not in res:
+            continue
+        ex = set(res[v])
+        hit = [w for w in watch if w in ex]
+        print(f'{n:3d}  {len(hit)}/{len(watch)}  ' + ' '.join(w + ('+' if w in ex else '-') for w in watch)
+              + f'  total {len(ex)}')
+        if len(hit) == len(watch):
+            ok.append(n)
+    print(f'keyshift sweep {rel} at {a.pos}: all {len(watch)} watched exact at {fmt_runs(windows(ok))}')
+    if mismatch:
+        print(f'  FAITHFUL MISMATCH at 0 keys: real-only {" ".join(mismatch[0][:10])}; text-only '
+              f'{" ".join(mismatch[1][:10])} (the windows above are not to be trusted)')
+    return 0 if ok and not mismatch else 1
 
 
 def parser():
@@ -722,26 +565,21 @@ def parser():
         g.add_argument('--host', metavar='IP', help='use this build VM instead of leasing')
         g.add_argument('--pool', type=int, metavar='K', help='VMs to lease from pool.py')
         p.add_argument('--holder-pid', type=int, help="the lease's holder pid (pool.py's default otherwise)")
-    s = sub.add_parser('sweep', help="the pads' sweep (co, send or both)")
-    s.add_argument('unit', nargs='?', default='both', choices=['co', 'send', 'both'])
+    s = sub.add_parser('sweep', help='N extra keys at one boundary, over a range of N')
+    s.add_argument('file')
     s.add_argument('--from', dest='lo', type=int, default=0)
     s.add_argument('--to', dest='hi', type=int, default=63)
-    s.add_argument('--set', action='store_true', help="write the pick when the current pad is outside every window")
-    s.add_argument('--no-check', action='store_true', help='skip the real compile at the current pad')
-    s.add_argument('--sets-dir', default=os.path.join(REPO, '.work', 'log'), metavar='DIR',
-                   help="where every value's exact set goes (auxpad-sets.json / sendpad-sets.json; default %(default)s)")
-    s.add_argument('-v', '--verbose', action='store_true', help='print every value (always in the log)')
+    s.add_argument('--pos', default='0', help="include boundary (profile.tsv's index; E the end; default 0)")
+    s.add_argument('--watch', metavar='ADDR,...', help="default: the file's pad-held.json addresses")
+    s.add_argument('--no-check', action='store_true', help='skip the real compile')
+    s.add_argument('--fresh', action='store_true', help='measure again variants already in shift.json')
     vm_args(s)
-    t = sub.add_parser('set', help='write a pad value')
-    t.add_argument('unit', choices=['co', 'send'])
-    t.add_argument('n', type=int)
     p = sub.add_parser('profile', help='keys at every include boundary')
     p.add_argument('file')
     vm_args(p)
     x = sub.add_parser('shift', help='keys inserted at include boundaries')
     x.add_argument('file')
     x.add_argument('variants', nargs='+', metavar='POS:N[,POS:N...]')
-    x.add_argument('--keep-pads', action='store_true')
     x.add_argument('--watch', metavar='ADDR,...')
     x.add_argument('--fresh', action='store_true', help='measure again variants already in shift.json')
     vm_args(x)
@@ -752,7 +590,7 @@ def main(argv=None):
     a = parser().parse_args(argv)
     if a.cmd == 'sweep' and not 0 <= a.lo <= a.hi:
         raise SystemExit('keyshift sweep: --from <= --to, both >= 0')
-    return {'sweep': cmd_sweep, 'set': cmd_set, 'profile': cmd_profile, 'shift': cmd_shift}[a.cmd](a)
+    return {'sweep': cmd_sweep, 'profile': cmd_profile, 'shift': cmd_shift}[a.cmd](a)
 
 
 if __name__ == '__main__':
