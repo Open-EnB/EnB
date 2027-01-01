@@ -1,0 +1,92 @@
+# writes the dual batch for Create_From_Packet
+import re
+f='app/client/sbase_info.cpp'; h='app/client/sbase_info.h'; pk='app/packets/pkloungenpc.h'
+t=open(f).read()
+i=t.index('\t\tconst unsigned int flags = room_entry->Flags;'); j=t.index('\t\troom->FogStart = room_entry->FogStart;')
+FL=t[i:j]
+nm=['Unknown04','Unknown05','HasBar','HasTables','Unknown08','Unknown09','Unknown0A','Unknown0B','Unknown0C']
+def nine(fmt): return ''.join(fmt%{'b':k,'m':'0x%03X'%(1<<k),'n':n}+('\n' if k%3==2 else ' ') for k,n in enumerate(nm))
+v={
+ 'helper':FL,
+ 'plain':'\t\tunsigned int flags = room_entry->Flags;\n'+nine('if (flags & %(m)s) room->%(n)s = true;').rstrip('\n')+'\n',
+ 'entry':'\n'+nine('if (room_entry->Flags & %(m)s) room->%(n)s = true;'),
+ 'shift':'\t\tunsigned int flags = room_entry->Flags;\n'+nine('if (flags & (1 << %(b)d)) room->%(n)s = true;'),
+ 'isflag':'\n'+nine('if (Is_Flag_Set(room_entry->Flags, %(b)d)) room->%(n)s = true;'),
+ 'method':'\n'+nine('if (room_entry->Is_Flag_Set(%(b)d)) room->%(n)s = true;'),
+ 'boolvar':'\n'+nine('if (bool set = (room_entry->Flags & %(m)s) != 0) room->%(n)s = set;'),
+}
+for k in v: assert v[k].count('\n')==FL.count('\n'),(k,v[k].count('\n'),FL.count('\n'))
+helperdef='static inline void Apply_Room_Flag('
+extra={'isflag':[(f,helperdef,'static inline bool Is_Flag_Set(unsigned int flags, int flag) { return((flags & (1 << flag)) != 0); } '+helperdef)],
+ 'method':[(pk,'	float FogStart;	// +0x08','	bool Is_Flag_Set(int bit) const { return((Flags & (1 << bit)) != 0); }\n	float FogStart;	// +0x08')]}
+def sub(a,b):
+    assert t.count(a)==1,(t.count(a),a); return (f,a,b)
+fi=t.index('int facility_type; switch'); fj=t.index('\t\tFAIL_IF(facility_type == ')
+FAC=t[fi:fj]
+E='StarbaseFacilityClass::'
+fac2='''int facility_type; switch (facility_entry->FacilityType) {
+ case 0: facility_type = 0; break; case 1: facility_type = 1; break; case 2: facility_type = 2; break; case 3: facility_type = 3; break; case 4: facility_type = 4; break;
+ case 5: facility_type = 6; break; case 6: facility_type = 5; break; case 8: facility_type = 8; break; default: facility_type = StarbaseFacilityClass::INVALID; break; }
+'''
+ai=t.index('\t\tswitch (npc_entry->Unknown10)'); aj=t.index('\t\tunsigned int room_type = Convert_Room_Type(npc_entry')
+ht=open(h).read()
+def hs(a,b,src,path):
+    assert src.count(a)==1,(src.count(a),a); return (path,a,b)
+hl=[l for l in ht.split('\n')]
+def line(src,start): 
+    c=[l for l in src.split('\n') if l.startswith(start)]; assert len(c)==1,(start,c); return c[0]
+pt=open(pk).read()
+ci=t.index('StarbaseNPCClass::StarbaseNPCClass('); cj=t.index('}\n',t.index('Name = text;'))  # inner brace
+cj=t.index('\n}\n',ci)+3
+OLD=[
+ (f,t[ci:cj],'StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, const AvatarDescriptionClass &desc) :\n Slot(slot),\n Unknown04(unknown04),\n Booth(booth),\n Desc(desc)\n{\n}\n'),
+ sub(FAC,fac2), (f,t[ai:aj],''),
+ sub('npc_entry->Unknown08, booth, ambient_type, npc_entry->Desc, npc_entry->Text.c_str()','npc_entry->Unknown08, booth, npc_entry->Desc'),
+ hs('int booth, int unknown1c, const AvatarDescriptionClass &desc, const char *name);','int booth, const AvatarDescriptionClass &desc);',ht,h),
+ hs(line(ht,'\tstd::string Name;'),'',ht,h), hs(line(ht,'\tint Unknown1C;'),'',ht,h), hs('{ return(Name); }','{ return(std::string("")); }',ht,h),
+]
+n='struct LoungeNPCNPCStruct'; 
+for s in ('\tint Unknown10;\t// +0x10','\tstd::string Text;','\tint Length;'):
+    OLD.append(hs(line(pt,s),'',pt,pk))
+FORMS={}
+for k in v:
+    fl=[] if k=='helper' else [sub(FL,v[k])]
+    if fl: FORMS['n_'+k]=fl+extra.get(k,[])
+    FORMS['o_'+k]=fl+extra.get(k,[])+OLD
+HYPOTHESIS='EA 2002 body of Create_From_Packet against the nine-flag helper'
+FILE=f; SYMBOL='StarbaseInfoClass::Create_From_Packet'; ADDRESS=0x6987A0
+import runpy
+g=runpy.run_path('.work/e02/gen_create.py'); f,h,pk,t,FL,OLD,nm,nine,sub,ht=[g[k] for k in('f','h','pk','t','FL','OLD','nm','nine','sub','ht')]
+hi=t.index('static inline void Apply_Room_Flag('); hj=t.index('\n}\n',hi)+3; HD=t[hi:hj]
+pad=lambda s:s+'\n'*(HD.count('\n')-s.count('\n'))
+FD='\t\tunsigned int flags = room_entry->Flags;\n'
+v={}
+def add(name,helper,body,ex=()):
+    b=(body.rstrip('\n')+'\n')
+    b=b if b.count('\n')==FL.count('\n') else '\n'*(FL.count('\n')-b.count('\n'))+b
+    v[name]=[(f,HD,pad(helper)),(f,FL,b)]+list(ex)
+add('setif','static inline void Apply_Room_Flag(unsigned int flags, int bit, bool &flag)\n{\n\tif (flags & (1 << bit)) {\n\t\tflag = true;\n\t}\n}\n',FD+nine('Apply_Room_Flag(flags, %(b)d, room->%(n)s);'))
+add('setifp','static inline void Apply_Room_Flag(unsigned int flags, int bit, bool *flag)\n{\n\tif (flags & (1 << bit)) {\n\t\t*flag = true;\n\t}\n}\n',FD+nine('Apply_Room_Flag(flags, %(b)d, &room->%(n)s);'))
+add('setifelse','static inline void Apply_Room_Flag(unsigned int flags, int bit, bool &flag)\n{\n\tif ((flags & (1 << bit)) == 0) {\n\t\treturn;\n\t}\n\tflag = true;\n}\n',FD+nine('Apply_Room_Flag(flags, %(b)d, room->%(n)s);'))
+add('boolif','static inline void Apply_Room_Flag(unsigned int flags, int bit, bool &flag)\n{\n\tbool set = (flags & (1 << bit)) != 0;\n\tif (set) {\n\t\tflag = set;\n\t}\n}\n',FD+nine('Apply_Room_Flag(flags, %(b)d, room->%(n)s);'))
+add('nest','static inline bool Is_Flag_Set(unsigned int flags, int flag) { return((flags & (1 << flag)) != 0); }\nstatic inline void Apply_Room_Flag(unsigned int flags, int bit, bool &flag)\n{\n\tif (Is_Flag_Set(flags, bit)) {\n\t\tflag = true;\n\t}\n}\n',FD+nine('Apply_Room_Flag(flags, %(b)d, room->%(n)s);'))
+add('tern','static inline bool Is_Flag_Set(unsigned int flags, int flag) { return((flags & (1 << flag)) ? true : false); }\n',FD+nine('if (Is_Flag_Set(flags, %(b)d)) room->%(n)s = true;'))
+add('ifret','static inline bool Is_Flag_Set(unsigned int flags, int flag) { if (flags & (1 << flag)) { return(true); } return(false); }\n',FD+nine('if (Is_Flag_Set(flags, %(b)d)) room->%(n)s = true;'))
+add('isbool','static inline int Is_Flag_Set(unsigned int flags, int flag) { return(flags & (1 << flag)); }\n',FD+nine('if (Is_Flag_Set(flags, %(b)d)) room->%(n)s = true;'))
+a='\tint Type;\t\t\t\t\t// +0x00 the key'; assert ht.count(a)==1
+S=''.join('\tvoid Set_%s(bool set) { %s = set; }\n'%(n,n) for n in nm)
+add('setter','\n',FD+nine('if (flags & %(m)s) room->Set_%(n)s(true);'),[(h,a,S+a)])
+add('setterE','\n','\n'+nine('if (room_entry->Flags & %(m)s) room->Set_%(n)s(true);').rstrip('\n'),[(h,a,S+a)])
+S2='\tvoid Set_Flags(unsigned int flags) { '+' '.join('if (flags & 0x%X) %s = true;'%(1<<k,n) for k,n in enumerate(nm))+' }\n'
+add('roomset','\n','room->Set_Flags(room_entry->Flags);\n',[(h,a,S2+a)])
+# the helper's own statement forms
+H2=HD.replace('\tunsigned int mask = 1U;','\tunsigned int mask = 1U << bit;').replace('\tmask = mask << bit;\n','\n')
+H3=HD.replace('	if (enabled == false) {\n		return;\n	} else {\n		flag = enabled;\n	}','	if (enabled) {\n		flag = enabled;\n	}\n\n')
+for n_,H in(('h_mask',H2),('h_if',H3),('h_both',H3.replace('\tunsigned int mask = 1U;','\tunsigned int mask = 1U << bit;').replace('\tmask = mask << bit;\n','\n'))):
+    assert H!=HD; v[n_]=[(f,HD,H)]
+FORMS={}
+for k,e in v.items():
+    FORMS['n_'+k]=e; FORMS['o_'+k]=e+OLD
+FORMS['o_helper']=OLD
+HYPOTHESIS='the nine-flag helper of Create_From_Packet: forms judged by retail and by the 2002 body'
+FILE=f; SYMBOL='StarbaseInfoClass::Create_From_Packet'; ADDRESS=0x6987A0
