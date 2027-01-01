@@ -217,8 +217,8 @@ class Step:
                 raise Skip(f'not finished after {TIMEOUT // 60} minutes')
             time.sleep(1)
 
-    def _call(self, args, cwd, log, env, what):
-        """Run a tool to LOG; its output, or Skip."""
+    def _call(self, args, cwd, log, env, what, good=(0,)):
+        """Run a tool to LOG; its output, or Skip when its exit status is not in GOOD."""
         if self.stop.is_set():
             raise Skip('stopped')
         with open(log, 'w', encoding='utf-8', newline='\n') as f:
@@ -230,7 +230,7 @@ class Step:
             self._kill()
         with open(log, encoding='utf-8', errors='replace') as f:
             text = f.read()
-        if self.proc.returncode:
+        if self.proc.returncode not in good:
             raise Skip(f'{what} failed ({self.proc.returncode}): ' + ' / '.join(text.splitlines()[-2:])[:300])
         return text
 
@@ -261,12 +261,18 @@ class Step:
     def _figures(self, d, what):
         """(no-thunk summary, residue per function, meta) of a kept image, by this checkout's tools."""
         exe, tsv = os.path.join(d, 'client-exact.exe'), os.path.join(d, 'residue.tsv')
-        env = dict(os.environ)
+        env, summary = dict(os.environ), os.path.join(d, 'summary.json')
+        for old in (summary, tsv):
+            if os.path.exists(old):
+                os.remove(old)          # only this run's figures are read
+        # imagediff.py exits 1 for images that differ, and also when it crashes: then it wrote no summary
         self._call([os.path.join(SELF, 'tools', 're', 'imagediff.py'), '--ours', exe, '--out', d], SELF,
-                   os.path.join(d, 'imagediff.log'), env, f'the {what}\'s imagediff.py')
+                   os.path.join(d, 'imagediff.log'), env, f'the {what}\'s imagediff.py', good=(0, 1))
+        if not os.path.exists(summary):
+            raise Skip(f'the {what}\'s imagediff.py wrote no summary')
         self._call([os.path.join(SELF, 'tools', 're', 'imageresidue.py'), '--ours', exe, '--tsv', tsv], SELF,
                    os.path.join(d, 'imageresidue.log'), env, f'the {what}\'s imageresidue.py')
-        with open(os.path.join(d, 'summary.json'), encoding='utf-8') as f:
+        with open(summary, encoding='utf-8') as f:
             figure = json.load(f)['nothunk']
         with open(os.path.join(d, 'meta.json'), encoding='utf-8') as f:
             return figure, residuecmp.read(tsv), json.load(f)
@@ -275,17 +281,24 @@ class Step:
         head = wt.rev('HEAD', cwd=self.vf)
         stage1 = stage1_ref(head)
         base_key = image_key(self.base, self.base, stage1)
-        if not self.libs and image_key(head, head, stage1) == base_key:
+        early = image_key(head, head, stage1)       # with the ledger the PR committed: the verify may write another
+        if not self.libs and early == base_key:
             return {'same': True}
         env = self._env(stage1)
         if self.libs:
             self._wait(lambda: self.ready.is_set() or self._compiled() >= self.libs)
-        self._build(self.vf, env, 'head')
+        built = not cached(early)
+        if built:
+            self._build(self.vf, env, 'head')
         self._wait(self.ready.is_set)
         key = image_key(worktree_tree(self.vf), head, stage1)
         if key == base_key:
             return {'same': True}
-        new = cached(key) or self._link(self.vf, env, head, key, 'head')
+        new = cached(key)
+        if not new:
+            if not built:
+                self._build(self.vf, env, 'head')
+            new = self._link(self.vf, env, head, key, 'head')
         old = cached(base_key)
         was_cached = old is not None
         if not old:
@@ -325,7 +338,8 @@ def text(res):
     left0, left1 = (res['bytes'] - res[k] for k in ('base_equal', 'head_equal'))
     lines = [f'Exact image (report only, D332; no part of the verdict): no-thunk {res["base_equal"]:,} -> '
              f'{res["head_equal"]:,} of {res["bytes"]:,} bytes equal ({delta:+,}; {left0:,} -> {left1:,} left). '
-             f'Functions: {len(res["better"])} better, {len(res["worse"])} worse.']
+             f'Functions: {len(res["better"])} better, {len(res["worse"])} worse'
+             + ('; the figure also counts data, imports and relocations.' if delta else '.')]
     if res['head_stale']:
         lines += ['', 'Linked with `--allow-stale`: ' + ', '.join(f'`{p}`' for p in res['head_stale'])
                   + ' changed and the stage-1 stand-in on build/2004-02-05 does not carry it yet (the coordinator '

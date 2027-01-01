@@ -122,6 +122,27 @@ class NeverFails(unittest.TestCase):
         s.start().cancel()
         self.assertFalse(s.thread.is_alive())
 
+    def test_figures_take_imagediffs_exit_1_but_not_a_crash(self):
+        # imagediff.py exits 1 whenever the images differ, which is every run until the project is finished
+        s = V.Step('vf', 'base', 1)
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'meta.json'), 'w', encoding='utf-8') as f:
+                json.dump({'stale': []}, f)
+            fake = os.path.join(d, 'tools', 're')
+            os.makedirs(fake)
+            with open(os.path.join(fake, 'imageresidue.py'), 'w', encoding='utf-8') as f:
+                f.write("import sys\nopen(sys.argv[4], 'w').write('residue\\taddress\\tname\\n3\\t0x401000\\tf\\n')\n")
+            with mock.patch.object(V, 'SELF', d):
+                for body, ok in (("import sys, os\nopen(os.path.join(sys.argv[4], 'summary.json'), 'w').write("
+                                  "'{\"nothunk\": {\"equal_bytes\": 5}}')\nsys.exit(1)\n", True),
+                                 ("raise ValueError('crashed')\n", False)):     # a stale summary.json lies there
+                    with open(os.path.join(fake, 'imagediff.py'), 'w', encoding='utf-8') as f:
+                        f.write(body)
+                    if ok:
+                        self.assertEqual(s._figures(d, 'head')[:2], ({'equal_bytes': 5}, {0x401000: (3, 'f')}))
+                    else:
+                        self.assertRaises(V.Skip, s._figures, d, 'head')
+
     def test_the_verdict_stays(self):
         pr = {'number': 1, 'head': 'h' * 40, 'author': 'x'}
         base = {'verdict': 'success', 'summary': '+0 pairs, 0 lost', 'merge': 'm' * 40, 'base': 'b' * 40, 'when': 'now'}
@@ -141,7 +162,7 @@ class NeverFails(unittest.TestCase):
 class Text(unittest.TestCase):
     def test_figures(self):
         t = '\n'.join(V.text(RES))
-        self.assertIn('no-thunk 100 -> 98 of 110 bytes equal (-2; 10 -> 12 left). Functions: 0 better, 1 worse.', t)
+        self.assertIn('no-thunk 100 -> 98 of 110 bytes equal (-2; 10 -> 12 left). Functions: 0 better, 1 worse;', t)
         self.assertIn('WORSE  0x401000 0 -> 2  f', t)
         self.assertNotIn('allow-stale', t)
 
