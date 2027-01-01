@@ -107,18 +107,19 @@ __declspec(dllexport) void __stdcall AbortCompilerPass(int a)
 
 
 def compiler():
-    """The folder of the compiler copy with the stand-in C2.DLL; made on first use."""
+    """The folder of the compiler copy with the stand-in C2.DLL; made on first use, each process in folders of its
+    own, so that runs started side by side in a fresh tree do not write into each other's."""
     d = os.path.join(WORK, 'bin')
     if os.path.exists(os.path.join(d, 'C2.DLL')):
         return d
     src = os.path.join(lagmodel.vc6_root(), 'VC98', 'BIN')
-    tmp = d + '.new'
+    tmp = f'{d}.new{os.getpid()}'
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     for f in os.listdir(src):
         if f.lower().endswith(('.exe', '.dll', '.err')):
             shutil.copy(os.path.join(src, f), os.path.join(tmp, 'C2X.DLL' if f.lower() == 'c2.dll' else f))
-    p = os.path.join(WORK, 'proxy')
+    p = os.path.join(WORK, f'proxy{os.getpid()}')
     os.makedirs(p, exist_ok=True)
     open(os.path.join(p, 'proxy.c'), 'w').write(PROXY)
     open(os.path.join(p, 'proxy.def'), 'w').write('LIBRARY C2\n')
@@ -127,7 +128,13 @@ def compiler():
     if r.returncode:
         raise RuntimeError(r.stdout + r.stderr)
     shutil.copy(os.path.join(p, 'C2.DLL'), tmp)
-    os.rename(tmp, d)
+    shutil.rmtree(p, ignore_errors=True)
+    try:
+        os.rename(tmp, d)
+    except OSError:     # another run finished its copy first: use that one
+        if not os.path.exists(os.path.join(d, 'C2.DLL')):
+            raise
+        shutil.rmtree(tmp, ignore_errors=True)
     return d
 
 
