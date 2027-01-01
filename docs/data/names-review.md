@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5333 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5338 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5858 | 25 |
-| 2 | one namer's description of what it is or does | 16427 | 2879 |
+| 2 | one namer's description of what it is or does | 16436 | 2879 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15788 | 3995 |
 
 ## For review (score 3 and below)
@@ -6419,26 +6419,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/targeting.h:34` | neutral (D10) |
 | 1 | `Unknown10` | `app/client/targeting.h:35` | neutral (D10) |
 | 1 | `IUnknown` | `app/client/tasks/gamedispatch.h:93` | untagged neutral name |
-| 1 | `Unknown_B07328` | `app/client/tasks/settings_store.cpp:31` | neutral: never read |
-| 1 | `result` | `app/client/tasks/settings_store.cpp:57` | neutral (D10) |
-| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:60` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:68` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:69` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:71` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:72` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:73` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:74` | untagged neutral name |
-| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:75` | untagged neutral name |
-| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:77` | untagged neutral name |
-| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:103` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:106` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:129` | untagged neutral name |
-| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:145` | untagged neutral name |
-| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:177` | untagged neutral name |
-| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:194` | untagged neutral name |
-| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:203` | untagged neutral name |
-| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:232` | untagged neutral name |
-| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:236` | untagged neutral name |
+| 1 | `Unknown_B07328` | `app/client/tasks/settings_store.cpp:30` | neutral: never read |
+| 1 | `result` | `app/client/tasks/settings_store.cpp:56` | neutral (D10) |
+| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:59` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:67` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:68` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:70` | untagged neutral name |
+| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:71` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:72` | untagged neutral name |
+| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:73` | untagged neutral name |
+| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:74` | untagged neutral name |
+| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:76` | untagged neutral name |
+| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:102` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:105` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:128` | untagged neutral name |
+| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:144` | untagged neutral name |
+| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:176` | untagged neutral name |
+| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:193` | untagged neutral name |
+| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:202` | untagged neutral name |
+| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:231` | untagged neutral name |
+| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:235` | untagged neutral name |
 | 1 | `id` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `name` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `url` | `app/client/tasks/settings_store.h:27` | the fields they set |
@@ -12364,12 +12364,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FF230` | `app/client/unknown_screenfade.cpp:55` | untagged neutral name |
 | 1 | `Unknown_7FF3A0` | `app/client/unknown_screenfade.cpp:68` | untagged neutral name |
 | 1 | `Unknown_7FF3D0` | `app/client/unknown_screenfade.cpp:75` | untagged neutral name |
-| 1 | `Unknown_7FF810` | `app/client/unknown_screenfade.cpp:102` | untagged neutral name |
-| 1 | `Unknown_7FF830` | `app/client/unknown_screenfade.cpp:108` | untagged neutral name |
-| 1 | `color` | `app/client/unknown_screenfade.cpp:113` | as 0x7FFA30's |
-| 1 | `time` | `app/client/unknown_screenfade.cpp:113` | as 0x7FFA30's |
-| 1 | `Unknown_7FF8A0` | `app/client/unknown_screenfade.cpp:113` | untagged neutral name |
-| 1 | `Unknown_7FFBE0` | `app/client/unknown_screenfade.cpp:127` | untagged neutral name |
+| 1 | `Unknown_7FF810` | `app/client/unknown_screenfade.cpp:103` | untagged neutral name |
+| 1 | `Unknown_7FF830` | `app/client/unknown_screenfade.cpp:109` | untagged neutral name |
+| 1 | `color` | `app/client/unknown_screenfade.cpp:114` | as 0x7FFA30's |
+| 1 | `time` | `app/client/unknown_screenfade.cpp:114` | as 0x7FFA30's |
+| 1 | `Unknown_7FF8A0` | `app/client/unknown_screenfade.cpp:114` | untagged neutral name |
+| 1 | `Unknown_7FFBE0` | `app/client/unknown_screenfade.cpp:128` | untagged neutral name |
 | 1 | `unknown_screenfade.h` | `app/client/unknown_screenfade.h:4` | named after unknown_screenfade.cpp, whose name is provisional |
 | 1 | `Unknown_7FF230` | `app/client/unknown_screenfade.h:7` | neutral (D10) |
 | 1 | `Unknown_7FF3A0` | `app/client/unknown_screenfade.h:8` | neutral (D10) |
@@ -14389,10 +14389,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Debug_Printf` | `app/shared/auxdata/permstr.cpp:171` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/policy.cpp:187` | untagged neutral name |
 | 1 | `Unknown7C` | `app/shared/auxdata/policy.cpp:227` | untagged neutral name |
-| 1 | `a` | `app/shared/auxdata/policy.h:116` | neutral: parameter of Evaluate |
-| 1 | `b` | `app/shared/auxdata/policy.h:116` | neutral: parameter of Evaluate |
-| 1 | `a` | `app/shared/auxdata/policy.h:130` | neutral: parameter of Get_Condition |
-| 1 | `b` | `app/shared/auxdata/policy.h:130` | neutral: parameter of Get_Condition |
+| 1 | `a` | `app/shared/auxdata/policy.h:126` | neutral: parameter of Evaluate |
+| 1 | `b` | `app/shared/auxdata/policy.h:126` | neutral: parameter of Evaluate |
+| 1 | `a` | `app/shared/auxdata/policy.h:140` | neutral: parameter of Get_Condition |
+| 1 | `b` | `app/shared/auxdata/policy.h:140` | neutral: parameter of Get_Condition |
 | 1 | `Unknown04` | `app/shared/auxdata/rtti.h:34` | untagged neutral name |
 | 1 | `unknown_aeadc8.h` | `app/shared/auxdata/unknown_aeadc8.h:16` | neutral file name (D10) |
 | 1 | `unknown_changes.cpp` | `app/shared/auxdata/unknown_changes.cpp:3` | provisional file name: the object 0x4AB580-0x4AC250 has no assert and no __FILE__ |
@@ -21666,13 +21666,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `s2` | `app/client/tasks/gamedispatch_i.cpp:31` | gen: MIDL-generated from gamedispatch.idl |
 | 2 | `c` | `app/client/tasks/gamedispatch_i.cpp:32` | gen: MIDL-generated from gamedispatch.idl |
 | 2 | `CLSID` | `app/client/tasks/gamedispatch_i.cpp:39` | gen: MIDL-generated from gamedispatch.idl |
-| 2 | `ExitURL` | `app/client/tasks/settings_store.cpp:19` | builder: order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is _Module, store, this, driver, ExitParams, the guards; 968 stood after them) |
-| 2 | `ExitParams` | `app/client/tasks/settings_store.cpp:20` | builder: order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664) |
-| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.cpp:48` | builder: constructor; T the derived ATL class |
-| 2 | `T` | `app/client/tasks/settings_store.cpp:48` | builder: parameter of GameDispatchBaseClass |
-| 2 | `Settings_Accessor` | `app/client/tasks/settings_store.cpp:91` | builder |
-| 2 | `Settings` | `app/client/tasks/settings_store.cpp:93` | builder: order-fit, provisional; was store (key 606 with the old function name; must sort 470..532) |
-| 2 | `driver` | `app/client/tasks/settings_store.cpp:224` | builder: order-fit, provisional: the 3D driver's name; was name (key 951; must sort 532..614) |
+| 2 | `ExitURL` | `app/client/tasks/settings_store.cpp:18` | builder: order-fit, provisional: the exit URL; was Exit_Url_Buffer (bsskey: the client's order is store, this, driver, ExitParams, the guards; 968 stood after them) |
+| 2 | `ExitParams` | `app/client/tasks/settings_store.cpp:19` | builder: order-fit, provisional: ShellExecuteEx's parameters for the exit URL; was Unknown_BE8A08 (key 119; must sort between driver and the guards: 549..664) |
+| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.cpp:47` | builder: constructor; T the derived ATL class |
+| 2 | `T` | `app/client/tasks/settings_store.cpp:47` | builder: parameter of GameDispatchBaseClass |
+| 2 | `Settings_Accessor` | `app/client/tasks/settings_store.cpp:90` | builder |
+| 2 | `Settings` | `app/client/tasks/settings_store.cpp:92` | builder: order-fit, provisional; was store (key 606 with the old function name; must sort 470..532) |
+| 2 | `driver` | `app/client/tasks/settings_store.cpp:223` | builder: order-fit, provisional: the 3D driver's name; was name (key 951; must sort 532..614) |
 | 2 | `settings_store.h` | `app/client/tasks/settings_store.h:7` | builder: header guard for settings_store.cpp |
 | 2 | `_Module` | `app/client/tasks/settings_store.h:13` | builder: ATL module instance |
 | 2 | `BrowserInfoStruct` | `app/client/tasks/settings_store.h:28` | builder: destructor |
@@ -21743,7 +21743,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `kernel` | `app/client/tasks/tsk_smovie.h:40` | builder: parameter of Initialize |
 | 2 | `event` | `app/client/tasks/tsk_smovie.h:42` | builder: parameter of Handle_Input |
 | 2 | `Clients` | `app/client/tasks/tsk_smovie.h:45` | builder: +0x10 (the asserts 'Clients.size() == 0') |
-| 2 | `value` | `app/client/tasks/unknown_7c96f0.cpp:10` | builder |
+| 2 | `_Module` | `app/client/tasks/unknown_7c96f0.cpp:7` | builder: atlbase.h requires this name |
+| 2 | `value` | `app/client/tasks/unknown_7c96f0.cpp:12` | builder |
 | 2 | `TextGadgetClass::Action` | `app/client/textgadg.cpp:77` | builder; was Unknown_2C |
 | 2 | `x` | `app/client/textgadg.cpp:77` | builder: parameter of TextGadgetClass::Action |
 | 2 | `event` | `app/client/textgadg.cpp:77` | builder: parameter of TextGadgetClass::Action |
@@ -24748,14 +24749,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/client/unknown_82f180.cpp:11` | builder: the converter family (strconv_lib.h) |
-| 2 | `text` | `app/client/unknown_82f180.cpp:11` | builder: parameter of String_To_Value |
-| 2 | `value` | `app/client/unknown_82f180.cpp:11` | builder: parameter of String_To_Value |
-| 2 | `for` | `app/client/unknown_82f180.cpp:13` | builder |
-| 2 | `Value_To_String` | `app/client/unknown_82f180.cpp:23` | builder: the converter family (strconv_lib.h) |
-| 2 | `buf` | `app/client/unknown_82f180.cpp:23` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/client/unknown_82f180.cpp:23` | builder: parameter of Value_To_String |
-| 2 | `value` | `app/client/unknown_82f180.cpp:23` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/client/unknown_82f180.cpp:10` | builder: the converter family (strconv_lib.h) |
+| 2 | `text` | `app/client/unknown_82f180.cpp:10` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/client/unknown_82f180.cpp:10` | builder: parameter of String_To_Value |
+| 2 | `for` | `app/client/unknown_82f180.cpp:12` | builder |
+| 2 | `Value_To_String` | `app/client/unknown_82f180.cpp:22` | builder: the converter family (strconv_lib.h) |
+| 2 | `buf` | `app/client/unknown_82f180.cpp:22` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/client/unknown_82f180.cpp:22` | builder: parameter of Value_To_String |
+| 2 | `value` | `app/client/unknown_82f180.cpp:22` | builder: parameter of Value_To_String |
 | 2 | `Result` | `app/client/unknown_authlogin.h:27` | the assert's kr; tested >= 0 |
 | 2 | `IComponentFactoryClass` | `app/client/unknown_authlogin.h:38` | authFactory (the assert) |
 | 2 | `sound` | `app/client/unknown_fontsound.cpp:39` | builder |
@@ -24802,11 +24803,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `seconds` | `app/client/unknown_screenfade.cpp:78` | builder |
 | 2 | `color` | `app/client/unknown_screenfade.cpp:87` | builder |
 | 2 | `height` | `app/client/unknown_screenfade.cpp:94` | builder |
-| 2 | `Set_Fade_Color` | `app/client/unknown_screenfade.cpp:120` | builder; was Unknown_7FFA30 |
-| 2 | `red` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
-| 2 | `green` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
-| 2 | `blue` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
-| 2 | `time` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
+| 2 | `Set_Fade_Color` | `app/client/unknown_screenfade.cpp:121` | builder; was Unknown_7FFA30 |
+| 2 | `red` | `app/client/unknown_screenfade.cpp:121` | builder: parameter of Set_Fade_Color |
+| 2 | `green` | `app/client/unknown_screenfade.cpp:121` | builder: parameter of Set_Fade_Color |
+| 2 | `blue` | `app/client/unknown_screenfade.cpp:121` | builder: parameter of Set_Fade_Color |
+| 2 | `time` | `app/client/unknown_screenfade.cpp:121` | builder: parameter of Set_Fade_Color |
 | 2 | `Set_Fade_Color` | `app/client/unknown_screenfade.h:12` | builder; was Unknown_7FFA30 (thunk order: Set_Fade_Color / Set_Screen_Fade_Color miss, and 24 name x MMMM / Vector3 forms miss) |
 | 2 | `red` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
 | 2 | `green` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
@@ -28989,8 +28990,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `_PermStringInit` | `app/shared/auxdata/permstr.h:50` | describes what it does (the class took the name PermStringInit: thunk order) |
 | 2 | `lookup` | `app/shared/auxdata/policy.cpp:222` | builder |
 | 2 | `delta` | `app/shared/auxdata/policy.cpp:224` | builder |
+| 2 | `enabled` | `app/shared/auxdata/policy.cpp:425` | builder |
 | 2 | `for` | `app/shared/auxdata/policy.cpp:497` | builder |
 | 2 | `for` | `app/shared/auxdata/policy.cpp:504` | builder |
+| 2 | `value` | `app/shared/auxdata/policy.cpp:505` | builder |
 | 2 | `entry` | `app/shared/auxdata/policy.cpp:515` | builder |
 | 2 | `policy.h` | `app/shared/auxdata/policy.h:17` | d24: header name assumed from the client's policy.cpp |
 | 2 | `DESCEND` | `app/shared/auxdata/policy.h:36` | describes what it does |
@@ -29008,36 +29011,42 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Rule` | `app/shared/auxdata/policy.h:105` | describes what it does |
 | 2 | `Next` | `app/shared/auxdata/policy.h:106` | describes what it does |
 | 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:111` | describes what it does |
-| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:114` | builder: the class name |
-| 2 | `count` | `app/shared/auxdata/policy.h:114` | builder: parameter of PolicyStateClass |
-| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:115` | builder: the class name |
-| 2 | `Evaluate` | `app/shared/auxdata/policy.h:116` | describes what it does |
-| 2 | `Set` | `app/shared/auxdata/policy.h:117` | describes what it does |
-| 2 | `index` | `app/shared/auxdata/policy.h:117` | builder: parameter of Set |
-| 2 | `value` | `app/shared/auxdata/policy.h:117` | builder: parameter of Set |
-| 2 | `Add` | `app/shared/auxdata/policy.h:118` | builder: describes what it does |
-| 2 | `condition` | `app/shared/auxdata/policy.h:118` | builder: parameter of Add |
-| 2 | `Dirty` | `app/shared/auxdata/policy.h:121` | describes what it does |
-| 2 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:125` | builder: after the assert's RuleSet (policy.cpp) |
-| 2 | `Enabled` | `app/shared/auxdata/policy.h:133` | describes what it does |
-| 2 | `CompiledPolicyClass` | `app/shared/auxdata/policy.h:138` | after the asserts' Compiled |
-| 2 | `Insert` | `app/shared/auxdata/policy.h:147` | describes what it does |
-| 2 | `Get_Action` | `app/shared/auxdata/policy.h:148` | describes what it does |
-| 2 | `Root` | `app/shared/auxdata/policy.h:150` | describes what it does |
-| 2 | `Next` | `app/shared/auxdata/policy.h:151` | describes what it does |
-| 2 | `Table` | `app/shared/auxdata/policy.h:153` | describes what it does |
-| 2 | `PolicyClass` | `app/shared/auxdata/policy.h:157` | d24: by convention (D24) from the client's file policy.cpp |
-| 2 | `Add` | `app/shared/auxdata/policy.h:162` | describes what it does |
-| 2 | `Bind` | `app/shared/auxdata/policy.h:164` | describes what it does |
-| 2 | `Get_Action` | `app/shared/auxdata/policy.h:165` | describes what it does |
-| 2 | `Sets` | `app/shared/auxdata/policy.h:167` | describes what it does |
-| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:174` | describes what it does |
-| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:177` | builder |
-| 2 | `condition` | `app/shared/auxdata/policy.h:177` | builder: parameter of PolicyConditionalSetClass |
-| 2 | `Get_Condition` | `app/shared/auxdata/policy.h:178` | builder: the base's slot name (policy.h) |
-| 2 | `Evaluate` | `app/shared/auxdata/policy.h:191` | builder: the base's slot name |
-| 2 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:194` | builder: the class's name |
-| 2 | `name` | `app/shared/auxdata/policy.h:196` | builder |
+| 2 | `ConditionStruct` | `app/shared/auxdata/policy.h:116` | builder: describes what it holds |
+| 2 | `ConditionStruct` | `app/shared/auxdata/policy.h:118` | builder |
+| 2 | `condition` | `app/shared/auxdata/policy.h:118` | builder: parameter of ConditionStruct |
+| 2 | `value` | `app/shared/auxdata/policy.h:118` | builder: parameter of ConditionStruct |
+| 2 | `Condition` | `app/shared/auxdata/policy.h:120` | builder: describes what it does |
+| 2 | `Value` | `app/shared/auxdata/policy.h:121` | builder: describes what it does |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:124` | builder: the class name |
+| 2 | `count` | `app/shared/auxdata/policy.h:124` | builder: parameter of PolicyStateClass |
+| 2 | `PolicyStateClass` | `app/shared/auxdata/policy.h:125` | builder: the class name |
+| 2 | `Evaluate` | `app/shared/auxdata/policy.h:126` | describes what it does |
+| 2 | `Set` | `app/shared/auxdata/policy.h:127` | describes what it does |
+| 2 | `index` | `app/shared/auxdata/policy.h:127` | builder: parameter of Set |
+| 2 | `value` | `app/shared/auxdata/policy.h:127` | builder: parameter of Set |
+| 2 | `Add` | `app/shared/auxdata/policy.h:128` | builder: describes what it does |
+| 2 | `condition` | `app/shared/auxdata/policy.h:128` | builder: parameter of Add |
+| 2 | `Dirty` | `app/shared/auxdata/policy.h:131` | describes what it does |
+| 2 | `PolicyRuleSetClass` | `app/shared/auxdata/policy.h:135` | builder: after the assert's RuleSet (policy.cpp) |
+| 2 | `Enabled` | `app/shared/auxdata/policy.h:143` | describes what it does |
+| 2 | `CompiledPolicyClass` | `app/shared/auxdata/policy.h:148` | after the asserts' Compiled |
+| 2 | `Insert` | `app/shared/auxdata/policy.h:157` | describes what it does |
+| 2 | `Get_Action` | `app/shared/auxdata/policy.h:158` | describes what it does |
+| 2 | `Root` | `app/shared/auxdata/policy.h:160` | describes what it does |
+| 2 | `Next` | `app/shared/auxdata/policy.h:161` | describes what it does |
+| 2 | `Table` | `app/shared/auxdata/policy.h:163` | describes what it does |
+| 2 | `PolicyClass` | `app/shared/auxdata/policy.h:167` | d24: by convention (D24) from the client's file policy.cpp |
+| 2 | `Add` | `app/shared/auxdata/policy.h:172` | describes what it does |
+| 2 | `Bind` | `app/shared/auxdata/policy.h:174` | describes what it does |
+| 2 | `Get_Action` | `app/shared/auxdata/policy.h:175` | describes what it does |
+| 2 | `Sets` | `app/shared/auxdata/policy.h:177` | describes what it does |
+| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:184` | describes what it does |
+| 2 | `PolicyConditionalSetClass` | `app/shared/auxdata/policy.h:187` | builder |
+| 2 | `condition` | `app/shared/auxdata/policy.h:187` | builder: parameter of PolicyConditionalSetClass |
+| 2 | `Get_Condition` | `app/shared/auxdata/policy.h:188` | builder: the base's slot name (policy.h) |
+| 2 | `Evaluate` | `app/shared/auxdata/policy.h:201` | builder: the base's slot name |
+| 2 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:204` | builder: the class's name |
+| 2 | `name` | `app/shared/auxdata/policy.h:206` | builder |
 | 2 | `b` | `app/shared/auxdata/rtti.h:30` | builder: parameter of safe_cast |
 | 2 | `DeltaInterfaceClass` | `app/shared/auxdata/unknown_aeadc8.h:22` | describes what it does |
 | 2 | `visitor` | `app/shared/auxdata/unknown_aeadc8.h:25` | builder: parameter of Add_Pairs |
@@ -36300,7 +36309,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Texture` | `app/client/unknown_7e7e00.h:31` | agree qwen+sonnet; was Unknown_7E8050 |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.cpp:47` | agree qwen+sonnet: the score of the header line |
 | 3 | `Load_Recolored_Texture_From_INI` | `app/client/unknown_82ecb0.h:17` | agree qwen+sonnet; was Unknown_82F000: neutral (D10) |
-| 3 | `LightAttenuationTypeNames` | `app/client/unknown_82f180.cpp:6` | agree qwen+sonnet; was Unknown_BA89C8: neutral (D10) |
+| 3 | `LightAttenuationTypeNames` | `app/client/unknown_82f180.cpp:5` | agree qwen+sonnet; was Unknown_BA89C8: neutral (D10) |
 | 3 | `AuthLoginErrorStruct` | `app/client/unknown_authlogin.cpp:14` | agree qwen+sonnet: what it holds |
 | 3 | `AuthLoginUnknownError` | `app/client/unknown_authlogin.cpp:20` | agree qwen+sonnet: its text |
 | 3 | `AuthLoginErrors` | `app/client/unknown_authlogin.cpp:22` | agree qwen+sonnet: what it holds |
@@ -37306,15 +37315,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Index` | `app/shared/auxdata/policy.h:63` | agree qwen+sonnet: describes what it does |
 | 3 | `Pattern` | `app/shared/auxdata/policy.h:93` | agree qwen+sonnet: describes what it does |
 | 3 | `Action` | `app/shared/auxdata/policy.h:94` | agree qwen+sonnet: after the assert's parameter action (policy.cpp) |
-| 3 | `Conditions` | `app/shared/auxdata/policy.h:120` | agree qwen+sonnet; was Entries: describes what it does |
-| 3 | `Get_Condition` | `app/shared/auxdata/policy.h:130` | agree qwen+sonnet: describes what it does |
-| 3 | `Add_Rule` | `app/shared/auxdata/policy.h:131` | agree qwen+sonnet: describes what it does |
-| 3 | `Rules` | `app/shared/auxdata/policy.h:134` | agree qwen+sonnet: describes what it does |
-| 3 | `Compile_Rules` | `app/shared/auxdata/policy.h:144` | agree qwen+sonnet: describes what it does |
-| 3 | `Find_Rule` | `app/shared/auxdata/policy.h:145` | agree qwen+sonnet: describes what it does |
-| 3 | `Merge_Rules` | `app/shared/auxdata/policy.h:146` | agree qwen+sonnet: describes what it does |
-| 3 | `Create_State` | `app/shared/auxdata/policy.h:163` | agree qwen+sonnet; was Make_State: describes what it does |
-| 3 | `Condition` | `app/shared/auxdata/policy.h:180` | agree qwen+sonnet: describes what it does |
+| 3 | `Conditions` | `app/shared/auxdata/policy.h:130` | agree qwen+sonnet; was Entries: describes what it does |
+| 3 | `Get_Condition` | `app/shared/auxdata/policy.h:140` | agree qwen+sonnet: describes what it does |
+| 3 | `Add_Rule` | `app/shared/auxdata/policy.h:141` | agree qwen+sonnet: describes what it does |
+| 3 | `Rules` | `app/shared/auxdata/policy.h:144` | agree qwen+sonnet: describes what it does |
+| 3 | `Compile_Rules` | `app/shared/auxdata/policy.h:154` | agree qwen+sonnet: describes what it does |
+| 3 | `Find_Rule` | `app/shared/auxdata/policy.h:155` | agree qwen+sonnet: describes what it does |
+| 3 | `Merge_Rules` | `app/shared/auxdata/policy.h:156` | agree qwen+sonnet: describes what it does |
+| 3 | `Create_State` | `app/shared/auxdata/policy.h:173` | agree qwen+sonnet; was Make_State: describes what it does |
+| 3 | `Condition` | `app/shared/auxdata/policy.h:190` | agree qwen+sonnet: describes what it does |
 | 3 | `MarkSentVisitorClass` | `app/shared/auxdata/unknown_changes.cpp:10` | agree qwen+sonnet; was ChangeSentVisitorClass: describes what it does |
 | 3 | `Table` | `app/shared/auxdata/unknown_changes.cpp:17` | agree qwen+sonnet: describes what it does |
 | 3 | `Parent` | `app/shared/auxdata/unknown_changes.cpp:28` | agree qwen+sonnet: describes what it does |
@@ -38099,7 +38108,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 461 |
+| assert | 464 |
 | kind not stated (old form) | 211 |
 | rtti | 5 |
 | string | 336 |
@@ -38107,7 +38116,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 2981 |
+| thunk confirmed | 2983 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
@@ -38189,8 +38198,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | confirmed (its functions 0x491680-0x491830) | `ShadowTexClass` | `app/shared/proj_man.cpp:39` |
 | confirmed (permstr.h) | `PermStringInit::PermStringInit` | `app/shared/auxdata/permstr.cpp:222` |
 | confirmed (permstr.h) | `PermStringInit::~PermStringInit` | `app/shared/auxdata/permstr.cpp:227` |
-| confirmed 0x4A4420 and 0x4A4480 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:184` |
-| confirmed 0x4A4450 and 0x4A4500 | `Context` | `app/shared/auxdata/policy.h:188` |
+| confirmed 0x4A4420 and 0x4A4480 | `IncludeRuleSet` | `app/shared/auxdata/policy.h:194` |
+| confirmed 0x4A4450 and 0x4A4500 | `Context` | `app/shared/auxdata/policy.h:198` |
 | confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | `AuxDataRuleContext` | `app/shared/auxdata/policy.h:43` |
 | confirmed agree qwen+sonnet | `end` | `app/client/ui_group.h:106` |
 | confirmed builder | `ItemExaminationInterface` | `app/client/ui_item_examination.h:28` |
