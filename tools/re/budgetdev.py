@@ -2117,6 +2117,13 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/definition_auto_ptr.h', 'operator='): ('class semantics',
         "the pair of the user copy constructor (both re-acquire through Set): the implicit memberwise copy would "
         "share Pointer without an Acquire; no instance calls it in the client"),
+    ('app/packets/pktask.cpp', 'PacketSectorInfo::operator=', 'copy-operator'): ('emission order',
+        "the implicit operator gives the bytes of 0x8A8970 too, but VC6 emits it early, out of the client's order "
+        "(emitorder.py), and 0x8AA280 is lost (msr, 2027-01-01)"),
+    ('app/client/fontmanager.cpp', 'FontGroup::Unknown_6D0A70', 'copy-operator'): ('not a device',
+        "the comment describes the implicit operator= the function uses"),
+    ('app/shared/attrib_dir.cpp', 'AttributeDirectory::Detach_Mod', 'copy-operator'): ('not a device',
+        "the comment names ModIterator::operator=, which has its own row"),
 }
 
 
@@ -2136,7 +2143,8 @@ def evidence_of(r):
     if r['kind'] == 'inline-helper' and r.get('instances'):
         return "the client's named out-of-line instance%s of %s at %s" % (
             's' if len(r['instances']) > 1 else '', r['function'], ', '.join(r['instances'][:6]))
-    if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address'):
+    # a one-line struct's operator has no class in its name, and its address is another function's of the same comment
+    if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address') and '::' in r['function']:
         return f"the client's own out-of-line operator= at {r['address']} (exact)"
     return ''
 
@@ -2309,12 +2317,12 @@ def cmd_table(a):
         md += [f"| {f} | {len(v.get('rows', []))} | {v['verdict']} | {' '.join(v.get('lost', [])) or '-'} | "
                f"{' '.join(v.get('gained', [])) or '-'} |" for f, v in sorted(freesets.items())]
     md += ['', '## Unmeasured, by kind (exact functions first; every row is in the .json)', '',
-           '| Kind | File | Function | Address | Size | Lines | Found | Marked |', '|---|---|---|---|---|---|---|---|']
+           '| Kind | File | Function | Address | Size | Lines | Found, or its evidence | Marked |', '|---|---|---|---|---|---|---|---|']
     for r in rows:
         if 'measure' not in r:
             md.append(f"| {r['kind']} | {r['file']} | {r['function'][:40].replace('|', '/')} | {r['address'] or '-'}"
                       f"{'' if r['exact'] else ' (not exact)'} | {r['size']} | {', '.join(map(str, r['lines'][:6]))} | "
-                      f"{r['found'][:60].replace('|', '/')} | {marked_cell(r)} |")
+                      f"{(r['found'][:60] if r['status'].startswith('unmeasured') else r['status']).replace('|', '/')} | {marked_cell(r)} |")
     if index:
         md += ['', '## Functions held by a layer, helper or pragma (by address; every holder is a row above)', '',
                '| Function held | Held by |', '|---|---|']
