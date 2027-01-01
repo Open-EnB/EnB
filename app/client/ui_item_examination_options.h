@@ -30,11 +30,11 @@ class ToggleButtonStateEvent;
 
 class ItemOptionObject;  // NAME 5 [ItemOptionObject]: forward decl
 
-class UIItemExaminationOptionsClass : public VerticalDynamicWindow  // NAME 3 agree qwen+sonnet: class from file (D24), ui_item_examination_options.cpp
+class ItemExaminationInterfaceOptionsWindow : public VerticalDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; class from file (D24), ui_item_examination_options.cpp
 {
 public:
-	UIItemExaminationOptionsClass(GadgetCollectionInterface *listener);			// 0x5352D0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
-	virtual ~UIItemExaminationOptionsClass();											// +0x04 0x5357E0
+	ItemExaminationInterfaceOptionsWindow(GadgetCollectionInterface *listener);			// 0x5352D0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
+	virtual ~ItemExaminationInterfaceOptionsWindow();											// +0x04 0x5357E0  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Add_Option(ClientItemOptionProperty *option);								// 0x535970  // NAME 1 [Add_Option, option]: appends to Options
 	void Rebuild();																			// 0x535A10  // NAME 3 agree qwen+sonnet: empties the panel, adds the frame and one row per option

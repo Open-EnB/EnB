@@ -9,11 +9,11 @@
 #include "dynamic_window_multi_line_text.h"
 #include <string>
 
-class UIItemExaminationDescriptionClass : public BackgroundDynamicWindow  // NAME 3 agree qwen+sonnet: its section 'ITEM_EXAMINATION_DESCRIPTION'
+class ItemExaminationInterfaceDescriptionWindow : public BackgroundDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; its section 'ITEM_EXAMINATION_DESCRIPTION'
 {
 public:
-	UIItemExaminationDescriptionClass();													// 0x534CA0 (made by the examination window 0x531660)	// NAME 3 agree qwen+sonnet
-	virtual ~UIItemExaminationDescriptionClass();											// +0x04 0x534F80 (deleting 0x534F50)
+	ItemExaminationInterfaceDescriptionWindow();													// 0x534CA0 (made by the examination window 0x531660)	// NAME 3 agree qwen+sonnet
+	virtual ~ItemExaminationInterfaceDescriptionWindow();											// +0x04 0x534F80 (deleting 0x534F50)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Clear();																			// 0x535060 (the text emptied)  // NAME 3 agree qwen+sonnet: as the options panel's
 	void Set_Description(const std::string &text);											// 0x5351D0 (a changed text shown)  // NAME 1 [Set_Description, text]: what it does

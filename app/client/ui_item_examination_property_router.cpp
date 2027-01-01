@@ -7,7 +7,7 @@
 #include "item\client_item_property_description.h"
 #include "ui_item_examination_description.h"
 
-UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(UIItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description) :
+ItemExaminationInterfacePropertyRouter::ItemExaminationInterfacePropertyRouter(ItemExaminationInterfaceTitleWindow &title, ItemExaminationInterfaceAttributesWindow &attributes, ItemExaminationInterfaceSpecialsWindow &specials, ItemExaminationInterfaceOptionsWindow &options, ItemExaminationInterfaceDescriptionWindow &description) :
 	Title(title),
 	Attributes(attributes),
 	Specials(specials),
@@ -16,11 +16,11 @@ UIItemExaminationPropertyRouterClass::UIItemExaminationPropertyRouterClass(UIIte
 {
 }
 
-UIItemExaminationPropertyRouterClass::~UIItemExaminationPropertyRouterClass()
+ItemExaminationInterfacePropertyRouter::~ItemExaminationInterfacePropertyRouter()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 }
 
-void UIItemExaminationPropertyRouterClass::Clear()
+void ItemExaminationInterfacePropertyRouter::Clear()  // NAME 2 builder: what it does
 {
 	Title.Clear();
 	Description.Clear();
@@ -51,7 +51,7 @@ void UIItemExaminationPropertyRouterClass::Clear()
 
 
 
-void UIItemExaminationPropertyRouterClass::Route(const RefCountPtr<const ClientItemPropertyClass> &property)
+void ItemExaminationInterfacePropertyRouter::Route(const RefCountPtr<const ClientItemPropertyClass> &property)  // NAME 2 builder [property 2]: what it does
 {
 	FAIL_IF(!property) return;
 	const_cast<ClientItemPropertyClass *>(property.Peek())->Accept(this);
@@ -59,46 +59,46 @@ void UIItemExaminationPropertyRouterClass::Route(const RefCountPtr<const ClientI
 
 
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyClass *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemPropertyClass *property)
 {
 	G_ASSERT(0);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemNameProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemNameProperty *property)
 {
 	Title.Set_Name(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemCategoryProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemCategoryProperty *property)
 {
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemIconProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemIconProperty *property)
 {
 	Title.Set_Icon(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemTypeProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemTypeProperty *property)
 {
 	Title.Set_Subtitles(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemDescriptionProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemDescriptionProperty *property)
 {
 	Description.Set_Description(property->Description);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemAttributeProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemAttributeProperty *property)
 {
 	Attributes.Add_Attribute(property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemSpecialProperty *property)	// NAME 2 builder
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemSpecialProperty *property)	// NAME 2 builder
 {
 	Specials.Add_Special(property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemOptionProperty *property)
+void ItemExaminationInterfacePropertyRouter::Visit(ClientItemOptionProperty *property)
 {
 	Options.Add_Option(property);
 }

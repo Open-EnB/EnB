@@ -11,11 +11,11 @@
 
 class ClientItemOptionProperty;
 class ClientItemAttributeProperty;
-class UIItemExaminationTitleClass;
-class UIItemExaminationAttributesClass;
-class UIItemExaminationSpecialsClass;
-class UIItemExaminationOptionsClass;
-class UIItemExaminationDescriptionClass;
+class ItemExaminationInterfaceTitleWindow;
+class ItemExaminationInterfaceAttributesWindow;
+class ItemExaminationInterfaceSpecialsWindow;
+class ItemExaminationInterfaceOptionsWindow;
+class ItemExaminationInterfaceDescriptionWindow;
 class ClientItemNameProperty;
 class ClientItemIconProperty;
 class ClientItemTypeProperty;
@@ -58,11 +58,11 @@ public:
 	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property) = 0;			// +0x04 (FAIL_IF '!property'; the parameter's type: the builder 0x522860 converts each RefCountPtr<ClientItemPropertyClass> local into a temporary of another instantiation, 0x5292C0, dtor 0x529040)  // NAME 2 builder [property]: the FAIL_IF's; NAME 1 [Route]: the file's
 };
 
-class UIItemExaminationPropertyRouterClass : public UIItemExaminationPropertyRouterBaseClass, public ClientItemPropertyVisitorClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_item_examination_property_router.cpp
+class ItemExaminationInterfacePropertyRouter : public UIItemExaminationPropertyRouterBaseClass, public ClientItemPropertyVisitorClass  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; (2 d24) / class-from-file (D24) for ui_item_examination_property_router.cpp
 {
 public:
-	UIItemExaminationPropertyRouterClass(UIItemExaminationTitleClass &title, UIItemExaminationAttributesClass &attributes, UIItemExaminationSpecialsClass &specials, UIItemExaminationOptionsClass &options, UIItemExaminationDescriptionClass &description);	// 0x537830  // NAME 3 agree qwen+sonnet [title 1 neutral, attributes 1 neutral, specials 1 neutral, options 1 neutral, description 1 neutral]: the panels
-	virtual ~UIItemExaminationPropertyRouterClass();										// +0x08 0x5378C0 (deleting 0x537880)
+	ItemExaminationInterfacePropertyRouter(ItemExaminationInterfaceTitleWindow &title, ItemExaminationInterfaceAttributesWindow &attributes, ItemExaminationInterfaceSpecialsWindow &specials, ItemExaminationInterfaceOptionsWindow &options, ItemExaminationInterfaceDescriptionWindow &description);	// 0x537830  // NAME 3 agree qwen+sonnet [title 1 neutral, attributes 1 neutral, specials 1 neutral, options 1 neutral, description 1 neutral]: the panels
+	virtual ~ItemExaminationInterfacePropertyRouter();										// +0x08 0x5378C0 (deleting 0x537880)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual void Clear();																	// 0x5378E0 (the title and description cleared)
 	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property);				// 0x537910
 	virtual void Visit(ClientItemPropertyClass *property);		// 0x537960 (G_ASSERT '0')  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20
@@ -76,11 +76,11 @@ public:
 	virtual void Visit(ClientItemOptionProperty *property);		// 0x537A80 (the options panel)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_00
 
 protected:
-	UIItemExaminationTitleClass &Title;														// +0x08  // NAME 1: the panel
-	UIItemExaminationAttributesClass &Attributes;											// +0x0C  // NAME 1: the panel
-	UIItemExaminationSpecialsClass &Specials;												// +0x10  // NAME 1: the panel
-	UIItemExaminationOptionsClass &Options;													// +0x14  // NAME 1: the panel
-	UIItemExaminationDescriptionClass &Description;										// +0x18  // NAME 1: the panel
+	ItemExaminationInterfaceTitleWindow &Title;														// +0x08  // NAME 1: the panel
+	ItemExaminationInterfaceAttributesWindow &Attributes;											// +0x0C  // NAME 1: the panel
+	ItemExaminationInterfaceSpecialsWindow &Specials;												// +0x10  // NAME 1: the panel
+	ItemExaminationInterfaceOptionsWindow &Options;													// +0x14  // NAME 1: the panel
+	ItemExaminationInterfaceDescriptionWindow &Description;										// +0x18  // NAME 1: the panel
 };
 
 #endif

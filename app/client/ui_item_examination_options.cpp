@@ -9,7 +9,7 @@
 #include <algorithm>
 #include "rect.h"
 
-UIItemExaminationOptionsClass::UIItemExaminationOptionsClass(GadgetCollectionInterface *listener) :
+ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
 	VerticalDynamicWindow(0x82),
 	Listener(listener)
 {
@@ -22,7 +22,7 @@ UIItemExaminationOptionsClass::UIItemExaminationOptionsClass(GadgetCollectionInt
 	Frame->Set_Contents(contents);
 }
 
-UIItemExaminationOptionsClass::~UIItemExaminationOptionsClass()
+ItemExaminationInterfaceOptionsWindow::~ItemExaminationInterfaceOptionsWindow()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 	List->Remove_All(true);
 	Remove_All(true);
@@ -30,13 +30,13 @@ UIItemExaminationOptionsClass::~UIItemExaminationOptionsClass()
 	List = NULL;
 }
 
-void UIItemExaminationOptionsClass::Add_Option(ClientItemOptionProperty *option)
+void ItemExaminationInterfaceOptionsWindow::Add_Option(ClientItemOptionProperty *option)
 {
 	RefCountPtr<ClientItemOptionProperty> ptr = Create_Peek(option);  // NAME 2 builder: what it holds
 	Options.push_back(ptr);
 }
 
-void UIItemExaminationOptionsClass::Rebuild()
+void ItemExaminationInterfaceOptionsWindow::Rebuild()
 {
 	Remove_All(false);
 	if (Options.size() != 0) {
@@ -49,7 +49,7 @@ void UIItemExaminationOptionsClass::Rebuild()
 	}
 }
 
-void UIItemExaminationOptionsClass::Clear()
+void ItemExaminationInterfaceOptionsWindow::Clear()
 {
 	List->Remove_All(true);
 	Remove_All(false);

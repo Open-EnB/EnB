@@ -62,3 +62,9 @@ UIMFDItemClass	MFDMonitorBase	FOUND 9/22	nam	2027-01-01
 UIItemExaminationAttributeClass	ItemAttributeObject	FOUND 2/2 (not on the board; tryname.py chance 4.5e-07, guard .bss key in the client window)	nam	2027-01-01
 ClientItemPropertySpecialFlagClass	ClientItemTextSpecialProperty	FOUND 5/10	nam	2027-01-01
 ClientItemPropertySpecialEffectClass	ClientItemEffectProperty	FOUND 6/10	nam	2027-01-01
+UIItemExaminationSpecialsClass	ItemExaminationInterfaceSpecialsWindow	FOUND 5/10 (tryname.py chance 2e-14)	nam	2027-01-01
+UIItemExaminationAttributesClass	ItemExaminationInterfaceAttributesWindow	FOUND 5/10 (tryname.py chance 1.8e-14)	nam	2027-01-01
+UIItemExaminationOptionsClass	ItemExaminationInterfaceOptionsWindow	FOUND 5/10 (tryname.py chance 3.3e-14)	nam	2027-01-01
+UIItemExaminationDescriptionClass	ItemExaminationInterfaceDescriptionWindow	FOUND 6/8 (tryname.py chance 5.6e-18)	nam	2027-01-01
+UIItemExaminationTitleClass	ItemExaminationInterfaceTitleWindow	FOUND 5/10 (tryname.py chance 3e-15)	nam	2027-01-01
+UIItemExaminationPropertyRouterClass	ItemExaminationInterfacePropertyRouter	FOUND 3/5 (tryname.py chance 1.3e-07)	nam	2027-01-01

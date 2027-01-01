@@ -1,6 +1,6 @@
 #include "ui_item_examination_description.h"
 
-UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
+ItemExaminationInterfaceDescriptionWindow::ItemExaminationInterfaceDescriptionWindow() :
 	BackgroundDynamicWindow("ITEM_EXAMINATION_DESCRIPTION", 0x16)
 {
 	Vector2 size(150.0f, 60.0f);
@@ -9,18 +9,18 @@ UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
 	Set_Contents(Text);
 }
 
-UIItemExaminationDescriptionClass::~UIItemExaminationDescriptionClass()
+ItemExaminationInterfaceDescriptionWindow::~ItemExaminationInterfaceDescriptionWindow()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 	Remove_All(true);
 }
 
-void UIItemExaminationDescriptionClass::Clear()
+void ItemExaminationInterfaceDescriptionWindow::Clear()
 {
 	Description = "";
 	Text->Set_Text("");
 }
 
-void UIItemExaminationDescriptionClass::Set_Description(const std::string &text)
+void ItemExaminationInterfaceDescriptionWindow::Set_Description(const std::string &text)
 {
 	if (Description != text) {
 		Description = text;

@@ -39,11 +39,11 @@ protected:
 	DynamicWindowElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class UIItemExaminationAttributesClass : public BackgroundDynamicWindow  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_ATTRIBUTES', as UIItemExaminationOptionsClass
+class ItemExaminationInterfaceAttributesWindow : public BackgroundDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; from 'ITEM_EXAMINATION_ATTRIBUTES', as ItemExaminationInterfaceOptionsWindow
 {
 public:
-	UIItemExaminationAttributesClass(GadgetCollectionInterface *listener);		// 0x532BA0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
-	virtual ~UIItemExaminationAttributesClass();											// +0x04 0x533000 (deleting 0x532FD0)
+	ItemExaminationInterfaceAttributesWindow(GadgetCollectionInterface *listener);		// 0x532BA0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
+	virtual ~ItemExaminationInterfaceAttributesWindow();											// +0x04 0x533000 (deleting 0x532FD0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Add_Attribute(ClientItemAttributeProperty *attribute);						// 0x5331B0  // NAME 1 [Add_Attribute, attribute]: appends to Attributes
 	void Rebuild();																			// 0x533250  // NAME 3 agree qwen+sonnet: one row per attribute, as the options panel's

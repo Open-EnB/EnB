@@ -13,8 +13,8 @@
 #include "ui_item_examination_title.h"
 #include "ui_item_examination_specials.h"
 
-class UIItemExaminationAttributesClass;
-class UIItemExaminationOptionsClass;
+class ItemExaminationInterfaceAttributesWindow;
+class ItemExaminationInterfaceOptionsWindow;
 class InvDataClass;
 
 // From dynamic_window_move.cpp (not in the tree yet)
@@ -41,12 +41,12 @@ public:
 	RefCountPtr<InvDataClass> Item;														// +0xB0  // NAME 3 agree qwen+sonnet: neutral (D10)
 	ControlKeyListClass Keys;																// +0xB4  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int State;																				// +0xC0 (FAIL_IF 'State != UI_CLOSED')  // NAME 5 assert: ui_item_examination.cpp l.221
-	RefCountPtr<UIItemExaminationTitleClass> Title;											// +0xC4  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<ItemExaminationInterfaceTitleWindow> Title;											// +0xC4  // NAME 3 agree qwen+sonnet: neutral (D10)
 	RefCountPtr<IconDynamicWindow> CloseButton;										// +0xC8 (G_ASSERT 'CloseButton')  // NAME 2 builder: the assert's
-	RefCountPtr<UIItemExaminationAttributesClass> Attributes;								// +0xCC  // NAME 3 agree qwen+sonnet: neutral (D10)
-	RefCountPtr<UIItemExaminationSpecialsClass> Specials;									// +0xD0  // NAME 3 agree qwen+sonnet: neutral (D10)
-	RefCountPtr<UIItemExaminationOptionsClass> Options;										// +0xD4  // NAME 3 agree qwen+sonnet: neutral (D10)
-	RefCountPtr<UIItemExaminationDescriptionClass> Description;								// +0xD8  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<ItemExaminationInterfaceAttributesWindow> Attributes;								// +0xCC  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<ItemExaminationInterfaceSpecialsWindow> Specials;									// +0xD0  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<ItemExaminationInterfaceOptionsWindow> Options;										// +0xD4  // NAME 3 agree qwen+sonnet: neutral (D10)
+	RefCountPtr<ItemExaminationInterfaceDescriptionWindow> Description;								// +0xD8  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif

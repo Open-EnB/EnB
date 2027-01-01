@@ -6,7 +6,7 @@
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
-UIItemExaminationAttributesClass::UIItemExaminationAttributesClass(GadgetCollectionInterface *listener) :
+ItemExaminationInterfaceAttributesWindow::ItemExaminationInterfaceAttributesWindow(GadgetCollectionInterface *listener) :  // NAME 2 builder [listener 2]: what they hold
 	BackgroundDynamicWindow("ITEM_EXAMINATION_ATTRIBUTES", 6),
 	Listener(listener)
 {
@@ -20,7 +20,7 @@ UIItemExaminationAttributesClass::UIItemExaminationAttributesClass(GadgetCollect
 	Set_Contents(contents);
 }
 
-UIItemExaminationAttributesClass::~UIItemExaminationAttributesClass()
+ItemExaminationInterfaceAttributesWindow::~ItemExaminationInterfaceAttributesWindow()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 	List->Remove_All(true);
 	Set_Contents(NULL);
@@ -28,13 +28,13 @@ UIItemExaminationAttributesClass::~UIItemExaminationAttributesClass()
 	List = NULL;
 }
 
-void UIItemExaminationAttributesClass::Add_Attribute(ClientItemAttributeProperty *attribute)
+void ItemExaminationInterfaceAttributesWindow::Add_Attribute(ClientItemAttributeProperty *attribute)
 {
 	RefCountPtr<ClientItemAttributeProperty> ptr = Create_Peek(attribute);  // NAME 2 builder: what it holds
 	Attributes.push_back(ptr);
 }
 
-void UIItemExaminationAttributesClass::Rebuild()
+void ItemExaminationInterfaceAttributesWindow::Rebuild()
 {
 	std::sort(Attributes.begin(), Attributes.end());
 	for (std::vector< RefCountPtr<ClientItemAttributeProperty> >::iterator it = Attributes.begin(); it != Attributes.end(); ++it) {  // NAME 2 builder: what it holds
@@ -43,7 +43,7 @@ void UIItemExaminationAttributesClass::Rebuild()
 	}
 }
 
-void UIItemExaminationAttributesClass::Clear()
+void ItemExaminationInterfaceAttributesWindow::Clear()
 {
 	List->Remove_All(true);
 	Attributes.clear();

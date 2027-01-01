@@ -39,11 +39,11 @@ protected:
 	DynamicWindowElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class UIItemExaminationSpecialsClass : public BackgroundDynamicWindow  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_SPECIALS', as UIItemExaminationOptionsClass
+class ItemExaminationInterfaceSpecialsWindow : public BackgroundDynamicWindow  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01; from 'ITEM_EXAMINATION_SPECIALS', as ItemExaminationInterfaceOptionsWindow
 {
 public:
-	UIItemExaminationSpecialsClass(GadgetCollectionInterface *listener);		// 0x537AD0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet
-	virtual ~UIItemExaminationSpecialsClass();											// +0x04 0x537F00 (deleting 0x537ED0)
+	ItemExaminationInterfaceSpecialsWindow(GadgetCollectionInterface *listener);		// 0x537AD0  // NAME 1 [listener 2]	// NAME 3 agree qwen+sonnet
+	virtual ~ItemExaminationInterfaceSpecialsWindow();											// +0x04 0x537F00 (deleting 0x537ED0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
 	void Add_Special(ClientItemSpecialProperty *special);						// 0x5380B0  // NAME 1 [Add_Special, special]: appends to Specials
 	void Rebuild();																			// 0x538150  // NAME 3 agree qwen+sonnet: one row per special, as the options panel's

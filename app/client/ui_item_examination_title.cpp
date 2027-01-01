@@ -4,7 +4,7 @@
 
 static Vector2 IconSize(32.0f, 32.0f);	// 0xBE5A90 (0x539950)  // NAME 1: what it sizes
 
-UIItemExaminationTitleClass::UIItemExaminationTitleClass() :  // NAME 5 thunk confirmed: anchored 0x4020D1
+ItemExaminationInterfaceTitleWindow::ItemExaminationInterfaceTitleWindow() :  // NAME 5 thunk confirmed: anchored 0x4020D1
 	HorizontalDynamicWindow(6)
 {
 	std::string icon_name = Unknown_7EA190(100);	// NAME 1 [icon_name]: neutral
@@ -19,23 +19,23 @@ UIItemExaminationTitleClass::UIItemExaminationTitleClass() :  // NAME 5 thunk co
 	Insert_Element(column, 1);
 }
 
-UIItemExaminationTitleClass::~UIItemExaminationTitleClass()  // NAME 2 builder
+ItemExaminationInterfaceTitleWindow::~ItemExaminationInterfaceTitleWindow()  // NAME 2 builder
 {
 	Remove_All(true);
 }
 
-void UIItemExaminationTitleClass::Clear()
+void ItemExaminationInterfaceTitleWindow::Clear()
 {
 	Text->Set_Text("");
 	Subtitles->Remove_All(true);
 }
 
-void UIItemExaminationTitleClass::Set_Name(const ClientItemNameProperty &name)
+void ItemExaminationInterfaceTitleWindow::Set_Name(const ClientItemNameProperty &name)
 {
 	Text->Set_Text(name.Get_Name());
 }
 
-void UIItemExaminationTitleClass::Set_Icon(const ClientItemIconProperty &icon)
+void ItemExaminationInterfaceTitleWindow::Set_Icon(const ClientItemIconProperty &icon)
 {
 	Icon->Set_Texture(icon.IconTexture);
 }
@@ -78,7 +78,7 @@ void UIItemExaminationTitleClass::Set_Icon(const ClientItemIconProperty &icon)
 
 
 
-void UIItemExaminationTitleClass::Set_Subtitles(const ClientItemTypeProperty &info)
+void ItemExaminationInterfaceTitleWindow::Set_Subtitles(const ClientItemTypeProperty &info)
 {
 	Subtitles->Remove_All(true);
 	char level[32];
