@@ -107,13 +107,13 @@ AvatarAmbientClass::~AvatarAmbientClass()
 }
 
 // 0x78ACE0
-void AvatarAmbientClass::Unknown_1C4()
+void AvatarAmbientClass::Update_Avatar()
 {
 	if (UpdateMode) {
 		if (Unknown384 == 3) {
 			Unknown_78B660();
 		}
-		AvatarClass::Unknown_1C4();
+		AvatarClass::Update_Avatar();
 	}
 }
 
@@ -267,7 +267,7 @@ void AvatarAmbientClass::Play_Idle_Animation()
 				IdleAnim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(Unknown388[i].Motion.c_str()));
 				IdleModel->Set_Animation(IdleAnim.Peek(), 0.0f, RenderObjClass::ANIM_MODE_ONCE);
 			}
-			if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
+			if (HeadMorph && (GestureAnims[0] || GestureAnims[1])) {
 				HeadMorph->Release_Keys();
 				Set_Default_Face_Keys();
 				Set_Lip_Sync_Keys("");

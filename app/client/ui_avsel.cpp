@@ -603,7 +603,7 @@ void AvatarSelectionInterface::Update_Referral_Result()
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Avatars[i]) {
-			Avatars[i]->Unknown_1C4();
+			Avatars[i]->Update_Avatar();
 		}
 	}
 	if (Unknown095 && CharacterView->Unknown_67AEA0(1)) {

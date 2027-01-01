@@ -476,7 +476,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
 	Avatar->Set_Update_Mode(1);
 	Avatar->Set_Head_Mode(false);
-	Avatar->Unknown232 = true;
+	Avatar->IsFidgetDisabled = true;
 	OriginalDesc = *avatar;
 	TattooOffset = Avatar->Desc.Tattoo_Offset;
 	TattooOffset.Y = 1.0f - TattooOffset.Y;
@@ -524,7 +524,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Set_Palette("fa_skin_color.tga");
 	Set_Palette("fa_avatar_color.tga");
 	Avatar->Apply_Appearance_Colors(client->Peek_Environment_Map_Manager());
-	Avatar->Unknown232 = true;
+	Avatar->IsFidgetDisabled = true;
 	ShipPip->Unknown_84(Avatar);
 	Show_Active_Mode();
 
@@ -556,7 +556,7 @@ void StarbaseAvatarCreationInterface::Update_Render()
 	Update_Color();
 	Rotate_Metal_Buttons();
 	ShipPip->Unknown_78();
-	((AvatarClass *)ShipPip->Peek_Model())->Unknown_1C4();
+	((AvatarClass *)ShipPip->Peek_Model())->Update_Avatar();
 	MeshInterfaceClass::Update_Render();
 }
 

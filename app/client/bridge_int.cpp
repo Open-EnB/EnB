@@ -232,8 +232,8 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 		EnvironmentMapManagerClass *env_maps = Peek_Client()->As_Space_Client()->EnvironmentMapManager;	// NAME 2 builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager
 		Avatar->Apply_Appearance_Colors(env_maps);
 		Avatar->Set_Update_Mode(1);
-		Avatar->Unknown215 = true;
-		Avatar->Unknown_1C4();
+		Avatar->SkipBlend = true;
+		Avatar->Update_Avatar();
 	} else {
 
 
@@ -478,7 +478,7 @@ void BridgeInterface::Update_Camera_Bone()
 // 0x53CB40
 void BridgeInterface::Update_Avatar()
 {
-	Avatar->Unknown_1C4();
+	Avatar->Update_Avatar();
 	if (Animation != ANIM_NONE && !Avatar->Is_Gesture_Active()) {
 		Animation = ANIM_NONE;
 	}

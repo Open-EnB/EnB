@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5429 | 207 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5430 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5815 | 25 |
-| 2 | one namer's description of what it is or does | 17266 | 2852 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14722 | 3795 |
+| 2 | one namer's description of what it is or does | 17452 | 2844 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14347 | 3774 |
 
 ## For review (score 3 and below)
 
@@ -49,63 +49,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B9CD30` | `app/client/avatar.cpp:37` | neutral (D10) |
 | 1 | `Unknown_B9CD38` | `app/client/avatar.cpp:38` | neutral (D10) |
 | 1 | `Unknown_B9CD44` | `app/client/avatar.cpp:41` | neutral (D10) |
-| 1 | `Unknown_77B760` | `app/client/avatar.cpp:55` | neutral (D10) |
+| 1 | `Get_Random_Variant` | `app/client/avatar.cpp:55` | neutral (D10) |
 | 1 | `first` | `app/client/avatar.cpp:55` | neutral (D10) |
 | 1 | `last` | `app/client/avatar.cpp:55` | neutral (D10) |
 | 1 | `Unknown_77B7D0` | `app/client/avatar.cpp:70` | neutral: parameter of t |
-| 1 | `Unknown0E4` | `app/client/avatar.cpp:87` | untagged neutral name |
-| 1 | `Unknown214` | `app/client/avatar.cpp:94` | untagged neutral name |
-| 1 | `Unknown215` | `app/client/avatar.cpp:95` | untagged neutral name |
-| 1 | `Unknown21C` | `app/client/avatar.cpp:97` | untagged neutral name |
-| 1 | `Unknown221` | `app/client/avatar.cpp:99` | untagged neutral name |
-| 1 | `Unknown224` | `app/client/avatar.cpp:100` | untagged neutral name |
-| 1 | `Unknown228` | `app/client/avatar.cpp:101` | untagged neutral name |
-| 1 | `Unknown22C` | `app/client/avatar.cpp:102` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/avatar.cpp:103` | untagged neutral name |
-| 1 | `Unknown232` | `app/client/avatar.cpp:105` | untagged neutral name |
-| 1 | `Unknown233` | `app/client/avatar.cpp:106` | untagged neutral name |
-| 1 | `Unknown234` | `app/client/avatar.cpp:107` | untagged neutral name |
-| 1 | `Unknown238` | `app/client/avatar.cpp:108` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/avatar.cpp:109` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/avatar.cpp:110` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/avatar.cpp:111` | untagged neutral name |
-| 1 | `Unknown248` | `app/client/avatar.cpp:112` | untagged neutral name |
-| 1 | `Unknown24C` | `app/client/avatar.cpp:113` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/avatar.cpp:114` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/avatar.cpp:115` | untagged neutral name |
-| 1 | `Unknown258` | `app/client/avatar.cpp:116` | untagged neutral name |
-| 1 | `Unknown25C` | `app/client/avatar.cpp:117` | untagged neutral name |
-| 1 | `Unknown260` | `app/client/avatar.cpp:118` | untagged neutral name |
-| 1 | `Unknown264` | `app/client/avatar.cpp:119` | untagged neutral name |
-| 1 | `Unknown268` | `app/client/avatar.cpp:120` | untagged neutral name |
-| 1 | `Unknown26C` | `app/client/avatar.cpp:121` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/avatar.cpp:122` | untagged neutral name |
-| 1 | `Unknown29C` | `app/client/avatar.cpp:123` | untagged neutral name |
-| 1 | `Unknown29D` | `app/client/avatar.cpp:124` | untagged neutral name |
-| 1 | `Unknown2EC` | `app/client/avatar.cpp:125` | untagged neutral name |
-| 1 | `Unknown2F0` | `app/client/avatar.cpp:126` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/avatar.cpp:127` | untagged neutral name |
-| 1 | `Unknown2F5` | `app/client/avatar.cpp:128` | untagged neutral name |
-| 1 | `Unknown2FC` | `app/client/avatar.cpp:130` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/avatar.cpp:131` | untagged neutral name |
-| 1 | `Unknown304` | `app/client/avatar.cpp:132` | untagged neutral name |
-| 1 | `Unknown308` | `app/client/avatar.cpp:133` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/avatar.cpp:134` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/avatar.cpp:135` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/avatar.cpp:136` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/avatar.cpp:137` | untagged neutral name |
-| 1 | `Unknown360` | `app/client/avatar.cpp:138` | untagged neutral name |
-| 1 | `Unknown36C` | `app/client/avatar.cpp:139` | untagged neutral name |
-| 1 | `Unknown378` | `app/client/avatar.cpp:140` | untagged neutral name |
-| 1 | `Unknown37C` | `app/client/avatar.cpp:141` | untagged neutral name |
-| 1 | `Unknown0C0` | `app/client/avatar.cpp:145` | untagged neutral name |
-| 1 | `Unknown0C8` | `app/client/avatar.cpp:146` | untagged neutral name |
-| 1 | `Unknown0CC` | `app/client/avatar.cpp:147` | untagged neutral name |
-| 1 | `Unknown0D4` | `app/client/avatar.cpp:148` | untagged neutral name |
-| 1 | `Unknown0DC` | `app/client/avatar.cpp:149` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/avatar.cpp:152` | untagged neutral name |
-| 1 | `Unknown288` | `app/client/avatar.cpp:155` | untagged neutral name |
 | 1 | `a` | `app/client/avatar.cpp:358` | neutral: parameter of AvatarClass::Get_Avatar_Height |
+| 1 | `h` | `app/client/avatar.cpp:361` | neutral |
+| 1 | `h2` | `app/client/avatar.cpp:364` | neutral |
 | 1 | `Unknown_496AE0` | `app/client/avatar.cpp:558` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/avatar.cpp:562` | untagged neutral name |
 | 1 | `Unknown_77E350` | `app/client/avatar.cpp:644` | untagged neutral name |
@@ -118,37 +68,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4C4410` | `app/client/avatar.cpp:1537` | untagged neutral name |
 | 1 | `AvatarClass::Set_Chat_Stream` | `app/client/avatar.cpp:1542` | neutral |
 | 1 | `Unknown_4C44E0` | `app/client/avatar.cpp:1546` | untagged neutral name |
-| 1 | `Unknown2A0` | `app/client/avatar.cpp:1560` | untagged neutral name |
 | 1 | `Unknown_AvatarQueueStruct` | `app/client/avatar.cpp:1560` | untagged neutral name |
 | 1 | `Unknown_78F640` | `app/client/avatar.cpp:1649` | untagged neutral name |
 | 1 | `Unknown_78EE00` | `app/client/avatar.cpp:1679` | untagged neutral name |
+| 1 | `t` | `app/client/avatar.cpp:2160` | neutral |
 | 1 | `t` | `app/client/avatar.cpp:2335` | neutral |
-| 1 | `Unknown_1C4` | `app/client/avatar.cpp:2381` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/avatar.cpp:2417` | untagged neutral name |
 | 1 | `Unknown_ChatBlockStruct` | `app/client/avatar.cpp:2580` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/avatar.cpp:2580` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/avatar.cpp:3015` | untagged neutral name |
 | 1 | `Unknown_7860A0` | `app/client/avatar.cpp:3116` | untagged neutral name |
-| 1 | `Unknown324` | `app/client/avatar.cpp:3484` | untagged neutral name |
-| 1 | `Unknown370` | `app/client/avatar.cpp:3637` | untagged neutral name |
-| 1 | `Unknown374` | `app/client/avatar.cpp:3642` | untagged neutral name |
-| 1 | `Unknown_78A080` | `app/client/avatar.cpp:4000` | untagged neutral name |
-| 1 | `Unknown_78A200` | `app/client/avatar.cpp:4020` | untagged neutral name |
+| 1 | `m` | `app/client/avatar.cpp:3435` | neutral |
+| 1 | `test` | `app/client/avatar.cpp:3457` | neutral |
+| 1 | `d` | `app/client/avatar.cpp:3468` | neutral |
+| 1 | `for` | `app/client/avatar.cpp:3508` | neutral |
+| 1 | `pos` | `app/client/avatar.cpp:3528` | neutral |
+| 1 | `side` | `app/client/avatar.cpp:3553` | neutral |
+| 1 | `my_x` | `app/client/avatar.cpp:3555` | neutral |
+| 1 | `m` | `app/client/avatar.cpp:3711` | neutral |
+| 1 | `for` | `app/client/avatar.cpp:4004` | neutral |
+| 1 | `for` | `app/client/avatar.cpp:4024` | neutral |
 | 1 | `Unknown_AvatarQueueStruct` | `app/client/avatar.h:22` | neutral (D10) |
 | 1 | `Anim` | `app/client/avatar.h:33` | neutral (D10) |
 | 1 | `Text` | `app/client/avatar.h:34` | neutral (D10) |
 | 1 | `Mood` | `app/client/avatar.h:35` | neutral (D10) |
 | 1 | `a` | `app/client/avatar.h:96` | neutral: parameter of AvatarClass |
 | 1 | `b` | `app/client/avatar.h:96` | neutral: parameter of AvatarClass |
-| 1 | `Unknown_1C4` | `app/client/avatar.h:109` | neutral |
 | 1 | `a` | `app/client/avatar.h:115` | neutral: parameter of Get_Avatar_Height |
 | 1 | `name` | `app/client/avatar.h:119` | neutral: parameter of Play_Chat_Command |
 | 1 | `a` | `app/client/avatar.h:119` | neutral: parameter of Play_Chat_Command |
 | 1 | `b` | `app/client/avatar.h:119` | neutral: parameter of Play_Chat_Command |
 | 1 | `name` | `app/client/avatar.h:132` | neutral: parameter of Set_Last_Name |
-| 1 | `a` | `app/client/avatar.h:134` | neutral |
-| 1 | `Unknown_77E350` | `app/client/avatar.h:134` | untagged neutral name |
-| 1 | `Unknown_7860A0` | `app/client/avatar.h:135` | neutral |
+| 1 | `Unknown_77E350` | `app/client/avatar.h:134` | neutral, empty and unreferenced |
+| 1 | `a` | `app/client/avatar.h:134` | neutral: parameter of Unknown_77E350 |
+| 1 | `Unknown_7860A0` | `app/client/avatar.h:135` | neutral, empty and unreferenced |
 | 1 | `Is_Gesture_Active` | `app/client/avatar.h:160` | neutral |
 | 1 | `speech` | `app/client/avatar.h:167` | neutral: parameter of x2E8 |
 | 1 | `a` | `app/client/avatar.h:168` | neutral: parameter of Start_Tutorial |
@@ -156,13 +108,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `name` | `app/client/avatar.h:171` | neutral: parameter of Is_Tutorial_Done |
 | 1 | `keep` | `app/client/avatar.h:176` | neutral: parameter of Move_Forward |
 | 1 | `keep` | `app/client/avatar.h:177` | neutral: parameter of Move_Backward |
-| 1 | `Unknown214` | `app/client/avatar.h:179` | untagged neutral name |
 | 1 | `rate` | `app/client/avatar.h:180` | neutral: parameter of Turn_Right |
 | 1 | `rate` | `app/client/avatar.h:181` | neutral: parameter of Turn_Left |
 | 1 | `rate` | `app/client/avatar.h:183` | neutral: parameter of Tilt_Up |
 | 1 | `rate` | `app/client/avatar.h:184` | neutral: parameter of Tilt_Down |
-| 1 | `Unknown_78A080` | `app/client/avatar.h:197` | neutral |
-| 1 | `Unknown_78A200` | `app/client/avatar.h:198` | neutral |
 | 1 | `name` | `app/client/avatar.h:207` | neutral: parameter of Animation |
 | 1 | `now` | `app/client/avatar.h:212` | neutral: parameter of Step_Body_Morph |
 | 1 | `now` | `app/client/avatar.h:213` | neutral: parameter of Step_Head_Morph |
@@ -171,43 +120,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `rebuild` | `app/client/avatar.h:236` | neutral: parameter of Set_Hair_Color |
 | 1 | `color` | `app/client/avatar.h:237` | neutral: parameter of Set_Beard_Color |
 | 1 | `rebuild` | `app/client/avatar.h:237` | neutral: parameter of Set_Beard_Color |
-| 1 | `Unknown0C0` | `app/client/avatar.h:243` | untagged neutral name |
-| 1 | `Unknown0C8` | `app/client/avatar.h:244` | untagged neutral name |
-| 1 | `Unknown0CC` | `app/client/avatar.h:245` | untagged neutral name |
-| 1 | `Unknown0D4` | `app/client/avatar.h:246` | untagged neutral name |
-| 1 | `Unknown0DC` | `app/client/avatar.h:247` | untagged neutral name |
-| 1 | `Unknown0E4` | `app/client/avatar.h:248` | untagged neutral name |
 | 1 | `Get_Desc` | `app/client/avatar.h:251` | neutral (D10), as ui_avatar_cust.cpp's view |
-| 1 | `Unknown215` | `app/client/avatar.h:258` | untagged neutral name |
-| 1 | `Unknown21C` | `app/client/avatar.h:260` | untagged neutral name |
-| 1 | `Unknown221` | `app/client/avatar.h:263` | untagged neutral name |
-| 1 | `Unknown224` | `app/client/avatar.h:264` | untagged neutral name |
-| 1 | `Unknown228` | `app/client/avatar.h:265` | untagged neutral name |
-| 1 | `Unknown22C` | `app/client/avatar.h:266` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/avatar.h:267` | untagged neutral name |
-| 1 | `Unknown232` | `app/client/avatar.h:269` | untagged neutral name |
-| 1 | `Unknown233` | `app/client/avatar.h:271` | untagged neutral name |
-| 1 | `Unknown234` | `app/client/avatar.h:272` | untagged neutral name |
-| 1 | `Unknown238` | `app/client/avatar.h:273` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/avatar.h:274` | untagged neutral name |
-| 1 | `Unknown240` | `app/client/avatar.h:275` | untagged neutral name |
-| 1 | `Unknown244` | `app/client/avatar.h:276` | untagged neutral name |
-| 1 | `Unknown248` | `app/client/avatar.h:277` | untagged neutral name |
-| 1 | `Unknown24C` | `app/client/avatar.h:278` | untagged neutral name |
-| 1 | `Unknown250` | `app/client/avatar.h:279` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/avatar.h:280` | untagged neutral name |
-| 1 | `Unknown258` | `app/client/avatar.h:281` | untagged neutral name |
-| 1 | `Unknown25C` | `app/client/avatar.h:282` | untagged neutral name |
-| 1 | `Unknown260` | `app/client/avatar.h:283` | untagged neutral name |
-| 1 | `Unknown264` | `app/client/avatar.h:284` | untagged neutral name |
-| 1 | `Unknown268` | `app/client/avatar.h:285` | untagged neutral name |
-| 1 | `Unknown26C` | `app/client/avatar.h:286` | untagged neutral name |
-| 1 | `Unknown270` | `app/client/avatar.h:287` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/avatar.h:288` | neutral |
-| 1 | `Unknown288` | `app/client/avatar.h:289` | neutral |
-| 1 | `Unknown29C` | `app/client/avatar.h:290` | untagged neutral name |
-| 1 | `Unknown29D` | `app/client/avatar.h:291` | untagged neutral name |
-| 1 | `Unknown2A0` | `app/client/avatar.h:292` | untagged neutral name |
 | 1 | `Peek_Body_Obj` | `app/client/avatar.h:297` | neutral (D10) |
 | 1 | `CollisionObj` | `app/client/avatar.h:300` | neutral (D10) |
 | 1 | `HairSource` | `app/client/avatar.h:302` | neutral (D10) |
@@ -215,26 +128,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `BeardSource` | `app/client/avatar.h:305` | neutral (D10) |
 | 1 | `WeaponBack` | `app/client/avatar.h:308` | neutral (D10) |
 | 1 | `MaskObj` | `app/client/avatar.h:309` | neutral (D10) |
-| 1 | `Unknown2EC` | `app/client/avatar.h:311` | untagged neutral name |
-| 1 | `Unknown2F0` | `app/client/avatar.h:312` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/avatar.h:313` | untagged neutral name |
-| 1 | `Unknown2F5` | `app/client/avatar.h:314` | untagged neutral name |
-| 1 | `Unknown2FC` | `app/client/avatar.h:316` | untagged neutral name |
-| 1 | `Unknown300` | `app/client/avatar.h:317` | untagged neutral name |
-| 1 | `Unknown304` | `app/client/avatar.h:318` | untagged neutral name |
-| 1 | `Unknown308` | `app/client/avatar.h:319` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/avatar.h:320` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/avatar.h:321` | untagged neutral name |
-| 1 | `Unknown314` | `app/client/avatar.h:322` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/avatar.h:323` | untagged neutral name |
-| 1 | `Unknown324` | `app/client/avatar.h:324` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/avatar.h:325` | neutral (D10) |
-| 1 | `Unknown360` | `app/client/avatar.h:326` | untagged neutral name |
-| 1 | `Unknown36C` | `app/client/avatar.h:327` | untagged neutral name |
-| 1 | `Unknown370` | `app/client/avatar.h:328` | untagged neutral name |
-| 1 | `Unknown374` | `app/client/avatar.h:329` | untagged neutral name |
-| 1 | `Unknown378` | `app/client/avatar.h:330` | untagged neutral name |
-| 1 | `Unknown37C` | `app/client/avatar.h:331` | untagged neutral name |
 | 1 | `Unknown_77B7D0` | `app/client/avatar.h:335` | neutral: parameter of t |
 | 1 | `Unknown_78D450` | `app/client/avatar_file.cpp:59` | untagged neutral name |
 | 1 | `LoginNameDataClass` | `app/client/avatar_file.h:28` | neutral (D10) |
@@ -246,8 +139,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown014` | `app/client/avatar_pip.cpp:63` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/avatar_pip.cpp:162` | untagged neutral name |
 | 1 | `robj` | `app/client/avatar_pip.cpp:231` | neutral: the type's name |
-| 1 | `Unknown_1C4` | `app/client/avatar_pip.cpp:239` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/avatar_pip.cpp:247` | untagged neutral name |
 | 1 | `Unknown01C` | `app/client/avatar_pip.cpp:315` | untagged neutral name |
 | 1 | `arg` | `app/client/avatar_pip.h:42` | neutral: parameter of Init |
 | 1 | `name` | `app/client/avatar_pip.h:43` | neutral: parameter of Update_Avatar |
@@ -266,8 +157,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `HitScale` | `app/client/bridge_int.cpp:47` | what it is |
 | 1 | `Unknown79` | `app/client/bridge_int.cpp:68` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/bridge_int.cpp:91` | untagged neutral name |
-| 1 | `Unknown215` | `app/client/bridge_int.cpp:235` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/bridge_int.cpp:236` | untagged neutral name |
 | 1 | `Unknown_5B9290` | `app/client/bridge_int.cpp:279` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/bridge_int.cpp:286` | untagged neutral name |
 | 1 | `Unknown_437070` | `app/client/bridge_int.cpp:294` | untagged neutral name |
@@ -314,9 +203,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/camctrl_dock.cpp:35` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_dock.cpp:36` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_dock.cpp:59` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/camctrl_dock.cpp:71` | untagged neutral name |
-| 1 | `Unknown_7009A0` | `app/client/camctrl_dock.cpp:152` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_dock.cpp:158` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_dock.cpp:161` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_dock.h:17` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_dock.h:19` | untagged neutral name |
@@ -326,7 +212,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/camctrl_emote.cpp:13` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_emote.cpp:32` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_emote.cpp:65` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_emote.cpp:67` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_emote.h:17` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_emote.h:21` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_entersector.cpp:20` | untagged neutral name |
@@ -349,7 +234,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/camctrl_land.cpp:77` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_land.cpp:81` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_land.cpp:107` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_land.cpp:124` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/camctrl_land.cpp:138` | untagged neutral name |
 | 1 | `Set_Unknown38` | `app/client/camctrl_land.cpp:139` | untagged neutral name |
 | 1 | `CameraModule79C4A0Class` | `app/client/camctrl_land.h:12` | neutral (D10) |
@@ -397,7 +281,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/camctrl_stargate.cpp:38` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_stargate.cpp:43` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_stargate.cpp:45` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_stargate.cpp:75` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_stargate.cpp:115` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_stargate.h:17` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_stargate.h:21` | untagged neutral name |
@@ -421,7 +304,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown18` | `app/client/camctrl_takeoff.cpp:145` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/camctrl_takeoff.cpp:200` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_takeoff.cpp:205` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_takeoff.cpp:222` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/camctrl_takeoff.cpp:224` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_takeoff.h:18` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/camctrl_takeoff.h:20` | untagged neutral name |
@@ -439,7 +321,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/camctrl_tractor.cpp:22` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/camctrl_tractor.cpp:23` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_tractor.cpp:49` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_tractor.cpp:92` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_tractor.cpp:95` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_tractor.h:17` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/camctrl_tractor.h:23` | untagged neutral name |
@@ -452,7 +333,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7981B0` | `app/client/camctrl_warp.cpp:39` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camctrl_warp.cpp:44` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camctrl_warp.cpp:46` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camctrl_warp.cpp:83` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/camctrl_warp.cpp:86` | untagged neutral name |
 | 1 | `Unknown_7987F0` | `app/client/camctrl_warp.cpp:94` | untagged neutral name |
 | 1 | `Unknown_798570` | `app/client/camctrl_warp.cpp:110` | untagged neutral name |
@@ -486,12 +366,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7998B0` | `app/client/camera_manager.cpp:178` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/camera_manager.cpp:189` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/camera_manager.cpp:194` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/camera_manager.cpp:197` | untagged neutral name |
 | 1 | `Unknown_799DA0` | `app/client/camera_manager.cpp:235` | untagged neutral name |
 | 1 | `Unknown_799E40` | `app/client/camera_manager.cpp:254` | untagged neutral name |
 | 1 | `Unknown_79B330` | `app/client/camera_manager.cpp:260` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/camera_manager.cpp:498` | untagged neutral name |
-| 1 | `Unknown_6FC970` | `app/client/camera_manager.cpp:505` | untagged neutral name |
 | 1 | `Unknown_79B430` | `app/client/camera_manager.cpp:646` | untagged neutral name |
 | 1 | `Unknown_79BE90` | `app/client/camera_manager.cpp:646` | untagged neutral name |
 | 1 | `Unknown_79B450` | `app/client/camera_manager.cpp:647` | untagged neutral name |
@@ -562,12 +440,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/cammod_chase.cpp:14` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/cammod_chase.cpp:17` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/cammod_chase.cpp:19` | untagged neutral name |
-| 1 | `Unknown_6F3BF0` | `app/client/cammod_chase.cpp:32` | untagged neutral name |
 | 1 | `Unknown_79BFC0` | `app/client/cammod_chase.cpp:44` | untagged neutral name |
 | 1 | `Unknown_79BE90` | `app/client/cammod_chase.cpp:85` | untagged neutral name |
 | 1 | `Unknown_79BEF0` | `app/client/cammod_chase.cpp:101` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/cammod_chase.cpp:151` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/cammod_chase.cpp:152` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/cammod_chase.cpp:166` | untagged neutral name |
 | 1 | `arg` | `app/client/cammod_chase.h:26` | neutral |
 | 1 | `Unknown_79BE90` | `app/client/cammod_chase.h:26` | untagged neutral name |
@@ -617,7 +493,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67A300` | `app/client/charview.cpp:321` | untagged neutral name |
 | 1 | `Unknown_67AF70` | `app/client/charview.cpp:383` | untagged neutral name |
 | 1 | `Unknown_67C530` | `app/client/charview.cpp:384` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/charview.cpp:387` | untagged neutral name |
 | 1 | `Unknown_67B090` | `app/client/charview.cpp:391` | untagged neutral name |
 | 1 | `Unknown_67B120` | `app/client/charview.cpp:392` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/charview.cpp:441` | untagged neutral name |
@@ -627,7 +502,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67A290` | `app/client/charview.cpp:477` | untagged neutral name |
 | 1 | `Unknown_67A370` | `app/client/charview.cpp:503` | untagged neutral name |
 | 1 | `Unknown_67A440` | `app/client/charview.cpp:538` | untagged neutral name |
-| 1 | `Unknown232` | `app/client/charview.cpp:553` | untagged neutral name |
 | 1 | `Unknown_67A8D0` | `app/client/charview.cpp:606` | untagged neutral name |
 | 1 | `Unknown_67A960` | `app/client/charview.cpp:621` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/charview.cpp:685` | untagged neutral name |
@@ -875,7 +749,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8B44E0` | `app/client/chatgadg.cpp:626` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/chatgadg.cpp:661` | untagged neutral name |
 | 1 | `Unknown_65E7C0` | `app/client/chatgadg.cpp:703` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/chatgadg.cpp:734` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/chatgadg.cpp:746` | untagged neutral name |
 | 1 | `Unknown_65EBF0` | `app/client/chatgadg.cpp:781` | untagged neutral name |
 | 1 | `Unknown_6AA340` | `app/client/chatgadg.cpp:785` | untagged neutral name |
@@ -893,14 +766,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10D0` | `app/client/client.cpp:34` | untagged neutral name |
 | 1 | `Unknown10F9` | `app/client/client.cpp:42` | untagged neutral name |
 | 1 | `Unknown1128` | `app/client/client.cpp:50` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/client.cpp:79` | untagged neutral name |
 | 1 | `ClientClass::Find_Unknown86C` | `app/client/client.cpp:202` | neutral: the placeholder kept (IM8 renamed only its type) |
 | 1 | `ClientClass::Add_Unknown86C` | `app/client/client.cpp:273` | neutral: the placeholder kept (IM8 renamed only its type) |
 | 1 | `ClientClass::Remove_Unknown86C` | `app/client/client.cpp:280` | neutral: the placeholder kept (IM8 renamed only its type) |
 | 1 | `Unknown_728180` | `app/client/client.cpp:348` | untagged neutral name |
 | 1 | `Unknown_Debug_Printf` | `app/client/client.cpp:358` | untagged neutral name |
 | 1 | `Unknown_7283F0` | `app/client/client.cpp:440` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/client.cpp:444` | untagged neutral name |
 | 1 | `UnknownAF0DD0Class` | `app/client/client.h:46` | untagged neutral name |
 | 1 | `client` | `app/client/client.h:49` | what CREATE passes |
 | 1 | `id` | `app/client/client.h:49` | what CREATE passes |
@@ -969,81 +840,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:156` | neutral (D10), the client's 'BoneMap' member |
 | 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:161` | neutral: a constructor, as its class |
 | 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:162` | neutral: a destructor, as its class |
-| 1 | `Unknown_731FA0` | `app/client/client_lego_root.cpp:22` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.cpp:68` | untagged neutral name |
-| 1 | `Unknown_6FCB70` | `app/client/client_lego_root.cpp:91` | untagged neutral name |
 | 1 | `id` | `app/client/client_lego_root.cpp:110` | neutral |
 | 1 | `Unknown_729770` | `app/client/client_lego_root.cpp:149` | untagged neutral name |
 | 1 | `Unknown_7294D0` | `app/client/client_lego_root.cpp:176` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/client/client_lego_root.cpp:195` | untagged neutral name |
-| 1 | `Unknown_731FA0` | `app/client/client_lego_root.h:27` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.h:33` | neutral (D10) |
 | 1 | `client_object_events.h` | `app/client/client_object_events.h:3` | neutral header name (D10) |
 | 1 | `Value` | `app/client/client_object_events.h:29` | neutral |
-| 1 | `Unknown_B93AD8` | `app/client/co.cpp:36` | untagged neutral name |
-| 1 | `Unknown_B93ADC` | `app/client/co.cpp:37` | untagged neutral name |
-| 1 | `Unknown_B93AE0` | `app/client/co.cpp:38` | untagged neutral name |
-| 1 | `Unknown_B93AE4` | `app/client/co.cpp:39` | untagged neutral name |
-| 1 | `Unknown_B93AE8` | `app/client/co.cpp:40` | untagged neutral name |
-| 1 | `Unknown_B93AEC` | `app/client/co.cpp:41` | untagged neutral name |
-| 1 | `Unknown8C` | `app/client/co.cpp:48` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/co.cpp:58` | untagged neutral name |
-| 1 | `UnknownFC` | `app/client/co.cpp:61` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/co.cpp:62` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/co.cpp:63` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/co.cpp:64` | untagged neutral name |
-| 1 | `Unknown120` | `app/client/co.cpp:65` | untagged neutral name |
-| 1 | `Unknown124` | `app/client/co.cpp:66` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/co.cpp:67` | untagged neutral name |
-| 1 | `Unknown144` | `app/client/co.cpp:68` | untagged neutral name |
-| 1 | `Unknown148` | `app/client/co.cpp:69` | untagged neutral name |
-| 1 | `Unknown14C` | `app/client/co.cpp:70` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/co.cpp:71` | untagged neutral name |
-| 1 | `Unknown154` | `app/client/co.cpp:72` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/co.cpp:73` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/co.cpp:76` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/co.cpp:81` | untagged neutral name |
-| 1 | `Unknown_731FA0` | `app/client/co.cpp:81` | untagged neutral name |
-| 1 | `Unknown134` | `app/client/co.cpp:82` | untagged neutral name |
-| 1 | `Unknown_6F4590` | `app/client/co.cpp:82` | untagged neutral name |
-| 1 | `Unknown104` | `app/client/co.cpp:85` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/co.cpp:89` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/co.cpp:126` | untagged neutral name |
 | 1 | `UnknownB007A4Class` | `app/client/co.cpp:185` | untagged neutral name |
-| 1 | `Unknown_6FCB70` | `app/client/co.cpp:205` | untagged neutral name |
-| 1 | `Unknown_6F3810` | `app/client/co.cpp:209` | untagged neutral name |
-| 1 | `Unknown_6F3BF0` | `app/client/co.cpp:359` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/co.cpp:374` | untagged neutral name |
 | 1 | `Unknown_79B670` | `app/client/co.cpp:379` | untagged neutral name |
 | 1 | `Unknown_7E6860` | `app/client/co.cpp:384` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/co.cpp:389` | untagged neutral name |
-| 1 | `Unknown_6FC9A0` | `app/client/co.cpp:395` | untagged neutral name |
-| 1 | `Unknown_6FD2C0` | `app/client/co.cpp:404` | untagged neutral name |
-| 1 | `Unknown_6FBEF0` | `app/client/co.cpp:407` | untagged neutral name |
-| 1 | `Unknown_6FF1D0` | `app/client/co.cpp:410` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/co.cpp:425` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/co.cpp:430` | untagged neutral name |
-| 1 | `Unknown_6F4290` | `app/client/co.cpp:433` | untagged neutral name |
-| 1 | `Unknown_6F3FA0` | `app/client/co.cpp:453` | untagged neutral name |
-| 1 | `Unknown_6F45E0` | `app/client/co.cpp:466` | untagged neutral name |
 | 1 | `Unknown_6F4550` | `app/client/co.cpp:522` | untagged neutral name |
 | 1 | `Unknown_6F4570` | `app/client/co.cpp:524` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:554` | neutral: the set field |
-| 1 | `Unknown_6FC970` | `app/client/co.cpp:557` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/co.cpp:733` | untagged neutral name |
-| 1 | `Unknown_6F4E70` | `app/client/co.cpp:767` | untagged neutral name |
-| 1 | `Unknown_6F4F30` | `app/client/co.cpp:787` | untagged neutral name |
-| 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:826` | neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown |
-| 1 | `ClientObjectClass::Unknown_6F5090` | `app/client/co.cpp:832` | neutral: the +0x8C list |
-| 1 | `ClientObjectClass::Unknown_1C` | `app/client/co.cpp:863` | neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown |
-| 1 | `Unknown_6F5140` | `app/client/co.cpp:871` | untagged neutral name |
+| 1 | `ClientObjectClass::Unknown_2C` | `app/client/co.cpp:826` | neutral: virtual slot +0x2C, the state's velocity now; kept because claimed 0x5821C0 (ui_cpit.cpp) calls it |
 | 1 | `Get_Unknown1320` | `app/client/co.cpp:875` | untagged neutral name |
 | 1 | `Unknown_764030` | `app/client/co.cpp:910` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/client/co.cpp:917` | untagged neutral name |
 | 1 | `robj` | `app/client/co.cpp:926` | neutral: a filler kept (the model the asset manager made) |
-| 1 | `Unknown_6F5850` | `app/client/co.cpp:1001` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_6F5880` | `app/client/co.cpp:1008` | neutral: a type test |
-| 1 | `Unknown_6F58B0` | `app/client/co.cpp:1010` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_6F5AB0` | `app/client/co.cpp:1076` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5AD0` | `app/client/co.cpp:1078` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5AF0` | `app/client/co.cpp:1080` | neutral: a type test |
@@ -1057,9 +875,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:1194` | neutral: the found field |
 | 1 | `t` | `app/client/co.cpp:1194` | neutral: parameter of t |
-| 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
-| 1 | `ClientObjectClass::Unknown_Create_Aux_Root` | `app/client/co.cpp:1215` | neutral: neutral (D10) |
-| 1 | `unknown` | `app/client/co.cpp:1215` | neutral: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: the changed field |
@@ -1068,13 +883,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/co.cpp:1609` | untagged neutral name |
-| 1 | `Unknown_6FC950` | `app/client/co.cpp:1664` | untagged neutral name |
-| 1 | `Unknown_6FCB20` | `app/client/co.cpp:1717` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/co.cpp:1723` | untagged neutral name |
-| 1 | `Unknown_6FED30` | `app/client/co.cpp:1749` | untagged neutral name |
-| 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name |
-| 1 | `Unknown_6FDBD0` | `app/client/co.cpp:1781` | untagged neutral name |
-| 1 | `Unknown_6FE1E0` | `app/client/co.cpp:1782` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1802` | neutral: the changed array, if any |
 | 1 | `t` | `app/client/co.cpp:1802` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1807` | neutral: parameter of for |
@@ -1085,23 +894,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:1824` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1829` | neutral: parameter of for |
 | 1 | `Unknown_7633E0` | `app/client/co.cpp:1859` | untagged neutral name |
-| 1 | `Unknown_6FD7A0` | `app/client/co.cpp:1891` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1949` | neutral: the changed EngineTrailType field |
 | 1 | `t` | `app/client/co.cpp:1949` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:1995` | neutral: the set EngineThrustState field |
 | 1 | `t` | `app/client/co.cpp:1995` | neutral: parameter of t |
 | 1 | `Unknown_7E7A70` | `app/client/co.cpp:2003` | untagged neutral name |
 | 1 | `Unknown_79B690` | `app/client/co.cpp:2005` | untagged neutral name |
-| 1 | `damage` | `app/client/co.cpp:2114` | what it is |
-| 1 | `Unknown_Damage_Level` | `app/client/co.cpp:2114` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:2140` | neutral: the found field |
 | 1 | `t` | `app/client/co.cpp:2140` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:2159` | neutral: the found field |
 | 1 | `t` | `app/client/co.cpp:2159` | neutral: parameter of t |
 | 1 | `j` | `app/client/co.cpp:2217` | neutral: parameter of for |
-| 1 | `ClientObjectClass::Unknown_6FED80` | `app/client/co.cpp:2251` | neutral |
-| 1 | `Unknown_6FEEE0` | `app/client/co.cpp:2263` | untagged neutral name |
-| 1 | `Unknown_6FEF70` | `app/client/co.cpp:2274` | untagged neutral name |
 | 1 | `for` | `app/client/co.cpp:2277` | neutral |
 | 1 | `id` | `app/client/co.cpp:2288` | neutral |
 | 1 | `Unknown_7294D0` | `app/client/co.cpp:2291` | untagged neutral name |
@@ -1113,40 +916,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:2360` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:2368` | neutral: the set field |
 | 1 | `t` | `app/client/co.cpp:2368` | neutral: parameter of t |
-| 1 | `Unknown_6FFC80` | `app/client/co.cpp:2390` | untagged neutral name |
-| 1 | `Unknown_6FFFF0` | `app/client/co.cpp:2466` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/co.cpp:2487` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/co.cpp:2508` | untagged neutral name |
 | 1 | `Unknown_700800` | `app/client/co.cpp:2567` | untagged neutral name |
-| 1 | `Unknown_700820` | `app/client/co.cpp:2571` | untagged neutral name |
-| 1 | `Unknown_7008B0` | `app/client/co.cpp:2596` | untagged neutral name |
-| 1 | `Unknown_7009A0` | `app/client/co.cpp:2606` | untagged neutral name |
-| 1 | `object` | `app/client/co.h:48` | neutral |
-| 1 | `Unknown_731FA0` | `app/client/co.h:48` | untagged neutral name |
 | 1 | `ClientLegoClass` | `app/client/co.h:83` | neutral: co.cpp passes the object itself |
-| 1 | `Unknown_04` | `app/client/co.h:85` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/co.h:86` | untagged neutral name |
 | 1 | `parent` | `app/client/co.h:89` | neutral: parameter of On_Attach |
 | 1 | `slot` | `app/client/co.h:89` | neutral: parameter of On_Attach |
 | 1 | `child_slot` | `app/client/co.h:89` | neutral: parameter of On_Attach |
-| 1 | `center` | `app/client/co.h:90` | what it computes |
-| 1 | `radius` | `app/client/co.h:90` | what it computes |
-| 1 | `Unknown_725C60` | `app/client/co.h:90` | untagged neutral name |
 | 1 | `slot` | `app/client/co.h:92` | neutral: parameter of Get_Bone |
-| 1 | `Unknown_725BF0` | `app/client/co.h:93` | untagged neutral name |
 | 1 | `parent` | `app/client/co.h:94` | neutral: parameter of On_Detach |
 | 1 | `slot` | `app/client/co.h:94` | neutral: parameter of On_Detach |
 | 1 | `child_slot` | `app/client/co.h:94` | neutral: parameter of On_Detach |
 | 1 | `BufferStruct` | `app/client/co.h:100` | neutral (D10) |
 | 1 | `ElementStruct` | `app/client/co.h:101` | neutral (D10) |
-| 1 | `Unknown34` | `app/client/co.h:104` | untagged neutral name |
-| 1 | `Unknown38` | `app/client/co.h:105` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/co.h:106` | neutral: +0x3C (0x725120 calls its slot +0x10 with -1, -1 when there is no child) |
-| 1 | `Unknown04` | `app/client/co.h:110` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/co.h:104` | neutral: a Mount line's third field, written by Load_Mount_Points, no reader found |
+| 1 | `Unknown38` | `app/client/co.h:105` | neutral: a Mount line's fourth field, written by Load_Mount_Points, no reader found |
 | 1 | `Get` | `app/client/co.h:114` | neutral |
 | 1 | `Count` | `app/client/co.h:115` | neutral |
 | 1 | `Data` | `app/client/co.h:117` | neutral |
-| 1 | `Unknown1C` | `app/client/co.h:120` | untagged neutral name |
 | 1 | `OBJECT_TYPE_UNKNOWN_5` | `app/client/co.h:135` | neutral: the value 0x6F5AB0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_6` | `app/client/co.h:136` | neutral: the value 0x6F5AD0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_7` | `app/client/co.h:137` | neutral: the value 0x6F5AF0 tests |
@@ -1159,103 +944,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `OBJECT_TYPE_UNKNOWN_29` | `app/client/co.h:158` | neutral: an attached part, the other value 0x6F5D90 tests; the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter') |
 | 1 | `OBJECT_TYPE_UNKNOWN_33` | `app/client/co.h:159` | neutral: the value 0x70B3D0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_41` | `app/client/co.h:165` | neutral: the value 0x6F6000 tests; an invisible area such as a gravity well? (user's recollection; Net-7's data uses 41 for it; the client never places its model) |
-| 1 | `Unknown_1C` | `app/client/co.h:176` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/co.h:177` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/co.h:178` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/co.h:179` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/co.h:180` | untagged neutral name |
 | 1 | `value` | `app/client/co.h:182` | neutral: parameter of Set_Radius |
-| 1 | `Unknown_3C` | `app/client/co.h:184` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/co.h:185` | untagged neutral name |
+| 1 | `Unknown_3C` | `app/client/co.h:184` | neutral: slot +0x3C, empty here and in the type-24 subclass, no call that shows its use |
 | 1 | `Unknown_44` | `app/client/co.h:186` | neutral: 0 here; the type-24 object 0x70E330 returns itself |
-| 1 | `Unknown_6FFFF0` | `app/client/co.h:191` | untagged neutral name |
-| 1 | `Unknown_6FF1D0` | `app/client/co.h:192` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/co.h:197` | untagged neutral name |
-| 1 | `text` | `app/client/co.h:198` | passed on to 0x6FF7A0 |
-| 1 | `Unknown_6FFC80` | `app/client/co.h:198` | untagged neutral name |
 | 1 | `text` | `app/client/co.h:199` | neutral: parameter of Get_Display_Name |
-| 1 | `packet` | `app/client/co.h:204` | the handler's packet |
-| 1 | `Unknown_6FEF70` | `app/client/co.h:204` | untagged neutral name |
-| 1 | `Unknown_6F3810` | `app/client/co.h:205` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/co.h:206` | untagged neutral name |
-| 1 | `pos` | `app/client/co.h:207` | a Vector3 |
-| 1 | `Unknown_6F4E70` | `app/client/co.h:207` | untagged neutral name |
-| 1 | `pos` | `app/client/co.h:208` | a Vector3 |
-| 1 | `Unknown_6F4F30` | `app/client/co.h:208` | untagged neutral name |
-| 1 | `Unknown_6F4290` | `app/client/co.h:209` | untagged neutral name |
-| 1 | `tm` | `app/client/co.h:210` | a Matrix3D |
-| 1 | `Unknown_6F3FA0` | `app/client/co.h:210` | untagged neutral name |
-| 1 | `Unknown_6FBEF0` | `app/client/co.h:211` | untagged neutral name |
-| 1 | `Unknown_6F3BF0` | `app/client/co.h:212` | untagged neutral name |
-| 1 | `Unknown_6F45E0` | `app/client/co.h:213` | untagged neutral name |
-| 1 | `Unknown_6F4590` | `app/client/co.h:214` | untagged neutral name |
-| 1 | `Unknown_6F58B0` | `app/client/co.h:215` | untagged neutral name |
-| 1 | `Unknown_6F5F60` | `app/client/co.h:218` | untagged neutral name |
-| 1 | `Unknown_7008B0` | `app/client/co.h:219` | untagged neutral name |
-| 1 | `Unknown_6F5850` | `app/client/co.h:220` | untagged neutral name |
-| 1 | `Unknown_6F5880` | `app/client/co.h:221` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/co.h:224` | untagged neutral name |
-| 1 | `Unknown_6F5AB0` | `app/client/co.h:227` | untagged neutral name |
-| 1 | `Unknown_6F5AD0` | `app/client/co.h:228` | untagged neutral name |
-| 1 | `Unknown_6F5AF0` | `app/client/co.h:229` | untagged neutral name |
-| 1 | `Unknown_6F5BB0` | `app/client/co.h:235` | untagged neutral name |
-| 1 | `Unknown_6F5BD0` | `app/client/co.h:236` | untagged neutral name |
-| 1 | `Unknown_6F5C20` | `app/client/co.h:238` | untagged neutral name |
-| 1 | `Unknown_6F5C50` | `app/client/co.h:239` | untagged neutral name |
-| 1 | `Unknown_6F5D00` | `app/client/co.h:243` | untagged neutral name |
-| 1 | `Unknown_6F5D30` | `app/client/co.h:244` | untagged neutral name |
-| 1 | `value` | `app/client/co.h:251` | neutral |
-| 1 | `Unknown_6FC950` | `app/client/co.h:251` | untagged neutral name |
-| 1 | `Unknown_6FC970` | `app/client/co.h:252` | untagged neutral name |
-| 1 | `Unknown_6FED30` | `app/client/co.h:253` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/co.h:255` | untagged neutral name |
-| 1 | `Unknown_6F4550` | `app/client/co.h:256` | return type from xor eax, eax |
-| 1 | `Unknown_6F4570` | `app/client/co.h:257` | return type from or eax, -1 |
-| 1 | `Unknown_700800` | `app/client/co.h:258` | return type from xor eax, eax |
-| 1 | `position` | `app/client/co.h:259` | a Vector3 |
-| 1 | `Unknown_700820` | `app/client/co.h:259` | untagged neutral name |
-| 1 | `Unknown_6FC9A0` | `app/client/co.h:262` | untagged neutral name |
-| 1 | `Unknown_6FCB20` | `app/client/co.h:263` | untagged neutral name |
-| 1 | `Unknown_6FD2C0` | `app/client/co.h:264` | untagged neutral name |
-| 1 | `Unknown_6FD310` | `app/client/co.h:265` | neutral: the damage decals' update (not testable by thunk order) |
-| 1 | `Unknown_6FDBD0` | `app/client/co.h:266` | untagged neutral name |
-| 1 | `model` | `app/client/co.h:267` | what 0x6FDBD0 passes |
-| 1 | `Unknown_6FD7A0` | `app/client/co.h:267` | untagged neutral name |
-| 1 | `Unknown_6FE1E0` | `app/client/co.h:268` | untagged neutral name |
-| 1 | `Unknown_6F5090` | `app/client/co.h:269` | neutral: the +0x8C list |
-| 1 | `Unknown_7009A0` | `app/client/co.h:272` | untagged neutral name |
-| 1 | `Unknown_6FEEE0` | `app/client/co.h:274` | untagged neutral name |
-| 1 | `Unknown_6FCB70` | `app/client/co.h:276` | untagged neutral name |
-| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:277` | neutral: neutral (D10) |
-| 1 | `unknown` | `app/client/co.h:277` | neutral: parameter of Unknown_Create_Aux_Root |
-| 1 | `Unknown_6F5140` | `app/client/co.h:278` | neutral: a placeholder kept; the parameters are what CREATE passes |
-| 1 | `lego` | `app/client/co.h:279` | what eff_o.cpp's 0x6E8F80 passes |
-| 1 | `Unknown_6FED80` | `app/client/co.h:279` | neutral: parameter of lego |
-| 1 | `Unknown80` | `app/client/co.h:283` | untagged neutral name |
-| 1 | `Unknown8C` | `app/client/co.h:285` | neutral: the report list |
-| 1 | `Unknown95` | `app/client/co.h:288` | untagged neutral name |
-| 1 | `UnknownB1` | `app/client/co.h:296` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/co.h:297` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/co.h:298` | neutral: +0xB8 (constructed with a count of 0) |
-| 1 | `UnknownFC` | `app/client/co.h:303` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/co.h:304` | untagged neutral name |
-| 1 | `Unknown104` | `app/client/co.h:305` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/co.h:306` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/co.h:307` | untagged neutral name |
-| 1 | `Unknown120` | `app/client/co.h:308` | untagged neutral name |
-| 1 | `Unknown124` | `app/client/co.h:309` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/co.h:310` | untagged neutral name |
-| 1 | `Unknown129` | `app/client/co.h:311` | untagged neutral name |
-| 1 | `Unknown134` | `app/client/co.h:313` | untagged neutral name |
-| 1 | `Unknown144` | `app/client/co.h:314` | untagged neutral name |
-| 1 | `Unknown148` | `app/client/co.h:315` | untagged neutral name |
-| 1 | `Unknown14C` | `app/client/co.h:316` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/co.h:317` | untagged neutral name |
-| 1 | `Unknown154` | `app/client/co.h:318` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/co.h:319` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/co.h:320` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/co.h:323` | untagged neutral name |
-| 1 | `Unknown185` | `app/client/co.h:324` | untagged neutral name |
+| 1 | `Unknown_6F5880` | `app/client/co.h:221` | neutral: the same type test as Is_Ship_Or_Hulk, called out of line by 0x6FCB70 |
+| 1 | `Unknown_6F5AB0` | `app/client/co.h:227` | neutral: a test for type 5, which has no name; no caller |
+| 1 | `Unknown_6F5AD0` | `app/client/co.h:228` | neutral: a test for type 6, which has no name; no caller |
+| 1 | `Unknown_6F5AF0` | `app/client/co.h:229` | neutral: a test for type 7, which has no name; no caller |
+| 1 | `Unknown_6F5BB0` | `app/client/co.h:235` | neutral: a test for type 13, which has no name; no caller |
+| 1 | `Unknown_6F5BD0` | `app/client/co.h:236` | neutral: a test for type 14, which has no name; no caller |
+| 1 | `Unknown_6F5C20` | `app/client/co.h:238` | neutral: a test for type 16, which has no name; no caller |
+| 1 | `Unknown_6F5C50` | `app/client/co.h:239` | neutral: a test for type 17, which has no name; no caller |
+| 1 | `Unknown_6F5D00` | `app/client/co.h:243` | neutral: a test for type 21, which has no name; no caller |
+| 1 | `Unknown_6F5D30` | `app/client/co.h:244` | neutral: a test for type 22, which has no name; no caller |
+| 1 | `Unknown_6F4550` | `app/client/co.h:256` | neutral: returns 0, unreferenced |
+| 1 | `Unknown_6F4570` | `app/client/co.h:257` | neutral: returns -1, unreferenced |
+| 1 | `Unknown_700800` | `app/client/co.h:258` | neutral: returns 0, unreferenced |
+| 1 | `Unknown80` | `app/client/co.h:283` | neutral: unused bytes (padding) |
+| 1 | `Unknown95` | `app/client/co.h:288` | neutral: unused bytes (padding) |
+| 1 | `UnknownB1` | `app/client/co.h:296` | neutral: unused bytes (padding) |
+| 1 | `Unknown129` | `app/client/co.h:311` | neutral: unused bytes (padding) |
+| 1 | `Unknown185` | `app/client/co.h:324` | neutral: unused bytes (padding) |
 | 1 | `UNKNOWN_0` | `app/client/co.h:339` | neutral: the default state's, co.h's IdentityPositionalStateClass |
 | 1 | `UNKNOWN_2` | `app/client/co.h:341` | neutral: a case of 0x7E7780, no class returns it |
 | 1 | `UNKNOWN_6` | `app/client/co.h:345` | neutral: a case of 0x7E7780, no class returns it |
@@ -1279,7 +991,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_70B3D0` | `app/client/co_player_relationship.cpp:142` | false for the seven object types Neutral skips (0x7C4940's caller) |
 | 1 | `Unknown_70BAC0` | `app/client/co_player_relationship.cpp:203` | the object is a player in the client's group (GroupInfo.Members' game ids) |
 | 1 | `Unknown_70BF60` | `app/client/co_player_relationship.cpp:226` | type 1 and SpaceClientClass's PvP test 0x74D780 (no direct caller; inlined by 0x70BF90) |
-| 1 | `Unknown_6FEEE0` | `app/client/co_player_relationship.cpp:311` | untagged neutral name |
 | 1 | `Unknown_70B0A0` | `app/client/co_player_relationship.h:41` | neutral: the gutter colours of an object, 0x70B0A0 (radar_data.cpp) |
 | 1 | `Unknown_70BAC0` | `app/client/co_player_relationship.h:42` | the object is a player in the client's group |
 | 1 | `Unknown_70A7E0` | `app/client/co_player_relationship.h:47` | sclient.cpp's name |
@@ -1294,23 +1005,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_70CD50` | `app/client/co_player_relationship.h:52` | what the handler passes |
 | 1 | `sclient` | `app/client/co_player_relationship.h:52` | what the handler passes |
 | 1 | `packet` | `app/client/co_player_relationship.h:52` | what the handler passes |
-| 1 | `Unknown_20` | `app/client/co_subtype_base.cpp:20` | untagged neutral name |
 | 1 | `Unknown_4C` | `app/client/co_subtype_base.cpp:23` | untagged neutral name |
 | 1 | `Unknown_Dyn1C` | `app/client/co_subtype_base.cpp:28` | untagged neutral name |
 | 1 | `Unknown_Dyn64` | `app/client/co_subtype_base.cpp:40` | untagged neutral name |
 | 1 | `Unknown_Dyn68` | `app/client/co_subtype_base.cpp:42` | untagged neutral name |
 | 1 | `Unknown1D0` | `app/client/co_subtypes.cpp:15` | untagged neutral name |
-| 1 | `ClientTurretClass::Unknown_20` | `app/client/co_subtypes.cpp:62` | neutral |
-| 1 | `Unknown_24` | `app/client/co_subtypes.cpp:72` | untagged neutral name |
 | 1 | `co_subtypes.h` | `app/client/co_subtypes.h:11` | provisional file name (D122) |
 | 1 | `Frame_Toggle` | `app/client/co_subtypes.h:17` | observer.h frame toggle |
 | 1 | `client` | `app/client/co_subtypes.h:24` | as the base's |
 | 1 | `type` | `app/client/co_subtypes.h:24` | as the base's |
 | 1 | `id` | `app/client/co_subtypes.h:24` | as the base's |
-| 1 | `Unknown_20` | `app/client/co_subtypes.h:26` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/co_subtypes.h:28` | slot +0x40 |
 | 1 | `Unknown04` | `app/client/co_subtypes.h:30` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/co_subtypes.h:32` | slot +0x24 |
 | 1 | `Unknown_48` | `app/client/co_subtypes.h:33` | slot +0x48 |
 | 1 | `Unknown_4C` | `app/client/co_subtypes.h:34` | slot +0x4C |
 | 1 | `Unknown_28` | `app/client/co_subtypes.h:34` | untagged neutral name |
@@ -1362,11 +1067,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE7D58` | `app/client/cpacket.cpp:76` | neutral (D10). rs_track.cpp's render object (Class_ID 0x10001): the render states the packets switch |
 | 1 | `Unknown_B95308` | `app/client/cpacket.cpp:83` | neutral (D10)  // placement provisional (D137): a file static after the tables, no header of cpacket's alone |
 | 1 | `Unknown_B9530C` | `app/client/cpacket.cpp:84` | neutral (D10) |
-| 1 | `Unknown_6F5140` | `app/client/cpacket.cpp:221` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/cpacket.cpp:230` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/cpacket.cpp:234` | untagged neutral name |
 | 1 | `Add_Unknown86C` | `app/client/cpacket.cpp:235` | untagged neutral name |
-| 1 | `Unknown_6FEF70` | `app/client/cpacket.cpp:314` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/cpacket.cpp:335` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/client/cpacket.cpp:356` | untagged neutral name |
 | 1 | `Lag_Add` | `app/client/cpacket.cpp:372` | neutral: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client |
@@ -1388,7 +1090,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E6E30` | `app/client/cpacket.cpp:827` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/cpacket.cpp:841` | untagged neutral name |
 | 1 | `Unknown_80EFF0` | `app/client/cpacket.cpp:858` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/cpacket.cpp:893` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/cpacket.cpp:905` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/cpacket.cpp:980` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/cpacket.cpp:980` | untagged neutral name |
@@ -1396,7 +1097,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_565D80` | `app/client/cpacket.cpp:1095` | untagged neutral name |
 | 1 | `robj` | `app/client/cpacket.cpp:1249` | neutral: a filler kept (the new model) |
 | 1 | `robj` | `app/client/cpacket.cpp:1249` | neutral: parameter of robj |
-| 1 | `Unknown_6F5A40` | `app/client/cpacket.cpp:1252` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/client/cpacket.cpp:1289` | untagged neutral name |
 | 1 | `Unknown_Log` | `app/client/cpacket.cpp:1397` | untagged neutral name |
 | 1 | `Unknown_513FC0` | `app/client/cpacket.cpp:1401` | untagged neutral name |
@@ -1431,7 +1131,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E2F70` | `app/client/cpacket.cpp:2092` | untagged neutral name |
 | 1 | `Unknown_5E3050` | `app/client/cpacket.cpp:2094` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/cpacket.cpp:2113` | untagged neutral name |
-| 1 | `Unknown_6FC950` | `app/client/cpacket.cpp:2125` | untagged neutral name |
 | 1 | `Unknown_5A3BC0` | `app/client/cpacket.cpp:2160` | untagged neutral name |
 | 1 | `Unknown_7BD920` | `app/client/cpacket.cpp:2293` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/cpacket.cpp:2323` | untagged neutral name |
@@ -1542,7 +1241,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_683AC0` | `app/client/deffont.h:28` | neutral (D10) |
 | 1 | `Unknown_7E6060` | `app/client/distance_calc_client.cpp:7` | untagged neutral name |
 | 1 | `Unknown_831E90` | `app/client/distance_calc_client.cpp:11` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/distance_calc_client.cpp:11` | untagged neutral name |
 | 1 | `Unknown_7E6200` | `app/client/distance_calc_client.cpp:29` | untagged neutral name |
 | 1 | `Unknown_831F90` | `app/client/distance_calc_client.cpp:33` | untagged neutral name |
 | 1 | `Unknown_7E6060` | `app/client/distance_calc_client.h:20` | neutral (D10) |
@@ -1685,7 +1383,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnaryEffectClass::Unknown_6E7810` | `app/client/eff_o.cpp:493` | neutral |
 | 1 | `Unknown7` | `app/client/eff_o.cpp:510` | untagged neutral name |
 | 1 | `Unknown2` | `app/client/eff_o.cpp:537` | untagged neutral name |
-| 1 | `Unknown_6FED80` | `app/client/eff_o.cpp:570` | untagged neutral name |
 | 1 | `Unknown_6E8F80` | `app/client/eff_o.cpp:633` | untagged neutral name |
 | 1 | `BinaryEffectClass::Unknown_2C` | `app/client/eff_o.cpp:643` | neutral |
 | 1 | `Unknown_6E82A0` | `app/client/eff_o.cpp:670` | untagged neutral name |
@@ -1701,7 +1398,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/eff_o.cpp:878` | neutral: parameter of SoundEffectClass::SoundEffectClass |
 | 1 | `unknown` | `app/client/eff_o.cpp:948` | untagged neutral name |
 | 1 | `Unknown_6EA5E0` | `app/client/eff_o.cpp:1231` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
-| 1 | `Unknown_6F5140` | `app/client/eff_o.cpp:1234` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/eff_o.cpp:1242` | untagged neutral name |
 | 1 | `Unknown_6EA830` | `app/client/eff_o.cpp:1261` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6EAA40` | `app/client/eff_o.cpp:1289` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
@@ -1836,7 +1532,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_20` | `app/client/eff_robj.cpp:119` | untagged neutral name |
 | 1 | `Unknown6EF4C0EffectClass` | `app/client/eff_robj.cpp:125` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/client/eff_robj.cpp:229` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/eff_robj.cpp:287` | untagged neutral name |
 | 1 | `RObjEffectClass` | `app/client/eff_robj.h:28` | neutral: the base's; robj: the member; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
 | 1 | `client` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `start_time` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
@@ -1895,7 +1590,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7E79D0` | `app/client/emote_data.cpp:40` | untagged neutral name |
 | 1 | `Unknown_7E6860` | `app/client/emote_data.cpp:92` | untagged neutral name |
 | 1 | `Unknown_7E7780` | `app/client/emote_data.cpp:101` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/emote_data.cpp:105` | untagged neutral name |
 | 1 | `Unknown_7E7620` | `app/client/emote_data.cpp:132` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/emote_data.cpp:229` | untagged neutral name |
 | 1 | `Unknown_7E7A70` | `app/client/emote_data.cpp:312` | untagged neutral name |
@@ -3114,13 +2808,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Flash` | `app/client/gd_warp.h:22` | what slot +0xAC does with it |
 | 1 | `Unknown_495FD0` | `app/client/gutter_data.cpp:77` | untagged neutral name |
 | 1 | `co` | `app/client/gutter_data.cpp:82` | neutral: parameter of GutterDataClass::Update_Name |
-| 1 | `Unknown_6F5A40` | `app/client/gutter_data.cpp:91` | untagged neutral name |
 | 1 | `Unknown_6D8A80` | `app/client/gutter_data.cpp:100` | untagged neutral name |
-| 1 | `Unknown_6FFC80` | `app/client/gutter_data.cpp:101` | untagged neutral name |
 | 1 | `Unknown_6D87D0` | `app/client/gutter_data.cpp:105` | untagged neutral name |
-| 1 | `Unknown_6FFFF0` | `app/client/gutter_data.cpp:127` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/gutter_data.cpp:130` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_7283F0` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_6B3F50` | `app/client/gutter_data.cpp:382` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/gutter_data.cpp:452` | untagged neutral name |
@@ -3134,7 +2823,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `co` | `app/client/gutter_data.h:51` | neutral: parameter of x7B50D0 |
 | 1 | `Unknown_64` | `app/client/gutter_radar.cpp:108` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/gutter_radar.cpp:108` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/gutter_radar.cpp:142` | untagged neutral name |
 | 1 | `Unknown_831E90` | `app/client/gutter_radar.cpp:250` | untagged neutral name |
 | 1 | `Reticle08` | `app/client/gutter_radar.h:45` | neutral (D10) |
 | 1 | `Unknown13C` | `app/client/html/htmlview.cpp:1332` | untagged neutral name |
@@ -3186,7 +2874,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownAF0DD0Class` | `app/client/influence.cpp:76` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/influence.cpp:82` | untagged neutral name |
 | 1 | `Unknown_73FDB0` | `app/client/influence.cpp:85` | untagged neutral name |
-| 1 | `Unknown_6F5140` | `app/client/influence.cpp:284` | untagged neutral name |
 | 1 | `Unknown_513600` | `app/client/influence.cpp:396` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/influence.cpp:398` | untagged neutral name |
 | 1 | `UnknownObjectInfluenceClass` | `app/client/influence.h:30` | neutral (D10) |
@@ -3412,7 +3099,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `wrong` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `sound` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `Unknown_7E6060` | `app/client/inv_render.cpp:659` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/inv_render.cpp:661` | untagged neutral name |
 | 1 | `update` | `app/client/inv_render.cpp:741` | neutral |
 | 1 | `flags` | `app/client/inv_render.cpp:791` | neutral |
 | 1 | `type` | `app/client/inv_render.cpp:812` | neutral |
@@ -3826,15 +3512,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/mainview.cpp:1426` | untagged neutral name |
 | 1 | `Unknown_563910` | `app/client/mainview.cpp:1455` | untagged neutral name |
 | 1 | `Unknown_513630` | `app/client/mainview.cpp:1456` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/mainview.cpp:1461` | untagged neutral name |
 | 1 | `Unknown_34` | `app/client/mainview.cpp:1604` | untagged neutral name |
 | 1 | `Unknown_7BCA70` | `app/client/mainview.cpp:1614` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/mainview.cpp:1614` | untagged neutral name |
 | 1 | `Unknown_512B10` | `app/client/mainview.cpp:1700` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/mainview.cpp:1780` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/mainview.cpp:1819` | untagged neutral name |
 | 1 | `Unknown_513540` | `app/client/mainview.cpp:1902` | untagged neutral name |
-| 1 | `Unknown_6F5140` | `app/client/mainview.cpp:1915` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/mainview.cpp:1916` | untagged neutral name |
 | 1 | `Unknown_513600` | `app/client/mainview.cpp:1920` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/mainview.cpp:1920` | untagged neutral name |
@@ -3905,7 +3588,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_763E70` | `app/client/mclient.cpp:84` | untagged neutral name |
 | 1 | `Unknown_6E6A90` | `app/client/mclient.cpp:111` | untagged neutral name |
 | 1 | `ScriptedMovieClientClass::Unknown_08` | `app/client/mclient.cpp:135` | neutral |
-| 1 | `Unknown_20` | `app/client/mclient.cpp:140` | untagged neutral name |
 | 1 | `Unknown_6E6AD0` | `app/client/mclient.cpp:149` | untagged neutral name |
 | 1 | `Unknown_802960` | `app/client/mclient.cpp:181` | untagged neutral name |
 | 1 | `Unknown_75B320` | `app/client/mclient.cpp:194` | untagged neutral name |
@@ -3995,7 +3677,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Movie` | `app/client/mv3dview.h:66` | what it points to |
 | 1 | `Unknown1C` | `app/client/nav_list_builder.cpp:32` | neutral |
 | 1 | `Unknown_7B7C80` | `app/client/nav_list_builder.cpp:51` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/nav_list_builder.cpp:287` | untagged neutral name |
 | 1 | `Unknown_832010` | `app/client/nav_list_builder.cpp:346` | untagged neutral name |
 | 1 | `from` | `app/client/nav_list_builder.h:28` | FAIL_IF '!from' |
 | 1 | `to` | `app/client/nav_list_builder.h:28` | FAIL_IF '!from' |
@@ -4256,7 +3937,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496AE0` | `app/client/radar_icon_data.cpp:114` | untagged neutral name |
 | 1 | `Unknown4C` | `app/client/radar_system.cpp:47` | untagged neutral name |
 | 1 | `RadarSystem::Unknown_7BCA70` | `app/client/radar_system.cpp:88` | neutral |
-| 1 | `Unknown_24` | `app/client/radar_system.cpp:110` | untagged neutral name |
 | 1 | `Unknown_7C0440` | `app/client/radar_system.cpp:122` | untagged neutral name |
 | 1 | `Unknown_7C0910` | `app/client/radar_system.cpp:242` | untagged neutral name |
 | 1 | `Unknown_7BB8C0` | `app/client/radar_system.cpp:352` | untagged neutral name |
@@ -4264,7 +3944,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `RadarSystem::Unknown_7BD920` | `app/client/radar_system.cpp:434` | neutral: placeholder, not this item's |
 | 1 | `RadarSystem::Unknown_7BD980` | `app/client/radar_system.cpp:449` | neutral: placeholder, not this item's |
 | 1 | `Unknown10` | `app/client/radar_system.cpp:453` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/radar_system.cpp:513` | untagged neutral name |
 | 1 | `RadarSystem::Unknown_7BDD50` | `app/client/radar_system.cpp:534` | neutral |
 | 1 | `Unknown_Watch_0C` | `app/client/radar_system.cpp:557` | untagged neutral name |
 | 1 | `RadarSystemWatchClass` | `app/client/radar_system.h:32` | neutral (D10) |
@@ -4275,7 +3954,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7BD980` | `app/client/radar_system.h:50` | untagged neutral name |
 | 1 | `Unknown_7BCA70` | `app/client/radar_system.h:52` | neutral: the radar's per-frame update, the name not shown |
 | 1 | `Unknown4C` | `app/client/radar_system.h:68` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/radar_system_data_cache.cpp:30` | untagged neutral name |
 | 1 | `Unknown_831F90` | `app/client/radar_system_data_cache.cpp:184` | untagged neutral name |
 | 1 | `registration_callback.h` | `app/client/registration_callback.h:5` | PROVISIONAL (D137) |
 | 1 | `RegistrationCallbackClass` | `app/client/registration_callback.h:10` | neutral (D10): the server's replies reach the screen through it |
@@ -4329,7 +4007,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64D3E0` | `app/client/sbaseview.cpp:317` | untagged neutral name |
 | 1 | `Unknown_64EEA0` | `app/client/sbaseview.cpp:340` | untagged neutral name |
 | 1 | `Unknown_695FE0` | `app/client/sbaseview.cpp:408` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/sbaseview.cpp:794` | untagged neutral name |
 | 1 | `m` | `app/client/sbaseview.cpp:854` | neutral: a working transform |
 | 1 | `Unknown_77B7D0` | `app/client/sbaseview.cpp:896` | untagged neutral name |
 | 1 | `id` | `app/client/sbaseview.cpp:1085` | neutral (D10) |
@@ -4527,7 +4204,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown28` | `app/client/sclient.cpp:1153` | untagged neutral name |
 | 1 | `Unknown_75A570` | `app/client/sclient.cpp:1162` | untagged neutral name |
 | 1 | `Unknown_75A5A0` | `app/client/sclient.cpp:1163` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/sclient.cpp:1194` | untagged neutral name |
 | 1 | `Unknown_799E40` | `app/client/sclient.cpp:1198` | untagged neutral name |
 | 1 | `Unknown_6E6AD0` | `app/client/sclient.cpp:1206` | untagged neutral name |
 | 1 | `t` | `app/client/sclient.cpp:1241` | neutral: the ClientSendUITriggers field (a filler name) |
@@ -4583,7 +4259,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Delay` | `app/client/sclient.cpp:4367` | what 0x750C20 does with them |
 | 1 | `Name` | `app/client/sclient.cpp:4368` | what 0x750C20 prints |
 | 1 | `Unknown_70BAC0` | `app/client/sclient.cpp:4528` | untagged neutral name |
-| 1 | `Unknown_6F5F60` | `app/client/sclient.cpp:4554` | untagged neutral name |
 | 1 | `Unknown_563760` | `app/client/sclient.cpp:4617` | untagged neutral name |
 | 1 | `Unknown_B03208` | `app/client/sclient.cpp:4637` | neutral (D10): the guild messages that change the member list |
 | 1 | `UnknownE0` | `app/client/sclient.cpp:4645` | untagged neutral name |
@@ -4598,7 +4273,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E9490` | `app/client/sclient.cpp:5265` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/sclient.cpp:5279` | untagged neutral name |
 | 1 | `Unknown_38` | `app/client/sclient.cpp:5283` | untagged neutral name |
-| 1 | `Unknown_700820` | `app/client/sclient.cpp:5320` | untagged neutral name |
 | 1 | `table` | `app/client/sclient.cpp:5371` | neutral |
 | 1 | `Unknown_49F200` | `app/client/sclient.cpp:5371` | untagged neutral name |
 | 1 | `Unknown_49F300` | `app/client/sclient.cpp:5371` | untagged neutral name |
@@ -4935,7 +4609,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FFBE0` | `app/client/scriptedmovie.cpp:245` | untagged neutral name |
 | 1 | `Unknown160` | `app/client/scriptedmovie.cpp:247` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/scriptedmovie.cpp:294` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/scriptedmovie.cpp:299` | untagged neutral name |
 | 1 | `UnknownF0` | `app/client/scriptedmovie.cpp:326` | untagged neutral name |
 | 1 | `Unknown_7FF3A0` | `app/client/scriptedmovie.cpp:369` | untagged neutral name |
 | 1 | `Unknown_802D30` | `app/client/scriptedmovie.cpp:382` | untagged neutral name |
@@ -4976,7 +4649,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FFDC0` | `app/client/scriptedmovie.cpp:1434` | untagged neutral name |
 | 1 | `Unknown_5B9290` | `app/client/scriptedmovie.cpp:1453` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/scriptedmovie.cpp:1552` | untagged neutral name |
-| 1 | `Unknown_6F5140` | `app/client/scriptedmovie.cpp:1557` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/scriptedmovie.cpp:1558` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/scriptedmovie.cpp:1560` | untagged neutral name |
 | 1 | `ScriptedMovieViewClass::Unknown_804A70` | `app/client/scriptedmovie.cpp:1586` | neutral |
@@ -5581,8 +5253,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7BF4C0` | `app/client/starmap_data.cpp:20` | untagged neutral name |
 | 1 | `Unknown_7BF630` | `app/client/starmap_data.cpp:21` | untagged neutral name |
 | 1 | `IsUnknownIcon` | `app/client/starmap_data.cpp:49` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/starmap_data.cpp:260` | untagged neutral name |
-| 1 | `Unknown_7008B0` | `app/client/starmap_data.cpp:261` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/starmap_data.cpp:269` | untagged neutral name |
 | 1 | `Unknown_7BF630` | `app/client/starmap_data.h:51` | neutral (D10) |
 | 1 | `Unknown50` | `app/client/starmap_pip.cpp:42` | untagged neutral name |
@@ -5626,7 +5296,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C1B70` | `app/client/starmap_pip.cpp:925` | untagged neutral name |
 | 1 | `Unknown_7C3A90` | `app/client/starmap_pip.cpp:987` | untagged neutral name |
 | 1 | `Unknown_7C1C30` | `app/client/starmap_pip.cpp:1088` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/starmap_pip.cpp:1277` | untagged neutral name |
 | 1 | `IsUnknownIcon` | `app/client/starmap_pip.cpp:1318` | untagged neutral name |
 | 1 | `Unknown_7C3220Class` | `app/client/starmap_pip.h:49` | neutral (D10) |
 | 1 | `scene` | `app/client/starmap_pip.h:52` | what it does with them |
@@ -6288,7 +5957,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80C180` | `app/client/ui_avatar_cust.cpp:453` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_avatar_cust.cpp:457` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_avatar_cust.cpp:460` | untagged neutral name |
-| 1 | `Unknown232` | `app/client/ui_avatar_cust.cpp:479` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_avatar_cust.cpp:487` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_avatar_cust.cpp:489` | untagged neutral name |
 | 1 | `Unknown_74` | `app/client/ui_avatar_cust.cpp:514` | untagged neutral name |
@@ -6297,7 +5965,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/ui_avatar_cust.cpp:519` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/ui_avatar_cust.cpp:528` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ui_avatar_cust.cpp:558` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/ui_avatar_cust.cpp:559` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_avatar_cust.cpp:598` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_avatar_cust.cpp:601` | untagged neutral name |
 | 1 | `Unknown_585CC0` | `app/client/ui_avatar_cust.cpp:616` | untagged neutral name |
@@ -6370,7 +6037,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67A440` | `app/client/ui_avatr.cpp:528` | untagged neutral name |
 | 1 | `Unknown088` | `app/client/ui_avatr.cpp:528` | untagged neutral name |
 | 1 | `Peek_Unknown194` | `app/client/ui_avatr.cpp:529` | untagged neutral name |
-| 1 | `Unknown232` | `app/client/ui_avatr.cpp:529` | untagged neutral name |
 | 1 | `Unknown_67B4F0` | `app/client/ui_avatr.cpp:531` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_avatr.cpp:532` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_avatr.cpp:537` | untagged neutral name |
@@ -6390,7 +6056,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80C180` | `app/client/ui_avatr.cpp:636` | untagged neutral name |
 | 1 | `Unknown_67A9B0` | `app/client/ui_avatr.cpp:641` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ui_avatr.cpp:672` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/ui_avatr.cpp:673` | untagged neutral name |
 | 1 | `Unknown_67A3F0` | `app/client/ui_avatr.cpp:727` | untagged neutral name |
 | 1 | `Set_Unknown1CD` | `app/client/ui_avatr.cpp:729` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_avatr.cpp:745` | untagged neutral name |
@@ -6467,7 +6132,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5C` | `app/client/ui_avsel.cpp:487` | untagged neutral name |
 | 1 | `Unknown1CC` | `app/client/ui_avsel.cpp:492` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_avsel.cpp:525` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/ui_avsel.cpp:606` | untagged neutral name |
 | 1 | `Unknown_67AEA0` | `app/client/ui_avsel.cpp:609` | untagged neutral name |
 | 1 | `Unknown_67ADD0` | `app/client/ui_avsel.cpp:619` | untagged neutral name |
 | 1 | `Unknown001D` | `app/client/ui_avsel.cpp:648` | untagged neutral name |
@@ -6621,7 +6285,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_568950` | `app/client/ui_chat_panel.cpp:1414` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_chat_panel.cpp:2262` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_chat_panel.cpp:2263` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/ui_chat_panel.cpp:2332` | untagged neutral name |
 | 1 | `Unknown_56C730` | `app/client/ui_chat_panel.cpp:2410` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/ui_chat_panel.cpp:2442` | untagged neutral name |
 | 1 | `Unknown_571430` | `app/client/ui_chat_panel.cpp:2452` | untagged neutral name |
@@ -7333,7 +6996,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64A240` | `app/client/ui_friends.cpp:449` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_friends.cpp:452` | untagged neutral name |
 | 1 | `FriendsInterface::Unknown_5913E0` | `app/client/ui_friends.cpp:606` | neutral |
-| 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:648` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/ui_friends.cpp:727` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_friends.cpp:728` | untagged neutral name |
 | 1 | `ui_friends.h` | `app/client/ui_friends.h:4` | provisional header name for ui_friends.cpp |
@@ -8150,7 +7812,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_14` | `app/client/ui_mfd.cpp:426` | untagged neutral name |
 | 1 | `MFDInterface::Unknown_5BD500` | `app/client/ui_mfd.cpp:572` | neutral: the client's avatar as a ClientObjectClass; who asks is not rebuilt (Get_Avatar / Get_Player miss the thunk order) |
 | 1 | `MFDInterface::Unknown_5BD520` | `app/client/ui_mfd.cpp:576` | neutral: returns Object; who asks is not rebuilt (Get_Object / Get_Target miss the thunk order) |
-| 1 | `Unknown_24` | `app/client/ui_mfd.cpp:657` | untagged neutral name |
 | 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:672` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:691` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_mfd.cpp:699` | untagged neutral name |
@@ -8240,9 +7901,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_28` | `app/client/ui_mfdm.cpp:343` | untagged neutral name |
 | 1 | `Unknown_5BD500` | `app/client/ui_mfdm.cpp:344` | untagged neutral name |
 | 1 | `Unknown5C3030Class` | `app/client/ui_mfdm.cpp:357` | untagged neutral name |
-| 1 | `Unknown_6FCB20` | `app/client/ui_mfdm.cpp:391` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/ui_mfdm.cpp:637` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/ui_mfdm.cpp:701` | untagged neutral name |
 | 1 | `ui_mfdm.h` | `app/client/ui_mfdm.h:3` | provisional header name for ui_mfdm.cpp |
 | 1 | `UIMFDPIPItemClass` | `app/client/ui_mfdm.h:22` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/ui_mfdm.h:27` | untagged neutral name |
@@ -8697,7 +8356,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/ui_playeropt.cpp:279` | untagged neutral name |
 | 1 | `Unknown_5DA600` | `app/client/ui_playeropt.cpp:412` | untagged neutral name |
 | 1 | `Unknown_5DA780` | `app/client/ui_playeropt.cpp:424` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/ui_playeropt.cpp:450` | untagged neutral name |
 | 1 | `ui_playeropt.h` | `app/client/ui_playeropt.h:4` | provisional header name for ui_playeropt.cpp |
 | 1 | `view` | `app/client/ui_playeropt.h:30` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_playeropt.h:30` | neutral: parameter of Change_View |
@@ -10158,7 +9816,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8A928` | `app/client/ui_starbase.cpp:93` | neutral (D10) |
 | 1 | `Unknown_B8A950` | `app/client/ui_starbase.cpp:94` | neutral (D10) |
 | 1 | `r` | `app/client/ui_starbase.cpp:119` | neutral |
-| 1 | `Unknown318` | `app/client/ui_starbase.cpp:120` | untagged neutral name |
 | 1 | `Unknown_6D8A80` | `app/client/ui_starbase.cpp:132` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_starbase.cpp:378` | untagged neutral name |
 | 1 | `StarbaseInterface::StarbaseInterface` | `app/client/ui_starbase.cpp:391` | neutral |
@@ -10198,27 +9855,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6870E0` | `app/client/ui_starbase.cpp:695` | untagged neutral name |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_starbase.cpp:696` | untagged neutral name |
 | 1 | `id` | `app/client/ui_starbase.cpp:703` | neutral: the client's AvatarID, a bare id |
-| 1 | `Unknown_6FFFF0` | `app/client/ui_starbase.cpp:710` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/ui_starbase.cpp:712` | untagged neutral name |
 | 1 | `i` | `app/client/ui_starbase.cpp:724` | neutral: the loops' slot counter |
 | 1 | `Unknown2C_0A` | `app/client/ui_starbase.cpp:732` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_starbase.cpp:741` | untagged neutral name |
-| 1 | `Unknown330` | `app/client/ui_starbase.cpp:750` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:940` | untagged neutral name |
 | 1 | `i` | `app/client/ui_starbase.cpp:949` | neutral (D10) |
 | 1 | `Unknown0C` | `app/client/ui_starbase.cpp:1024` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/ui_starbase.cpp:1025` | untagged neutral name |
-| 1 | `Unknown2F5` | `app/client/ui_starbase.cpp:1028` | untagged neutral name |
 | 1 | `Unknown_515400` | `app/client/ui_starbase.cpp:1033` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/ui_starbase.cpp:1045` | untagged neutral name |
 | 1 | `UIStarbaseUnknownECStruct` | `app/client/ui_starbase.cpp:1067` | untagged neutral name |
-| 1 | `Unknown230` | `app/client/ui_starbase.cpp:1086` | untagged neutral name |
-| 1 | `Unknown36C` | `app/client/ui_starbase.cpp:1087` | untagged neutral name |
 | 1 | `Unknown_5473B0` | `app/client/ui_starbase.cpp:1457` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_starbase.cpp:1504` | untagged neutral name |
-| 1 | `Unknown310` | `app/client/ui_starbase.cpp:1557` | untagged neutral name |
-| 1 | `Unknown30C` | `app/client/ui_starbase.cpp:1558` | untagged neutral name |
-| 1 | `Unknown_78A200` | `app/client/ui_starbase.cpp:1665` | untagged neutral name |
 | 1 | `Unknown_5BA320` | `app/client/ui_starbase.cpp:1825` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/ui_starbase.cpp:1850` | untagged neutral name |
 | 1 | `Unknown_B90C60` | `app/client/ui_starbase.cpp:1856` | untagged neutral name |
@@ -10230,28 +9878,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EC60` | `app/client/ui_starbase.cpp:2011` | untagged neutral name |
 | 1 | `Unknown_570F20` | `app/client/ui_starbase.cpp:2034` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_starbase.cpp:2044` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/ui_starbase.cpp:2184` | untagged neutral name |
 | 1 | `Unknown440` | `app/client/ui_starbase.cpp:2324` | untagged neutral name |
 | 1 | `object` | `app/client/ui_starbase.cpp:2340` | neutral: restates the type |
 | 1 | `Unknown_831E90` | `app/client/ui_starbase.cpp:2454` | untagged neutral name |
 | 1 | `id` | `app/client/ui_starbase.cpp:2555` | neutral: the client's AvatarID, a bare id |
 | 1 | `Get_Unknown64` | `app/client/ui_starbase.cpp:2795` | untagged neutral name |
 | 1 | `tm1` | `app/client/ui_starbase.cpp:2880` | neutral: a working transform |
-| 1 | `Unknown_78A080` | `app/client/ui_starbase.cpp:2894` | untagged neutral name |
 | 1 | `tm1` | `app/client/ui_starbase.cpp:2896` | neutral: a working transform |
 | 1 | `tm1` | `app/client/ui_starbase.cpp:2950` | neutral: a working transform |
 | 1 | `Unknown_5658B0` | `app/client/ui_starbase.cpp:2998` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_starbase.cpp:2999` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/ui_starbase.cpp:3015` | untagged neutral name |
 | 1 | `it` | `app/client/ui_starbase.cpp:3111` | neutral |
 | 1 | `Unknown_585FD0` | `app/client/ui_starbase.cpp:3214` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/ui_starbase.cpp:3251` | untagged neutral name |
 | 1 | `name` | `app/client/ui_starbase.cpp:3529` | neutral |
 | 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3544` | untagged neutral name |
-| 1 | `Unknown23C` | `app/client/ui_starbase.cpp:3645` | untagged neutral name |
+| 1 | `Fraction` | `app/client/ui_starbase.cpp:3641` | neutral |
 | 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
 | 1 | `Unknown_5C` | `app/client/ui_starbase.cpp:3827` | untagged neutral name |
+| 1 | `tm` | `app/client/ui_starbase.cpp:3893` | neutral |
 | 1 | `aux_data` | `app/client/ui_starbase.cpp:3913` | neutral: restates the type |
 | 1 | `for` | `app/client/ui_starbase.cpp:3918` | neutral |
 | 1 | `Unknown_78B530` | `app/client/ui_starbase.cpp:4059` | untagged neutral name |
@@ -10560,7 +10206,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Buttons3` | `app/client/ui_vault.h:34` | neutral (the base has Buttons) |
 | 1 | `UnknownA0` | `app/client/ui_verb.cpp:94` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/ui_verb.cpp:138` | untagged neutral name |
-| 1 | `Unknown_6FC950` | `app/client/ui_verb.cpp:168` | untagged neutral name |
 | 1 | `Unknown_581E60` | `app/client/ui_verb.cpp:172` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_verb.cpp:180` | untagged neutral name |
 | 1 | `Unknown1E4` | `app/client/ui_verb.cpp:187` | untagged neutral name |
@@ -10620,7 +10265,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/client/unknown_514cc0.cpp:22` | untagged neutral name |
 | 1 | `Unknown20` | `app/client/unknown_514cc0.cpp:22` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/unknown_514cc0.cpp:24` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/unknown_515640.cpp:46` | untagged neutral name |
 | 1 | `view` | `app/client/unknown_515640.h:20` | neutral: parameter of HeightGaugeInterfaceClass |
 | 1 | `Unknown51C800Class` | `app/client/unknown_51c800.cpp:10` | untagged neutral name |
 | 1 | `unknown_51c800.h` | `app/client/unknown_51c800.h:14` | neutral (D137) |
@@ -10684,7 +10328,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `uv` | `app/client/unknown_585920.h:67` | neutral (D10) |
 | 1 | `Unknown402` | `app/client/unknown_58b680.cpp:39` | untagged neutral name |
 | 1 | `EquiptInterface::Unknown_58B850` | `app/client/unknown_58b680.cpp:51` | neutral |
-| 1 | `Unknown_6FCB20` | `app/client/unknown_58b680.cpp:130` | untagged neutral name |
 | 1 | `Unknown_495FD0` | `app/client/unknown_58b680.cpp:138` | untagged neutral name |
 | 1 | `unknown_58b680.h` | `app/client/unknown_58b680.h:6` | interim header name (D137) |
 | 1 | `client` | `app/client/unknown_58b680.h:21` | what it does with them |
@@ -10859,8 +10502,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown220` | `app/client/unknown_70e2e0.cpp:10` | untagged neutral name |
 | 1 | `ClientSurfaceObjectClass::Unknown_Dyn68` | `app/client/unknown_70e2e0.cpp:28` | neutral |
 | 1 | `ClientSurfaceObjectClass::Unknown_Dyn6C` | `app/client/unknown_70e2e0.cpp:35` | neutral |
-| 1 | `ClientSurfaceObjectClass::Unknown_20` | `app/client/unknown_70e2e0.cpp:42` | neutral |
-| 1 | `Unknown_24` | `app/client/unknown_70e2e0.cpp:45` | untagged neutral name |
 | 1 | `ClientSurfaceObjectClass::Unknown_3C` | `app/client/unknown_70e2e0.cpp:49` | neutral |
 | 1 | `diff` | `app/client/unknown_7196c0.cpp:10` | neutral |
 | 1 | `diff` | `app/client/unknown_7196c0.cpp:20` | neutral |
@@ -10886,23 +10527,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Time` | `app/client/unknown_723210.h:31` | what it holds |
 | 1 | `UnknownB02C78CompareStruct` | `app/client/unknown_723210.h:35` | neutral (D10) |
 | 1 | `Unknown_7232D0` | `app/client/unknown_723210.h:54` | untagged neutral name |
-| 1 | `Unknown1C` | `app/client/unknown_725050.cpp:6` | untagged neutral name |
-| 1 | `ClientLegoClass::Unknown_08` | `app/client/unknown_725050.cpp:24` | neutral |
-| 1 | `Unknown3C` | `app/client/unknown_725050.cpp:34` | untagged neutral name |
-| 1 | `ClientLegoClass::Unknown_04` | `app/client/unknown_725050.cpp:41` | neutral |
 | 1 | `Unknown34` | `app/client/unknown_725050.cpp:73` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/unknown_725050.cpp:76` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/unknown_725050.cpp:180` | untagged neutral name |
-| 1 | `ClientLegoClass::Unknown_725BF0` | `app/client/unknown_725050.cpp:185` | neutral |
-| 1 | `ClientLegoClass::Unknown_725C60` | `app/client/unknown_725050.cpp:194` | neutral |
-| 1 | `Unknown04` | `app/client/unknown_725050.cpp:217` | untagged neutral name |
 | 1 | `data` | `app/client/unknown_725050.cpp:222` | neutral |
 | 1 | `client` | `app/client/unknown_7294d0.cpp:18` | what 0x7294D0 passes |
 | 1 | `base_asset` | `app/client/unknown_7294d0.cpp:18` | what 0x7294D0 passes |
 | 1 | `scale` | `app/client/unknown_7294d0.cpp:18` | what 0x7294D0 passes |
 | 1 | `Unknown_729770` | `app/client/unknown_7294d0.cpp:18` | untagged neutral name |
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.cpp:21` | neutral |
-| 1 | `Unknown_6F5140` | `app/client/unknown_7294d0.cpp:59` | untagged neutral name |
 | 1 | `unknown_7294d0.h` | `app/client/unknown_7294d0.h:4` | named after unknown_7294d0.cpp, whose name is provisional |
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
 | 1 | `id` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
@@ -10919,7 +10552,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownAF0DD0Class` | `app/client/unknown_73fa60.cpp:34` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/unknown_73fa60.cpp:38` | untagged neutral name |
 | 1 | `Unknown_73FDB0` | `app/client/unknown_73fa60.cpp:46` | untagged neutral name |
-| 1 | `Unknown_6F5090` | `app/client/unknown_73fa60.cpp:54` | untagged neutral name |
 | 1 | `unknown_73fa60.h` | `app/client/unknown_73fa60.h:3` | named after unknown_73fa60.cpp, whose name is provisional |
 | 1 | `UnknownAF0DD0Class` | `app/client/unknown_73fa60.h:12` | neutral (D10), vtable 0xAF0DD0 |
 | 1 | `UnknownAF0DD0Class` | `app/client/unknown_73fa60.h:15` | neutral: the placeholder class's destructor |
@@ -10952,7 +10584,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78BEA0` | `app/client/unknown_78a910.cpp:104` | untagged neutral name |
 | 1 | `Unknown388` | `app/client/unknown_78a910.cpp:105` | untagged neutral name |
 | 1 | `Unknown3A8` | `app/client/unknown_78a910.cpp:106` | untagged neutral name |
-| 1 | `Unknown_1C4` | `app/client/unknown_78a910.cpp:110` | untagged neutral name |
 | 1 | `Unknown_78B660` | `app/client/unknown_78a910.cpp:114` | untagged neutral name |
 | 1 | `Unknown_78AD20` | `app/client/unknown_78a910.cpp:121` | untagged neutral name |
 | 1 | `entry` | `app/client/unknown_78a910.cpp:123` | neutral |
@@ -10962,14 +10593,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78B530` | `app/client/unknown_78a910.cpp:144` | untagged neutral name |
 | 1 | `Unknown_78B810` | `app/client/unknown_78a910.cpp:177` | untagged neutral name |
 | 1 | `Unknown_78BA20` | `app/client/unknown_78a910.cpp:179` | untagged neutral name |
-| 1 | `Unknown0C0` | `app/client/unknown_78a910.cpp:270` | untagged neutral name |
 | 1 | `unknown_78a910.h` | `app/client/unknown_78a910.h:5` | named after unknown_78a910.cpp, whose name is provisional |
 | 1 | `anim` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `model` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `motion` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `AmbientActionsClass` | `app/client/unknown_78a910.h:22` | neutral: parameter of min |
 | 1 | `a` | `app/client/unknown_78a910.h:44` | neutral |
-| 1 | `Unknown_1C4` | `app/client/unknown_78a910.h:46` | neutral |
 | 1 | `Unknown_78AD20` | `app/client/unknown_78a910.h:48` | neutral: neutral |
 | 1 | `anim` | `app/client/unknown_78a910.h:48` | neutral: parameter of Unknown_78AD20 |
 | 1 | `model` | `app/client/unknown_78a910.h:48` | neutral: parameter of Unknown_78AD20 |
@@ -13449,7 +13078,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_456840` | `app/shared/dynamic_obj.cpp:141` | untagged neutral name |
 | 1 | `Unknown_44B070` | `app/shared/dynamic_obj.cpp:145` | untagged neutral name |
 | 1 | `Unknown_4567D0` | `app/shared/dynamic_obj.cpp:147` | untagged neutral name |
-| 1 | `Unknown_24` | `app/shared/dynamic_obj.cpp:155` | untagged neutral name |
 | 1 | `dynamic_obj.h` | `app/shared/dynamic_obj.h:13` | provisional header name (dynamic_obj.cpp's) |
 | 1 | `Unknown_Dyn08` | `app/shared/dynamic_obj.h:34` | untagged neutral name |
 | 1 | `Unknown_Dyn0C` | `app/shared/dynamic_obj.h:35` | untagged neutral name |
@@ -13463,9 +13091,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `b` | `app/shared/dynamic_obj.h:42` | neutral |
 | 1 | `Unknown_Dyn28` | `app/shared/dynamic_obj.h:42` | untagged neutral name |
 | 1 | `Unknown_Dyn2C` | `app/shared/dynamic_obj.h:43` | untagged neutral name |
-| 1 | `Unknown_24` | `app/shared/dynamic_obj.h:45` | untagged neutral name |
 | 1 | `Unknown_Dyn38` | `app/shared/dynamic_obj.h:46` | untagged neutral name |
-| 1 | `Unknown_Dyn3C` | `app/shared/dynamic_obj.h:47` | untagged neutral name |
+| 1 | `Unknown_Dyn3C` | `app/shared/dynamic_obj.h:47` | neutral: slot +0x3C, the identity at Get_World_Position |
 | 1 | `Unknown_2C` | `app/shared/dynamic_obj.h:48` | untagged neutral name |
 | 1 | `Unknown_Dyn44` | `app/shared/dynamic_obj.h:49` | untagged neutral name |
 | 1 | `Unknown_Dyn4C` | `app/shared/dynamic_obj.h:51` | untagged neutral name |
@@ -13813,7 +13440,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Time` | `app/shared/orbitalmanager.cpp:62` | neutral |
 | 1 | `LightValue` | `app/shared/orbitalmanager.cpp:63` | neutral |
 | 1 | `SkyValue` | `app/shared/orbitalmanager.cpp:64` | neutral |
-| 1 | `Unknown_6F5140` | `app/shared/orbitalmanager.cpp:130` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/shared/orbitalmanager.cpp:157` | untagged neutral name |
 | 1 | `Unknown_4F3310` | `app/shared/orbitalmanager.cpp:205` | untagged neutral name |
 | 1 | `for` | `app/shared/orbitalmanager.cpp:296` | neutral |
@@ -13917,7 +13543,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_453B10` | `app/shared/px_collision.cpp:20` | untagged neutral name |
 | 1 | `Unknown_453C20` | `app/shared/px_collision.cpp:23` | untagged neutral name |
 | 1 | `Unknown_Dyn2C` | `app/shared/px_collision.cpp:30` | untagged neutral name |
-| 1 | `Unknown_24` | `app/shared/px_collision.cpp:31` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/px_collision.cpp:34` | untagged neutral name |
 | 1 | `Unknown_Dyn84` | `app/shared/px_collision.cpp:37` | untagged neutral name |
 | 1 | `Unknown_454730` | `app/shared/px_collision.cpp:40` | untagged neutral name |
@@ -14966,7 +14591,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `filename` | `app/client/acticon.h:36` | builder: parameter of Load_Actions |
 | 2 | `ANIMATION_BLEND_TIME` | `app/client/avatar.cpp:32` | builder |
 | 2 | `regions` | `app/client/avatar.cpp:1200` | builder |
+| 2 | `w` | `app/client/avatar.cpp:1316` | builder |
+| 2 | `w` | `app/client/avatar.cpp:1371` | builder |
 | 2 | `delay` | `app/client/avatar.cpp:1618` | builder |
+| 2 | `n` | `app/client/avatar.cpp:1645` | builder |
 | 2 | `anim` | `app/client/avatar.cpp:1649` | builder |
 | 2 | `entry` | `app/client/avatar.cpp:1691` | builder |
 | 2 | `delay` | `app/client/avatar.cpp:1695` | builder |
@@ -14977,11 +14605,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hold` | `app/client/avatar.cpp:1890` | builder |
 | 2 | `key` | `app/client/avatar.cpp:1891` | builder |
 | 2 | `anims` | `app/client/avatar.cpp:1922` | builder |
+| 2 | `fresh` | `app/client/avatar.cpp:2134` | builder |
+| 2 | `rate` | `app/client/avatar.cpp:2158` | builder |
+| 2 | `rate` | `app/client/avatar.cpp:2276` | builder |
+| 2 | `last` | `app/client/avatar.cpp:2277` | builder |
+| 2 | `part` | `app/client/avatar.cpp:2314` | builder |
 | 2 | `time` | `app/client/avatar.cpp:2396` | builder |
+| 2 | `scale` | `app/client/avatar.cpp:2421` | builder |
+| 2 | `pitch` | `app/client/avatar.cpp:2429` | builder |
+| 2 | `yaw` | `app/client/avatar.cpp:2447` | builder |
+| 2 | `steps` | `app/client/avatar.cpp:2519` | builder |
 | 2 | `ANIMATION_BLEND_TIME` | `app/client/avatar.cpp:2575` | builder |
 | 2 | `block` | `app/client/avatar.cpp:2580` | builder |
+| 2 | `steps` | `app/client/avatar.cpp:2904` | builder |
 | 2 | `line` | `app/client/avatar.cpp:3125` | builder |
 | 2 | `rise` | `app/client/avatar.cpp:3375` | builder: the height from skel_reference to K_HEAD, plus 0.2 |
+| 2 | `height` | `app/client/avatar.cpp:3389` | builder |
+| 2 | `goal` | `app/client/avatar.cpp:3529` | builder |
+| 2 | `facing` | `app/client/avatar.cpp:3539` | builder |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
 | 2 | `name` | `app/client/avatar.cpp:3902` | builder |
 | 2 | `AvatarAnimState` | `app/client/avatar.h:38` | builder |
@@ -15025,6 +14666,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `desc` | `app/client/avatar.h:96` | builder: parameter of AvatarClass |
 | 2 | `env_maps` | `app/client/avatar.h:96` | builder: parameter of AvatarClass |
 | 2 | `Get_Num_Sub_Objects` | `app/client/avatar.h:108` | builder: RenderObjClass's |
+| 2 | `Update_Avatar` | `app/client/avatar.h:109` | builder; was Unknown_1C4 |
 | 2 | `Release_Creation_Sources` | `app/client/avatar.h:111` | builder; was Unknown_77D4A0 |
 | 2 | `Init_Appearance` | `app/client/avatar.h:112` | builder; was Unknown_77D7F0 |
 | 2 | `Build_Models` | `app/client/avatar.h:113` | builder; was Unknown_77DA20 |
@@ -15117,6 +14759,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Pop_Walk_Goal` | `app/client/avatar.h:194` | builder; was Unknown_788890 |
 | 2 | `Update_Path_Movement` | `app/client/avatar.h:195` | builder; was Unknown_788900 |
 | 2 | `Update_Teleport_Effect` | `app/client/avatar.h:196` | builder; was Unknown_7897D0 |
+| 2 | `Suspend_Walk_Path` | `app/client/avatar.h:197` | builder; was Unknown_78A080 |
+| 2 | `Resume_Walk_Path` | `app/client/avatar.h:198` | builder; was Unknown_78A200 |
 | 2 | `Play_Idle` | `app/client/avatar.h:199` | builder; was Unknown_781EA0 |
 | 2 | `Format_Body_Anim_Name` | `app/client/avatar.h:200` | builder; was Unknown_781D10 |
 | 2 | `anim` | `app/client/avatar.h:200` | builder: parameter of Format_Body_Anim_Name |
@@ -15199,23 +14843,80 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `part` | `app/client/avatar.h:238` | builder: parameter of Attach_Accessory_Meshes |
 | 2 | `Update_Head_Look` | `app/client/avatar.h:239` | builder; was Unknown_7854B0 |
 | 2 | `time` | `app/client/avatar.h:239` | builder: parameter of Update_Head_Look |
+| 2 | `GestureAnims` | `app/client/avatar.h:243` | builder; was Unknown0C0 |
+| 2 | `IsGestureDone` | `app/client/avatar.h:244` | builder; was Unknown0C8 |
+| 2 | `GestureFrames` | `app/client/avatar.h:245` | builder; was Unknown0CC |
+| 2 | `GestureStopFrames` | `app/client/avatar.h:246` | builder; was Unknown0D4 |
+| 2 | `GestureFlags` | `app/client/avatar.h:247` | builder; was Unknown0DC |
+| 2 | `LastUpdateFrame` | `app/client/avatar.h:248` | builder; was Unknown0E4 |
 | 2 | `Stream` | `app/client/avatar.h:249` | builder; was Unknown0E8 |
 | 2 | `PlayerNLP` | `app/client/avatar.h:250` | PlayerNLP != 0 assert |
 | 2 | `UpdateMode` | `app/client/avatar.h:253` | builder; was Unknown204 |
 | 2 | `AnimState` | `app/client/avatar.h:254` | builder; was Unknown208 |
 | 2 | `WalkState` | `app/client/avatar.h:255` | builder; was Unknown20C |
 | 2 | `PostureState` | `app/client/avatar.h:256` | builder; was Unknown210 |
+| 2 | `ForceNextAnim` | `app/client/avatar.h:257` | builder; was Unknown214 |
+| 2 | `SkipBlend` | `app/client/avatar.h:258` | builder; was Unknown215 |
+| 2 | `BlendTimeLeft` | `app/client/avatar.h:260` | builder; was Unknown21C |
 | 2 | `Is_Idle` | `app/client/avatar.h:261` | builder; was Is_Unknown220 |
 | 2 | `IsIdle` | `app/client/avatar.h:262` | builder; was Unknown220 |
+| 2 | `IsLoaded` | `app/client/avatar.h:263` | builder; was Unknown221 |
+| 2 | `RandomFidgetDelay` | `app/client/avatar.h:264` | builder; was Unknown224 |
+| 2 | `MorphStepTime` | `app/client/avatar.h:265` | builder; was Unknown228 |
+| 2 | `IdleTime` | `app/client/avatar.h:266` | builder; was Unknown22C |
+| 2 | `IsLookAroundEnabled` | `app/client/avatar.h:267` | builder; was Unknown230 |
+| 2 | `IsFidgetDisabled` | `app/client/avatar.h:269` | builder; was Unknown232 |
 | 2 | `Set_Head_Mode` | `app/client/avatar.h:270` | builder; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
 | 2 | `on` | `app/client/avatar.h:270` | builder: parameter of Set_Head_Mode |
+| 2 | `HasCreationSources` | `app/client/avatar.h:271` | builder; was Unknown233 |
+| 2 | `HeadHeight` | `app/client/avatar.h:272` | builder; was Unknown234 |
+| 2 | `FootstepsPlayed` | `app/client/avatar.h:273` | builder; was Unknown238 |
+| 2 | `SurfaceType` | `app/client/avatar.h:274` | builder; was Unknown23C |
+| 2 | `BrowKey` | `app/client/avatar.h:275` | builder; was Unknown240 |
+| 2 | `BoredCount` | `app/client/avatar.h:276` | builder; was Unknown244 |
+| 2 | `TalkFramesLeft` | `app/client/avatar.h:277` | builder; was Unknown248 |
+| 2 | `LipSyncFrame` | `app/client/avatar.h:278` | builder; was Unknown24C |
+| 2 | `LookYawTarget` | `app/client/avatar.h:279` | builder; was Unknown250 |
+| 2 | `HeadYaw` | `app/client/avatar.h:280` | builder; was Unknown254 |
+| 2 | `LookPitchTarget` | `app/client/avatar.h:281` | builder; was Unknown258 |
+| 2 | `HeadPitch` | `app/client/avatar.h:282` | builder; was Unknown25C |
+| 2 | `LookStepTime` | `app/client/avatar.h:283` | builder; was Unknown260 |
+| 2 | `RandomLookYaw` | `app/client/avatar.h:284` | builder; was Unknown264 |
+| 2 | `RandomLookPitch` | `app/client/avatar.h:285` | builder; was Unknown268 |
+| 2 | `LookSteps` | `app/client/avatar.h:286` | builder; was Unknown26C |
+| 2 | `NextLookStep` | `app/client/avatar.h:287` | builder; was Unknown270 |
+| 2 | `ShownBodyWeight` | `app/client/avatar.h:288` | builder; was Unknown274 |
+| 2 | `ShownHeadWeight` | `app/client/avatar.h:289` | builder; was Unknown288 |
+| 2 | `IsBodyMorphing` | `app/client/avatar.h:290` | builder; was Unknown29C |
+| 2 | `IsHeadMorphing` | `app/client/avatar.h:291` | builder; was Unknown29D |
+| 2 | `AnimQueue` | `app/client/avatar.h:292` | builder; was Unknown2A0 |
 | 2 | `BodyObj` | `app/client/avatar.h:299` | '!HeadSource \|\| !BodyObj' assert (0x786370 / 0x7863E0) |
 | 2 | `ShadowObj` | `app/client/avatar.h:301` | builder; was Unknown2C4 |
 | 2 | `EarSource` | `app/client/avatar.h:303` | builder; was Unknown2CC |
 | 2 | `WeaponUnique` | `app/client/avatar.h:306` | builder; was WeaponHip |
 | 2 | `WeaponHip` | `app/client/avatar.h:307` | builder; was WeaponUnique |
 | 2 | `SpeechSound` | `app/client/avatar.h:310` | plays speech sound |
+| 2 | `TutorialName` | `app/client/avatar.h:311` | builder; was Unknown2EC |
+| 2 | `TutorialRepeatTime` | `app/client/avatar.h:312` | builder; was Unknown2F0 |
+| 2 | `IsRunning` | `app/client/avatar.h:313` | builder; was Unknown2F4 |
+| 2 | `IsThirdPerson` | `app/client/avatar.h:314` | builder; was Unknown2F5 |
 | 2 | `MoveFlags` | `app/client/avatar.h:315` | builder; was Unknown2F8 |
+| 2 | `TurnRate` | `app/client/avatar.h:316` | builder; was Unknown2FC |
+| 2 | `TiltRate` | `app/client/avatar.h:317` | builder; was Unknown300 |
+| 2 | `OrbitRate` | `app/client/avatar.h:318` | builder; was Unknown304 |
+| 2 | `Speed` | `app/client/avatar.h:319` | builder; was Unknown308 |
+| 2 | `TiltAngle` | `app/client/avatar.h:320` | builder; was Unknown30C |
+| 2 | `OrbitAngle` | `app/client/avatar.h:321` | builder; was Unknown310 |
+| 2 | `BreatheNumber` | `app/client/avatar.h:322` | builder; was Unknown314 |
+| 2 | `WalkPath` | `app/client/avatar.h:323` | builder; was Unknown318 |
+| 2 | `SavedWalkPath` | `app/client/avatar.h:324` | builder; was Unknown324 |
+| 2 | `MoveTransform` | `app/client/avatar.h:325` | builder; was Unknown330 |
+| 2 | `FrameStep` | `app/client/avatar.h:326` | builder; was Unknown360 |
+| 2 | `KeepMoveTransform` | `app/client/avatar.h:327` | builder; was Unknown36C |
+| 2 | `TeleportObj` | `app/client/avatar.h:328` | builder; was Unknown370 |
+| 2 | `TeleportAnim` | `app/client/avatar.h:329` | builder; was Unknown374 |
+| 2 | `TeleportShowTime` | `app/client/avatar.h:330` | builder; was Unknown378 |
+| 2 | `TeleportTimeLeft` | `app/client/avatar.h:331` | builder; was Unknown37C |
 | 2 | `TeleportMode` | `app/client/avatar.h:332` | builder; was Unknown380 |
 | 2 | `value` | `app/client/avatar_file.cpp:63` | checksum addend, first byte plus iteration |
 | 2 | `count` | `app/client/avatar_file.cpp:64` | checksum loop countdown |
@@ -15835,6 +15536,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DAMAGE_POOL_LINE` | `app/client/co.cpp:24` | builder: DamageLine at index 1 |
 | 2 | `DAMAGE_POOL_BLOTCH` | `app/client/co.cpp:25` | builder: DamageBlotch at index 2 |
 | 2 | `DamagePoolSizes` | `app/client/co.cpp:33` | builder; was Unknown_B93ACC: the three sizes at 0xB93ACC |
+| 2 | `PCTiltAccelerationFactor` | `app/client/co.cpp:36` | builder: the tilt acceleration per max tilt rate of a PC; was Unknown_B93AD8 |
+| 2 | `NPCTiltAccelerationFactor` | `app/client/co.cpp:37` | builder: the same for other objects; was Unknown_B93ADC |
+| 2 | `PCMaxTiltRate` | `app/client/co.cpp:38` | builder: the tilt rate of a PC; was Unknown_B93AE0 |
+| 2 | `NPCMaxTiltRate` | `app/client/co.cpp:39` | builder: the tilt rate of other objects; was Unknown_B93AE4 |
+| 2 | `PCTiltScale` | `app/client/co.cpp:40` | builder: the target tilt per turn rate of a PC; was Unknown_B93AE8 |
+| 2 | `NPCTiltScale` | `app/client/co.cpp:41` | builder: the same for other objects; was Unknown_B93AEC |
 | 2 | `front_left` | `app/client/co.cpp:211` | builder: attachment at ~FL |
 | 2 | `if` | `app/client/co.cpp:212` | builder: bone index |
 | 2 | `front_right` | `app/client/co.cpp:216` | builder: attachment at ~FR |
@@ -15897,12 +15604,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `min_y` | `app/client/co.cpp:807` | builder |
 | 2 | `y` | `app/client/co.cpp:808` | builder |
 | 2 | `changed_y` | `app/client/co.cpp:809` | builder |
+| 2 | `ClientObjectClass::Get_Report_List` | `app/client/co.cpp:832` | builder: as the declaration |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `Make_Render_Obj` | `app/client/co.cpp:860` | builder: order-fit, provisional; was Unknown_6F51D0: it makes the model of a BASE-n section; the parameters are 0x6F5140's |
 | 2 | `base_asset` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
 | 2 | `client` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
 | 2 | `scale` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
 | 2 | `hsv_shift` | `app/client/co.cpp:860` | builder: parameter of Make_Render_Obj |
+| 2 | `ClientObjectClass::Clear_Changed` | `app/client/co.cpp:863` | builder: as the declaration |
 | 2 | `sclient` | `app/client/co.cpp:873` | builder: the client as its space client, NULL without one |
 | 2 | `robj` | `app/client/co.cpp:878` | builder: the model made |
 | 2 | `Make_Render_Obj` | `app/client/co.cpp:885` | builder: as the prototype |
@@ -15913,7 +15622,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/client/co.cpp:887` | builder: basset.ini's sections |
 | 2 | `list` | `app/client/co.cpp:910` | builder: the render-state list of the RSLID section and the track model made of it |
 | 2 | `track` | `app/client/co.cpp:910` | builder: the render-state list of the RSLID section and the track model made of it |
-| 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
+| 2 | `ClientObjectClass::Create_Aux_Root` | `app/client/co.cpp:1215` | builder: as the declaration |
+| 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Create_Aux_Root |
+| 2 | `id` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Create_Aux_Root |
 | 2 | `player` | `app/client/co.cpp:1476` | builder: the object is the player's own ship (type 1, the client's avatar id) |
 | 2 | `stats` | `app/client/co.cpp:1517` | builder |
 | 2 | `trail` | `app/client/co.cpp:1534` | builder |
@@ -15933,6 +15644,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `array` | `app/client/co.cpp:1848` | builder |
 | 2 | `decal` | `app/client/co.cpp:1854` | builder |
 | 2 | `camera` | `app/client/co.cpp:2005` | builder |
+| 2 | `Get_Damage_Level` | `app/client/co.cpp:2114` | builder: a damage fraction's level 1 to 4; was Unknown_Damage_Level |
+| 2 | `damage` | `app/client/co.cpp:2114` | builder: parameter of Get_Damage_Level |
 | 2 | `points` | `app/client/co.cpp:2148` | builder: the hit points field |
 | 2 | `points` | `app/client/co.cpp:2148` | builder: parameter of points |
 | 2 | `max` | `app/client/co.cpp:2150` | builder: the maximum hit points field |
@@ -15946,6 +15659,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: the four quadrants' damage levels |
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: parameter of levels |
 | 2 | `for` | `app/client/co.cpp:2217` | builder |
+| 2 | `ClientObjectClass::Get_Lego_Transform` | `app/client/co.cpp:2251` | builder: as the declaration |
 | 2 | `client` | `app/client/co.cpp:2283` | builder: the object's client |
 | 2 | `part` | `app/client/co.cpp:2287` | builder: the sub part read |
 | 2 | `lego` | `app/client/co.cpp:2291` | builder |
@@ -15960,18 +15674,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `guild` | `app/client/co.cpp:2513` | builder: the ship's guild name |
 | 2 | `own_guild` | `app/client/co.cpp:2514` | builder: the player's own guild name |
 | 2 | `co.h` | `app/client/co.h:23` | d24: header name assumed from the client's co.cpp |
+| 2 | `Create_Client_Lego_Root` | `app/client/co.h:48` | builder: what it returns; was Unknown_731FA0 |
+| 2 | `object` | `app/client/co.h:48` | builder: parameter of Create_Client_Lego_Root |
 | 2 | `owner` | `app/client/co.h:83` | builder: parameter of ClientLegoClass |
 | 2 | `ClientLegoClass` | `app/client/co.h:84` | builder: 0x7250F0 (scalar deleting 0x7250C0) |
-| 2 | `base_asset` | `app/client/co.h:85` | what CREATE passes |
+| 2 | `Load_Mount_Points` | `app/client/co.h:85` | builder: it reads cbasset.ini's Mount lines; was Unknown_04 |
+| 2 | `base_asset` | `app/client/co.h:85` | builder: parameter of Load_Mount_Points |
+| 2 | `Detach_All_Children` | `app/client/co.h:86` | builder: it detaches and deletes every child; was Unknown_08 |
+| 2 | `Get_Attached_Radius` | `app/client/co.h:90` | builder: the radius that holds the attached objects; was Unknown_725C60 |
+| 2 | `center` | `app/client/co.h:90` | builder: parameter of Get_Attached_Radius |
+| 2 | `radius` | `app/client/co.h:90` | builder: parameter of Get_Attached_Radius |
+| 2 | `Update_Attached_Radius` | `app/client/co.h:93` | builder: it sets the radius from Get_Attached_Radius; was Unknown_725BF0 |
 | 2 | `Owner` | `app/client/co.h:96` | builder: the object the constructor is given (co.cpp's 0x6F2820 passes itself); was Unknown04 |
 | 2 | `Root` | `app/client/co.h:97` | builder: the root of the attached tree (0x725610 gives a child its parent's, 0x7257F0 a detached child its own Owner, 0x725AD0 takes its transform); was Unknown08 |
 | 2 | `Bone` | `app/client/co.h:102` | what it holds |
 | 2 | `Transform` | `app/client/co.h:103` | what it holds |
+| 2 | `Parent` | `app/client/co.h:106` | builder: the lego this element is attached to (Attach_Child sets it, Detach_Child clears it); was Unknown3C |
 | 2 | `Child` | `app/client/co.h:107` | 0x725120 detaches and deletes it |
 | 2 | `Add` | `app/client/co.h:111` | what it does |
 | 2 | `element` | `app/client/co.h:112` | what it does |
 | 2 | `index` | `app/client/co.h:112` | what it does |
+| 2 | `Capacity` | `app/client/co.h:116` | builder: the allocated element count (0x725E70 grows Data past it); was Unknown04 |
 | 2 | `Radius` | `app/client/co.h:118` | what it holds |
+| 2 | `RootTransform` | `app/client/co.h:120` | builder: the transform from the root to this lego (the parent's element transform times the parent's, identity when detached); was Unknown1C |
 | 2 | `ObjectTypeEnum` | `app/client/co.h:128` | builder: what it lists |
 | 2 | `OBJECT_TYPE_NPC` | `app/client/co.h:130` | builder: 'g_npc.tga' |
 | 2 | `OBJECT_TYPE_PC` | `app/client/co.h:131` | builder: 'g_pc.tga' |
@@ -16001,43 +15726,116 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/co.h:174` | builder: parameter of ClientObjectClass |
 | 2 | `type` | `app/client/co.h:174` | builder: parameter of ClientObjectClass |
 | 2 | `id` | `app/client/co.h:174` | builder: parameter of ClientObjectClass |
+| 2 | `Clear_Changed` | `app/client/co.h:176` | builder: it clears the aux data's changed flags; was Unknown_1C |
+| 2 | `Update` | `app/client/co.h:177` | builder: the per-frame update of the object; was Unknown_20 |
+| 2 | `Get_World_Position` | `app/client/co.h:178` | builder: the state's position now, clamped to the sector's bounds; was Unknown_24 |
 | 2 | `thrust` | `app/client/co.h:179` | what true adds |
+| 2 | `As_Proximity_Object` | `app/client/co.h:185` | builder: 0 here; the type-24 subclass returns itself; was Unknown_40 |
 | 2 | `Get_Client` | `app/client/co.h:189` | builder: what it returns, as PDAInterface's and the views' Get_Client() |
 | 2 | `Get_Name` | `app/client/co.h:190` | Find_Object compares it with a name |
-| 2 | `text` | `app/client/co.h:191` | what it receives |
+| 2 | `Get_Guild_Label` | `app/client/co.h:191` | builder: the '[guild]' label text; was Unknown_6FFFF0 |
+| 2 | `text` | `app/client/co.h:191` | builder: parameter of Get_Guild_Label |
+| 2 | `Update_Harvestable_State` | `app/client/co.h:192` | builder: the render state from the aux data's PercentFull; was Unknown_6FF1D0 |
 | 2 | `text` | `app/client/co.h:193` | builder: parameter of Get_Combat_Level |
+| 2 | `Is_Guild_Info_Changed` | `app/client/co.h:197` | builder: whether a guild field of the aux data changed; was Unknown_700400 |
+| 2 | `Get_Changed_Display_Name` | `app/client/co.h:198` | builder: the display name when Owner, Name, Rank or Title changed; was Unknown_6FFC80 |
+| 2 | `text` | `app/client/co.h:198` | builder: parameter of Get_Changed_Display_Name |
 | 2 | `Set_Decal_Name` | `app/client/co.h:202` | what it does |
 | 2 | `Get_Decal_Name` | `app/client/co.h:203` | Set_Decal_Name's pair |
-| 2 | `model` | `app/client/co.h:205` | what it is |
-| 2 | `hidden` | `app/client/co.h:212` | Set_Hidden's argument |
+| 2 | `Set_Sub_Parts` | `app/client/co.h:204` | builder: it replaces the sub parts' legos with the packet's; was Unknown_6FEF70 |
+| 2 | `packet` | `app/client/co.h:204` | builder: parameter of Set_Sub_Parts |
+| 2 | `Attach_Thruster_Models` | `app/client/co.h:205` | builder: it hangs ThrusterModels on the ~FL .. ~BR bones; was Unknown_6F3810 |
+| 2 | `model` | `app/client/co.h:205` | builder: parameter of Attach_Thruster_Models |
+| 2 | `Get_Target_Tilt` | `app/client/co.h:206` | builder: the tilt angle from the turn rate, at most 36 degrees; was Unknown_6F3ED0 |
+| 2 | `Clamp_Height` | `app/client/co.h:207` | builder: Z into the client's height band; was Unknown_6F4E70 |
+| 2 | `pos` | `app/client/co.h:207` | builder: parameter of Clamp_Height |
+| 2 | `Clamp_To_Bounds` | `app/client/co.h:208` | builder: X and Y into the client's bounds; was Unknown_6F4F30 |
+| 2 | `pos` | `app/client/co.h:208` | builder: parameter of Clamp_To_Bounds |
+| 2 | `Get_Remaining_Turn` | `app/client/co.h:209` | builder: the turn left toward the desired heading; was Unknown_6F4290 |
+| 2 | `Apply_Tilt` | `app/client/co.h:210` | builder: it steers Tilt toward Get_Target_Tilt and rolls the transform; was Unknown_6F3FA0 |
+| 2 | `tm` | `app/client/co.h:210` | builder: parameter of Apply_Tilt |
+| 2 | `Update_Warp_State` | `app/client/co.h:211` | builder: the PrivateWarpState and GlobalWarpState fields' effects; was Unknown_6FBEF0 |
+| 2 | `Set_Hidden` | `app/client/co.h:212` | builder; was Unknown_6F3BF0 |
+| 2 | `hidden` | `app/client/co.h:212` | builder: parameter of Set_Hidden |
+| 2 | `Get_Max_Tilt_Rate` | `app/client/co.h:213` | builder: the rate Apply_Tilt asks the accelerator for; was Unknown_6F45E0 |
+| 2 | `Get_Tilt_Acceleration` | `app/client/co.h:214` | builder: the rate times the acceleration factor; was Unknown_6F4590 |
+| 2 | `Is_Mechanical_Ship` | `app/client/co.h:215` | builder: a ship or hulk type that isn't organic; was Unknown_6F58B0 |
+| 2 | `Is_PVP_Changed` | `app/client/co.h:218` | builder: whether the aux data's IsInPVP changed; was Unknown_6F5F60 |
+| 2 | `Turn_Off_Engine_Glow` | `app/client/co.h:219` | builder: it turns the model's engine glow off; was Unknown_7008B0 |
+| 2 | `Is_Ship_Or_Hulk` | `app/client/co.h:220` | builder: types 0, 1 and 25; was Unknown_6F5850 |
+| 2 | `Is_PC` | `app/client/co.h:224` | builder: type 1, OBJECT_TYPE_PC; was Unknown_6F5A40 |
 | 2 | `Is_Component` | `app/client/co.h:226` | builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4) |
-| 2 | `color` | `app/client/co.h:255` | what it receives |
+| 2 | `Set_Ignore_Warp_State` | `app/client/co.h:251` | builder: GlobalWarpState is ignored while set (gate, dock and land set it); was Unknown_6FC950 |
+| 2 | `value` | `app/client/co.h:251` | builder: parameter of Set_Ignore_Warp_State |
+| 2 | `Is_Warping` | `app/client/co.h:252` | builder: WarpState 2 on a ship; was Unknown_6FC970 |
+| 2 | `Update_Bounding_Sphere` | `app/client/co.h:253` | builder: Sphere from the model; was Unknown_6FED30 |
+| 2 | `Get_Guild_Color` | `app/client/co.h:255` | builder: the same- or other-guild tag colour; was Unknown_700670 |
+| 2 | `color` | `app/client/co.h:255` | builder: parameter of Get_Guild_Color |
+| 2 | `Set_Masked_Color` | `app/client/co.h:259` | builder: it sets MaskedColor and starts MaskTimer (a chat speaker's flash); was Unknown_700820 |
+| 2 | `color` | `app/client/co.h:259` | builder: parameter of Set_Masked_Color |
 | 2 | `Is_Rescue_Beacon_Active` | `app/client/co.h:260` | builder: the field it reads (thunk miss); was Unknown_700860 |
-| 2 | `visible` | `app/client/co.h:263` | what it toggles |
+| 2 | `Update_Light` | `app/client/co.h:262` | builder: the light type's aux fields into the model; was Unknown_6FC9A0 |
+| 2 | `Set_Visible` | `app/client/co.h:263` | builder: it sets IsHidden to the inverse; was Unknown_6FCB20 |
+| 2 | `visible` | `app/client/co.h:263` | builder: parameter of Set_Visible |
+| 2 | `Update_Model_Effects` | `app/client/co.h:264` | builder: the damage decals, engine sounds and damage state; was Unknown_6FD2C0 |
+| 2 | `Update_Damage_Decals` | `app/client/co.h:265` | builder: the DamageSpot / Line / Blotch decals; was Unknown_6FD310 |
+| 2 | `Update_Engine_Sounds` | `app/client/co.h:266` | builder: the engine and thrust loops and the engine glow; was Unknown_6FDBD0 |
+| 2 | `Add_Engine_Models` | `app/client/co.h:267` | builder: engine models on every exhaust bone; was Unknown_6FD7A0 |
+| 2 | `model` | `app/client/co.h:267` | builder: parameter of Add_Engine_Models |
+| 2 | `Update_Damage_State` | `app/client/co.h:268` | builder: the damage levels into the model and the damage sounds; was Unknown_6FE1E0 |
+| 2 | `Get_Report_List` | `app/client/co.h:269` | builder: the list in Reports, made on first use; was Unknown_6F5090 |
 | 2 | `Reset_Damage_State` | `app/client/co.h:271` | builder; was Unknown_6FEAC0 (no thunk slot: not testable against the thunk order) |
-| 2 | `on` | `app/client/co.h:272` | what it tests |
-| 2 | `force` | `app/client/co.h:272` | what it tests |
+| 2 | `on` | `app/client/co.h:272` | builder: parameter of Set_Wings_Open |
+| 2 | `force` | `app/client/co.h:272` | builder: parameter of Set_Wings_Open |
+| 2 | `Set_Relationship` | `app/client/co.h:274` | builder: it sets Relationship and emits the change event; was Unknown_6FEEE0 |
+| 2 | `relationship` | `app/client/co.h:274` | builder: parameter of Set_Relationship |
 | 2 | `model` | `app/client/co.h:275` | builder: parameter of Set_Render_Object |
 | 2 | `base_asset` | `app/client/co.h:275` | builder: parameter of Set_Render_Object |
 | 2 | `scale` | `app/client/co.h:275` | builder: parameter of Set_Render_Object |
-| 2 | `type` | `app/client/co.h:277` | builder: parameter of Unknown_Create_Aux_Root |
-| 2 | `base_asset` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
-| 2 | `client` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
-| 2 | `scale` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
-| 2 | `hsv` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
+| 2 | `Refresh_Model` | `app/client/co.h:276` | builder: it redoes the damage state, sphere, colorization and thruster models; was Unknown_6FCB70 |
+| 2 | `Create_Aux_Root` | `app/client/co.h:277` | builder: the aux-data root made for a CREATE type; was Unknown_Create_Aux_Root |
+| 2 | `type` | `app/client/co.h:277` | builder: parameter of Create_Aux_Root |
+| 2 | `id` | `app/client/co.h:277` | builder: parameter of Create_Aux_Root |
+| 2 | `Create_Base_Asset_Model` | `app/client/co.h:278` | builder: the model of a BaseAsset; was Unknown_6F5140 |
+| 2 | `base_asset` | `app/client/co.h:278` | builder: parameter of Create_Base_Asset_Model |
+| 2 | `client` | `app/client/co.h:278` | builder: parameter of Create_Base_Asset_Model |
+| 2 | `scale` | `app/client/co.h:278` | builder: parameter of Create_Base_Asset_Model |
+| 2 | `hsv` | `app/client/co.h:278` | builder: parameter of Create_Base_Asset_Model |
+| 2 | `Get_Lego_Transform` | `app/client/co.h:279` | builder: as ClientLegoRootClass's, else the model's transform; was Unknown_6FED80 |
+| 2 | `lego` | `app/client/co.h:279` | builder: parameter of Get_Lego_Transform |
 | 2 | `Find_Changed_Field` | `app/client/co.h:280` | builder: what it does |
 | 2 | `name` | `app/client/co.h:280` | builder: parameter of Find_Changed_Field |
 | 2 | `Node` | `app/client/co.h:281` | what it is |
 | 2 | `Client` | `app/client/co.h:282` | what it holds |
 | 2 | `AuxData` | `app/client/co.h:284` | builder: the FAIL_IF's name |
+| 2 | `Reports` | `app/client/co.h:285` | builder: the object's report list; was Unknown8C |
 | 2 | `GameID` | `app/client/co.h:286` | builder: Get_Game_ID's |
 | 2 | `Type` | `app/client/co.h:287` | what it holds |
 | 2 | `Radius` | `app/client/co.h:290` | what it holds |
 | 2 | `RadiusAdjust` | `app/client/co.h:291` | builder: the INI key |
+| 2 | `LegoRoot` | `app/client/co.h:297` | builder: the client's lego root; was UnknownB4 |
+| 2 | `SubPartLegos` | `app/client/co.h:298` | builder: the sub parts' lego ids Set_Sub_Parts added; was UnknownB8 |
 | 2 | `Colorization` | `app/client/co.h:299` | what it holds |
 | 2 | `DecalName` | `app/client/co.h:300` | what NAME_DECAL stores in it |
 | 2 | `Sphere` | `app/client/co.h:301` | what it holds |
+| 2 | `IsEngineGlowOn` | `app/client/co.h:303` | builder: the engine glow state last set; was UnknownFC |
+| 2 | `EngineGlowDelay` | `app/client/co.h:304` | builder: frames the glow stays off (the dock camera sets 3); was Unknown100 |
+| 2 | `DamageLevels` | `app/client/co.h:305` | builder: the four quadrants' and the hull's damage level last shown; was Unknown104 |
+| 2 | `WarpSound` | `app/client/co.h:306` | builder: the engine loop played during a warp; was Unknown118 |
+| 2 | `WarpSecondarySound` | `app/client/co.h:307` | builder: 'Warp_Secondary'; was Unknown11C |
+| 2 | `EngineSound` | `app/client/co.h:308` | builder: the engine loop; was Unknown120 |
+| 2 | `ThrustSound` | `app/client/co.h:309` | builder: the thrust loop; was Unknown124 |
+| 2 | `IgnoreWarpState` | `app/client/co.h:310` | builder: Set_Ignore_Warp_State's flag; was Unknown128 |
 | 2 | `Relationship` | `app/client/co.h:312` | what it holds |
+| 2 | `TiltAccel` | `app/client/co.h:313` | builder: the accelerator of the tilt rate; was Unknown134 |
+| 2 | `Tilt` | `app/client/co.h:314` | builder: the roll angle Apply_Tilt steers; also picks the thrust models; was Unknown144 |
+| 2 | `PercentFullState` | `app/client/co.h:315` | builder: the render state last set from PercentFull; was Unknown148 |
+| 2 | `WarpEffectID` | `app/client/co.h:316` | builder: the warp effect's id; was Unknown14C |
+| 2 | `DamageEffectID` | `app/client/co.h:317` | builder: the damage particles' effect id; was Unknown150 |
+| 2 | `NextDamageSoundTime` | `app/client/co.h:318` | builder: the client time before the next damage sound; was Unknown154 |
+| 2 | `ThrusterModels` | `app/client/co.h:319` | builder: the models Attach_Thruster_Models hangs: four, then the two full-thrust ones; was Unknown158 |
+| 2 | `HasThrusterModels` | `app/client/co.h:320` | builder: all six models were made; was Unknown170 |
+| 2 | `AreWingsOpen` | `app/client/co.h:323` | builder: the animation state Set_Wings_Open last set; was Unknown184 |
 | 2 | `CONSTANT` | `app/client/co.h:340` | builder: its class |
 | 2 | `SIMPLE` | `app/client/co.h:342` | builder: its class |
 | 2 | `AVATAR` | `app/client/co.h:343` | builder: its class |
@@ -16147,13 +15945,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientTurretClass::ClientTurretClass` | `app/client/co_subtypes.cpp:8` | builder |
 | 2 | `ClientTurretClass::~ClientTurretClass` | `app/client/co_subtypes.cpp:20` | builder |
 | 2 | `owner` | `app/client/co_subtypes.cpp:40` | builder |
+| 2 | `ClientTurretClass::Update` | `app/client/co_subtypes.cpp:62` | builder |
 | 2 | `dir` | `app/client/co_subtypes.cpp:82` | builder: direction to the target in the bone's frame |
 | 2 | `z_axis` | `app/client/co_subtypes.cpp:85` | builder: up axis of the aim matrix |
+| 2 | `Update` | `app/client/co_subtypes.h:26` | builder: override |
 | 2 | `As_Dynamic_Object` | `app/client/co_subtypes.h:27` | builder |
+| 2 | `As_Proximity_Object` | `app/client/co_subtypes.h:28` | builder: override; returns this |
+| 2 | `Get_World_Position` | `app/client/co_subtypes.h:32` | builder: override |
 | 2 | `ClientSurfaceObjectClass` | `app/client/co_subtypes.h:56` | builder: parameter of client |
 | 2 | `ClientSurfaceObjectClass` | `app/client/co_subtypes.h:57` | builder: +0x00 0x70E380 (scalar deleting 0x70E350; thunks 0x70E580, 0x70E590) |
+| 2 | `Update` | `app/client/co_subtypes.h:58` | builder: override |
 | 2 | `ClientTurretClass` | `app/client/co_subtypes.h:76` | builder: parameter of client |
 | 2 | `ClientTurretClass` | `app/client/co_subtypes.h:77` | builder: +0x00 0x70E6B0 (scalar deleting 0x70E680; thunk 0x70F030): releases the parent's bone |
+| 2 | `Update` | `app/client/co_subtypes.h:80` | builder: override |
 | 2 | `Bone` | `app/client/co_subtypes.h:86` | what it holds |
 | 2 | `next` | `app/client/control_key_list.cpp:14` | builder |
 | 2 | `for` | `app/client/control_key_list.cpp:15` | builder |
@@ -24362,6 +24166,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Class_ID` | `app/client/unknown_6e1ab0.h:32` | E&B's class id |
 | 2 | `ClientSurfaceObjectClass::ClientSurfaceObjectClass` | `app/client/unknown_70e2e0.cpp:8` | builder |
 | 2 | `ClientSurfaceObjectClass::~ClientSurfaceObjectClass` | `app/client/unknown_70e2e0.cpp:15` | builder |
+| 2 | `ClientSurfaceObjectClass::Update` | `app/client/unknown_70e2e0.cpp:42` | builder |
 | 2 | `CosSize` | `app/client/unknown_7196c0.h:15` | builder: the G_ASSERT's 'cos_occluder_size' |
 | 2 | `Info` | `app/client/unknown_7196c0.h:20` | InfoCount's |
 | 2 | `InfoCount` | `app/client/unknown_7196c0.h:21` | builder: mainview.cpp's G_ASSERT |
@@ -24371,12 +24176,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `intensity` | `app/client/unknown_723210.cpp:219` | builder |
 | 2 | `client` | `app/client/unknown_723210.h:44` | what the actions get |
 | 2 | `ClientLegoClass::~ClientLegoClass` | `app/client/unknown_725050.cpp:11` | builder |
+| 2 | `ClientLegoClass::Detach_All_Children` | `app/client/unknown_725050.cpp:24` | builder |
 | 2 | `child` | `app/client/unknown_725050.cpp:28` | builder |
+| 2 | `ClientLegoClass::Load_Mount_Points` | `app/client/unknown_725050.cpp:41` | builder |
 | 2 | `the_ini` | `app/client/unknown_725050.cpp:43` | builder; was ini: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak) |
 | 2 | `model` | `app/client/unknown_725050.cpp:103` | builder |
 | 2 | `child_model` | `app/client/unknown_725050.cpp:104` | builder |
 | 2 | `model` | `app/client/unknown_725050.cpp:142` | builder |
 | 2 | `child_model` | `app/client/unknown_725050.cpp:143` | builder |
+| 2 | `ClientLegoClass::Update_Attached_Radius` | `app/client/unknown_725050.cpp:185` | builder |
+| 2 | `ClientLegoClass::Get_Attached_Radius` | `app/client/unknown_725050.cpp:194` | builder |
 | 2 | `ClientLegoClass::BufferStruct::Insert` | `app/client/unknown_725050.cpp:234` | builder |
 | 2 | `empty` | `app/client/unknown_7294d0.cpp:52` | builder; was _null: order-fit (bssorder: the client puts it before its guard and _PermStringInit, 3 variables; a weak tiebreak) |
 | 2 | `LegoModelInfoStruct` | `app/client/unknown_7294d0.h:17` | builder |
@@ -24426,6 +24235,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `desc` | `app/client/unknown_78a910.h:44` | builder: parameter of a |
 | 2 | `env_maps` | `app/client/unknown_78a910.h:44` | builder: parameter of a |
 | 2 | `AvatarAmbientClass` | `app/client/unknown_78a910.h:45` | builder |
+| 2 | `Update_Avatar` | `app/client/unknown_78a910.h:46` | builder; was Unknown_1C4 |
 | 2 | `Start` | `app/client/unknown_794510.h:15` | d24: override of the NAME 5 virtual |
 | 2 | `Stop` | `app/client/unknown_794510.h:17` | d24: override of the NAME 5 virtual |
 | 2 | `center` | `app/client/unknown_79c8e0.cpp:27` | builder: the target's bounding-sphere centre |
@@ -29099,6 +28909,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `b` | `app/shared/duration.h:233` | builder: parameter of Time |
 | 2 | `ms` | `app/shared/duration.h:234` | builder: parameter of Millisecond |
 | 2 | `DynamicObjectClass::Set_Avoidance` | `app/shared/dynamic_obj.cpp:133` | builder |
+| 2 | `Get_World_Position` | `app/shared/dynamic_obj.h:45` | builder: ClientObjectClass's slot +0x24 has the same name (type 24 overrides both); was Unknown_24 |
 | 2 | `Get_Proximity_Object` | `app/shared/dynamic_obj.h:86` | builder: what it returns |
 | 2 | `AABoxClass` | `app/shared/dynamic_obj.h:89` | builder: 6 dwords returned by value; type a guess |
 | 2 | `scale_tolerance` | `app/shared/enbassetmgr.cpp:75` | builder |
@@ -37845,7 +37656,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1090 |
+| thunk probable | 1091 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -38711,6 +38522,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Value` | `app/shared/kv_pair.h:86` |
 | probable | `Set_Value` | `app/shared/kv_pair_string.h:35` |
 | probable | `Set_Verbs` | `app/client/ui_verb.h:36` |
+| probable | `Set_Wings_Open` | `app/client/co.h:272` |
 | probable | `ShipCustPartClass::Add_Pairs` | `app/shared/shipcust_desc.cpp:169` |
 | probable | `ShipCustSettingsClass::Add_Pairs` | `app/shared/shipcust_desc.cpp:181` |
 | probable | `ShipCustomizationDesc::Add_Pairs` | `app/shared/shipcust_desc.cpp:149` |
