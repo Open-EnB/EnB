@@ -2483,7 +2483,7 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 // All five panel events turn +0x10 into a bool (0x73B8DA, 0x73BAAB, 0x73C03C, 0x73C172, 0x73C2D2).
 static inline bool Is_Chat_Event_Flag_Set(const ClientChatEventPacketClass *event) { return(event->Unknown10 != 0); }  // NAME 2 builder [event 2]: the +0x10 flag passed to the chat panel
 // The '<S>' group symbol message carries the CONTEXT flag (0x64AD73, 0x64B33B, 0x596F1D), the name up to '`', then the symbol. 0x597164 stores the flag after lookup by name.
-static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Show_Member_Symbol(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body
 
 
 // 0x73B150
@@ -3140,17 +3140,17 @@ bool CTAResponsePacketClass::Process_Packet(void *instance)
 		case 14:
 			sclient->Unknown13C0 = false;
 			if (!sclient->Is_Group_Leader()) {
-				group_interface->Unknown_5981B0();
+				group_interface->Clear_Formation_Alert();
 			}
 			break;
 		case 15:
 			sclient->Unknown13C0 = true;
 			if (!sclient->Is_Group_Leader()) {
-				group_interface->Unknown_598200(true);
+				group_interface->Set_Formation_Alert(true);
 			}
 			break;
 		case 17:
-			group_interface->Unknown_5982A0(AvatarID);
+			group_interface->Flash_Assist_Button(AvatarID);
 			break;
 		default:
 
