@@ -256,8 +256,10 @@ def add_image(step, r, pr, res, rec, comment):
 
 
 def save(rec, res):
-    with open(os.path.join(OUT, f'{rec}.json'), 'w', encoding='utf-8', newline='\n') as f:
+    path = os.path.join(OUT, f'{rec}.json')
+    with open(path + '.tmp', 'w', encoding='utf-8', newline='\n') as f:
         json.dump(res, f, indent=1, default=list)
+    os.replace(path + '.tmp', path)     # the landing reads it: never half a record
 
 
 def report(pr, res):

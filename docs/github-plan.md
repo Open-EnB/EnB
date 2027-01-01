@@ -413,6 +413,11 @@ Every PR is verified before it reaches master, the maintainer's run PRs included
 * **`tools/vc6/verify_pr.py PR`**: fetch the PR's head as data into a worktree under `.work/`, verify the
   libraries it touches on the pool, `pairs_cmp.py` against master, and post the result (gained, lost, NOT EXACT)
   as a PR comment and a commit status `vc6-verify`. It runs master's tools, never the PR's.
+* **The exact image, report only (D332):** `verify_image.py` links the two-stage exact image of the merge and of its
+  base on one of the verify's VMs and adds the no-thunk figure and the functions whose residue got better or worse to
+  the comment, after the verdict is posted; it cannot change the verdict. Base images come from `.work/verify/image/`
+  (keyed by what the image is made from). The PR's objects now also reach the VM's linker; the image is only read on
+  the host. `build/2004-02-05` is pinned to one commit and refused unless it only adds source names to `libdefs.py`.
 * **A polling service, not a runner** (the user, 2026-10-30): `tools/vc6/verify_watch.py`, a Windows scheduled
   task ("EnB verify watch", every 5 minutes while the maintainer's verify host is running, windowless via
   `conhost --headless`). It fetches master, moves the worktree `.work/wt/verifier` there and runs master's own

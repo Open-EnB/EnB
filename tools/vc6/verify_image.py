@@ -54,7 +54,7 @@ NOT_BUILT = {'docs', 'tools', 'tests', '.github', '.claude'}    # top-level fold
 DATA_LINE = re.compile(r"^\s*(#.*|'[\w./-]+\.(cpp|c)',)?\s*$", re.I)
 SOURCE = re.compile(r'^(?!tools/|\.github/).*\.(cpp|c|h|hpp|inl)$', re.I)
 STALE = re.compile(r'changed \d+ stand-in file\(s\) since the merge base .*?: (.*?); the stand-in on .*linked anyway')
-SHOWN = 60                      # functions listed in the comment, each way
+SHOWN = 40                      # functions listed in the comment, each way
 
 
 class Skip(Exception):
@@ -336,7 +336,7 @@ def text(res):
         if rows:
             lines += ['', f'<details><summary>{title} (unequal bytes outside thunk references, base -> head): '
                           f'{len(rows)}</summary>', '', '```']
-            lines += [residuecmp.line(word, r)[:160] for r in rows[:SHOWN]]
+            lines += [residuecmp.line(word, r)[:120] for r in rows[:SHOWN]]
             lines += [f'... {len(rows) - SHOWN} more'] if len(rows) > SHOWN else []
             lines += ['```', '</details>']
     return lines
