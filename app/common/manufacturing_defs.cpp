@@ -405,7 +405,7 @@ ManufacturingModeEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)	// NAME 2 
 	return(MODE_NONE);
 }
 
-inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits) // device (D302): inline-helper, holds 0x845AA0 (written out as a cast: residue 1; the same operator as unknown_4f5570.cpp's; DV5)	// NAME 2 builder [value 2, bits 2]: accumulated flag bits
+inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits) // needed by 0x845AA0: written out no budget gives its calls  // NAME 2 builder [value 2, bits 2]: accumulated flag bits
 {
 	value = (ManufacturingModeBitFlag)(value | bits);
 	return(value);
