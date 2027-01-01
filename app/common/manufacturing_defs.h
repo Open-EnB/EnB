@@ -81,7 +81,7 @@ enum ManufacturingDifficultyEnum	// vtable 0xB0133C, 4 bytes  // NAME 5 thunk co
 enum ManufacturingValidityEnum	// vtable 0xB01394, 4 bytes  // NAME 5 thunk confirmed: 5 of 19 contained slots, the search's best of 5.3e7 names (5e-8; MANUFACTURING_VALIDITY_*); was UnknownB01394Enum
 {
 	MANUFACTURING_VALIDITY_START = 0,	// NAME 5 assert: the FAIL_IF of 0x846090
-	MANUFACTURING_VALIDITY_NO_TARGET = MANUFACTURING_VALIDITY_START,	// NAME 2 builder: 'NoTarget' of 0xBAEF44
+	MANUFACTURING_VALIDITY_NO_TARGET = MANUFACTURING_VALIDITY_START,	// NAME 5 assert: the 2002 build's FAIL_IF at 0x7D5E70 names it, compared with 0; 'NoTarget' of 0xBAEF44
 	MANUFACTURING_VALIDITY_NOT_MANUFACTURABLE,	// NAME 2 builder: 'NotManufacturable' of 0xBAEF44
 	MANUFACTURING_VALIDITY_NOT_DISMANTLEABLE,	// NAME 2 builder: 'NotDismantleable' of 0xBAEF44
 	MANUFACTURING_VALIDITY_RECIPE_NOT_KNOWN,	// NAME 2 builder: 'RecipeNotKnown' of 0xBAEF44
@@ -106,7 +106,7 @@ enum ManufacturingValidityEnum	// vtable 0xB01394, 4 bytes  // NAME 5 thunk conf
 enum ManufacturingModeEnum	// vtable 0xB013EC, 4 bytes  // NAME 5 thunk confirmed: 5 of 18 contained slots, the search's best of 5.3e7 names (2e-7; the lab's mode); was UnknownB013ECEnum
 {
 	MODE_NONE = 0,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
-	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
+	MODE_MANUFACTURING,		// NAME 5 assert: the 2002 build's FAIL_IF 'mode < MODE_MANUFACTURING || mode > MODE_DISMANTLE' (0x7D5DA0, compared with 1); was MODE_MANUFACTURE
 	MODE_ANALYZE,			// NAME 3 agree qwen+sonnet: the name table
 	MODE_DISMANTLE,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
 	MODE_REFINING,			// NAME 3 agree qwen+sonnet; was MODE_REFINE: the name table
@@ -151,7 +151,7 @@ enum MfgCategoryEnum	// NAME 2 builder: the client's MfgCategoryStruct / _Catego
 enum ManufacturingModeBitFlag	// NAME 2: by analogy with the client's GameActionValidityBitFlag
 {
 	MODE_NONE_BF = 0,	// NAME 5 assert: the client's 'mode_flags != MODE_NONE_BF'
-	MODE_MANUFACTURE_BF = 1,	// NAME 2 builder: MODE_MANUFACTURE in 0x845990, spelled as the client's MODE_NONE_BF
+	MODE_MANUFACTURING_BF = 1,	// NAME 2 builder: MODE_MANUFACTURING in 0x845990, spelled as the client's MODE_NONE_BF
 	MODE_ANALYZE_BF = 2,	// NAME 2 builder: MODE_ANALYZE in 0x845990, spelled as the client's MODE_NONE_BF
 	MODE_DISMANTLE_BF = 4,	// NAME 2 builder: MODE_DISMANTLE in 0x845990, spelled as the client's MODE_NONE_BF
 	MODE_REFINING_BF = 8	// NAME 2 builder: MODE_REFINING in 0x845990, spelled as the client's MODE_NONE_BF

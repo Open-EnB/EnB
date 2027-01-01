@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5415 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5423 | 207 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
-| 2 | one namer's description of what it is or does | 16551 | 2870 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15785 | 3990 |
+| 3 | two models agree, and the name follows the conventions | 5836 | 25 |
+| 2 | one namer's description of what it is or does | 16551 | 2869 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15783 | 3988 |
 
 ## For review (score 3 and below)
 
@@ -4507,7 +4507,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIStarbaseUnknownD4Map` | `app/client/sbaseview.h:78` | neutral: named by the +0xD4 member it types |
 | 1 | `UIStarbaseUnknownCCClass` | `app/client/sbaseview.h:80` | neutral (D10) |
 | 1 | `Unknown00` | `app/client/sbaseview.h:85` | neutral |
-| 1 | `Avatar` | `app/client/sbaseview.h:86` | what it holds |
 | 1 | `Unknown_633010` | `app/client/sbaseview.h:87` | untagged neutral name |
 | 1 | `Unknown_633040` | `app/client/sbaseview.h:88` | untagged neutral name |
 | 1 | `color` | `app/client/sbaseview.h:89` | what it sets |
@@ -10464,7 +10463,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_10` | `app/client/ui_scut_gadgets.cpp:413` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_scut_gadgets.h:46` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/ui_scut_gadgets.h:48` | untagged neutral name |
-| 1 | `list` | `app/client/ui_scut_gadgets.h:52` | neutral |
 | 1 | `list` | `app/client/ui_scut_gadgets.h:58` | neutral |
 | 1 | `list` | `app/client/ui_scut_gadgets.h:59` | neutral |
 | 1 | `list` | `app/client/ui_scut_gadgets.h:60` | neutral |
@@ -20758,7 +20756,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sclient` | `app/client/sbaseview.h:53` | builder: parameter of StarbaseActionInterface |
 | 2 | `Activate` | `app/client/sbaseview.h:55` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/sbaseview.h:57` | d24: override of the NAME 5 virtual |
-| 2 | `AmbientAvatar` | `app/client/sbaseview.h:91` | builder: 0x633180's FAIL_IF '!Avatar && !AmbientAvatar' |
 | 2 | `NameTag` | `app/client/sbaseview.h:92` | builder: 0x633180's FAIL_IF '!NameTag' |
 | 2 | `text` | `app/client/sbaseview.h:125` | builder: parameter of Unknown_639030 |
 | 2 | `Activate` | `app/client/sbaseview.h:130` | builder: parameter of Deactivate |
@@ -23980,6 +23977,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `group` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
 | 2 | `bttn_idx` | `app/client/ui_scut.h:89` | builder: parameter of Find_Shortcut |
 | 2 | `Bars` | `app/client/ui_scut.h:92` | what it holds |
+| 2 | `restored` | `app/client/ui_scut_gadgets.cpp:136` | builder: what it returns |
 | 2 | `gadget` | `app/client/ui_scut_gadgets.cpp:146` | builder |
 | 2 | `it` | `app/client/ui_scut_gadgets.cpp:239` | builder: the shortcut to erase |
 | 2 | `lp` | `app/client/ui_scut_gadgets.cpp:254` | builder: next index in reverse order |
@@ -24002,7 +24000,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_scut_gadgets.h:47` | what it is given |
 | 2 | `Create_Gadget_From_Key` | `app/client/ui_scut_gadgets.h:47` | builder: parameter of key |
 | 2 | `Get_State` | `app/client/ui_scut_gadgets.h:50` | builder: the FAIL_IF's |
-| 2 | `Restore` | `app/client/ui_scut_gadgets.h:52` | what it does |
+| 2 | `Restore_Shortcut_List` | `app/client/ui_scut_gadgets.h:52` | builder: what it does; was Restore, the name of the member +0x38 |
+| 2 | `list` | `app/client/ui_scut_gadgets.h:52` | builder: parameter of Restore_Shortcut_List |
 | 2 | `slot` | `app/client/ui_scut_gadgets.h:53` | builder: parameter of Create_Shortcut |
 | 2 | `button` | `app/client/ui_scut_gadgets.h:53` | builder: parameter of Create_Shortcut |
 | 2 | `Delete_Shortcut` | `app/client/ui_scut_gadgets.h:54` | what it does |
@@ -24021,6 +24020,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `layer` | `app/client/ui_shard.cpp:61` | builder: parameter of ShardInterface::ShardInterface |
 | 2 | `task` | `app/client/ui_shard.cpp:312` | builder: both stores use the same task |
 | 2 | `task` | `app/client/ui_shard.cpp:316` | builder: both stores use the same task |
+| 2 | `index` | `app/client/ui_shard.cpp:356` | builder: the galaxy shown in the row |
 | 2 | `galaxies` | `app/client/ui_shard.cpp:512` | builder: 0x617736 takes a snapshot of +0xF6C |
 | 2 | `it` | `app/client/ui_shard.cpp:514` | builder: ebp at 0x617781 |
 | 2 | `galaxy` | `app/client/ui_shard.cpp:517` | builder: the first copy at 0x61778B |
@@ -24197,7 +24197,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:1978` | builder |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:2003` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:2200` | builder |
-| 2 | `savatar` | `app/client/ui_starbase.cpp:2202` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:2319` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:2321` | builder |
 | 2 | `tm` | `app/client/ui_starbase.cpp:2366` | builder |
@@ -25791,7 +25790,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MANUFACTURING_DIFFICULTY_HARD` | `app/common/manufacturing_defs.h:75` | builder: 'Hard' of 0xBAEF8C |
 | 2 | `MANUFACTURING_DIFFICULTY_VERY_HARD` | `app/common/manufacturing_defs.h:76` | builder: 'VeryHard' of 0xBAEF8C |
 | 2 | `MANUFACTURING_DIFFICULTY_IMPOSSIBLE` | `app/common/manufacturing_defs.h:77` | builder: 'Impossible' of 0xBAEF8C |
-| 2 | `MANUFACTURING_VALIDITY_NO_TARGET` | `app/common/manufacturing_defs.h:84` | builder: 'NoTarget' of 0xBAEF44 |
 | 2 | `MANUFACTURING_VALIDITY_NOT_MANUFACTURABLE` | `app/common/manufacturing_defs.h:85` | builder: 'NotManufacturable' of 0xBAEF44 |
 | 2 | `MANUFACTURING_VALIDITY_NOT_DISMANTLEABLE` | `app/common/manufacturing_defs.h:86` | builder: 'NotDismantleable' of 0xBAEF44 |
 | 2 | `MANUFACTURING_VALIDITY_RECIPE_NOT_KNOWN` | `app/common/manufacturing_defs.h:87` | builder: 'RecipeNotKnown' of 0xBAEF44 |
@@ -25835,7 +25833,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MFG_CATEGORY_REFINED_RESOURCES` | `app/common/manufacturing_defs.h:147` | builder: 'Refined Resources' of 0xBAED68 |
 | 2 | `MFG_CATEGORY_TRADE_GOODS` | `app/common/manufacturing_defs.h:148` | builder: 'Trade Goods' of 0xBAED68 |
 | 2 | `ManufacturingModeBitFlag` | `app/common/manufacturing_defs.h:151` | by analogy with the client's GameActionValidityBitFlag |
-| 2 | `MODE_MANUFACTURE_BF` | `app/common/manufacturing_defs.h:154` | builder: MODE_MANUFACTURE in 0x845990, spelled as the client's MODE_NONE_BF |
+| 2 | `MODE_MANUFACTURING_BF` | `app/common/manufacturing_defs.h:154` | builder: MODE_MANUFACTURING in 0x845990, spelled as the client's MODE_NONE_BF |
 | 2 | `MODE_ANALYZE_BF` | `app/common/manufacturing_defs.h:155` | builder: MODE_ANALYZE in 0x845990, spelled as the client's MODE_NONE_BF |
 | 2 | `MODE_DISMANTLE_BF` | `app/common/manufacturing_defs.h:156` | builder: MODE_DISMANTLE in 0x845990, spelled as the client's MODE_NONE_BF |
 | 2 | `MODE_REFINING_BF` | `app/common/manufacturing_defs.h:157` | builder: MODE_REFINING in 0x845990, spelled as the client's MODE_NONE_BF |
@@ -33757,7 +33755,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `item` | `app/client/inv_render.cpp:238` | agree qwen+sonnet |
 | 3 | `item` | `app/client/inv_render.cpp:266` | agree qwen+sonnet |
 | 3 | `item` | `app/client/inv_render.cpp:396` | agree qwen+sonnet |
-| 3 | `item` | `app/client/inv_render.cpp:669` | agree qwen+sonnet |
 | 3 | `ready` | `app/client/inv_render.cpp:785` | agree qwen+sonnet: neutral |
 | 3 | `Get_Filter` | `app/client/inv_render.h:41` | agree qwen+sonnet: what 0x68EB10 compares it with |
 | 3 | `item` | `app/client/inv_render.h:46` | agree: parameter of Unknown_68EB10 |
@@ -35867,7 +35864,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Button` | `app/client/ui_scut_gadgets.h:27` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `STATE_RESTORED` | `app/client/ui_scut_gadgets.h:38` | agree qwen+sonnet: Get_State's other return |
 | 3 | `Create_Shortcut` | `app/client/ui_scut_gadgets.h:53` | agree qwen+sonnet: what it does / ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()' (0x62DA30), the Slots of 0x6309F0, 0x685610's in 0x5A0740 / the gadget under the pointer, or NULL for the first free one (its Set_Shortcut 0x66CB20) |
-| 3 | `SavedShortcuts` | `app/client/ui_scut_gadgets.h:68` | agree qwen+sonnet; was Saved: what it holds |
 | 3 | `Arrow_Names` | `app/client/ui_shard.cpp:51` | agree qwen+sonnet; was Unknown_B89090: neutral (D10) |
 | 3 | `Default_Name_Text` | `app/client/ui_shard.cpp:52` | agree qwen+sonnet; was Unknown_B8909C: neutral (D10) |
 | 3 | `row` | `app/client/ui_shard.cpp:342` | agree qwen+sonnet |
@@ -35876,7 +35872,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `row` | `app/client/ui_shard.h:38` | agree qwen+sonnet: neutral |
 | 3 | `CharacterView` | `app/client/ui_shard.h:42` | agree qwen+sonnet: as ui_class.h's |
 | 3 | `LoginTask` | `app/client/ui_shard.h:43` | agree qwen+sonnet: as ui_class.h's |
-| 3 | `FirstRow` | `app/client/ui_shard.h:44` | agree qwen+sonnet; was Unknown8C |
 | 3 | `ExitMode` | `app/client/ui_shard.h:46` | agree qwen+sonnet; was Unknown94 |
 | 3 | `NameGadget` | `app/client/ui_shard.h:47` | agree qwen+sonnet: as ui_login.cpp's |
 | 3 | `NameSet` | `app/client/ui_shard.h:48` | agree qwen+sonnet; was Unknown9C |
@@ -36618,7 +36613,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Owned` | `app/common/manufacturing_defs.cpp:19` | agree qwen+sonnet: what it says |
 | 3 | `Size` | `app/common/manufacturing_defs.cpp:20` | agree qwen+sonnet: what it holds |
 | 3 | `Cursor` | `app/common/manufacturing_defs.cpp:21` | agree qwen+sonnet: what it holds |
-| 3 | `MODE_MANUFACTURE` | `app/common/manufacturing_defs.h:109` | agree qwen+sonnet: the name table |
 | 3 | `MODE_ANALYZE` | `app/common/manufacturing_defs.h:110` | agree qwen+sonnet: the name table |
 | 3 | `MODE_REFINING` | `app/common/manufacturing_defs.h:112` | agree qwen+sonnet; was MODE_REFINE: the name table |
 | 3 | `Packet` | `app/common/memconn.h:30` | agree qwen+sonnet: what it holds |
@@ -38202,8 +38196,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 467 |
-| kind not stated (old form) | 211 |
+| assert | 479 |
+| kind not stated (old form) | 207 |
 | rtti | 5 |
 | string | 335 |
 | thunk | 37 |
@@ -39410,8 +39404,3 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable agree qwen+sonnet | `line` | `app/client/ui_attrb.h:35` |
 | probable agree qwen+sonnet | `state` | `app/client/ui_radio_list.h:36` |
 | probable agree qwen+sonnet | `twice` | `app/client/ui_manu.h:102` |
-
-## Malformed tags
-
-* `app/client/nav_list_builder.h:30: entry dest: score 5 needs one of thunk / rtti / assert / file / string`
-* `app/client/nav_list_builder.h:34: entry nav_points: score 5 needs one of thunk / rtti / assert / file / string`

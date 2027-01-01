@@ -666,8 +666,8 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	unsigned state = data->Get_Item_State(slot);
 	unsigned moved = data->Get_Effect_Validity(slot);
 	unsigned kind = data->Get_Effect_Targets(slot);
-	CItemTemplateClass *item = data->Get_Item(slot, true);	// NAME 3 agree qwen+sonnet
-	int type = item ? item->ItemType : -1;	// NAME 2 builder: the item type
+	CItemTemplateClass *citem = data->Get_Item(slot, true);	// NAME 5 assert: the 2002 build's G_ASSERT 'citem' (0x648BF0) on this call; was item
+	int type = citem ? citem->ItemType : -1;	// NAME 2 builder: the item type
 	bool weapon = false;
 	bool device = false;
 	int mode;

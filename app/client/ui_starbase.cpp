@@ -2199,7 +2199,7 @@ void StarbaseInterface::Unknown_63AAF0()
 	}
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 5 assert: the 2002 build's '!savatar' (0x604230 l.1973)
 		savatar->Avatar->Unknown_1C4();
 		Unknown_640F50(savatar->Avatar.Peek());
 	}
