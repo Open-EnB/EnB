@@ -1,0 +1,337 @@
+# How VC6 SP4 decides an inline site (read from C2.DLL 12.00.8804), and the tracer that logs it
+
+Measured: a replay of the rule gives all 771 decisions the traced compiler took in 0x5F3770, and every decision of 222 of
+ui_registration.cpp's 225 functions with sites (not 0x5FA900, On_Complete, `_Sort`).
+
+- Each function has a 16-bit cost the front end writes (C2 symbol +0x6D; flags +0x73: 0x40 candidate, 0x2000 forceinline).
+- Top (0x1073B588): total = cost(caller); budget = max(1000, 2 * cost), at most 35,000.
+- Expand (0x1073B633): the sites are every call to a candidate with a body, in source order, calls after a `return` too. At a
+  site with n sites left (itself counted): refused when the nesting is too deep, the argument counts differ or, unless
+  forceinline, when cost > 40 and budget < cost, or when total > 35,000.
+- Accepted: cost > 40 takes its cost from the budget; total always grows by the cost; the body is expanded with budget / n of
+  its own; what that spent (costs over 40 only) is taken from the budget and added to the total.
+- So a callee of cost 40 or less is refused only by the 35,000 cap, and text after the last `return` acts through n and the
+  caller's own cost.
+
+Front-end costs: an empty function 18; a member call 8 (+2 a constant argument, +3 a pointer, +6 a member); a brace pair 2; a
+plain declaration, `;` and line breaks 0; `v.begin();` 10; `if (f) k();` 19; if / else of two calls 33 (braces 37); `?:` inside
+one call's argument 22 against 43 for two calls; an accessor as an argument +2 over the plain member.
+
+0x5F3770 (cap 35,000): the first refused site must be case 0xD's REG13 block; 0x6092D0 is inlined at a combo site only when
+(budget - 151) / n >= 84: the client has it out of line at combo sites 1 to 6 and 8. With the card type search written out as a
+loop 5 decisions are wrong; with std::find_if and a predicate that takes the entry none is.
+
+| Form of the card type search, no reads | Sites | Wrong decisions | Rows off the exact object | Without case 0x17 |
+|---|---|---|---|---|
+| loop, `last` read once | 247 | 5 | 1,113 | 15,024 bytes |
+| loop on `end()` | 247 | 4 | 1,121 | 15,024 |
+| loop on `end()`, the 7 reads kept (control) | 254 | 0 | 18 | 15,072 |
+| std::find, operator== on the entry | 249 | 4 | 1,109 | 15,056 |
+| the same and std::distance | 251 | 2 | 1,248 | 15,088 |
+| find_if, predicate made from the int | 251 | 3 | 446 to 470 | 15,072 |
+| find_if, predicate copies the ID of the entry it is given | 251 | 0 | 2 | 15,072 |
+| find_if, predicate holds the interface pointer | 251 | 0 | 18 | 15,072 |
+| **find_if, predicate holds a reference to the entry** | 251 | **0** | **0** | **15,072** |
+
+February's 0x5F3770 (slot up16(S + S/4) = 18,848: S = 15,072) lacked case 0x17: its four literals (rg_X3.ini, RG_X3 and the two
+button sections) put 264 of the object's 290 literals at their slots' addresses (none new: 79), and our function without the
+case is 15,072 bytes. The slots alone do not tell case 0x16's four literals from these (265); the size does.
+The margin: 0 to 26 less caller cost also fits, not 2 more. A fit alone proves little: 48 of 231 pairs and triples of invented accessors
+fitted the decisions too. What speaks for find_if: the reading of end() once, the ID's load, the February size, and the
+client's own find_if over a match struct at 0x659F80.
+
+Files below (bash heredoc style): proxy.c / proxy.def build a C2.DLL that logs the real one's (renamed C2X.DLL) decisions;
+trace.py sets it up on a leased VM (--setup) and compiles one text; show.py prints a log; solve.py replays it; gen.py scores a
+trace against the exact text's decisions; cmpobj.py compares two objects; forms.py runs source forms.
+
+===== proxy.c =====
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+typedef int (__stdcall *PASS)(int, char **, void *);
+typedef void (__stdcall *ABORT)(int);
+static FILE *out;
+static char *B, *want;
+static int on;
+#define AT(a) (B + ((a) - 0x10700000))
+#define INT(a) (*(int *)AT(a))
+static char *name(char *sym) { char *n = *(char **)(sym + 0x18); return n ? n : "?"; }
+/* r: eflags, edi, esi, ebp, esp, ebx, edx, ecx, eax, then the hooked code's own stack */
+static void __cdecl on_function(unsigned *r)
+{
+	char *sym = *(char **)r[2];
+	on = !want || strstr(name(sym), want) != 0;
+	if (on) fprintf(out, "F %d %d %s\n", *(short *)(sym + 0x6d), r[8], name(sym));
+}
+static void __cdecl on_site(unsigned *r)
+{
+	unsigned *s = r + 9;
+	char *sym = (char *)r[1];
+	if (on) fprintf(out, "S %d %d %d %d %d %x %d %d %s\n", s[0x34 / 4], s[0x30 / 4], s[0x48 / 4], INT(0x1079f234),
+		*(short *)(sym + 0x6d), *(int *)(sym + 0x73), r[7], INT(0x107ac354), name(sym));
+}
+static void __cdecl on_accept(unsigned *r) { if (on) fprintf(out, "+\n"); }
+static void hook(unsigned at, int n, void (__cdecl *f)(unsigned *))
+{
+	unsigned char *p = (unsigned char *)AT(at), *q = VirtualAlloc(0, 4096, MEM_COMMIT, PAGE_EXECUTE_READWRITE), *s = q;
+	DWORD old;
+	*q++ = 0x60; *q++ = 0x9c; *q++ = 0x54;
+	*q++ = 0xe8; *(int *)q = (char *)f - (char *)(q + 4); q += 4;
+	*q++ = 0x83; *q++ = 0xc4; *q++ = 4; *q++ = 0x9d; *q++ = 0x61;
+	memcpy(q, p, n); q += n;
+	*q++ = 0xe9; *(int *)q = (char *)(p + n) - (char *)(q + 4);
+	VirtualProtect(p, n, PAGE_EXECUTE_READWRITE, &old);
+	memset(p, 0x90, n);
+	p[0] = 0xe9; *(int *)(p + 1) = (char *)s - (char *)(p + 5);
+}
+__declspec(dllexport) int __stdcall InvokeCompilerPass(int argc, char **argv, void *x)
+{
+	char path[MAX_PATH], *t = getenv("INLTRACE");
+	int rc;
+	GetModuleFileName(GetModuleHandle("C2.DLL"), path, MAX_PATH);
+	strcpy(strrchr(path, '\\') + 1, "C2X.DLL");
+	B = (char *)LoadLibrary(path);
+	if (t && (out = fopen(t, "a")) != 0) {
+		want = getenv("INLFUNC");
+		if (memcmp(AT(0x1073bba9), "\x8b\x43\x08\x8b\x54\x24\x34", 7) || memcmp(AT(0x1073bc02), "\x8b\x57\x73\x8b\xca", 5)
+			|| memcmp(AT(0x1073b5ae), "\x57\xba\x01\x00\x00\x00", 6)) fprintf(out, "another C2.DLL\n");
+		else {
+			hook(0x1073b5ae, 6, on_function);
+			hook(0x1073bba9, 7, on_site);
+			hook(0x1073bc02, 5, on_accept);
+		}
+	}
+	rc = ((PASS)GetProcAddress((HMODULE)B, "_InvokeCompilerPass@12"))(argc, argv, x);
+	if (out) fclose(out);
+	return rc;
+}
+__declspec(dllexport) void __stdcall AbortCompilerPass(int a)
+{
+	HMODULE h = GetModuleHandle("C2X.DLL");
+	if (out) fflush(out);
+	if (h) ((ABORT)GetProcAddress(h, "_AbortCompilerPass@4"))(a);
+}
+
+===== proxy.def =====
+LIBRARY C2
+
+===== trace.py =====
+"""trace.py OUT [--text FILE] [--func SUBSTR] : compile ui_registration.cpp as verify does on the leased VM with the
+logging C2.DLL; the trace -> OUT.txt, the object -> OUT.obj. Needs ENB_VC6_HOSTS."""
+import sys,os,shutil,argparse,types
+REPO=os.getcwd(); sys.path[:0]=[os.path.join(REPO,'tools','vc6'),os.path.join(REPO,'tools','re')]
+import vc6,libdefs,trybatch
+R=vc6.WORK+r'\inltrace'
+FILE='app/client/ui_registration.cpp'
+def setup():
+    def put(n): vc6.scp(os.path.join(REPO,'.work','reg',n),vc6.remote(R+'\\'+n))
+    vc6.ensure_work(); vc6.ssh(f'cmd /c if not exist "{R}\\bin" mkdir "{R}\\bin"')
+    open('.work/reg/proxy.def','w').write('LIBRARY C2\n')
+    put('proxy.c'); put('proxy.def')
+    src=vc6.vc98('Bin')
+    p=vc6.run_bat([f'cd /d "{R}"',f'copy /y "{src}\\*.exe" bin >nul',f'copy /y "{src}\\*.dll" bin >nul',f'copy /y "{src}\\*.err" bin >nul',
+      'copy /y bin\\C2.DLL bin\\C2X.DLL >nul','cl /nologo /LD /MT proxy.c proxy.def /FeC2.DLL','copy /y C2.DLL bin\\C2.DLL','dir bin\\C2*'])
+    print(p.stdout[-900:],p.stderr[-400:])
+def trace(out,text=None,func='Unknown_5F3770',file=FILE):
+    text=text if text is not None else open(file,encoding='latin1',newline='').read()
+    ov=os.path.join(REPO,'.work','reg','ov',os.path.basename(out)); shutil.rmtree(ov,ignore_errors=True)
+    p=os.path.join(ov,file.replace('/',os.sep)); os.makedirs(os.path.dirname(p))
+    open(p,'w',encoding='latin1',newline='').write(text)
+    plain=vc6.vc_env_lines; log=R+'\\trace.txt'
+    vc6.vc_env_lines=lambda: plain()+[f'set PATH={R}\\bin;%PATH%',f'del /q "{log}" 2>nul',f'set INLTRACE={log}',f'set INLFUNC={func}']
+    try: rc,msg,obj=trybatch.compile_form(vc6,libdefs,ov,file,libdefs.flags_of(os.path.join(REPO,file)),None)
+    finally: vc6.vc_env_lines=plain
+    if not obj: print(msg[-1500:]); return None
+    shutil.copy(obj,out+'.obj'); vc6.scp(vc6.remote(log),out+'.txt')
+    return out+'.txt'
+if __name__=='__main__':
+    a=argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('--text'); a.add_argument('--func',default='Unknown_5F3770'); a.add_argument('--setup',action='store_true')
+    a=a.parse_args()
+    if a.setup: setup()
+    print(trace(a.out,open(a.text,encoding='latin1',newline='').read() if a.text else None,a.func))
+
+===== show.py =====
+import sys,re
+def load(p):
+    rows=[];F=None
+    for l in open(p):
+        if l[0]=='F': F=l.split(); rows=[]; continue
+        if l[0]=='S':
+            d,n,b,t,c,fl,ok,ln,nm=l.split(None,9)[1:10] if 0 else l.split()[1:10]
+            rows.append(dict(d=int(d),n=int(n),b=int(b),t=int(t),c=int(c),fl=int(fl,16),ok=int(ok),ln=int(ln),nm=nm,acc=False))
+        elif l[0]=='+': rows[-1]['acc']=True
+    return F,rows
+def short(n):
+    m=re.match(r'\?\?([0-9_A-Z])(\?\$)?(\w+)',n)
+    if n.startswith('??'): return n[:44]
+    p=n[1:].split('@'); return p[0]+'@'+p[1][:18] if not p[1].startswith('?$') else p[0]+'@'+p[1][2:20]
+if __name__=='__main__':
+    F,r=load(sys.argv[1]); md=int(sys.argv[2]) if len(sys.argv)>2 else 1
+    print(F[1:])
+    i0=None
+    for k,x in enumerate(r):
+        if x['d']>md: continue
+        print('%4d %s%s n%-3d b%-5d t%-5d c%-3d %s ln%d %s'%(k,'  '*(x['d']-1),'+' if x['acc'] else '-',x['n'],x['b'],x['t'],x['c'],'F' if x['fl']&0x2000 else ' ',x['ln'],short(x['nm'])))
+
+===== solve.py =====
+import sys
+sys.path.insert(0,'.work/reg')
+from show import load,short
+def tree(rows):
+    root=[];st=[(0,root)]
+    for x in rows:
+        while st[-1][0]>=x['d']: st.pop()
+        x['kids']=[]; st[-1][1].append(x); st.append((x['d'],x['kids']))
+    return root
+CAP=35000
+def sim(sites,b,t,path,out,N=None):
+    """replay: returns spent,total; out gets (path, accepted)"""
+    b0=b;n=N if N is not None else len(sites)
+    for k,x in enumerate(sites):
+        m=n-k; c=x['c']; force=x['fl']&0x2000
+        acc=x['ok'] and (force or ((c<=40 or b>=c) and t<=CAP))
+        out.append((path+(k,),bool(acc)))
+        if not acc: continue
+        if not force:
+            if c>40: b-=c
+            t+=c
+        s,t2=sim(x['kids'],b//m if b>=0 else -((-b)//m),t,path+(k,),out)
+        b-=s; t=t2+(0 if force else s)
+    return b0-b,t
+if __name__=='__main__':
+    F,r=load('.work/reg/base.txt'); T=tree(r)
+    out=[];s,t=sim(T,16528,8264,(),out)
+    real=[]
+    def walk(ss,p):
+        for k,x in enumerate(ss): real.append((p+(k,),x['acc'])); walk(x['kids'],p+(k,))
+    walk(T,())
+    print('replay equal:',out==real,len(out),len(real),s,t)
+
+===== gen.py =====
+# generic: take a trace, map its sites onto the exact form's decisions by order of names, scan extra caller cost X and E sites
+import sys
+sys.path.insert(0,'.work/reg')
+from solve import *
+import difflib
+Fb,rb=load('.work/reg/base.txt'); B=tree(rb)
+dead=[i for i,x in enumerate(B) if short(x['nm']).startswith('begin@vector') and x['ln'] in (2906,2988)]
+Bs=[x for i,x in enumerate(B) if i not in dead]
+class V:
+    def __init__(s,f):
+        F,r=load(f); s.S=int(F[1]); s.T=tree(r)
+        a=[x['nm'] for x in Bs]; b=[x['nm'] for x in s.T]; s.m={}
+        for i,j,k in difflib.SequenceMatcher(None,a,b,autojunk=False).get_matching_blocks():
+            for q in range(k): s.m[j+q]=i+q
+        s.new=[j for j in range(len(b)) if j not in s.m]; s.gone=[i for i in range(len(a)) if i not in s.m.values()]
+        s.tg={}
+        def walk(ss,p):
+            for k,x in enumerate(ss): s.tg[p+(k,)]=x['acc']; walk(x['kids'],p+(k,))
+        walk(Bs,())
+    def miss(s,X=0,ins=()):
+        L=[];idx=[];d={}
+        for p,c in ins: d.setdefault(p,[]).append(c)
+        for i in range(len(s.T)+1):
+            for c in d.get(i,[]): L.append(dict(d=1,n=0,b=0,t=0,c=c,fl=0xc8,ok=1,ln=0,nm='new',acc=True,kids=[])); idx.append(None)
+            if i<len(s.T): L.append(s.T[i]); idx.append(i)
+        S=s.S+X; out=[]; sim(L,min(35000,2*S),S,(),out); M=[]
+        for p,a in out:
+            o=idx[p[0]]; o=s.m.get(o) if o is not None else None
+            if o is None: continue
+            t=s.tg.get((o,)+p[1:])
+            if t is None: M.append((Bs[o]['ln'],short(Bs[o]['nm']),p[1:],a,'extra'))
+            elif t!=a: M.append((Bs[o]['ln'],short(Bs[o]['nm']),p[1:],a))
+        return M
+    def find(s,ln,sub): return next(j for j in s.m if Bs[s.m[j]]['ln']==ln and sub in s.T[j]['nm'])
+if __name__=='__main__':
+    for f in sys.argv[1:]:
+        v=V(f); print(f,'S',v.S,'sites',len(v.T),'new',[short(v.T[j]['nm']) for j in v.new],'gone',[short(Bs[i]['nm']) for i in v.gone])
+        M=v.miss(); print(' misses',len(M),M[:8])
+        r=v.find(2908,'Get_Instance')
+        for E in range(0,12):
+            for c in (24,):
+                xs=[X for X in range(-200,260,4) if not v.miss(X,[(r,c)]*E)]
+                if xs: print('  E',E,'c',c,'X',xs[0],xs[-1])
+            xs=[X for X in range(-200,300,4) if not v.miss(X,[(len(v.T),24)]*E)]
+            if xs: print('  after the return: E',E,'X',xs[0],xs[-1])
+
+===== cmpobj.py =====
+# cmpobj.py NEW [BASE]: every function of two objects, bytes with relocation fields masked + relocation targets
+import sys,struct,re
+def load(p):
+    d=open(p,'rb').read(); _,ns,_,ps,nsym,oh,_=struct.unpack_from('<HHIIIHH',d,0); st=ps+18*nsym
+    def nm(b): return d[st+struct.unpack_from('<I',b,4)[0]:].split(b'\0',1)[0].decode() if b[:4]==b'\0\0\0\0' else b.rstrip(b'\0').decode()
+    syms={};i=0;fn=[]
+    while i<nsym:
+        e=d[ps+18*i:ps+18*i+18]; v,sec,ty,sc,aux=struct.unpack_from('<IhHBB',e,8); syms[i]=(nm(e[:8]),v,sec,ty,sc)
+        if sec>0 and ty==0x20: fn.append((nm(e[:8]),sec,v))
+        i+=1+aux
+    secs=[]
+    for k in range(ns):
+        h=d[20+oh+40*k:20+oh+40*k+40]; sz,rp,rl,_,nr=struct.unpack_from('<IIIIH',h,16); secs.append((rp,sz,rl,nr))
+    out={}
+    for n,s,v in fn:
+        rp,sz,rl,nr=secs[s-1]; b=bytearray(d[rp+v:rp+sz]); R=[]
+        for q in range(nr):
+            va,si,ty=struct.unpack_from('<IIH',d,rl+10*q)
+            if va>=v:
+                t=syms[si][0]; t=re.sub(r'^\$(SG|L|T)?\d+$',r'$\1',t); t=re.sub(r'\$S\d+|_\$E\d+','$S',t)
+                if t.startswith('$L'): t='$L%x'%0
+                R.append((va-v,ty,t)); b[va-v:va-v+4]=b'\0\0\0\0'
+        out[n]=(bytes(b),R)
+    return out
+def rows(x):
+    import capstone
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32); rel={a:t for a,_,t in x[1]}; r=[]
+    for i in md.disasm(x[0],0):
+        t=i.op_str
+        if i.mnemonic[0]=='j' : t='L'
+        for a in range(i.address,i.address+i.size):
+            if a in rel: t+=' '+rel[a]
+        r.append(i.mnemonic+' '+t)
+    return r
+if __name__=='__main__':
+    import difflib
+    a=load(sys.argv[2] if len(sys.argv)>2 else '.work/reg/base.obj'); b=load(sys.argv[1])
+    print('functions',len(a),len(b),'only base',sorted(set(a)-set(b))[:6],'only new',sorted(set(b)-set(a))[:8])
+    k=0
+    for n in a:
+        if n in b and a[n]!=b[n]:
+            x,y=rows(a[n]),rows(b[n]); m=sum(c.size for c in difflib.SequenceMatcher(None,x,y,autojunk=False).get_matching_blocks())
+            print('DIFF',n[:70],len(a[n][0]),len(b[n][0]),'rows',len(x),len(y),'off',max(len(x),len(y))-m); k+=1
+    print('same',len(set(a)&set(b))-k,'differ',k)
+
+===== forms.py =====
+import sys,os,re,subprocess
+sys.path.insert(0,'.work/reg')
+import trace
+NL=None
+def block(s):
+    """the two card-type blocks: from 'std::vector<...> entry' to the '}' that closes 'if (entry != end)'"""
+    return list(re.finditer(r"std::vector<RegistrationUnknown5A8Struct>::iterator entry = Unknown5A8\.begin\(\);\r?\n\t*std::vector<RegistrationUnknown5A8Struct>::iterator last.*?if \(entry != Unknown5A8\.end\(\)\) \{.*?\r?\n\t*\}",s,re.S))
+def make(decl,body,edits=(),src='.work/reg/nodev.cpp'):
+    s=open(src,encoding='latin1',newline='').read(); nl='\r\n' if '\r\n' in s else '\n'
+    b=[m for m in block(s) if s.count(nl,0,m.start())>1266]; assert len(b)==2
+    for m in reversed(b):
+        k=m.group(0).count(nl); t=body.replace('\n',nl); assert t.count(nl)<=k
+        s=s[:m.start()]+t+nl*(k-t.count(nl))+s[m.end():]
+    for a,c,n in edits:
+        assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,c)
+    if decl:
+        i=s.index('void RegistrationInterface::Unknown_5F3770(int state)'); j=s.rindex(nl,0,i-len(nl)); 
+        # put it into an empty line above the function (no line moves)
+        p=s.rindex(nl+nl,0,i); s=s[:p+len(nl)]+decl+s[p+len(nl):]
+    return s
+def run(tag,s):
+    open(f'.work/reg/{tag}.cpp','w',encoding='latin1',newline='').write(s)
+    if not trace.trace('.work/reg/'+tag,s): print(tag,'COMPILE FAILED'); return
+    import gen,cmpobj
+    v=gen.V(f'.work/reg/{tag}.txt'); M=v.miss()
+    xs=[X for X in range(-120,121,2) if not v.miss(X)]
+    a=cmpobj.load('.work/reg/base.obj'); b=cmpobj.load(f'.work/reg/{tag}.obj'); import difflib
+    D=[]
+    for n in a:
+        if n in b and a[n]!=b[n]:
+            x,y=cmpobj.rows(a[n]),cmpobj.rows(b[n]); m=sum(c.size for c in difflib.SequenceMatcher(None,x,y,autojunk=False).get_matching_blocks())
+            D.append((gen.short(n),len(a[n][0]),len(b[n][0]),max(len(x),len(y))-m))
+    print(f'{tag:12s} S {v.S} sites {len(v.T)} misses {len(M)} X {(xs[0],xs[-1]) if xs else None} new {len(set(b)-set(a))} gone {len(set(a)-set(b))} diffs {D[:5]}',flush=True)
