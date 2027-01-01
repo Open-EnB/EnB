@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5413 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5415 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5838 | 25 |
-| 2 | one namer's description of what it is or does | 16539 | 2870 |
+| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
+| 2 | one namer's description of what it is or does | 16551 | 2870 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15785 | 3990 |
 
 ## For review (score 3 and below)
@@ -4339,11 +4339,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `RegistrationCallbackClass` | `app/client/registration_callback.h:10` | neutral (D10): the server's replies reach the screen through it |
 | 1 | `Unknown_5F00E0` | `app/client/registration_callback.h:15` | neutral: slot 2, empty here (0x5F00E0); the download's middle notice, what it reports not shown |
 | 1 | `Unknown_B90C60` | `app/client/sbase_info.cpp:7` | untagged neutral name |
-| 1 | `unknown04` | `app/client/sbase_info.cpp:9` | untagged neutral name |
 | 1 | `unknown1c` | `app/client/sbase_info.cpp:9` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/sbase_info.cpp:11` | untagged neutral name |
 | 1 | `Unknown1C` | `app/client/sbase_info.cpp:14` | untagged neutral name |
-| 1 | `unknown08` | `app/client/sbase_info.cpp:32` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/sbase_info.cpp:35` | untagged neutral name |
 | 1 | `Unknown05` | `app/client/sbase_info.cpp:43` | untagged neutral name |
 | 1 | `Unknown09` | `app/client/sbase_info.cpp:47` | untagged neutral name |
@@ -4351,7 +4349,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B` | `app/client/sbase_info.cpp:49` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/sbase_info.cpp:50` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/sbase_info.cpp:53` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/sbase_info.cpp:351` | untagged neutral name |
+| 1 | `unknown04` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `unknown05` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `unknown08` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `unknown09` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `unknown0a` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `unknown0b` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `unknown0c` | `app/client/sbase_info.cpp:323` | neutral: parameter of unknown0c |
+| 1 | `Unknown10` | `app/client/sbase_info.cpp:352` | untagged neutral name |
 | 1 | `Unknown_B90C60` | `app/client/sbase_info.h:33` | neutral: by Facility::Type, passed to 0x69F8F0, meaning not shown |
 | 1 | `UNKNOWN_8` | `app/client/sbase_info.h:51` | neutral (D10): no LOUNGE_NPC number gives it |
 | 1 | `UNKNOWN_9` | `app/client/sbase_info.h:52` | neutral (D10): LOUNGE_NPC's 9 (an ico_encyclo icon) |
@@ -10018,7 +10023,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6039E0` | `app/client/ui_registration.cpp:643` | untagged neutral name |
 | 1 | `RegistrationUnknown5A8Struct` | `app/client/ui_registration.cpp:645` | untagged neutral name |
 | 1 | `Unknown5A8` | `app/client/ui_registration.cpp:645` | untagged neutral name |
-| 1 | `Unknown00` | `app/client/ui_registration.cpp:647` | untagged neutral name |
 | 1 | `Get_Unknown198` | `app/client/ui_registration.cpp:661` | untagged neutral name |
 | 1 | `UnknownCA` | `app/client/ui_registration.cpp:667` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_registration.cpp:675` | untagged neutral name |
@@ -10060,7 +10064,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown54` | `app/client/ui_registration.cpp:1483` | untagged neutral name |
 | 1 | `UnknownA8` | `app/client/ui_registration.cpp:1486` | untagged neutral name |
 | 1 | `Unknown_5F9A90` | `app/client/ui_registration.cpp:1501` | untagged neutral name |
-| 1 | `Unknown94` | `app/client/ui_registration.cpp:1507` | untagged neutral name |
+| 1 | `Unknown94` | `app/client/ui_registration.cpp:1504` | untagged neutral name |
 | 1 | `Unknown_5F9EB0` | `app/client/ui_registration.cpp:1747` | untagged neutral name |
 | 1 | `Unknown_5F9C90` | `app/client/ui_registration.cpp:1761` | untagged neutral name |
 | 1 | `Unknown_5FAC90` | `app/client/ui_registration.cpp:1787` | untagged neutral name |
@@ -14266,10 +14270,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_player.h` | `app/shared/auxdata/aux_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_player.h:30` | untagged neutral name |
 | 1 | `aux_projected_decal.h` | `app/shared/auxdata/aux_projected_decal.h:5` | provisional, the type it declares |
-| 1 | `F00` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
-| 1 | `F04` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
-| 1 | `F08` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
-| 1 | `F10` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
 | 1 | `aux_roots.h` | `app/shared/auxdata/aux_roots.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `unknown` | `app/shared/auxdata/aux_roots.h:26` | neutral: parameter of StarBaseAuxDataClass |
 | 1 | `unknown` | `app/shared/auxdata/aux_roots.h:42` | neutral: parameter of PlanetAuxDataClass |
@@ -20601,6 +20601,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Orientation` | `app/client/postate.h:336` | what it holds |
 | 2 | `Position` | `app/client/postate.h:337` | what it holds |
 | 2 | `Time` | `app/client/postate.h:339` | what it holds |
+| 2 | `dir` | `app/client/proj_decal_manager.cpp:58` | builder: from the model's middle to the projector |
+| 2 | `half_size` | `app/client/proj_decal_manager.cpp:67` | builder: half the side of the square the decal covers |
 | 2 | `proj_decal_manager.h` | `app/client/proj_decal_manager.h:11` | builder: beside the client's proj_decal_manager.cpp |
 | 2 | `Lighting` | `app/client/proj_decal_manager.h:29` | from INI key 'Lighting' |
 | 2 | `ProjDecalManagerClass` | `app/client/proj_decal_manager.h:32` | d24: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector) |
@@ -20697,17 +20699,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RegistrationCallbackClass` | `app/client/registration_callback.h:13` | builder: the class's destructor (0x5F00A0 / 0x5F0120) |
 | 2 | `FacilityNames` | `app/client/sbase_info.cpp:7` | builder: tags per name in sbase_info.h |
 | 2 | `text` | `app/client/sbase_info.cpp:17` | builder: the optional NPC text at 0x69759D |
-| 2 | `room_type` | `app/client/sbase_info.cpp:257` | builder: the three room translations in 0x6987A0 |
-| 2 | `Apply_Room_Flag` | `app/client/sbase_info.cpp:301` | builder: set one room attribute if present in the packet |
-| 2 | `flags` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
-| 2 | `bit` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
-| 2 | `flag` | `app/client/sbase_info.cpp:301` | builder: parameter of Apply_Room_Flag |
-| 2 | `mask` | `app/client/sbase_info.cpp:303` | builder: the tested bit |
-| 2 | `enabled` | `app/client/sbase_info.cpp:305` | builder: the packet's value for this bit |
-| 2 | `room` | `app/client/sbase_info.cpp:346` | builder: the room for this packet entry |
-| 2 | `flags` | `app/client/sbase_info.cpp:347` | builder: the one room flag word at 0x69885C |
-| 2 | `booth` | `app/client/sbase_info.cpp:370` | builder: booth table at 0x698E74, 0x642A0D passes the latter to AvatarAmbientClass (was unknown1c) |
-| 2 | `ambient_type` | `app/client/sbase_info.cpp:370` | builder: booth table at 0x698E74, 0x642A0D passes the latter to AvatarAmbientClass (was unknown1c) |
+| 2 | `type` | `app/client/sbase_info.cpp:261` | builder: parameter of Convert_Room_Type |
+| 2 | `type` | `app/client/sbase_info.cpp:274` | builder: parameter of Convert_Facility_Type |
+| 2 | `booth` | `app/client/sbase_info.cpp:291` | builder: parameter of Convert_Booth_Type |
+| 2 | `Convert_Ambient_Type` | `app/client/sbase_info.cpp:307` | builder; was Convert_NPC_Type: 0x642A0D passes the result to AvatarAmbientClass |
+| 2 | `type` | `app/client/sbase_info.cpp:307` | builder: parameter of Convert_Ambient_Type |
+| 2 | `unknown0c` | `app/client/sbase_info.cpp:323` | builder: what it does, its results by the room's members |
+| 2 | `flags` | `app/client/sbase_info.cpp:323` | builder: parameter of unknown0c |
+| 2 | `has_bar` | `app/client/sbase_info.cpp:323` | builder: parameter of unknown0c |
+| 2 | `has_tables` | `app/client/sbase_info.cpp:323` | builder: parameter of unknown0c |
+| 2 | `booth` | `app/client/sbase_info.cpp:375` | builder: the NPC's booth |
+| 2 | `ambient_type` | `app/client/sbase_info.cpp:376` | builder: 0x642A0D passes it to AvatarAmbientClass; was unknown1c |
 | 2 | `sbase_info.h` | `app/client/sbase_info.h:20` | d24: header name assumed from the client's sbase_info.cpp |
 | 2 | `FacilityNames` | `app/client/sbase_info.h:31` | builder: by Facility::Type, shown as text; was Unknown_B90BF8 |
 | 2 | `FacilityIcons` | `app/client/sbase_info.h:32` | builder: by Terminal::Type, the icon's render object; was Unknown_B90C2C |
@@ -23828,6 +23830,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder |
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder: parameter of box |
 | 2 | `gadget` | `app/client/ui_registration.cpp:1012` | builder |
+| 2 | `RegistrationCardTypeMatchStruct` | `app/client/ui_registration.cpp:1259` | builder: order-fit, provisional (the inline sites and the load of the ID); was the loop written out |
+| 2 | `RegistrationCardTypeMatchStruct` | `app/client/ui_registration.cpp:1261` | builder |
+| 2 | `type` | `app/client/ui_registration.cpp:1261` | builder: parameter of RegistrationCardTypeMatchStruct |
+| 2 | `Unknown00` | `app/client/ui_registration.cpp:1262` | builder |
+| 2 | `entry` | `app/client/ui_registration.cpp:1262` | builder: parameter of Unknown00 |
+| 2 | `Type` | `app/client/ui_registration.cpp:1263` | builder: the chosen card type |
+| 2 | `entry` | `app/client/ui_registration.cpp:1504` | builder: the chosen type in the card type list |
+| 2 | `entry` | `app/client/ui_registration.cpp:1707` | builder: the chosen type in the card type list |
 | 2 | `font` | `app/client/ui_registration.cpp:1862` | builder |
 | 2 | `Selected_Number` | `app/client/ui_registration.cpp:2081` | builder; was Selected_Year |
 | 2 | `box` | `app/client/ui_registration.cpp:2081` | builder: parameter of Selected_Number |
@@ -28606,19 +28616,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
 | 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/shared/auxdata/aux_player.h:29` | d24: the class's (its declaration's tag) |
-| 2 | `v` | `app/shared/auxdata/aux_projected_decal.h:11` | builder: parameter of ProjectedDecalClass |
-| 2 | `operator=` | `app/shared/auxdata/aux_projected_decal.h:11` | builder: parameter of ProjectedDecalClass |
-| 2 | `v` | `app/shared/auxdata/aux_projected_decal.h:11` | builder: parameter of ProjectedDecalClass |
-| 2 | `window` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: the field's changed test |
-| 2 | `a` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: parameter of window |
-| 2 | `b` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: parameter of window |
-| 2 | `Type_Name` | `app/shared/auxdata/aux_projected_decal.h:13` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
-| 2 | `Value_To_String` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: the converter family (strconv_lib.h) |
-| 2 | `buf` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: parameter of Value_To_String |
-| 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/shared/auxdata/aux_projected_decal.h:15` | builder: the converter family (strconv_lib.h) |
-| 2 | `text` | `app/shared/auxdata/aux_projected_decal.h:15` | builder: parameter of String_To_Value |
-| 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:15` | builder: parameter of String_To_Value |
+| 2 | `Direction` | `app/shared/auxdata/aux_projected_decal.h:18` | builder; was F00, F04, F08 |
+| 2 | `Scale` | `app/shared/auxdata/aux_projected_decal.h:20` | builder; was F10 |
+| 2 | `Scale` | `app/shared/auxdata/aux_projected_decal.h:22` | builder: the field's equality; its symbols put co.cpp's keys where the client's are (0x701D70, 4 of 64 residues) |
+| 2 | `a` | `app/shared/auxdata/aux_projected_decal.h:22` | builder: parameter of Scale |
+| 2 | `b` | `app/shared/auxdata/aux_projected_decal.h:22` | builder: parameter of Scale |
+| 2 | `sete` | `app/shared/auxdata/aux_projected_decal.h:23` | builder: the field's changed test |
+| 2 | `a` | `app/shared/auxdata/aux_projected_decal.h:23` | builder: parameter of sete |
+| 2 | `b` | `app/shared/auxdata/aux_projected_decal.h:23` | builder: parameter of sete |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_projected_decal.h:24` | builder: the pairs' type-name overload (kv_pair.h's Get_Type passes the value) |
+| 2 | `Value_To_String` | `app/shared/auxdata/aux_projected_decal.h:25` | builder: the converter family (strconv_lib.h) |
+| 2 | `buf` | `app/shared/auxdata/aux_projected_decal.h:25` | builder: parameter of Value_To_String |
+| 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:25` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/auxdata/aux_projected_decal.h:26` | builder: the converter family (strconv_lib.h) |
+| 2 | `text` | `app/shared/auxdata/aux_projected_decal.h:26` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:26` | builder: parameter of String_To_Value |
 | 2 | `StarBaseAuxDataClass` | `app/shared/auxdata/aux_roots.h:22` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
 | 2 | `StarBaseAuxDataClass` | `app/shared/auxdata/aux_roots.h:26` | d24: the class's (the client's root string); the base's argument |
 | 2 | `PlanetAuxDataClass` | `app/shared/auxdata/aux_roots.h:42` | d24: the class's (the client's root string); the base's argument |
@@ -34199,7 +34211,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Rect` | `app/client/rect3d.h:40` | agree qwen+sonnet: what it does |
 | 3 | `On_Complete` | `app/client/registration_callback.h:14` | agree qwen+sonnet; was Unknown_5F00C0 |
 | 3 | `On_Error` | `app/client/registration_callback.h:16` | agree qwen+sonnet; was Unknown_5F0100 |
-| 3 | `Convert_Room_Type` | `app/client/sbase_info.cpp:255` | agree qwen+sonnet: what it does |
+| 3 | `Convert_Room_Type` | `app/client/sbase_info.cpp:261` | agree qwen+sonnet: what it does |
+| 3 | `Convert_Facility_Type` | `app/client/sbase_info.cpp:274` | agree qwen+sonnet: what it does |
+| 3 | `Convert_Booth_Type` | `app/client/sbase_info.cpp:291` | agree qwen+sonnet: what it does |
 | 3 | `REFINERY` | `app/client/sbase_info.h:43` | agree qwen+sonnet: the icon model's name |
 | 3 | `BROWSER` | `app/client/sbase_info.h:47` | agree qwen+sonnet: the icon model's name |
 | 3 | `Terminal` | `app/client/sbase_info.h:57` | agree qwen+sonnet: what it holds |
@@ -38188,10 +38202,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 464 |
+| assert | 467 |
 | kind not stated (old form) | 211 |
 | rtti | 5 |
-| string | 336 |
+| string | 335 |
 | thunk | 37 |
 | thunk A | 170 |
 | thunk B | 3 |
