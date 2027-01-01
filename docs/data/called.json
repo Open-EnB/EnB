@@ -3472,7 +3472,6 @@
 "0xC4163C"
 ],
 "data:?TypeID@?$DeltaTemplate@M@@2HA": [
-"0xC4166C",
 "0xC416AC",
 "0xC416F0"
 ],
@@ -3483,8 +3482,7 @@
 "0xC41588"
 ],
 "data:?TypeID@?$DeltaTemplate@USkillLevelAvailabilityStruct@@@@2HA": [
-"0xC4166C",
-"0xC41670"
+"0xC4166C"
 ],
 "data:?TypeID@?$DeltaTemplate@VDurationClass@@@@2HA": [
 "0xBE3AA4"
@@ -3493,14 +3491,12 @@
 "0xC41590"
 ],
 "data:?TypeID@?$DeltaTemplate@W4EffectGeneratorUsageBF@@@@2HA": [
-"0xC41678",
-"0xC416AC"
+"0xC41678"
 ],
 "data:?TypeID@?$DeltaTemplate@W4FormationState@@@@2HA": [
 "0xC41654"
 ],
 "data:?TypeID@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@2HA": [
-"0xC41688",
 "0xC4168C"
 ],
 "data:?TypeID@?$DeltaTemplate@W4GuildRankType@@@@2HA": [
@@ -3513,7 +3509,6 @@
 "0xC415A8"
 ],
 "data:?TypeID@?$DeltaTemplate@W4ItemStateEnum@@@@2HA": [
-"0xC4168C",
 "0xC41690"
 ],
 "data:?TypeID@?$DeltaTemplate@W4ManufacturingDifficultyEnum@@@@2HA": [
@@ -3529,22 +3524,18 @@
 "0xC41630"
 ],
 "data:?TypeID@?$DeltaTemplate@W4ProfessionType@@@@2HA": [
-"0xC41674",
-"0xC41690"
+"0xC41674"
 ],
 "data:?TypeID@?$DeltaTemplate@W4RaceType@@@@2HA": [
-"0xC41670",
-"0xC416F0"
+"0xC41670"
 ],
 "data:?TypeID@?$DeltaTemplate@W4TargetGeneratorSummaryBF@@@@2HA": [
-"0xC41678",
 "0xC41688"
 ],
 "data:?TypeID@?$DeltaTemplate@W4WW3DLightAttenuationType@@@@2HA": [
 "0xC41564"
 ],
 "data:?TypeID@?$DeltaTemplate@_N@@2HA": [
-"0xC41674",
 "0xC416AC",
 "0xC416F0"
 ],

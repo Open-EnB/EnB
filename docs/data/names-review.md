@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5338 | 211 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5858 | 25 |
-| 2 | one namer's description of what it is or does | 16436 | 2879 |
+| 2 | one namer's description of what it is or does | 16437 | 2879 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15788 | 3995 |
 
 ## For review (score 3 and below)
@@ -19561,6 +19561,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scene` | `app/client/interface_static_sort_list.h:129` | builder: parameter of Render |
 | 2 | `camera` | `app/client/interface_static_sort_list.h:129` | builder: parameter of Render |
 | 2 | `signal_map` | `app/client/intrface.cpp:41` | builder; was _map: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak) |
+| 2 | `sender` | `app/client/intrface.cpp:150` | builder: the signal map's sender; a local: the client's unwind funclet 0xAAE0D8 has one frame slot more than with a cast |
 | 2 | `manager` | `app/client/intrface.cpp:197` | builder |
 | 2 | `manager` | `app/client/intrface.cpp:228` | builder |
 | 2 | `keep` | `app/client/intrface.cpp:278` | builder |
