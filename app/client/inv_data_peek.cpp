@@ -1,9 +1,9 @@
 // Earth & Beyond client (reconstruction): app\client\inv_data_peek.cpp, a view of an inventory list
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\inv_data_peek.cpp' at 0xB8FFCC). Notes at the end.
-
+#include "shared/auxdata/rtti.h"
+#include "shared\auxdata/auxdata.h"	// (as in ui_trade.cpp: 0x689AF0 reads '..\shared\auxdata/auxdata.h', the casts '..\shared/auxdata/rtti.h')
 #include "shared/auxdata/aux_item.h"	// the item family's constructors (0x68B280 numbers them); <string.h> through aux_roots.h
 #include "inv_data_peek.h"
-
 static const char *ItemFieldNames[14] = {	// 0xB8FEB4  // NAME 2: describes what it does
 	"ItemTemplateID", "StackCount", "Price", "AveCost", "Structure", "ReadyTime", "TargetRange", "ItemState",
 	"Quality", "InstanceInfo", "InstanceActivatedEffectInfo", "InstanceEquipEffectInfo", "BuilderName", "Effects"

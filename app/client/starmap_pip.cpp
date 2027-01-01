@@ -967,19 +967,19 @@ void StarmapPIPClass::Unknown_7C1510(bool arg)
 
 
 
-
 // @0x7C1770
 void StarmapPIPClass::Set_Center(float x, float y)
 {
 	if (Unknown50) {
-		FAIL_IF(!Camera) return;
+		const RefCountPtr<CameraClass> &camera = Camera;	// NAME 5 assert ('!camera', 0x7C1770's FAIL_IF text)
+		FAIL_IF(!camera) return;
 		x = WWMath::Clamp(x, MapMin.X, MapMax.X);
 		y = WWMath::Clamp(y, MapMin.Y, MapMax.Y);
 		Unknown68.X = x * CurMult;
 		Unknown68.Y = y * CurMult;
 		Vector3 pos = Unknown68;
 		Unknown_491550(&pos.X, &pos.Y);
-		Camera->Set_Position(pos);
+		camera->Set_Position(pos);
 		int left = (int)(pos.X - ViewportSize.X * 0.5f);
 		int top = (int)(ViewportSize.Y * 0.5f + pos.Y);
 		int right = (int)(ViewportSize.X * 0.5f + pos.X);
