@@ -19,7 +19,7 @@ int ClientItemAttributeProperty::Unknown_08()  // NAME 1 neutral: the slot, use 
 	return(Unknown3C);
 }
 
-std::string ClientItemAttributeProperty::Get_Tooltip()
+std::string ClientItemAttributeProperty::Get_Tooltip_Text() const
 {
 	return(Tooltip);
 }

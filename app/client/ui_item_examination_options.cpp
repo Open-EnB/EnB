@@ -77,7 +77,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &
 	Add_Element(Toggle);
 	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("OPTION00_IEI00", option->Label, 0x12);
 	Add_Element(label);
-	std::string tooltip = option->Get_Tooltip();
+	std::string tooltip = option->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());

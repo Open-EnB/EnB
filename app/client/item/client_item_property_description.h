@@ -30,7 +30,7 @@ private:
 public:
 	virtual ~ClientItemDescriptionProperty();											// 0x529DA0 (deleting 0x529D70)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual int Unknown_08();																// +0x08 0x529E10  // NAME 1: neutral (D10)
-	virtual std::string Get_Tooltip();														// +0x0C 0x529E30 ('description')  // NAME 2: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2)
+	virtual std::string Get_Tooltip_Text() const;														// +0x0C 0x529E30 ('description')  // NAME 5 thunk probable: 8 overrides on order, gapguess na2c; was Get_Tooltip
 	virtual void Accept(ClientItemPropertyVisitorClass *visitor);							// +0x10 0x529F40 (the visitor's +0x0C)
 
 	std::string Description;																// +0x08  // NAME 3 agree qwen+sonnet: what it holds (the item's +0x24)

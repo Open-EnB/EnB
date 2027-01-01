@@ -19,7 +19,7 @@ int ClientItemNameProperty::Unknown_08()
 	return(0);
 }
 
-std::string ClientItemNameProperty::Get_Tooltip()
+std::string ClientItemNameProperty::Get_Tooltip_Text() const
 {
 	return("name tooltip");
 }

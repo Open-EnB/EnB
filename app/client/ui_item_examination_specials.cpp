@@ -65,7 +65,7 @@ UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass(const RefCoun
 		RefCountPtr<DynamicWindowTextClass> text = DynamicWindowTextClass::Create(font.c_str(), it->Text, 0x90);
 		Add_Element(text);
 	}
-	std::string tooltip = special->Get_Tooltip();
+	std::string tooltip = special->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());

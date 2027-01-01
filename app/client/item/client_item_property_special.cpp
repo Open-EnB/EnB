@@ -17,7 +17,7 @@ int ClientItemSpecialProperty::Unknown_08()	// NAME 1 neutral
 	return(Unknown1C);
 }
 
-std::string ClientItemSpecialProperty::Get_Tooltip()
+std::string ClientItemSpecialProperty::Get_Tooltip_Text() const
 {
 	return(Tooltip);
 }

@@ -43,7 +43,7 @@ int ClientItemIconProperty::Unknown_08()
 	return(0);
 }
 
-std::string ClientItemIconProperty::Get_Tooltip()
+std::string ClientItemIconProperty::Get_Tooltip_Text() const
 {
 	return("category tooltip");
 }

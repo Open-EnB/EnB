@@ -64,7 +64,7 @@ ItemAttributeObject::ItemAttributeObject(const RefCountPtr<ClientItemAttributePr
 	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);
 	value->Add_Element(units);
 	Add_Element(value);
-	std::string tooltip = attribute->Get_Tooltip();
+	std::string tooltip = attribute->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());
