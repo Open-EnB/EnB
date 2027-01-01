@@ -168,7 +168,7 @@ void RefineryInterface::Activate()
 			Unknown0F4[i]->Set_Sort_Level(RowButtons[i]->Peek_Render_Obj()->Get_Sort_Level() - 1);
 			Unknown0F4[i]->Change_Text("", 0);
 		}
-		StarbaseView->Unknown_69DC40();
+		StarbaseView->Show_Backdrop();
 		Unknown0B4->Activate();
 		ResultStrip->Activate();
 		MeshInterfaceClass::Activate();
@@ -188,7 +188,7 @@ void RefineryInterface::Activate()
 void RefineryInterface::Deactivate()
 {
 	State = UI_CLOSED;
-	StarbaseView->Unknown_69DC60();
+	StarbaseView->Hide_Backdrop();
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Client->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
 	Client->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 0));
@@ -293,7 +293,7 @@ bool RefineryInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			StarbaseView->Unknown_69F440();
+			StarbaseView->Request_Close();
 			return(true);
 		case 5:
 		case 6:

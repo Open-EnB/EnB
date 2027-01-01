@@ -156,7 +156,7 @@ StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view
 StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 {
 	WW3D::Set_Thumbnail_Enabled(true);
-	SBaseView->Unknown_69DC60();
+	SBaseView->Hide_Backdrop();
 	Deactivate();
 	ShipPreview->Unknown_80();
 	ShipPreview->Unknown_80C180();
@@ -189,7 +189,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 // @0x618CA0
 void StarbaseShipCustomizeInterface::One_Time()
 {
-	SBaseView->Unknown_69DC40();
+	SBaseView->Show_Backdrop();
 	InterfaceSortScopeClass sort(this);
 	Desc = ShipCustomizationDesc(); ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
 	d->Set_Race(Unknown_61E8B0()[4]);
@@ -724,7 +724,7 @@ void StarbaseShipCustomizeInterface::Process_Frame_Input()
 			}
 			Send_Recustomize_Done();
 		}
-		SBaseView->Unknown_69F440();
+		SBaseView->Request_Close();
 	}
 	if (SBaseView->Get_Unknown34()->Is_Active() && !IsMessageBoxUp) {
 		IsMessageBoxUp = true;

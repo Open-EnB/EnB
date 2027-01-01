@@ -428,7 +428,7 @@ void ManufacturingInterface::Activate()
 			RowValueTexts[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
 			RowValueTexts[i]->Change_Text("", 0);
 		}
-		StarbaseView->Unknown_69DC40();
+		StarbaseView->Show_Backdrop();
 		Unknown0B4->Activate();
 		ResultStrip->Activate();
 		OverStrip->Activate();
@@ -450,7 +450,7 @@ void ManufacturingInterface::Activate()
 void ManufacturingInterface::Deactivate()
 {
 	State = UI_CLOSED;
-	StarbaseView->Unknown_69DC60();
+	StarbaseView->Hide_Backdrop();
 	IsComponentPanelShown = false;
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
@@ -552,7 +552,7 @@ bool ManufacturingInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			StarbaseView->Unknown_69F440();
+			StarbaseView->Request_Close();
 			return(true);
 		case 2:
 		case 3:

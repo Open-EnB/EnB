@@ -176,7 +176,7 @@ void JobsInterface::Activate()
 		Unknown_5A32B0();
 		Unknown0B0->Change_View(View, true);
 		if (sclient->StarbaseView) {
-			sclient->StarbaseView->Unknown_69DC40();
+			sclient->StarbaseView->Show_Backdrop();
 		}
 		MeshInterfaceClass::Activate();
 		Update_Slots();
@@ -194,7 +194,7 @@ void JobsInterface::Deactivate()
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
 		if (sclient->StarbaseView) {
-			sclient->StarbaseView->Unknown_69DC60();
+			sclient->StarbaseView->Hide_Backdrop();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 9, 0));
 		Unknown0B0->Deactivate();
@@ -217,7 +217,7 @@ bool JobsInterface::Process_Input(int key)
 		switch (key) {
 			case 2:
 				SoundLibrary::Play_2D_Sound("INTERFACE_MenuSlide01C.wav", 2);
-				(View->Unknown_30())->Unknown_69F440();
+				(View->Unknown_30())->Request_Close();
 				return(true);
 			case 3:
 				Unknown_5A3440(0);

@@ -188,7 +188,7 @@ void AnalyzeDismantleInterface::Activate()
 		Unknown118 = sclient->PDAWindow->Open_Window(false);
 		TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 		Unknown_545610();
-		Unknown0D0->Unknown_69DC40();
+		Unknown0D0->Show_Backdrop();
 		Unknown0D4->Activate();
 		ResultStrip->Activate();
 		OverStrip->Activate();
@@ -214,7 +214,7 @@ void AnalyzeDismantleInterface::Deactivate()
 
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		Client->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 0));
-		Unknown0D0->Unknown_69DC60();
+		Unknown0D0->Hide_Backdrop();
 		Unknown0D4->Deactivate();
 		ResultStrip->Deactivate();
 		OverStrip->Deactivate();
@@ -407,7 +407,7 @@ bool AnalyzeDismantleInterface::Process_Input(int key)
 		switch (key) {
 			case 1:
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-				Unknown0D0->Unknown_69F440();
+				Unknown0D0->Request_Close();
 				return(true);
 			case 5:
 				SoundLibrary::Play_2D_Sound("analyze_1.wav", 2);

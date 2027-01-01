@@ -1596,7 +1596,7 @@ bool LoungeNPCPacketClass::Process_Packet(void *instance)
 	WWPROFILE("LoungeNPCPacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
-		sclient->StarbaseView->Unknown_6A0FD0(this);
+		sclient->StarbaseView->Load_Starbase_Info(this);
 	}
 	return(true);
 }
@@ -2086,9 +2086,9 @@ bool TradePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: t
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
-			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;  // NAME 2 builder
-			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
-			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
+			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Set_Action_Flags(8); break;  // NAME 2 builder
+			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
+			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;
 			case 4: trade->Unknown_5E2F70(false); break;
 			case 5: trade->Unknown_5E3050(true); break;
@@ -2320,7 +2320,7 @@ bool StarbaseAvatarUpdatePacketClass::Process_Packet(void *instance)
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	int room;  // NAME 2 builder: the starbase's room (a named result, D303 source)
 	if (!starbase || (room = starbase->Room) != Room || !starbase->Active) return(true);
-	starbase->Unknown_63E5C0(AvatarID, Orient, &Vector3(Unknown14, Unknown18, Unknown1C), ActionFlag);
+	starbase->Update_Starbase_Avatar(AvatarID, Orient, &Vector3(Unknown14, Unknown18, Unknown1C), ActionFlag);
 	return(true);
 }
 
@@ -2335,7 +2335,7 @@ bool StarbaseAvatarRoomUpdatePacketClass::Process_Packet(void *instance)
 	if (!sclient->StarbaseView) return(true);
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (!starbase || !starbase->Active) return(true);
-	starbase->Unknown_63CF30(AvatarID, NewRoom);
+	starbase->Change_Avatar_Room(AvatarID, NewRoom);
 	return(true);
 }
 
@@ -3446,7 +3446,7 @@ bool RecustomizeAvatarUpdatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
-	starbase->Unknown_6437A0(Unknown118, &Desc);
+	starbase->Recustomize_Avatar(Unknown118, &Desc);
 	return(true);
 }
 

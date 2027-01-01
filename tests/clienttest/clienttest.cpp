@@ -1441,19 +1441,19 @@ static void Test_Verbs(SpaceClientClass *client)
 class StarbaseInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	void Clienttest_Unknown_63CF30(int avatar_id, int new_room);
-	void Clienttest_Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action);
-	void Clienttest_Unknown_6437A0(int unknown, AvatarDescriptionClass *desc);
-	void Clienttest_Unknown_640110(int state);
+	void Clienttest_Change_Avatar_Room(int avatar_id, int new_room);
+	void Clienttest_Update_Starbase_Avatar(int avatar_id, float orient, Vector3 *position, int action);
+	void Clienttest_Recustomize_Avatar(int unknown, AvatarDescriptionClass *desc);
+	void Clienttest_Set_Action_Flags(int state);
 };
 static std::string Starbase_Log;
-void StarbaseInterface::Clienttest_Unknown_63CF30(int avatar_id, int new_room)
+void StarbaseInterface::Clienttest_Change_Avatar_Room(int avatar_id, int new_room)
 {
 	char b[64];
 	sprintf(b, "63CF30(%d, %d) ", avatar_id, new_room);
 	Starbase_Log += b;
 }
-void StarbaseInterface::Clienttest_Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action)
+void StarbaseInterface::Clienttest_Update_Starbase_Avatar(int avatar_id, float orient, Vector3 *position, int action)
 {
 	char b[96];
 	sprintf(b, "63E5C0(%d, %g, (%g %g %g), %d) ", avatar_id, orient, position->X, position->Y, position->Z, action);
@@ -1530,7 +1530,7 @@ static void Test_Starbase(SpaceClientClass *client)
 // the real StarbaseAvatarCreationInterface method (ui_avatar_cust.h, app.lib(ui_avatar_cust.obj)): it copies the costs to the
 // window's +0x390 and sets +0x3CC, which the test reads back on a zeroed window of the class's size (0x3D0).
 static std::string Recustomize_Log;
-void StarbaseInterface::Clienttest_Unknown_6437A0(int unknown, AvatarDescriptionClass *desc)
+void StarbaseInterface::Clienttest_Recustomize_Avatar(int unknown, AvatarDescriptionClass *desc)
 {
 	char t[64];
 	sprintf(t, "6437A0(%d, %s) ", unknown, desc ? "desc" : "NULL");
@@ -1696,7 +1696,7 @@ static void Test_CTA(SpaceClientClass *client)
 // MESSAGE_CHATSTREAM: no avatar for ShipID, nothing happens (0x74C840 finds none). FIND_MEMBER: the chat panel's
 // +0xF8 interface's slot +0x90 result's +0xA8 (ui_groupfind.cpp) gets the packet (0x59A400) when its +0x7C is set.
 static std::string Trade_Log;
-void StarbaseInterface::Clienttest_Unknown_640110(int state) { char b[32]; sprintf(b, "640110(%d) ", state); Trade_Log += b; }
+void StarbaseInterface::Clienttest_Set_Action_Flags(int state) { char b[32]; sprintf(b, "640110(%d) ", state); Trade_Log += b; }
 static void *Trade_Table[64];
 static void Trade_58_Slot() { Trade_Log += "+58 "; }
 static void Trade_5C_Slot() { Trade_Log += "+5C "; }

@@ -1298,7 +1298,7 @@ void SpaceClientClass::Render()
 	RenderObjClass *camera;	// NAME 2 builder
 	if (Is_In_Space()) {
 		camera = (RenderObjClass *)Unknown12B8;
-		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
+		if (camera == NULL) camera = StarbaseView->RoomCamera.Peek();
 	} else {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = MainView->Unknown_7C();
@@ -3508,7 +3508,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	}
 	if (stricmp(text, "/starbase reset") == 0 && Is_In_Space()) {
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
-		starbase->Unknown_640150();
+		starbase->Move_To_Safe_Spot();
 		return(true);
 	}
 	if (stricmp(text, "/deco") == 0) {
@@ -4558,8 +4558,8 @@ bool SpaceClientClass::Unknown_74D8B0(ClientObjectClass *co)	// 0x74D8B0
 // its +0x174 object's +0x18C is set
 void SpaceClientClass::Unknown_74D950()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	if (Is_In_Space() && StarbaseView->Unknown174) {
-		StarbaseView->Unknown174->Unknown18C = true;
+	if (Is_In_Space() && StarbaseView->HangarUI) {
+		StarbaseView->HangarUI->RebuildShip = true;
 	}
 }
 
@@ -5311,7 +5311,7 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 n
 		if (!StarbaseView) return;
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;
-		starbase->Unknown_6425D0(sender.c_str(), color);
+		starbase->Show_Avatar_Chat_Bubble(sender.c_str(), color);
 	} else {
 		ClientObjectClass *object = Find_Object(sender.c_str());	// NAME 2 builder
 		if (!object) {
