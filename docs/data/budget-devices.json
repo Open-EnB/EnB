@@ -411,7 +411,7 @@
  "summary": {
   "freesets": {},
   "functions_held": 124,
-  "held_pairs": 14,
+  "held_pairs": 15,
   "kinds": {
    "budget-other": {
     "error": 0,
@@ -448,13 +448,13 @@
    },
    "dead-read": {
     "error": 0,
-    "evidenced": 8,
+    "evidenced": 9,
     "exact": 14,
     "free": 2,
     "gains": 0,
-    "holds": 9,
+    "holds": 10,
     "marked": 1,
-    "measured": 11,
+    "measured": 12,
     "rows": 15
    },
    "dead-store": {
@@ -509,7 +509,7 @@
   {"address": "0x6CA0C0", "exact": true, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [146, 158], "measure": {"base_exact": 10, "form": "r0_deadread_6CA0C0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "both exact (device not needed)"},
   {"address": "0x7BCA70", "exact": true, "file": "app/client/radar_system.cpp", "found": "code: accessor Get_Radius x1", "function": "RadarSystem::Unknown_7BCA70", "hint": "63 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [111], "measure": {"base_exact": 40, "form": "r0_deadread_7BCA70", "gained": [], "lost": ["0x7BCA70"], "lost_ledger": ["0x7BCA70"], "mixed": false, "verdict": "holds"}, "size": 2608, "source": "avatar->Get_Radius();", "status": "budget-held, client-evidenced: client bytes: the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"},
   {"address": "0x5CC9D0", "exact": true, "file": "app/client/ui_option_font.cpp", "found": "code: if (0) x1", "function": "OptionFontInterface::One_Time", "hint": "2 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [173], "measure": {"base_exact": 53, "form": "r0_deadread_5CC9D0", "gained": [], "lost": [], "lost_ledger": [], "mixed": false, "verdict": "free"}, "size": 1201, "source": "if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }", "status": "both exact (device not needed)"},
-  {"address": "0x5629E0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_Sort_Level x1", "function": "ChatPanelInterface::One_Time", "kind": "dead-read", "lines": [454], "size": 1102, "source": "Buttons[i]->FontStyle->Get_Sort_Level();", "status": "unmeasured"},
+  {"address": "0x5629E0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_Sort_Level x1", "function": "ChatPanelInterface::One_Time", "kind": "dead-read", "lines": [454], "measure": {"base_exact": 152, "form": "r0_deadread_5629E0", "gained": [], "lost": ["0x5629E0"], "lost_ledger": ["0x5629E0"], "mixed": false, "verdict": "holds"}, "size": 1102, "source": "Buttons[i]->FontStyle->Get_Sort_Level();", "status": "budget-held, client-evidenced: client bytes: 0x562B93 calls FontStyle slot +0x168 (FontSys vtable 0xAFECB4, via 0x40E09D to DynamicMeshClass::Get_Sort_Level 0x67E950) and discards the result"},
   {"address": "0x6FD310", "exact": true, "file": "app/client/co.cpp", "found": "comment", "function": "ClientObjectClass::Unknown_6FD310", "kind": "dead-read", "lines": [1785], "size": 920, "source": "0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot", "status": "client-evidenced: not a device: the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"},
   {"address": "0x7ED6C0", "exact": true, "file": "app/client/meshsnd.cpp", "found": "code: accessor Is_Playing x1", "function": "MeshSoundClass::Update", "kind": "dead-read", "lines": [181], "measure": {"base_exact": 20, "form": "r0_deadread_7ED6C0", "gained": [], "lost": ["0x7ED6C0"], "lost_ledger": ["0x7ED6C0"], "mixed": false, "verdict": "holds"}, "size": 726, "source": "Sound->Is_Playing();", "status": "budget-held, client-evidenced: client bytes: the client's own virtual call +0xC4 (Is_Playing) at 0x7ED700"},
   {"address": "0x5CF9B0", "exact": true, "file": "app/client/option.h", "found": "comment", "function": "Get_Instance", "kind": "dead-read", "lines": [98], "size": 599, "source": "(inline: the inventory windows' constructors 0x5CF9B0 / 0x656FF0 spend one unit of the inline budget on it, the client's inline decisions without a dead read)  // NAME 2 builder: what it returns, the getter of Set_Instance", "status": "client-evidenced: accessor: the getter of the client's own Set_Instance 0x7F1840 (the instance 0xBE8B38); the comment's 'dead read' says there is none"},
