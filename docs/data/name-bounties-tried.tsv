@@ -110,3 +110,7 @@ LoginUnknown18Class	wordsearch.py, 1,500 words depth 2; control ClientLegoInterf
 RegistrationUnknown5A8Struct	wordsearch.py, 1,500 words depth 2; control ClientLegoInterface 16/16 (the first pass of the night)	miss	na2	2027-01-01
 InputActionRecord	wordsearch.py, 1,500 words depth 2; control ClientLegoInterface 16/16 (the first pass of the night)	miss	na2	2027-01-01
 LightEnvironmentClass	wordsearch.py, 1,500 words depth 2; control ClientLegoInterface 16/16 (the first pass of the night)	miss	na2	2027-01-01
+FontAudioInstance	FontAudioInstance	FOUND 12/15	na2	2027-01-01
+InputActionRecord	InputActionRecord	FOUND 8/13	na2	2027-01-01
+FrameTimerInt	FrameTimerInt	FOUND 7/9	na2	2027-01-01
+MovableDynamicWindowInterface	MovableDynamicWindowInterface	FOUND 4/9	na2	2027-01-01

@@ -11,6 +11,10 @@ The name is known; the work is the rename in the source (claim it: `python tools
 
 | Our name | The original | Slots hit | Payout | Declared in |
 |---|---|---|---|---|
+| `FontAudioInstance` | `FontAudioInstance` | 12/15 | 14 |  |
+| `InputActionRecord` | `InputActionRecord` | 8/13 | 12 |  |
+| `FrameTimerInt` | `FrameTimerInt` | 7/9 | 9 |  |
+| `MovableDynamicWindowInterface` | `MovableDynamicWindowInterface` | 4/9 | 9 |  |
 | `CallbackClass` | `Callback` | 7/63 | 7 | app/shared/callback_manager.h:13 |
 
 ## Open bounties
@@ -27,7 +31,7 @@ client.exe's thunk table, and testing one takes seconds and needs neither the cl
 them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass::SectorData`). Record a FOUND with
 `--record --by YOU` and send the row, or the rename itself, as a pull request.
 
-149 names here, of 343 open ones with enough slots to prove.
+145 names here, of 339 open ones with enough slots to prove.
 
 | # | Our name | Payout | Slots | Groups | Tried | Declared in |
 |---|---|---|---|---|---|---|
@@ -41,142 +45,138 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 8 | `SettingsStoreClass` | 23 | 25 | 24 | 1 |  |
 | 9 | `ShipCustomizationMetal` | 22 | 23 | 20 | 1 |  |
 | 10 | `KeyDefinitionClass` | 21 | 37 | 36 |  |  |
-| 11 | `Sub14CImplClass` | 20 | 21 | 20 |  | app/client/unknown_7dfed0.h:12 |
-| 12 | `RegistrationComboStruct` | 20 | 20 | 20 |  | app/client/ui_registration.h:50 |
-| 13 | `UIStarbaseUnknownCCClass` | 20 | 20 | 20 |  | app/client/sbaseview.h:80 |
-| 14 | `Sub14CUnknown18Class` | 19 | 24 | 24 |  | app/client/unknown_7e1e40.h:13 |
-| 15 | `StarbaseShipCustGadgetStruct` | 19 | 19 | 18 |  | app/client/ui_ship_cust.h:32 |
-| 16 | `RadarSystemDataCacheClass` | 18 | 21 | 21 |  | app/client/radar_system_data_cache.h:26 |
-| 17 | `ClientItemPropertyVisitorClass` | 18 | 18 | 10 |  | app/client/ui_item_examination_property_router.h:39 |
-| 18 | `RegistrationButtonStruct` | 18 | 18 | 18 |  | app/client/ui_registration.h:77 |
-| 19 | `ShipCustGadgetStruct` | 18 | 18 | 18 |  | app/client/ui_shipcust.h:56 |
+| 11 | `Sub14CImplClass` | 20 | 21 | 20 | 1 | app/client/unknown_7dfed0.h:12 |
+| 12 | `RegistrationComboStruct` | 20 | 20 | 20 | 1 | app/client/ui_registration.h:50 |
+| 13 | `UIStarbaseUnknownCCClass` | 20 | 20 | 20 | 1 | app/client/sbaseview.h:80 |
+| 14 | `Sub14CUnknown18Class` | 19 | 24 | 24 | 1 | app/client/unknown_7e1e40.h:13 |
+| 15 | `StarbaseShipCustGadgetStruct` | 19 | 19 | 18 | 1 | app/client/ui_ship_cust.h:32 |
+| 16 | `RadarSystemDataCacheClass` | 18 | 21 | 21 | 1 | app/client/radar_system_data_cache.h:26 |
+| 17 | `ClientItemPropertyVisitorClass` | 18 | 18 | 10 | 1 | app/client/ui_item_examination_property_router.h:39 |
+| 18 | `RegistrationButtonStruct` | 18 | 18 | 18 | 1 | app/client/ui_registration.h:77 |
+| 19 | `ShipCustGadgetStruct` | 18 | 18 | 18 | 1 | app/client/ui_shipcust.h:56 |
 | 20 | `ClientItemPropertySpecialLineStruct` | 17 | 20 | 19 | 1 | app/client/item/client_item_property_special.h:27 |
-| 21 | `DefinitionRefCount` | 17 | 18 | 18 |  | app/shared/definition_manager.h:31 |
-| 22 | `FontManager` | 17 | 17 | 15 |  |  |
-| 23 | `RegistrationTextStruct` | 17 | 17 | 17 |  | app/client/ui_registration.h:58 |
-| 24 | `Unknown_466920Class` | 17 | 17 | 15 |  | app/shared/unknown_466920.h:20 |
-| 25 | `MemoryServerClass` | 16 | 17 | 17 |  | app/common/memconn.h:71 |
-| 26 | `UISInfoCornerClass` | 16 | 16 | 12 |  | app/client/ui_sinfo.h:13 |
-| 27 | `UIMFDValueStruct` | 15 | 15 | 15 |  | app/client/ui_mfd.h:17 |
-| 28 | `FontAudioInstance` | 14 | 15 | 11 |  |  |
-| 29 | `KeyIdStruct` | 14 | 14 | 14 |  | app/client/control_keys_manager.h:55 |
-| 30 | `PaymentTypeEnum` | 14 | 14 | 13 |  |  |
-| 31 | `SubsBundleStruct` | 13 | 15 | 15 |  | app/client/unknown_7cef30.h:98 |
-| 32 | `UIScutBarClass` | 13 | 15 | 15 |  | app/client/ui_scut.h:38 |
-| 33 | `SubsGameFeatureStruct` | 13 | 14 | 14 |  | app/client/unknown_7cef30.h:132 |
-| 34 | `PxAccurateSphereCallback` | 13 | 13 | 11 |  | app/shared/px_callback_accurate.h:124 |
-| 35 | `StarbaseLightsManagerClass` | 13 | 13 | 13 |  |  |
-| 36 | `UIMFDExtendedContextHarvestableClass` | 12 | 22 | 20 |  | app/client/ui_mfd_extended_context_harvestable.h:15 |
-| 37 | `LoginUnknown18Class` | 12 | 15 | 15 |  | app/client/smouse.h:17 |
-| 38 | `RegistrationUnknown5A8Struct` | 12 | 14 | 14 |  | app/client/unknown_7cef30.h:45 |
-| 39 | `InputActionRecord` | 12 | 13 | 13 |  |  |
-| 40 | `LightEnvironmentClass` | 12 | 12 | 12 |  | ww3d2/lightenvironment.h:72 |
-| 41 | `LoungeNPCNPCStruct` | 12 | 12 | 12 |  | app/packets/pkloungenpc.h:44 |
-| 42 | `PacketStatsStruct` | 12 | 12 | 12 |  | app/common/dbgconn.h:28 |
-| 43 | `PersonalityManagerClass` | 12 | 12 | 12 |  |  |
-| 44 | `PxAccurateOverlapStruct` | 12 | 12 | 12 |  | app/shared/px_callback_accurate.h:32 |
-| 45 | `UIGroupFindPlayerInfoClass` | 12 | 12 | 11 |  | app/client/ui_groupfind.h:17 |
-| 46 | `UnknownObjectInfluenceClass` | 12 | 12 | 11 |  | app/client/influence.h:30 |
-| 47 | `ItemEffectDescriptionClass` | 11 | 13 | 12 |  | app/common/item_effect_description.h:30 |
-| 48 | `RegistrationUnknown568Struct` | 11 | 13 | 13 |  | app/client/unknown_7cef30.h:158 |
-| 49 | `KVFilterEncoderClass` | 11 | 12 | 11 |  | app/shared/kv_encoder.h:41 |
-| 50 | `Unknown619280Class` | 11 | 12 | 12 |  | app/client/decal.h:18 |
-| 51 | `CordStatsClass` | 11 | 11 | 11 |  | app/wwudp/unknown_85bf30.h:23 |
-| 52 | `HtmlGifImageClass` | 11 | 11 | 10 |  |  |
-| 53 | `ItemInfoEnum` | 11 | 11 | 10 |  | app/common/item_info.h:30 |
-| 54 | `LoungeNPCRoomStruct` | 11 | 11 | 11 |  | app/packets/pkloungenpc.h:25 |
-| 55 | `MemoryListenerClass` | 11 | 11 | 10 |  | app/common/memconn.h:78 |
-| 56 | `PxAccurateBoxCallback` | 11 | 11 | 9 |  | app/shared/px_callback_accurate.h:101 |
-| 57 | `PxPollAccurateCallback` | 11 | 11 | 8 |  | app/shared/px_callback_poll.h:49 |
-| 58 | `ShortcutDataStruct` | 11 | 11 | 10 |  | app/client/ui_scut_gadgets.h:20 |
-| 59 | `UIPTMisClass` | 11 | 11 | 10 |  | app/client/ui_ptmis.h:36 |
-| 60 | `UIPTNewClass` | 11 | 11 | 10 |  | app/client/ui_ptnew.h:36 |
-| 61 | `UIPTPplClass` | 11 | 11 | 10 | 1 | app/client/ui_ptppl.h:39 |
-| 62 | `Unknown67D360Class` | 11 | 11 | 11 |  | app/client/env_map_manager.h:34 |
-| 63 | `Unknown_AvatarQueueStruct` | 11 | 11 | 11 |  | app/client/avatar.h:22 |
-| 64 | `HWND__` | 10 | 13 | 13 |  |  |
-| 65 | `UIScutProxyGadgetClass` | 10 | 13 | 12 |  | app/client/gd_scut_proxy.h:24 |
-| 66 | `Unknown_671300Class` | 10 | 11 | 9 |  | app/client/unknown_671300.h:21 |
-| 67 | `ActiveIteratorsClass` | 10 | 10 | 5 |  | app/shared/active_iterators.h:12 |
-| 68 | `BonePositionalStateClass` | 10 | 10 | 9 |  |  |
-| 69 | `ExprMathEvalBinaryClass` | 10 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:85 |
-| 70 | `RenderStateScrollingEffectPassClass` | 10 | 10 | 8 |  |  |
-| 71 | `UIAvatrUnknown2ECStruct` | 10 | 10 | 10 |  | app/client/unknown_585920.h:41 |
-| 72 | `UIMFDExtendedContextItemClass` | 10 | 10 | 9 |  |  |
-| 73 | `UIMFDExtendedContextStringsClass` | 10 | 10 | 9 |  | app/client/ui_mfd_extended_context_strings.h:13 |
-| 74 | `Unknown815320Struct` | 10 | 10 | 10 | 1 | app/client/skill_ability_names.h:27 |
-| 75 | `UnknownAF0DD0Class` | 10 | 10 | 7 |  | app/client/unknown_73fa60.h:12 |
-| 76 | `Unknown_791310Class` | 10 | 10 | 10 |  | app/client/personality.h:94 |
-| 77 | `Unknown_7C3220Class` | 10 | 10 | 10 |  | app/client/starmap_pip.h:49 |
-| 78 | `ExprMathParserImplClass` | 9 | 15 | 15 |  | app/shared/expr/expr_math_parser_impl.h:25 |
-| 79 | `RadarSystem` | 9 | 12 | 12 |  |  |
-| 80 | `SMouseDragClass` | 9 | 12 | 11 |  | app/client/drag_mouse.h:12 |
-| 81 | `ShipRecustomizationCostClass` | 9 | 11 | 10 | 1 | app/common/recustomization_cost.h:59 |
-| 82 | `MessageServerProtocolClass` | 9 | 10 | 10 |  | app/shared/message.h:83 |
-| 83 | `NLPClass` | 9 | 10 | 10 | 1 |  |
-| 84 | `PolicyRuleSetClass` | 9 | 10 | 9 |  | app/shared/auxdata/policy.h:135 |
-| 85 | `RecustomizationCostClass` | 9 | 10 | 9 |  | app/common/recustomization_cost.h:36 |
-| 86 | `ShipEquipPipClass` | 9 | 10 | 9 |  | app/client/ship_equip_pip.h:17 |
-| 87 | `SubsCouponStruct` | 9 | 10 | 9 |  | app/client/unknown_7cef30.h:145 |
-| 88 | `AttribLinkModClass` | 9 | 9 | 8 |  | app/shared/unknown_4dfbf0.h:26 |
-| 89 | `CompositeListenerClass` | 9 | 9 | 8 |  | app/common/connect.h:142 |
-| 90 | `Curve1DClass` | 9 | 9 | 9 |  |  |
-| 91 | `DynamicWindowContainerClass` | 9 | 9 | 9 |  | app/client/dynamic_window_render_object.h:37 |
-| 92 | `FrameTimerInt` | 9 | 9 | 8 |  |  |
-| 93 | `GMEditPlayerInventoryPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmeditplayerinventory.h:22 |
-| 94 | `GMViewMissionLogPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmviewmissionlog.h:22 |
-| 95 | `LoopingSound3DStruct` | 9 | 9 | 9 |  | app/audio/ambientsoundmanager.h:41 |
-| 96 | `MovableDynamicWindowInterface` | 9 | 9 | 8 |  |  |
-| 97 | `Packet_007DClass` | 9 | 9 | 7 |  | app/packets/pkmanufactureitemcatagorypacket.h:84 |
-| 98 | `PxAccurateActiveStruct` | 9 | 9 | 8 |  |  |
-| 99 | `ScriptedMovieCameraStruct` | 9 | 9 | 9 |  | app/client/scriptedmovie.h:50 |
-| 100 | `Starbase_Avatar_ChangePacketClass` | 9 | 9 | 7 |  | app/packets/pksbaseavatar.h:23 |
-| 101 | `UDPListenerClass` | 9 | 9 | 8 |  | app/common/udpconn.h:106 |
-| 102 | `UIMFDPIPItemClass` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:22 |
-| 103 | `UIMFDPositionItemClass` | 9 | 9 | 8 |  |  |
-| 104 | `Unknown5C2CD0Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:44 |
-| 105 | `Unknown5C3030Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:59 |
-| 106 | `Unknown5DB670InterfaceClass` | 9 | 9 | 8 |  | app/client/ui_popupmsg.h:29 |
-| 107 | `UnknownGadgetBase00Class` | 9 | 9 | 7 |  | app/shared/gclass.h:42 |
-| 108 | `Unknown_8B4900Class` | 9 | 9 | 8 |  | libs/wwonline/wlib/unknown_8b45b0.h:20 |
-| 109 | `VerbManagerClass` | 9 | 9 | 9 |  | app/client/verbmanager.h:19 |
-| 110 | `DeltaChangeTableClass` | 8 | 13 | 11 |  |  |
-| 111 | `CameraEffectsClass` | 8 | 12 | 11 |  |  |
-| 112 | `Unknown620D20Class` | 8 | 11 | 10 |  | app/client/ui_shipcust.h:27 |
-| 113 | `ExprMathConstantClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:50 |
-| 114 | `ExprMathVariableClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:63 |
-| 115 | `AttribDirModIteratorClass` | 8 | 9 | 9 |  | app/shared/attrib_dir.h:203 |
-| 116 | `AverageValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 117 | `DefinitionManagerClass` | 8 | 9 | 8 |  | app/shared/definition_manager.h:42 |
-| 118 | `MaxValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 119 | `MessageRecordClass` | 8 | 9 | 8 |  | app/shared/message.h:34 |
-| 120 | `MinValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 121 | `RateConnectionClass` | 8 | 9 | 7 |  | app/common/dbgconn.h:85 |
-| 122 | `SubsRequestClass` | 8 | 9 | 5 |  | app/client/unknown_7cef30.h:215 |
-| 123 | `Unknown45DC80Class` | 8 | 9 | 8 |  | app/shared/rs_proj_sup.h:36 |
-| 124 | `BridgeSoundManagerClass` | 8 | 8 | 8 |  | app/audio/bridgesounds.h:12 |
-| 125 | `BuddyRewardStruct` | 8 | 8 | 8 |  | app/shared/referral.h:11 |
-| 126 | `CameraModeStruct` | 8 | 8 | 6 |  | app/client/soptions.h:26 |
-| 127 | `ChatFilterTreeClass` | 8 | 8 | 7 |  |  |
-| 128 | `ClientItemPropertyOptionAutoFireClass` | 8 | 8 | 7 | 1 | app/client/item/client_item_property_option_auto_fire.h:25 |
-| 129 | `DeltaPrimaryCategoryClass` | 8 | 8 | 6 |  | app/shared/auxdata/aux_manu.h:69 |
-| 130 | `DynamicWindowTextClass` | 8 | 8 | 7 |  | app/client/dynamic_window_text.h:23 |
-| 131 | `ExprMathBuildVisitorClass` | 8 | 8 | 4 |  | app/shared/expr/expr_math_builder.h:40 |
-| 132 | `InterfaceUnknown58Class` | 8 | 8 | 8 |  | app/client/intrlist.h:21 |
-| 133 | `LoungeNPCFacilityStruct` | 8 | 8 | 8 |  | app/packets/pkloungenpc.h:35 |
-| 134 | `ProjectedDecalAssetClass` | 8 | 8 | 8 |  |  |
-| 135 | `RObjProxyGadgetClass` | 8 | 8 | 7 |  | app/client/gd_proxy.h:45 |
-| 136 | `RandomSound3DStruct` | 8 | 8 | 8 |  | app/audio/ambientsoundmanager.h:53 |
-| 137 | `RoomClass` | 8 | 8 | 6 |  | app/client/influence.h:50 |
-| 138 | `SplineColorArrayClass` | 8 | 8 | 7 |  | app/shared/spline.h:171 |
-| 139 | `StarbaseSoundManagerClass` | 8 | 8 | 7 |  |  |
-| 140 | `Unknown51C800Class` | 8 | 8 | 7 |  | app/client/unknown_51c800.h:21 |
-| 141 | `Unknown714E10Struct` | 8 | 8 | 8 |  | app/client/postate.h:324 |
-| 142 | `ViewUnknown34MessageStruct` | 8 | 8 | 8 |  | app/client/sclient_views.h:137 |
-| 143 | `InputDispatcherClass` | 7 | 16 | 16 |  |  |
-| 144 | `UnknownB02C78ActionClass` | 7 | 11 | 10 |  | app/client/unknown_723210.h:25 |
-| 145 | `ClientItemPropertySpecialSkillRequirementClass` | 7 | 9 | 8 |  |  |
-| 146 | `AttribInfoModIteratorClass` | 7 | 8 | 8 |  | app/shared/attrib_dir.h:185 |
-| 147 | `ClientItemPropertySpecialLevelRequirementClass` | 7 | 8 | 7 |  |  |
-| 148 | `PolicySwitchClass` | 7 | 8 | 7 |  | app/shared/auxdata/policy.h:52 |
-| 149 | `ReactionUpdateStruct` | 7 | 8 | 8 |  | app/packets/pk_player_object_relationship.h:45 |
+| 21 | `DefinitionRefCount` | 17 | 18 | 18 | 1 | app/shared/definition_manager.h:31 |
+| 22 | `FontManager` | 17 | 17 | 15 | 1 |  |
+| 23 | `RegistrationTextStruct` | 17 | 17 | 17 | 1 | app/client/ui_registration.h:58 |
+| 24 | `Unknown_466920Class` | 17 | 17 | 15 | 1 | app/shared/unknown_466920.h:20 |
+| 25 | `MemoryServerClass` | 16 | 17 | 17 | 1 | app/common/memconn.h:71 |
+| 26 | `UISInfoCornerClass` | 16 | 16 | 12 | 1 | app/client/ui_sinfo.h:13 |
+| 27 | `UIMFDValueStruct` | 15 | 15 | 15 | 1 | app/client/ui_mfd.h:17 |
+| 28 | `KeyIdStruct` | 14 | 14 | 14 |  | app/client/control_keys_manager.h:55 |
+| 29 | `PaymentTypeEnum` | 14 | 14 | 13 | 1 |  |
+| 30 | `SubsBundleStruct` | 13 | 15 | 15 | 1 | app/client/unknown_7cef30.h:98 |
+| 31 | `UIScutBarClass` | 13 | 15 | 15 | 1 | app/client/ui_scut.h:38 |
+| 32 | `SubsGameFeatureStruct` | 13 | 14 | 14 | 1 | app/client/unknown_7cef30.h:132 |
+| 33 | `PxAccurateSphereCallback` | 13 | 13 | 11 | 1 | app/shared/px_callback_accurate.h:124 |
+| 34 | `StarbaseLightsManagerClass` | 13 | 13 | 13 | 1 |  |
+| 35 | `UIMFDExtendedContextHarvestableClass` | 12 | 22 | 20 | 1 | app/client/ui_mfd_extended_context_harvestable.h:15 |
+| 36 | `LoginUnknown18Class` | 12 | 15 | 15 | 1 | app/client/smouse.h:17 |
+| 37 | `RegistrationUnknown5A8Struct` | 12 | 14 | 14 | 1 | app/client/unknown_7cef30.h:45 |
+| 38 | `LightEnvironmentClass` | 12 | 12 | 12 | 1 | ww3d2/lightenvironment.h:72 |
+| 39 | `LoungeNPCNPCStruct` | 12 | 12 | 12 |  | app/packets/pkloungenpc.h:44 |
+| 40 | `PacketStatsStruct` | 12 | 12 | 12 |  | app/common/dbgconn.h:28 |
+| 41 | `PersonalityManagerClass` | 12 | 12 | 12 |  |  |
+| 42 | `PxAccurateOverlapStruct` | 12 | 12 | 12 |  | app/shared/px_callback_accurate.h:32 |
+| 43 | `UIGroupFindPlayerInfoClass` | 12 | 12 | 11 |  | app/client/ui_groupfind.h:17 |
+| 44 | `UnknownObjectInfluenceClass` | 12 | 12 | 11 |  | app/client/influence.h:30 |
+| 45 | `ItemEffectDescriptionClass` | 11 | 13 | 12 |  | app/common/item_effect_description.h:30 |
+| 46 | `RegistrationUnknown568Struct` | 11 | 13 | 13 |  | app/client/unknown_7cef30.h:158 |
+| 47 | `KVFilterEncoderClass` | 11 | 12 | 11 |  | app/shared/kv_encoder.h:41 |
+| 48 | `Unknown619280Class` | 11 | 12 | 12 |  | app/client/decal.h:18 |
+| 49 | `CordStatsClass` | 11 | 11 | 11 |  | app/wwudp/unknown_85bf30.h:23 |
+| 50 | `HtmlGifImageClass` | 11 | 11 | 10 |  |  |
+| 51 | `ItemInfoEnum` | 11 | 11 | 10 |  | app/common/item_info.h:30 |
+| 52 | `LoungeNPCRoomStruct` | 11 | 11 | 11 |  | app/packets/pkloungenpc.h:25 |
+| 53 | `MemoryListenerClass` | 11 | 11 | 10 |  | app/common/memconn.h:78 |
+| 54 | `PxAccurateBoxCallback` | 11 | 11 | 9 |  | app/shared/px_callback_accurate.h:101 |
+| 55 | `PxPollAccurateCallback` | 11 | 11 | 8 |  | app/shared/px_callback_poll.h:49 |
+| 56 | `ShortcutDataStruct` | 11 | 11 | 10 |  | app/client/ui_scut_gadgets.h:20 |
+| 57 | `UIPTMisClass` | 11 | 11 | 10 |  | app/client/ui_ptmis.h:36 |
+| 58 | `UIPTNewClass` | 11 | 11 | 10 |  | app/client/ui_ptnew.h:36 |
+| 59 | `UIPTPplClass` | 11 | 11 | 10 | 1 | app/client/ui_ptppl.h:39 |
+| 60 | `Unknown67D360Class` | 11 | 11 | 11 |  | app/client/env_map_manager.h:34 |
+| 61 | `Unknown_AvatarQueueStruct` | 11 | 11 | 11 |  | app/client/avatar.h:22 |
+| 62 | `HWND__` | 10 | 13 | 13 |  |  |
+| 63 | `UIScutProxyGadgetClass` | 10 | 13 | 12 |  | app/client/gd_scut_proxy.h:24 |
+| 64 | `Unknown_671300Class` | 10 | 11 | 9 |  | app/client/unknown_671300.h:21 |
+| 65 | `ActiveIteratorsClass` | 10 | 10 | 5 |  | app/shared/active_iterators.h:12 |
+| 66 | `BonePositionalStateClass` | 10 | 10 | 9 |  |  |
+| 67 | `ExprMathEvalBinaryClass` | 10 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:85 |
+| 68 | `RenderStateScrollingEffectPassClass` | 10 | 10 | 8 |  |  |
+| 69 | `UIAvatrUnknown2ECStruct` | 10 | 10 | 10 |  | app/client/unknown_585920.h:41 |
+| 70 | `UIMFDExtendedContextItemClass` | 10 | 10 | 9 |  |  |
+| 71 | `UIMFDExtendedContextStringsClass` | 10 | 10 | 9 |  | app/client/ui_mfd_extended_context_strings.h:13 |
+| 72 | `Unknown815320Struct` | 10 | 10 | 10 | 1 | app/client/skill_ability_names.h:27 |
+| 73 | `UnknownAF0DD0Class` | 10 | 10 | 7 |  | app/client/unknown_73fa60.h:12 |
+| 74 | `Unknown_791310Class` | 10 | 10 | 10 |  | app/client/personality.h:94 |
+| 75 | `Unknown_7C3220Class` | 10 | 10 | 10 |  | app/client/starmap_pip.h:49 |
+| 76 | `ExprMathParserImplClass` | 9 | 15 | 15 |  | app/shared/expr/expr_math_parser_impl.h:25 |
+| 77 | `RadarSystem` | 9 | 12 | 12 |  |  |
+| 78 | `SMouseDragClass` | 9 | 12 | 11 |  | app/client/drag_mouse.h:12 |
+| 79 | `ShipRecustomizationCostClass` | 9 | 11 | 10 | 1 | app/common/recustomization_cost.h:59 |
+| 80 | `MessageServerProtocolClass` | 9 | 10 | 10 |  | app/shared/message.h:83 |
+| 81 | `NLPClass` | 9 | 10 | 10 | 1 |  |
+| 82 | `PolicyRuleSetClass` | 9 | 10 | 9 |  | app/shared/auxdata/policy.h:135 |
+| 83 | `RecustomizationCostClass` | 9 | 10 | 9 |  | app/common/recustomization_cost.h:36 |
+| 84 | `ShipEquipPipClass` | 9 | 10 | 9 |  | app/client/ship_equip_pip.h:17 |
+| 85 | `SubsCouponStruct` | 9 | 10 | 9 |  | app/client/unknown_7cef30.h:145 |
+| 86 | `AttribLinkModClass` | 9 | 9 | 8 |  | app/shared/unknown_4dfbf0.h:26 |
+| 87 | `CompositeListenerClass` | 9 | 9 | 8 |  | app/common/connect.h:142 |
+| 88 | `Curve1DClass` | 9 | 9 | 9 |  |  |
+| 89 | `DynamicWindowContainerClass` | 9 | 9 | 9 |  | app/client/dynamic_window_render_object.h:37 |
+| 90 | `GMEditPlayerInventoryPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmeditplayerinventory.h:22 |
+| 91 | `GMViewMissionLogPacketClass` | 9 | 9 | 7 |  | app/packets/pkgmviewmissionlog.h:22 |
+| 92 | `LoopingSound3DStruct` | 9 | 9 | 9 |  | app/audio/ambientsoundmanager.h:41 |
+| 93 | `Packet_007DClass` | 9 | 9 | 7 |  | app/packets/pkmanufactureitemcatagorypacket.h:84 |
+| 94 | `PxAccurateActiveStruct` | 9 | 9 | 8 |  |  |
+| 95 | `ScriptedMovieCameraStruct` | 9 | 9 | 9 |  | app/client/scriptedmovie.h:50 |
+| 96 | `Starbase_Avatar_ChangePacketClass` | 9 | 9 | 7 |  | app/packets/pksbaseavatar.h:23 |
+| 97 | `UDPListenerClass` | 9 | 9 | 8 |  | app/common/udpconn.h:106 |
+| 98 | `UIMFDPIPItemClass` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:22 |
+| 99 | `UIMFDPositionItemClass` | 9 | 9 | 8 |  |  |
+| 100 | `Unknown5C2CD0Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:44 |
+| 101 | `Unknown5C3030Class` | 9 | 9 | 8 |  | app/client/ui_mfdm.h:59 |
+| 102 | `Unknown5DB670InterfaceClass` | 9 | 9 | 8 |  | app/client/ui_popupmsg.h:29 |
+| 103 | `UnknownGadgetBase00Class` | 9 | 9 | 7 |  | app/shared/gclass.h:42 |
+| 104 | `Unknown_8B4900Class` | 9 | 9 | 8 |  | libs/wwonline/wlib/unknown_8b45b0.h:20 |
+| 105 | `VerbManagerClass` | 9 | 9 | 9 |  | app/client/verbmanager.h:19 |
+| 106 | `DeltaChangeTableClass` | 8 | 13 | 11 |  |  |
+| 107 | `CameraEffectsClass` | 8 | 12 | 11 |  |  |
+| 108 | `Unknown620D20Class` | 8 | 11 | 10 |  | app/client/ui_shipcust.h:27 |
+| 109 | `ExprMathConstantClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:50 |
+| 110 | `ExprMathVariableClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:63 |
+| 111 | `AttribDirModIteratorClass` | 8 | 9 | 9 |  | app/shared/attrib_dir.h:203 |
+| 112 | `AverageValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 113 | `DefinitionManagerClass` | 8 | 9 | 8 |  | app/shared/definition_manager.h:42 |
+| 114 | `MaxValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 115 | `MessageRecordClass` | 8 | 9 | 8 |  | app/shared/message.h:34 |
+| 116 | `MinValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 117 | `RateConnectionClass` | 8 | 9 | 7 |  | app/common/dbgconn.h:85 |
+| 118 | `SubsRequestClass` | 8 | 9 | 5 |  | app/client/unknown_7cef30.h:215 |
+| 119 | `Unknown45DC80Class` | 8 | 9 | 8 |  | app/shared/rs_proj_sup.h:36 |
+| 120 | `BridgeSoundManagerClass` | 8 | 8 | 8 |  | app/audio/bridgesounds.h:12 |
+| 121 | `BuddyRewardStruct` | 8 | 8 | 8 |  | app/shared/referral.h:11 |
+| 122 | `CameraModeStruct` | 8 | 8 | 6 |  | app/client/soptions.h:26 |
+| 123 | `ChatFilterTreeClass` | 8 | 8 | 7 |  |  |
+| 124 | `ClientItemPropertyOptionAutoFireClass` | 8 | 8 | 7 | 1 | app/client/item/client_item_property_option_auto_fire.h:25 |
+| 125 | `DeltaPrimaryCategoryClass` | 8 | 8 | 6 |  | app/shared/auxdata/aux_manu.h:69 |
+| 126 | `DynamicWindowTextClass` | 8 | 8 | 7 |  | app/client/dynamic_window_text.h:23 |
+| 127 | `ExprMathBuildVisitorClass` | 8 | 8 | 4 |  | app/shared/expr/expr_math_builder.h:40 |
+| 128 | `InterfaceUnknown58Class` | 8 | 8 | 8 |  | app/client/intrlist.h:21 |
+| 129 | `LoungeNPCFacilityStruct` | 8 | 8 | 8 |  | app/packets/pkloungenpc.h:35 |
+| 130 | `ProjectedDecalAssetClass` | 8 | 8 | 8 |  |  |
+| 131 | `RObjProxyGadgetClass` | 8 | 8 | 7 |  | app/client/gd_proxy.h:45 |
+| 132 | `RandomSound3DStruct` | 8 | 8 | 8 |  | app/audio/ambientsoundmanager.h:53 |
+| 133 | `RoomClass` | 8 | 8 | 6 |  | app/client/influence.h:50 |
+| 134 | `SplineColorArrayClass` | 8 | 8 | 7 |  | app/shared/spline.h:171 |
+| 135 | `StarbaseSoundManagerClass` | 8 | 8 | 7 |  |  |
+| 136 | `Unknown51C800Class` | 8 | 8 | 7 |  | app/client/unknown_51c800.h:21 |
+| 137 | `Unknown714E10Struct` | 8 | 8 | 8 |  | app/client/postate.h:324 |
+| 138 | `ViewUnknown34MessageStruct` | 8 | 8 | 8 |  | app/client/sclient_views.h:137 |
+| 139 | `InputDispatcherClass` | 7 | 16 | 16 |  |  |
+| 140 | `UnknownB02C78ActionClass` | 7 | 11 | 10 |  | app/client/unknown_723210.h:25 |
+| 141 | `ClientItemPropertySpecialSkillRequirementClass` | 7 | 9 | 8 |  |  |
+| 142 | `AttribInfoModIteratorClass` | 7 | 8 | 8 |  | app/shared/attrib_dir.h:185 |
+| 143 | `ClientItemPropertySpecialLevelRequirementClass` | 7 | 8 | 7 |  |  |
+| 144 | `PolicySwitchClass` | 7 | 8 | 7 |  | app/shared/auxdata/policy.h:52 |
+| 145 | `ReactionUpdateStruct` | 7 | 8 | 8 |  | app/packets/pk_player_object_relationship.h:45 |
