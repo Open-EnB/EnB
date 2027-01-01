@@ -4138,7 +4138,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `sector` | `app/client/sclient.h:106` | neutral: parameter of Set_Sector |
 | 1 | `type` | `app/client/sclient.h:107` | neutral: parameter of Request_Logoff |
 | 1 | `co` | `app/client/sclient.h:112` | neutral: parameter of Is_PVP_Attackable |
-| 1 | `co` | `app/client/sclient.h:113` | neutral: parameter of Is_PVP_Flagged |
+| 1 | `co` | `app/client/sclient.h:113` | neutral: parameter of Is_PVP_Changed |
 | 1 | `arg` | `app/client/sclient.h:115` | neutral: parameter of Play_3D_Movie |
 | 1 | `mode` | `app/client/sclient.h:118` | neutral: parameter of End_Scripted_Movie |
 | 1 | `Unknown_744E70` | `app/client/sclient.h:119` | neutral: what the action and the chat panel's call are for is not shown |
@@ -15545,7 +15545,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/client/co.h:48` | builder: parameter of Create_Client_Lego_Root |
 | 2 | `owner` | `app/client/co.h:83` | builder: parameter of ClientLegoClass |
 | 2 | `ClientLegoClass` | `app/client/co.h:84` | builder: 0x7250F0 (scalar deleting 0x7250C0) |
-| 2 | `Read_Mount_Points` | `app/client/co.h:85` | builder: it reads cbasset.ini's Mount lines; was Unknown_04 |
+| 2 | `Read_Mount_Points` | `app/client/co.h:85` | builder: order-fit, provisional; it reads cbasset.ini's Mount lines; was Unknown_04 |
 | 2 | `base_asset` | `app/client/co.h:85` | builder: parameter of Read_Mount_Points |
 | 2 | `Detach_All_Children` | `app/client/co.h:86` | builder: it detaches and deletes every child; was Unknown_08 |
 | 2 | `Get_Attached_Radius` | `app/client/co.h:90` | builder: the radius that holds the attached objects; was Unknown_725C60 |
@@ -20189,8 +20189,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Request_Logoff` | `app/client/sclient.h:107` | builder: parameter of Request_Logoff |
 | 2 | `Delete_Avatars` | `app/client/sclient.h:108` | builder; was Unknown_74C690 |
 | 2 | `Save_Camera_Mode` | `app/client/sclient.h:109` | builder; was Unknown_745490 |
-| 2 | `Is_PVP_Flagged` | `app/client/sclient.h:113` | builder: either object's IsInPVP above 1; was Unknown_74D8B0 |
-| 2 | `Is_PVP_Flagged` | `app/client/sclient.h:113` | builder: parameter of Is_PVP_Flagged |
+| 2 | `Is_PVP_Changed` | `app/client/sclient.h:113` | builder: whether either object's IsInPVP changed; was Unknown_74D8B0 |
+| 2 | `Is_PVP_Changed` | `app/client/sclient.h:113` | builder: parameter of Is_PVP_Changed |
 | 2 | `Start_Scripted_Movie` | `app/client/sclient.h:117` | builder; was Unknown_74BD90 |
 | 2 | `Start_Scripted_Movie` | `app/client/sclient.h:117` | builder: parameter of Start_Scripted_Movie |
 | 2 | `filename` | `app/client/sclient.h:117` | builder: parameter of Start_Scripted_Movie |

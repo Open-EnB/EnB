@@ -82,7 +82,7 @@ class ClientLegoClass  // NAME 5 thunk confirmed; was UnknownB02C90Class
 public:
 	ClientLegoClass(ClientObjectClass *owner);					// 0x725050  // NAME 1 neutral [owner 2]: co.cpp passes the object itself
 	virtual ~ClientLegoClass();  // NAME 2 builder: 0x7250F0 (scalar deleting 0x7250C0)
-	virtual void Read_Mount_Points(int base_asset);			// +0x04 0x7251C0 the mount points of cbasset.ini's BASE-n section (CREATE 4 passes the packet's BaseAsset)  // NAME 2 builder [base_asset 2]: it reads cbasset.ini's Mount lines; was Unknown_04
+	virtual void Read_Mount_Points(int base_asset);			// +0x04 0x7251C0 the mount points of cbasset.ini's BASE-n section (CREATE 4 passes the packet's BaseAsset)  // NAME 2 builder [base_asset 2]: order-fit, provisional; it reads cbasset.ini's Mount lines; was Unknown_04
 	virtual void Detach_All_Children();							// +0x08 0x725120 detaches every child: Unknown_10 and the client's Remove_Object, then deletes it  // NAME 2 builder: it detaches and deletes every child; was Unknown_08
 	virtual bool Attach_Child(ClientLegoClass *child, int slot, int child_slot);	// +0x0C 0x725610 attaches child's element child_slot to this one's slot  // NAME 5 thunk probable [child, slot, child_slot]; was Unknown_0C
 	virtual bool Detach_Child(ClientLegoClass *child, int slot, int child_slot);	// +0x10 0x7257F0 detaches child (a slot of -1: the one that holds it)  // NAME 5 thunk probable [child, slot, child_slot]; was Unknown_10

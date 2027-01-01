@@ -91,7 +91,7 @@ void RadarDataClass::Update_Color()
 {
 	ClientObjectClass *co = Peek_Client_Object();
 	SpaceClientClass *client = Peek_Space_Client();
-	if (client && co && client->Is_PVP_Flagged(co)) {
+	if (client && co && client->Is_PVP_Changed(co)) {
 		Update_Gutter_Colors();
 	}
 

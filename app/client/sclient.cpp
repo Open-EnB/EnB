@@ -4546,7 +4546,7 @@ bool SpaceClientClass::Is_In_PVP() const
 	return(co->Is_In_PVP());
 }
 
-bool SpaceClientClass::Is_PVP_Flagged(ClientObjectClass *co)	// 0x74D8B0
+bool SpaceClientClass::Is_PVP_Changed(ClientObjectClass *co)	// 0x74D8B0
 {
 	ClientObjectClass *player_co = Get_Avatar();
 	FAIL_IF(!player_co) return(false);

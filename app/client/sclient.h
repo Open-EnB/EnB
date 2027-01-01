@@ -110,7 +110,7 @@ public:
 	bool Is_In_Group();								// 0x74D570 (0x65CCD0, 0x7C44B0, 0x7C4940): the player is in a group (a GroupInfo member with a name)	// NAME 5 thunk probable; was Unknown_74D570
 	bool Is_Group_Leader();								// 0x74D690 (CTA_RESPONSE's handler 0x73DAA0, 0x645510): the player leads its group (GroupInfo.IsGroupLeader)	// NAME 5 thunk probable; was Unknown_74D690
 	bool Is_PVP_Attackable(ClientObjectClass *co);			// 0x74D780: co is another avatar, not skipped by 0x70BAC0, and both are in PvP (FAIL_IFs '!co', '!avatar', ll.4521 / 4524)	// NAME 5 thunk probable [co 1]; was Unknown_74D780
-	bool Is_PVP_Flagged(ClientObjectClass *co);			// 0x74D8B0: the debug object's or co's 0x6F5F60 (FAIL_IFs '!player_co', '!co', ll.4552 / 4553)	// NAME 2 builder [Is_PVP_Flagged 2, co 1]: either object's IsInPVP above 1; was Unknown_74D8B0
+	bool Is_PVP_Changed(ClientObjectClass *co);			// 0x74D8B0: the debug object's or co's 0x6F5F60 (FAIL_IFs '!player_co', '!co', ll.4552 / 4553)	// NAME 2 builder [Is_PVP_Changed 2, co 1]: whether either object's IsInPVP changed; was Unknown_74D8B0
 	bool Is_In_PVP() const;								// 0x74D870: the debug object's 0x6F5ED0 ('IsInPVP'; FAIL_IF '!co', l.4545)  // NAME 5 thunk probable
 	void Play_3D_Movie(int arg);						// 0x74BC20: the 3-D movie view made and shown, view mode 3 (G_ASSERT '!Movie3DView', l.4090)	// NAME 5 thunk probable [arg 1]; was Unknown_74BC20
 	void End_3D_Movie();								// 0x74BD10: the 3-D movie view ended, the view mode before it back (l.4104)  // NAME 5 thunk probable; was Unknown_74BD10
