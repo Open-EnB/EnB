@@ -26,23 +26,23 @@ client.exe's thunk table, and testing one takes seconds and needs neither the cl
 them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass::SectorData`). Record a FOUND with
 `--record --by YOU` and send the row, or the rename itself, as a pull request.
 
-150 names here, of 387 open ones with enough slots to prove.
+150 names here, of 366 open ones with enough slots to prove.
 
 | # | Our name | Payout | Slots | Groups | Tried | Declared in |
 |---|---|---|---|---|---|---|
-| 1 | `DurationClass` | 58 | 61 | 60 | 1 | app/shared/duration.h:218 |
-| 2 | `KernelEventClass` | 50 | 68 | 68 | 1 |  |
-| 3 | `FontDatabaseClass` | 35 | 41 | 40 |  | app/client/fontdatabase.h:101 |
-| 4 | `ChatFilterNodeClass` | 27 | 27 | 24 |  | app/shared/chat_filter.h:51 |
-| 5 | `HtmlBlockClass` | 26 | 30 | 30 |  |  |
-| 6 | `BrowserInfoStruct` | 25 | 27 | 24 |  |  |
-| 7 | `RegistrationUnknown578Struct` | 25 | 27 | 26 |  | app/client/unknown_7cef30.h:60 |
-| 8 | `SettingsStoreClass` | 23 | 25 | 24 |  |  |
-| 9 | `ClientItemPropertyOptionClass` | 22 | 27 | 26 |  |  |
-| 10 | `ShipCustomizationMetal` | 22 | 23 | 20 |  |  |
-| 11 | `UIMFDItemClass` | 22 | 22 | 21 |  | app/client/ui_mfd.h:104 |
+| 1 | `DurationClass` | 58 | 61 | 60 | 2 | app/shared/duration.h:218 |
+| 2 | `KernelEventClass` | 50 | 68 | 68 | 2 |  |
+| 3 | `FontDatabaseClass` | 35 | 41 | 40 | 1 | app/client/fontdatabase.h:101 |
+| 4 | `ChatFilterNodeClass` | 27 | 27 | 24 | 1 | app/shared/chat_filter.h:51 |
+| 5 | `HtmlBlockClass` | 26 | 30 | 30 | 1 |  |
+| 6 | `BrowserInfoStruct` | 25 | 27 | 24 | 1 |  |
+| 7 | `RegistrationUnknown578Struct` | 25 | 27 | 26 | 1 | app/client/unknown_7cef30.h:60 |
+| 8 | `SettingsStoreClass` | 23 | 25 | 24 | 1 |  |
+| 9 | `ClientItemOptionProperty` | 22 | 27 | 26 |  | app/client/item/client_item_property_option.h:51 |
+| 10 | `ShipCustomizationMetal` | 22 | 23 | 20 | 1 |  |
+| 11 | `MFDMonitorBase` | 22 | 22 | 21 |  | app/client/ui_mfd.h:104 |
 | 12 | `KeyDefinitionClass` | 21 | 37 | 36 |  |  |
-| 13 | `ClientItemPropertyAttributeClass` | 20 | 26 | 25 |  |  |
+| 13 | `ClientItemAttributeProperty` | 20 | 26 | 25 |  | app/client/item/client_item_property_attribute.h:55 |
 | 14 | `Sub14CImplClass` | 20 | 21 | 20 |  | app/client/unknown_7dfed0.h:12 |
 | 15 | `RegistrationComboStruct` | 20 | 20 | 20 |  | app/client/ui_registration.h:50 |
 | 16 | `UIStarbaseUnknownCCClass` | 20 | 20 | 20 |  | app/client/sbaseview.h:80 |
@@ -62,7 +62,7 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 30 | `FontAudioInstance` | 14 | 15 | 11 |  |  |
 | 31 | `KeyIdStruct` | 14 | 14 | 14 |  | app/client/control_keys_manager.h:55 |
 | 32 | `PaymentTypeEnum` | 14 | 14 | 13 |  |  |
-| 33 | `ClientItemPropertySpecialLineStruct` | 13 | 20 | 19 |  | app/client/item/client_item_property_special.h:27 |
+| 33 | `ClientItemPropertySpecialLineStruct` | 13 | 20 | 19 | 1 | app/client/item/client_item_property_special.h:27 |
 | 34 | `SubsBundleStruct` | 13 | 15 | 15 |  | app/client/unknown_7cef30.h:98 |
 | 35 | `UIScutBarClass` | 13 | 15 | 15 |  | app/client/ui_scut.h:38 |
 | 36 | `SubsGameFeatureStruct` | 13 | 14 | 14 |  | app/client/unknown_7cef30.h:132 |
@@ -79,7 +79,7 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 47 | `PxAccurateOverlapStruct` | 12 | 12 | 12 |  | app/shared/px_callback_accurate.h:32 |
 | 48 | `UIGroupFindPlayerInfoClass` | 12 | 12 | 11 |  | app/client/ui_groupfind.h:17 |
 | 49 | `UnknownObjectInfluenceClass` | 12 | 12 | 11 |  | app/client/influence.h:30 |
-| 50 | `ClientItemPropertyTypeClass` | 11 | 16 | 14 |  |  |
+| 50 | `ClientItemTypeProperty` | 11 | 16 | 14 |  | app/client/item/client_item_property_type.h:23 |
 | 51 | `ItemEffectDescriptionClass` | 11 | 13 | 12 |  | app/common/item_effect_description.h:30 |
 | 52 | `RegistrationUnknown568Struct` | 11 | 13 | 13 |  | app/client/unknown_7cef30.h:158 |
 | 53 | `KVFilterEncoderClass` | 11 | 12 | 11 |  | app/shared/kv_encoder.h:41 |
@@ -97,13 +97,13 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 65 | `UIPTPplClass` | 11 | 11 | 10 | 1 | app/client/ui_ptppl.h:39 |
 | 66 | `Unknown67D360Class` | 11 | 11 | 11 |  | app/client/env_map_manager.h:34 |
 | 67 | `Unknown_AvatarQueueStruct` | 11 | 11 | 11 |  | app/client/avatar.h:22 |
-| 68 | `ClientItemPropertyNameClass` | 10 | 15 | 14 |  | app/client/item/client_item_property_name.h:23 |
+| 68 | `ClientItemNameProperty` | 10 | 15 | 14 |  | app/client/item/client_item_property_name.h:23 |
 | 69 | `HWND__` | 10 | 13 | 13 |  |  |
 | 70 | `UIScutProxyGadgetClass` | 10 | 13 | 12 |  | app/client/gd_scut_proxy.h:24 |
 | 71 | `Unknown_671300Class` | 10 | 11 | 9 |  | app/client/unknown_671300.h:21 |
 | 72 | `ActiveIteratorsClass` | 10 | 10 | 5 |  | app/shared/active_iterators.h:12 |
 | 73 | `BonePositionalStateClass` | 10 | 10 | 9 |  |  |
-| 74 | `ExprMathEvalBinaryClass` | 10 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:84 |
+| 74 | `ExprMathEvalBinaryClass` | 10 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:85 |
 | 75 | `RenderStateScrollingEffectPassClass` | 10 | 10 | 8 |  |  |
 | 76 | `UIAvatrUnknown2ECStruct` | 10 | 10 | 10 |  | app/client/unknown_585920.h:41 |
 | 77 | `UIMFDExtendedContextItemClass` | 10 | 10 | 9 |  |  |
@@ -113,24 +113,24 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 81 | `Unknown_791310Class` | 10 | 10 | 10 |  | app/client/personality.h:94 |
 | 82 | `Unknown_7C3220Class` | 10 | 10 | 10 |  | app/client/starmap_pip.h:49 |
 | 83 | `ExprMathParserImplClass` | 9 | 15 | 15 |  | app/shared/expr/expr_math_parser_impl.h:25 |
-| 84 | `ClientItemPropertyIconClass` | 9 | 14 | 13 |  | app/client/item/client_item_property_icon.h:26 |
-| 85 | `ClientItemPropertyCategoryClass` | 9 | 13 | 12 |  |  |
-| 86 | `ClientItemPropertyDescriptionClass` | 9 | 13 | 12 |  | app/client/item/client_item_property_description.h:23 |
+| 84 | `ClientItemIconProperty` | 9 | 14 | 13 |  | app/client/item/client_item_property_icon.h:26 |
+| 85 | `ClientItemCategoryProperty` | 9 | 13 | 12 |  | app/client/item/client_item_property_unknown_529810.h:23 |
+| 86 | `ClientItemDescriptionProperty` | 9 | 13 | 12 |  | app/client/item/client_item_property_description.h:23 |
 | 87 | `RadarSystem` | 9 | 12 | 12 |  |  |
 | 88 | `SMouseDragClass` | 9 | 12 | 11 |  | app/client/drag_mouse.h:12 |
 | 89 | `ShipRecustomizationCostClass` | 9 | 11 | 10 | 1 | app/common/recustomization_cost.h:59 |
-| 90 | `ClientItemPropertySpecialFlagClass` | 9 | 10 | 9 |  |  |
-| 91 | `MessageServerProtocolClass` | 9 | 10 | 10 |  | app/shared/message.h:83 |
-| 92 | `NLPClass` | 9 | 10 | 10 | 1 |  |
-| 93 | `PolicyRuleSetClass` | 9 | 10 | 9 |  | app/shared/auxdata/policy.h:125 |
-| 94 | `RecustomizationCostClass` | 9 | 10 | 9 |  | app/common/recustomization_cost.h:36 |
-| 95 | `ShipEquipPipClass` | 9 | 10 | 9 |  | app/client/ship_equip_pip.h:17 |
-| 96 | `SubsCouponStruct` | 9 | 10 | 9 |  | app/client/unknown_7cef30.h:145 |
-| 97 | `UIItemExaminationSpecialsClass` | 9 | 10 | 9 |  | app/client/ui_item_examination_specials.h:42 |
+| 90 | `ClientItemTextSpecialProperty` | 9 | 10 | 9 |  |  |
+| 91 | `ItemExaminationInterfaceSpecialsWindow` | 9 | 10 | 9 |  |  |
+| 92 | `MessageServerProtocolClass` | 9 | 10 | 10 |  | app/shared/message.h:83 |
+| 93 | `NLPClass` | 9 | 10 | 10 | 1 |  |
+| 94 | `PolicyRuleSetClass` | 9 | 10 | 9 |  | app/shared/auxdata/policy.h:135 |
+| 95 | `RecustomizationCostClass` | 9 | 10 | 9 |  | app/common/recustomization_cost.h:36 |
+| 96 | `ShipEquipPipClass` | 9 | 10 | 9 |  | app/client/ship_equip_pip.h:17 |
+| 97 | `SubsCouponStruct` | 9 | 10 | 9 |  | app/client/unknown_7cef30.h:145 |
 | 98 | `AttribLinkModClass` | 9 | 9 | 8 |  | app/shared/unknown_4dfbf0.h:26 |
-| 99 | `ClientItemPropertyAttributeFloatClass` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_float.h:22 |
-| 100 | `ClientItemPropertyAttributePercentClass` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_percent.h:22 |
-| 101 | `ClientItemPropertyAttributeStringClass` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_string.h:22 |
+| 99 | `ClientItemFloatAttributeProperty` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_float.h:22 |
+| 100 | `ClientItemPercentAttributeProperty` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_percent.h:22 |
+| 101 | `ClientItemStringAttributeProperty` | 9 | 9 | 8 |  | app/client/item/client_item_property_attribute_string.h:22 |
 | 102 | `CompositeListenerClass` | 9 | 9 | 8 |  | app/common/connect.h:142 |
 | 103 | `Curve1DClass` | 9 | 9 | 9 |  |  |
 | 104 | `DynamicWindowContainerClass` | 9 | 9 | 9 |  | app/client/dynamic_window_render_object.h:37 |
@@ -155,28 +155,28 @@ them). Many originals are nested (`SectorData@GalaxyMapClass` is `GalaxyMapClass
 | 123 | `DeltaChangeTableClass` | 8 | 13 | 11 |  |  |
 | 124 | `CameraEffectsClass` | 8 | 12 | 11 |  |  |
 | 125 | `Unknown620D20Class` | 8 | 11 | 10 |  | app/client/ui_shipcust.h:27 |
-| 126 | `ClientItemPropertySpecialEffectClass` | 8 | 10 | 9 |  |  |
-| 127 | `ExprMathConstantClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:49 |
-| 128 | `ExprMathVariableClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:62 |
-| 129 | `UIItemExaminationAttributesClass` | 8 | 10 | 9 |  | app/client/ui_item_examination_attributes.h:42 |
-| 130 | `UIItemExaminationOptionsClass` | 8 | 10 | 9 |  | app/client/ui_item_examination_options.h:33 |
+| 126 | `ClientItemEffectProperty` | 8 | 10 | 9 |  |  |
+| 127 | `ExprMathConstantClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:50 |
+| 128 | `ExprMathVariableClass` | 8 | 10 | 4 |  | app/shared/expr/expr_math_eval_impl.h:63 |
+| 129 | `ItemExaminationInterfaceAttributesWindow` | 8 | 10 | 9 |  |  |
+| 130 | `ItemExaminationInterfaceOptionsWindow` | 8 | 10 | 9 |  |  |
 | 131 | `AttribDirModIteratorClass` | 8 | 9 | 9 |  | app/shared/attrib_dir.h:203 |
 | 132 | `AverageValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 133 | `ClientItemPropertySpecialProfessionRequirementClass` | 8 | 9 | 8 |  |  |
-| 134 | `ClientItemPropertySpecialRaceRequirementClass` | 8 | 9 | 8 |  |  |
+| 133 | `ClientItemProfessionRequirementProperty` | 8 | 9 | 8 |  | app/client/item/client_item_property_special_profession_requirement.h:26 |
+| 134 | `ClientItemRaceRequirementProperty` | 8 | 9 | 8 |  | app/client/item/client_item_property_special_race_requirement.h:26 |
 | 135 | `DefinitionManagerClass` | 8 | 9 | 8 |  | app/shared/definition_manager.h:42 |
-| 136 | `MaxValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 137 | `MessageRecordClass` | 8 | 9 | 8 |  | app/shared/message.h:34 |
-| 138 | `MinValueFunctionClass` | 8 | 9 | 8 |  |  |
-| 139 | `RateConnectionClass` | 8 | 9 | 7 |  | app/common/dbgconn.h:85 |
-| 140 | `SubsRequestClass` | 8 | 9 | 5 |  | app/client/unknown_7cef30.h:215 |
-| 141 | `UIItemExaminationDescriptionClass` | 8 | 9 | 8 |  | app/client/ui_item_examination_description.h:12 |
+| 136 | `ItemExaminationInterfaceDescriptionWindow` | 8 | 9 | 8 |  |  |
+| 137 | `MaxValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 138 | `MessageRecordClass` | 8 | 9 | 8 |  | app/shared/message.h:34 |
+| 139 | `MinValueFunctionClass` | 8 | 9 | 8 |  |  |
+| 140 | `RateConnectionClass` | 8 | 9 | 7 |  | app/common/dbgconn.h:85 |
+| 141 | `SubsRequestClass` | 8 | 9 | 5 |  | app/client/unknown_7cef30.h:215 |
 | 142 | `Unknown45DC80Class` | 8 | 9 | 8 |  | app/shared/rs_proj_sup.h:36 |
 | 143 | `BridgeSoundManagerClass` | 8 | 8 | 8 |  | app/audio/bridgesounds.h:12 |
 | 144 | `BuddyRewardStruct` | 8 | 8 | 8 |  | app/shared/referral.h:11 |
 | 145 | `CameraModeStruct` | 8 | 8 | 6 |  | app/client/soptions.h:26 |
 | 146 | `ChatFilterTreeClass` | 8 | 8 | 7 |  |  |
-| 147 | `ClientItemPropertyOptionAutoFireClass` | 8 | 8 | 7 |  | app/client/item/client_item_property_option_auto_fire.h:25 |
-| 148 | `DeltaContainerRecordClass` | 8 | 8 | 7 |  |  |
-| 149 | `DeltaPrimaryCategoryClass` | 8 | 8 | 6 |  | app/shared/auxdata/aux_manu.h:69 |
-| 150 | `DynamicWindowTextClass` | 8 | 8 | 7 |  | app/client/dynamic_window_text.h:23 |
+| 147 | `ClientItemPropertyOptionAutoFireClass` | 8 | 8 | 7 | 1 | app/client/item/client_item_property_option_auto_fire.h:25 |
+| 148 | `DeltaPrimaryCategoryClass` | 8 | 8 | 6 |  | app/shared/auxdata/aux_manu.h:69 |
+| 149 | `DynamicWindowTextClass` | 8 | 8 | 7 |  | app/client/dynamic_window_text.h:23 |
+| 150 | `ExprMathBuildVisitorClass` | 8 | 8 | 4 |  | app/shared/expr/expr_math_builder.h:40 |
