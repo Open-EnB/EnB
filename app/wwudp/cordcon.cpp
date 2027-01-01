@@ -964,7 +964,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; writing the quality byte directly changes the masked residue from 0 to 31)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
+inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// needed by 0x8551F0: written out its calls fit budgets of 1000-1108 only, the caller's is at least 1792  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
 
 // 0x851AE0: process a received datagram, its acknowledgments and its message blocks.
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)

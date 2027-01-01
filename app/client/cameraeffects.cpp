@@ -66,7 +66,7 @@ public:
 	unsigned Unknown0C;								// +0x0C (the tick count it ends at: time seconds from now)
 };
 
-static inline float Get_Accel_Value(AccelClass &accel, int time) { if (!accel.IsActive) return(accel.Current); return(accel.Update((float)time)); }	// NAME 2 builder [accel 2, time 2]; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float)
+
 
 // 0x6E2BD0
 CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *client) :
@@ -285,7 +285,7 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 // 0x6E3710
 bool UnknownAFFE64Class::Unknown_00()
 {
-	float value = Get_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
+	int time = WW3D::Get_Frame_Time(); float value = Unknown14.Get_Value((float)time);	// NAME 2 builder [time, value]: the frame time, an int here (converted after the IsActive test); the curve's value
 	if (value >= 1.0f) {
 		return(false);
 	}
@@ -349,7 +349,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 // 0x6E3B60
 bool UnknownAFFE84Class::Unknown_00()
 {
-	float value = Get_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
+	int time = WW3D::Get_Frame_Time(); float value = Unknown0C.Get_Value((float)time);	// NAME 2 builder [time, value]: the frame time, an int here (converted after the IsActive test); the curve's value
 	if (value <= 0.0f) {
 		return(false);
 	}
@@ -371,7 +371,7 @@ UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) 
 // 0x6E3D30
 bool UnknownAFFE70Class::Unknown_00()
 {
-	float value = Get_Accel_Value(Unknown0C, WW3D::Get_Frame_Time());
+	int time = WW3D::Get_Frame_Time(); float value = Unknown0C.Get_Value((float)time);	// NAME 2 builder [time, value]: the frame time, an int here (converted after the IsActive test); the curve's value
 	if (value >= 1.0f) {
 		return(false);
 	}

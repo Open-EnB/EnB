@@ -49,7 +49,7 @@ public:
 
 	int Get_State();									// 0x613F50 (the G_ASSERT's)  // NAME 2 builder: the FAIL_IF's
 	bool Restore_Shortcuts();							// 0x613F80 (FAIL_IF l.135)  // NAME 5 thunk probable; was Restore
-	bool Restore(const std::list<ShortcutDataStruct> &list);	// 0x614040 (G_ASSERTs 'added' l.160, '!restored' l.166)  // NAME 2: what it does; NAME 1 [list]: neutral
+	bool Restore_Shortcut_List(const std::list<ShortcutDataStruct> &list);	// 0x614040 (G_ASSERTs 'added' l.160, '!restored' l.166)  // NAME 2 builder [list 2]: what it does; was Restore, the name of the member +0x38
 	RenderObjGadgetClass *Create_Shortcut(int slot, UIScutProxyGadgetClass *button);	// 0x614360 (FAIL_IF '!ShortcutUI' l.187; 'shortcut_created_sn_1.wav')  // NAME 3 agree qwen+sonnet [slot 2 builder, button 2 builder]: what it does / ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()' (0x62DA30), the Slots of 0x6309F0, 0x685610's in 0x5A0740 / the gadget under the pointer, or NULL for the first free one (its Set_Shortcut 0x66CB20)
 	bool Delete_Shortcut(int scut);						// 0x614660 (FAIL_IFs l.235, l.238)  // NAME 2: what it does; NAME 2 builder [scut]: the FAIL_IF's
 	protected: void Delete_Shortcuts(); public:			// 0x614730 (no direct caller; protected: retail's ?Delete_Shortcuts@ShortcutGadgetsInterface@@IAEXXZ)  // NAME 5 thunk probable; was Delete_All
@@ -65,7 +65,7 @@ public:
 	std::vector<RenderObjGadgetClass *> ShortcutGadgets;		// +0x08 (FAIL_IF '(unsigned)scut >= ShortcutGadgets.size()' l.235)  // NAME 5 assert: ui_scut_gadgets.cpp l.235
 	std::string Section;								// +0x18: <the player's id>_<name>  // NAME 2: what it is in shortcut.ini
 	std::string Name;									// +0x28 (shortcut.ini's 'Name')  // NAME 2: the entry's
-	std::list<ShortcutDataStruct> SavedShortcuts;				// +0x38  // NAME 3 agree qwen+sonnet; was Saved: what it holds
+	std::list<ShortcutDataStruct> Restore;					// +0x38  // NAME 5 assert: the 2002 build's '!Restore.empty()' (0x5E7FA0, the list at +0x38 there too); was SavedShortcuts
 	bool ShortcutBeenCreated;							// +0x44 (shortcut.ini's 'ShortcutBeenCreated')  // NAME 2: the entry's
 };
 

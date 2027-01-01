@@ -369,7 +369,7 @@ bool ConstantPositionalUpdatePacketClass::Process_Packet(void *instance)
 
 
 
-static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// device (D302): inline-helper, holds 0x733DC0 0x734130 (written out: residue 12 / 17; DV5)	// NAME 1 neutral [avg 2, count 2, window 2, delta 2]: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
+static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// needed by 0x733DC0 / 0x734130: the client reloads +0x10CC after the count's store, so the two came by reference; as reference locals in place the calls of 0x734130 miss its budget  // NAME 1 neutral [avg 2, count 2, window 2, delta 2]: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
 
 // 0x733DC0
 bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
@@ -2483,7 +2483,7 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 // All five panel events turn +0x10 into a bool (0x73B8DA, 0x73BAAB, 0x73C03C, 0x73C172, 0x73C2D2).
 static inline bool Is_Chat_Event_Flag_Set(const ClientChatEventPacketClass *event) { return(event->Unknown10 != 0); }  // NAME 2 builder [event 2]: the +0x10 flag passed to the chat panel
 // The '<S>' group symbol message carries the CONTEXT flag (0x64AD73, 0x64B33B, 0x596F1D), the name up to '`', then the symbol. 0x597164 stores the flag after lookup by name.
-static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy)
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body
 
 
 // 0x73B150

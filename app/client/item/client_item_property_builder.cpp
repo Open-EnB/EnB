@@ -737,7 +737,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(mode_flags != MODE_NONE_BF);
 			if (mode_flags != MODE_NONE_BF) {
 				std::vector<std::string> modes;
-				if (mode_flags & MODE_MANUFACTURE_BF) modes.push_back("Manufacturing");
+				if (mode_flags & MODE_MANUFACTURING_BF) modes.push_back("Manufacturing");
 				if (mode_flags & MODE_ANALYZE_BF) modes.push_back("Analyze");
 				if (mode_flags & MODE_DISMANTLE_BF) modes.push_back("Dismantle");
 				if (mode_flags & MODE_REFINING_BF) modes.push_back("Refining");

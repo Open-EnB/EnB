@@ -1868,7 +1868,7 @@ void StarbaseInterface::Unknown_6390A0()
 		}
 	}
 }
-static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// device (D302): inline-helper, holds 0x63A100 (N21 2026-12-05: in place as the ternary, through Is_Unknown2C_04(), a bool / int cast: 0x63A100 0 -> 1 register-only; as && 2-3; 0x639630 3 -> 8)	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
+static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// the client makes the bit a bool at each site: bool(...) written in place gives the same bytes  // (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)
 void StarbaseInterface::Unknown_639630()
 {
@@ -2199,7 +2199,7 @@ void StarbaseInterface::Unknown_63AAF0()
 	}
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 5 assert: the 2002 build's '!savatar' (0x604230 l.1973)
 		savatar->Avatar->Unknown_1C4();
 		Unknown_640F50(savatar->Avatar.Peek());
 	}

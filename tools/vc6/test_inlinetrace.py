@@ -41,6 +41,20 @@ class Rule(unittest.TestCase):
     def test_twice_the_callers_cost(self):
         self.assertEqual(it.replay([site(1, 41, 1400, 1, 'g', caller_cost=700)])[0][0], 1400)
 
+    def test_a_refusal_before_a_dearer_taken_call_proves_the_layer(self):
+        # h's n (500) is refused on its share of 440, then k (300) is taken: at one level no budget does both
+        rows = [site(1, 120, 1000, 2, 'h'), site(2, 500, 440, 1, 'n'), site(1, 300, 880, 1, 'k')]
+        nodes = it.tree(rows)
+        self.assertIn(1000, range(it.fits(nodes)[0][0], it.fits(nodes)[0][1] + 1))
+        flat, n = it.flatten(nodes, lambda callee: callee == 'h')
+        self.assertEqual(n, 1)
+        self.assertEqual(it.fits(flat), [])
+
+    def test_a_cheap_body_fits_either_way(self):
+        rows = [site(1, 120, 1000, 2, 'h'), site(2, 30, 440, 1, 'n'), site(1, 200, 880, 1, 'k')]
+        flat, _ = it.flatten(it.tree(rows), lambda callee: callee == 'h')
+        self.assertEqual(it.fits(flat), [(it.LEAST, it.MOST)])
+
 
 TEXT = '''
 int Use(int);

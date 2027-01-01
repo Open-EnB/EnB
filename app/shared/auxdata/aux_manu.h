@@ -147,7 +147,7 @@ KnownFormulaData::KnownFormulaData(const char *name) :
 inline ManufacturingLabAuxData::ManufacturingLabAuxData(int unknown) :  // NAME 5 thunk A [unknown 2]
 	AuxDataClass(unknown, "ManufacturingLab"),
 	Name("Name", "Manufacturing Lab"),
-	Mode("Mode", MODE_MANUFACTURE),
+	Mode("Mode", MODE_MANUFACTURING),
 	Validity("Validity"),
 	FailureMessage("FailureMessage", ""),
 	Difficulty("Difficulty", MANUFACTURING_DIFFICULTY_IMPOSSIBLE),

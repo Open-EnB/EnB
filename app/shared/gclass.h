@@ -90,7 +90,7 @@ public:
 
 	unsigned char Flags;																// +0x08 (1: in the dirty list, +0x18)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int Unknown0C;																		// +0x0C (the copy constructor copies it)
-	SignalMap Signals;																	// +0x10 (0x4F9350 / 0x4F9530: TargetChangeEvent)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	SignalMap Signals;																	// +0x10 (0x4F9350 / 0x4F9530: TargetChangeEvent; new since the 2002 build, whose GClass had the 4-byte TargetSubject here, so everything derived from it moved by 0x24)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif // __GCLASS_H
