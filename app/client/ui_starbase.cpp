@@ -54,7 +54,7 @@
 
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
-#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+#include "..\input\input.h"	// Get_Pointer_Position / Is_Key_Down (input.cpp)
 
 
 
@@ -129,7 +129,7 @@ void UIStarbaseUnknownCCClass::Update_Chat_Bubble()
 		if (ChatBubbleTime < 0.0f) {
 			ChatBubbleTime = 0;
 			NameTag->Change_Text(Avatar->Desc.First_Name, 0);
-			NameTag->Unknown_6D8A80(false);
+			NameTag->Set_Flashing(false);
 		}
 	}
 }
@@ -142,7 +142,7 @@ void UIStarbaseUnknownCCClass::Show_Chat_Bubble(const Vector3 &color)
 	FontSys *tag = (FontSys *)NameTag.Peek();	// NAME 2: NameTag
 	tag->Change_Color(color);
 
-	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
+	((FontSys *)NameTag.Peek())->Set_Flashing(true);
 }
 
 
@@ -375,11 +375,11 @@ void UIStarbaseUnknownCCClass::Update_Name_Text()
 	}
 	NameTag->Change_Text(name.c_str(), 0);
 	NameTag->Set_Hidden(true);
-	NameTag->Unknown_6CE7D0(2);
+	NameTag->Set_Effect_Phase(2);
 	if (GuildText) {
 		GuildText->Change_Text(GuildName.c_str(), 0);
 		GuildText->Set_Hidden(true);
-		GuildText->Unknown_6CE7D0(2);
+		GuildText->Set_Effect_Phase(2);
 	}
 }
 
@@ -718,7 +718,7 @@ void StarbaseInterface::One_Time()
 		}
 		UnknownC0.D->GuildText->Change_Text(UnknownC0.D->GuildName.c_str(), 0);
 		UnknownC0.D->GuildText->Set_Hidden(true);
-		UnknownC0.D->GuildText->Unknown_6CE7D0(2);
+		UnknownC0.D->GuildText->Set_Effect_Phase(2);
 		char name[32];
 		char model[32];
 		int i;	// NAME 1 neutral: the loops' slot counter
@@ -729,7 +729,7 @@ void StarbaseInterface::One_Time()
 					NPCSlots[i] = new UIStarbaseUnknownCCClass;
 					NPCSlots[i]->AmbientAvatar = Create_NEW(Create_Ambient_Avatar(npc));
 					NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->AmbientAvatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-					NPCSlots[i]->Gadget->Unknown2C_0A = true;
+					NPCSlots[i]->Gadget->HighlightDisabled = true;
 					NPCSlots[i]->Gadget->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, true);
 				} else {
@@ -741,7 +741,7 @@ void StarbaseInterface::One_Time()
 							Unknown_496AE0(robj.Peek(), false);
 							InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
 							NPCSlots[i]->Gadget = new UIMeshBttnClass(robj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-							NPCSlots[i]->Gadget->Unknown2C_0A = true;
+							NPCSlots[i]->Gadget->HighlightDisabled = true;
 							Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, false);
 						} else {
 							AvatarDescriptionClass desc(npc->Desc);	// NAME 2 builder
@@ -751,7 +751,7 @@ void StarbaseInterface::One_Time()
 								NPCSlots[i]->Avatar->Set_Update_Mode(1);
 								NPCSlots[i]->Avatar->Enable_Shadow(true);
 								NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-								NPCSlots[i]->Gadget->Unknown2C_0A = true;
+								NPCSlots[i]->Gadget->HighlightDisabled = true;
 								NPCSlots[i]->Gadget->Set_Last_Sort_Group(true);
 								Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, true);
 								NPCSlots[i]->GuildName = npc->Get_Name();
@@ -797,7 +797,7 @@ void StarbaseInterface::One_Time()
 					AttachedModels.push_back(icon);
 				}
 				FacilityGadgets[i] = new UIMeshBttnClass(FacilityModels[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-				FacilityGadgets[i]->Unknown2C_0A = true;
+				FacilityGadgets[i]->HighlightDisabled = true;
 				FacilityGadgets[i]->Set_Last_Sort_Group(true);
 				Unknown64.Unknown_6870E0(FacilityGadgets[i], i + 0x11, View, true, false);
 			}
@@ -813,7 +813,7 @@ void StarbaseInterface::One_Time()
 					Unknown_496AE0(DoorModels[i].Peek(), false);
 					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(DoorModels[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
 					DoorGadgets[i] = new UIMeshBttnClass(DoorModels[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-					DoorGadgets[i]->Unknown2C_0A = true;
+					DoorGadgets[i]->HighlightDisabled = true;
 					DoorGadgets[i]->Enable(false);
 					DoorGadgets[i]->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(DoorGadgets[i], i + 0x16, View, true, false);
@@ -865,7 +865,7 @@ void StarbaseInterface::One_Time()
 
 			extents->Scale(0.6f, 0.6f, 0.6f);
 			ExitGadget = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-			ExitGadget->Unknown2C_0A = true;
+			ExitGadget->HighlightDisabled = true;
 			ExitGadget->Set_Last_Sort_Group(true);
 			Unknown64.Unknown_6870E0(ExitGadget, 1, View, true, true);
 		} }
@@ -1868,7 +1868,7 @@ void StarbaseInterface::Update_Arrival_And_Departure()
 		}
 	}
 }
-static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// the client makes the bit a bool at each site: bool(...) written in place gives the same bytes  // (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
+static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->IsTopmostUnderPointer : false); }	// the client makes the bit a bool at each site: bool(...) written in place gives the same bytes  // (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)
 void StarbaseInterface::Update_Hover()
 {
@@ -2008,7 +2008,7 @@ void StarbaseInterface::Update_Movement()
 		busy = Settings_Accessor()->Unknown34 || panel->UnknownEC;
 
 	}
-	if (!Unknown_42EC60(2, 0)) {
+	if (!Is_Key_Down(2, 0)) {
 		IsMouseSteering = false;
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting
@@ -2041,8 +2041,8 @@ void StarbaseInterface::Update_Movement()
 	}
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
-	bool key = Unknown_42EC60(0x11, 0);
+	Get_Pointer_Position(&x, &y);
+	bool key = Is_Key_Down(0x11, 0);  // NAME 2 builder
 	if (OptionManagerClass::Instance->Get_Bool("Starbase_Default_Run")) {
 		UnknownC0.D->Avatar->Set_Running(true);
 	} else {
@@ -2321,8 +2321,8 @@ void StarbaseInterface::Update_Name_Tags()
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 		if (StarbaseView->Is_Any_Interface_Active()) {
-			if (savatar->NameTag->Unknown440 == 1) {
-				savatar->NameTag->Unknown_6CE7D0(2);
+			if (savatar->NameTag->EffectPhase == 1) {
+				savatar->NameTag->Set_Effect_Phase(2);
 			}
 			continue;
 		}
@@ -2527,7 +2527,7 @@ void StarbaseInterface::Place_Own_Avatar(const Matrix3D &transform)
 	TiltDownHeld = false;
 	IsMouseSteering = false;
 	IsAutoForward = false;
-	if (Unknown_42EC60(2, 0)) {
+	if (Is_Key_Down(2, 0)) {
 		IsMouseSteering = true;
 	}
 	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
@@ -2580,7 +2580,7 @@ void StarbaseInterface::Place_Own_Avatar_At_Bone(const char *name, bool snap_cam
 	TiltDownHeld = false;
 	IsMouseSteering = false;
 	IsAutoForward = false;
-	if (Unknown_42EC60(2, 0)) {
+	if (Is_Key_Down(2, 0)) {
 		IsMouseSteering = true;
 	}
 	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
@@ -2790,7 +2790,7 @@ void StarbaseInterface::Add_Avatar(int id, const Matrix3D &transform, int flags)
 	savatar->Update_Name_Text();
 	UnknownD4[id] = savatar;
 	savatar->Gadget = new UIMeshBttnClass(savatar->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-	savatar->Gadget->Unknown2C_0A = true;
+	savatar->Gadget->HighlightDisabled = true;
 	savatar->Gadget->Set_Last_Sort_Group(true);
 	Get_Unknown64().Unknown_6870E0(savatar->Gadget, id + 100, View, true, true);
 	((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(savatar->Avatar.Peek());
@@ -3248,28 +3248,28 @@ void StarbaseInterface::Position_Name_Tags(UIStarbaseUnknownCCClass *savatar)
 	Matrix3D camera_tm = StarbaseView->RoomCamera->Get_Transform();	// NAME 2 builder
 	float distance = (tm.Get_Translation() - camera_tm.Get_Translation()).Length();
 	float scale = WWMath::Min(2.0f, 25.0f / distance);
-	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->Unknown4C5 = false;	// NAME 2 builder: the avatar's name tag
+	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->IsMeshCurrent = false;	// NAME 2 builder: the avatar's name tag
 	if (savatar->GuildText) {
-		FontSys *text = savatar->GuildText.Peek(); text->ScaleRotationAlpha[0] = scale; text->Unknown4C5 = false;	// NAME 2 builder: the second name text (+0x10)
+		FontSys *text = savatar->GuildText.Peek(); text->ScaleRotationAlpha[0] = scale; text->IsMeshCurrent = false;	// NAME 2 builder: the second name text (+0x10)
 	}
 	bool hidden = Is_View_Blocked(camera_tm.Get_Translation(), tm.Get_Translation());	// NAME 2 builder
 	if (scale < 0.5f || hidden) {
-		if (savatar->NameTag->Unknown440 == 1) {
-			savatar->NameTag->Unknown_6CE7D0(2);
+		if (savatar->NameTag->EffectPhase == 1) {
+			savatar->NameTag->Set_Effect_Phase(2);
 		}
-		if (savatar->GuildText && savatar->GuildText->Unknown440 == 1) {
-			savatar->GuildText->Unknown_6CE7D0(2);
+		if (savatar->GuildText && savatar->GuildText->EffectPhase == 1) {
+			savatar->GuildText->Set_Effect_Phase(2);
 		}
 	} else {
 		savatar->NameTag->Set_Hidden(false);
-		if (savatar->NameTag->Unknown440 == 2) {
-			savatar->NameTag->Unknown_6CE7D0(0);
+		if (savatar->NameTag->EffectPhase == 2) {
+			savatar->NameTag->Set_Effect_Phase(0);
 		}
 		if (savatar->GuildText) {
 			savatar->GuildText->Set_Hidden(false);
 		}
-		if (savatar->GuildText && savatar->GuildText->Unknown440 == 2) {
-			savatar->GuildText->Unknown_6CE7D0(0);
+		if (savatar->GuildText && savatar->GuildText->EffectPhase == 2) {
+			savatar->GuildText->Set_Effect_Phase(0);
 		}
 	}
 }
@@ -3500,7 +3500,7 @@ void StarbaseInterface::Update_Ship_Model()
 			}
 			ExitGadget = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			ExitGadget->Set_Last_Sort_Group(true);
-			ExitGadget->Unknown2C_0A = true;
+			ExitGadget->HighlightDisabled = true;
 			Unknown64.Unknown_6870E0(ExitGadget, 1, View, true, true);
 		}
 		MeshInterfaceClass::Activate();
@@ -3873,7 +3873,7 @@ void StarbaseInterface::Stop_Movement()
 // 0x641B70
 void StarbaseInterface::Restore_Movement_Keys()
 {
-	if (Unknown_42EC60(2, 0)) {
+	if (Is_Key_Down(2, 0)) {
 		IsMouseSteering = true;
 	}
 	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
@@ -4018,7 +4018,7 @@ void StarbaseInterface::Show_Avatar_Chat_Bubble(const char *name, const Vector3 
 			FontSys *tag = (FontSys *)savatar->NameTag.Peek();
 			tag->Change_Color(color);
 
-			((FontSys *)savatar->NameTag.Peek())->Unknown_6D8A80(true);
+			((FontSys *)savatar->NameTag.Peek())->Set_Flashing(true);
 			return;
 		}
 	}

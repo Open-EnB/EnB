@@ -97,16 +97,16 @@ void GutterDataClass::Update_Name(ClientObjectClass *co)  // NAME 5 thunk probab
 		NameLabel = Create_NEW(new FontSys("RADAR_NAME", 0, text.c_str()));
 	} else if (co->MaskTimer > 0.0f) {
 		NameLabel->Change_Text("\"....................\"", 0);
-		NameLabel->Unknown_6D8A80(true);
+		NameLabel->Set_Flashing(true);
 	} else if (co->Get_Changed_Display_Name(text)) {
 		text += level;
 		NameLabel->Change_Text(text.c_str(), 0);
-		NameLabel->Unknown_6D8A80(false);
-	} else if (strcmp(NameLabel->Unknown_6D87D0(), "\"....................\"") == 0) {
+		NameLabel->Set_Flashing(false);
+	} else if (strcmp(NameLabel->Peek_Text(), "\"....................\"") == 0) {
 		co->Get_Display_Name(text);
 		text += level;
 		NameLabel->Change_Text(text.c_str(), 0);
-		NameLabel->Unknown_6D8A80(false);
+		NameLabel->Set_Flashing(false);
 	}
 }
 
@@ -434,9 +434,9 @@ void GutterDataClass::Update_Labels()
 		NameLabel->Change_Color(color);
 	}
 	if (rdata_co->Is_Rescue_Beacon_Active()) {
-		NameLabel->Unknown_6D8A80(true);
+		NameLabel->Set_Flashing(true);
 	} else {
-		NameLabel->Unknown_6D8A80(false);
+		NameLabel->Set_Flashing(false);
 	}
 	Vector3 guild_color;
 	if (!rdata_co->Get_Guild_Color(guild_color)) {
@@ -467,7 +467,7 @@ void GutterDataClass::Update_Labels()
 	float offset_x;
 	float offset_y;
 	if (cursor) {
-		Unknown_42ECF0(&label_pos.X, &label_pos.Y);
+		Get_Pointer_Position(&label_pos.X, &label_pos.Y);
 		float mouse_height = mouse->Unknown20;
 		label_pos.X -= mouse->HotSpotX * 0.5f; label_pos.Y += mouse_height * 0.5f;
 		horizontal = Pick_Justify(old_horizontal, label_pos.X, 3, 4);
@@ -479,7 +479,7 @@ void GutterDataClass::Update_Labels()
 		float width = 0.0f;
 		float height = 0.0f;
 		label_pos.Y = (float)(label_pos.Y * -480.0f) + 240.0f;
-		NameLabel->Unknown_6D5B10(width, height);
+		NameLabel->Get_Text_Size(width, height);
 		float lines = 2.0f;
 		if (GuildLabel->SoundEnabled) {
 			lines = 3.0f;
@@ -503,7 +503,7 @@ void GutterDataClass::Update_Labels()
 	NameLabel->Set_Justify(vertical, horizontal);
 	NameLabel->Set_Position(label_pos);
 	float name_width, name_height;
-	GuildLabel->Unknown_6D5B10(name_width, name_height);
+	GuildLabel->Get_Text_Size(name_width, name_height);
 	label_pos.Y -= name_height;
 	GuildLabel->Set_Offset(offset_x * 640.0f, offset_y * 480.0f);
 	GuildLabel->Set_Justify(vertical, horizontal);

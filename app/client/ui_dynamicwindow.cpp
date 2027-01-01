@@ -89,7 +89,7 @@ bool DynamicWindowInterface::Process_Input(int key)
 void DynamicWindowInterface::Update_Render()
 {
 	if (UnknownA8) {
-		if ((bool)Peek_Main_Gadget()->Unknown2C_02) {
+		if ((bool)Peek_Main_Gadget()->IsMouseOver) {
 			UnknownA4 = 0;
 			return;
 		}
@@ -304,7 +304,7 @@ void DynamicWindowInterface::Add_Gadget(GadgetClass *gadget, int arg1, int arg2)
 	FAIL_IF(Is_Active()) return;
 
 	FAIL_IF(!gadget) return;
-	gadget->Unknown_65FFC0(arg2, MainGadget);
+	gadget->Set_Relative_Sort_Order(arg2, MainGadget);
 	Unknown64.Unknown_6870E0(gadget, arg1, View, 1, 1);
 	Gadgets.push_back(gadget);
 }

@@ -33,11 +33,11 @@ public:
 	RenderObjGadgetClass(RenderObjClass *robj, unsigned int mask);			// 0x66BEC0 (an empty layer)  // NAME 1 [robj, mask]: what it does with them
 	protected: virtual ~RenderObjGadgetClass(); public:											// +0x00 0x66BF60 (deleting 0x66BE90)  // NAME 5 thunk confirmed
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(this); }	// +0x08 0x51AD20 (itself)
-	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66C530 (the model and its position, while bit 3)
-	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x66C5B0 (the layer replaced, the model moved with it)
+	virtual RenderObjClass *Get_Flash_Model(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66C530 (the model and its position, while bit 3)  // NAME 2 builder [position 2, frame 2, indicator 2]: GadgetClass's; was Unknown_24
+	virtual void Set_Layer(LayerClass *layer);							// +0x28 0x66C5B0 (the layer replaced, the model moved with it)  // NAME 2 builder [layer 2]: GadgetClass's; was Unknown_28
 	virtual bool Is_Over(float x, float y);							// +0x30 0x66C4C0 (the pointer on the model: ro_funcs.cpp's pick)  // NAME 5 thunk confirmed [x 1, y 1]
-	virtual void Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)  // NAME 1 neutral [manager 1, iface 1]
-	virtual void Unknown_58(GadgetListManager *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)  // NAME 1 neutral [manager 1]
+	virtual void Add_To_Manager(GadgetListManager *manager, InterfaceMemberClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)  // NAME 2 builder [manager 2, iface 2]: GadgetClass's; was Unknown_54
+	virtual void Remove(GadgetListManager *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)  // NAME 5 thunk confirmed [manager 2]; was Unknown_58
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5 thunk probable [box 2]
 	virtual void Add_Layer();											// +0x74 0x66C5F0 (the model into the layer's scene)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
 	virtual void Remove_Layer();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)

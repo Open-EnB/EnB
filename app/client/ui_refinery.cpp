@@ -426,7 +426,7 @@ void RefineryInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5E
 				text[0] = '\0';
 			}
 			Unknown0F4[i]->Change_Text(text, 0);
-			Unknown0F4[i]->Unknown4E4 = true;
+			Unknown0F4[i]->IsMouseEnabled = true;
 			Unknown_5ECDD0(i);
 		}
 	}

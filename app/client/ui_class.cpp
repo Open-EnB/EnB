@@ -43,7 +43,7 @@
 
 #include "..\shared\ro_funcs.h"	// 0x496AE0, 0x496DB0, 0x497300
 
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0)
 
 #include "..\common\chartemplate.h"	// Unknown_82F3C0 (0x82F3C0)
 
@@ -439,7 +439,7 @@ bool ClassSelectInterface::Process_Input(int key)
 			return(false);
 	}
 	if (skill) {
-		skill->Unknown2C_06 = 1;
+		skill->IsTooltipQuick = 1;
 	}
 	return(true);
 }
@@ -515,11 +515,11 @@ void ClassSelectInterface::Unknown_576270()
 		if (SliderValue + i < (int)Descriptions.size()) {
 			((RenderObjGadgetClass *)SkillGadgets[i])->FontStyle->Change_Text(Descriptions[SliderValue + i].c_str(), 0);
 			SkillGadgets[i]->Set_ToolTip(SkillDescriptions[SliderValue + i].c_str());
-			SkillGadgets[i]->Unknown2C_06 = 0;
+			SkillGadgets[i]->IsTooltipQuick = 0;
 		} else {
 			((RenderObjGadgetClass *)SkillGadgets[i])->FontStyle->Change_Text("", 0);
 			SkillGadgets[i]->Set_ToolTip("");
-			SkillGadgets[i]->Unknown2C_06 = 0;
+			SkillGadgets[i]->IsTooltipQuick = 0;
 		}
 	}
 }
@@ -1013,10 +1013,10 @@ void ClassSelectInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was U
 void ClassSelectInterface::Unknown_577F20()
 {
 	float x, y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 8; i++) {
 		if (SkillGadgets[i] && !SkillGadgets[i]->Is_Over(x, y)) {
-			SkillGadgets[i]->Unknown2C_06 = 0;
+			SkillGadgets[i]->IsTooltipQuick = 0;
 		}
 	}
 }

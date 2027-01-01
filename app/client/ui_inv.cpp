@@ -829,7 +829,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 			}
 		}
 	} else {
-		GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
+		GadgetClass *target = GadgetClass::Find_Under_Pointer(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
 		UIScutProxyGadgetClass *button;
 		if (target && (button = target->As_UIScutProxyGadget()) != NULL) {
 			if (ShortcutUI) {
@@ -843,7 +843,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 				Unknown_5A0D00(from_slot, inv_gadget);
 				return(!Is_Busy());
 			}
-			if (!target->Unknown_1C() && !target->Unknown_18()) return(handled);
+			if (!target->As_StarbaseViewButton() && !target->As_ViewButton()) return(handled);
 			Unknown_5A0EB0(from_slot, SlotDrag->Unknown1C);
 			return(!Is_Busy());
 		}

@@ -60,7 +60,7 @@ void RadioAdminInterface::One_Time()
 			char name[0x20];	// NAME 3 agree qwen+sonnet: neutral (D10)
 			_snprintf(name, sizeof(name), "NAME%02d", i);
 			Rows[i] = Add_Button(i + 9, name, NULL);
-			Rows[i]->Unknown2C_0A = true;
+			Rows[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_Cht05", i);
 			Texts[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
@@ -215,7 +215,7 @@ void RadioAdminInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unk
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selection) {
 			Texts[i]->Set_Has_Focus(true);

@@ -18,7 +18,7 @@
 #include "..\shared\g_assert.h"
 #include "aabox.h"
 #include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's tooltip.obj has no _PermStringInit initialiser (auxdata.h's permstr.h); PLACEMENT: provisional (D137): the clock alone, not auxdata.h; the client's header for it is not shown
-#include "..\input\input.h"	// Unknown_42EC60
+#include "..\input\input.h"	// Is_Key_Down
 
 
 // 0x51C800's element: unknown_51c800.h (the line count kept for the FAIL_IFs below)
@@ -95,13 +95,13 @@ ToolTipClass::~ToolTipClass()
 void ToolTipClass::Update() {
 	if (Hides != 0 || View == NULL || View->Unknown2C == NULL) {
 		return; }
-	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(View->Unknown2C, false, true);	// NAME 3 agree qwen+sonnet
+	GadgetClass *gadget = GadgetClass::Find_Under_Pointer(View->Unknown2C, false, true);	// NAME 3 agree qwen+sonnet
 	if (gadget == NULL) {
 		UIViewClass *view = View;
-		gadget = GadgetClass::Unknown_65F5F0(view->Unknown2C, false, false);
+		gadget = GadgetClass::Find_Under_Pointer(view->Unknown2C, false, false);
 	}
 	if (gadget != NULL) {
-		const char *text = Unknown0E ? gadget->Unknown24 : gadget->Get_Tooltip_Text();
+		const char *text = Unknown0E ? gadget->TooltipName : gadget->Get_Tooltip_Text();  // NAME 2 builder
 		if (text == NULL) {
 			gadget = NULL;
 		} }
@@ -114,7 +114,7 @@ void ToolTipClass::Update() {
 	if (!Unknown0D && (LeftStuckOn == gadget || RightStuckOn == gadget)) {
 		Hide_Window();
 		ShowTime = Get_Milliseconds();
-		int delay = (gadget->Is_Unknown2C_06() ? 30 : 1200) * 2;
+		int delay = (gadget->Is_Tooltip_Quick() ? 30 : 1200) * 2;  // NAME 2 builder
 		if (!NoDelayScale) {
 			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay / 100.0f;
 		}
@@ -222,7 +222,7 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 			UIViewClass *view = View->Unknown_20();	// NAME 2 builder: the client view, if available
 			if (view && ((UIClientViewClass *)view)->Get_Client()) {
 				SpaceClientClass *client = ((UIClientViewClass *)view)->Get_Client();  // NAME 2 builder
-				char *name = CurGadget->Unknown24;	// NAME 3 agree qwen+sonnet: the gadget's packet name
+				char *name = CurGadget->TooltipName;	// NAME 3 agree qwen+sonnet: the gadget's packet name
 				client->Send_Packet(&RequestGadgetPacketClass(client->Get_Avatar_ID(), 0x10, name));
 			}
 		}
@@ -246,14 +246,14 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 			}
 		}
 		ShowTime = Get_Milliseconds();
-		int delay = gadget->Is_Unknown2C_06() ? 30 : 1200;
+		int delay = gadget->Is_Tooltip_Quick() ? 30 : 1200;  // NAME 2 builder
 		if (!NoDelayScale) {
 			delay = OptionManagerClass::Get_Instance()->Get_Float("Interface_Tooltip_Delay") * delay / 100.0f;
 		}
 		ShowTime += delay;
 		GadgetClass::Get_Gadget_Signals().Add(CurGadget, this, &ToolTipClass::On_Destroy_Gadget);
-		if (Unknown_42EC60(0x12, 0)) {
-			if (CurGadget->Unknown24) {
+		if (Is_Key_Down(0x12, 0)) {
+			if (CurGadget->TooltipName) {
 				UIViewClass *view = View->Unknown_20();	// NAME 2 builder: the client view, if available
 				if (view && ((UIClientViewClass *)view)->Get_Client()) {
 					Unknown0E = ((UIClientViewClass *)view)->Get_Client()->DebugMode;
@@ -273,7 +273,7 @@ void ToolTipClass::Hide_Window()
 		Window->Remove_All_Objects(false);
 		Window->Remove_Scene();
 		if (CurGadget) {
-			CurGadget->Unknown2C_08 = false;
+			CurGadget->IsTooltipShown = false;
 		}
 		Unknown0C = false;
 		Unknown0D = false;
@@ -316,7 +316,7 @@ void ToolTipClass::Show_Window()
 	const char *text;
 	if (Unknown0E) {
 		gadget = CurGadget;
-		text = gadget->Unknown24;
+		text = gadget->TooltipName;
 	} else {
 		gadget = CurGadget;
 		text = gadget->Get_Tooltip_Text();
@@ -349,7 +349,7 @@ fits:
 	Update_Position();
 	Unknown0C = true;
 	if (CurGadget) {
-		CurGadget->Unknown2C_08 = true;
+		CurGadget->IsTooltipShown = true;
 	}
 }
 

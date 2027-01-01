@@ -42,7 +42,7 @@ class ViewButton : public Gadget2DClass  // NAME 5 thunk confirmed; was ViewButt
 public:
 	ViewButton(int x, int y, int width, int height, MainViewClass *view);	// 0x6B56A0 (mask 0xFF)  // NAME 3 agree qwen+sonnet [x 1 neutral, y 1 neutral, width 1 neutral, height 1 neutral, view 1 neutral]: what the cockpit passes (0, 0, 640, 480)
 	virtual ~ViewButton();							// +0x00 0x6B5800 (the option saved; 0x6B57D0)  // NAME 5 thunk confirmed
-	virtual GadgetClass *Unknown_18() { return(this); }	// +0x18 0x6B57B0
+	virtual GadgetClass *As_ViewButton() { return(this); }	// +0x18 0x6B57B0  // NAME 2 builder: answers itself; was Unknown_18
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B58A0 (FAIL_IF '!targeting' l.237)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B5E40 (the base's; unanswered, mask 0x44 to slot +0x2C)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 
@@ -70,7 +70,7 @@ class StarbaseViewButton : public Gadget2DClass	// NAME 5 thunk confirmed; was U
 public:
 	StarbaseViewButton(int x, int y, int width, int height, StarbaseViewClass *view);	// 0x6B6050 (0, 0, 640, 480, the view)  // NAME 5 thunk confirmed [x 2, y 2, width 2, height 2, view 2]: what 0x634140 passes
 	virtual ~StarbaseViewButton();				// 0x6B60F0 (deleting 0x6B60C0)	// NAME 5 thunk confirmed
-	virtual GadgetClass *Unknown_1C() { return(this); }					// +0x1C 0x6B60A0 (itself)  // NAME 2 [Unknown_1C]: in-class order before deleting dtor
+	virtual GadgetClass *As_StarbaseViewButton() { return(this); }					// +0x1C 0x6B60A0 (itself)  // NAME 2 builder: answers itself; was Unknown_1C
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B6110 (a mask bit of its own, no event)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B6130 (bits 0x44 the base left: slot +0x2C, not handled)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 

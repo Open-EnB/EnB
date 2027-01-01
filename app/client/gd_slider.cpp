@@ -62,7 +62,7 @@ GadgetSlider::GadgetSlider(bool arg, LayerClass *layer) :
 	Unknown124(arg)
 {
 	if (layer != NULL) {
-		Unknown_28(layer);
+		Set_Layer(layer);
 	}
 }
 
@@ -532,7 +532,7 @@ void GadgetSlider::Remove_Layer()
 }
 
 // @0x66F8E0
-RenderObjClass *GadgetSlider::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *GadgetSlider::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)
 {
 	RefCountPtr<RenderObjClass> object;
 	int part = HoverPart;

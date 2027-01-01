@@ -39,7 +39,7 @@
 
 
 
-#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+#include "..\input\input.h"	// Get_Pointer_Position / Is_Key_Down (input.cpp)
 // The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_shipcust.cpp declares them
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
@@ -849,7 +849,7 @@ void StarbaseShipCustomizeInterface::Update_Color_Pull()
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -1108,7 +1108,7 @@ void StarbaseShipCustomizeInterface::Create_Color_Pull()
 	G_ASSERT(ColorSliderTexture);
 	Unknown_495FD0(palette, ColorSliderTexture.Peek(), 0);
 	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	ColorPull->Gadget->Unknown2C_0A = 1;
+	ColorPull->Gadget->HighlightDisabled = 1;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
 	ColorPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
@@ -1322,7 +1322,7 @@ void StarbaseShipCustomizeInterface::Set_Page(int page)
 			Create_Color_Pull();
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
-			NameGadget->Unknown_28(Layer);
+			NameGadget->Set_Layer(Layer);
 			Get_Unknown64().Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
 			Select_Button(3);

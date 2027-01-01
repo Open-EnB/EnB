@@ -46,36 +46,36 @@ enum FontEffectDirection
 // This view is provisional until fontsys.h groups those fields.
 struct UnknownFontSys254Struct	// NAME 1 neutral: the client's name for this part of FontSys is unknown
 {
-	int Unknown00[6];	// NAME 1 neutral: effect states at +0x254
-	int Unknown18;		// NAME 1 neutral: ShowDelay at +0x26C
-	int Unknown1C;		// NAME 1 neutral: elapsed time at +0x270
-	int Unknown20[16];	// NAME 1 neutral: clocks and flags at +0x274, then four timers at +0x2A4
+	int ChangeTimers[6];	// NAME 2 builder: FontSys's, +0x254
+	int ShowDelay;		// NAME 2 builder: FontSys's, +0x26C
+	int EffectTime;		// NAME 2 builder: FontSys's, +0x270
+	int EffectClocks[16];	// NAME 2 builder: FontSys's, +0x274, then four timers at +0x2A4
 
 	void Reset()	// NAME 2 builder: clears the clocks and effect state
 	{
-		Unknown18 = 0;
-		Unknown1C = 0;
-		Unknown20[0] = 0;
-		Unknown20[1] = 0;
-		Unknown20[2] = 0;
-		Unknown20[3] = 0;
-		Unknown20[4] = 0;
-		Unknown20[5] = 0;
-		Unknown20[6] = 0;
-		Unknown20[7] = 0;
-		Unknown20[8] = 0;
-		Unknown20[9] = 0;
-		Unknown20[10] = 0;
-		Unknown20[11] = 0;
+		ShowDelay = 0;
+		EffectTime = 0;
+		EffectClocks[0] = 0;
+		EffectClocks[1] = 0;
+		EffectClocks[2] = 0;
+		EffectClocks[3] = 0;
+		EffectClocks[4] = 0;
+		EffectClocks[5] = 0;
+		EffectClocks[6] = 0;
+		EffectClocks[7] = 0;
+		EffectClocks[8] = 0;
+		EffectClocks[9] = 0;
+		EffectClocks[10] = 0;
+		EffectClocks[11] = 0;
 		for (int k = 0; k < 4; k++) {	// NAME 2 builder [k]: timer index
-			Unknown20[12 + k] = 0;
+			EffectClocks[12 + k] = 0;
 		}
-		Unknown00[0] = 0;
-		Unknown00[1] = 0;
-		Unknown00[2] = 0;
-		Unknown00[3] = 0;
-		Unknown00[4] = 0;
-		Unknown00[5] = 0;
+		ChangeTimers[0] = 0;
+		ChangeTimers[1] = 0;
+		ChangeTimers[2] = 0;
+		ChangeTimers[3] = 0;
+		ChangeTimers[4] = 0;
+		ChangeTimers[5] = 0;
 	}
 };
 

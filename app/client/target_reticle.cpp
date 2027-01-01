@@ -304,8 +304,8 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 			int j0 = shown->Get_Justify(0); int j1 = shown->Get_Justify(1); Text->Set_Justify(j0, j1);  // NAME 2 builder [j0, j1]: the label's two justify values
 
 			float text_width, text_height;
-			Text->Unknown_6D5B10(text_width, text_height);
-			Vector3 text_pos = shown->Unknown_6D8650();
+			Text->Get_Text_Size(text_width, text_height);
+			Vector3 text_pos = shown->Get_Text_Position();	// NAME 2 builder [text_pos 2]
 			text_pos.Y -= text_height;
 			Text->Set_Position(text_pos);
 			Text->Set_Sort_Level(shown->Get_Sort_Level());

@@ -13,7 +13,7 @@
 #include "..\packets\pkmove.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
-#include "..\input\input.h"	// Unknown_42EC60
+#include "..\input\input.h"	// Is_Key_Down
 inline bool Is_Cockpit_Moving(MainViewClass *view) { CockpitInterface *cpit = view->Cpit; if (cpit != NULL) return(cpit->Unknown144 != 0); return(false); }	// (inline: the bool the client tests with setne)  // NAME 3 agree qwen+sonnet; was Unknown_Cpit_Moving: neutral (D10)
 inline UnknownAFE0B8Class::UnknownAFE0B8Class() : Unknown04(-1), Unknown08(-1), CellWidth(0.03125f), CellHeight(0.03125f) { G_ASSERT(CellWidth > 0.0f); }	// NAME 1: neutral (D10): the class's
 ViewButton::ViewButton(int x, int y, int width, int height, MainViewClass *view) :
@@ -163,7 +163,7 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 	if (!(Flags & mask)) return(false);
 	SpaceClientClass *sclient = View->Client;
 	LoginUnknown18Class *mouse = sclient->Mouse;
-	int shift = Unknown_42EC60(0x10, 0);				// VK_SHIFT
+	int shift = Is_Key_Down(0x10, 0);				// VK_SHIFT  // NAME 2 builder
 	unsigned avatar = sclient->AvatarID;
 	if (mouse->DragObject) return(false);
 	GadgetClass::Action(event, x, y, mask);

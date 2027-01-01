@@ -352,7 +352,7 @@ void StarmapInterface::Deactivate()
 // @0x7C8490
 bool StarmapInterface::Process_Input(int key)
 {
-	bool modified = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
+	bool modified = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
 	switch (key) {
 	case 2:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);

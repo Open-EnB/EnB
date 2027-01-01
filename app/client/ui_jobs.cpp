@@ -829,15 +829,15 @@ void JobsInterface::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 	switch (packet->AcceptStatus) {
 		case 0:
 			if (CurrentCategory == 1) {
-				_snprintf(buffer, sizeof(buffer), "%s mission will be added to your journal if you satisfy the cargo requirements of this mission.", jobtitle->Unknown_6D87D0());
+				_snprintf(buffer, sizeof(buffer), "%s mission will be added to your journal if you satisfy the cargo requirements of this mission.", jobtitle->Peek_Text());
 				Unknown_5A3930("Acquiring Trade Job", buffer, "");
 			} else {
-				_snprintf(buffer, sizeof(buffer), "%s mission added to journal.", jobtitle->Unknown_6D87D0());
+				_snprintf(buffer, sizeof(buffer), "%s mission added to journal.", jobtitle->Peek_Text());
 				Unknown_5A3930("Job Accepted", buffer, "");
 			}
 			break;
 		case 1:
-			_snprintf(buffer, sizeof(buffer), "The (%s) mission has either just been taken by another player or has been retracted by the sponsor.", jobtitle->Unknown_6D87D0());
+			_snprintf(buffer, sizeof(buffer), "The (%s) mission has either just been taken by another player or has been retracted by the sponsor.", jobtitle->Peek_Text());
 			Unknown_5A3930("Job no longer available", buffer, "");
 			break;
 		case 2:

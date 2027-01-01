@@ -700,7 +700,7 @@ void StarbaseAvatarCreationInterface::Create_Color_Pull()
 	RenderObjClass *palette = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("COLOR_PALETTE");
 	Unknown_496AE0(palette, 0);
 	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	ColorPull->Gadget->Unknown2C_0A = true;
+	ColorPull->Gadget->HighlightDisabled = true;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
 	ColorPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
@@ -716,7 +716,7 @@ void StarbaseAvatarCreationInterface::Create_Head_Pull()
 	RefCountPtr<RenderObjClass> area = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
 	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
-	HeadPull->Gadget->Unknown2C_0A = true;
+	HeadPull->Gadget->HighlightDisabled = true;
 	HeadPull->Unknown_5859A0();
 	HeadPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_PULL");
 	Unknown_496AE0(HeadPull->Pull, 1);
@@ -1056,7 +1056,7 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 		float x;
 		float y;
 		float top, left, width, height;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -1139,7 +1139,7 @@ void StarbaseAvatarCreationInterface::Update_Color()
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);

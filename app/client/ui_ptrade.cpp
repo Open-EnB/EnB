@@ -484,7 +484,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 void PlayerTradeInterface::Unknown_5E3C90()
 {
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
-	const char *text = font->Unknown_6D87D0();
+	const char *text = font->Peek_Text();	// NAME 2 builder [text 2]
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	RefCountPtr<AvatarClass> avatar = Create_Get(sclient->Get_Avatar_Object(Client->Get_Trade_Partner_ID()));	// NAME 2 builder [avatar]: avatar holds Create_NEW(sclient->Get_Avatar_Object(the trade partner))

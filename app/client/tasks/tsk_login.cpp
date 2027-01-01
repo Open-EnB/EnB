@@ -81,7 +81,7 @@ LoginTaskClass::LoginTaskClass(int mode) :
 }
 
 
-#include "..\..\input\input.h"	// Unknown_42EDB0, Unknown_42EA80 (the input queue's next event), Unknown_42E8A0
+#include "..\..\input\input.h"	// Update_Pointer, Peek_Event (the input queue's next event), Get_Event
 
 
 #include "..\gadget.h"	// 0x65F780: GadgetClass::Process_Input over the view's gadgets
@@ -222,12 +222,12 @@ void LoginTaskClass::Process_Input()  // NAME 2 builder
 {
 	if (Step < 16) {
 		FAIL_IF(!CharacterView) return;
-		Unknown_42EDB0();
+		Update_Pointer();
 		KernelEventClass event;
 		void *unknown = CharacterView->Unknown2C; if (unknown) {
 			event = GadgetClass::Process_Input((GadgetListManager *)unknown);
-		} else if (Unknown_42EA80(&event)) {
-			Unknown_42E8A0(&event);
+		} else if (Peek_Event(&event)) {
+			Get_Event(&event);
 		}
 		if (event.Key == 0x91 && ((const LoginFlagsStruct &)event.Flags).Is_Screenshot_Modifier()) {
 			WW3D::Make_Screen_Shot("ScreenShot", 1.3f, 1);

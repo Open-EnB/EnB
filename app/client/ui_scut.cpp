@@ -61,7 +61,7 @@
 
 
 
-#include "..\input\input.h"	// Unknown_42EC60 (cdecl: the input object *0xBDAA70's slot +0x0C)
+#include "..\input\input.h"	// Is_Key_Down (cdecl: the input object *0xBDAA70's slot +0x0C)
 
 
 
@@ -166,7 +166,7 @@ void ShortcutInterface::Update_Render()
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_612430();
 	}
-	bool down = Unknown_42EC60(0x12, 0);
+	bool down = Is_Key_Down(0x12, 0);  // NAME 2 builder
 	if (down != UnknownB4) {
 		UnknownB4 = down;
 		if (down) {
@@ -847,7 +847,7 @@ bool UIScutBarClass::On_Key(int key)
 GadgetClass *Unknown_6123F0(UIViewClass *view)
 {
 	SpaceClientClass *client = ((UIClientViewClass *)view->Unknown_20())->Client;  // NAME 2 builder
-	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(client->GadgetList, true, true);	// NAME 2 builder
+	GadgetClass *gadget = GadgetClass::Find_Under_Pointer(client->GadgetList, true, true);	// NAME 2 builder
 	if (gadget) {
 		return((GadgetClass *)gadget->As_RObjGadget());
 	}

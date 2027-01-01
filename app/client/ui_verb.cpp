@@ -403,7 +403,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			vb = new VerbInterface::ButtonClass(verb, robj, Layer);
 			Buttons.push_back(vb);
 			Get_Unknown64().Unknown_6870E0(vb, Verb_Type(verb), Get_View(), 1, 1);
-			vb->Unknown2C_06 = 0;
+			vb->IsTooltipQuick = 0;
 			robj->Release_Ref();
 			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), ButtonCount);
 			Mesh->Queue_Animation(ButtonCount, ButtonCount, text, 0, 0, 0, 0, -1);

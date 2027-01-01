@@ -1777,7 +1777,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 		}
 	} else if (Source == avatar_id) {
 		if (damage_text) {
-			damage_text->Unknown_6D8780(320.0f, 240.0f);
+			damage_text->Set_Coordinate_Scale(320.0f, 240.0f);
 			int id = -(--sclient->LocalIDCounter);
 			Unknown6EF4C0EffectClass *effect = new Unknown6EF4C0EffectClass(sclient, id, time, 2000, 0, damage_text, Vector2(0.0f, 0.1f), Vector3(0.0f, 0.0f, 0.0f));
 			effect->Set_Source_Object_ID(Victim);
@@ -1785,7 +1785,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 			sclient->Add_Effect((EffectClass *)effect, mainview->Unknown_48(), mainview->Unknown_7C());
 		}
 		if (header_text) {
-			header_text->Unknown_6D8780(320.0f, 240.0f);
+			header_text->Set_Coordinate_Scale(320.0f, 240.0f);
 			int id = -(--sclient->LocalIDCounter);
 			Unknown6EF4C0EffectClass *effect = new Unknown6EF4C0EffectClass(sclient, id, time, 2000, 0, header_text, Vector2(0.0f, 0.2f), Vector3(0.0f, 0.0f, 0.0f));
 			effect->Set_Source_Object_ID(Victim);

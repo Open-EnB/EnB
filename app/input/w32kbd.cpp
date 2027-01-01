@@ -59,7 +59,7 @@ bool Win32KeyboardHandlerClass::Set_Key_Repeat(bool enable)
 	return old;
 }
 
-void Win32KeyboardHandlerClass::Unknown_04()
+void Win32KeyboardHandlerClass::Add_Message_Handlers()
 {
 	Unknown_42F940(WM_KEYDOWN, (int (*)(int, int))Unknown_4307A0);
 	Unknown_42F940(WM_KEYUP, (int (*)(int, int))Unknown_4307A0);
@@ -67,7 +67,7 @@ void Win32KeyboardHandlerClass::Unknown_04()
 	Unknown_42F940(WM_SYSKEYUP, (int (*)(int, int))Unknown_4307A0);
 }
 
-void Win32KeyboardHandlerClass::Unknown_08()
+void Win32KeyboardHandlerClass::Remove_Message_Handlers()
 {
 	Remove_Message_Handler(WM_KEYDOWN, (int (*)(int, int))Unknown_4307A0);
 	Remove_Message_Handler(WM_KEYUP, (int (*)(int, int))Unknown_4307A0);
@@ -114,7 +114,7 @@ void Win32KeyboardHandlerClass::Unknown_08()
 
 int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 {
-	if (!Unknown_42EE90()) {
+	if (!Window_Has_Focus()) {
 		return 0;
 	}
 	if (!Key_Repeat_Enabled && (lparam & 0x40000000) && !(lparam & 0x80000000)) {
@@ -273,23 +273,23 @@ int Unknown_4307A0(int message, unsigned int wparam, unsigned int lparam)
 }
 
 // one ternary per key on a short copy of unknown2, control kept in unknown2 itself (the client stores it in that argument's slot); VC6 threads the repeated test
-bool Win32KeyboardHandlerClass::Unknown_0C(int unknown1, int unknown2)
+bool Win32KeyboardHandlerClass::Is_Key_Down(int key_code, int check_modifiers)
 {
-	if (!Unknown_42EE90()) {
+	if (!Window_Has_Focus()) {
 		return false;
 	}
-	unsigned short key = (unsigned short)unknown1;
+	unsigned short key = (unsigned short)key_code;  // NAME 2 builder
 	if (key == VK_LBUTTON || key == VK_RBUTTON) {
 		if (GetSystemMetrics(SM_SWAPBUTTON) == 1) {
 			key = (key != VK_LBUTTON) ? VK_LBUTTON : VK_RBUTTON;
 		}
 	}
-	unsigned short check = (unsigned short)unknown2;
+	unsigned short check = (unsigned short)check_modifiers;  // NAME 2 builder
 	int shift = check ? GetAsyncKeyState(VK_SHIFT) : 1;
-	unknown2 = check ? GetAsyncKeyState(VK_CONTROL) : 1;
+	check_modifiers = check ? GetAsyncKeyState(VK_CONTROL) : 1;
 	int alt = check ? GetAsyncKeyState(VK_MENU) : 1;
 	int state = GetAsyncKeyState(key) & ~1;
-	return shift && unknown2 && alt && state;
+	return shift && check_modifiers && alt && state;
 }
 /*
 **	Reconstruction notes

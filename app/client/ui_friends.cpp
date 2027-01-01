@@ -113,7 +113,7 @@ void FriendsInterface::One_Time()
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Unknown0F0[i] = Add_Button(i + 0xD, name, NULL);
-			Unknown0F0[i]->Unknown2C_0A = true;
+			Unknown0F0[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_TSI28A", i);
 			Unknown114[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "LOCATION%02d_TSI28A", i);
@@ -398,7 +398,7 @@ void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknow
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		int selected = (Top + i == Selection);
 		if (Unknown0F0[i]->Is_Over(x, y) || selected) {
@@ -411,7 +411,7 @@ void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknow
 		} else {
 			Unknown114[i]->Set_Has_Focus(false);
 			Unknown130[i]->Set_Has_Focus(false);
-			if (stricmp(Unknown130[i]->Unknown_6D87D0(), "offline") == 0) {
+			if (stricmp(Unknown130[i]->Peek_Text(), "offline") == 0) {
 				Unknown114[i]->Set_Alpha(0.5f);
 				Unknown130[i]->Set_Alpha(0.5f);
 			}

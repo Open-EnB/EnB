@@ -1406,15 +1406,15 @@
  },
  {
   "address": "0x50A940",
-  "symbol": "?Unknown_18@GadgetClass@@UAEPAV1@XZ",
-  "evidence": "GadgetClass's 'are you a ...' slots +0x08..+0x1C retyped to gadget pointers and named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' (D239, P-L12-2; R1 2026-11-11)",
-  "replaces": "?Unknown_18@GadgetClass@@UAEHXZ"
+  "symbol": "?As_ViewButton@GadgetClass@@UAEPAV1@XZ",
+  "evidence": "GadgetClass's 'are you a ...' slots +0x08..+0x1C retyped to gadget pointers and named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' (D239, P-L12-2; R1 2026-11-11); name by description (2027-01-02, nam4): As_ViewButton for 0x50A940; was Unknown_18",
+  "replaces": "?Unknown_18@GadgetClass@@UAEPAV1@XZ"
  },
  {
   "address": "0x50A960",
-  "symbol": "?Unknown_1C@GadgetClass@@UAEPAV1@XZ",
-  "evidence": "GadgetClass's 'are you a ...' slots +0x08..+0x1C retyped to gadget pointers and named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' (D239, P-L12-2; R1 2026-11-11)",
-  "replaces": "?Unknown_1C@GadgetClass@@UAEHXZ"
+  "symbol": "?As_StarbaseViewButton@GadgetClass@@UAEPAV1@XZ",
+  "evidence": "GadgetClass's 'are you a ...' slots +0x08..+0x1C retyped to gadget pointers and named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' (D239, P-L12-2; R1 2026-11-11); name by description (2027-01-02, nam4): As_StarbaseViewButton for 0x50A960; was Unknown_1C",
+  "replaces": "?Unknown_1C@GadgetClass@@UAEPAV1@XZ"
  },
  {
   "address": "0x51AD20",
@@ -20166,21 +20166,21 @@
  },
  {
   "address": "0x42EF90",
-  "symbol": "?Unknown_04@NullKeyboardHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_04",
-  "replaces": "?Unknown_04@InputUnknownAE7160Class@@UAEXXZ"
+  "symbol": "?Add_Message_Handlers@NullKeyboardHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_04; name by description (2027-01-02, nam4): Add_Message_Handlers for 0x42EF90; was Unknown_04",
+  "replaces": "?Unknown_04@NullKeyboardHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42EFB0",
-  "symbol": "?Unknown_08@NullKeyboardHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_08",
-  "replaces": "?Unknown_08@InputUnknownAE7160Class@@UAEXXZ"
+  "symbol": "?Remove_Message_Handlers@NullKeyboardHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_08; name by description (2027-01-02, nam4): Remove_Message_Handlers for 0x42EFB0; was Unknown_08",
+  "replaces": "?Unknown_08@NullKeyboardHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42EFD0",
-  "symbol": "?Unknown_0C@NullKeyboardHandlerClass@@UAE_NHH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_0C",
-  "replaces": "?Unknown_0C@InputUnknownAE7160Class@@UAE_NHH@Z"
+  "symbol": "?Is_Key_Down@NullKeyboardHandlerClass@@UAE_NHH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7160Class::Unknown_0C; name by description (2027-01-02, nam4): Is_Key_Down for 0x42EFD0; was Unknown_0C",
+  "replaces": "?Unknown_0C@NullKeyboardHandlerClass@@UAE_NHH@Z"
  },
  {
   "address": "0x42EFF0",
@@ -20202,15 +20202,15 @@
  },
  {
   "address": "0x42F090",
-  "symbol": "?Unknown_04@DirectMouseHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_04",
-  "replaces": "?Unknown_04@InputUnknownAE7134Class@@UAEXXZ"
+  "symbol": "?Add_Message_Handlers@DirectMouseHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_04; name by description (2027-01-02, nam4): Add_Message_Handlers for 0x42F090; was Unknown_04",
+  "replaces": "?Unknown_04@DirectMouseHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42F0B0",
-  "symbol": "?Unknown_08@DirectMouseHandlerClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_08",
-  "replaces": "?Unknown_08@InputUnknownAE7134Class@@UAEXXZ"
+  "symbol": "?Remove_Message_Handlers@DirectMouseHandlerClass@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was InputUnknownAE7134Class::Unknown_08; name by description (2027-01-02, nam4): Remove_Message_Handlers for 0x42F0B0; was Unknown_08",
+  "replaces": "?Unknown_08@DirectMouseHandlerClass@@UAEXXZ"
  },
  {
   "address": "0x42F0D0",
@@ -30555,10 +30555,10 @@
  },
  {
   "address": "0x6600F0",
-  "symbol": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "?Add_To_Manager@GadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven); name by description (2027-01-02, nam4): Add_To_Manager for 0x6600F0; was Unknown_54",
   "kind": "function",
-  "replaces": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceMemberClass@@@Z"
+  "replaces": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x661360",
@@ -30814,10 +30814,10 @@
  },
  {
   "address": "0x66C660",
-  "symbol": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "?Add_To_Manager@RenderObjGadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven); name by description (2027-01-02, nam4): Add_To_Manager for 0x66C660; was Unknown_54",
   "kind": "function",
-  "replaces": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceMemberClass@@@Z"
+  "replaces": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x66CC00",
@@ -31206,10 +31206,10 @@
  },
  {
   "address": "0x6B57B0",
-  "symbol": "?Unknown_18@ViewButton@@UAEPAVGadgetClass@@XZ",
-  "evidence": "thunk order (FS, run 2026-12-04): class ViewButton (was ViewButtonClass) lands in 3 of 3 slots, chance 7.2e-08 (proven)",
+  "symbol": "?As_ViewButton@ViewButton@@UAEPAVGadgetClass@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): class ViewButton (was ViewButtonClass) lands in 3 of 3 slots, chance 7.2e-08 (proven); name by description (2027-01-02, nam4): As_ViewButton for 0x6B57B0; was Unknown_18",
   "kind": "function",
-  "replaces": "?Unknown_18@ViewButtonClass@@UAEPAVGadgetClass@@XZ"
+  "replaces": "?Unknown_18@ViewButton@@UAEPAVGadgetClass@@XZ"
  },
  {
   "address": "0x6B57D0",
@@ -38507,9 +38507,9 @@
  },
  {
   "address": "0x6B60A0",
-  "symbol": "?Unknown_1C@StarbaseViewButton@@UAEPAVGadgetClass@@XZ",
-  "replaces": "?Unknown_1C@UIStarbaseGadget6B6050Class@@UAEPAVGadgetClass@@XZ",
-  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+  "symbol": "?As_StarbaseViewButton@StarbaseViewButton@@UAEPAVGadgetClass@@XZ",
+  "replaces": "?Unknown_1C@StarbaseViewButton@@UAEPAVGadgetClass@@XZ",
+  "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class; name by description (2027-01-02, nam4): As_StarbaseViewButton for 0x6B60A0; was Unknown_1C"
  },
  {
   "address": "0x6B60C0",
@@ -42799,5 +42799,35 @@
   "symbol": "?On_End@EffectClass@@UAEXXZ",
   "evidence": "eff_o.h: the empty virtual EffectClass calls when the effect starts, runs or ends, named by a builder (NAM3, 2027-01-01)",
   "replaces": "?Unknown_20@EffectClass@@UAEXXZ"
+ },
+ {
+  "address": "0x660140",
+  "symbol": "?Remove@GadgetClass@@UAEXPAVGadgetListManager@@@Z",
+  "evidence": "thunk order (tryname HIT, 2027-01-02, nam4): Remove@0x660140; was Unknown_58",
+  "replaces": "?Unknown_58@GadgetClass@@UAEXPAVGadgetListManager@@@Z"
+ },
+ {
+  "address": "0x66C690",
+  "symbol": "?Remove@RenderObjGadgetClass@@UAEXPAVGadgetListManager@@@Z",
+  "evidence": "thunk order (tryname HIT, 2027-01-02, nam4): Remove@0x66C690; was Unknown_58",
+  "replaces": "?Unknown_58@RenderObjGadgetClass@@UAEXPAVGadgetListManager@@@Z"
+ },
+ {
+  "address": "0x50A9A0",
+  "symbol": "?Get_Flash_Model@GadgetClass@@UAEPAVRenderObjClass@@PAVVector3@@PAM_N@Z",
+  "evidence": "name by description (2027-01-02, nam4): Get_Flash_Model for 0x50A9A0; was Unknown_24",
+  "replaces": "?Unknown_24@GadgetClass@@UAEPAVRenderObjClass@@PAVVector3@@PAM_N@Z"
+ },
+ {
+  "address": "0x50A9C0",
+  "symbol": "?Set_Layer@GadgetClass@@UAEXPAVLayerClass@@@Z",
+  "evidence": "name by description (2027-01-02, nam4): Set_Layer for 0x50A9C0; was Unknown_28",
+  "replaces": "?Unknown_28@GadgetClass@@UAEXPAVLayerClass@@@Z"
+ },
+ {
+  "address": "0x668970",
+  "symbol": "?Get_Flash_Model@DynamicWindowGadgetClass@@UAEPAVRenderObjClass@@PAVVector3@@PAM_N@Z",
+  "evidence": "name by description (2027-01-02, nam4): Get_Flash_Model for 0x668970; was Unknown_24",
+  "replaces": "?Unknown_24@DynamicWindowGadgetClass@@UAEPAVRenderObjClass@@PAVVector3@@PAM_N@Z"
  }
 ]

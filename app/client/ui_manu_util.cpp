@@ -116,7 +116,7 @@ void CategoryColumnClass::Unknown_5B7570(bool *disabled, int primary, int catego
 					sprintf(file, "IM_%d%d%d.tga", primary, category, i);
 					break;
 			}
-			Buttons[count]->Unknown2C_06 = 0;
+			Buttons[count]->IsTooltipQuick = 0;
 			GadgetClass::Set_Tooltip(Buttons[count], "UI_MANUFACTURE", name);
 			TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(file, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
 			if (texture != NULL) {

@@ -210,7 +210,7 @@ void DialogBoxInterface::Activate()
 		if (FollowMouse) {
 			float x;
 			float y;
-			Unknown_42ECF0(&x, &y);
+			Get_Pointer_Position(&x, &y);
 			x = x * 640.0f - 320.0f;
 			y = 240.0f - y * 480.0f;
 			Window->Set_Center(Vector2(x, y));

@@ -60,7 +60,7 @@ MultiLineTextDynamicWindow::MultiLineTextDynamicWindow(const std::string &font_n
 	DisplayedLines(0)
 {
 	float width = 0.0f;
-	SampleFont->Unknown_6D5A80(width, CharacterHeight);
+	SampleFont->Get_Scaled_Text_Size(width, CharacterHeight);
 	G_ASSERT(CharacterHeight > 0);
 }
 // 0x51B3A0
@@ -148,7 +148,7 @@ void MultiLineTextDynamicWindow::Layout(const Vector2 &position, const Vector2 &
 	Split_Lines(size.X);
 	float width = 0.0f;
 	float height = 0.0f;
-	SampleFont->Unknown_6D5A80(width, height);
+	SampleFont->Get_Scaled_Text_Size(width, height);
 
 
 

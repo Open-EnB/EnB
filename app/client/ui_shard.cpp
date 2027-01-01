@@ -119,7 +119,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	}
 	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
 	NameGadget->Set_String(Default_Name_Text, 0);
-	NameGadget->Unknown_28(&layer);
+	NameGadget->Set_Layer(&layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
 	KeyList.Add(KernelEventClass(0x1B), (void *)12);
 	KeyList.Add(KernelEventClass(0x0D), (void *)9);

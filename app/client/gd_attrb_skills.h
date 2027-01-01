@@ -32,8 +32,8 @@ class AttributeSkillsGadget : public UIMeshBttnClass  // NAME 5 thunk confirmed
 public:
 	AttributeSkillsGadget();									// 0x662DC0 (0x114 bytes; ui_attrb_skills.cpp's 0x54ACE0 makes it)
 	protected: virtual ~AttributeSkillsGadget(); public:							// +0x00 0x6636E0 (deleting 0x6636B0)  // NAME 5 thunk confirmed
-	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x663B50 (the hovered dot, else the base's)
-	virtual void Unknown_28(LayerClass *layer);				// +0x28 0x663DA0 (the slot gadgets too)
+	virtual RenderObjClass *Get_Flash_Model(Vector3 *position, float *frame, bool indicator);	// +0x24 0x663B50 (the hovered dot, else the base's)  // NAME 2 builder [position 2, frame 2, indicator 2]: GadgetClass's; was Unknown_24
+	virtual void Set_Layer(LayerClass *layer);				// +0x28 0x663DA0 (the slot gadgets too)  // NAME 2 builder [layer 2]: GadgetClass's; was Unknown_28
 	virtual bool Is_Over(float x, float y);				// +0x30 0x663950 (which dot the pointer is on: Unknown88)  // NAME 5 thunk confirmed [x 1, y 1]
 	virtual void Unknown_A4(bool arg);						// +0xA4 0x663BE0 (the levels read from the skill data)  // NAME 1 [arg]: neutral
 

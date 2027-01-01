@@ -155,13 +155,13 @@ bool AttributeSkillsGadget::Is_Over(float x, float y)
 }
 
 // 0x663B50
-RenderObjClass *AttributeSkillsGadget::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *AttributeSkillsGadget::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)
 {
 	if (Unknown88 != -1) {
 		*position = LevelDots[Unknown88]->Get_Position();
 		return(LevelDots[Unknown88].Peek());
 	}
-	return(RenderObjGadgetClass::Unknown_24(position, frame, indicator));
+	return(RenderObjGadgetClass::Get_Flash_Model(position, frame, indicator));
 }
 
 // 0x663BE0
@@ -199,12 +199,12 @@ void AttributeSkillsGadget::Unknown_A4(bool arg)
 }
 
 // 0x663DA0
-void AttributeSkillsGadget::Unknown_28(LayerClass *layer)
+void AttributeSkillsGadget::Set_Layer(LayerClass *layer)
 {
 	for (std::vector<SlotDataGadget *>::iterator it = SlotGadgets.begin(); it != SlotGadgets.end(); it++) {
-		(*it)->Unknown_28(layer);
+		(*it)->Set_Layer(layer);
 	}
-	RenderObjGadgetClass::Unknown_28(layer);
+	RenderObjGadgetClass::Set_Layer(layer);
 }
 
 // 0x663DF0

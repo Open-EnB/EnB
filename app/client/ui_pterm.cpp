@@ -164,7 +164,7 @@ void PublicTerminalInterface::Show_Page(int page)
 			break;
 	}
 	if (font) {
-		font->Unknown301 = false;
+		font->IsSelected = false;
 		font = NULL;
 	}
 	CurrentPage = page;
@@ -183,7 +183,7 @@ void PublicTerminalInterface::Show_Page(int page)
 			break;
 	}
 	if (font) {
-		font->Unknown301 = true;
+		font->IsSelected = true;
 	}
 }
 

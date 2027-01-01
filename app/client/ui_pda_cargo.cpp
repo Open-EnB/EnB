@@ -130,7 +130,7 @@ void PDACargoInterface::One_Time()	// NAME 1 neutral
 		InterfaceMesh = NULL;
 		return;
 	}
-	int first = ((GadgetClass *)first_bttn)->Unknown0C;
+	int first = ((GadgetClass *)first_bttn)->SortOrder;  // NAME 2 builder
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(CargoButtonNames[i]);

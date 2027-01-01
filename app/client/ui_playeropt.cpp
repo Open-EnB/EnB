@@ -73,7 +73,7 @@ void PlayerOptionsInterface::One_Time()
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Unknown0DC[i] = Add_Button(i + 6, name, NULL);
-			Unknown0DC[i]->Unknown2C_0A = true;
+			Unknown0DC[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_tsi27a", i);
 			Unknown0F8[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}
@@ -245,7 +245,7 @@ void PlayerOptionsInterface::Update_Highlights()
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown0DC[i]->Is_Over(x, y) || Top + i == Selection) {
 			Unknown0F8[i]->Set_Has_Focus(true);

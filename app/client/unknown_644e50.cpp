@@ -54,7 +54,7 @@
 
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
-#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+#include "..\input\input.h"	// Get_Pointer_Position / Is_Key_Down (input.cpp)
 
 
 
@@ -286,7 +286,7 @@ void StarbaseActionInterface::Activate()
 		InterfaceSortScopeClass scope(this);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));

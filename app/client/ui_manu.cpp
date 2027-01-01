@@ -306,7 +306,7 @@ void ManufacturingInterface::One_Time()
 	RefCountPtr<TextureClass> recent = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("IM_recent.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (recent) { RenderObjClass *mesh = Unknown0CC[5]->RObj;	// NAME 3 agree qwen+sonnet
 		Unknown_495FD0(mesh, recent.Peek(), 0);
-		Unknown0CC[5]->Unknown2C_06 = 0;
+		Unknown0CC[5]->IsTooltipQuick = 0;
 		GadgetClass::Set_Tooltip(Unknown0CC[5], "UI_MANUFACTURE", "ICON_RECENT");
 	}
 	GadgetClass::Set_Tooltip(Unknown0CC[6], "UI_MANUFACTURE", "ICON_GO");
@@ -671,7 +671,7 @@ void ManufacturingInterface::Select_Category_Level(int level)
 		Enable_Filter_Buttons();
 		CategoryColumns[level]->Set_Visible(false);
 		for (int i = 0; i < 10; i++) {
-			RowNameTexts[i]->Unknown4E4 = true;
+			RowNameTexts[i]->IsMouseEnabled = true;
 		}
 
 		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's 'KnownFormula' list, when set
@@ -759,7 +759,7 @@ void ManufacturingInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unkno
 				char text[64];
 				Get_List_Entry(name, text, FirstRow + row);
 				RowNameTexts[row]->Change_Text(name, 0);
-				RowNameTexts[row]->Unknown4E4 = true;
+				RowNameTexts[row]->IsMouseEnabled = true;
 				RowValueTexts[row]->Change_Text(text, 0);
 				Highlight_Row(row);
 			}
@@ -769,7 +769,7 @@ void ManufacturingInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unkno
 			return;
 		}
 		for (int row = 0; row < 10; row++) {
-			RowNameTexts[row]->Unknown4E4 = false;
+			RowNameTexts[row]->IsMouseEnabled = false;
 			RowNameTexts[row]->Change_Text("", 0);
 		}
 		for (int i = 0; i < 3; i++) {
@@ -1069,7 +1069,7 @@ void ManufacturingInterface::Start_Manufacture()
 		Unknown0CC[6]->Enable(false);
 		FontSys *style = TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
 		style->ScaleRotationAlpha[2] = 0.33f;
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 	}
 }
 
@@ -1235,7 +1235,7 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 			}
 			break;
 	}
-	Unknown0CC[level + 2]->Unknown2C_06 = 0;
+	Unknown0CC[level + 2]->IsTooltipQuick = 0;
 	GadgetClass::Set_Tooltip(Unknown0CC[level + 2], "UI_MANUFACTURE", name);
 	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(file, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (texture) {

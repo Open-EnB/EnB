@@ -79,7 +79,7 @@ class GaugeGadget : public UIMeshGadgetClass  // NAME 5 thunk confirmed; was Gau
 public:
 	GaugeGadget(RenderObjClass *mesh, const char *format);	// 0x669570 (the sub-object sprintf(format, 0), or the mesh itself without a format)  // NAME 5 thunk confirmed [mesh 2, format 2]
 	protected: virtual ~GaugeGadget(); public:						// +0x00 0x6696E0 (deleting 0x6696B0)  // NAME 5 thunk confirmed
-	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x669760 (the base's, only with the indicator)  // NAME 1 [position, frame, indicator]: the base's
+	virtual RenderObjClass *Get_Flash_Model(Vector3 *position, float *frame, bool indicator);	// +0x24 0x669760 (the base's, only with the indicator)  // NAME 2 builder [position 2, frame 2, indicator 2]: GadgetClass's; was Unknown_24
 	virtual void Change_Render_Obj(RenderObjClass *robj);	// +0x94 0x669790 (G_ASSERT '!Current.Gauge' l.101: the bar's UV controller made, the value 0)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj: NS2 2026-12-04: +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10
 	virtual bool Update_Render(float value);				// +0xA4 0x6698C0 (clamped to 0..1; false without a bar or when it is the value already)  // NAME 5 thunk confirmed [value 2]; was Set_Value: NS2 2026-12-04: +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7
 	virtual float Force_Value(float value);				// +0xA8 0x669990 (clamped to 0..1 and stored, shown or not; returns it)  // NAME 2: what it does; NAME 1 [value]: what it stores

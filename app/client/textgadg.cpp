@@ -299,7 +299,7 @@ void TextGadgetClass::Activate(bool on)
 		} else if (_ActiveUI == this) {
 			_ActiveUI = NULL;
 		}
-		Unknown_42EE00(Active);
+		Enable_Key_Repeat(Active);
 		Dirty = true;
 	}
 }
@@ -432,7 +432,7 @@ void FontSysEditGadget::Update()
 				}
 			}
 			Vector3 pos = Text->Get_Position();
-			Text->Unknown_6D88F0(Box.Center.X - Box.Extent.X + Unknown78, pos.Y + Box.Extent.Y, Box.Extent.X + Box.Center.X - Unknown78, pos.Y - Box.Extent.Y);
+			Text->Set_Clip_Rect(Box.Center.X - Box.Extent.X + Unknown78, pos.Y + Box.Extent.Y, Box.Extent.X + Box.Center.X - Unknown78, pos.Y - Box.Extent.Y);
 		}
 		Text->Change_Text(string, 0);
 		Unknown54 = 0;
@@ -467,7 +467,7 @@ void FontSysEditGadget::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 build
 	GadgetClass::Get_Bounding_Box(box);
 }
 
-void FontSysEditGadget::Unknown_28(LayerClass *layer)  // NAME 1 neutral
+void FontSysEditGadget::Set_Layer(LayerClass *layer)  // NAME 1 neutral
 {
 	Cursor->Set_Scene(Create_Peek(layer->Scene));
 }

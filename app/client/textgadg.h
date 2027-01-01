@@ -79,7 +79,7 @@ class FontSysEditGadget : public TextGadgetClass  // NAME 5 thunk confirmed; was
 public:
 	FontSysEditGadget(InterfaceMemberClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars);	// 0x6AA810  // NAME 1 neutral [string_name 5 assert, iface 1, length 1, model 1, flags 1, chars 1]: string_name the assert's; the rest what ui_login.cpp passes (chars: StringEditClass's)
 	virtual ~FontSysEditGadget();											// +0x00 0x6AAB60 (deleting 0x6AAB30)  // NAME 5 thunk confirmed
-	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 3 agree qwen+sonnet [layer]: what the windows pass
+	virtual void Set_Layer(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 2 builder [layer 2]: GadgetClass's; was Unknown_28
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Activate(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 5 thunk confirmed [on 2]; was Unknown_74: NS3 2026-12-04: +0x74 TextGadgetClass / FontSysEditGadget, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)
 

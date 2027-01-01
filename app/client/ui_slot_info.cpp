@@ -156,7 +156,7 @@ bool SlotInfoInterface::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool
 	}
 	if (!b) {
 		float x, y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		if (x < 0.0f) {

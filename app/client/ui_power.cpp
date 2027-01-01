@@ -39,21 +39,21 @@ PowerDisplayClass::PowerDisplayClass(RenderObjClass *mesh, LayerClass *layer, In
 	HullGauge(NULL)
 {
 	EnergyGauge = new PowerGaugeClass(mesh, "reactor_bar%d", "PROPULSION");
-	EnergyGauge->Unknown_28(layer);
+	EnergyGauge->Set_Layer(layer);
 	GadgetClass::Set_Tooltip(EnergyGauge, "UI_POWER", "ENERGY", 0, 0);
 	EnergyGauge->Set_Sort_Order(arg);
 	if (EnergyGauge->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(EnergyGauge, 0, Parent->Get_View(), true, true);
 	}
 	ShieldGauge = new PowerGaugeClass(mesh, "shield_bar%d", "SHIELD");
-	ShieldGauge->Unknown_28(layer);
+	ShieldGauge->Set_Layer(layer);
 	GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "SHIELDS", 0, 0);
 	ShieldGauge->Set_Sort_Order(arg);
 	if (ShieldGauge->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(ShieldGauge, 0, Parent->Get_View(), true, true);
 	}
 	HullGauge = new PowerGaugeClass(mesh, "hull_bar%d", "SHIELD");
-	HullGauge->Unknown_28(layer);
+	HullGauge->Set_Layer(layer);
 	GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "HULL", 0, 0);
 	HullGauge->Set_Sort_Order(arg);
 	if (HullGauge->Does_Exist()) {
@@ -109,7 +109,7 @@ void PowerDisplayClass::Unknown_10()  // NAME 1 neutral
 		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		EnergyGauge->Update_Render(value);
-		if (EnergyGauge->Is_Unknown2C_08()) {
+		if (EnergyGauge->Is_Tooltip_Shown()) {
 			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
 			float max = field ? field->Get_Value() : 0.0;	// NAME 2 builder: the maximum the percent scales
 			float cur = max * value;
@@ -121,7 +121,7 @@ void PowerDisplayClass::Unknown_10()  // NAME 1 neutral
 		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		ShieldGauge->Update_Render(value);
-		if (ShieldGauge->Is_Unknown2C_08()) {
+		if (ShieldGauge->Is_Tooltip_Shown()) {
 			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder
 			float max; if (field && (max = field->Get_Value()) > 0.0f) {	// NAME 2 builder: the maximum the percent scales
 
@@ -146,7 +146,7 @@ void PowerDisplayClass::Unknown_10()  // NAME 1 neutral
 			cur = WWMath::Clamp(cur, 0.0f, max);
 			HullGauge->Update_Render(cur / max);
 		}
-		if (HullGauge->Is_Unknown2C_08()) {
+		if (HullGauge->Is_Tooltip_Shown()) {
 			GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "HULL", (int)cur, (int)max);
 		}
 	}

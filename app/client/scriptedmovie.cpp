@@ -133,7 +133,7 @@ static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (the view's +0x140, its destructor 0x679820) and Unknown67D360Class (0x67D360)
 #include "decal.h"	// DecalLibraryClass (the view's +0x144) and Unknown619280Class (0x619280)
 #include "shiputils.h"	// Set_Engine_Glow, Update_Damage_Particles, 0x80E8C0, 0x80EFF0, 0x80FF20
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0)
 
 // the skybox's interface: backint.cpp's BackgroundInt (backint.h, through sclient.h)
 
@@ -913,7 +913,7 @@ void ScriptedMovieViewClass::Unknown_802420()
 	}
 	if (Unknown6F) {
 		float x, y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		if (fabs(Unknown70 - x) > 0.0001f || fabs(Unknown74 - y) > 0.0001f) {
 			Unknown70 = x;
 			Unknown74 = y;

@@ -69,7 +69,7 @@ bool PIPSceneGadget::Is_Over(float x, float y)
 	PIPSceneClass *pip = PIPScene;	// NAME 3 agree qwen+sonnet
 	if (WrapPointer) {
 		if (Wrap_Pointer()) {
-			Unknown_42ECF0(&x, &y);
+			Get_Pointer_Position(&x, &y);
 			wrapped = true;
 		}
 	}
@@ -95,21 +95,21 @@ bool PIPSceneGadget::Wrap_Pointer()
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	if (x <= 0.0f) {
-		Unknown_42ED20(WRAP_FAR, y);
+		Set_Pointer_Position(WRAP_FAR, y);
 		return(true);
 	}
 	if (x >= 1.0f) {
-		Unknown_42ED20(WRAP_NEAR, y);
+		Set_Pointer_Position(WRAP_NEAR, y);
 		return(true);
 	}
 	if (y <= 0.0f) {
-		Unknown_42ED20(x, WRAP_FAR);
+		Set_Pointer_Position(x, WRAP_FAR);
 		return(true);
 	}
 	if (y >= 1.0f) {
-		Unknown_42ED20(x, WRAP_NEAR);
+		Set_Pointer_Position(x, WRAP_NEAR);
 		return(true);
 	}
 	return(false);

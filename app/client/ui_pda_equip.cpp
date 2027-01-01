@@ -135,13 +135,13 @@ void PDAEquipInterface::One_Time()
 	RefCountPtr<RenderObjClass> robj;
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("skills01"));
 	UIMeshGadgetClass *stats = new UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS);	// NAME 2 builder
-	stats->Unknown_65FFC0(1, (GadgetClass *)first);
+	stats->Set_Relative_Sort_Order(1, (GadgetClass *)first);
 	Unknown64.Unknown_6870E0(stats, 0x10, View, 1, 0);
 	stats->Unknown5C_03 = 0;
 	GadgetClass::Set_Tooltip(stats, "UI_PDA_EQUIP", "STATS_PANEL");
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("exit"));
 	Exit = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
-	Exit->Unknown_65FFC0(1, (GadgetClass *)first);
+	Exit->Set_Relative_Sort_Order(1, (GadgetClass *)first);
 	GadgetClass::Set_Tooltip(Exit, "UI_PDA_EQUIP", "EXIT");
 	Unknown64.Unknown_6870E0(Exit, 0x11, View, 1, 1);
 
@@ -153,7 +153,7 @@ void PDAEquipInterface::One_Time()
 	ShipPip = new ShipEquipPipClass(Client->As_Space_Client());
 	GadgetShipEquipPipClass *pip = new GadgetShipEquipPipClass(ShipPip);
 	Unknown64.Unknown_6870E0(pip, 0x12, View, 1, 0);
-	pip->Unknown_65FFC0(1, (GadgetClass *)first);
+	pip->Set_Relative_Sort_Order(1, (GadgetClass *)first);
 }
 
 // functional from the pseudocode (D64); 0x5D2EB0 inlined

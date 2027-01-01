@@ -147,7 +147,7 @@ bool SelectionGadgetClass::Action(KernelEventClass *event, float x, float y, uns
 			Value = atoi(text);
 			width = ((float)Value / (float)Max) * Width;
 		} else {
-			width = Unknown_42EC90() * 640.0f - 320.0f - X;
+			width = Get_Pointer_X() * 640.0f - 320.0f - X;
 			if (width < 0.0f) {
 				width = 0.0f;
 			} else if (width > Width) {
@@ -352,8 +352,8 @@ void SelectionGadgetClass::Enable(bool on)
 			X += mouse->Unknown14;
 			Y += mouse->Y;
 		} else {
-			X = Unknown_42EC90();
-			Y = Unknown_42ECC0();
+			X = Get_Pointer_X();
+			Y = Get_Pointer_Y();
 		}
 		X = X * 640.0f - 320.0f;
 		Y = 240.0f - Y * 480.0f;

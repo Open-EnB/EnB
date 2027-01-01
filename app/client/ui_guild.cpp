@@ -167,7 +167,7 @@ void GuildInterface::One_Time()
 			char name[0x20];
 			_snprintf(name, sizeof(name), "NAME%02d", i);
 			Unknown11C[i] = Add_Button(i + 15, name, NULL);
-			Unknown11C[i]->Unknown2C_0A = true;
+			Unknown11C[i]->HighlightDisabled = true;
 			NameFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("name%02d_TSI35a", i).c_str(), Interface_Mesh()));
 			LocationFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
 		}
@@ -457,7 +457,7 @@ void GuildInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Unknown11C[i]->Is_Over(x, y) || Top + i == Selection) {
 			NameFonts[i]->Set_Has_Focus(true);

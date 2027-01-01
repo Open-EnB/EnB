@@ -295,7 +295,7 @@ void CockpitInterface::One_Time()
 	Unknown_5BB4F0(ViewButton);
 	GadgetClass *gadget = new CameraTurnGadget(0, 0, 640, 480, Client);  // NAME 2 builder
 	gadget->Set_Last_Sort_Group(true);
-	gadget->Unknown_65FFC0(-1, ViewButton);
+	gadget->Set_Relative_Sort_Order(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	HulkUI = new CockpitInventoryInterface(this, sclient, InventoryInterface::KIND_HULK_CARGO);
@@ -368,7 +368,7 @@ void CockpitInterface::One_Time()
 	Unknown170->Set_Hidden(true);
 	Unknown174->Set_Hidden(true);
 	gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Object()));
-	gadget->Unknown_28(&Layer);
+	gadget->Set_Layer(&Layer);
 	Unknown64.Unknown_6870E0(gadget, 0x4F, View, 1, 0);
 	Initialize();
 }
@@ -2012,7 +2012,7 @@ void CockpitInterface::Unknown_5845A0()
 		} else {
 			(font = style.Peek())->ScaleRotationAlpha[2] = 0.5f;
 		}
-		font->Unknown4C5 = false;
+		font->IsMeshCurrent = false;
 	}
 }
 

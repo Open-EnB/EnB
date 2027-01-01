@@ -225,7 +225,7 @@ void ChatWindowSplitInterface::Update_Render()
 // 0x572EE0
 bool ChatWindowSplitInterface::Process_Input(int key)
 {
-	unsigned int mask = Unknown_BE5F34;
+	unsigned int mask = LastEventMask;  // NAME 2 builder
 	switch (key) {
 		case 0x65:
 			if (mask & GadgetClass::RIGHTPRESS) {

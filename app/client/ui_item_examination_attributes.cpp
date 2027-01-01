@@ -68,7 +68,7 @@ ItemAttributeObject::ItemAttributeObject(const RefCountPtr<ClientItemAttributePr
 	if (!tooltip.empty()) {
 		Gadget = new DynamicWindowElementGadgetClass(*this);
 		Gadget->Set_ToolTip(tooltip.c_str());
-		Gadget->Unknown2C_06 = false;
+		Gadget->IsTooltipQuick = false;
 		Listener->Add_Gadget(Gadget, Listener->Get_Next_Gadget_Id(), -2);
 	}
 }

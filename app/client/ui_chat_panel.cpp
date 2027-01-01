@@ -76,7 +76,7 @@
 
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
-#include "..\input\input.h"	// Unknown_42EC60 (0x42EC60): *0xBDAA70's slot +0x0C
+#include "..\input\input.h"	// Is_Key_Down (0x42EC60): *0xBDAA70's slot +0x0C
 
 
 
@@ -455,9 +455,9 @@ void ChatPanelInterface::One_Time()
 		}
 	}
 	if (Buttons[6] && Buttons[5]) {
-		Buttons[6]->Unknown_65FFC0(-1, Buttons[5]);
-		if (Buttons[1]) Buttons[1]->Unknown_65FFC0(-1, Buttons[6]);
-		if (Buttons[2]) Buttons[2]->Unknown_65FFC0(-1, Buttons[6]);
+		Buttons[6]->Set_Relative_Sort_Order(-1, Buttons[5]);
+		if (Buttons[1]) Buttons[1]->Set_Relative_Sort_Order(-1, Buttons[6]);
+		if (Buttons[2]) Buttons[2]->Set_Relative_Sort_Order(-1, Buttons[6]);
 	}
 	Show_Message_Button(false, NULL);
 	ReplyList = Create_NEW(new ChatReplyInterface(Client->As_Space_Client()));
@@ -542,7 +542,7 @@ void ChatPanelInterface::Update_Inactive() {}
 bool ChatPanelInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;	// NAME 2 builder
+	bool modifier = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;	// NAME 2 builder
 	switch (key) {
 		case 1:
 			Unknown_564030(true);
@@ -709,7 +709,7 @@ void ChatPanelInterface::Show_Avatar_Name(bool on)
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("avatar_name_TSI05B", Interface_Mesh()));
 	FAIL_IF(!font) return;
 	if (on) {
-		if (strcmp(AvatarName.c_str(), font->Unknown_6D87D0()) != 0) font->Change_Text(AvatarName.c_str(), 0);
+		if (strcmp(AvatarName.c_str(), font->Peek_Text()) != 0) font->Change_Text(AvatarName.c_str(), 0);
 		if (Unknown120) {
 			Unknown_564150(true);
 			Unknown_564400(false);
@@ -1255,7 +1255,7 @@ void ChatPanelInterface::Unknown_567760()
 			ReplyList->Deactivate();
 			ReplyListMode = 0;
 		}
-		if (!Unknown_42EC60(1, 0) && !Unknown_42EC60(2, 0)) {
+		if (!Is_Key_Down(1, 0) && !Is_Key_Down(2, 0)) {
 			Unknown1F0 = true;
 			return;
 		}
