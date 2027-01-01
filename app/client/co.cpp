@@ -33,12 +33,12 @@ enum {
 uint32 DamagePoolSizes[NUM_DAMAGE_POOLS] = {	// NAME 2 builder; was Unknown_B93ACC: the three sizes at 0xB93ACC
 	ShipAuxDataClass::NUM_DAMAGE_SPOTS, ShipAuxDataClass::NUM_DAMAGE_LINES, ShipAuxDataClass::NUM_DAMAGE_BLOTCHES
 };
-float Unknown_B93AD8 = 0.1f;			// 0xB93AD8
-float Unknown_B93ADC = 0.0125f;			// 0xB93ADC
-float Unknown_B93AE0 = 0.02f;			// 0xB93AE0
-float Unknown_B93AE4 = 0.025f;			// 0xB93AE4
-float Unknown_B93AE8 = 1.0f;			// 0xB93AE8
-float Unknown_B93AEC = 1.5f;			// 0xB93AEC
+float PCTiltAccelerationFactor = 0.1f;			// 0xB93AD8  // NAME 2 builder: the tilt acceleration per max tilt rate of a PC; was Unknown_B93AD8
+float NPCTiltAccelerationFactor = 0.0125f;			// 0xB93ADC  // NAME 2 builder: the same for other objects; was Unknown_B93ADC
+float PCMaxTiltRate = 0.02f;			// 0xB93AE0  // NAME 2 builder: the tilt rate of a PC; was Unknown_B93AE0
+float NPCMaxTiltRate = 0.025f;			// 0xB93AE4  // NAME 2 builder: the tilt rate of other objects; was Unknown_B93AE4
+float PCTiltScale = 1.0f;			// 0xB93AE8  // NAME 2 builder: the target tilt per turn rate of a PC; was Unknown_B93AE8
+float NPCTiltScale = 1.5f;			// 0xB93AEC  // NAME 2 builder: the same for other objects; was Unknown_B93AEC
 
 // 0x6F2820
 ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
@@ -428,13 +428,13 @@ float ClientObjectClass::Get_Target_Tilt()
 	float tilt = rotation.Z * -500.0f;	// NAME 2 builder; was x: the scaled Z component
 	float scale;	// NAME 2 builder; was k: the multiplier for the object's type
 	if (Is_PC()) {
-		scale = Unknown_B93AE8;
+		scale = PCTiltScale;
 	} else {
 		float turn = Get_Remaining_Turn();	// NAME 2 builder: remaining turn toward the heading
 		if (turn < 0.174532935f) {
 			return(0.0f);
 		} else {
-			scale = Unknown_B93AEC;
+			scale = NPCTiltScale;
 		}
 	}
 	const float limit = 0.628318548f;	// NAME 2 builder: 36 degrees in radians
@@ -526,18 +526,18 @@ int ClientObjectClass::Unknown_6F4570() { return(-1); }
 float ClientObjectClass::Get_Tilt_Acceleration()
 {
 	if (Is_PC()) {
-		return(Get_Max_Tilt_Rate() * Unknown_B93AD8);
+		return(Get_Max_Tilt_Rate() * PCTiltAccelerationFactor);
 	}
-	return(Get_Max_Tilt_Rate() * Unknown_B93ADC);
+	return(Get_Max_Tilt_Rate() * NPCTiltAccelerationFactor);
 }
 
 // 0x6F45E0
 float ClientObjectClass::Get_Max_Tilt_Rate()
 {
 	if (Is_PC()) {
-		return(Unknown_B93AE0);
+		return(PCMaxTiltRate);
 	}
-	return(Unknown_B93AE4);
+	return(NPCMaxTiltRate);
 }
 
 // 0x6F4610. Find_Valid reads EngineThrustState by name (C28). At done the client compares the type byte
