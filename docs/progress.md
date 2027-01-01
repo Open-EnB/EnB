@@ -351,7 +351,6 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
 5. **Contributors' work:** the boards are nearly drained; new kinds of rows with a clear end are needed (D334).
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
    parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.
-7. **Stage 1:** once #864 is on master, merge master into the local branch stage1/2027-01-01 and push it as build/2004-02-05. Its `.text$x` is about 48 bytes too big
-   (one funclet, 0xAB8ADC).
+7. **Stage 1:** `.text$x` of the stand-ins is about 48 bytes too big (one funclet, 0xAB8ADC).
 8. **Checks and tools:** EnB-TestBench's `e2e.py retail` drops `--det` (retail_check builds its commands without it): pass it on. the test bed's ts_enter fails on retail and ours alike (frame 1293 of 1475): check whether the scenario or the harness is at fault.
    `tools/re` test_behaudit's test_wrong_flags fails. The exact image in `vc6-verify` is report only; next a gate for maintainers' runs (D332).
