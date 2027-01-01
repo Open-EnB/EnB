@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5400 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5413 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
-| 2 | one namer's description of what it is or does | 16543 | 2878 |
+| 3 | two models agree, and the name follows the conventions | 5839 | 25 |
+| 2 | one namer's description of what it is or does | 16539 | 2870 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15790 | 3990 |
 
 ## For review (score 3 and below)
@@ -3664,15 +3664,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `client_item_property_description.h` | `app/client/item/client_item_property_description.h:15` | provisional (D137), after client_item_property_icon.cpp |
 | 1 | `Create` | `app/client/item/client_item_property_description.h:26` | as the icon's |
 | 1 | `description` | `app/client/item/client_item_property_description.h:26` | as the icon's |
-| 1 | `Unknown_08` | `app/client/item/client_item_property_description.h:30` | neutral (D10) |
+| 1 | `Unknown_08` | `app/client/item/client_item_property_description.h:32` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/item/client_item_property_icon.cpp:41` | untagged neutral name |
 | 1 | `Create` | `app/client/item/client_item_property_icon.h:29` | what it does |
-| 1 | `Unknown_08` | `app/client/item/client_item_property_icon.h:33` | neutral (D10) |
+| 1 | `Unknown_08` | `app/client/item/client_item_property_icon.h:35` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/item/client_item_property_name.cpp:17` | untagged neutral name |
 | 1 | `client_item_property_name.h` | `app/client/item/client_item_property_name.h:15` | provisional (D137), after client_item_property_icon.cpp |
 | 1 | `Create` | `app/client/item/client_item_property_name.h:26` | as the icon's |
 | 1 | `name` | `app/client/item/client_item_property_name.h:26` | as the icon's |
-| 1 | `Unknown_08` | `app/client/item/client_item_property_name.h:30` | neutral (D10) |
+| 1 | `Unknown_08` | `app/client/item/client_item_property_name.h:32` | neutral (D10) |
 | 1 | `unknown` | `app/client/item/client_item_property_option.cpp:3` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/item/client_item_property_option.cpp:4` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/item/client_item_property_option.cpp:14` | untagged neutral name |
@@ -3711,8 +3711,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/client/item/client_item_property_special.h:78` | neutral (D10) |
 | 1 | `Unknown20` | `app/client/item/client_item_property_special.h:79` | neutral (D10) |
 | 1 | `effect` | `app/client/item/client_item_property_special_effect.h:28` | neutral: parameter of Create |
-| 1 | `text` | `app/client/item/client_item_property_special_effect.h:30` | neutral: parameter of ClientItemEffectProperty |
-| 1 | `tooltip` | `app/client/item/client_item_property_special_effect.h:30` | neutral: parameter of ClientItemEffectProperty |
+| 1 | `text` | `app/client/item/client_item_property_special_effect.h:31` | neutral: parameter of ClientItemEffectProperty |
+| 1 | `tooltip` | `app/client/item/client_item_property_special_effect.h:31` | neutral: parameter of ClientItemEffectProperty |
 | 1 | `unknown_1c` | `app/client/item/client_item_property_special_flag.cpp:3` | untagged neutral name |
 | 1 | `unknown_20` | `app/client/item/client_item_property_special_flag.cpp:3` | untagged neutral name |
 | 1 | `sort_order` | `app/client/item/client_item_property_special_flag.h:26` | neutral: parameter of Create |
@@ -19844,7 +19844,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client_item_property_attribute.h` | `app/client/item/client_item_property_attribute.h:17` | builder: the client's __FILE__ 0xB7883C |
 | 2 | `label` | `app/client/item/client_item_property_attribute.h:58` | builder: parameter of ClientItemAttributeProperty |
 | 2 | `tooltip` | `app/client/item/client_item_property_attribute.h:58` | builder: parameter of ClientItemAttributeProperty |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_attribute.h:61` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 2 | `x5343A0` | `app/client/item/client_item_property_attribute.h:73` | builder: what it does |
 | 2 | `client_item_property_attribute_distance.h` | `app/client/item/client_item_property_attribute_distance.h:14` | d24: assumed from the client's client_item_property_attribute_distance.cpp |
 | 2 | `label` | `app/client/item/client_item_property_attribute_distance.h:25` | builder: parameter of Create |
@@ -19965,34 +19964,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `description` | `app/client/item/client_item_property_description.cpp:8` | builder: parameter of ClientItemDescriptionProperty::ClientItemDescriptionProperty |
 | 2 | `ClientItemDescriptionProperty::Accept` | `app/client/item/client_item_property_description.cpp:27` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_description.cpp:27` | builder: parameter of ClientItemDescriptionProperty::Accept |
-| 2 | `description` | `app/client/item/client_item_property_description.h:28` | builder: parameter of ClientItemDescriptionProperty |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_description.h:31` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
+| 2 | `description` | `app/client/item/client_item_property_description.h:29` | builder: parameter of ClientItemDescriptionProperty |
 | 2 | `ClientItemIconProperty::ClientItemIconProperty` | `app/client/item/client_item_property_icon.cpp:32` | builder: what they hold |
 | 2 | `icon_texture` | `app/client/item/client_item_property_icon.cpp:32` | builder: parameter of ClientItemIconProperty::ClientItemIconProperty |
 | 2 | `ClientItemIconProperty::Accept` | `app/client/item/client_item_property_icon.cpp:51` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_icon.cpp:51` | builder: parameter of ClientItemIconProperty::Accept |
 | 2 | `client_item_property_icon.h` | `app/client/item/client_item_property_icon.h:17` | d24: header name assumed from the client's client_item_property_icon.cpp |
 | 2 | `icon_texture` | `app/client/item/client_item_property_icon.h:29` | builder: the FAIL_IF's |
-| 2 | `icon_texture` | `app/client/item/client_item_property_icon.h:31` | builder: parameter of ClientItemIconProperty |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_icon.h:34` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
-| 2 | `IconTexture` | `app/client/item/client_item_property_icon.h:37` | the FAIL_IF's icon_texture |
+| 2 | `icon_texture` | `app/client/item/client_item_property_icon.h:32` | builder: parameter of ClientItemIconProperty |
+| 2 | `IconTexture` | `app/client/item/client_item_property_icon.h:39` | the FAIL_IF's icon_texture |
 | 2 | `ClientItemNameProperty::ClientItemNameProperty` | `app/client/item/client_item_property_name.cpp:8` | builder: what they hold |
 | 2 | `name` | `app/client/item/client_item_property_name.cpp:8` | builder: parameter of ClientItemNameProperty::ClientItemNameProperty |
 | 2 | `ClientItemNameProperty::Accept` | `app/client/item/client_item_property_name.cpp:27` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_name.cpp:27` | builder: parameter of ClientItemNameProperty::Accept |
-| 2 | `name` | `app/client/item/client_item_property_name.h:28` | builder: parameter of ClientItemNameProperty |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_name.h:31` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
-| 2 | `Name` | `app/client/item/client_item_property_name.h:36` | what it holds (the item's Name, +0x14) |
+| 2 | `name` | `app/client/item/client_item_property_name.h:29` | builder: parameter of ClientItemNameProperty |
+| 2 | `Name` | `app/client/item/client_item_property_name.h:38` | what it holds (the item's Name, +0x14) |
 | 2 | `ClientItemOptionProperty::Accept` | `app/client/item/client_item_property_option.cpp:24` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_option.cpp:24` | builder: parameter of ClientItemOptionProperty::Accept |
 | 2 | `client_item_property_option.h` | `app/client/item/client_item_property_option.h:16` | builder: the client's __FILE__ 0xB78A58 |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_option.h:57` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 2 | `x536E20` | `app/client/item/client_item_property_option.h:68` | builder: what it does |
 | 2 | `packet` | `app/client/item/client_item_property_option_auto_fire.cpp:34` | builder: the item state packet sent |
 | 2 | `ClientItemSpecialProperty::Accept` | `app/client/item/client_item_property_special.cpp:25` | builder |
 | 2 | `visitor` | `app/client/item/client_item_property_special.cpp:25` | builder: parameter of ClientItemSpecialProperty::Accept |
 | 2 | `client_item_property_special.h` | `app/client/item/client_item_property_special.h:16` | builder: the client's __FILE__ 0xB78B68 |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_special.h:71` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 2 | `x539790` | `app/client/item/client_item_property_special.h:82` | builder |
 | 2 | `lhs` | `app/client/item/client_item_property_special.h:82` | builder: parameter of x539790 |
 | 2 | `rhs` | `app/client/item/client_item_property_special.h:82` | builder: parameter of x539790 |
@@ -20031,7 +20025,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientItemTypeProperty::Accept` | `app/client/item/client_item_property_type.cpp:34` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_type.cpp:34` | builder: parameter of ClientItemTypeProperty::Accept |
 | 2 | `client_item_property_type.h` | `app/client/item/client_item_property_type.h:15` | as its siblings, which the client names; 'type tooltip' is its key |
-| 2 | `Get_Tooltip` | `app/client/item/client_item_property_type.h:34` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 2 | `id` | `app/client/item/client_item_property_unknown_529810.cpp:8` | builder: parameter of ClientItemCategoryProperty::ClientItemCategoryProperty |
 | 2 | `ClientItemCategoryProperty::Accept` | `app/client/item/client_item_property_unknown_529810.cpp:27` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_unknown_529810.cpp:27` | builder: parameter of ClientItemCategoryProperty::Accept |
@@ -22974,7 +22967,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ptr` | `app/client/ui_item_examination_attributes.cpp:33` | builder: what it holds |
 | 2 | `for` | `app/client/ui_item_examination_attributes.cpp:40` | builder: what it holds |
 | 2 | `row` | `app/client/ui_item_examination_attributes.cpp:41` | builder: what it holds |
-| 2 | `value_column_size` | `app/client/ui_item_examination_attributes.cpp:59` | builder: order-fit, provisional (.bss key after the guard); was value_size |
+| 2 | `value_size` | `app/client/ui_item_examination_attributes.cpp:59` | builder: order-fit, provisional (.bss key after the guard); was value_column_size |
+| 2 | `tooltip` | `app/client/ui_item_examination_attributes.cpp:67` | builder |
 | 2 | `ui_item_examination_attributes.h` | `app/client/ui_item_examination_attributes.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_ATTRIBUTES' (interim, D137) |
 | 2 | `Attributes` | `app/client/ui_item_examination_attributes.h:54` | builder: the attributes it shows |
 | 2 | `flags` | `app/client/ui_item_examination_description.cpp:7` | builder: fill both axes, then add the text alignment |
@@ -22982,10 +22976,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `listener` | `app/client/ui_item_examination_options.cpp:12` | builder: parameter of ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow |
 | 2 | `ptr` | `app/client/ui_item_examination_options.cpp:35` | builder: what it holds |
 | 2 | `for` | `app/client/ui_item_examination_options.cpp:45` | builder: what it holds |
+| 2 | `option` | `app/client/ui_item_examination_options.cpp:46` | builder: the row made for it |
 | 2 | `minimum` | `app/client/ui_item_examination_options.cpp:65` | builder: minimum width with no height requirement |
 | 2 | `minimum_size` | `app/client/ui_item_examination_options.cpp:66` | builder: order-fit, provisional (.bss key before icon_size, 0x535CB0 passes this to Set_Desired_Size); was min_size |
 | 2 | `button` | `app/client/ui_item_examination_options.cpp:67` | builder: bounds of the toggle passed to Create |
-| 2 | `icon_size` | `app/client/ui_item_examination_options.cpp:68` | builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak) |
+| 2 | `toggle_icon_size` | `app/client/ui_item_examination_options.cpp:68` | builder: order-fit, provisional (.bss key between minimum_size and the guard); was icon_size |
+| 2 | `tooltip` | `app/client/ui_item_examination_options.cpp:80` | builder |
 | 2 | `ui_item_examination_options.h` | `app/client/ui_item_examination_options.h:16` | d24: header name assumed from the client's ui_item_examination_options.cpp |
 | 2 | `Options` | `app/client/ui_item_examination_options.h:45` | builder: the options it shows |
 | 2 | `event` | `app/client/ui_item_examination_options.h:57` | builder: the FAIL_IF's |
@@ -22996,7 +22992,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `property` | `app/client/ui_item_examination_property_router.cpp:54` | builder: parameter of ItemExaminationInterfacePropertyRouter::Route |
 | 2 | `ItemExaminationInterfacePropertyRouter::Visit` | `app/client/ui_item_examination_property_router.cpp:96` | builder |
 | 2 | `ui_item_examination_property_router.h` | `app/client/ui_item_examination_property_router.h:5` | d24: header name assumed from the client's ui_item_examination_property_router.cpp |
-| 2 | `Get_Tooltip` | `app/client/ui_item_examination_property_router.h:34` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 2 | `Visit` | `app/client/ui_item_examination_property_router.h:42` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20 |
 | 2 | `property` | `app/client/ui_item_examination_property_router.h:42` | builder: parameter of Visit |
 | 2 | `Visit` | `app/client/ui_item_examination_property_router.h:43` | builder: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C |
@@ -23041,6 +23036,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass` | `app/client/ui_item_examination_specials.cpp:50` | builder |
 | 2 | `special` | `app/client/ui_item_examination_specials.cpp:50` | builder: parameter of UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass |
 | 2 | `listener` | `app/client/ui_item_examination_specials.cpp:50` | builder: parameter of UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass |
+| 2 | `tooltip` | `app/client/ui_item_examination_specials.cpp:68` | builder |
 | 2 | `ui_item_examination_specials.h` | `app/client/ui_item_examination_specials.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_SPECIALS' (interim, D137) |
 | 2 | `UIItemExaminationSpecialRowClass` | `app/client/ui_item_examination_specials.h:34` | builder |
 | 2 | `special` | `app/client/ui_item_examination_specials.h:34` | builder: parameter of UIItemExaminationSpecialRowClass |
@@ -33823,11 +33819,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Item` | `app/client/item/client_item_property_builder.h:108` | agree qwen+sonnet: neutral |
 | 3 | `Data` | `app/client/item/client_item_property_builder.h:109` | agree qwen+sonnet: neutral |
 | 3 | `Slot` | `app/client/item/client_item_property_builder.h:110` | agree qwen+sonnet: neutral |
-| 3 | `ClientItemDescriptionProperty` | `app/client/item/client_item_property_description.h:28` | agree qwen+sonnet |
-| 3 | `Description` | `app/client/item/client_item_property_description.h:34` | agree qwen+sonnet: what it holds (the item's +0x24) |
-| 3 | `ClientItemIconProperty` | `app/client/item/client_item_property_icon.h:31` | agree qwen+sonnet |
-| 3 | `ClientItemNameProperty` | `app/client/item/client_item_property_name.h:28` | agree qwen+sonnet |
-| 3 | `Get_Name` | `app/client/item/client_item_property_name.h:34` | agree qwen+sonnet: what it returns |
+| 3 | `ClientItemDescriptionProperty` | `app/client/item/client_item_property_description.h:29` | agree qwen+sonnet |
+| 3 | `Description` | `app/client/item/client_item_property_description.h:36` | agree qwen+sonnet: what it holds (the item's +0x24) |
+| 3 | `ClientItemIconProperty` | `app/client/item/client_item_property_icon.h:32` | agree qwen+sonnet |
+| 3 | `ClientItemNameProperty` | `app/client/item/client_item_property_name.h:29` | agree qwen+sonnet |
+| 3 | `Get_Name` | `app/client/item/client_item_property_name.h:36` | agree qwen+sonnet: what it returns |
 | 3 | `ClientItemOptionProperty` | `app/client/item/client_item_property_option.h:54` | agree qwen+sonnet: what the auto fire option passes (1, 'Auto Fire', its tooltip, 0) |
 | 3 | `Label` | `app/client/item/client_item_property_option.h:63` | agree qwen+sonnet: 'Auto Fire' |
 | 3 | `Tooltip` | `app/client/item/client_item_property_option.h:64` | agree qwen+sonnet: the auto fire option's tooltip text |
@@ -33846,8 +33842,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Tooltip` | `app/client/item/client_item_property_special.h:77` | agree qwen+sonnet: as ClientItemAttributeProperty's, the same slot |
 | 3 | `ClientItemEffectProperty` | `app/client/item/client_item_property_special_effect.h:25` | agree qwen+sonnet: class-from-file (D24) for client_item_property_special_effect.cpp, itself a NAME 2; table 0xAEDEDC, 0x34 bytes |
 | 3 | `Create` | `app/client/item/client_item_property_special_effect.h:28` | agree qwen+sonnet: as the icon's / what the builder passes |
-| 3 | `ClientItemEffectProperty` | `app/client/item/client_item_property_special_effect.h:30` | agree qwen+sonnet: the members they fill |
-| 3 | `Text` | `app/client/item/client_item_property_special_effect.h:35` | agree qwen+sonnet: what Get_Lines does with it |
+| 3 | `ClientItemEffectProperty` | `app/client/item/client_item_property_special_effect.h:31` | agree qwen+sonnet: the members they fill |
+| 3 | `Text` | `app/client/item/client_item_property_special_effect.h:37` | agree qwen+sonnet: what Get_Lines does with it |
 | 3 | `ClientItemTextSpecialProperty` | `app/client/item/client_item_property_special_flag.h:23` | agree qwen+sonnet: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes |
 | 3 | `Create` | `app/client/item/client_item_property_special_flag.h:26` | agree qwen+sonnet: as the effect's / the members they fill |
 | 3 | `ClientItemTextSpecialProperty` | `app/client/item/client_item_property_special_flag.h:28` | agree qwen+sonnet: the members they fill |
@@ -33889,7 +33885,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Level` | `app/client/item/client_item_property_type.h:42` | agree qwen+sonnet: what it shows |
 | 3 | `DamageType` | `app/client/item/client_item_property_type.h:43` | agree qwen+sonnet: what it shows ('SUBTITLE_DAMAGE_TYPE_IEI00') |
 | 3 | `Type` | `app/client/item/client_item_property_type.h:44` | agree qwen+sonnet: what it shows ('SUBTITLE_TYPE_IEI00') |
-| 3 | `Get_Tooltip` | `app/client/item/client_item_property_unknown_529810.h:31` | agree qwen+sonnet: what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
 | 3 | `ItemTimerGauge` | `app/client/item_timer_gauge.h:25` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Set` | `app/client/line2d.h:28` | agree qwen+sonnet: what it does |
 | 3 | `LineBoxClass` | `app/client/linebox.h:28` | agree qwen+sonnet: linebox.cpp's class (the file name, Westwood's Class suffix) |
@@ -38215,7 +38210,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1071 |
+| thunk probable | 1084 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -38418,6 +38413,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Clear_Paths` | `app/client/starmap_pip.h:104` |
 | probable | `Clear_Projectors` | `app/shared/land.h:175` |
 | probable | `Clear_Table` | `app/shared/symbol_substitution.h:32` |
+| probable | `ClientItemDescriptionProperty` | `app/client/item/client_item_property_description.h:29` |
+| probable | `ClientItemEffectProperty` | `app/client/item/client_item_property_special_effect.h:31` |
+| probable | `ClientItemIconProperty` | `app/client/item/client_item_property_icon.h:32` |
+| probable | `ClientItemNameProperty` | `app/client/item/client_item_property_name.h:29` |
 | probable | `ClientLegoClass::Attach_Child` | `app/client/unknown_725050.cpp:94` |
 | probable | `ClientLegoClass::Detach_Child` | `app/client/unknown_725050.cpp:126` |
 | probable | `ClientLegoImplClass::Get_Bone_Name` | `app/client/client_lego_impl.cpp:128` |
@@ -38655,6 +38654,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Target` | `app/shared/gclass.h:82` |
 | probable | `Get_Target_Object` | `app/client/sclient_views.h:528` |
 | probable | `Get_Token` | `app/shared/expr/expr_lexer_impl.h:30` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_attribute.h:61` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_description.h:33` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_icon.h:36` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_name.h:33` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_option.h:57` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_special.h:71` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_type.h:34` |
+| probable | `Get_Tooltip_Text` | `app/client/item/client_item_property_unknown_529810.h:31` |
+| probable | `Get_Tooltip_Text` | `app/client/ui_item_examination_property_router.h:34` |
 | probable | `Get_Transform` | `app/client/gd_robj.h:63` |
 | probable | `Get_Type` | `app/client/co_subtypes.h:38` |
 | probable | `Get_Type` | `app/client/skillnam.h:38` |
