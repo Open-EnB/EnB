@@ -48,11 +48,18 @@ Names reach the compiler, so a few renames change the client we build. The `vc6-
 
 | You rename | What can change | So |
 |---|---|---|
-| a parameter, a local, a data member | nothing | free |
+| a parameter, a local, a data member | a name of the same length: nothing. Another length: the order in which the compiler emits a few functions (below) | choose the name by its meaning |
 | a function | its place in the linker's thunk table, which we track by name | test it with `tryname.py` (step 5) |
 | a global, a file's `static`, a class's static member | VC6 sorts uninitialised variables by a hash of the name | do not rename it in the same commit as the rest; say in the pull request that the image needs a look |
 | a function that has a `static` local | that local's hashed name contains the function's | the same |
 | a virtual function | every override must change with it | `python tools/re/slotrename.py --class C --slot Old=New --write` |
+
+**Lengths.** The spelling of a member or parameter does not reach the client, but its length can. We renamed all 13,938 uses of `UnknownNN` members and
+parameters at once (2027-01-01). With names of the same length all 769 objects stayed identical. With names six letters longer 34 of them changed, and the
+exact image went from 136 to 2,016 bytes left. A claim changes far less than that, but it can move a few bytes.
+
+So name by meaning and do not count letters. If `vc6-verify` shows that the exact image moved, say so in the pull request and leave it: a maintainer
+handles it. It is no reason to keep a placeholder or to pick a worse word.
 
 And these rules:
 

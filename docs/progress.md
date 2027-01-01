@@ -14,6 +14,12 @@ Newest first within each section. Dates are when the entry was written.
 - **ProjectedDecalClass holds a Vector3** (dev): its two written copy members were the implicit ones.
 - **The inline rule** (reg and dev, read independently and agreeing): workflow.md §3.1, `tools/vc6/inlinetrace.py` (5,797 of 5,797 budgets replayed, nulls 10 to 47 %).
 - **Symbol pads** (pad): already gone (D279); comments corrected. Folding kv_string_encoder.h into kv_encoder_base.h costs 20 image bytes: parked under 0x4B4C50.
+- **Pad tools retired** (ret, the user's yes): auxpad.py, sendpad.py and the bring-over's pad retune are deleted; matchaudit takes its pad-held rows from pad-held.json. 0 pairs moved.
+- **The placeholder names are open to contributors:** [naming-guide.md](naming-guide.md), [data/describe.md](data/describe.md) (4,078 open names in 452 units) and the claim unit `describe FILE`.
+- **The length of names reaches the image** (measured on a scratch tree, not landed): all `UnknownNN` members and parameters renamed to the same length change no object; six letters longer,
+  136 -> 2,016 bytes left. Names are still chosen by meaning; the exact link after a naming landing shows what moved.
+- **Checks at 1d2966990** (no app source changed since): 0 pairs lost, client-exact links without `--allow-stale`, clienttest and udpreplay pass, the test bed's default set 26 / 26 SAME, sb_rooms and
+  ts_station SAME, sp_land passes.
 - **Calls:** 'assert lines' is an evidence kind of the budget board. The translation functions that #752, #798 and #809 removed are back, on two builds' assert lines. The stage-1 stand-in of
   ui_registration.cpp keeps its filler (737 gives 15,072): dropping case 0x17 there instead would give nothing more.
 - **Image:** 8,047,287 of 8,053,720 outside the thunk table, 136 bytes left, the same functions as at #864.
@@ -353,7 +359,7 @@ replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 136 bytes left.
 
 1. **The last image bytes.** Each group has a known mechanism; what is missing is evidence or a user's word, not a search:
-   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control); 0x68C160 (22, and about 33 that follow it: only a
+   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; new lead: the lengths of names in the headers move them too, workflow.md §3.4, "The length of a member's"); 0x68C160 (22, and about 33 that follow it: only a
    parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, not adopted: the user, 2027-01-01; patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
    tried, placeholders stay, D319); skill_ability_names (the struct's name).
 2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. 0x5F3770 has no room for 2 more units of cost (`inlinetrace.py`). Check with
@@ -362,7 +368,8 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
 4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): no device without client evidence is left (D302).
-5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 4,078 open names in 452 units, open to contributors and to runs alike. Regenerate
+5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 4,078 open names in 452 units, open to contributors and to runs alike. A name of another length can move image bytes
+   (workflow.md §3.4, "The length of a member's"): find the rule, and link the exact image after each naming landing. Regenerate
    the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
    parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.
