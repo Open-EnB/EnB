@@ -574,7 +574,7 @@ void MainViewClass::Render_Overlays()
 	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	if (Get_Client()->Unknown05) {
-		sclient->Update_Audio_Debug(0);
+		sclient->Render_Audio_Info(0);
 		Draw_Profile_Results();
 		if (sclient->DebugPage == 1) {
 			StringClass text;

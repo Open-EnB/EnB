@@ -4624,7 +4624,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `reason` | `app/client/sclient.h:71` | neutral: parameter of Check_Reset_Ship_Dialog |
 | 1 | `quit` | `app/client/sclient.h:71` | neutral: parameter of Check_Reset_Ship_Dialog |
 | 1 | `event` | `app/client/sclient.h:72` | neutral: parameter of Dispatch_Event |
-| 1 | `event` | `app/client/sclient.h:73` | neutral: parameter of Handle_Key_Event |
+| 1 | `event` | `app/client/sclient.h:73` | neutral: parameter of On_Key_Event |
 | 1 | `event` | `app/client/sclient.h:74` | neutral: parameter of Handle_Unused_Event |
 | 1 | `signal` | `app/client/sclient.h:82` | neutral: parameter of On_Camera_Changed |
 | 1 | `camera` | `app/client/sclient.h:82` | neutral: parameter of On_Camera_Changed |
@@ -20051,7 +20051,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/sclient.cpp:896` | builder: what it holds |
 | 2 | `SpaceClientClass::Set_Debug_Mode` | `app/client/sclient.cpp:962` | builder: ClientClass's slot +0x3C |
 | 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
-| 2 | `group_name` | `app/client/sclient.cpp:1088` | builder: order-fit, provisional: the group the keys register under on first use; was module (bsskey: this static must sort in 667..750, key 1013 as module; of 117 names tried 14 fit) |
+| 2 | `module_name` | `app/client/sclient.cpp:1088` | builder: order-fit, provisional: as chatgadg.cpp's ModuleName; was module (bsskey: with On_Key_Event its key 461 and the guard's 297 stand where the client has them, round the audio names) |
 | 2 | `key` | `app/client/sclient.cpp:1100` | builder |
 | 2 | `option` | `app/client/sclient.cpp:1117` | builder |
 | 2 | `m` | `app/client/sclient.cpp:1119` | builder: the camera mode reported by 0x75A5D0 |
@@ -20252,8 +20252,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Save_Light_Settings` | `app/client/sclient.h:71` | builder: parameter of Check_Reset_Ship_Dialog |
 | 2 | `Dispatch_Event` | `app/client/sclient.h:72` | builder; was Unknown_743380 |
 | 2 | `Dispatch_Event` | `app/client/sclient.h:72` | builder: parameter of Dispatch_Event |
-| 2 | `Handle_Key_Event` | `app/client/sclient.h:73` | builder: the keys no dispatcher took; was Unknown_7436A0 |
-| 2 | `Handle_Key_Event` | `app/client/sclient.h:73` | builder: parameter of Handle_Key_Event |
+| 2 | `On_Key_Event` | `app/client/sclient.h:73` | builder: the keys no dispatcher took; was Unknown_7436A0 |
+| 2 | `On_Key_Event` | `app/client/sclient.h:73` | order -fit: parameter of On_Key_Event |
 | 2 | `Handle_Unused_Event` | `app/client/sclient.h:74` | builder: empty; gets what 0x7436A0 refuses; was Unknown_744240 |
 | 2 | `Handle_Unused_Event` | `app/client/sclient.h:74` | builder: parameter of Handle_Unused_Event |
 | 2 | `Check_Guild_Dialogs` | `app/client/sclient.h:75` | builder: the GUILD_*_CONFIRM boxes' answers; was Unknown_74EDB0 |
@@ -20371,9 +20371,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Expire_Confirmed_Dialog` | `app/client/sclient.h:143` | builder; was Unknown_74FA30 |
 | 2 | `Expire_Message_Button` | `app/client/sclient.h:144` | builder; was Unknown_74FEC0 |
 | 2 | `Update_Expired_Actions` | `app/client/sclient.h:145` | builder; was Unknown_750210 |
-| 2 | `Update_Audio_Debug` | `app/client/sclient.h:146` | builder: true sets every sample name to NONE; was Unknown_750260 |
-| 2 | `Update_Audio_Debug` | `app/client/sclient.h:146` | builder: parameter of Update_Audio_Debug |
-| 2 | `reset` | `app/client/sclient.h:146` | builder: parameter of Update_Audio_Debug |
+| 2 | `Render_Audio_Info` | `app/client/sclient.h:146` | builder: true sets every sample name to NONE; was Unknown_750260 |
+| 2 | `Render_Audio_Info` | `app/client/sclient.h:146` | order -fit: parameter of Render_Audio_Info |
+| 2 | `reset` | `app/client/sclient.h:146` | builder: parameter of Render_Audio_Info |
 | 2 | `Update_Sector_Sound` | `app/client/sclient.h:147` | builder; was Unknown_750B30 |
 | 2 | `elevation` | `app/client/sclient.h:147` | builder: parameter of Update_Sector_Sound |
 | 2 | `Show_Guild_Confirmation` | `app/client/sclient.h:148` | builder; was Unknown_74E580 |
@@ -39043,3 +39043,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable agree qwen+sonnet | `line` | `app/client/ui_attrb.h:35` |
 | probable agree qwen+sonnet | `state` | `app/client/ui_radio_list.h:36` |
 | probable agree qwen+sonnet | `twice` | `app/client/ui_manu.h:102` |
+
+## Malformed tags
+
+* `app/client/sclient.h:73: entry On_Key_Event: score 2 needs one of builder / user / gen / net7 / d24`
+* `app/client/sclient.h:146: entry Render_Audio_Info: score 2 needs one of builder / user / gen / net7 / d24`

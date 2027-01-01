@@ -1455,7 +1455,7 @@ void StarbaseViewClass::Render_Debug_Text()
 			text += line;
 			client->Text->Draw_Text(text);
 		}
-		client->Update_Audio_Debug(false);
+		client->Render_Audio_Info(false);
 		client->Text->Render();
 		client->Text->Reset();
 	}

@@ -848,7 +848,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 					if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 						if (ScriptedMovieView) {
 							ScriptedMovieView->Unknown_802960(event);
-						} else if (!Handle_Key_Event(event)) {
+						} else if (!On_Key_Event(event)) {
 							(this->*handlers.first)(event);
 						}
 					}
@@ -1055,7 +1055,7 @@ void SpaceClientClass::Dispatch_Event(KernelEventClass *event)
 		if (ScriptedMovieView) {
 			ScriptedMovieView->Unknown_802960(*event);
 		} else {
-			Handle_Key_Event(*event);
+			On_Key_Event(*event);
 		}
 	}
 }
@@ -1067,37 +1067,37 @@ void SpaceClientClass::Process_Input_Events() {
 	if (GadgetList) { int i = 0;	// NAME 1 neutral: the loop's counter
 		do { event = GadgetClass::Process_Input(GadgetList);
 			if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
-				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Handle_Key_Event(event); }
+				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else On_Key_Event(event); }
 		} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
 	} else { if (Unknown_42EA80(&event)) Unknown_42E8A0(&event);
 		if (!InputDispatcher->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
-			if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Handle_Key_Event(event); } } }
+			if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else On_Key_Event(event); } } }
 
 #include "option.h"
 #include "..\packets\pkmove.h"
 
 
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
-bool SpaceClientClass::Handle_Key_Event(KernelEventClass event)
+bool SpaceClientClass::On_Key_Event(KernelEventClass event)
 {
 	if (!(event.Flags & 0x1000) && event.Key != 0) {
 		if (event.Key == 0x1B) {
 			ChatPanel->Unknown_565F30(2);
 			return(true);
 		}
-		static std::string group_name("sclient");  // NAME 2 builder: order-fit, provisional: the group the keys register under on first use; was module (bsskey: this static must sort in 667..750, key 1013 as module; of 117 names tried 14 fit)
+		static std::string module_name("sclient");  // NAME 2 builder: order-fit, provisional: as chatgadg.cpp's ModuleName; was module (bsskey: with On_Key_Event its key 461 and the guard's 297 stand where the client has them, round the audio names)
 		static bool first = true;
 		if (first) {
 			first = false;
-			ControlKeysRegistry::Register_Key(group_name, "Screenshot", 0);
-			ControlKeysRegistry::Register_Key(group_name, "Toggle Auto Level", 1);
-			ControlKeysRegistry::Register_Key(group_name, "Restore Camera", 2);
-			ControlKeysRegistry::Register_Key(group_name, "First Person", 3);
-			ControlKeysRegistry::Register_Key(group_name, "Save Camera", 4);
-			ControlKeysRegistry::Register_Key(group_name, "Next Camera", 5);
-			ControlKeysRegistry::Register_Key(group_name, "Prev Camera", 6);
+			ControlKeysRegistry::Register_Key(module_name, "Screenshot", 0);
+			ControlKeysRegistry::Register_Key(module_name, "Toggle Auto Level", 1);
+			ControlKeysRegistry::Register_Key(module_name, "Restore Camera", 2);
+			ControlKeysRegistry::Register_Key(module_name, "First Person", 3);
+			ControlKeysRegistry::Register_Key(module_name, "Save Camera", 4);
+			ControlKeysRegistry::Register_Key(module_name, "Next Camera", 5);
+			ControlKeysRegistry::Register_Key(module_name, "Prev Camera", 6);
 		}
-		int key = ControlKeysRegistry::Get_Key_Id(this, group_name, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
+		int key = ControlKeysRegistry::Get_Key_Id(this, module_name, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
 		switch (key) {
 			case -1:
 				break;
@@ -5113,9 +5113,9 @@ void SpaceClientClass::Update_Expired_Actions()
 
 // 0x750260 (the main view's 0x50D520 and 0x6A1180 pass false while the debug display is on): the audio page (+0x14EC 2):
 // each 2D and 3D sample's file, a '*' before the last name seen in a slot that is free now; true resets the names
-void SpaceClientClass::Update_Audio_Debug(bool reset)
+void SpaceClientClass::Render_Audio_Info(bool reset)
 {
-	static char Sample2DNames[16][32];	// 0xBE7D94: a function static (bsskey: its key 620 and 3D's 667 stand between the guard and _PermStringInit; as a file static 872 and 333 did not)  // NAME 2: what it holds
+	static char Sample2DNames[16][32];	// 0xBE7D94: a function static (bsskey: with Render_Audio_Info its key 360 and 3D's 429 stand between the guard and _PermStringInit; as a file static 872 and 333 did not)  // NAME 2: what it holds
 	static char Sample3DNames[16][32];	// 0xBE7F94: a function static, see above  // NAME 2: what it holds
 	if (reset) {
 		for (int i = 0; i < 16; i++) {
