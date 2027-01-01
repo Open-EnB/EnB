@@ -73,7 +73,7 @@ void PlayerOptionsInterface::One_Time()
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Unknown0DC[i] = Add_Button(i + 6, name, NULL);
-			Unknown0DC[i]->Unknown2C_0A = true;
+			Unknown0DC[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_tsi27a", i);
 			Unknown0F8[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}

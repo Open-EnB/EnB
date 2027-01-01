@@ -356,7 +356,7 @@ void AttributeSkillsInterface::Unknown_54A900()
 		if (skip == 0) {
 			AttributeSkillsGadget *gadget = UnknownC4[index];
 			FAIL_IF(!gadget) continue;
-			gadget->Unknown_28(&Layer);
+			gadget->Set_Layer(&Layer);
 			if (gadget->Unknown_6645A0(level, level < 9)) {
 				skip = 1;
 			}

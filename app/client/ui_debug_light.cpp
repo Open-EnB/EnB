@@ -71,7 +71,7 @@ void DebugLightInterface::One_Time()
 		RefCountPtr<RenderObjClass> palette = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("COLOR_PALETTE"));
 		Unknown_496AE0(palette.Peek(), false);
 		Pull->Gadget = new Unknown_671300Class(palette.Peek(), 0, 0, 0, 0);
-		Pull->Gadget->Unknown2C_0A = true;
+		Pull->Gadget->HighlightDisabled = true;
 		Pull->Pull = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
 		Unknown_496AE0(Pull->Pull, true);
 		Pull->Unknown_5859A0();

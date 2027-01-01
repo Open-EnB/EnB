@@ -283,12 +283,12 @@ void BuffGadgetClass::Unknown_6664E0(bool on)
 	if (on != IsHovered) {
 		IsHovered = on;
 		if (on) {
-			Unknown2C_06 = true;
+			IsTooltipQuick = true;
 			if (BuffInfo != NULL) {
 				Set_ToolTip(BuffInfo->AltToolTip);
 			}
 		} else {
-			Unknown2C_06 = false;
+			IsTooltipQuick = false;
 			if (BuffInfo != NULL) {
 				Set_ToolTip(TooltipText.c_str());
 			}

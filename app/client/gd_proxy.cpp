@@ -34,7 +34,7 @@ bool GadgetProxyClass::Is_Over(float x, float y)
 	}
 	bool over = UIMeshBttnClass::Is_Over(x, y);  // NAME 2 builder
 	if (Target) {
-		Target->Unknown2C_02 = over;
+		Target->IsMouseOver = over;
 	}
 	return(over);
 }
@@ -135,15 +135,15 @@ RObjProxyGadgetClass::~RObjProxyGadgetClass()
 }
 
 
-RenderObjClass *RObjProxyGadgetClass::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *RObjProxyGadgetClass::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)
 {
 	if (Target) {
-		RenderObjClass *model = Target->Unknown_24(position, frame, indicator);
+		RenderObjClass *model = Target->Get_Flash_Model(position, frame, indicator);  // NAME 2 builder
 		*position = Peek_Render_Obj()->Get_Position();
 		return(model);
 	}
 	if (indicator) {
-		return(GadgetProxyClass::Unknown_24(position, frame, indicator));
+		return(GadgetProxyClass::Get_Flash_Model(position, frame, indicator));
 	}
 	return(NULL);
 }

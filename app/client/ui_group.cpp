@@ -1096,7 +1096,7 @@ void GroupInterface::Build_Member_List()
 			if (member->SymbolName && member->SymbolTime != 0.0f) {
 				member->Show_Symbol(member->SymbolName, member->SymbolTime, index);
 				if (member->SymbolButton) {
-					member->SymbolButton->Unknown_28(&Layer);
+					member->SymbolButton->Set_Layer(&Layer);
 					Unknown_5BB4F0(member->SymbolButton);
 				}
 			}
@@ -1441,7 +1441,7 @@ void GroupInterface::Show_Member_Symbol(const char *text, const char *name, int 
 				member->IsSymbolClickable = (leader != 0);
 				member->Show_Symbol(text, 5.0f, i);
 				if (member->SymbolButton) {
-					member->SymbolButton->Unknown_28(&Layer);
+					member->SymbolButton->Set_Layer(&Layer);
 					Unknown_5BB4F0(member->SymbolButton);
 				}
 				InterfaceMemberClass::Activate();

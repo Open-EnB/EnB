@@ -730,7 +730,7 @@ void AnalyzeDismantleInterface::Unknown_5461C0(int level, int a, int b, int c)  
 			sprintf(file, "IM_%d%d%d.tga", a, b, c);
 			break;
 	}
-	Buttons[level + 2]->Unknown2C_06 = 0;
+	Buttons[level + 2]->IsTooltipQuick = 0;
 	GadgetClass::Set_Tooltip(Buttons[level + 2], "UI_MANUFACTURE", name);
 	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(file, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (texture) {

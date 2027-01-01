@@ -923,7 +923,7 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	FontSysEditGadget *gadget = new FontSysEditGadget(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);  // NAME 2 builder [gadget 2]
 	value.Gadget = gadget;
 	gadget->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
-	gadget->Unknown_28(Layer);
+	gadget->Set_Layer(Layer);
 	gadget->Set_String(text, 0);
 	gadget->Unknown5C = password;
 	gadget->TextChanged = true;

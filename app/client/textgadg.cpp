@@ -467,7 +467,7 @@ void FontSysEditGadget::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 build
 	GadgetClass::Get_Bounding_Box(box);
 }
 
-void FontSysEditGadget::Unknown_28(LayerClass *layer)  // NAME 1 neutral
+void FontSysEditGadget::Set_Layer(LayerClass *layer)  // NAME 1 neutral
 {
 	Cursor->Set_Scene(Create_Peek(layer->Scene));
 }

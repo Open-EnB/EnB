@@ -151,7 +151,7 @@ void TradeInterface::One_Time()
 	TheFontManager->Add(InterfaceMesh.Peek());
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 	SlotDataGadget *first;
-	if (Create_Buttons(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->Unknown0C;  // NAME 1 neutral
+	if (Create_Buttons(InterfaceMesh.Peek(), "ce02a.W%02d", 5) && (first = Buttons[0]) != NULL) { int id = first->SortOrder;  // NAME 1 neutral
 		int i;
 		for (i = 0; i < 5; i++) {
 			SlotDataGadget *bttn = Buttons[i];
@@ -174,7 +174,7 @@ void TradeInterface::One_Time()
 
 			robj->Release_Ref();
 			proxy->Set_Target(bttn);
-			proxy->Unknown_65FFC0(-1, bttn);
+			proxy->Set_Relative_Sort_Order(-1, bttn);
 			Unknown64.Unknown_6870E0(proxy, i + 20, View, 1, 0);
 		}
 

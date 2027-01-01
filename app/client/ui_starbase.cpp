@@ -729,7 +729,7 @@ void StarbaseInterface::One_Time()
 					NPCSlots[i] = new UIStarbaseUnknownCCClass;
 					NPCSlots[i]->AmbientAvatar = Create_NEW(Create_Ambient_Avatar(npc));
 					NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->AmbientAvatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-					NPCSlots[i]->Gadget->Unknown2C_0A = true;
+					NPCSlots[i]->Gadget->HighlightDisabled = true;
 					NPCSlots[i]->Gadget->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, true);
 				} else {
@@ -741,7 +741,7 @@ void StarbaseInterface::One_Time()
 							Unknown_496AE0(robj.Peek(), false);
 							InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
 							NPCSlots[i]->Gadget = new UIMeshBttnClass(robj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-							NPCSlots[i]->Gadget->Unknown2C_0A = true;
+							NPCSlots[i]->Gadget->HighlightDisabled = true;
 							Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, false);
 						} else {
 							AvatarDescriptionClass desc(npc->Desc);	// NAME 2 builder
@@ -751,7 +751,7 @@ void StarbaseInterface::One_Time()
 								NPCSlots[i]->Avatar->Set_Update_Mode(1);
 								NPCSlots[i]->Avatar->Enable_Shadow(true);
 								NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-								NPCSlots[i]->Gadget->Unknown2C_0A = true;
+								NPCSlots[i]->Gadget->HighlightDisabled = true;
 								NPCSlots[i]->Gadget->Set_Last_Sort_Group(true);
 								Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, true);
 								NPCSlots[i]->GuildName = npc->Get_Name();
@@ -797,7 +797,7 @@ void StarbaseInterface::One_Time()
 					AttachedModels.push_back(icon);
 				}
 				FacilityGadgets[i] = new UIMeshBttnClass(FacilityModels[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-				FacilityGadgets[i]->Unknown2C_0A = true;
+				FacilityGadgets[i]->HighlightDisabled = true;
 				FacilityGadgets[i]->Set_Last_Sort_Group(true);
 				Unknown64.Unknown_6870E0(FacilityGadgets[i], i + 0x11, View, true, false);
 			}
@@ -813,7 +813,7 @@ void StarbaseInterface::One_Time()
 					Unknown_496AE0(DoorModels[i].Peek(), false);
 					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(DoorModels[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
 					DoorGadgets[i] = new UIMeshBttnClass(DoorModels[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-					DoorGadgets[i]->Unknown2C_0A = true;
+					DoorGadgets[i]->HighlightDisabled = true;
 					DoorGadgets[i]->Enable(false);
 					DoorGadgets[i]->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(DoorGadgets[i], i + 0x16, View, true, false);
@@ -865,7 +865,7 @@ void StarbaseInterface::One_Time()
 
 			extents->Scale(0.6f, 0.6f, 0.6f);
 			ExitGadget = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-			ExitGadget->Unknown2C_0A = true;
+			ExitGadget->HighlightDisabled = true;
 			ExitGadget->Set_Last_Sort_Group(true);
 			Unknown64.Unknown_6870E0(ExitGadget, 1, View, true, true);
 		} }
@@ -1868,7 +1868,7 @@ void StarbaseInterface::Update_Arrival_And_Departure()
 		}
 	}
 }
-static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// the client makes the bit a bool at each site: bool(...) written in place gives the same bytes  // (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
+static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->IsTopmostUnderPointer : false); }	// the client makes the bit a bool at each site: bool(...) written in place gives the same bytes  // (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)
 void StarbaseInterface::Update_Hover()
 {
@@ -2790,7 +2790,7 @@ void StarbaseInterface::Add_Avatar(int id, const Matrix3D &transform, int flags)
 	savatar->Update_Name_Text();
 	UnknownD4[id] = savatar;
 	savatar->Gadget = new UIMeshBttnClass(savatar->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-	savatar->Gadget->Unknown2C_0A = true;
+	savatar->Gadget->HighlightDisabled = true;
 	savatar->Gadget->Set_Last_Sort_Group(true);
 	Get_Unknown64().Unknown_6870E0(savatar->Gadget, id + 100, View, true, true);
 	((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(savatar->Avatar.Peek());
@@ -3500,7 +3500,7 @@ void StarbaseInterface::Update_Ship_Model()
 			}
 			ExitGadget = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			ExitGadget->Set_Last_Sort_Group(true);
-			ExitGadget->Unknown2C_0A = true;
+			ExitGadget->HighlightDisabled = true;
 			Unknown64.Unknown_6870E0(ExitGadget, 1, View, true, true);
 		}
 		MeshInterfaceClass::Activate();

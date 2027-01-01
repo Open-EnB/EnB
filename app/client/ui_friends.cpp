@@ -113,7 +113,7 @@ void FriendsInterface::One_Time()
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Unknown0F0[i] = Add_Button(i + 0xD, name, NULL);
-			Unknown0F0[i]->Unknown2C_0A = true;
+			Unknown0F0[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_TSI28A", i);
 			Unknown114[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "LOCATION%02d_TSI28A", i);

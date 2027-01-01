@@ -455,9 +455,9 @@ void ChatPanelInterface::One_Time()
 		}
 	}
 	if (Buttons[6] && Buttons[5]) {
-		Buttons[6]->Unknown_65FFC0(-1, Buttons[5]);
-		if (Buttons[1]) Buttons[1]->Unknown_65FFC0(-1, Buttons[6]);
-		if (Buttons[2]) Buttons[2]->Unknown_65FFC0(-1, Buttons[6]);
+		Buttons[6]->Set_Relative_Sort_Order(-1, Buttons[5]);
+		if (Buttons[1]) Buttons[1]->Set_Relative_Sort_Order(-1, Buttons[6]);
+		if (Buttons[2]) Buttons[2]->Set_Relative_Sort_Order(-1, Buttons[6]);
 	}
 	Show_Message_Button(false, NULL);
 	ReplyList = Create_NEW(new ChatReplyInterface(Client->As_Space_Client()));

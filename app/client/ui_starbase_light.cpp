@@ -279,7 +279,7 @@ void StarbaseLightInterface::One_Time()
 		RefCountPtr<RenderObjClass> palette = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("COLOR_PALETTE"));
 		Unknown_496AE0(palette.Peek(), false);
 		ColorPad->Gadget = new Unknown_671300Class(palette.Peek(), 0, 0, 0, 0);
-		ColorPad->Gadget->Unknown2C_0A = true;
+		ColorPad->Gadget->HighlightDisabled = true;
 		ColorPad->Pull = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
 		Unknown_496AE0(ColorPad->Pull, true);
 		ColorPad->Unknown_5859A0();

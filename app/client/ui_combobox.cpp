@@ -75,7 +75,7 @@ void ComboboxTextGadget::Init()
 {
 	Text = new FontSys("Combobox_Default", NULL, NULL);
 	RObj = Text;
-	Unknown2C_0A = true;
+	HighlightDisabled = true;
 	Mesh->Peek_Object()->Add_Sub_Object_To_Bone(Text, Bone);
 	Unknown_497240(Mesh->Peek_Object(), false);
 	Vector3 pos = Text->Get_Position();

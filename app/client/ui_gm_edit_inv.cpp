@@ -73,7 +73,7 @@ void GMEditInvInterfaceClass::One_Time()
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, 0x20, "name%02d", i);
 			Rows[i] = Add_Button(i + 6, name, NULL);
-			Rows[i]->Unknown2C_0A = true;
+			Rows[i]->HighlightDisabled = true;
 			_snprintf(name, 0x20, "name%02d_tsi27a", i);
 			RowTexts[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 		}

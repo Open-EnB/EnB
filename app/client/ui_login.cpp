@@ -339,12 +339,12 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 
 	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	NameGadget->Set_String(Get_Task()->Username, 0);
-	NameGadget->Unknown_28(Layer);
+	NameGadget->Set_Layer(Layer);
 	Unknown64.Unknown_6870E0(NameGadget, 7, View, 1, 1);
 	PasswordGadget = new FontSysEditGadget(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	PasswordGadget->Unknown5C = true;
 	PasswordGadget->Set_String("", 0);
-	PasswordGadget->Unknown_28(Layer);
+	PasswordGadget->Set_Layer(Layer);
 	Unknown64.Unknown_6870E0(PasswordGadget, 8, View, 1, 1);
 
 	KeyList.Add(KernelEventClass(0x1B), (void *)5);

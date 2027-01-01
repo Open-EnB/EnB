@@ -25,7 +25,7 @@ class GadgetSlider : public RenderObjGadgetClass	// NAME 5: the client's RTTI .?
 public:
 	GadgetSlider(bool arg, LayerClass *layer = NULL);	// 0x66DFC0
 	protected: virtual ~GadgetSlider();							// +0x00 0x66E1D0 (deleting 0x66E1A0)  // NAME 5 thunk confirmed
-	public: virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66F8E0
+	public: virtual RenderObjClass *Get_Flash_Model(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66F8E0  // NAME 2 builder [position 2, frame 2, indicator 2]: GadgetClass's; was Unknown_24
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66F330	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66EF00  // NAME 5 thunk confirmed [x 1, y 1]
 	virtual void Enable(bool on);					// +0x40 0x66EDE0  // NAME 5 thunk confirmed [on 1]

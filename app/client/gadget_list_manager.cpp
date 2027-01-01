@@ -84,7 +84,7 @@ void GadgetListManager::Add_Gadget(GadgetClass *gadget)
 	FAIL_IF(!list) return;
 	GadgetListType::iterator it;
 	for (it = list->begin(); it != list->end(); ++it) {
-		if (gadget->Unknown0C < (*it)->Unknown0C) {
+		if (gadget->SortOrder < (*it)->SortOrder) {
 			break;
 		}
 		FAIL_IF((*it) == gadget) return;
@@ -119,7 +119,7 @@ GadgetClass *GadgetListManager::Find_Gadget(const char *name)
 	GadgetListIteratorClass it(this);
 	GadgetClass *gadget;	// NAME 3 agree qwen+sonnet
 	while ((gadget = it.Get()) != NULL) {
-		if (gadget->Unknown24 && strcmp(gadget->Unknown24, name) == 0) {
+		if (gadget->TooltipName && strcmp(gadget->TooltipName, name) == 0) {
 			return(gadget);
 		}
 		++it;
@@ -136,7 +136,7 @@ GadgetClass *GadgetListManager::Unknown_661AA0(bool shown, bool flag)
 	for (std::vector<GadgetClass *>::iterator it = GadgetsUnderPointer.begin(); it != GadgetsUnderPointer.end(); ++it) {
 		GadgetClass *gadget = *it;	// NAME 3 agree qwen+sonnet
 		FAIL_IF(!gadget) continue;
-		if ((!shown || gadget->Is_Enabled()) && gadget->Is_Mouse_Over() && gadget->Is_Unknown2C_04() == flag) {
+		if ((!shown || gadget->Is_Enabled()) && gadget->Is_Mouse_Over() && gadget->Is_Topmost_Under_Pointer() == flag) {
 			return(gadget);
 		}
 	}

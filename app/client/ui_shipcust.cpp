@@ -578,7 +578,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	ShipPreview = new ShipPIPClass(0);
 	ShipPreview->Unknown_80C220((ViewClass *)CharacterView);
 	ShipPreview->Unknown_74(0);
-	ShipPreview->Unknown_65FFC0(1, NULL);
+	ShipPreview->Set_Relative_Sort_Order(1, NULL);
 	{
 		Vector3 pos;	// NAME 2 builder: 0x62266C-0x62267C, the preview origin
 		pos[2] = pos[1] = pos[0] = 0.0f;
@@ -1600,7 +1600,7 @@ void ShipCustomizeInterface::Unknown_625440()
 	G_ASSERT(ColorSliderTexture);/*@L1600*/
 	Unknown_495FD0(palette, ColorSliderTexture.Peek(), 0);
 	Unknown24C->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	Unknown24C->Gadget->Unknown2C_0A = 1;
+	Unknown24C->Gadget->HighlightDisabled = 1;
 	Unknown24C->Unknown_5859A0();
 	palette->Release_Ref();
 	Unknown24C->Pull = CharacterView->ViewRObjs[0]->Get_Sub_Object_By_Name("PULL_COLOR");
@@ -1840,7 +1840,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_6257A0(3);
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
-			NameGadget->Unknown_28(Layer);
+			NameGadget->Set_Layer(Layer);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
 				if (style != NULL && style->Is_Shown()) {

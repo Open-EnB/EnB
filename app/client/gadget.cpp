@@ -74,27 +74,27 @@ SignalMap &GadgetClass::Get_Gadget_Signals()
 // 0x65ED50
 GadgetClass::GadgetClass(unsigned int mask) :
 	Id(Unknown_B8C9E0++),
-	Unknown08(NULL),
-	Unknown0C(0),
+	Interface(NULL),
+	SortOrder(0),
 	Flags(mask),
-	Unknown14(NULL),
+	Tooltip(NULL),
 	Peer(NULL),
 	Unknown1C(0),
 	Flash(NULL),
-	Unknown24(NULL),
-	Unknown28(0)
+	TooltipName(NULL),
+	DoubleClickTimer(0)
 {
-	Unknown2C_00 = false;
+	IsDoubleClicked = false;
 	InList = false;
-	Unknown2C_02 = false;
-	Unknown2C_03 = false;
-	Unknown2C_04 = false;
+	IsMouseOver = false;
+	IsFrontHover = false;
+	IsTopmostUnderPointer = false;
 	Enabled = true;
-	Unknown2C_06 = false;
+	IsTooltipQuick = false;
 	TooltipChanged = false;
-	Unknown2C_08 = false;
+	IsTooltipShown = false;
 	Destroyed = false;
-	Unknown2C_0A = false;
+	HighlightDisabled = false;
 	IsSelected = false;
 	FirstSortGroup = false;
 	LastSortGroup = false;
@@ -149,10 +149,10 @@ GadgetClass::GadgetClass(unsigned int mask) :
 GadgetClass::~GadgetClass()
 {
 	G_ASSERT(Destroyed);
-	delete Unknown14;
-	Unknown14 = NULL;
-	delete Unknown24;
-	Unknown24 = NULL;
+	delete Tooltip;
+	Tooltip = NULL;
+	delete TooltipName;
+	TooltipName = NULL;
 }
 
 
@@ -204,14 +204,14 @@ void GadgetClass::On_Destroy()
 void GadgetClass::Set_Tooltip(GadgetClass *gadget, const char *section, const char *entry, ...)
 {
 	if (!section) {
-		if (gadget->Unknown14) {
-			delete gadget->Unknown14;
-			gadget->Unknown14 = NULL;
+		if (gadget->Tooltip) {
+			delete gadget->Tooltip;
+			gadget->Tooltip = NULL;
 			gadget->TooltipChanged = true;
 		}
 		return;
 	}
-	if (!gadget->Unknown24) {
+	if (!gadget->TooltipName) {
 		Set_Tooltip_Name(gadget, "%s_%s", section, entry);
 	}
 	static INIClass _ini;
@@ -249,37 +249,37 @@ void GadgetClass::Set_Tooltip(GadgetClass *gadget, const char *section, const ch
 		G_ASSERT(newtip);
 		text = nstrdup(def);
 	}
-	if (gadget->Unknown14 && strcmp(gadget->Unknown14, text) == 0) {
+	if (gadget->Tooltip && strcmp(gadget->Tooltip, text) == 0) {
 		delete text;
 		return;
 	}
-	delete gadget->Unknown14;
-	gadget->Unknown14 = text;
+	delete gadget->Tooltip;
+	gadget->Tooltip = text;
 	gadget->TooltipChanged = true;
 }
 
 void GadgetClass::Set_ToolTip(const char *text)  // NAME 5 thunk probable [text 2]
 {
-	if (Unknown14) {
-		delete Unknown14;
-		Unknown14 = NULL;
+	if (Tooltip) {
+		delete Tooltip;
+		Tooltip = NULL;
 	}
 	if (text && *text) {
-		Unknown14 = nstrdup(text);
+		Tooltip = nstrdup(text);
 	}
 	TooltipChanged = true;
 }
 
 const char *GadgetClass::Get_Tooltip_Text()
 {
-	return(Unknown14);
+	return(Tooltip);
 }
 
 void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 {
 	if (format && *format) {
-		if (gadget->Unknown24) {
-			delete gadget->Unknown24;
+		if (gadget->TooltipName) {
+			delete gadget->TooltipName;
 		}
 		char name[36];
 		va_list args;
@@ -293,7 +293,7 @@ void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 		char suffix[8];
 		sprintf(suffix, "_%d", Unknown_BE5F38++);
 		strcat(name, suffix);
-		gadget->Unknown24 = nstrdup(name);
+		gadget->TooltipName = nstrdup(name);
 	}
 }
 
@@ -311,12 +311,12 @@ bool GadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int
 bool GadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	mask &= Flags;
-	if (Unknown28 > 0.0f) {
-		Unknown28 -= WW3D::Get_Frame_Time() / 1000.0f;
-		Unknown28 = (0.0f > Unknown28) ? 0.0f : Unknown28;
+	if (DoubleClickTimer > 0.0f) {
+		DoubleClickTimer -= WW3D::Get_Frame_Time() / 1000.0f;
+		DoubleClickTimer = (0.0f > DoubleClickTimer) ? 0.0f : DoubleClickTimer;
 	}
 	if (mask & LEFTPRESS) {
-		Toggle_Unknown2C_00();
+		Update_Double_Click();
 	}
 	if (mask) {
 		return(Action(event, x, y, mask));
@@ -415,10 +415,10 @@ bool GadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned
 
 
 
-GadgetClass *GadgetClass::Unknown_65F5F0(GadgetListManager *manager, bool a, bool b)
+GadgetClass *GadgetClass::Find_Under_Pointer(GadgetListManager *manager, bool enabled_only, bool topmost)
 {
 	FAIL_IF(!manager) return(NULL);
-	return(manager->Unknown_661AA0(a, b));
+	return(manager->Unknown_661AA0(enabled_only, topmost));
 }
 
 void GadgetClass::Enable(bool on)
@@ -528,18 +528,18 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 		}
 		if (gadget->Is_Over(x, y)) {
 			_gadgets_under_pointer.push_back(gadget);
-			gadget->Unknown2C_02 = true;
+			gadget->IsMouseOver = true;
 			if (!over) {
 				over = true;
-				gadget->Unknown2C_04 = true;
+				gadget->IsTopmostUnderPointer = true;
 				Unknown_BE5F30 = gadget;
 			} else {
-				gadget->Unknown2C_04 = false;
+				gadget->IsTopmostUnderPointer = false;
 			}
-			gadget->Unknown2C_03 = false;
+			gadget->IsFrontHover = false;
 			if (!handled && gadget->Enabled) {
 				if (!front) {
-					gadget->Unknown2C_03 = true;
+					gadget->IsFrontHover = true;
 					front = true;
 					if (last_over == gadget && !gadget->Flash) {
 						gadget->Start_Flashing(false, NULL);
@@ -557,15 +557,15 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 				}
 			}
 		} else {
-			gadget->Unknown2C_02 = false;
+			gadget->IsMouseOver = false;
 			if (!handled && (gadget->Flags & mask & KEYBOARD) && gadget->Enabled && gadget->Clicked_On(&event, x, y, mask)) {
 				handled = gadget;
 			}
 		}
 	}
 	manager->GadgetsUnderPointer.swap(_gadgets_under_pointer);
-	if (handled && (mask & (LEFTPRESS | RIGHTPRESS | KEYBOARD | WHEEL)) && manager->Has_Gadgets(handled->Unknown08)) {
-		Get_Gadget_Signals().emit((void *)handled->Unknown08, GadgetGroupToFrontEvent(handled->Unknown08));
+	if (handled && (mask & (LEFTPRESS | RIGHTPRESS | KEYBOARD | WHEEL)) && manager->Has_Gadgets(handled->Interface)) {
+		Get_Gadget_Signals().emit((void *)handled->Interface, GadgetGroupToFrontEvent(handled->Interface));
 	}
 	return(event);
 }
@@ -579,17 +579,17 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 
 
 
-void GadgetClass::Set_Sort_Order(int arg)
+void GadgetClass::Set_Sort_Order(int order)
 {
-	Unknown0C = arg;
+	SortOrder = order;
 }
 
-void GadgetClass::Unknown_65FFC0(int arg, GadgetClass *gadget)
+void GadgetClass::Set_Relative_Sort_Order(int offset, GadgetClass *gadget)
 {
 	if (!gadget) {
 		gadget = this;
 	}
-	Unknown0C = gadget->Unknown0C + arg;
+	SortOrder = gadget->SortOrder + offset;
 }
 
 
@@ -735,19 +735,19 @@ void GadgetClass::Set_Last_Sort_Group(bool on)
 	LastSortGroup = on;
 }
 
-void GadgetClass::Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface)  // NAME 1 neutral [iface 2]
+void GadgetClass::Add_To_Manager(GadgetListManager *manager, InterfaceMemberClass *iface)  // NAME 2 builder [manager 2, iface 2]
 {
 	FAIL_IF(!manager) return;
-	Unknown08 = iface;
+	Interface = iface;
 	manager->Add_Gadget(this);
 	InList = true;
 }
 
-void GadgetClass::Unknown_58(GadgetListManager *manager)
+void GadgetClass::Remove(GadgetListManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Gadget(this);
-	Unknown08 = NULL;
+	Interface = NULL;
 	InList = false;
 	if (LeftStuckOn == this) {
 		LeftStuckOn = NULL;
@@ -852,7 +852,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 {
 	float frame = 0.0f;
 	Vector3 position;
-	RenderObjClass *model = Unknown2C_0A ? NULL : Unknown_24(&position, &frame, indicator);
+	RenderObjClass *model = HighlightDisabled ? NULL : Get_Flash_Model(&position, &frame, indicator);  // NAME 2 builder
 	if (Flash) {
 		if (model == Flash->Model) {
 			return;
@@ -918,17 +918,17 @@ void GadgetClass::Update_Flash_Transform()
 
 bool GadgetClass::Is_Double_Clicked() const
 {
-	return(Unknown2C_00);
+	return(IsDoubleClicked);
 }
 
-void GadgetClass::Toggle_Unknown2C_00()
+void GadgetClass::Update_Double_Click()
 {
-	if (Unknown28 > 0.0f) {
-		Unknown2C_00 = true;
-		Unknown28 = 0.0f;
+	if (DoubleClickTimer > 0.0f) {
+		IsDoubleClicked = true;
+		DoubleClickTimer = 0.0f;
 	} else {
-		Unknown2C_00 = false;
-		Unknown28 = 0.5f;
+		IsDoubleClicked = false;
+		DoubleClickTimer = 0.5f;
 	}
 }
 
@@ -1037,15 +1037,15 @@ void GadgetClass::Update_Flash()
 	float alpha = 1.0f;
 	bool pulse = true;
 	if (Is_Hovered_Front()) {
-		if (Flash->Unknown0C) {
+		if (Flash->WasHovered) {
 			pulse = false;
 		} else {
-			Flash->Unknown0C = true;
+			Flash->WasHovered = true;
 		}
 	} else {
-		if (Flash->Unknown0C) {
+		if (Flash->WasHovered) {
 			if (IsSelected) {
-				Flash->Unknown0C = false; return;
+				Flash->WasHovered = false; return;
 			}
 			Stop_Flashing(); return;
 		}
@@ -1054,7 +1054,7 @@ void GadgetClass::Update_Flash()
 	}
 	float frame = 0.0f;
 	Vector3 position;
-	RenderObjClass *model = Unknown_24(&position, &frame, Flash->Indicator != NULL);
+	RenderObjClass *model = Get_Flash_Model(&position, &frame, Flash->Indicator != NULL);  // NAME 2 builder
 	if (model != Flash->Model || Unknown_4960C0(model, 0) != Unknown_4960C0(Flash->Clone, 0)) {
 		Stop_Flashing();
 		if (!model) {
@@ -1080,13 +1080,13 @@ void GadgetClass::Update_Flash()
 
 
 // 0x660D30
-Gadget2DClass::Gadget2DClass(int a, int b, int c, int d, int e) :  // NAME 2 builder
-	GadgetClass(e)
+Gadget2DClass::Gadget2DClass(int x, int y, int width, int height, int mask) :  // NAME 2 builder
+	GadgetClass(mask)
 {
-	X = (float)a * 0.0015625f;
-	Y = (float)b * 0.0020833334f;
-	Width = (float)c * 0.0015625f;
-	Height = (float)d * 0.0020833334f;
+	X = (float)x * 0.0015625f;
+	Y = (float)y * 0.0020833334f;
+	Width = (float)width * 0.0015625f;
+	Height = (float)height * 0.0020833334f;
 }
 
 // 0x660DD0

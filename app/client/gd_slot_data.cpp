@@ -70,7 +70,7 @@ SlotDataGadget::SlotDataGadget(SlotDataInterface *slot_iface, SlotDataRenderClas
 	FAIL_IF(!SlotRender) return;
 	SlotRender->Add_Ref();
 	Set_Tooltip(this, "GD_SLOT_DATA", "NORMAL_SLOT", "Unused Slot");
-	Unknown2C_06 = false;
+	IsTooltipQuick = false;
 }
 
 SlotDataGadget::~SlotDataGadget()
@@ -248,9 +248,9 @@ void SlotDataGadget::Update_Render(bool arg)  // NAME 5 thunk probable [arg 1]
 
 
 
-RenderObjClass *SlotDataGadget::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *SlotDataGadget::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)
 {
-	return(RenderObjGadgetClass::Unknown_24(position, frame, indicator));
+	return(RenderObjGadgetClass::Get_Flash_Model(position, frame, indicator));
 }
 
 
@@ -293,7 +293,7 @@ SlotDataShortcutGadget::SlotDataShortcutGadget(SlotDataInterface *slot_iface, Sl
 	SlotDataGadget(slot_iface, slot_render),
 	ShortcutOwner(NULL)
 {
-	RenderObjGadgetClass::Unknown_28(&layer);
+	RenderObjGadgetClass::Set_Layer(&layer);
 	FAIL_IF(!SlotRender) return;
 	SlotRender->Unknown_6A8EC0();
 }
@@ -351,7 +351,7 @@ void SlotDataShortcutGadget::Unknown_84(GadgetClass *scut_gadg)	// NAME 1 neutra
 	FAIL_IF(!scut_gadg) return;
 	FAIL_IF(!SlotRender) return;
 	Update_Render(0);
-	if (scut_gadg->Is_Unknown2C_08()) {
+	if (scut_gadg->Is_Tooltip_Shown()) {
 		std::string text;
 		const char *entry = SlotRender->Get_Tooltip_String(&text);	// NAME 2 builder: the entry of tooltip.ini's GD_SLOT_DATA section
 		if (entry) {

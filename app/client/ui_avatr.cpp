@@ -566,7 +566,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		ShipPip = new ShipPIPClass(1);
 		ShipPip->Unknown_74(desc->Desc.Race);
 		ShipPip->Unknown_80C220(CharacterView);
-		ShipPip->Unknown_65FFC0(1, NULL);
+		ShipPip->Set_Relative_Sort_Order(1, NULL);
 		ShipPip->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 		Unknown64.Unknown_6870E0(ShipPip, 0x36, View, 1, 0);
 		ShipPip->Unknown_7C(Create_Peek(CharacterView->Peek_Unknown194()));
@@ -871,7 +871,7 @@ void AvatarCreationInterface::Create_Color_Pull()
 	RenderObjClass *palette = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("COLOR_PALETTE");	// NAME 2 builder
 	Unknown_496AE0(palette, 0);
 	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	ColorPull->Gadget->Unknown2C_0A = 1;
+	ColorPull->Gadget->HighlightDisabled = 1;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
 	ColorPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("PULL_COLOR");
@@ -888,7 +888,7 @@ void AvatarCreationInterface::Create_Morph_Pulls()
 	RefCountPtr<RenderObjClass> area = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("BODY_AREA"));	// NAME 2 builder
 	Unknown_496AE0(area.Peek(), 0);
 	BodyPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
-	BodyPull->Gadget->Unknown2C_0A = 1;
+	BodyPull->Gadget->HighlightDisabled = 1;
 	BodyPull->Unknown_5859A0();
 	BodyPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("BODY_PULL");
 	Unknown_496AE0(BodyPull->Pull, 1);
@@ -896,7 +896,7 @@ void AvatarCreationInterface::Create_Morph_Pulls()
 	area = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
 	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
-	HeadPull->Gadget->Unknown2C_0A = 1;
+	HeadPull->Gadget->HighlightDisabled = 1;
 	HeadPull->Unknown_5859A0();
 	HeadPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("HEAD_PULL");
 	Unknown_496AE0(HeadPull->Pull, 1);

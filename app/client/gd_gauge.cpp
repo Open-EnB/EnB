@@ -82,12 +82,12 @@ GaugeGadget::~GaugeGadget()
 }
 
 
-RenderObjClass *GaugeGadget::Unknown_24(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral
+RenderObjClass *GaugeGadget::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral
 {
 	if (!indicator) {
 		return(NULL);
 	}
-	return(UIMeshGadgetClass::Unknown_24(position, frame, indicator));
+	return(UIMeshGadgetClass::Get_Flash_Model(position, frame, indicator));
 }
 
 

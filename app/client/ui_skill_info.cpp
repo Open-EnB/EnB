@@ -220,7 +220,7 @@ bool SkillInfoInterface::Process_Input(int key)
 void SkillInfoInterface::Update_Render()
 {
 	if (UnknownB0) {
-		UnknownA8 = !UnknownB0->Unknown2C_02;
+		UnknownA8 = !UnknownB0->IsMouseOver;
 	}
 	SlotInfoInterface::Update_Render();
 }

@@ -439,7 +439,7 @@ bool ClassSelectInterface::Process_Input(int key)
 			return(false);
 	}
 	if (skill) {
-		skill->Unknown2C_06 = 1;
+		skill->IsTooltipQuick = 1;
 	}
 	return(true);
 }
@@ -515,11 +515,11 @@ void ClassSelectInterface::Unknown_576270()
 		if (SliderValue + i < (int)Descriptions.size()) {
 			((RenderObjGadgetClass *)SkillGadgets[i])->FontStyle->Change_Text(Descriptions[SliderValue + i].c_str(), 0);
 			SkillGadgets[i]->Set_ToolTip(SkillDescriptions[SliderValue + i].c_str());
-			SkillGadgets[i]->Unknown2C_06 = 0;
+			SkillGadgets[i]->IsTooltipQuick = 0;
 		} else {
 			((RenderObjGadgetClass *)SkillGadgets[i])->FontStyle->Change_Text("", 0);
 			SkillGadgets[i]->Set_ToolTip("");
-			SkillGadgets[i]->Unknown2C_06 = 0;
+			SkillGadgets[i]->IsTooltipQuick = 0;
 		}
 	}
 }
@@ -1016,7 +1016,7 @@ void ClassSelectInterface::Unknown_577F20()
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 8; i++) {
 		if (SkillGadgets[i] && !SkillGadgets[i]->Is_Over(x, y)) {
-			SkillGadgets[i]->Unknown2C_06 = 0;
+			SkillGadgets[i]->IsTooltipQuick = 0;
 		}
 	}
 }

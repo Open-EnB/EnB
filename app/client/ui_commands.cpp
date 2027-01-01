@@ -53,7 +53,7 @@ void CommandsInterface::One_Time()
 			char name[64];
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Rows[i] = Add_Button(i + 4, name, NULL);
-			Rows[i]->Unknown2C_0A = true;
+			Rows[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_tsi29a", i);
 			RowFonts[i] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh.Peek()));
 		}

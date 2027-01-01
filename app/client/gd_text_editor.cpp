@@ -138,7 +138,7 @@ TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPt
 	Set_Sort_Order(-1001);
 	Set_First_Sort_Group(true);
 	if (slider) {
-		slider->Unknown_65FFC0(-1, this);
+		slider->Set_Relative_Sort_Order(-1, this);
 	}
 	Cursor = Unknown_685680(iface, RefCountPtr<RenderObjClass>());
 	Edit = new StringEditClass(maxlen, text, TEXT_GADGET_FLAGS, NULL);

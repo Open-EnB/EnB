@@ -469,7 +469,7 @@ bool ScannerInterface::Process_Input(int key)
 	return(false);
 }
 
-// (exact with the gadget's Is_Unknown2C_08(): its bool return gives the client's shr / test dl, 1; TL1)
+// (exact with the gadget's Is_Tooltip_Shown(): its bool return gives the client's shr / test dl, 1; TL1)
 // @0x60E480
 void ScannerInterface::Update_Render()
 {
@@ -478,9 +478,9 @@ void ScannerInterface::Update_Render()
 	if (sclient != NULL) {
 		RadarSystem *radar = sclient->MainView->Radar;  // NAME 2 builder
 		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
-			if (Buttons[2]->Is_Unknown2C_08()) {
+			if (Buttons[2]->Is_Tooltip_Shown()) {
 				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[2], radar->GutterCount);
-			} else if (Buttons[1]->Is_Unknown2C_08()) {
+			} else if (Buttons[1]->Is_Tooltip_Shown()) {
 				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[1], radar->GutterCount);
 			}
 		}

@@ -167,7 +167,7 @@ void GuildInterface::One_Time()
 			char name[0x20];
 			_snprintf(name, sizeof(name), "NAME%02d", i);
 			Unknown11C[i] = Add_Button(i + 15, name, NULL);
-			Unknown11C[i]->Unknown2C_0A = true;
+			Unknown11C[i]->HighlightDisabled = true;
 			NameFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("name%02d_TSI35a", i).c_str(), Interface_Mesh()));
 			LocationFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
 		}

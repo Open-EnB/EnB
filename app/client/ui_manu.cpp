@@ -306,7 +306,7 @@ void ManufacturingInterface::One_Time()
 	RefCountPtr<TextureClass> recent = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("IM_recent.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (recent) { RenderObjClass *mesh = Unknown0CC[5]->RObj;	// NAME 3 agree qwen+sonnet
 		Unknown_495FD0(mesh, recent.Peek(), 0);
-		Unknown0CC[5]->Unknown2C_06 = 0;
+		Unknown0CC[5]->IsTooltipQuick = 0;
 		GadgetClass::Set_Tooltip(Unknown0CC[5], "UI_MANUFACTURE", "ICON_RECENT");
 	}
 	GadgetClass::Set_Tooltip(Unknown0CC[6], "UI_MANUFACTURE", "ICON_GO");
@@ -1235,7 +1235,7 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 			}
 			break;
 	}
-	Unknown0CC[level + 2]->Unknown2C_06 = 0;
+	Unknown0CC[level + 2]->IsTooltipQuick = 0;
 	GadgetClass::Set_Tooltip(Unknown0CC[level + 2], "UI_MANUFACTURE", name);
 	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(file, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (texture) {

@@ -29,12 +29,12 @@ InterruptDisplayClass::InterruptDisplayClass(RenderObjClass *robj, LayerClass *l
 	Unknown40(0)
 {
 	InterruptBar = new DelayGaugeGadget(robj, "inter_bar%d");
-	InterruptBar->Unknown_28(layer);
+	InterruptBar->Set_Layer(layer);
 	GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", 0);
 	InterruptBar->Set_Sort_Order(unknown);
 	Owner->Unknown64.Unknown_6870E0(InterruptBar, 0, Owner->Get_View(), true, true);
 	SkillBar = new DelayGaugeGadget(robj, "inter2_bar%d");
-	SkillBar->Unknown_28(layer);
+	SkillBar->Set_Layer(layer);
 	GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
 	SkillBar->Set_Sort_Order(unknown);
 	Owner->Unknown64.Unknown_6870E0(SkillBar, 0, Owner->Get_View(), true, true);
@@ -118,7 +118,7 @@ void InterruptDisplayClass::Unknown_10()  // NAME 1 neutral
 	if (Object) {
 		DurationClass now(Object->Client->CurrentTime);  // NAME 2 builder
 		InterruptBar->Update_Render(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
-		if (InterruptBar->Is_Unknown2C_08()) {
+		if (InterruptBar->Is_Tooltip_Shown()) {
 			GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));
 		}
 		if (Unknown38 == INTERRUPT_STATE_POWERING_UP || Unknown38 == INTERRUPT_STATE_INTERRUPT_FAILED) {
@@ -126,7 +126,7 @@ void InterruptDisplayClass::Unknown_10()  // NAME 1 neutral
 			SkillProgress = WWMath::Clamp((float)((double)(now - StartTime).Time / (double)(ActivationTime - StartTime).Time), 0.0f, 1.0f);
 		}
 		SkillBar->Update_Render(SkillProgress);
-		if (SkillBar->Is_Unknown2C_08()) {
+		if (SkillBar->Is_Tooltip_Shown()) {
 			GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", (int)(SkillProgress * 100.0f));
 		}
 	}
