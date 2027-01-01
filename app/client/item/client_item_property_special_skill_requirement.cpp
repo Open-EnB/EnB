@@ -31,7 +31,7 @@
 
 
 
-RefCountPtr<ClientItemPropertySpecialSkillRequirementClass> ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClientClass *space_client, const std::string &skill, int level, RequirementType type)
+RefCountPtr<ClientItemSkillRequirementProperty> ClientItemSkillRequirementProperty::Create(SpaceClientClass *space_client, const std::string &skill, int level, RequirementType type)
 {
 	std::string tooltip;
 	int sort_order;
@@ -46,13 +46,13 @@ RefCountPtr<ClientItemPropertySpecialSkillRequirementClass> ClientItemPropertySp
 			break;
 		default:
 			G_ASSERT(0);
-			return(RefCountPtr<ClientItemPropertySpecialSkillRequirementClass>());
+			return(RefCountPtr<ClientItemSkillRequirementProperty>());
 	}
-	RefCountPtr<ClientItemPropertySpecialSkillRequirementClass> requirement = Create_NEW(new ClientItemPropertySpecialSkillRequirementClass(space_client, sort_order, tooltip, skill, level));
+	RefCountPtr<ClientItemSkillRequirementProperty> requirement = Create_NEW(new ClientItemSkillRequirementProperty(space_client, sort_order, tooltip, skill, level));  // NAME 2 builder: the skill requirement returned by Create
 	return(requirement);
 }
 
-ClientItemPropertySpecialSkillRequirementClass::ClientItemPropertySpecialSkillRequirementClass(SpaceClientClass *space_client, int sort_order, const std::string &tooltip, const std::string &skill, int level) :
+ClientItemSkillRequirementProperty::ClientItemSkillRequirementProperty(SpaceClientClass *space_client, int sort_order, const std::string &tooltip, const std::string &skill, int level) :
 	ClientItemSpecialProperty(sort_order, tooltip, 0, 1),
 	SpaceClient(space_client),
 	Skill(skill),
@@ -60,11 +60,11 @@ ClientItemPropertySpecialSkillRequirementClass::ClientItemPropertySpecialSkillRe
 {
 }
 
-ClientItemPropertySpecialSkillRequirementClass::~ClientItemPropertySpecialSkillRequirementClass()
+ClientItemSkillRequirementProperty::~ClientItemSkillRequirementProperty()
 {
 }
 
-std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillRequirementClass::Get_Lines()
+std::vector<ClientItemPropertySpecialLineStruct> ClientItemSkillRequirementProperty::Get_Lines()  // NAME 2 builder: builds the requirement text for display
 {
 	std::vector<ClientItemPropertySpecialLineStruct> lines;
 	lines.push_back(ClientItemPropertySpecialLineStruct("Requires ", false));
@@ -86,7 +86,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillR
 
 
 // Level through Get_Value() (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; with it Cast 0x52F990 stays out of line, as the client's)
-bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
+bool ClientItemSkillRequirementProperty::Is_Usable()  // NAME 2 builder: checks the player against the requirement
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);

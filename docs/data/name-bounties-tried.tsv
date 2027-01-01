@@ -114,3 +114,4 @@ FontAudioInstance	FontAudioInstance	FOUND 12/15	na2	2027-01-01
 InputActionRecord	InputActionRecord	FOUND 8/13	na2	2027-01-01
 FrameTimerInt	FrameTimerInt	FOUND 7/9	na2	2027-01-01
 MovableDynamicWindowInterface	MovableDynamicWindowInterface	FOUND 4/9	na2	2027-01-01
+ClientItemPropertySpecialSkillRequirementClass	ClientItemSkillRequirementProperty	FOUND 4/9	vessellaj #874	2027-01-01

@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5415 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5417 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
-| 2 | one namer's description of what it is or does | 16551 | 2870 |
+| 3 | two models agree, and the name follows the conventions | 5839 | 25 |
+| 2 | one namer's description of what it is or does | 16555 | 2870 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15785 | 3990 |
 
 ## For review (score 3 and below)
@@ -3764,11 +3764,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `skill` | `app/client/item/client_item_property_special_skill_requirement.h:34` | neutral: parameter of Create |
 | 1 | `level` | `app/client/item/client_item_property_special_skill_requirement.h:34` | neutral: parameter of Create |
 | 1 | `type` | `app/client/item/client_item_property_special_skill_requirement.h:34` | neutral: parameter of Create |
-| 1 | `space_client` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemPropertySpecialSkillRequirementClass |
-| 1 | `sort_order` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemPropertySpecialSkillRequirementClass |
-| 1 | `tooltip` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemPropertySpecialSkillRequirementClass |
-| 1 | `skill` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemPropertySpecialSkillRequirementClass |
-| 1 | `level` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemPropertySpecialSkillRequirementClass |
+| 1 | `space_client` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemSkillRequirementProperty |
+| 1 | `sort_order` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemSkillRequirementProperty |
+| 1 | `tooltip` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemSkillRequirementProperty |
+| 1 | `skill` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemSkillRequirementProperty |
+| 1 | `level` | `app/client/item/client_item_property_special_skill_requirement.h:36` | neutral: parameter of ClientItemSkillRequirementProperty |
 | 1 | `Unknown_08` | `app/client/item/client_item_property_type.cpp:24` | untagged neutral name |
 | 1 | `level` | `app/client/item/client_item_property_type.h:28` | neutral: parameter of Create |
 | 1 | `damage_type` | `app/client/item/client_item_property_type.h:28` | neutral: parameter of Create |
@@ -20012,11 +20012,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `race_aux_data` | `app/client/item/client_item_property_special_race_requirement.cpp:114` | builder |
 | 2 | `client_item_property_special_race_requirement.h` | `app/client/item/client_item_property_special_race_requirement.h:15` | the header of the client's .cpp |
 | 2 | `space_client` | `app/client/item/client_item_property_special_race_requirement.h:29` | builder: parameter of Create |
+| 2 | `requirement` | `app/client/item/client_item_property_special_skill_requirement.cpp:51` | builder: the skill requirement returned by Create |
+| 2 | `ClientItemSkillRequirementProperty::Get_Lines` | `app/client/item/client_item_property_special_skill_requirement.cpp:67` | builder: builds the requirement text for display |
+| 2 | `ClientItemSkillRequirementProperty::Is_Usable` | `app/client/item/client_item_property_special_skill_requirement.cpp:89` | builder: checks the player against the requirement |
 | 2 | `aux_data` | `app/client/item/client_item_property_special_skill_requirement.cpp:91` | builder |
 | 2 | `skills_aux_data` | `app/client/item/client_item_property_special_skill_requirement.cpp:94` | builder |
 | 2 | `skill_index` | `app/client/item/client_item_property_special_skill_requirement.cpp:97` | builder |
 | 2 | `skill` | `app/client/item/client_item_property_special_skill_requirement.cpp:100` | builder |
 | 2 | `client_item_property_special_skill_requirement.h` | `app/client/item/client_item_property_special_skill_requirement.h:15` | the header of the client's .cpp |
+| 2 | `space_client` | `app/client/item/client_item_property_special_skill_requirement.h:34` | builder: parameter of Create |
 | 2 | `ClientItemTypeProperty::Accept` | `app/client/item/client_item_property_type.cpp:34` | builder: what it does |
 | 2 | `visitor` | `app/client/item/client_item_property_type.cpp:34` | builder: parameter of ClientItemTypeProperty::Accept |
 | 2 | `client_item_property_type.h` | `app/client/item/client_item_property_type.h:15` | as its siblings, which the client names; 'type tooltip' is its key |
@@ -33875,9 +33879,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SpaceClient` | `app/client/item/client_item_property_special_race_requirement.h:36` | agree qwen+sonnet: as the builder's |
 | 3 | `Label` | `app/client/item/client_item_property_special_race_requirement.h:37` | agree qwen+sonnet: what Get_Lines does with it |
 | 3 | `Races` | `app/client/item/client_item_property_special_race_requirement.h:38` | agree qwen+sonnet: what Is_Usable does with it |
-| 3 | `ClientItemPropertySpecialSkillRequirementClass` | `app/client/item/client_item_property_special_skill_requirement.h:26` | agree qwen+sonnet: class-from-file (D24) for client_item_property_special_skill_requirement.cpp (__FILE__ 0xB78430); table 0xAEE104, 0x3C bytes |
 | 3 | `Create` | `app/client/item/client_item_property_special_skill_requirement.h:34` | agree qwen+sonnet: as the effect's / what they hold |
-| 3 | `ClientItemPropertySpecialSkillRequirementClass` | `app/client/item/client_item_property_special_skill_requirement.h:36` | agree qwen+sonnet: the members they fill |
+| 3 | `ClientItemSkillRequirementProperty` | `app/client/item/client_item_property_special_skill_requirement.h:36` | agree qwen+sonnet: the members they fill |
 | 3 | `SpaceClient` | `app/client/item/client_item_property_special_skill_requirement.h:41` | agree qwen+sonnet: as the builder's |
 | 3 | `Skill` | `app/client/item/client_item_property_special_skill_requirement.h:42` | agree qwen+sonnet: what Is_Usable does with it |
 | 3 | `Level` | `app/client/item/client_item_property_special_skill_requirement.h:43` | agree qwen+sonnet: what Get_Lines and Is_Usable do with it |
@@ -38210,7 +38213,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 3045 |
+| thunk confirmed | 3047 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |
