@@ -1792,7 +1792,8 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     # scan cannot see. Kinds: 'client bytes' (the dead code's own bytes), 'shape at N sites' (the helper's inlined code
     # repeats at each call site of the client), 'out of line' (the client keeps the function's own body), 'accessor'
     # (the name in the client's own assert strings), 'library layer' (an STL / shared-header layer, not this file's),
-    # 'local static' (a function-local static's guard inlined)
+    # 'local static' (a function-local static's guard inlined), 'assert lines' (the client's __LINE__s leave no room for
+    # the code at the site)
     ('app/shared/unknown_46c730.cpp', 'Land_Normalize'): ('client bytes',
         "the client's own slot and copy-in bytes (v = s before the length test) at every call site (C9, run 2026-11-19b)"),
     ('app/audio/unknown_431e30.cpp', 'AmbientSoundClass::AmbientSoundClass'): ('client bytes',
@@ -1854,6 +1855,17 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('shape at 3 sites', "three container loops in 0x7A8B70 (exact)"),
     ('app/client/sbase_info.cpp', 'Convert_Room_Type'): ('shape at 3 sites', "three five-case room-type jump tables in "
         "0x6987A0 (0x6987F6, 0x69892B, 0x698B37; exact)"),
+    ('app/client/sbase_info.cpp', 'Convert_Facility_Type'): ('assert lines', "0x6987A0's asserts at 345 and 360 stand 15 "
+        "lines apart as in EA's 2002 build (322, 337), whose table has a case less; both builds' calls behind it fit one "
+        "source only with the translations as functions"),
+    ('app/client/sbase_info.cpp', 'Convert_Booth_Type'): ('assert lines', "the 12 lines between 0x6987A0's asserts at 366 "
+        "and 379 do not hold the nine-way table beside the rest; both builds' calls behind it fit one source only with "
+        "the translations as functions"),
+    ('app/client/sbase_info.cpp', 'Convert_Ambient_Type'): ('assert lines', "new since EA's 2002 build: it takes one line "
+        "in the NPC loop (343 to 355 became 366 to 379), and the file grew by 15 between Add_Room and 0x6987A0"),
+    ('app/client/sbase_info.cpp', 'Convert_Room_Flags'): ('assert lines', "the 14 lines between 0x6987A0's asserts at 345 "
+        "and 360 do not hold nine tests beside the rest; nine results is inferred: of the forms tried the only one whose "
+        "calls behind it are the client's in both builds (0x6987A0 exact; 0x6523B0 but for its entry's size)"),
     ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Scale_Mult'): ('shape at 4 sites', "FAIL_IF 'CurMult < "
         "WWMATH_EPSILON' at line 1039 in 0x7C0260, 0x7C1120, 0x7C1510 and 0x7C1A90"),
     ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Base_Scale'): ('shape at 2 sites', "FAIL_IF 'CurMult < "
@@ -2139,9 +2151,6 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
 
 
 HELD = {   # (file, function): a device with no client evidence that stays, because removing it loses exact pairs
-    ('app/client/sbase_info.cpp', 'Apply_Room_Flag'):
-        "the nine tests written out at the sites lose 0x47CE60 0x6987A0 0x699150 0x699330 0x6994D0 0x699830 0x69A300 "
-        "0x69A4F0 and gain 0x42A940 (2027-01-01; 44 earlier forms in attempts.csv)",
 }
 
 

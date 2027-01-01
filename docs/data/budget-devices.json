@@ -198,8 +198,10 @@
    "inline-helper app/client/ui_verb.cpp:31 Verb_Type"
   ],
   "0x6987A0": [
-   "inline-helper app/client/sbase_info.cpp:255 Convert_Room_Type",
-   "inline-helper app/client/sbase_info.cpp:301 Apply_Room_Flag"
+   "inline-helper app/client/sbase_info.cpp:261 Convert_Room_Type",
+   "inline-helper app/client/sbase_info.cpp:274 Convert_Facility_Type",
+   "inline-helper app/client/sbase_info.cpp:291 Convert_Booth_Type",
+   "inline-helper app/client/sbase_info.cpp:307 Convert_Ambient_Type"
   ],
   "0x6A1180": [
    "inline-helper app/client/sbaseview.cpp:1385 StarbaseViewClass::Fast_Allocation_Count"
@@ -413,18 +415,18 @@
  "summary": {
   "freesets": {},
   "functions_held": 124,
-  "held_pairs": 146,
+  "held_pairs": 143,
   "kinds": {
    "budget-other": {
     "error": 0,
     "evidenced": 0,
-    "exact": 3,
+    "exact": 4,
     "free": 0,
     "gains": 0,
     "holds": 0,
     "marked": 0,
     "measured": 0,
-    "rows": 3
+    "rows": 4
    },
    "class-view": {
     "error": 0,
@@ -440,13 +442,13 @@
    "copy-operator": {
     "error": 0,
     "evidenced": 25,
-    "exact": 25,
+    "exact": 24,
     "free": 0,
     "gains": 0,
-    "holds": 26,
+    "holds": 25,
     "marked": 0,
-    "measured": 26,
-    "rows": 29
+    "measured": 25,
+    "rows": 28
    },
    "dead-read": {
     "error": 0,
@@ -479,7 +481,7 @@
     "holds": 0,
     "marked": 7,
     "measured": 0,
-    "rows": 99
+    "rows": 101
    },
    "inline-layer": {
     "error": 0,
@@ -504,7 +506,7 @@
     "rows": 1
    }
   },
-  "rows": 166
+  "rows": 168
  },
  "rows": [
   {"address": "0x5F3770", "exact": true, "file": "app/client/ui_registration.cpp", "found": "code: accessor begin x7", "function": "RegistrationInterface::Unknown_5F3770", "hint": "144 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1733, 1815], "marked": {"holds": ["0x5F3770", "0x604E70", "0x604F50"], "kind": "dead-read x4", "lines": [1733, 1815]}, "measure": {"base_exact": 315, "form": "r2_deadread_5F3770", "gained": [], "lost": ["0x5F3770", "0x604E70", "0x604F50"], "lost_ledger": ["0x5F3770", "0x604E70", "0x604F50"], "mixed": false, "verdict": "holds"}, "size": 18848, "source": "UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();", "status": "budget-held, source unproven"},
@@ -553,7 +555,6 @@
   {"address": "0x498FD0", "exact": true, "file": "app/shared/accel.cpp", "found": "code: user-written operator=", "function": "AccelClass::operator=", "kind": "copy-operator", "lines": [139], "measure": {"gained": [], "lost": ["0x498FD0", "0x4B34E0", "0x4B3530"], "lost_ledger": ["0x498FD0", "0x4B34E0", "0x4B3530"], "mixed": false, "verdict": "holds"}, "size": 31, "source": "AccelClass &AccelClass::operator=(const AccelClass &that)", "status": "budget-held, client-evidenced: the client's own out-of-line operator= at 0x498FD0 (exact)"},
   {"address": "0x71C9F0", "exact": true, "file": "app/client/control_keys_manager.cpp", "found": "code: user-written operator=", "function": "ControlKeyValueStruct::operator=", "kind": "copy-operator", "lines": [606], "size": 23, "source": "ControlKeyValueStruct &ControlKeyValueStruct::operator=(const ControlKeyValueStruct &src)", "status": "client-evidenced: the client's own out-of-line operator= at 0x71C9F0 (exact)"},
   {"address": "0x84E230", "exact": true, "file": "app/wwudp/cordchannel.cpp", "found": "code: user-written operator=", "function": "CordChannel::operator=", "kind": "copy-operator", "lines": [29], "measure": {"gained": [], "lost": ["0x42E170", "0x84DF30", "0x84DF70", "0x84DFC0", "0x84E170", "0x84E230", "0x84E260", "0x84E570", "0x84E770", "0x84E8A0", "0x84E8F0", "0x84E930", "0x84E9D0", "0x84EC30", "0x84ED20", "0x84ED60", "0x84EDB0", "0x84EDF0", "0x84EE60", "0x84EE90", "0x84EEB0", "0x84EF40", "0x84EFD0", "0x84F060", "0x84F120", "0x84F150", "0x84F1D0", "0x84F200", "0x84F220", "0x84F440", "0x84F480"], "lost_ledger": ["0x42E170", "0x84DF30", "0x84DF70", "0x84DFC0", "0x84E170", "0x84E230", "0x84E260", "0x84E570", "0x84E770", "0x84E8A0", "0x84E8F0", "0x84E930", "0x84E9D0", "0x84EC30", "0x84ED20", "0x84ED60", "0x84EDB0", "0x84EDF0", "0x84EE60", "0x84EE90", "0x84EEB0", "0x84EF40", "0x84EFD0", "0x84F060", "0x84F120", "0x84F150", "0x84F1D0", "0x84F200", "0x84F220", "0x84F440", "0x84F480"], "mixed": false, "verdict": "holds"}, "size": 19, "source": "CordChannel &CordChannel::operator=(const CordChannel &other)", "status": "budget-held, client-evidenced: the client's own out-of-line operator= at 0x84E230 (exact)"},
-  {"address": "0x708C60", "exact": true, "file": "app/shared/auxdata/aux_projected_decal.h", "found": "code: user-written operator=", "function": "operator=", "kind": "copy-operator", "lines": [11], "measure": {"gained": [], "lost": ["0x705640", "0x706510", "0x708D80"], "lost_ledger": ["0x705640", "0x706510", "0x708D80"], "mixed": false, "verdict": "holds"}, "size": 6, "source": "ProjectedDecalClass &operator=(const ProjectedDecalClass &v)", "status": "budget-held, source unproven"},
   {"address": null, "exact": false, "file": "app/shared/attrib_dir.cpp", "found": "comment", "function": "AttributeDirectory::Detach_Mod", "kind": "copy-operator", "lines": [227], "size": 0, "source": "Exact with AttributeInfo::Detach_Mod inlined (its find, Advance, erase and Recalculate called) and the handle's Lock_Next (the inline budget: the FAIL_IF's copy calls operator=; TK2)", "status": "client-evidenced: not a device: the comment names ModIterator::operator=, which has its own row"},
   {"address": null, "exact": false, "file": "app/shared/definition_auto_ptr.h", "found": "code: user-written operator=", "function": "operator=", "kind": "copy-operator", "lines": [38], "measure": {"gained": [], "lost": ["0x4EA850", "0x4EB1B0"], "lost_ledger": ["0x4EA850", "0x4EB1B0"], "mixed": false, "verdict": "holds"}, "size": 0, "source": "const DefinitionAutoPtr<T> &operator=(const DefinitionAutoPtr<T> &src)", "status": "budget-held, client-evidenced: class semantics: the pair of the user copy constructor (both re-acquire through Set): the implicit memberwise copy would share Pointer without an Acquire; no instance calls it in the client"},
   {"address": null, "exact": false, "file": "app/shared/duration.h", "found": "code: user-written operator=", "function": "operator=", "kind": "copy-operator", "lines": [38], "measure": {"gained": ["0x5295C0", "0x6A1180"], "lost": ["0x4A6380", "0x4A6590", "0x4A68E0", "0x4FE780", "0x4FE890", "0x4FF390", "0x4FF470", "0x4FF490", "0x4FF570", "0x4FF590", "0x4FF680", "0x4FF6A0", "0x4FF790", "0x4FF940", "0x5B1230", "0x60F1A0", "0x665F20", "0x666F20", "0x6670A0", "0x667300", "0x6683D0", "0x68C6B0", "0x68E360", "0x68EAC0", "0x737960", "0x737CB0", "0x741180", "0x83DB40", "0x83E040", "0x83E7C0", "0x83EDD0", "0x840B60", "0x840DB0", "0x842020", "0x8426B0"], "lost_ledger": ["0x4A6380", "0x4A6590", "0x4A68E0", "0x4FE780", "0x4FE890", "0x4FF390", "0x4FF470", "0x4FF490", "0x4FF570", "0x4FF590", "0x4FF680", "0x4FF6A0", "0x4FF790", "0x4FF940", "0x5B1230", "0x60F1A0", "0x665F20", "0x666F20", "0x6670A0", "0x667300", "0x6683D0", "0x68C6B0", "0x68E360", "0x68EAC0", "0x737960", "0x737CB0", "0x741180", "0x83DB40", "0x83E040", "0x83E7C0", "0x83EDD0", "0x840B60", "0x840DB0", "0x842020", "0x8426B0"], "mixed": true, "verdict": "holds"}, "size": 0, "source": "DurationTemplateClass &operator=(const DurationTemplateClass &that)", "status": "budget-held, client-evidenced: shape at 24 sites: member-wise __int64 copy through the reference: 0x4A6380 loads EndTime into edx:ecx before the test, 0x4FF390 stores RemainingTime from esi, 0x737960 rereads +0x10C4 after its store; the implicit copy loses 24 (DU1)"},
@@ -583,8 +584,10 @@
   {"address": null, "exact": false, "file": "app/client/html/htmlview.cpp", "found": "code: inline in a .cpp, no client address", "function": "Blend_Pixel_16", "held": ["0x777EE0"], "kind": "inline-helper", "lines": [1703], "size": 0, "source": "inline void Blend_Pixel_16(unsigned short *dst, unsigned int color, unsigned int alpha)", "status": "client-evidenced: client data: one pair of statics, 0xC4153C / 0xC4154C, written at all four blends of 0x777EE0 (exact): one function's locals, inlined four times; 2002's 0x71AC00 is the same body"},
   {"address": null, "exact": false, "file": "app/client/html/tagset.cpp", "found": "code: static in a .cpp, no client address", "function": "Wstring_Hash", "held": [], "instances": ["0x77A710"], "kind": "inline-helper", "lines": [135], "size": 0, "source": "static uint32 Wstring_Hash(const Wstring &string)", "status": "client-evidenced: the client's named out-of-line instance of Wstring_Hash at 0x77A710"},
   {"address": null, "exact": false, "file": "app/client/item/client_item_property_special_level_requirement.cpp", "found": "code: static in a .cpp, no client address", "function": "Kind_Name", "held": ["0x530530", "0x530AA0", "0x531080"], "instances": ["0x530820"], "kind": "inline-helper", "lines": [31], "size": 0, "source": "static std::string Kind_Name(int kind)", "status": "client-evidenced: the client's named out-of-line instance of Kind_Name at 0x530820"},
-  {"address": null, "exact": false, "file": "app/client/sbase_info.cpp", "found": "code: inline in a .cpp, no client address", "function": "Convert_Room_Type", "held": ["0x6987A0"], "kind": "inline-helper", "lines": [255], "size": 0, "source": "static inline int Convert_Room_Type(int type)", "status": "client-evidenced: shape at 3 sites: three five-case room-type jump tables in 0x6987A0 (0x6987F6, 0x69892B, 0x698B37; exact)"},
-  {"address": null, "exact": false, "file": "app/client/sbase_info.cpp", "found": "code: inline in a .cpp, no client address", "function": "Apply_Room_Flag", "held": ["0x6987A0"], "kind": "inline-helper", "lines": [301], "size": 0, "source": "static inline void Apply_Room_Flag(const unsigned int &flags, int bit, bool &flag)", "status": "budget-held, source unproven: the nine tests written out at the sites lose 0x47CE60 0x6987A0 0x699150 0x699330 0x6994D0 0x699830 0x69A300 0x69A4F0 and gain 0x42A940 (2027-01-01; 44 earlier forms in attempts.csv)"},
+  {"address": null, "exact": false, "file": "app/client/sbase_info.cpp", "found": "code: inline in a .cpp, no client address", "function": "Convert_Room_Type", "held": ["0x6987A0"], "kind": "inline-helper", "lines": [261], "size": 0, "source": "static inline int Convert_Room_Type(int type)", "status": "client-evidenced: shape at 3 sites: three five-case room-type jump tables in 0x6987A0 (0x6987F6, 0x69892B, 0x698B37; exact)"},
+  {"address": null, "exact": false, "file": "app/client/sbase_info.cpp", "found": "code: inline in a .cpp, no client address", "function": "Convert_Facility_Type", "held": ["0x6987A0"], "kind": "inline-helper", "lines": [274], "size": 0, "source": "static inline int Convert_Facility_Type(int type)", "status": "client-evidenced: assert lines: 0x6987A0's asserts at 345 and 360 stand 15 lines apart as in EA's 2002 build (322, 337), whose table has a case less; both builds' calls behind it fit one source only with the translations as functions"},
+  {"address": null, "exact": false, "file": "app/client/sbase_info.cpp", "found": "code: inline in a .cpp, no client address", "function": "Convert_Booth_Type", "held": ["0x6987A0"], "kind": "inline-helper", "lines": [291], "size": 0, "source": "static inline int Convert_Booth_Type(int booth)", "status": "client-evidenced: assert lines: the 12 lines between 0x6987A0's asserts at 366 and 379 do not hold the nine-way table beside the rest; both builds' calls behind it fit one source only with the translations as functions"},
+  {"address": null, "exact": false, "file": "app/client/sbase_info.cpp", "found": "code: inline in a .cpp, no client address", "function": "Convert_Ambient_Type", "held": ["0x6987A0"], "kind": "inline-helper", "lines": [307], "size": 0, "source": "static inline int Convert_Ambient_Type(int type)", "status": "client-evidenced: assert lines: new since EA's 2002 build: it takes one line in the NPC loop (343 to 355 became 366 to 379), and the file grew by 15 between Add_Room and 0x6987A0"},
   {"address": null, "exact": false, "file": "app/client/sbaseview.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarbaseViewClass::Fast_Allocation_Count", "held": ["0x6A1180"], "kind": "inline-helper", "lines": [1385], "size": 0, "source": "inline unsigned StarbaseViewClass::Fast_Allocation_Count(FastAllocatorGeneral *allocator)", "status": "client-evidenced: out of line: the same bucket sum's own copy 0x53F250 (FastAllocatorGeneral::Get_Fast_Allocation_Count, frameint.cpp), inlined in 0x6A1180 (exact)"},
   {"address": null, "exact": false, "file": "app/client/shiputils.cpp", "found": "code: inline in a .cpp, no client address", "function": "Remove_Damage_Objects", "held": ["0x810CF0", "0x8117D0"], "kind": "inline-helper", "lines": [580], "size": 0, "source": "static inline void Remove_Damage_Objects(RenderObjClass *robj, int bone)", "status": "client-evidenced: shape at 4 sites: inlined twice in 0x810CF0 and twice in 0x8117D0 (both exact)"},
   {"address": null, "exact": false, "file": "app/client/skillnam.cpp", "found": "code: inline in a .cpp, no client address", "function": "SkillNameClass::Set_Description", "held": ["0x817070"], "kind": "inline-helper", "lines": [94], "size": 0, "source": "inline void SkillNameClass::Set_Description(unsigned int level, const char *text)", "status": "client-evidenced: accessor: 'level > MAX_SKILL_LEVEL+1' in the loader 0x817070 (0x8175F3)"},
@@ -670,6 +673,7 @@
   {"address": "0x84F640", "exact": true, "file": "app/wwudp/cordcon.cpp", "found": "comment: D302 mark", "function": "CordCon::CordCon", "held": ["0x84F640"], "kind": "statement-order", "lines": [185], "marked": {"holds": ["0x84F640"], "kind": "statement-order", "lines": [185]}, "size": 510, "source": "device (D302): statement-order, holds 0x84F640 (moving setup after the loop inlines insert at 0x84F822 with later line numbers fixed, 2026-12-17)  // NAME 2 builder: channel index in ebp, 0x84F7E7", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/attrib_dir_collective.h", "found": "code: matchaudit class-view", "function": "", "kind": "class-view", "lines": [120], "size": 0, "source": "MemberCallbackClass (also app/shared/timer_manager.h)", "status": "client-evidenced: not a view: AttribDirCollective::MemberCallbackClass, a nested class (vtable 0xAEC344), not timer_manager.h's global MemberCallbackClass<T, F, A> template (table 0xAEA9F8)"},
   {"address": null, "exact": false, "file": "app/shared/timer_manager.h", "found": "code: matchaudit class-view", "function": "", "kind": "class-view", "lines": [20], "size": 0, "source": "MemberCallbackClass (also app/shared/attrib_dir_collective.h)", "status": "client-evidenced: not a view: the global MemberCallbackClass<T, F, A> template (table 0xAEA9F8), not AttribDirCollective's nested MemberCallbackClass (vtable 0xAEC344)"},
+  {"address": "0x6987A0", "exact": true, "file": "app/client/sbase_info.cpp", "found": "comment", "function": "Convert_Room_Flags", "kind": "budget-other", "lines": [320], "size": 1816, "source": "from VC6's inline budget: of the forms tried only this one gives the client's calls behind it in both builds (0x6987A0", "status": "client-evidenced: assert lines: the 14 lines between 0x6987A0's asserts at 345 and 360 do not hold nine tests beside the rest; nine results is inferred: of the forms tried the only one whose calls behind it are the client's in both builds (0x6987A0 exact; 0x6523B0 but for its entry's size)"},
   {"address": "0x7885D0", "exact": true, "file": "app/client/avatar.cpp", "found": "comment", "function": "AvatarClass::Clear_Walk_Paths", "kind": "budget-other", "lines": [3479], "size": 226, "source": "(list clear(): the second clear() inlines the whole erase; the first one, budget spent, calls its iterator ++ 0x78A7F0 and erase 0x78A730)", "status": "client-evidenced: client bytes: both clear() calls emit code in 0x7885D0 (exact): the first calls the iterator's ++ 0x78A7F0 and erase 0x78A730, the second inlines the erase; two real statements, no dead code"},
   {"address": "0x5F89F0", "exact": true, "file": "app/client/ui_registration.cpp", "found": "comment", "function": "RegistrationInterface::Unknown_5F89F0", "kind": "budget-other", "lines": [1932], "size": 123, "source": "unbraced !empty() matches the client's 0x5F89F0 inlining depth and budget in 0x5FBD30 and 0x600000", "status": "client-evidenced: client bytes: the test before pop_back() is a statement that emits code in 0x5F89F0 (exact); EA's 2002 client has the same body at 0x5D0CE0 but for member offsets (match2002.py diff)"},
   {"address": "0x8B0440", "exact": true, "file": "app/packets/pkverbrequest.cpp", "found": "comment", "function": "Read_Verbs", "kind": "budget-other", "lines": [41], "size": 14, "source": "written out in the callers, the compiler's inline budget never spends as the client's does (the two", "status": "client-evidenced: shape at 3 sites: inlined in 0x8AF150 and twice in 0x8AFD10 (both exact)"}
