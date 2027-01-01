@@ -178,11 +178,11 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 
 static const int CardDoubled[10] = { 0, 2, 4, 6, 8, 1, 3, 5, 7, 9 };  // NAME 1 [CardDoubled]: client .rdata 0xAF6F88 (0x603820: a digit doubled, Luhn)
 
-inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 0xBDA960, inlined in 0x5EF0B0; external: its static's atexit destructor 0x5F0660 has a thunk
-{
-	static SubsInterfaceClass instance;
-	return(&instance);
-}
+
+
+
+
+
 
 
 
@@ -307,7 +307,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	Unknown11D(false),
 	Unknown11E(false),
 	Unknown148(0),
-	Unknown1AC(Get_Unknown1AC()),
+	Unknown1AC(SubsInterfaceClass::Get_Instance()),
 	StatusIndex(0),
 	Unknown1C4(0),
 	Unknown1C8(true),
