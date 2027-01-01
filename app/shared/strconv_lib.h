@@ -9,7 +9,7 @@
 **	char, unsigned char, int, short, long, unsigned long, unsigned int through sprintf / sscanf;
 **	std::string) and strconv_lib.cpp's (0x4A3750-0x4A3B10: Vector3, Matrix3D, __int64, unsigned __int64).
 **	The overload set is declared here in the order of the definitions in the two objects (the client's
-**	address order; run 2026-12-06 H1, which moved the long / __int64 ones from unknown_packetdata.h's
+**	address order; run 2026-12-06 H1, which moved the long / __int64 ones from the login interface header's
 **	retired UNKNOWN_PACKETDATA_BODIES guard), all but the std::string pair: this header does not include
 **	<string> (the client's strconv_lib.obj has no <string> initializer, the guarded ctype<unsigned short>::id
 **	atexit every object including it ends with, e.g. unknown_strconv.cpp's 0x4A3720). The names are

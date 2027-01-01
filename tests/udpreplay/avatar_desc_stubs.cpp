@@ -4,7 +4,8 @@
 // report are not used by the packets; each stand-in does nothing.
 #include <string>
 #include "..\..\..\app\shared\kv_encoder_base.h"	// the typed adds (D104)
-#include "..\..\..\app\shared\unknown_packetdata.h"
+#include "..\..\..\app\packets\packet_data.h"
+#include "..\..\..\app\shared\auxdata\unknown_aeadc8.h"
 
 // (0x4BC260, E&B's message reporter for the defaults loader's missing-file message: udpreplay.cpp's,
 // since clienttest links the real one from app.lib's message.obj)

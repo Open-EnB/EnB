@@ -12,7 +12,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -20,7 +19,8 @@
 #ifndef SHIPCUST_DESC_H  // NAME 2 d24 [shipcust_desc.h]: header name assumed from the client's shipcust_desc.cpp
 #define SHIPCUST_DESC_H
 
-#include "unknown_packetdata.h"
+#include "..\packets\packet_data.h"
+#include "auxdata\unknown_aeadc8.h"
 #include "vector3.h"
 #include "vector2.h"
 

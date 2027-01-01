@@ -10,7 +10,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -18,7 +17,8 @@
 #ifndef AVATAR_DESC_H  // NAME 2 d24 [avatar_desc.h]: header name assumed from the client's avatar_desc.cpp
 #define AVATAR_DESC_H
 
-#include "unknown_packetdata.h"
+#include "..\packets\packet_data.h"
+#include "auxdata\unknown_aeadc8.h"
 #include "vector3.h"
 #include "vector2.h"
 #include <string>

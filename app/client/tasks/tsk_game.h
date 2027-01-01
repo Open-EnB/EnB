@@ -73,7 +73,7 @@ public:
 
 // (tsk_game.cpp's callees: unknown_log.h, udpconn.h, ui_registration.h, network_ini.h)
 
-class RenderObjClass;
+
 
 
 
@@ -92,7 +92,7 @@ enum BrowserType {										// NAME 1 [BrowserType and its values]: after the br
 	BROWSER_COUNT
 };
 
-class SettingsStoreClass;								// settings_store.h  // NAME 3 agree qwen+sonnet
+
 #include "..\option.h"								// OptionClass, option.cpp's object at 0xBE8B38 (D107)
 // fontDatabase (0xBE67B8, FontDatabaseClass *): fontdatabase.h declares it (one declaration since run 2026-11-29)
 

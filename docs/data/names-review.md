@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5400 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5841 | 25 |
+| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
 | 2 | one namer's description of what it is or does | 16543 | 2878 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15794 | 3994 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15790 | 3990 |
 
 ## For review (score 3 and below)
 
@@ -12225,9 +12225,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `value` | `app/client/unknown_7cef30.h:222` | what it does |
 | 1 | `Unknown05` | `app/client/unknown_7cef30.h:228` | untagged neutral name |
 | 1 | `Url` | `app/client/unknown_7cef30.h:229` | what it holds |
-| 1 | `Unknown_BE8AA0` | `app/client/unknown_7cef30.h:234` | neutral (D10): the version |
-| 1 | `Unknown_BE8AB0` | `app/client/unknown_7cef30.h:235` | neutral (D10): the page |
-| 1 | `Unknown_BE8AC0` | `app/client/unknown_7cef30.h:236` | neutral (D10): the url |
 | 1 | `Unknown_BE8AD4` | `app/client/unknown_7cef30.h:237` | neutral: the callback (0x7CEF30 stores its last argument; the request functions' last argument) |
 | 1 | `Unknown_BE8AD8` | `app/client/unknown_7cef30.h:238` | neutral (D10): the reader (slot 0x0C reads the reply, slot 0x34 sends) |
 | 1 | `IUnknown` | `app/client/unknown_7dfed0.cpp:7` | untagged neutral name |
@@ -12924,7 +12921,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown54` | `app/common/unknown_galaxy.cpp:19` | untagged neutral name |
 | 1 | `Unknown58` | `app/common/unknown_galaxy.cpp:20` | untagged neutral name |
 | 1 | `Unknown5C` | `app/common/unknown_galaxy.cpp:21` | untagged neutral name |
-| 1 | `unknown_galaxy.h` | `app/common/unknown_galaxy.h:15` | neutral file name (D10) |
+| 1 | `unknown_galaxy.h` | `app/common/unknown_galaxy.h:14` | neutral file name (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/common/unknown_galaxy.h:21` | untagged neutral name |
 | 1 | `GalaxyInfoClass` | `app/common/unknown_galaxy.h:24` | neutral |
 | 1 | `Unknown50` | `app/common/unknown_galaxy.h:24` | untagged neutral name |
@@ -13027,7 +13024,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42B610` | `app/input/inpkeys.cpp:10` | untagged neutral name |
 | 1 | `Unknown_42BC90` | `app/input/inpkeys.cpp:13` | untagged neutral name |
 | 1 | `Unknown_42B7E0` | `app/input/inpkeys.cpp:35` | untagged neutral name |
-| 1 | `Unknown_42BAE0` | `app/input/inpkeys.cpp:51` | untagged neutral name |
+| 1 | `Unknown_42BAE0` | `app/input/inpkeys.cpp:48` | untagged neutral name |
 | 1 | `Unknown_42B610` | `app/input/inpkeys.h:25` | neutral (D10) |
 | 1 | `Unknown_42B7E0` | `app/input/inpkeys.h:27` | neutral (D10) |
 | 1 | `Unknown_42BAE0` | `app/input/inpkeys.h:28` | neutral (D10) |
@@ -15721,7 +15718,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8C1B50` | `app/shared/unknown_8c1b50.cpp:11` | neutral: returns true and ignores its three arguments; no use shown |
 | 1 | `Unknown_8B4510` | `app/shared/unknown_login_data.cpp:50` | untagged neutral name |
 | 1 | `Unknown_8B4560` | `app/shared/unknown_login_data.cpp:93` | untagged neutral name |
-| 1 | `unknown_login_data.h` | `app/shared/unknown_login_data.h:16` | neutral file name (D10) |
+| 1 | `unknown_login_data.h` | `app/shared/unknown_login_data.h:15` | neutral file name (D10) |
 | 1 | `TicketDigestClass` | `app/shared/unknown_login_data.h:23` | what it looks like (20 bytes) |
 | 1 | `Unknown_PacketDataClass` | `app/shared/unknown_login_data.h:36` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/unknown_login_data.h:47` | untagged neutral name |
@@ -15747,7 +15744,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown44` | `app/shared/unknown_login_ticket.cpp:16` | untagged neutral name |
 | 1 | `Unknown_8B4510` | `app/shared/unknown_login_ticket.cpp:64` | untagged neutral name |
 | 1 | `Unknown_8B4560` | `app/shared/unknown_login_ticket.cpp:98` | untagged neutral name |
-| 1 | `unknown_packetdata.h` | `app/shared/unknown_packetdata.h:16` | neutral file name (D10) |
 | 1 | `unknown_px_callbacks.h` | `app/shared/unknown_px_callbacks.h:13` | neutral header name (D10) |
 | 1 | `object` | `app/shared/unknown_px_callbacks.h:30` | neutral: parameter of Clone |
 | 1 | `Unknown_452140` | `app/shared/unknown_px_factories.cpp:11` | untagged neutral name |
@@ -16300,7 +16296,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/avatar_file.cpp:108` | builder: parameter of AvatarFileClass::Save_Avatar |
 | 2 | `checksum` | `app/client/avatar_file.cpp:121` | builder |
 | 2 | `size` | `app/client/avatar_file.cpp:135` | builder |
-| 2 | `avatar_file.h` | `app/client/avatar_file.h:17` | d24: by convention from its class AvatarFileClass (thunk order) and its place in retail's object order (between avatar and nlp) |
+| 2 | `avatar_file.h` | `app/client/avatar_file.h:16` | d24: by convention from its class AvatarFileClass (thunk order) and its place in retail's object order (between avatar and nlp) |
 | 2 | `Set_Name` | `app/client/avatar_file.h:35` | what it does |
 | 2 | `slot` | `app/client/avatar_file.h:45` | builder: parameter of Load_Avatar |
 | 2 | `character` | `app/client/avatar_file.h:45` | builder: parameter of Load_Avatar |
@@ -29225,7 +29221,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:437` | what it holds |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:796` | builder: parameter of AvatarDescriptionClass::Get_Body_Morph_Target |
 | 2 | `morph` | `app/shared/avatar_desc.cpp:820` | builder: parameter of AvatarDescriptionClass::Get_Head_Morph_Target |
-| 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | d24: header name assumed from the client's avatar_desc.cpp |
+| 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:17` | d24: header name assumed from the client's avatar_desc.cpp |
 | 2 | `AvatarDescType` | `app/shared/avatar_desc.h:28` | builder |
 | 2 | `AVATAR_TYPE_PLAYER` | `app/shared/avatar_desc.h:30` | builder: Load_Defaults |
 | 2 | `AVATAR_TYPE_NARRATOR` | `app/shared/avatar_desc.h:31` | builder: Load_Defaults |
@@ -31035,7 +31031,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/shared/shipcust_desc.cpp:149` | builder: parameter of ShipCustomizationDesc::Add_Pairs |
 | 2 | `object` | `app/shared/shipcust_desc.cpp:169` | builder: parameter of ShipCustPartClass::Add_Pairs |
 | 2 | `object` | `app/shared/shipcust_desc.cpp:181` | builder: parameter of ShipCustSettingsClass::Add_Pairs |
-| 2 | `shipcust_desc.h` | `app/shared/shipcust_desc.h:20` | d24: header name assumed from the client's shipcust_desc.cpp |
+| 2 | `shipcust_desc.h` | `app/shared/shipcust_desc.h:19` | d24: header name assumed from the client's shipcust_desc.cpp |
 | 2 | `METAL_*` | `app/shared/shipcust_desc.h:31` | the converters' names |
 | 2 | `Type_Name` | `app/shared/shipcust_desc.h:36` | builder: the pairs' type-name overload |
 | 2 | `ShipCustSettingsClass` | `app/shared/shipcust_desc.h:47` | the parts' key 'Settings%d' |
@@ -34586,7 +34582,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Wait_For_Redirect` | `app/client/tasks/tsk_game.h:53` | agree qwen+sonnet: what it does |
 | 3 | `Leave_Sector` | `app/client/tasks/tsk_game.h:56` | agree qwen+sonnet: what it does |
 | 3 | `Set_Mode` | `app/client/tasks/tsk_game.h:57` | agree qwen+sonnet: what it does |
-| 3 | `SettingsStoreClass` | `app/client/tasks/tsk_game.h:95` | agree qwen+sonnet |
 | 3 | `LOGIN_INI` | `app/client/tasks/tsk_login.cpp:31` | agree qwen+sonnet: its text |
 | 3 | `LOGIN_DATA` | `app/client/tasks/tsk_login.cpp:32` | agree qwen+sonnet: its text |
 | 3 | `LOGIN_NAME` | `app/client/tasks/tsk_login.cpp:33` | agree qwen+sonnet: its text |
