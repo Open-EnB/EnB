@@ -208,7 +208,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(combat_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 0, combat_level_required));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemLevelRequirementProperty::Create(SpaceClient, 0, combat_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -344,7 +344,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(explore_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 1, explore_level_required));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemLevelRequirementProperty::Create(SpaceClient, 1, explore_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -360,7 +360,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(total_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 3, total_level_required));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemLevelRequirementProperty::Create(SpaceClient, 3, total_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -678,7 +678,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			FAIL_IF(trade_level_required <= 0) break;
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClient, 2, trade_level_required));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemLevelRequirementProperty::Create(SpaceClient, 2, trade_level_required));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}

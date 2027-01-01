@@ -159,6 +159,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4013A7	0x8935B0	?Get_Debug_String@GuildGMRenameAcceptSectorPacket@@UAEHPADH@Z	?Print@GuildGMRenameAcceptSectorPacketClass@@UAEHPADH@Z	155	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4013AC	0x885D30	??0RemoveEffectPacketClass@@QAE@HH@Z		155	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4013B1	0x5C0CB0	?Unknown_0C@UIMFDExtendedContextWatchClass@@UAEXXZ		8541	off		
+0x4013B6	0x530A50	??_EClientItemLevelRequirementProperty@@UAEPAXI@Z		155	on	t2-class ClientItemPropertySpecialLevelRequirementClass->ClientItemLevelRequirementProperty (#875)	confirmed
 0x4013BB	0x443D90	?Process_Input@KernelClass@@IAE_NXZ	?Process_Input@KernelClass@@QAE_NXZ	155	on	t1c-access ours ?Process_Input@KernelClass@@QAE_NXZ	probable: single-slot t1c-access
 0x4013C0	0x710210	??1ShipNode@@UAE@XZ	??1Unknown710110Class@@UAE@XZ	156	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4013C5	0x7B3700	?Unknown_7B3700@GalaxyMapSystemRObj@@QAEX_N@Z	?Unknown_7B3700@GalaxyMapRObjClass@@QAEX_N@Z	14298	off	prop	
@@ -853,6 +854,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4023E7	0x82C0F0	??H?$Int@$0EA@@@QBE?AV0@ABV0@@Z		824	on		confirmed
 0x4023F1	0x7143C0	??_GFormationNode@@UAEPAXI@Z	??_GUnknown714340Class@@UAEPAXI@Z	825	on	t2-class Unknown714340Class->FormationNode chance 4.9e-08 S01	confirmed
 0x4023F6	0x6DDF40	?_Destroy@?$vector@PAVPIPSceneClass@InterfaceStaticSortListClass@@V?$allocator@PAVPIPSceneClass@InterfaceStaticSortListClass@@@std@@@std@@IAEXPAPAVPIPSceneClass@InterfaceStaticSortListClass@@0@Z	?_Destroy@?$vector@PAUPIPSceneStruct@@V?$allocator@PAUPIPSceneStruct@@@std@@@std@@IAEXPAPAUPIPSceneStruct@@0@Z	825	on	tree-1221 proven class name landed in the source	confirmed
+0x4023FB	0x530A50	??_GClientItemLevelRequirementProperty@@UAEPAXI@Z		825	on	t2-class ClientItemPropertySpecialLevelRequirementClass->ClientItemLevelRequirementProperty (#875)	confirmed
 0x402400	0x75AB70	??1?$queue@PAVSoundInfoClass@@V?$deque@PAVSoundInfoClass@@V?$allocator@PAVSoundInfoClass@@@std@@@std@@@std@@QAE@XZ	??1?$deque@PAUSoundManagerQueueEntryStruct@@V?$allocator@PAUSoundManagerQueueEntryStruct@@@std@@@std@@QAE@XZ	826	on	tree-1221 proven class name landed in the source	confirmed
 0x402405	0x6C3550	?Add_Effect@FontDatabaseClass@@QAEXPAUFontEffectStruct@@@Z		6204	off		
 0x40240A	0x878560	?Get_Debug_String@CameraControlPacketClass@@UAEHPADH@Z	?Print@CameraControlPacketClass@@UAEHPADH@Z	829	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -1045,6 +1047,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x402838	0x651390	?Activate@TradeInterface@@UAEXXZ	?Activate@TradeInterfaceClass@@UAEXXZ	1004	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x40283D	0x57C8B0	?Setup_List_Slider@CommandsInterface@@AAEXH@Z	?Setup_List_Slider@UICommandsClass@@AAEXH@Z	1005	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x402842	0x592640	?erase@?$vector@PAVFriendsInfoClass@@V?$allocator@PAVFriendsInfoClass@@@std@@@std@@QAEPAPAVFriendsInfoClass@@PAPAV3@0@Z		1006	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x402847	0x531430	?Create_NEW@@YA?AV?$RefCountPtr@VClientItemLevelRequirementProperty@@@@PAVClientItemLevelRequirementProperty@@@Z		1006	on	t2-class ClientItemPropertySpecialLevelRequirementClass->ClientItemLevelRequirementProperty (#875)	confirmed
 0x40284C	0x6F3BA0	?Set_Radius@ClientObjectClass@@UAEXM@Z	?Unknown_34@ClientObjectClass@@UAEXM@Z	1007	on	t2-lvmethod namevote 2026-11-29 Unknown_34 -> Set_Radius (confirmed)	confirmed
 0x402851	0x77B030	?keyHash@?$Dictionary@VWstring@@V?$ArrayList@VWstring@@@@@@ABEKABVWstring@@@Z		1010	on		confirmed
 0x402856	0x4B36F0	??1?$KVAccessorImplClass@VMatrix3D@@@@UAE@XZ		1010	on	symbols run 2026-12-13: current name in near part	confirmed
@@ -2407,6 +2410,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x404827	0x532930	?Create_NEW@@YA?AV?$RefCountPtr@VItemExaminationInterfaceTitleWindow@@@@PAVItemExaminationInterfaceTitleWindow@@@Z	?Create_NEW@@YA?AV?$RefCountPtr@VUIItemExaminationTitleClass@@@@PAVUIItemExaminationTitleClass@@@Z	2386	on	t2-class UIItemExaminationTitleClass->ItemExaminationInterfaceTitleWindow	confirmed
 0x40482C	0x8737E0	??_GLootHulkPermissionPacketClass@@UAEPAXI@Z		2387	on		confirmed
 0x404836	0x610430	??_E?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z	??_G?$MemberCallback@VClientObjectClass@@VUIScanClass@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z	2388	on	prop; t1c-gE ours ??_G?$MemberCallback@VClientObjectClass@@VScannerInterface@@P82@AEXPAVPlayerObjectRelationshipChangeEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEPAXI@Z	confirmed
+0x40483B	0x530A80	??1ClientItemLevelRequirementProperty@@UAE@XZ		2388	on	t2-class ClientItemPropertySpecialLevelRequirementClass->ClientItemLevelRequirementProperty (#875)	confirmed
 0x404840	0x579DC0	?Update_Render@ComboboxInterface@@UAEXXZ		2389	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x404845	0x44B430	?Unknown_Dyn4C@DynamicObjectClass@@UAE?AVVector3@@XZ	?Unknown_Dyn4C@DynObj@@UAE?AVVector3@@XZ	14725	off	prop	
 0x40484A	0x59D180	?Remove_Control_Keys@HotKeysInterface@@UAEXPAVControlKeysManager@@@Z	?Remove_Control_Keys@HotKeysInterfaceClass@@UAEXPAVControlKeysManager@@@Z	2390	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed

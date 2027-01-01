@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5415 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5417 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
-| 2 | one namer's description of what it is or does | 16551 | 2870 |
+| 3 | two models agree, and the name follows the conventions | 5839 | 25 |
+| 2 | one namer's description of what it is or does | 16554 | 2870 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15785 | 3990 |
 
 ## For review (score 3 and below)
@@ -3731,10 +3731,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `KIND_TOTAL` | `app/client/item/client_item_property_special_level_requirement.h:29` | the names Kind_Name gives them ('RPGInfo.CombatLevel' ...) |
 | 1 | `kind` | `app/client/item/client_item_property_special_level_requirement.h:36` | neutral: parameter of Create |
 | 1 | `level` | `app/client/item/client_item_property_special_level_requirement.h:36` | neutral: parameter of Create |
-| 1 | `space_client` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemPropertySpecialLevelRequirementClass |
-| 1 | `tooltip` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemPropertySpecialLevelRequirementClass |
-| 1 | `kind` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemPropertySpecialLevelRequirementClass |
-| 1 | `level` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemPropertySpecialLevelRequirementClass |
+| 1 | `space_client` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemLevelRequirementProperty |
+| 1 | `tooltip` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemLevelRequirementProperty |
+| 1 | `kind` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemLevelRequirementProperty |
+| 1 | `level` | `app/client/item/client_item_property_special_level_requirement.h:38` | neutral: parameter of ClientItemLevelRequirementProperty |
 | 1 | `MakerType` | `app/client/item/client_item_property_special_maker.h:27` | the tooltips they select |
 | 1 | `MAKER_PLAYER` | `app/client/item/client_item_property_special_maker.h:27` | the tooltips they select |
 | 1 | `MAKER_CORPORATION` | `app/client/item/client_item_property_special_maker.h:27` | the tooltips they select |
@@ -19991,10 +19991,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientItemTextSpecialProperty::Get_Lines` | `app/client/item/client_item_property_special_flag.cpp:18` | builder: what it does |
 | 2 | `ClientItemTextSpecialProperty::Is_Usable` | `app/client/item/client_item_property_special_flag.cpp:25` | builder: what it does |
 | 2 | `client_item_property_special_flag.h` | `app/client/item/client_item_property_special_flag.h:14` | as its siblings, which the client names; the builder's flags use it |
+| 2 | `ClientItemLevelRequirementProperty::Get_Lines` | `app/client/item/client_item_property_special_level_requirement.cpp:72` | builder: builds the requirement text for display |
+| 2 | `ClientItemLevelRequirementProperty::Is_Usable` | `app/client/item/client_item_property_special_level_requirement.cpp:92` | builder: checks the player against the requirement |
 | 2 | `aux_data` | `app/client/item/client_item_property_special_level_requirement.cpp:94` | builder |
 | 2 | `rpg_aux_data` | `app/client/item/client_item_property_special_level_requirement.cpp:99` | builder |
 | 2 | `level_aux_data` | `app/client/item/client_item_property_special_level_requirement.cpp:105` | builder |
 | 2 | `client_item_property_special_level_requirement.h` | `app/client/item/client_item_property_special_level_requirement.h:15` | the header of the client's .cpp |
+| 2 | `space_client` | `app/client/item/client_item_property_special_level_requirement.h:36` | builder: parameter of Create |
 | 2 | `client_item_property_special_maker.h` | `app/client/item/client_item_property_special_maker.h:15` | the header of the client's client_item_property_special_maker.cpp |
 | 2 | `ClientItemProfessionRequirementProperty::Create` | `app/client/item/client_item_property_special_profession_requirement.cpp:31` | builder: what they hold |
 | 2 | `space_client` | `app/client/item/client_item_property_special_profession_requirement.cpp:31` | builder: parameter of ClientItemProfessionRequirementProperty::Create |
@@ -33855,9 +33858,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Create` | `app/client/item/client_item_property_special_flag.h:26` | agree qwen+sonnet: as the effect's / the members they fill |
 | 3 | `ClientItemTextSpecialProperty` | `app/client/item/client_item_property_special_flag.h:28` | agree qwen+sonnet: the members they fill |
 | 3 | `Text` | `app/client/item/client_item_property_special_flag.h:33` | agree qwen+sonnet: what Get_Lines does with it |
-| 3 | `ClientItemPropertySpecialLevelRequirementClass` | `app/client/item/client_item_property_special_level_requirement.h:26` | agree qwen+sonnet: class-from-file (D24) for client_item_property_special_level_requirement.cpp (__FILE__ 0xB785C0); table 0xAEE1EC, 0x30 bytes |
 | 3 | `Create` | `app/client/item/client_item_property_special_level_requirement.h:36` | agree qwen+sonnet: as the effect's / the members they fill |
-| 3 | `ClientItemPropertySpecialLevelRequirementClass` | `app/client/item/client_item_property_special_level_requirement.h:38` | agree qwen+sonnet: the members they fill |
+| 3 | `ClientItemLevelRequirementProperty` | `app/client/item/client_item_property_special_level_requirement.h:38` | agree qwen+sonnet: the members they fill |
 | 3 | `SpaceClient` | `app/client/item/client_item_property_special_level_requirement.h:43` | agree qwen+sonnet: as the builder's |
 | 3 | `Kind` | `app/client/item/client_item_property_special_level_requirement.h:44` | agree qwen+sonnet: what Kind_Name names |
 | 3 | `Level` | `app/client/item/client_item_property_special_level_requirement.h:45` | agree qwen+sonnet: what Get_Lines and Is_Usable do with it |
@@ -38210,7 +38212,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 3045 |
+| thunk confirmed | 3047 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |

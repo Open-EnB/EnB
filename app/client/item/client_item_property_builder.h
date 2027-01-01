@@ -82,7 +82,7 @@ class CItemTemplateClass;
 
 // The attributes and requirements 0x522860 makes
 // (MODE_NONE_BF and the mode flags: manufacturing_defs.h's ManufacturingModeBitFlag)
-// ClientItemPropertySpecialLevelRequirementClass: client_item_property_special_level_requirement.h (one line for two here and the #include)
+// ClientItemLevelRequirementProperty: client_item_property_special_level_requirement.h (one line for two here and the #include)
 // ClientItemProfessionRequirementProperty: client_item_property_special_profession_requirement.h (one line for two here and the #include)
 // ClientItemRaceRequirementProperty: client_item_property_special_race_requirement.h (one line for two here and the #include)
 // ClientItemPropertySpecialSkillRequirementClass: client_item_property_special_skill_requirement.h (one line for two here and the #include)
