@@ -70,7 +70,7 @@ handles it. It is no reason to keep a placeholder or to pick a worse word.
 full name, and the client shows the order they must have. Two such functions of `sclient.cpp` cost 70 bytes of the exact image until their names were
 chosen again (2027-01-01). `python tools/re/bsskey.py diagnose sclient` prints the client's order, each variable's key and the window it must fall in; it needs
 a retail `client.exe` and a built object. A name that fits is a description that passed a weak test, not the client's name: tag it
-`NAME 2 builder [On_Key_Event 2 order-fit]`. Without the tool, leave the placeholder and say why in its tag.
+`NAME 2 builder [event 1]: order-fit, provisional; was Unknown_7436A0`. Without the tool, leave the placeholder and say why in its tag.
 
 And these rules:
 

@@ -14,6 +14,10 @@ Newest first within each section. Dates are when the entry was written.
   forms traced, all supported.
 - **First naming pilot** (nam1, Sonnet medium, by the contributor guide): ui_group, ui_manu and ui_ship_cust have no open placeholder left (118 named, 17 neutral with a reason). Names of other lengths, and no
   function's bytes moved. Its complaints about the guide are fixed; the board no longer counts constructors of unnamed classes: 3,860 open names in 444 units.
+- **Shared headers named** (nam2, Sonnet medium): sbaseview and sclient, with their uses in 59 files of app/; 3,545 names open. Five names are thunk hits. Two functions with `static` locals cost 70 image bytes under
+  their first names, since a static's `.bss` key hashes its function's name. `On_Key_Event` and `Render_Audio_Info` put all five variables in the client's order (`bsskey.py diagnose`): order-fit and weak, about a
+  quarter of the candidates fit. The guide says how to check; `budgetdev.py check` no longer takes a named placeholder for added dead code.
+- **ww3d2's ten thunks, not pursued further:** they give about five yes/no facts, and 2 of 12 senseless include lists met them all, so tracing the order cannot single out a list.
 - **Calls:** the 11 helpers known by shape only stay: both readings give the same bytes and nothing contradicts them. `Restore` is the member's name, so the method is `Restore_Shortcut_List`.
 - **Image:** 8,047,287 of 8,053,720, 136 bytes left, 0 functions worse or better than at #872.
 
@@ -372,8 +376,8 @@ replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 136 bytes left.
 
 1. **The last image bytes.** Each group has a known mechanism; what is missing is evidence or a user's word, not a search:
-   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; the rule is read: classes in the order of `address & 0x3FFF`, workflow.md §3.4 "The length of a member's"; next: trace the units of the ten thunks with
-   [vtablewalk.py](attempts/vtable_walk/vtablewalk.py) and work out how many bytes of text the client's order asks for ahead of each class); 0x68C160 (22, and about 33 that follow it: only a
+   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; the rule is read: classes in the order of `address & 0x3FFF`, workflow.md §3.4 "The length of a member's", [vtablewalk.py](attempts/vtable_walk/vtablewalk.py);
+   five groups cannot tell one list from another, so this waits for new evidence of the list); 0x68C160 (22, and about 33 that follow it: only a
    parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, not adopted: the user, 2027-01-01; patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
    tried, placeholders stay, D319); skill_ability_names (the struct's name).
 2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. 0x5F3770 has no room for 2 more units of cost (`inlinetrace.py`). Check with
@@ -382,7 +386,7 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
 4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): two marked rows are left: cordcon.cpp:185 (five natural loop forms cost about 190 rows each) and `ContextMapStruct` (not tried).
-5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 3,860 open names in 444 units, open to contributors and to runs alike. A name of another length can move image bytes
+5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 3,545 open names in 444 units, open to contributors and to runs alike. A name of another length can move image bytes
    (workflow.md §3.4, "The length of a member's"): link the exact image after each naming landing. Regenerate
    the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
