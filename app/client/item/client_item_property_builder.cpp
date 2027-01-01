@@ -29,17 +29,17 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 	std::string maker = Data->Unknown_688830()->Get_Builder_Name(Slot);	// NAME 1 [maker, name, maker2, value, quality, level, structure, tooltip]: neutral
 	std::string name = Item->Name;
 	std::string maker2 = Item->Manufacturer;
-	router.Route(ClientItemPropertyNameClass::Create(name));
+	router.Route(ClientItemNameProperty::Create(name));
 	int category = Item->Subcategory;	// NAME 2 builder: the category property takes Subcategory at +0x08
-	router.Route(ClientItemPropertyCategoryClass::Create(category));
-	router.Route(ClientItemPropertyIconClass::Create(Create_Get(Item->Get_Icon_Texture())));
+	router.Route(ClientItemCategoryProperty::Create(category));
+	router.Route(ClientItemIconProperty::Create(Create_Get(Item->Get_Icon_Texture())));
 	int value = 0; const RefCountPtr<ItemInfoClass> &template_info = Item->Info;	// NAME 5 assert [template_info, value 1]: the FAIL_IF '!template_info' (l.818)
 	if (template_info->Get_Int(ITEM_INFO_DAMAGE_TYPE, &value)) {
-		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, value, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them
+		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemTypeProperty::Create(tech_level, value, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type; both branches start with the same loads, which VC6 hoists above the branch as the client has them
 	} else {
-		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemPropertyTypeClass::Create(tech_level, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type
+		int subcategory = Item->Subcategory; int tech_level = Item->TechLevel; router.Route(ClientItemTypeProperty::Create(tech_level, subcategory));	// NAME 2 builder [subcategory, tech_level]: the fields they read; was id, type
 	}
-	router.Route(ClientItemPropertyDescriptionClass::Create(Item->Description));
+	router.Route(ClientItemDescriptionProperty::Create(Item->Description));
 	float quality = Data->Unknown_688830()->Get_Quality(Slot);
 	if (quality != -1.0f) {
 		int level;
@@ -50,7 +50,7 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 		} else {
 			level = 1;
 		}
-		RefCountPtr<ClientItemPropertyClass> quality_property = ClientItemPropertyAttributePercentClass::Create(0, "Quality", "Quality of this item compared to others of its kind", 0.0f, 1.0f, quality, level);	// NAME 1 [quality_property, structure_property]: neutral
+		RefCountPtr<ClientItemPropertyClass> quality_property = ClientItemPercentAttributeProperty::Create(0, "Quality", "Quality of this item compared to others of its kind", 0.0f, 1.0f, quality, level);	// NAME 1 [quality_property, structure_property]: neutral
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(quality_property));
 		float structure = Data->Unknown_688830()->Get_Structure(Slot);
 		if (structure != -1.0f) {
@@ -68,7 +68,7 @@ void ClientItemPropertyBuilderClass::Build_Basic_Properties(UIItemExaminationPro
 				level = 0;
 				tooltip = "This item is no longer operational and must be repaired.";
 			}
-			RefCountPtr<ClientItemPropertyClass> structure_property = ClientItemPropertyAttributePercentClass::Create(6, "Structure", tooltip, 0.0f, 1.0f, structure, level);
+			RefCountPtr<ClientItemPropertyClass> structure_property = ClientItemPercentAttributeProperty::Create(6, "Structure", tooltip, 0.0f, 1.0f, structure, level);  // NAME 2 builder: what it holds
 			router.Route(RefCountPtr<const ClientItemPropertyClass>(structure_property));
 		}
 	}
@@ -173,7 +173,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 
 
 			G_ASSERT(ok);
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeStringClass::Create(10, "Ammo", "", "Ammunition required for this weapon", 0, ammo));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemStringAttributeProperty::Create(10, "Ammo", "", "Ammunition required for this weapon", 0, ammo));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -187,7 +187,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			int profession = 0;
 			template_info->Get_Int(ITEM_INFO_PROFESSION_RESTRICTIONS, &profession);
 			if (profession != 0) {
-				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialProfessionRequirementClass::Create(SpaceClient, profession));  // NAME 2 builder: Route argument
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemProfessionRequirementProperty::Create(SpaceClient, profession));  // NAME 2 builder: Route argument
 				router.Route(property);
 			}
 			break;
@@ -298,7 +298,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Energy Use", "units", "Energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Energy Use", "units", "Energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -321,7 +321,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Energy Drain", "units/sec", "Energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Energy Drain", "units/sec", "Energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -382,7 +382,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Maneuverability", "units", "Ability to defeat anti-missile systems", 0, (float)base, (float)actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Maneuverability", "units", "Ability to defeat anti-missile systems", 0, (float)base, (float)actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -405,7 +405,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Max Power", "units", "Maximum amount of power this reactor can hold", 0, (float)base, (float)actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Max Power", "units", "Maximum amount of power this reactor can hold", 0, (float)base, (float)actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -415,7 +415,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			template_info->Get_Int(ITEM_INFO_RACE, &race);
 			const std::pair<int, int> requirement = std::make_pair(race_restrictions, race);  // NAME 2 builder: the two inputs to the race requirement
 			if (requirement.second != 0 || requirement.first != 0) {
-				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialRaceRequirementClass::Create(SpaceClient, requirement.first, requirement.second));  // NAME 2 builder
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemRaceRequirementProperty::Create(SpaceClient, requirement.first, requirement.second));  // NAME 2 builder
 				router.Route(property);
 			}
 			break;
@@ -450,7 +450,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Recharge", "units/sec", "The amount of energy regenerated per second.", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Recharge", "units/sec", "The amount of energy regenerated per second.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -531,7 +531,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Shield Use", "units", "Shield energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Shield Use", "units", "Shield energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -577,7 +577,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 0;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Shield Drain", "units/sec", "Shield energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Shield Drain", "units/sec", "Shield energy required to activate item", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -594,7 +594,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Recharge", "units/sec", "The amount of shield energy regenerated per second.", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Recharge", "units/sec", "The amount of shield energy regenerated per second.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -723,7 +723,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(6, "Warp Drain", "units/sec", "How fast engine will drain reactor when in free warp (warping with no target.)", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(6, "Warp Drain", "units/sec", "How fast engine will drain reactor when in free warp (warping with no target.)", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -742,7 +742,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 				if (mode_flags & MODE_DISMANTLE_BF) modes.push_back("Dismantle");
 				if (mode_flags & MODE_REFINING_BF) modes.push_back("Refining");
 				std::string text = String_Join(modes, ", ");
-				RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeStringClass::Create(6, "Mode", "", "Which activities this Override item benefits", 0, text));  // NAME 2 builder: Route argument
+				RefCountPtr<ClientItemPropertyClass> property(ClientItemStringAttributeProperty::Create(6, "Mode", "", "Which activities this Override item benefits", 0, text));  // NAME 2 builder: Route argument
 				RefCountPtr<const ClientItemPropertyClass> route = property; router.Route(route);
 			}
 			break;
@@ -777,7 +777,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributeFloatClass::Create(7, "Build Value", "levels", "Improvement in Build/Refine ability when used.", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemFloatAttributeProperty::Create(7, "Build Value", "levels", "Improvement in Build/Refine ability when used.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
@@ -800,7 +800,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 					level = 2;
 				}
 			}
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertyAttributePercentClass::Create(8, "Critical", "Improvement in chances for a Critical Success when used.", 0, base, actual, level));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemPercentAttributeProperty::Create(8, "Critical", "Improvement in chances for a Critical Success when used.", 0, base, actual, level));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}

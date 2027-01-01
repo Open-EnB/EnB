@@ -19,13 +19,13 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributePercentClass : public ClientItemPropertyAttributeClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_attribute_percent.cpp
+class ClientItemPercentAttributeProperty : public ClientItemAttributeProperty  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	static RefCountPtr<ClientItemPropertyAttributePercentClass> Create(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520B20 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 30 and 31)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, unknown 1 neutral, base 1 neutral, actual 1 neutral, level 1 neutral]: as the icon's / the FAIL_IFs' / the builder's
+	static RefCountPtr<ClientItemPercentAttributeProperty> Create(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520B20 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 30 and 31)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, unknown 1 neutral, base 1 neutral, actual 1 neutral, level 1 neutral]: as the icon's / the FAIL_IFs' / the builder's
 
-	ClientItemPropertyAttributePercentClass(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520D00	// NAME 3 agree qwen+sonnet
-	virtual ~ClientItemPropertyAttributePercentClass();	// 0x520E70 (deleting 0x520E40)
+	ClientItemPercentAttributeProperty(int sort, const std::string &label, const std::string &tooltip, int unknown, float base, float actual, int level);	// 0x520D00	// NAME 3 agree qwen+sonnet [sort 2, label 2, tooltip 2, unknown 1 neutral, base 2, actual 2, level 2]
+	virtual ~ClientItemPercentAttributeProperty();	// 0x520E70 (deleting 0x520E40)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::string Unknown_14();	// +0x14 0x520E90 ('%0.0f%%' of Actual * 100)  // NAME 1: neutral (D10)
 
 	float Base;	// +0x44  // NAME 3 agree qwen+sonnet: the builder's base

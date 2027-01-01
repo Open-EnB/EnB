@@ -30,9 +30,9 @@ UIItemExaminationOptionsClass::~UIItemExaminationOptionsClass()
 	List = NULL;
 }
 
-void UIItemExaminationOptionsClass::Add_Option(ClientItemPropertyOptionClass *option)
+void UIItemExaminationOptionsClass::Add_Option(ClientItemOptionProperty *option)
 {
-	RefCountPtr<ClientItemPropertyOptionClass> ptr = Create_Peek(option);
+	RefCountPtr<ClientItemOptionProperty> ptr = Create_Peek(option);  // NAME 2 builder: what it holds
 	Options.push_back(ptr);
 }
 
@@ -42,7 +42,7 @@ void UIItemExaminationOptionsClass::Rebuild()
 	if (Options.size() != 0) {
 		Add_Element(Frame);
 		std::sort(Options.begin(), Options.end());
-		for (std::vector< RefCountPtr<ClientItemPropertyOptionClass> >::iterator it = Options.begin(); it != Options.end(); ++it) {
+		for (std::vector< RefCountPtr<ClientItemOptionProperty> >::iterator it = Options.begin(); it != Options.end(); ++it) {  // NAME 2 builder: what it holds
 			RefCountPtr<ItemOptionObject> option = Create_NEW(new ItemOptionObject(*it, Listener));
 			List->Add_Element(option);
 		}
@@ -56,14 +56,14 @@ void UIItemExaminationOptionsClass::Clear()
 	Options.clear();
 }
 
-ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionClass> &option, GadgetCollectionInterface *listener) :
+ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &option, GadgetCollectionInterface *listener) :
 	HorizontalDynamicWindow(6),
 	Option(option),
 	Listener(listener),
 	Gadget(NULL)
 {
 	const RectClass minimum(0, 0, 24.0f, 0.0f);	// NAME 2 builder: minimum width with no height requirement
-	static Vector2 min_size = minimum.Lower_Right() - minimum.Upper_Left();	// NAME 2 builder: 0x535CB0 passes this to Set_Desired_Size
+	static Vector2 minimum_size = minimum.Lower_Right() - minimum.Upper_Left();	// NAME 2 builder: order-fit, provisional (.bss key before icon_size, 0x535CB0 passes this to Set_Desired_Size); was min_size
 	const RectClass button(0, 0, 16.0f, 16.0f);	// NAME 2 builder: bounds of the toggle passed to Create
 	static Vector2 icon_size = button.Lower_Right() - button.Upper_Left();	// NAME 2 builder; was button_size: order-fit (bssorder: the client puts it before the guard, 3 variables; a weak tiebreak)
 	std::vector<std::string> textures;
@@ -71,7 +71,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	textures.push_back("if_check_off.tga");
 	textures.push_back("if_check_on.tga");
 	Toggle = ToggleButtonDynamicWindow::Create(textures, icon_size, listener, 0);
-	Toggle->Set_Desired_Size(min_size);
+	Toggle->Set_Desired_Size(minimum_size);
 	Toggle->Set_State(option->Unknown_14() ? 1 : 0);
 	Get_Signal_Map_Instance().Add(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
 	Add_Element(Toggle);
@@ -185,7 +185,7 @@ void ItemOptionObject::On_Toggle_State(ToggleButtonStateEvent *event, ToggleButt
 **	Partial (IE1, run 2026-11-05-night): the options panel's constructor 0x5352D0, destructor 0x5357E0 (deleting 0x5357B0),
 **	Add_Option 0x535970, Rebuild 0x535A10 and Clear 0x535BF0 exact, with
 **	the copies they bring: Create_NEW 0x536610, std::_Sort_0 0x536B20 / _Sort 0x537080 / copy_backward
-**	0x536ED0 over the options and RefCountPtr<ClientItemPropertyOptionClass>'s copy 0x536EA0, assignment
+**	0x536ED0 over the options and RefCountPtr<ClientItemOptionProperty>'s copy 0x536EA0, assignment
 **	0x536A80 and destructor 0x5365E0. IE3 (run 2026-11-10): the row's destructor 0x5362F0 (deleting 0x5362C0) and
 **	its toggle callback 0x536450 exact with the MemberCallback's slots 0x536F70-0x537050, and the row's constructor
 **	0x535CB0 (the MemberCallback's constructor 0x536F40 out of line: four dead size() reads spend the client's inline

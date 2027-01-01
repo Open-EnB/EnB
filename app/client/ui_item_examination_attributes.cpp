@@ -28,17 +28,17 @@ UIItemExaminationAttributesClass::~UIItemExaminationAttributesClass()
 	List = NULL;
 }
 
-void UIItemExaminationAttributesClass::Add_Attribute(ClientItemPropertyAttributeClass *attribute)
+void UIItemExaminationAttributesClass::Add_Attribute(ClientItemAttributeProperty *attribute)
 {
-	RefCountPtr<ClientItemPropertyAttributeClass> ptr = Create_Peek(attribute);
+	RefCountPtr<ClientItemAttributeProperty> ptr = Create_Peek(attribute);  // NAME 2 builder: what it holds
 	Attributes.push_back(ptr);
 }
 
 void UIItemExaminationAttributesClass::Rebuild()
 {
 	std::sort(Attributes.begin(), Attributes.end());
-	for (std::vector< RefCountPtr<ClientItemPropertyAttributeClass> >::iterator it = Attributes.begin(); it != Attributes.end(); ++it) {
-		RefCountPtr<UIItemExaminationAttributeClass> row = Create_NEW(new UIItemExaminationAttributeClass(*it, Listener));
+	for (std::vector< RefCountPtr<ClientItemAttributeProperty> >::iterator it = Attributes.begin(); it != Attributes.end(); ++it) {  // NAME 2 builder: what it holds
+		RefCountPtr<ItemAttributeObject> row = Create_NEW(new ItemAttributeObject(*it, Listener));  // NAME 2 builder: what it holds
 		List->Add_Element(row);
 	}
 }
@@ -49,16 +49,16 @@ void UIItemExaminationAttributesClass::Clear()
 	Attributes.clear();
 }
 
-UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountPtr<ClientItemPropertyAttributeClass> &attribute, GadgetCollectionInterface *listener) :
+ItemAttributeObject::ItemAttributeObject(const RefCountPtr<ClientItemAttributeProperty> &attribute, GadgetCollectionInterface *listener) :
 	HorizontalDynamicWindow(6),
 	Listener(listener),
 	Gadget(NULL)
 {
 	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("ATTRIBUTE00_IEI00", attribute->Label, 0x12);
 	Add_Element(label);
-	static Vector2 value_size(65.0f, 0.0f);
+	static Vector2 value_column_size(65.0f, 0.0f);	// NAME 2 builder: order-fit, provisional (.bss key after the guard); was value_size
 	RefCountPtr<HorizontalDynamicWindow> value = Create_NEW(new HorizontalDynamicWindow(0));
-	value->Set_Desired_Size(value_size);
+	value->Set_Desired_Size(value_column_size);
 	RefCountPtr<DynamicWindowTextClass> amount = DynamicWindowTextClass::Create("ATTRIBUTE00_VAR_IEI00", attribute->Unknown_14() + " ", 0x10);
 	value->Add_Element(amount);
 	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);
@@ -73,7 +73,7 @@ UIItemExaminationAttributeClass::UIItemExaminationAttributeClass(const RefCountP
 	}
 }
 
-UIItemExaminationAttributeClass::~UIItemExaminationAttributeClass()
+ItemAttributeObject::~ItemAttributeObject()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 	if (Gadget != NULL) {
 		Listener->Unknown84_0C(Gadget);
@@ -94,7 +94,7 @@ UIItemExaminationAttributeClass::~UIItemExaminationAttributeClass()
 **	Add_Attribute 0x5331B0, Rebuild 0x533250 and Clear 0x5333B0 exact, with the copies they bring. The constructor
 **	needs the minimum size as a named Vector2 (a temporary gives a frame 4 bytes larger); the destructor needs
 **	Set_Contents(NULL), clear() and List = NULL (erase(begin, end) or RefCountPtr<>() temporaries change what VC6
-**	inlines in its erase). IE3 (run 2026-11-10): the row UIItemExaminationAttributeClass, constructor 0x533450
+**	inlines in its erase). IE3 (run 2026-11-10): the row ItemAttributeObject, constructor 0x533450
 **	(its value column's minimum size a function-local static, guard 0xBE5A60), destructor 0x533AC0 and deleting
 **	0x533A90 exact: label, value and units texts, the tooltip on a DynamicWindowElementGadgetClass (0x6686F0).
 */

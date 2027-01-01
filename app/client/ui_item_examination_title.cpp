@@ -30,12 +30,12 @@ void UIItemExaminationTitleClass::Clear()
 	Subtitles->Remove_All(true);
 }
 
-void UIItemExaminationTitleClass::Set_Name(const ClientItemPropertyNameClass &name)
+void UIItemExaminationTitleClass::Set_Name(const ClientItemNameProperty &name)
 {
 	Text->Set_Text(name.Get_Name());
 }
 
-void UIItemExaminationTitleClass::Set_Icon(const ClientItemPropertyIconClass &icon)
+void UIItemExaminationTitleClass::Set_Icon(const ClientItemIconProperty &icon)
 {
 	Icon->Set_Texture(icon.IconTexture);
 }
@@ -78,7 +78,7 @@ void UIItemExaminationTitleClass::Set_Icon(const ClientItemPropertyIconClass &ic
 
 
 
-void UIItemExaminationTitleClass::Set_Subtitles(const ClientItemPropertyTypeClass &info)
+void UIItemExaminationTitleClass::Set_Subtitles(const ClientItemTypeProperty &info)
 {
 	Subtitles->Remove_All(true);
 	char level[32];

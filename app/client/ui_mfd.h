@@ -9,7 +9,7 @@
 #include "fontmanager.h"
 
 class MFDInterface;
-class UIMFDItemClass;
+class MFDMonitorBase;
 class ClientObjectClass;
 class GadgetClass;
 
@@ -60,7 +60,7 @@ public:
 	virtual int Unknown_8C() { return(5); }				// +0x8C 0x5BBB30
 	virtual void Unknown_90() = 0;						// +0x90 (0x5BE860 / 0x5BECF0: the two lines' types for the object)
 
-	void Add_Item(UIMFDItemClass *item);				// 0x5BBCF0  // NAME 2: what it does
+	void Add_Item(MFDMonitorBase *item);				// 0x5BBCF0  // NAME 2 [item 2]: what it does
 	void Set_RObj(RenderObjClass *robj);				// 0x5BBF20 (inlined into the constructor; G_ASSERT '!RObj')  // NAME 2 [Set_RObj]: what it does
 	bool Unknown_5BCB00();								// 0x5BCB00 (the current item's slot +0x18)
 	void Unknown_5BCB30();								// 0x5BCB30 (on to the next item that can be shown)
@@ -91,7 +91,7 @@ public:
 	RenderObjClass *RObj;								// +0xA0  // NAME 5: the client's assert
 	LayerClass Layer;									// +0xA4
 	PowerDisplayClass *UnknownC8;  // NAME 1 neutral: +0xC8 (0x28 bytes: 0x5DBFC0 in 0x5BBF70; the destructor deletes it)
-	std::vector<UIMFDItemClass *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 3 agree qwen+sonnet: what it holds
+	std::vector<MFDMonitorBase *> Items;				// +0xCC (its allocator; +0xD0 / +0xD4 / +0xD8 the pointers)  // NAME 3 agree qwen+sonnet: what it holds
 	bool UnknownDC;										// +0xDC (0x5BC940: the current item shown once again)
 	int CurrentItemIndex;										// +0xE0 (the index into Items)  // NAME 3 agree qwen+sonnet; was Current: what it holds
 	int UnknownE4;										// +0xE4
@@ -101,11 +101,11 @@ public:
 
 // What the display's vector holds (vtable 0xAF34DC, deleting destructor 0x5BBC90, 12 slots; the constructor 0x5BB720 makes
 // one directly with this as Owner, the subclasses' Unknown_54 add theirs)
-class UIMFDItemClass	// NAME 1: neutral (D10)
+class MFDMonitorBase  // NAME 5 thunk confirmed: name-bounties-tried.tsv 2027-01-01
 {
 public:
-	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 3 agree qwen+sonnet [owner 3 agree]: what it holds
-	virtual ~UIMFDItemClass() {}						// 0x5BBC90  // NAME 1: neutral (D10)
+	MFDMonitorBase(MFDInterface *owner) : Owner(owner) {}	// NAME 3 agree qwen+sonnet [owner 3 agree]: what it holds
+	virtual ~MFDMonitorBase() {}						// 0x5BBC90  // NAME 1: neutral (D10)
 	virtual void Unknown_04(ClientObjectClass *object) {}	// +0x04 0x5BBB50 (0x5BC9E0: the display's new object)  // NAME 2 [object 2]: what 0x5BC9E0 passes
 	virtual void Unknown_08() {}						// +0x08 0x5BBB70 (0x5BC940, 0x5BCB30: shown)  // NAME 1: neutral (D10)
 	virtual void Unknown_0C() {}						// +0x0C 0x5BBB90 (0x5BC5A0, 0x5BC940, 0x5BC9E0: hidden)  // NAME 1: neutral (D10)

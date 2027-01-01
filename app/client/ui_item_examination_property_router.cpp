@@ -64,31 +64,31 @@ void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyClass *proper
 	G_ASSERT(0);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyNameClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemNameProperty *property)
 {
 	Title.Set_Name(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyCategoryClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemCategoryProperty *property)
 {
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyIconClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemIconProperty *property)
 {
 	Title.Set_Icon(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyTypeClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemTypeProperty *property)
 {
 	Title.Set_Subtitles(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyDescriptionClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemDescriptionProperty *property)
 {
 	Description.Set_Description(property->Description);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyAttributeClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemAttributeProperty *property)
 {
 	Attributes.Add_Attribute(property);
 }
@@ -98,7 +98,7 @@ void UIItemExaminationPropertyRouterClass::Visit(ClientItemSpecialProperty *prop
 	Specials.Add_Special(property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyOptionClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemOptionProperty *property)
 {
 	Options.Add_Option(property);
 }

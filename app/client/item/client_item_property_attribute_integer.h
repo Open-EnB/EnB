@@ -19,7 +19,7 @@
 #include "client_item_property_attribute.h"
 #include <string>
 
-class ClientItemPropertyAttributeIntegerClass : public ClientItemPropertyAttributeClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_attribute_integer.cpp
+class ClientItemPropertyAttributeIntegerClass : public ClientItemAttributeProperty  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for client_item_property_attribute_integer.cpp
 {
 public:
 	static RefCountPtr<ClientItemPropertyAttributeIntegerClass> Create(int sort, const std::string &label, const std::string &units, const std::string &tooltip, int unknown, int base, int actual, int level);	// 0x520790 (FAIL_IFs 'label.empty()', 'tooltip.empty()', lines 31 and 32)  // NAME 3 agree qwen+sonnet [label 2 builder, tooltip 2 builder, sort 1 neutral, units 1 neutral, unknown 1 neutral, base 1 neutral, actual 1 neutral, level 1 neutral]: as the icon's / the FAIL_IFs' / the builder's

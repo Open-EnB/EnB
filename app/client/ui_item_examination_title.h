@@ -24,9 +24,9 @@ public:
 	virtual ~UIItemExaminationTitleClass();													// +0x04 0x539E80 (deleting 0x539E50)  // NAME 2 builder
 
 	void Clear();																			// 0x539F70 (the name emptied, the subtitles removed)  // NAME 3 agree qwen+sonnet: as the options panel's
-	void Set_Name(const ClientItemPropertyNameClass &name);								// 0x53A0A0  // NAME 1 [Set_Name, name]: what it does
-	void Set_Icon(const ClientItemPropertyIconClass &icon);							// 0x53A2C0  // NAME 1 [Set_Icon, icon]: what it does
-	void Set_Subtitles(const ClientItemPropertyTypeClass &info);					// 0x53A2F0 (FAIL_IFs '!text')  // NAME 1 [Set_Subtitles, info]: what it does
+	void Set_Name(const ClientItemNameProperty &name);								// 0x53A0A0  // NAME 1 [Set_Name, name]: what it does
+	void Set_Icon(const ClientItemIconProperty &icon);							// 0x53A2C0  // NAME 1 [Set_Icon, icon]: what it does
+	void Set_Subtitles(const ClientItemTypeProperty &info);					// 0x53A2F0 (FAIL_IFs '!text')  // NAME 1 [Set_Subtitles, info]: what it does
 
 protected:
 	RefCountPtr<IconDynamicWindow> Icon;												// +0x64 (the item's icon, 32 x 32)  // NAME 3 agree qwen+sonnet: what it holds

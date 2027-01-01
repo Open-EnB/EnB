@@ -46,3 +46,17 @@ SkillAbilityNamesDatabase	SkillAbilityDatabase	FOUND 6/10	vessellaj #838	2026-12
 RenderObjTargetClass	MovableRenderObjectInterface	FOUND 9/9	vessellaj #842	2026-12-29
 Packet_7535Class	GameEditorKVRequestPacketClass	FOUND 9/9	vessellaj #851	2026-12-30
 Packet_7536Class	GameEditorKVCancelPacketClass	FOUND 9/9	vessellaj #852	2026-12-30
+ClientItemPropertyOptionClass	ClientItemOptionProperty	FOUND 17/27	nam	2027-01-01
+ClientItemPropertyAttributeClass	ClientItemAttributeProperty	FOUND 15/26	nam	2027-01-01
+ClientItemPropertyTypeClass	ClientItemTypeProperty	FOUND 5/16	nam	2027-01-01
+ClientItemPropertyNameClass	ClientItemNameProperty	FOUND 5/15	nam	2027-01-01
+ClientItemPropertyIconClass	ClientItemIconProperty	FOUND 4/14	nam	2027-01-01
+ClientItemPropertyCategoryClass	ClientItemCategoryProperty	FOUND 4/13	nam	2027-01-01
+ClientItemPropertyDescriptionClass	ClientItemDescriptionProperty	FOUND 5/13	nam	2027-01-01
+ClientItemPropertyAttributeFloatClass	ClientItemFloatAttributeProperty	FOUND 5/9	nam	2027-01-01
+ClientItemPropertyAttributePercentClass	ClientItemPercentAttributeProperty	FOUND 5/9	nam	2027-01-01
+ClientItemPropertyAttributeStringClass	ClientItemStringAttributeProperty	FOUND 5/9	nam	2027-01-01
+ClientItemPropertySpecialProfessionRequirementClass	ClientItemProfessionRequirementProperty	FOUND 4/9	nam	2027-01-01
+ClientItemPropertySpecialRaceRequirementClass	ClientItemRaceRequirementProperty	FOUND 4/9	nam	2027-01-01
+UIMFDItemClass	MFDMonitorBase	FOUND 9/22	nam	2027-01-01
+UIItemExaminationAttributeClass	ItemAttributeObject	FOUND 2/2 (not on the board; tryname.py chance 4.5e-07, guard .bss key in the client window)	nam	2027-01-01
