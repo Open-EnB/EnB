@@ -365,7 +365,7 @@ USE_VX_VTBL_CONTRA = True
 USE_VX_SAME_TARGETS = True
 # VX P2: an exact virtual that shares its address with another symbol is not credited there when a client table of its
 # own class, placed by the run (one known address, not `vx_table_foreign`), holds another function at its slot
-# (client_item_property_special_maker.obj's Get_Lines matched 0x52BC30, ClientItemPropertySpecialEffectClass's; the
+# (client_item_property_special_maker.obj's Get_Lines matched 0x52BC30, ClientItemEffectProperty's; the
 # maker's table 0xAEDF00, stored by its exact constructor 0x52C980, holds 0x52CBF0 at that slot): `vx_slot_contradicted`
 USE_VX_SLOT_CONTRA = True
 # D246 (WA, run 2026-11-17b): an exact COMDAT copy at an address another symbol is also exact at is not credited there
