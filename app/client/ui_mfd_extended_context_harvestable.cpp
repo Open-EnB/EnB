@@ -1,12 +1,12 @@
 // Earth & Beyond client (reconstruction): app\client\ui_mfd_extended_context_harvestable.cpp (per the client's asserts)
 #include <stdio.h>
 #include <string>
+#include "shared/auxdata/aux_harvestable_player.h"
 #include "ui_mfd_extended_context_harvestable.h"
 #include "sclient.h"
 #include "client.h"
 #include "co.h"
 #include "fontdatabase.h"
-#include "shared/auxdata/aux_harvestable_player.h"
 #include "..\shared\g_assert.h"
 #include "shared/auxdata/auxdata.h"
 #include "shared/auxdata/delta_item_array.h"
@@ -265,4 +265,6 @@ void UIMFDExtendedContextHarvestableClass::Update_Index_Map()
 **	The unit's own header comes before sclient.h (IM4, run 2026-12-13): it puts vector<int>::operator= at
 **	0x5C0970 in the unit's template round, as the client has it (instances follow the order their classes are
 **	completed; with the header after auxdata.h it came 0x30 early).
+**	aux_harvestable_player.h comes before both (2027-01-01): inv_data_peek.h, in the unit's own header, includes the item
+**	classes, which would number DeltaTemplate<float> second; the client's numbering 0x5C0FD0 has the skill classes first.
 */
