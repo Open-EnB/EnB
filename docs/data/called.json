@@ -5047,6 +5047,12 @@
 "data:?CurrentCaps@DX8Wrapper@@1PAVDX8Caps@@A": [
 "0xC006A0"
 ],
+"data:?SubTitleFileName@SubTitleManagerClass@@0VStringClass@@A": [
+"0xC40B20"
+],
+"data:?SubTitleFontName@SubTitleManagerClass@@0VStringClass@@A": [
+"0xC40B1C"
+],
 "data:?TheInstance@WW3DAssetManager@@1PAV1@A": [
 "0xBFAEE0"
 ],
@@ -8842,7 +8848,7 @@
 "??3@YAXPAX@Z": [
 "0x4E9D10"
 ],
-"??4Matrix3@@QAEAAV0@ABVMatrix3D@@@Z": [
+"??4Matrix3x3@@QAEAAV0@ABVMatrix3D@@@Z": [
 "0x8C3C70"
 ],
 "??4MeshGeometryClass@@QAEAAV0@ABV0@@Z": [
@@ -8947,10 +8953,10 @@
 "?Invalidate_Cached_Render_States@DX8Wrapper@@SAXXZ": [
 "0x921C20"
 ],
-"?Multiply@Matrix3@@SAXABVMatrix3D@@ABV1@PAV1@@Z": [
+"?Multiply@Matrix3x3@@SAXABVMatrix3D@@ABV1@PAV1@@Z": [
 "0x8C3CF0"
 ],
-"?Multiply@Matrix4@@SAXABV1@0PAV1@@Z": [
+"?Multiply@Matrix4x4@@SAXABV1@0PAV1@@Z": [
 "0x8DE8F0"
 ],
 "?Open_Chunk@ChunkLoadClass@@QAE_NXZ": [
@@ -9151,22 +9157,22 @@
 "data:?Vertex_Shader_Constants@DX8Wrapper@@1PAVVector4@@A": [
 "0xBFFEF0"
 ],
-"data:?View_Projection_Matrix@Shd6BumpDiffClass@@1VMatrix4@@A": [
+"data:?View_Projection_Matrix@Shd6BumpDiffClass@@1VMatrix4x4@@A": [
 "0xC40900"
 ],
-"data:?View_Projection_Matrix@Shd6BumpSpecClass@@1VMatrix4@@A": [
+"data:?View_Projection_Matrix@Shd6BumpSpecClass@@1VMatrix4x4@@A": [
 "0xC40A10"
 ],
-"data:?View_Projection_Matrix@Shd7BumpDiffClass@@1VMatrix4@@A": [
+"data:?View_Projection_Matrix@Shd7BumpDiffClass@@1VMatrix4x4@@A": [
 "0xC40948"
 ],
-"data:?View_Projection_Matrix@Shd7BumpSpecClass@@1VMatrix4@@A": [
+"data:?View_Projection_Matrix@Shd7BumpSpecClass@@1VMatrix4x4@@A": [
 "0xC40A58"
 ],
-"data:?View_Projection_Matrix@Shd8BumpDiffClass@@1VMatrix4@@A": [
+"data:?View_Projection_Matrix@Shd8BumpDiffClass@@1VMatrix4x4@@A": [
 "0xC409A0"
 ],
-"data:?View_Projection_Matrix@Shd8BumpSpecClass@@1VMatrix4@@A": [
+"data:?View_Projection_Matrix@Shd8BumpSpecClass@@1VMatrix4x4@@A": [
 "0xC40AC0"
 ],
 "data:?_FactoryListHead@ShdDefManagerClass@@0PAVShdDefFactoryClass@@A": [

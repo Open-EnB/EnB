@@ -39,16 +39,6 @@
 #include <string>	/* hash_set<string>'s equal_to needs <string>'s operator== (hash_map.h takes only <xstring>) */
 #include "hash_map.h"
 
-namespace std {
-
-/* stl_function.h */
-template <class _Tp>
-struct identity : public unary_function<_Tp,_Tp> {
-	const _Tp& operator()(const _Tp& __x) const { return __x; }
-};
-
-}
-
 #include "stl_hash_set.h"
 
 #endif /* __ENB_SGISTL_HASH_SET_H */
