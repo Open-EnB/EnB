@@ -27,9 +27,9 @@ public:
 	ParticleJetEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *emitter, float min_lifetime);	// 0x6ECC50 (FAIL_IFs '!Emitter' l.18, 'ForwardVelocity < 0.01f' l.37)  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral 3 agree qwen+sonnet, emitter 1 neutral, min_lifetime 3 agree]: effect.ini's 'MinLifetime' / the base's, the helper's
 	protected: virtual ~ParticleJetEffectClass(); public:					// +0x00 0x6ECED0 (0x6ECEA0)	// NAME 5 thunk confirmed: protected virtual destructor (MAE; its scalar deleting destructor with it), 12 of 985 slots, chance 2.5e-16
 	virtual Vector3 Get_Closest_Position(const Vector3 &position);	// +0x08 0x6ECFF0 (the line's point closest to position)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
-	virtual void Unknown_18();							// +0x18 0x6ED130 (the lifetime fitted, the emitter into the scene; FAIL_IF l.72)
-	virtual void Unknown_1C();							// +0x1C 0x6ED4F0 (the emitter aimed, its speed from the distance; FAIL_IF l.140)
-	virtual void Unknown_20();							// +0x20 0x6ED650 (the emitter out of the scene; FAIL_IF l.161)
+	virtual void On_Start();							// +0x18 0x6ED130 (the lifetime fitted, the emitter into the scene; FAIL_IF l.72)	// NAME 2 builder; was Unknown_18
+	virtual void On_Update();							// +0x1C 0x6ED4F0 (the emitter aimed, its speed from the distance; FAIL_IF l.140)	// NAME 2 builder; was Unknown_1C
+	virtual void On_End();							// +0x20 0x6ED650 (the emitter out of the scene; FAIL_IF l.161)	// NAME 2 builder; was Unknown_20
 
 	ParticleEmitterClass *Emitter;						// +0xE0  // NAME 5 assert: eff_particlejet.cpp l.18
 	float MaxLifetime;										// +0xE4 (the emitter's at the start, seconds)  // NAME 3 agree qwen+sonnet; was Lifetime: ParticleEmitterClass::Get_Lifetime's

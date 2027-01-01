@@ -236,7 +236,7 @@ bool AvatarPIPClass::Update_Avatar(const char *name, int id, AvatarClass *avatar
 	if (Avatar) {
 		if (!Avatar->UpdateMode) Avatar->Set_Update_Mode(1);
 		if (name) Avatar->Play_Chat_Command(name, true, false);
-		Avatar->Unknown_1C4();
+		Avatar->Update_Avatar();
 	}
 	if (Avatar || Model) {
 		Update_Camera(false);
@@ -244,7 +244,7 @@ bool AvatarPIPClass::Update_Avatar(const char *name, int id, AvatarClass *avatar
 		Matrix3D tm(true);
 		Vector3 target(0.0f, 0.0f, 0.0f);
 		if (Avatar) {
-			tm = Matrix3D(Avatar->Unknown330);
+			tm = Matrix3D(Avatar->MoveTransform);
 			target = tm.Get_Translation();
 			Carrier->Set_Transform(tm);
 			Avatar->Set_Transform(tm);

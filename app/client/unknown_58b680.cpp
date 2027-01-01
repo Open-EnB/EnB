@@ -127,12 +127,12 @@ void EquiptInterface::Toggle()  // NAME 2 builder
 				ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 				if (ship) {
 					visible = ship->IsHidden;
-					ship->Unknown_6FCB20(false);
+					ship->Set_Visible(false);
 				}
 				RObj2Texture r2t(Vector2i(0x100, 0x100), Vector2i(9, 9), Vector2i(0, 0));
 				TextureClass *texture = r2t.Render_TextureMap(robj);
 				if (ship) {
-					ship->Unknown_6FCB20(!visible);
+					ship->Set_Visible(!visible);
 				}
 				robj->Set_Transform(tm);
 				Unknown_495FD0(ship_model, texture, 0);

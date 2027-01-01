@@ -3198,6 +3198,15 @@
 "data:?MungeSortOnLoad@WW3D@@0_NA": [
 "0xBFAE51"
 ],
+"data:?NPCMaxTiltRate@@3MA": [
+"0xB93AE4"
+],
+"data:?NPCTiltAccelerationFactor@@3MA": [
+"0xB93ADC"
+],
+"data:?NPCTiltScale@@3MA": [
+"0xB93AEC"
+],
 "data:?Network_INI@NetworkINIClass@@2VINIClass@@A": [
 "0xBE8EA8"
 ],
@@ -3209,6 +3218,15 @@
 ],
 "data:?OverbrightModifyOnLoad@WW3D@@0_NA": [
 "0xBFAE52"
+],
+"data:?PCMaxTiltRate@@3MA": [
+"0xB93AE0"
+],
+"data:?PCTiltAccelerationFactor@@3MA": [
+"0xB93AD8"
+],
+"data:?PCTiltScale@@3MA": [
+"0xB93AE8"
 ],
 "data:?Packet_Stats@PacketStatsConnection@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@A": [
 "0xBE9008"
@@ -3598,24 +3616,6 @@
 ],
 "data:?Unknown_B90C60@@3PAHA": [
 "0xB90C60"
-],
-"data:?Unknown_B93AD8@@3MA": [
-"0xB93AD8"
-],
-"data:?Unknown_B93ADC@@3MA": [
-"0xB93ADC"
-],
-"data:?Unknown_B93AE0@@3MA": [
-"0xB93AE0"
-],
-"data:?Unknown_B93AE4@@3MA": [
-"0xB93AE4"
-],
-"data:?Unknown_B93AE8@@3MA": [
-"0xB93AE8"
-],
-"data:?Unknown_B93AEC@@3MA": [
-"0xB93AEC"
 ],
 "data:?Unknown_B9489C@@3_NA": [
 "0xB9489C"

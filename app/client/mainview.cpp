@@ -1458,7 +1458,7 @@ void MainViewClass::Unknown_512400()
 		return;
 	}
 	if (co != Get_Target_Object() && client->ChatPanel.Peek()) {
-		if (co->Unknown_6F5A40()) {
+		if (co->Is_PC()) {
 			if (co->Get_Game_ID() != client->ChatPanel->Unknown118) client->ChatPanel->Unknown_563910(co->Get_Game_ID(), true);
 		} else {
 			client->ChatPanel->Unknown_563910(0, false);
@@ -1816,7 +1816,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 			goto gen;
 		case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_PLANET: case OBJECT_TYPE_NEBULA:
 			{
-				Vector3 dir = object->Unknown_24() - eye;
+				Vector3 dir = object->Get_World_Position() - eye;	// NAME 2 builder
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
 				oolen_o = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_o;
@@ -1838,7 +1838,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 			break;
 		default: gen:
 			{
-				Vector3 dir = object->Unknown_24() - eye;
+				Vector3 dir = object->Get_World_Position() - eye;	// NAME 2 builder
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;
@@ -1912,7 +1912,7 @@ void MainViewClass::Unknown_513540(int base_asset)
 		}
 	}
 
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the backdrop's model
+	RenderObjClass *model = ClientObjectClass::Create_Base_Asset_Model(base_asset, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the backdrop's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 }

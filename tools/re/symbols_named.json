@@ -42781,5 +42781,23 @@
   "symbol": "?Resume@MeshInterfaceClass@@UAEXXZ",
   "evidence": "ui_mesh_interface.h: the empty virtual only the starbase window overrides (0x638DA0), named by a builder (NAM2, 2027-01-01)",
   "replaces": "?Unknown_8C@MeshInterfaceClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6E68A0",
+  "symbol": "?On_Start@EffectClass@@UAEXXZ",
+  "evidence": "eff_o.h: the empty virtual EffectClass calls when the effect starts, runs or ends, named by a builder (NAM3, 2027-01-01)",
+  "replaces": "?Unknown_18@EffectClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6E68C0",
+  "symbol": "?On_Update@EffectClass@@UAEXXZ",
+  "evidence": "eff_o.h: the empty virtual EffectClass calls when the effect starts, runs or ends, named by a builder (NAM3, 2027-01-01)",
+  "replaces": "?Unknown_1C@EffectClass@@UAEXXZ"
+ },
+ {
+  "address": "0x6E68E0",
+  "symbol": "?On_End@EffectClass@@UAEXXZ",
+  "evidence": "eff_o.h: the empty virtual EffectClass calls when the effect starts, runs or ends, named by a builder (NAM3, 2027-01-01)",
+  "replaces": "?Unknown_20@EffectClass@@UAEXXZ"
  }
 ]

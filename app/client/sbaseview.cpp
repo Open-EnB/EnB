@@ -791,10 +791,10 @@ void StarbaseViewClass::Place_Avatar_At_Bone(RefCountPtr<AvatarClass> avatar, co
 			Matrix3D m = avatar->Get_Transform();
 			m.Set_Translation(pos);
 			avatar->Set_Transform(m);
-			avatar->Unknown330 = m;
+			avatar->MoveTransform = m;
 		} else {
 			avatar->Set_Transform(tm);
-			avatar->Unknown330 = tm;
+			avatar->MoveTransform = tm;
 		}
 	}
 }
@@ -808,10 +808,10 @@ void StarbaseViewClass::Place_Avatar(RefCountPtr<AvatarClass> avatar, const Matr
 			Matrix3D m = avatar->Get_Transform();
 			m.Set_Translation(pos);
 			avatar->Set_Transform(m);
-			avatar->Unknown330 = m;
+			avatar->MoveTransform = m;
 		} else {
 			avatar->Set_Transform(tm);
-			avatar->Unknown330 = tm;
+			avatar->MoveTransform = tm;
 		}
 	}
 }

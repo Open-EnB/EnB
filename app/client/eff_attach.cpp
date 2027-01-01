@@ -38,9 +38,9 @@ Vector3 AttachEffectClass::Get_Closest_Position(const Vector3 &)
 }
 
 // 0x6E4BE0
-void AttachEffectClass::Unknown_18()
+void AttachEffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	UnaryEffectClass::Unknown_18();
+	UnaryEffectClass::On_Start();
 	if (Is_Flag_Set(10)) {
 		Reset_All_Texture_Mappers(RObj.Peek(), false);
 	}
@@ -53,7 +53,7 @@ void AttachEffectClass::Unknown_18()
 }
 
 // 0x6E4CC0
-void AttachEffectClass::Unknown_20()
+void AttachEffectClass::On_End()	// NAME 2 builder; was Unknown_20
 {
 	for (std::vector<RefCountPtr<RenderObjClass> >::iterator it = Copies.begin(); it != Copies.end(); it++) (*it)->Remove();
 }

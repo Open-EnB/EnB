@@ -23,13 +23,13 @@ class ClientProximityObjectClass : public ClientObjectClass, public DynamicObjec
 public:
 	ClientProximityObjectClass(ClientClass *client, int type, unsigned id);	// 0x70DBC0  // NAME 1 [client, type, id]: as the base's
 	virtual ~ClientProximityObjectClass();						// +0x00 0x70E0C0 (scalar deleting 0x70E090; thunks 0x70E2A0, 0x70E2B0)
-	virtual void Unknown_20();							// +0x20 0x70E150 (this frame's transform from slot +0x4C, then the base's update)
+	virtual void Update();							// +0x20 0x70E150 (this frame's transform from slot +0x4C, then the base's update)  // NAME 2 builder: override
 	virtual DynamicObjectClass *As_Dynamic_Object() { return(this); }	// +0x04 0x70DC90  // NAME 2 builder
-	virtual int Unknown_40() { return((int)this); }		// +0x40 0x70DCB0  // NAME 1: slot +0x40
+	virtual int As_Proximity_Object() { return((int)this); }		// +0x40 0x70DCB0  // NAME 2 builder: override; returns this
 	virtual float Get_Radius() { return(Radius); }		// +0x30 0x70DCD0  // NAME 5 thunk probable
 	virtual void Set_Radius(float radius) { DynamicObjectClass::Unknown04 = radius; ClientObjectClass::Set_Radius(radius); }	// +0x34 0x70DCF0  // NAME 5 thunk confirmed [radius 3 agree]
 	virtual const char *Get_Name() { return("Unnamed ClientProximityObject"); }	// +0x30 0x70DD20  // NAME 5 thunk confirmed
-	virtual Vector3 Unknown_24() { return(ClientObjectClass::Unknown_24()); }		// +0x24 0x70DD40  // NAME 1: slot +0x24
+	virtual Vector3 Get_World_Position() { return(ClientObjectClass::Get_World_Position()); }		// +0x24 0x70DD40  // NAME 2 builder: override
 	virtual Vector3 Unknown_48() { return(Unknown_4C().Get_X_Vector()); }			// +0x48 0x70DD70  // NAME 1: slot +0x48
 	virtual Matrix3D Unknown_4C() { return(ClientObjectClass::Unknown_28(true)); }	// +0x4C 0x70DDB0  // NAME 1: slot +0x4C
 	virtual Vector3 Unknown_2C() { return(ClientObjectClass::Unknown_2C()); }		// +0x2C 0x70DDE0  // NAME 1: slot +0x2C
@@ -55,7 +55,7 @@ class ClientSurfaceObjectClass : public ClientProximityObjectClass  // NAME 5 th
 public:
 	ClientSurfaceObjectClass(ClientClass *client, int type, unsigned id);	// 0x70E2E0 (CREATE 4 passes its SpaceClientClass, the packet's Type and GameID)  // NAME 1 [client, type, id, ClientSurfaceObjectClass 2]: as the base's
 	virtual ~ClientSurfaceObjectClass();  // NAME 2 builder: +0x00 0x70E380 (scalar deleting 0x70E350; thunks 0x70E580, 0x70E590)
-	virtual void Unknown_20();							// +0x20 0x70E4E0 (the base's, then the height above the ground)
+	virtual void Update();							// +0x20 0x70E4E0 (the base's, then the height above the ground)  // NAME 2 builder: override
 	virtual void Unknown_3C();							// +0x3C 0x70E530 (empty)
 	virtual ClientSurfaceObjectClass *Unknown_44() { return(this); }			// +0x44 0x70E330 (this)  // NAME 1 neutral [Unknown_44]: returns this, in-class before deleting dtor
 	virtual void Unknown_Dyn68(Vector3 position);			// +0x68 0x70E3F0 (the base's, then the height above the ground)  // NAME 3 agree qwen+sonnet [position]; was pos: as the base's
@@ -77,7 +77,7 @@ public:
 	virtual ~ClientTurretClass();  // NAME 2 builder: +0x00 0x70E6B0 (scalar deleting 0x70E680; thunk 0x70F030): releases the parent's bone
 	virtual void On_Attach(ClientLegoClass *parent, int slot, int child_slot);	// +0x14 0x70E780 (attached: the parent's id, its slot's bone, captured)  // NAME 5 thunk probable [parent, slot, child_slot]; was Unknown_14
 	virtual void On_Detach(ClientLegoClass *parent, int slot, int child_slot);	// +0x18 0x70E7D0 (detached: the bone released)  // NAME 5 thunk probable [parent, slot, child_slot]; was Unknown_18
-	virtual void Unknown_20();							// +0x20 0x70E850 (turns the parent's bone towards the target)
+	virtual void Update();							// +0x20 0x70E850 (turns the parent's bone towards the target)  // NAME 2 builder: override
 	void Set_Target(int id);						// 0x70E750 (cpacket.cpp's SET_TARGET 25 passes its TargetID)  // NAME 3 agree qwen+sonnet [id 1 neutral]; was Unknown_70E750: the packet's TargetID
 
 	int TargetID;										// +0x188 -1 (0x70E750: SET_TARGET's TargetID)  // NAME 3 agree qwen+sonnet: what it holds

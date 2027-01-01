@@ -107,7 +107,7 @@ void RadarSystem::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *star
 		ScanRange = 0.0f;
 	}
 	RadarSystemDataCacheClass data_cache(avatar, 0.0f);	// NAME 3 agree qwen+sonnet; was entry
-	Vector3 avatar_pos = avatar->Unknown_24();
+	Vector3 avatar_pos = avatar->Get_World_Position();	// NAME 2 builder
 	avatar->Get_Radius();
 	MouseTargeting mouse_target(Target);
 	bool on_starmap = (starmap && starmap->Is_Visible()) ? true : false;
@@ -170,7 +170,7 @@ void RadarSystem::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *star
 		FAIL_IF(!co) continue;
 		data_cache.Set_Object(co);
 		bool targetable = data_cache.Get_Is_Targetable();	// NAME 2 builder; was valid
-		bool valid = (co->Unknown_24().Is_Valid() && targetable);	// NAME 2 builder: a valid position and targetable
+		bool valid = (co->Get_World_Position().Is_Valid() && targetable);	// NAME 2 builder: a valid position and targetable
 		if (!valid) {
 			node = node->Next_Valid();
 			continue;
@@ -510,7 +510,7 @@ bool RadarSystem::Should_Show_On_Starmap(RadarSystemDataCacheClass &data_cache)
 	if (data_cache.Get_Navigation_Data()) {
 		return(true);
 	}
-	if (co->Unknown_6F5A40()) {
+	if (co->Is_PC()) {
 		RadarDataClass *rdata = data_cache.Get_Radar_Data(true);
 
 

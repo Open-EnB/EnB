@@ -610,7 +610,7 @@ void SpaceClientClass::Shutdown()
 	while (node) {
 		HashNodeClass<EffectClass *> *next = node->Next_Valid();
 		EffectList.Remove(node);
-		Unknown_6E6A90(node->Get_Record());
+		Delete_Effect(node->Get_Record());
 
 		node = next;
 	}
@@ -821,7 +821,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		((DeltaItem *)AuxData)->Clear_Changed();
 		HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
 		while (node && node->Next()) {
-			node->Get_Record()->Unknown_1C();
+			node->Get_Record()->Clear_Changed();
 			node = node->Next();
 		}
 	}
@@ -1191,7 +1191,7 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
 	while (node && node->Next()) {
-		node->Get_Record()->Unknown_20();
+		node->Get_Record()->Update();
 		node = node->Next();
 	}
 	if (!Is_In_Space()) {
@@ -1203,9 +1203,9 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	while (enode && enode->Next()) {
 		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
 		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
-		if (!effect->Unknown_6E6AD0()) {
+		if (!effect->Process_Effect()) {
 			EffectList.Remove(enode);
-			Unknown_6E6A90(effect);
+			Delete_Effect(effect);
 		}
 		enode = next;
 	}
@@ -2342,7 +2342,7 @@ void SpaceClientClass::Reset_For_Handoff()
 		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
 		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
 		EffectList.Remove(enode);
-		Unknown_6E6A90(effect);
+		Delete_Effect(effect);
 		enode = next;
 	}
 	HashNodeClass<InfluenceRegionClass *> *rnode = InfluenceList.First_Valid();	// NAME 2 builder
@@ -4546,12 +4546,12 @@ bool SpaceClientClass::Is_In_PVP() const
 	return(co->Is_In_PVP());
 }
 
-bool SpaceClientClass::Is_PVP_Flagged(ClientObjectClass *co)	// 0x74D8B0
+bool SpaceClientClass::Is_PVP_Changed(ClientObjectClass *co)	// 0x74D8B0
 {
 	ClientObjectClass *player_co = Get_Avatar();
 	FAIL_IF(!player_co) return(false);
 	FAIL_IF(!co) return(false);
-	return(player_co->Unknown_6F5F60() || co->Unknown_6F5F60());
+	return(player_co->Is_PVP_Changed() || co->Is_PVP_Changed());
 }
 
 // 0x74D950 (cpacket.cpp: CHANGE_BASE_ASSET 38, after 0x744B60, for the objects 0x6F5A40 picks): in the starbase view,
@@ -5262,7 +5262,7 @@ void SpaceClientClass::Play_Test_Effect(int index)
 	Matrix3D tm = Get_Avatar()->Unknown_28(true);
 	Vector3 position = tm.Get_Translation() + tm.Get_X_Vector() * distance;
 	for (unsigned i = 0; i < count; i++) {
-		EffectClass *effect = Unknown_6E9490(desc_id, 0, duration, i * interval - delay + CurrentTime, this, scale, hsv_shift, speedup, -1, 0);
+		EffectClass *effect = Create_Effect(desc_id, 0, duration, i * interval - delay + CurrentTime, this, scale, hsv_shift, speedup, -1, 0);	// NAME 2 builder
 		if (effect) {
 			UnaryEffectClass *unary = effect->As_Unary_Effect();
 			if (unary) {
@@ -5272,15 +5272,15 @@ void SpaceClientClass::Play_Test_Effect(int index)
 				if (binary) {
 					if (target) {
 						binary->Set_Target_Object_ID(Get_Avatar_ID());
-						binary->Unknown_30(position);
+						binary->Set_Source_Position(position);
 					} else {
 
 						if (!lego.Is_Empty()) {
-							binary->Unknown_2C(Get_Avatar_ID(), lego);
+							binary->Set_Source_Lego(Get_Avatar_ID(), lego);
 						} else {
 							binary->Set_Source_Object_ID(Get_Avatar_ID());
 						}
-						binary->Unknown_38(position);
+						binary->Set_Target_Position(position);
 					}
 				}
 			}
@@ -5317,7 +5317,7 @@ void SpaceClientClass::Show_Chat_Event(const char *name, int channel)
 		if (!object) {
 			return;
 		}
-		object->Unknown_700820(color);
+		object->Set_Masked_Color(color);
 	}
 }
 

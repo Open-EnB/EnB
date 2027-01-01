@@ -281,7 +281,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 		G_ASSERT(0);
 	}
 
-	SkyBox = ClientObjectClass::Unknown_6F5140(0x137, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));
+	SkyBox = ClientObjectClass::Create_Base_Asset_Model(0x137, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));
 	INIClass ini;
 	ini.Load("nebula.ini");
 	int red = ini.Get_Int("Room", "FogColorR", 0);

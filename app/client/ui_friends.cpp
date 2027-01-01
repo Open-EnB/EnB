@@ -645,7 +645,7 @@ void FriendsInterface::Add_Target_As_Friend()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Is_PC()) {
 		// (the packet sent through InterfaceMemberClass's inline Get_Client(): with the id read through Get_Player_ID() it keeps the name's _Tidy(false) out of line, as in the client; D10, in place of a dead PlayersInfo.size())
 		std::string name;
 		target->Get_Name(name);
@@ -757,7 +757,7 @@ ClientObjectClass *FriendsInterface::Get_Target_Player()
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
 		target = sclient->MainView->Get_Target_Object();
-		if (target == NULL || !target->Unknown_6F5A40()) {
+		if (target == NULL || !target->Is_PC()) {
 			return(NULL);
 		}
 	}

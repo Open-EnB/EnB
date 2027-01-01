@@ -3,7 +3,7 @@
 #include "..\..\wwlib\listnode.h"
 #include <string>	// the client object ends with <string>'s guard 0x73FE70 (CRT entry 588)
 #include "unknown_73fa60.h"
-#include "co.h"	// ClientObjectClass::Unknown_6F5090 (the +0x8C list)
+#include "co.h"	// ClientObjectClass::Get_Report_List (the +0x8C list)
 
 
 
@@ -51,7 +51,7 @@ void UnknownAF0DD0Class::Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, Cl
 	}
 	if (object != NULL) {
 		node->Set(this);
-		object->Unknown_6F5090()->Add_Head(node);
+		object->Get_Report_List()->Add_Head(node);
 	}
 }
 
@@ -64,6 +64,6 @@ void UnknownAF0DD0Class::Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, Cl
 **	0x73FAF0, destructor 0x73FB20, plus its base List<DataNode<UnknownAF0DD0Class *> *>'s implicit
 **	destructor 0x73FCE0 for the EH funclet 0xACAB13: ~GenericList's bytes (List's own vtable store is dead), its
 **	thunk 0x40130C apart from ~GenericList's 0x40559C, whose name misses there) and UnknownAF0DD0Class::Unknown_73FDB0 (0x73FDB0: detaches a watch node from its
-**	previous object list and links it onto object->Unknown_6F5090()). No __FILE__ string; the
+**	previous object list and links it onto object->Get_Report_List()). No __FILE__ string; the
 **	file name is provisional (D137).
 */

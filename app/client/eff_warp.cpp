@@ -25,15 +25,15 @@ WarpEffectClass::WarpEffectClass(ClientClass *client, int id, unsigned start_tim
 }
 
 // 0x6F2690
-void WarpEffectClass::Unknown_1C()
+void WarpEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	RObjEffectClass::Unknown_1C();
+	RObjEffectClass::On_Update();
 	bool fading = false;
 	if (SourceObject == NULL || ((int)SourceObject->Get_Game_ID() >= 0 && SourceObject->WarpState != 2)) {
 		UnknownDC = WWMath::Max(0.0f, UnknownDC - 0.05f);
 		fading = true;
 		if (UnknownDC < 0.1f) {
-			Unknown_6E6E30();
+			End_Now();
 			return;
 		}
 	}

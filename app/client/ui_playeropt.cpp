@@ -447,7 +447,7 @@ void PlayerOptionsInterface::Update_Target_Button()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Is_PC()) {
 		ButtonGadgets[3]->Enable(true);
 	} else {
 		ButtonGadgets[3]->Enable(false);
@@ -478,7 +478,7 @@ ClientObjectClass *PlayerOptionsInterface::Get_Current_Target()
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
 		target = sclient->MainView->Get_Target_Object();
-		if (target == NULL || !target->Unknown_6F5A40()) {
+		if (target == NULL || !target->Is_PC()) {
 			return(NULL);
 		}
 	}

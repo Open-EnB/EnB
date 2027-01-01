@@ -81,7 +81,7 @@ void ChatPanelInterface::Clienttest_Unknown_563760(int type, const std::string &
 // the destruction and takes its fakes back first; the slots +0x04-+0x18 are the base's, client.cpp's)
 // client_lego_root.cpp's lego root (app.lib) needs cbasset.ini's bone maps, which clienttest does not load: no root, as
 // before; both of co.cpp's references stand in, so client_lego_root.obj is not pulled from app.lib (no LNK2005)
-RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *) { return(RefCountPtr<ClientLegoRootClass>(NULL)); }
+RefCountPtr<ClientLegoRootClass> Create_Client_Lego_Root(ClientObjectClass *) { return(RefCountPtr<ClientLegoRootClass>(NULL)); }
 void ClientLegoRootClass::Unknown_732690() {}
 // (co.h's +0x134 AccelClass links from app.lib: accel.cpp)
 // (co.cpp's SUBPARTS 0x6FEF70 gets a sub part's lego from 0x7294D0: app.lib's unknown_7294d0.cpp)
@@ -175,7 +175,7 @@ template<> int DeltaTemplate<bool>::TypeID = 0;
 
 // ------------------------------------------------------------------------- eff_o.cpp's effect factory (OBJECT_EFFECT 9)
 
-// Unknown_6E9490 and the unary / binary ends are eff_o.cpp's real ones (app.lib); the concrete effects the
+// Create_Effect and the unary / binary ends are eff_o.cpp's real ones (app.lib); the concrete effects the
 // factory makes are clienttest.cpp's stand-ins, and effect.ini is the fixture in tests/clienttest/data
 
 // (rs_eff_p.cpp's 'effect_pass' state 0x458C10 links from app.lib)

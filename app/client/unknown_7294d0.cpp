@@ -45,7 +45,7 @@ RefCountPtr<ClientLegoInterface> Unknown_7294D0(const LegoBoneNameClass &id, int
 	return(NULL);
 }
 
-// 0x729770 (cdecl): the base asset's model (ClientObjectClass::Unknown_6F5140, no colour shift), or
+// 0x729770 (cdecl): the base asset's model (ClientObjectClass::Create_Base_Asset_Model, no colour shift), or
 // a static {-1, NULL} when there is none
 LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float scale)
 {
@@ -56,7 +56,7 @@ LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float sc
 	LegoModelInfoStruct model;
 	model.AssetId = base_asset;
 
-	model.Model = Create_Get(ClientObjectClass::Unknown_6F5140(base_asset, client, scale, Vector3(0.0f, 0.0f, 0.0f)));
+	model.Model = Create_Get(ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, Vector3(0.0f, 0.0f, 0.0f)));
 	if (model.Model == NULL) {
 		return(empty);
 	}

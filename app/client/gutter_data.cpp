@@ -88,7 +88,7 @@ void GutterDataClass::Update_Name(ClientObjectClass *co)  // NAME 5 thunk probab
 
 	std::string text("");
 	std::string level("");
-	if (co->Is_Ship() && !co->Unknown_6F5A40()) {
+	if (co->Is_Ship() && !co->Is_PC()) {
 		co->Get_Combat_Level(level);
 	}
 	if (!NameLabel) {
@@ -98,7 +98,7 @@ void GutterDataClass::Update_Name(ClientObjectClass *co)  // NAME 5 thunk probab
 	} else if (co->MaskTimer > 0.0f) {
 		NameLabel->Change_Text("\"....................\"", 0);
 		NameLabel->Unknown_6D8A80(true);
-	} else if (co->Unknown_6FFC80(text)) {
+	} else if (co->Get_Changed_Display_Name(text)) {
 		text += level;
 		NameLabel->Change_Text(text.c_str(), 0);
 		NameLabel->Unknown_6D8A80(false);
@@ -124,21 +124,21 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 	FAIL_IF(!co) return;
 	std::string text;
 	if (!GuildLabel) {
-		co->Unknown_6FFFF0(text);
+		co->Get_Guild_Label(text);
 		GuildLabel = Create_NEW(new FontSys("RADAR_NAME", 0, text.c_str()));
 		Vector3 color;
-		if (co->Unknown_700670(color)) {
+		if (co->Get_Guild_Color(color)) {
 			GuildLabel->Change_Color(color);
 		}
 		GuildLabel->Set_Hidden(text.empty());
 	} else {
-		if (!co->Unknown_700400() && !Peek_Client()->Unknown_7283F0()) {
+		if (!co->Is_Guild_Info_Changed() && !Peek_Client()->Unknown_7283F0()) {
 			goto done;
 		}
-		co->Unknown_6FFFF0(text);
+		co->Get_Guild_Label(text);
 		GuildLabel->Change_Text(text.c_str(), 0);
 		Vector3 color;
-		if (co->Unknown_700670(color)) {
+		if (co->Get_Guild_Color(color)) {
 			GuildLabel->Change_Color(color);
 		}
 		GuildLabel->Set_Hidden(text.empty());
@@ -439,7 +439,7 @@ void GutterDataClass::Update_Labels()
 		NameLabel->Unknown_6D8A80(false);
 	}
 	Vector3 guild_color;
-	if (!rdata_co->Unknown_700670(guild_color)) {
+	if (!rdata_co->Get_Guild_Color(guild_color)) {
 		GuildLabel->Change_Color(color);
 	}
 	if (!NameLabel->Peek_Scene()) {

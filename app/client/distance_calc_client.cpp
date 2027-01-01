@@ -8,7 +8,7 @@ float Unknown_7E6060(ClientObjectClass *obj_a, ClientObjectClass *obj_b)
 {
 	FAIL_IF(!obj_a) return(0.0f);
 	FAIL_IF(!obj_b) return(0.0f);
-	return(Unknown_831E90(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius()));
+	return(Unknown_831E90(obj_a->Get_World_Position(), obj_a->Get_Radius(), obj_b->Get_World_Position(), obj_b->Get_Radius()));
 }
 
 
@@ -19,7 +19,7 @@ float Get_Distance_Squared(ClientObjectClass *obj_a, ClientObjectClass *obj_b)
 {
 	FAIL_IF(!obj_a) return(0.0f);
 	FAIL_IF(!obj_b) return(0.0f);
-	return(Sphere_Distance_Squared(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius()));
+	return(Sphere_Distance_Squared(obj_a->Get_World_Position(), obj_a->Get_Radius(), obj_b->Get_World_Position(), obj_b->Get_Radius()));
 }
 
 
@@ -30,7 +30,7 @@ char Unknown_7E6200(ClientObjectClass *obj_a, ClientObjectClass *obj_b, float ra
 {
 	FAIL_IF(!obj_a) return(0x54);
 	FAIL_IF(!obj_b) return(0x60);
-	return(Unknown_831F90(obj_a->Unknown_24(), obj_a->Get_Radius(), obj_b->Unknown_24(), obj_b->Get_Radius(), range));
+	return(Unknown_831F90(obj_a->Get_World_Position(), obj_a->Get_Radius(), obj_b->Get_World_Position(), obj_b->Get_Radius(), range));
 }
 
 /*

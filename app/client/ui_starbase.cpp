@@ -117,7 +117,7 @@ UIStarbaseUnknownCCClass::~UIStarbaseUnknownCCClass()
 bool UIStarbaseUnknownCCClass::Is_Busy()
 {
 	bool r = false;	// NAME 1: neutral
-	if ((ActionFlags & 0x3E) || Avatar->Unknown318.size()) r = true;
+	if ((ActionFlags & 0x3E) || Avatar->WalkPath.size()) r = true;
 	return(r);
 }
 
@@ -707,9 +707,9 @@ void StarbaseInterface::One_Time()
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		StarbaseView->Create_Text(UnknownC0.D->GuildText, 3);
 		if (Client->Get_Guild_Name()) {
-			Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->GuildName);
+			Client->Get_Avatar()->Get_Guild_Label(UnknownC0.D->GuildName);
 			Vector3 color;
-			Client->Get_Avatar()->Unknown_700670(color);
+			Client->Get_Avatar()->Get_Guild_Color(color);
 			UnknownC0.D->GuildText->Change_Color(color);
 			// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 			UnknownC0.D->GuildRank = Client->Get_Avatar()->Get_Guild_Rank();
@@ -747,7 +747,7 @@ void StarbaseInterface::One_Time()
 							AvatarDescriptionClass desc(npc->Desc);	// NAME 2 builder
 							NPCSlots[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Get_Client()->As_Space_Client()->Peek_Environment_Map_Manager()));
 							if (NPCSlots[i]->Avatar) {
-								Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); NPCSlots[i]->Avatar->Unknown330 = tm;	// NAME 2 builder
+								Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); NPCSlots[i]->Avatar->MoveTransform = tm;	// NAME 2 builder
 								NPCSlots[i]->Avatar->Set_Update_Mode(1);
 								NPCSlots[i]->Avatar->Enable_Shadow(true);
 								NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
@@ -1025,8 +1025,8 @@ void StarbaseInterface::Activate()
 		StarbaseView->Set_Fog(RoomInfo->Unknown18, RoomInfo->FogStart, RoomInfo->FogEnd);
 	}
 	bool third = OptionManagerClass::Instance->Get_Bool("Starbase_Third_Person_Mode");
-	if ((third && !UnknownC0.D->Avatar->Unknown2F5) || (!third && UnknownC0.D->Avatar->Unknown2F5)) {
-		UnknownC0.D->Avatar->Unknown2F5 = !UnknownC0.D->Avatar->Unknown2F5;
+	if ((third && !UnknownC0.D->Avatar->IsThirdPerson) || (!third && UnknownC0.D->Avatar->IsThirdPerson)) {
+		UnknownC0.D->Avatar->IsThirdPerson = !UnknownC0.D->Avatar->IsThirdPerson;
 	}
 
 	Client->As_Space_Client()->Mouse->Set_Cursor(2);
@@ -1042,7 +1042,7 @@ void StarbaseInterface::Deactivate()
 	if (TeleportEffectID) {
 		EffectClass *effect = Client->Get_Effect(TeleportEffectID);	// NAME 2 builder: holds Client->Get_Effect(Unknown220)
 		if (effect) {
-			effect->Unknown_6E6E30();
+			effect->End_Now();
 		}
 		TeleportEffectID = 0;
 	}
@@ -1083,8 +1083,8 @@ void StarbaseInterface::Deactivate()
 			}
 		}
 	}
-	UnknownC0.D->Avatar->Unknown230 = true;
-	UnknownC0.D->Avatar->Unknown36C = false;
+	UnknownC0.D->Avatar->IsLookAroundEnabled = true;
+	UnknownC0.D->Avatar->KeepMoveTransform = false;
 	UnknownC0.D->Avatar->Enable_Shadow(false);
 	UnknownC0.D->Avatar->Clear_Teleport_Effect();
 	UnknownC0.D->Avatar->Remove();
@@ -1497,7 +1497,7 @@ bool StarbaseInterface::Process_Input(int key)
 			Activate_Target(2, key - 2);
 			return(true);
 		case 1:
-			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->Unknown318.empty()) {
+			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->WalkPath.empty()) {
 				int column = StarbaseView->Info->Style;	// NAME 2 builder
 				Clear_Mouse_Hover();
 				StarbaseView->Move_Camera_To_Bone("camera_leave", 6, false, 0);
@@ -1524,7 +1524,7 @@ bool StarbaseInterface::Process_Input(int key)
 			}
 			return(true);
 		case 0x1D:
-			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->Unknown318.empty()) {
+			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->WalkPath.empty()) {
 				if (IsAutoForward) {
 					UnknownC0.D->Avatar->Stop_Forward_Backward();
 				} else if (!(UnknownC0.D->Avatar->MoveFlags & 1)) {
@@ -1535,12 +1535,12 @@ bool StarbaseInterface::Process_Input(int key)
 			return(true);
 		case 0x1B:
 			if (UnknownC0.D->Avatar && !IsCameraReturning) {
-				UnknownC0.D->Avatar->Unknown2F5 = !UnknownC0.D->Avatar->Unknown2F5;
+				UnknownC0.D->Avatar->IsThirdPerson = !UnknownC0.D->Avatar->IsThirdPerson;
 				StarbaseView->Set_Camera_Transform(UnknownC0.D->Avatar->Get_Camera_Transform());
 				LastCameraTransform = UnknownC0.D->Avatar->Get_Camera_Transform();
 				OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Starbase_Third_Person_Mode");  // NAME 2 builder
 				if (option) {
-					option->Value = UnknownC0.D->Avatar->Unknown2F5;
+					option->Value = UnknownC0.D->Avatar->IsThirdPerson;
 				}
 			}
 			return(true);
@@ -1554,8 +1554,8 @@ bool StarbaseInterface::Process_Input(int key)
 			return(true);
 		case 0x1E:
 			if (AvatarClass *avatar = UnknownC0.D->Avatar.Peek()) {
-				avatar->Unknown310 = 0;
-				avatar->Unknown30C = 0;
+				avatar->OrbitAngle = 0;
+				avatar->TiltAngle = 0;
 			}
 			return(true);
 		case 0x21:
@@ -1662,7 +1662,7 @@ void StarbaseInterface::Resume() {
 					NPCSlots[i]->Gadget->Enable(true);
 				}
 				if (NPCSlots[i]->AmbientAvatar) {
-					NPCSlots[i]->AmbientAvatar->Unknown_78A200();
+					NPCSlots[i]->AmbientAvatar->Resume_Walk_Path();
 					NPCSlots[i]->AmbientAvatar->Set_Sequential(true);
 				}
 			}
@@ -1856,7 +1856,7 @@ void StarbaseInterface::Update_Arrival_And_Departure()
 			StarbaseFacilityClass *facility = RoomInfo->Find_Facility(UnknownC0.A); StarbaseView->Open_Interface(Unknown_B90C60[facility->Type], 0);	// NAME 2 builder
 		}
 	}
-	if (IsDeparting && UnknownC0.D->Avatar->Unknown318.empty()) {
+	if (IsDeparting && UnknownC0.D->Avatar->WalkPath.empty()) {
 		if (Get_Interface_Mesh()->Unknown_5BA320(0, false)) {
 			StarbaseView->LeaveRequested = true;
 			IsDeparting = false;
@@ -1884,7 +1884,7 @@ void StarbaseInterface::Update_Hover()
 			if (panel->UnknownEC) busy = true;
 		}
 	}
-	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting || !UnknownC0.D->Avatar->Unknown318.empty() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
+	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting || !UnknownC0.D->Avatar->WalkPath.empty() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
 		if (ExitGadget) {
 			ExitGadget->Enable(false);
 		}
@@ -2012,11 +2012,11 @@ void StarbaseInterface::Update_Movement()
 		IsMouseSteering = false;
 	}
 	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting
-		|| UnknownC0.D->Avatar->Unknown318.size() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
+		|| UnknownC0.D->Avatar->WalkPath.size() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
 		if (sclient->Mouse->Get_Cursor() != 2 && sclient->Mouse->Get_Cursor() < 0x16 && !busy) {
 			sclient->Mouse->Set_Cursor(2);
 		}
-		if (!UnknownC0.D->Avatar->Unknown318.size()) {
+		if (!UnknownC0.D->Avatar->WalkPath.size()) {
 			if (UnknownC0.D->Avatar != NULL) {
 				UnknownC0.D->Avatar->Stop_All_Movement();
 			}
@@ -2181,8 +2181,8 @@ void StarbaseInterface::Update_Movement()
 void StarbaseInterface::Update_Avatars()
 {
 	if (UnknownC0.D->Avatar) {
-		UnknownC0.D->Avatar->Unknown_1C4();
-		if (UnknownC0.D->Avatar->Unknown318.size() == 0) {
+		UnknownC0.D->Avatar->Update_Avatar();
+		if (UnknownC0.D->Avatar->WalkPath.size() == 0) {
 			Resolve_Collision(UnknownC0.D->Avatar);
 		}
 		Drop_To_Floor(UnknownC0.D->Avatar.Peek());
@@ -2190,17 +2190,17 @@ void StarbaseInterface::Update_Avatars()
 	for (int i = 0; i < 14; i++) {
 		if (NPCSlots[i]) {
 			if (NPCSlots[i]->Avatar) {
-				NPCSlots[i]->Avatar->Unknown_1C4();
+				NPCSlots[i]->Avatar->Update_Avatar();
 			}
 			if (NPCSlots[i]->AmbientAvatar) {
-				NPCSlots[i]->AmbientAvatar->Unknown_1C4();
+				NPCSlots[i]->AmbientAvatar->Update_Avatar();
 			}
 		}
 	}
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 5 assert: the 2002 build's '!savatar' (0x604230 l.1973)
-		savatar->Avatar->Unknown_1C4();
+		savatar->Avatar->Update_Avatar();
 		Drop_To_Floor(savatar->Avatar.Peek());
 	}
 }
@@ -2293,9 +2293,9 @@ void StarbaseInterface::Update_Name_Tags()
 		Position_Name_Tags(UnknownC0.D);
 		if (Client->Get_Avatar()->Get_Guild_Rank() != UnknownC0.D->GuildRank) {
 			if (Client->Is_Guilded()) {
-				Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->GuildName);
+				Client->Get_Avatar()->Get_Guild_Label(UnknownC0.D->GuildName);
 				Vector3 color;
-				Client->Get_Avatar()->Unknown_700670(color);
+				Client->Get_Avatar()->Get_Guild_Color(color);
 				UnknownC0.D->GuildText->Change_Color(color);
 				UnknownC0.D->GuildRank = Client->Get_Avatar()->Get_Guild_Rank();
 			} else {
@@ -2340,14 +2340,14 @@ void StarbaseInterface::Update_Name_Tags()
 		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->AvatarID);	// (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)  // NAME 1 neutral: restates the type
 		if (object && object->Get_Guild_Rank() != savatar->GuildRank) {
 			if (object->Is_Guilded()) {
-				object->Unknown_6FFFF0(savatar->GuildName);
+				object->Get_Guild_Label(savatar->GuildName);
 				Vector3 color;
 				if (Is_Group_Member(savatar)) {
 					color.Set(0.66f, 0.0f, 0.66f);
 				} else {
 					color.Set(0.33f, 0.33f, 0.99f);
 				}
-				object->Unknown_700670(color);
+				object->Get_Guild_Color(color);
 				savatar->GuildText->Change_Color(color);
 				savatar->GuildRank = object->Get_Guild_Rank();
 			} else {
@@ -2364,7 +2364,7 @@ void StarbaseInterface::Update_Camera()
 {
 	if (!Unknown21B && UnknownC0.D->Avatar != NULL && !IsArriving && !IsLeaving && !IsSuspended) {
 		Matrix3D tm = UnknownC0.D->Avatar->Get_Camera_Transform();	// NAME 2 builder
-		if (UnknownC0.D->Avatar->Unknown2F5 && !AwaitingCamera) {
+		if (UnknownC0.D->Avatar->IsThirdPerson && !AwaitingCamera) {
 			tm = Clip_Camera_Transform(tm);
 		}
 		if (IsCameraReturning) {
@@ -2487,7 +2487,7 @@ void StarbaseInterface::Resolve_Collision(RefCountPtr<AvatarClass> &avatar) {
 		} }
 	if (tries >= 10) {
 		tm.Set_Translation(LastFreePosition);
-		avatar->Unknown330 = tm;
+		avatar->MoveTransform = tm;
 	} else {
 		Vector3 pos = tm.Get_Translation();
 		if ((pos - LastFreePosition).Length() > 1.0f) {
@@ -2510,8 +2510,8 @@ void StarbaseInterface::Place_Own_Avatar(const Matrix3D &transform)
 	StarbaseView->Place_Avatar(UnknownC0.D->Avatar, transform, false);
 	StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, 1);
 	UnknownC0.D->Avatar->Set_Update_Mode(1);
-	UnknownC0.D->Avatar->Unknown230 = false;
-	UnknownC0.D->Avatar->Unknown36C = true;
+	UnknownC0.D->Avatar->IsLookAroundEnabled = false;
+	UnknownC0.D->Avatar->KeepMoveTransform = true;
 	UnknownC0.D->Avatar->Enable_Shadow(true);
 	UnknownC0.D->Avatar->BodyObj->Set_LOD_Bias(100.0f);
 	UnknownC0.D->Avatar->Stop_All_Movement();
@@ -2534,7 +2534,7 @@ void StarbaseInterface::Place_Own_Avatar(const Matrix3D &transform)
 	if (IsAutoForward && UnknownC0.D != NULL) {
 		UnknownC0.D->Avatar->Move_Forward(false);
 	}
-	tm = UnknownC0.D->Avatar->Unknown330;
+	tm = UnknownC0.D->Avatar->MoveTransform;
 	LastFreePosition = tm.Get_Translation();
 	StarbaseView->Is_Interface_Active();
 	UnknownC0.E = 0x40;
@@ -2563,8 +2563,8 @@ void StarbaseInterface::Place_Own_Avatar_At_Bone(const char *name, bool snap_cam
 		StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, 1);
 	}
 	UnknownC0.D->Avatar->Set_Update_Mode(1);
-	UnknownC0.D->Avatar->Unknown230 = false;
-	UnknownC0.D->Avatar->Unknown36C = true;
+	UnknownC0.D->Avatar->IsLookAroundEnabled = false;
+	UnknownC0.D->Avatar->KeepMoveTransform = true;
 	UnknownC0.D->Avatar->Enable_Shadow(true);
 	UnknownC0.D->Avatar->BodyObj->Set_LOD_Bias(100.0f);
 	UnknownC0.D->Avatar->Stop_All_Movement();
@@ -2587,7 +2587,7 @@ void StarbaseInterface::Place_Own_Avatar_At_Bone(const char *name, bool snap_cam
 	if (IsAutoForward && UnknownC0.D != NULL) {
 		UnknownC0.D->Avatar->Move_Forward(false);
 	}
-	tm = UnknownC0.D->Avatar->Unknown330;
+	tm = UnknownC0.D->Avatar->MoveTransform;
 	LastFreePosition = tm.Get_Translation();
 	if (offset) {
 		if (!StarbaseView->Is_Interface_Active()) {
@@ -2768,16 +2768,16 @@ void StarbaseInterface::Add_Avatar(int id, const Matrix3D &transform, int flags)
 	savatar->AvatarID = id;
 	savatar->Avatar = Create_Get(sclient->Get_Avatar_Object(id));
 	savatar->Avatar->Set_Transform(transform);
-	savatar->Avatar->Unknown330 = transform;
+	savatar->Avatar->MoveTransform = transform;
 	savatar->Avatar->Enable_Shadow(true);
 	savatar->Avatar->Set_Update_Mode(1);
 	savatar->Avatar->BodyObj->Set_LOD_Bias(1.0f);
 	StarbaseView->Create_Text(savatar->GuildText, 3);
 	ClientObjectClass *object = sclient->Find_Object(savatar->AvatarID);	// NAME 2 builder
 	if (object && object->Get_Guild_Name()) {
-		object->Unknown_6FFFF0(savatar->GuildName);
+		object->Get_Guild_Label(savatar->GuildName);
 		Vector3 color(0.33f, 0.33f, 0.99f);
-		object->Unknown_700670(color);
+		object->Get_Guild_Color(color);
 		savatar->GuildText->Change_Color(color);
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		savatar->GuildRank = object->Get_Guild_Rank();
@@ -2891,7 +2891,7 @@ void StarbaseInterface::Face_NPC(int index)
 		AwaitingCamera = true;
 	}
 	if (NPCSlots[index]->AmbientAvatar != NULL) {
-		NPCSlots[index]->AmbientAvatar->Unknown_78A080();
+		NPCSlots[index]->AmbientAvatar->Suspend_Walk_Path();
 		NPCSlots[index]->AmbientAvatar->Set_Sequential(false);
 		Matrix3D tm1 = NPCSlots[index]->AmbientAvatar->Get_Transform();	// NAME 1 neutral: a working transform
 		Matrix3D tm2 = UnknownC0.D->Avatar->Get_Transform();
@@ -3012,12 +3012,12 @@ void StarbaseInterface::Send_Avatar_Change()
 {
 	if (!HasLeftRoom) {
 		int flags = UnknownC0.E;	// NAME 2 builder: the packet's flags
-		if (UnknownC0.D->Avatar->Unknown2F4) {
+		if (UnknownC0.D->Avatar->IsRunning) {
 			flags |= 1;
 		}
-		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;	// NAME 2 builder [orient 2, tm 2]: the avatar's heading and transform
+		float orient; { Matrix3D tm = UnknownC0.D->Avatar->MoveTransform;	// NAME 2 builder [orient 2, tm 2]: the avatar's heading and transform
 		orient = tm.Get_Z_Rotation(); }
-		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();	// NAME 2 builder: the avatar's position
+		Vector3 position = Matrix3D(UnknownC0.D->Avatar->MoveTransform).Get_Translation();	// NAME 2 builder: the avatar's position
 		SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
 		int room = -1;	// NAME 2 builder: the room sent (-1 outside)
 		if (Room >= 0) {
@@ -3114,7 +3114,7 @@ void StarbaseInterface::Update_Leaving_Avatars()
 		entry->Time += time;
 		UIStarbaseUnknownCCClass *savatar = Find_Avatar(entry->ID);	// NAME 2 builder
 		if (savatar) {
-			if (savatar->Avatar->Unknown318.size() && entry->Time <= 10.0f) {
+			if (savatar->Avatar->WalkPath.size() && entry->Time <= 10.0f) {
 				++it;
 				continue;
 			}
@@ -3349,7 +3349,7 @@ void StarbaseInterface::Move_To_Safe_Spot()
 	Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("safe_spot");
 	tm.In_Place_Pre_Rotate_Z(The_Camera_Random.Get_Float() * (WWMATH_PI * 2.0f));
 	UnknownC0.D->Avatar->Set_Transform(tm);
-	UnknownC0.D->Avatar->Unknown330 = tm;
+	UnknownC0.D->Avatar->MoveTransform = tm;
 	Send_Avatar_Change();
 }
 
@@ -3625,7 +3625,7 @@ void StarbaseInterface::Drop_To_Floor(AvatarClass *avatar)
 {
 	CastResultStruct result;
 	Matrix3D tm(true);
-	tm.Set_Translation(Matrix3D(avatar->Unknown330).Get_Translation());
+	tm.Set_Translation(Matrix3D(avatar->MoveTransform).Get_Translation());
 
 	tm.Adjust_Z_Translation(avatar->Get_Avatar_Height(true));
 	Vector3 move(0.0f, 0.0f, -50.0f);
@@ -3638,11 +3638,11 @@ void StarbaseInterface::Drop_To_Floor(AvatarClass *avatar)
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
 	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
-		move *= result.Fraction; Matrix3D m = avatar->Unknown330;
+		move *= result.Fraction; Matrix3D m = avatar->MoveTransform;	// NAME 1 neutral
 		m.Set_Translation(tm.Get_Translation()); m.Adjust_Translation(move);
-		avatar->Unknown330 = m;
+		avatar->MoveTransform = m;
 	}
-	avatar->Unknown23C = result.SurfaceType;
+	avatar->SurfaceType = result.SurfaceType;
 }
 
 // 0x6415B0
@@ -3817,7 +3817,7 @@ void StarbaseInterface::Start_Teleport_Effect()
 {
 	Create_Ship_Object();
 	Vector3 hsv_shift(0.0f, 0.0f, 0.0f);
-	EffectClass *effect = Unknown_6E9490(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
+	EffectClass *effect = Create_Effect(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
@@ -3890,7 +3890,7 @@ void StarbaseInterface::Keep_Distance_From_NPCs()
 		for (int i = 0; i < 14; i++) {
 			if (NPCSlots[i] && NPCSlots[i]->Avatar) {
 				AvatarClass *npc = NPCSlots[i]->Avatar.Peek();	// NAME 2 builder
-				Matrix3D tm = UnknownC0.D->Avatar->Unknown330;
+				Matrix3D tm = UnknownC0.D->Avatar->MoveTransform;	// NAME 1 neutral
 				Matrix3D npc_tm = npc->Get_Transform();
 				Vector3 diff = tm.Get_Translation() - npc_tm.Get_Translation();
 				float distance = diff.Length();
@@ -3899,7 +3899,7 @@ void StarbaseInterface::Keep_Distance_From_NPCs()
 					diff.Normalize();
 					diff *= push;
 					tm.Adjust_Translation(diff);
-					UnknownC0.D->Avatar->Unknown330 = tm;
+					UnknownC0.D->Avatar->MoveTransform = tm;
 				}
 			}
 		}
@@ -4106,7 +4106,7 @@ AvatarAmbientClass *StarbaseInterface::Create_Ambient_Avatar(StarbaseNPCClass *n
 		bottom = top + 1;
 	}
 	avatar->Set_Transform(start);
-	avatar->Unknown330 = start;
+	avatar->MoveTransform = start;
 	avatar->Enable_Shadow(true);
 	avatar->Set_Update_Mode(1);
 	avatar->BodyObj->Set_LOD_Bias(1.0f);

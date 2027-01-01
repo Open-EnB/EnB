@@ -2329,7 +2329,7 @@ void ChatPanelInterface::Chat_With_Target()
 	if (sclient->MainView) {
 		co = sclient->MainView->Get_Target_Object();
 		if (!co) return;
-		if (!co->Unknown_6F5A40()) return;
+		if (!co->Is_PC()) return;
 	}
 	std::string name("");
 	co->Get_Name(name);

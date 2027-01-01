@@ -526,7 +526,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		CharacterView->Unknown_67AB20(1, "FE01C");
 		CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);
 		CharacterView->Unknown_67A440(&CharacterView->Unknown088, false);
-		CharacterView->Peek_Unknown194()->Unknown232 = true;
+		CharacterView->Peek_Unknown194()->IsFidgetDisabled = true;
 	}
 	CharacterView->Unknown_67B4F0(false);
 	Unknown_BE67BC->Load("fa_fe_avatar00.ini");
@@ -598,7 +598,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 
 		CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Get_Desc()->Race], 1);
 		CharacterView->Peek_Unknown194()->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
-		CharacterView->Peek_Unknown194()->Unknown232 = true;
+		CharacterView->Peek_Unknown194()->IsFidgetDisabled = true;
 		ShipPip->Unknown_84(Create_Peek(CharacterView->Peek_Unknown194()));
 	Show_Tab_Gadgets(0, true);
 	if (ShipPip) {
@@ -670,7 +670,7 @@ void AvatarCreationInterface::Update_Render()
 	Update_Color();
 	Rotate_Metal_Buttons();
 	ShipPip->Unknown_78();
-	((AvatarClass *)ShipPip->Peek_Model())->Unknown_1C4();
+	((AvatarClass *)ShipPip->Peek_Model())->Update_Avatar();
 }
 
 // The cases in the client's body order (jump table 0x555B20 by address: 4, 1, 2, 3, 0xF, 0x10, 0x3A, 5, 0xA, ...),
@@ -1273,7 +1273,7 @@ void AvatarCreationInterface::Switch_Gender()
 	Save_Description();
 	RefCountPtr<AvatarClass> avatar = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 	avatar->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
-	avatar->Unknown232 = true;
+	avatar->IsFidgetDisabled = true;
 	ShipPip->Unknown_84(avatar);
 	CharacterView->Stop_Speech();
 	if (avatar->Get_Desc()->Gender == 1) {

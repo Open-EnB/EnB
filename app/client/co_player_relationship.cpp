@@ -308,7 +308,7 @@ void Unknown_70CC40(SpaceClientClass *sclient, PlayerObjectRelationshipPacket *p
 {
 	ClientObjectClass *object = sclient->Find_Object(packet->ObjectID);
 	FAIL_IF(!object) return;
-	object->Unknown_6FEEE0(packet->Relationship);
+	object->Set_Relationship(packet->Relationship);
 }
 
 void Unknown_70CC90(SpaceClientClass *sclient, PlayerObjectReactionUpdatePacket *packet)
@@ -321,7 +321,7 @@ void Unknown_70CC90(SpaceClientClass *sclient, PlayerObjectReactionUpdatePacket 
 		if (object == NULL) return;
 		RelationshipClass relationship = object->Relationship;
 		relationship.Reaction = update.Reaction;
-		object->Unknown_6FEEE0(relationship);
+		object->Set_Relationship(relationship);
 	}
 	delete it;
 }
@@ -336,7 +336,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 		if (object == NULL) return;
 		RelationshipClass relationship = object->Relationship;
 		relationship.IsAttacking = packet->Attacking;
-		object->Unknown_6FEEE0(relationship);
+		object->Set_Relationship(relationship);
 	}
 	delete it;
 }

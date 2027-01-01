@@ -339,7 +339,7 @@ const char *Aux_Root_Name(const void *root)
 }
 // co.cpp's constructor asks co.cpp's factory 0x6F6000 for the object's root (clienttest.py's stage_co compiles
 // co.cpp without it): the types the factory gives a root (packet-flow.md 2.4) get the harness's, the others none
-AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
+AuxDataClass *ClientObjectClass::Create_Aux_Root(int type, int)
 {
 	switch (type) {
 		case 0: case 1: case 3: case 4: case 8: case 11: case 12: case 25: case 34: case 37: case 38: case 39: case 41:
@@ -512,7 +512,7 @@ class Test_Effect_Class : public EffectClass
 {
 public:
 	Test_Effect_Class(unsigned id) : EffectClass(The_Client, id, 0, 0, 0) {}	// (the client: the per-frame update 0x6E6AD0 reads its clock)
-	virtual void Unknown_24(int) {}
+	virtual void Link_Effect(int) {}
 };
 
 static EffectClass *New_Effect(unsigned id)
@@ -718,8 +718,8 @@ static void Test_Lists(SpaceClientClass *client)
 	Check((last == e1 || last == e2) && client->Get_Effect(40) == 0, "Remove_Effects 40 takes both, returns the last");
 	Check(client->Get_Effect(40 + 257) == e3, "297 left");
 	Check(client->Remove_Effect(41) == 0, "Remove_Effects 41: NULL");
-	Unknown_6E6A90(e1);
-	Unknown_6E6A90(e2);
+	Delete_Effect(e1);
+	Delete_Effect(e2);
 }
 
 // ------------------------------------------------------------------------- (2) DEBUG and the redirect
@@ -1115,7 +1115,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Check(object->Radius == 12.5f, "Set_Model's radius from cbasset.ini (BASE-900: (Radius 20 + RadiusAdjust 5) x scale 0.5 = 12.5)");
 	bool parts = model != 0 && model->Bones == 6;
 	for (int i = 0; i < 6; i++) {
-		parts = parts && object->Unknown158[i].Peek() != 0 && object->Unknown158[i].Peek()->Is_Hidden();
+		parts = parts && object->ThrusterModels[i].Peek() != 0 && object->ThrusterModels[i].Peek()->Is_Hidden();
 	}
 	Check(parts, "the ship's six part models (base assets 0x618, 0x617, 0x73F), hidden, hung on its ~FL ~FR ~BL ~BR bones");
 	Check(object->PositionalState != 0 && object->PositionalState->Get_Type() == 0, "the new object holds the constructor's default state (type 0)");
@@ -1218,7 +1218,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 			"type 24's slot +0x34 (0x70DCF0) put the radius into the proximity object's +0x04 as well; +0x220 is false");
 		Check(proximity->Get_Type() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
 			"through the proximity object: slot +0x20 (0x70E220) gives the type 24, slot +0x30 (0x70DD20) the name 'Unnamed ClientProximityObject'");
-		Check(object24->Unknown_40() == (int)object24 && object24->Unknown_44() == object24,
+		Check(object24->As_Proximity_Object() == (int)object24 && object24->Unknown_44() == object24,
 			"type 24's slots +0x40 (0x70DCB0) and +0x44 (0x70E330) return the object");
 	}
 

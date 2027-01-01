@@ -49,7 +49,7 @@ void TakeoffCameraControllerClass::Start()
 	Unknown5C = false;
 	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
-	EffectClass *effect = Unknown_6E9490(0x170, Unknown14, 5000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(0x170, Unknown14, 5000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);	// NAME 2 builder
 
 
 
@@ -197,7 +197,7 @@ void TakeoffCameraControllerClass::Stop()
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
 	if (effect) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 	}
 }
 
@@ -219,7 +219,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 		return;
 	}
 
-	Unknown24 = ship->Unknown_24();
+	Unknown24 = ship->Get_World_Position();
 	Unknown30.Set(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * RiseRange + RiseMin) + Unknown24.Z);
 	StartRotation = Build_Quaternion(ship->Unknown_28(true));
 
