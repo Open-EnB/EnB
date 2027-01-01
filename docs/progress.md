@@ -362,7 +362,8 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
 4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): no device without client evidence is left (D302).
-5. **Contributors' work:** the boards are nearly drained; new kinds of rows with a clear end are needed (D334).
+5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 4,078 open names in 452 units, open to contributors and to runs alike. Regenerate
+   the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
    parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.
 7. **Stage 1:** `.text$x` of the stand-ins is about 48 bytes too big (one funclet, 0xAB8ADC).

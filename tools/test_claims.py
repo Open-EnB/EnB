@@ -79,11 +79,12 @@ class DeviceUnits(unittest.TestCase):
     def test_a_board_unit_is_one_entry(self):
         with tempfile.TemporaryDirectory() as d:
             for f, doc in (('n.json', {'names': [{'name': 'FooClass'}, {'name': 'BarClass'}]}),
-                           ('b.json', {'objects': [{'name': 'co'}]})):
+                           ('b.json', {'objects': [{'name': 'co'}]}),
+                           ('d.json', {'files': [{'name': 'app/client/ui_friends'}]})):
                 with open(os.path.join(d, f), 'w', encoding='utf-8') as fh:
                     json.dump(doc, fh)
-            old = claims.BOUNTIES, claims.BSS
-            claims.BOUNTIES, claims.BSS = os.path.join(d, 'n.json'), os.path.join(d, 'b.json')
+            old = claims.BOUNTIES, claims.BSS, claims.DESCRIBE
+            claims.BOUNTIES, claims.BSS, claims.DESCRIBE = (os.path.join(d, x) for x in ('n.json', 'b.json', 'd.json'))
             try:
                 ix = device_index()
                 unit, foo = ix.resolve('claim: name fooclass')
@@ -91,10 +92,14 @@ class DeviceUnits(unittest.TestCase):
                 self.assertEqual(ix.resolve('name FooClass')[1], foo)
                 self.assertNotEqual(ix.resolve('name BarClass')[1], foo)
                 self.assertEqual(ix.resolve('bss co')[0], 'bss co')
+                want = ix.resolve('describe app/client/ui_friends')
+                self.assertEqual((want[0], len(want[1])), ('describe app/client/ui_friends', 1))
+                for form in ('app\\client\\ui_friends.cpp', 'app/client/ui_friends.h'):
+                    self.assertEqual(ix.resolve('describe ' + form), want)
                 with self.assertRaises(ValueError):
                     ix.resolve('name BazClass')
             finally:
-                claims.BOUNTIES, claims.BSS = old
+                claims.BOUNTIES, claims.BSS, claims.DESCRIBE = old
 
     def test_a_device_unit_outside_the_register_is_refused(self):
         ix = device_index()
