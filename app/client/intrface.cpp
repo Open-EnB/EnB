@@ -147,9 +147,9 @@ InterfaceMemberClass::~InterfaceMemberClass()
 		Scene->Release_Ref();
 		Scene = 0;
 	}
-	GadgetClass::Get_Gadget_Signals().Remove((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
+	void *sender = this;	// NAME 2 builder: the signal map's sender; a local: the client's unwind funclet 0xAAE0D8 has one frame slot more than with a cast
+	GadgetClass::Get_Gadget_Signals().Remove(sender, this, &InterfaceMemberClass::On_Gadget_Group_To_Front, GadgetGroupToFrontEvent(NULL));
 }
-
 
 
 
