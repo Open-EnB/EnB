@@ -2916,10 +2916,10 @@
 "data:?Allocator@?$AutoPoolClass@VCordChannel@@$0EAA@@@0V?$ObjectPoolClass@VCordChannel@@$0EAA@@@A": [
 "0xBF40D8"
 ],
-"data:?Allocator@?$AutoPoolClass@VDeltaContainerRecordClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaContainerRecordClass@@$0IA@@@A": [
+"data:?Allocator@?$AutoPoolClass@VDeltaContainerRecordClass@RecordTableClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaContainerRecordClass@RecordTableClass@@$0IA@@@A": [
 "0xBE3AB8"
 ],
-"data:?Allocator@?$AutoPoolClass@VDeltaItemRecordClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaItemRecordClass@@$0IA@@@A": [
+"data:?Allocator@?$AutoPoolClass@VDeltaValueRecordClass@RecordTableClass@@$0IA@@@0V?$ObjectPoolClass@VDeltaValueRecordClass@RecordTableClass@@$0IA@@@A": [
 "0xBE3AD0"
 ],
 "data:?Allocator@?$AutoPoolClass@VGenericSLNode@@$0BAA@@@0V?$ObjectPoolClass@VGenericSLNode@@$0BAA@@@A": [
