@@ -6,6 +6,9 @@ r"""VC6's inline decisions for a unit, one line per call site, with the numbers 
                                                  the cost of every callee whose mangled name contains NAME
     python tools/vc6/inlinetrace.py check UNIT.cpp...
                                                  the rule below replayed against what the compiler did, with its null
+    python tools/vc6/inlinetrace.py fit UNIT.cpp HELPER [--text FILE] [--include DIR]...
+                                                 could HELPER's body stand written out in its callers? The budgets that
+                                                 give each caller's own verdicts with the helper a layer, and without
         --text FILE        compile FILE's text as the unit (a variant; the tree is not touched)
         --include DIR      a folder of header variants, searched first (emitorder.py's)
 
@@ -229,6 +232,81 @@ def replay(rows, free=FREE, divide=True):
     return out
 
 
+def tree(rows):
+    """A function's sites as [[Site, taken, [nested]]]."""
+    root = []
+    stack = [(0, root)]
+    for s in rows:
+        while stack[-1][0] >= s.depth:
+            stack.pop()
+        node = [s, taken(s), []]
+        stack[-1][1].append(node)
+        stack.append((s.depth, node[2]))
+    return root
+
+
+def flatten(nodes, is_helper):
+    """(the tree with every expanded helper replaced by the sites of its body, the number replaced)."""
+    out, n = [], 0
+    for s, verdict, kids in nodes:
+        kids, k = flatten(kids, is_helper)
+        n += k
+        if verdict and is_helper(s.callee):
+            out += kids
+            n += 1
+        else:
+            out.append([s, verdict, kids])
+    return out, n
+
+
+def same_verdicts(nodes, budget):
+    """What the sites spend when BUDGET gives every one the verdict it has; None when one comes out otherwise."""
+    start = budget
+    for i, (s, verdict, kids) in enumerate(nodes):
+        if s.fits and s.depth <= s.limit and s.total <= MOST:       # else refused whatever the budget is
+            if (bool(s.forced) or s.cost <= FREE or s.cost <= budget) != verdict:
+                return None
+        if not verdict:
+            continue
+        if s.cost > FREE and not s.forced:
+            budget -= s.cost
+        spent = same_verdicts(kids, int(budget / (len(nodes) - i)))
+        if spent is None:
+            return None
+        if not s.forced:
+            budget -= spent
+    return start - budget
+
+
+def fits(nodes, step=2):
+    """[(first, last)]: the budgets from LEAST to MOST that leave every verdict as it is."""
+    out = []
+    for budget in range(LEAST, MOST + 1, step):
+        if same_verdicts(nodes, budget) is not None:
+            if out and out[-1][1] == budget - step:
+                out[-1][1] = budget
+            else:
+                out.append([budget, budget])
+    return [tuple(r) for r in out]
+
+
+def cmd_fit(a):
+    _, sites = trace(a.unit, source(a), a.tag, a.include)
+    shown = 0
+    for caller, rows in functions(sites):
+        nodes = tree(rows)
+        flat, n = flatten(nodes, lambda callee: a.name in callee)
+        if not n:
+            continue
+        shown += 1
+        text = [', '.join(f'{x}-{y}' for x, y in fits(t)) or 'none' for t in (nodes, flat)]
+        print(f'{caller}: {n} expanded, budget {min(max(2 * rows[0].caller_cost, LEAST), MOST)}')
+        print(f'  a layer: {text[0]}')
+        print(f'  written out: {text[1]}')
+    if not shown:
+        raise SystemExit(f'no function expands a callee named like {a.name}')
+
+
 def cmd_check(a):
     for unit in a.units:
         _, sites = trace(unit)
@@ -279,7 +357,7 @@ def cmd_cost(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for cmd, f in (('show', cmd_show), ('cost', cmd_cost)):
+    for cmd, f in (('show', cmd_show), ('cost', cmd_cost), ('fit', cmd_fit)):
         p = sub.add_parser(cmd)
         p.add_argument('unit')
         p.add_argument('name')
