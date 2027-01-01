@@ -29,7 +29,7 @@ void ChaseCameraModuleClass::Start()
 	ClientObjectClass *obj = Client->Find_Object(ObjectID);
 	FAIL_IF(!obj) {return;}
 	if (HideObject) {
-		obj->Unknown_6F3BF0(true);
+		obj->Set_Hidden(true);
 	}
 	CameraModuleClass::Start();
 }
@@ -51,7 +51,7 @@ void ChaseCameraModuleClass::Stop()
 	if (HideObject) {
 		ClientObjectClass *obj = Client->Find_Object(ObjectID);
 		if (obj) {
-			obj->Unknown_6F3BF0(false);
+			obj->Set_Hidden(false);
 		}
 	}
 	CameraModuleClass::Stop();
@@ -105,7 +105,7 @@ void ChaseCameraModuleClass::Unknown_79BEF0(bool hidden)
 		if (Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(ObjectID);
 			if (obj) {
-				obj->Unknown_6F3BF0(HideObject);
+				obj->Set_Hidden(HideObject);
 			}
 		}
 	}
@@ -118,14 +118,14 @@ void ChaseCameraModuleClass::Set_Target_ID(int id)
 		if (HideObject && Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(ObjectID);
 			if (obj) {
-				obj->Unknown_6F3BF0(false);
+				obj->Set_Hidden(false);
 			}
 		}
 		ObjectID = id;
 		if (HideObject && Unknown34) {
 			ClientObjectClass *obj = Client->Find_Object(id);
 			if (obj) {
-				obj->Unknown_6F3BF0(true);
+				obj->Set_Hidden(true);
 			}
 		}
 	}
@@ -149,7 +149,7 @@ void ChaseCameraModuleClass::Unknown_79BFC0(ClientObjectClass *obj, Quaternion *
 	FAIL_IF(!des_pos) {return;}
 	FAIL_IF(!obj) {return;}
 	Matrix3D tm = obj->Unknown_28(false);
-	float target = obj->Unknown_6F3ED0() * 0.25f;
+	float target = obj->Get_Target_Tilt() * 0.25f;
 	Unknown24.Set_Desired(target);
 	float value = Unknown24.Get_Value((float)WW3D::Get_Frame_Time());
 	tm.Rotate_X(Unknown24.Get_Current());

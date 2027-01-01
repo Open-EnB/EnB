@@ -152,7 +152,7 @@ void DynamicObjectClass::Update_Proximity()
 {
 	WWPROFILE("DynObj::Update_Proximity");
 	float radius = Unknown04;
-	ProximityObject->Update(Unknown_24(), radius);
+	ProximityObject->Update(Get_World_Position(), radius);
 }
 
 // 0x44B150

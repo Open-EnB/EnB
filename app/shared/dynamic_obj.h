@@ -42,9 +42,9 @@ public:
 	virtual bool Unknown_Dyn28(int a, int b) { return(false); }	// +0x28 0x44B2D0  // NAME 1 [a, b]: neutral
 	virtual bool Unknown_Dyn2C() { return(false); }		// +0x2C 0x44B2F0
 	virtual const char *Get_Name() { return("Unnamed ProximityObject"); }	// +0x30 0x44B310  // NAME 5 thunk confirmed
-	virtual Vector3 Unknown_24() = 0;					// +0x34 (named after ClientObjectClass's slot +0x24, see above)
+	virtual Vector3 Get_World_Position() = 0;					// +0x34 (named after ClientObjectClass's slot +0x24, see above)  // NAME 2 builder: ClientObjectClass's slot +0x24 has the same name (type 24 overrides both); was Unknown_24
 	virtual Vector3 Unknown_Dyn38() { return(Vector3(1.0f, 0.0f, 0.0f)); }	// +0x38 0x44B330
-	virtual Matrix3D Unknown_Dyn3C() { return(Matrix3D(Unknown_24())); }	// +0x3C 0x44B360 (the identity at slot +0x34's position)
+	virtual Matrix3D Unknown_Dyn3C() { return(Matrix3D(Get_World_Position())); }	// +0x3C 0x44B360 (the identity at slot +0x34's position)  // NAME 1 neutral: slot +0x3C, the identity at Get_World_Position
 	virtual Vector3 Unknown_2C() { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x40 0x44B3E0 (named after ClientObjectClass's slot +0x2C)
 	virtual float Unknown_Dyn44() { return(0.0f); }		// +0x44 0x44B410
 	virtual Vector3 Get_Position() = 0;				// +0x48	// NAME 3 agree qwen+sonnet; was Unknown_Dyn48

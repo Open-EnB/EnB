@@ -219,7 +219,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 		return;
 	}
 
-	Unknown24 = ship->Unknown_24();
+	Unknown24 = ship->Get_World_Position();
 	Unknown30.Set(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * RiseRange + RiseMin) + Unknown24.Z);
 	StartRotation = Build_Quaternion(ship->Unknown_28(true));
 

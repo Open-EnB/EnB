@@ -39,10 +39,10 @@ void ClientSurfaceObjectClass::Unknown_Dyn6C(const Matrix3D &tm)  // NAME 1 neut
 }
 
 // 0x70E4E0
-void ClientSurfaceObjectClass::Unknown_20()  // NAME 1 neutral
+void ClientSurfaceObjectClass::Update()  // NAME 2 builder
 {
-	ClientProximityObjectClass::Unknown_20();
-	Update_Height_Above_Ground(Unknown_24());
+	ClientProximityObjectClass::Update();
+	Update_Height_Above_Ground(Get_World_Position());
 }
 
 // 0x70E530

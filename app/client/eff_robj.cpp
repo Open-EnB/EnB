@@ -284,7 +284,7 @@ void RObjLookAtEffectClass::Unknown_1C()
 	if (Is_Flag_Set(17)) {
 		tm.Obj_Look_At(SourcePosition, TargetPosition, 0);
 	} else if (Is_Flag_Set(18) && TargetObject) {
-		tm.Obj_Look_At(TargetObject->Unknown_24(), TargetPosition, 0);
+		tm.Obj_Look_At(TargetObject->Get_World_Position(), TargetPosition, 0);
 	} else {
 		tm.Obj_Look_At(TargetPosition, SourcePosition, 0);
 	}

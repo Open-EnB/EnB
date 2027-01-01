@@ -821,7 +821,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 		((DeltaItem *)AuxData)->Clear_Changed();
 		HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
 		while (node && node->Next()) {
-			node->Get_Record()->Unknown_1C();
+			node->Get_Record()->Clear_Changed();
 			node = node->Next();
 		}
 	}
@@ -1191,7 +1191,7 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
 	while (node && node->Next()) {
-		node->Get_Record()->Unknown_20();
+		node->Get_Record()->Update();
 		node = node->Next();
 	}
 	if (!Is_In_Space()) {
@@ -4551,7 +4551,7 @@ bool SpaceClientClass::Is_PVP_Flagged(ClientObjectClass *co)	// 0x74D8B0
 	ClientObjectClass *player_co = Get_Avatar();
 	FAIL_IF(!player_co) return(false);
 	FAIL_IF(!co) return(false);
-	return(player_co->Unknown_6F5F60() || co->Unknown_6F5F60());
+	return(player_co->Is_PVP_Changed() || co->Is_PVP_Changed());
 }
 
 // 0x74D950 (cpacket.cpp: CHANGE_BASE_ASSET 38, after 0x744B60, for the objects 0x6F5A40 picks): in the starbase view,
@@ -5317,7 +5317,7 @@ void SpaceClientClass::Show_Chat_Event(const char *name, int channel)
 		if (!object) {
 			return;
 		}
-		object->Unknown_700820(color);
+		object->Set_Masked_Color(color);
 	}
 }
 

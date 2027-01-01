@@ -137,7 +137,7 @@ void ScriptedMovieClientClass::Unknown_08()  // NAME 1 neutral
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();
 	while (node && node->Next()) {
-		node->Get_Record()->Unknown_20();
+		node->Get_Record()->Update();
 		node = node->Next();
 	}
 

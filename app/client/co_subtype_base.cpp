@@ -17,11 +17,11 @@ ClientProximityObjectClass::~ClientProximityObjectClass()
 }
 
 // 0x70E150
-void ClientProximityObjectClass::Unknown_20()
+void ClientProximityObjectClass::Update()
 {
 	Matrix3D &tm = Transforms[Frame_Toggle];
 	tm = Unknown_4C();
-	ClientObjectClass::Unknown_20();
+	ClientObjectClass::Update();
 }
 
 // 0x70E1F0

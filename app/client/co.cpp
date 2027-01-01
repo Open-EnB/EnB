@@ -45,7 +45,7 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	ClientLegoClass(this),
 	MultiFixedPoolDecalSystemClass(NUM_DAMAGE_POOLS, DamagePoolSizes),
 	Client(client),
-	Unknown8C(0),
+	Reports(0),
 	GameID(id),
 	Type(type),
 	PositionalState(0),
@@ -55,38 +55,38 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	BaseAsset(-1),
 	RenderObject(0),
 	IsHidden(false),
-	UnknownB8(0),
+	SubPartLegos(0),
 	Sphere(Vector3(0.0f, 0.0f, 0.0f), 0.0f),
 	WarpState(0),
-	UnknownFC(false),
-	Unknown100(-1),
-	Unknown118(0),
-	Unknown11C(0),
-	Unknown120(0),
-	Unknown124(0),
-	Unknown128(false),
-	Unknown144(0),
-	Unknown148(-1),
-	Unknown14C(0),
-	Unknown150(0),
-	Unknown154(0),
-	Unknown170(false),
+	IsEngineGlowOn(false),
+	EngineGlowDelay(-1),
+	WarpSound(0),
+	WarpSecondarySound(0),
+	EngineSound(0),
+	ThrustSound(0),
+	IgnoreWarpState(false),
+	Tilt(0),
+	PercentFullState(-1),
+	WarpEffectID(0),
+	DamageEffectID(0),
+	NextDamageSoundTime(0),
+	HasThrusterModels(false),
 	MaskTimer(0),
 	MaskedColor(0.0f, 0.0f, 0.0f),
-	Unknown184(true)
+	AreWingsOpen(true)
 {
-	AuxData = Unknown_Create_Aux_Root(type, id);
+	AuxData = Create_Aux_Root(type, id);
 	PositionalState = new IdentityPositionalStateClass;
 	Node.Set(this);
-	UnknownB4 = Unknown_731FA0(this);
-	Unknown134.Set(0, 0, Unknown_6F4590());
+	LegoRoot = Create_Client_Lego_Root(this);
+	TiltAccel.Set(0, 0, Get_Tilt_Acceleration());
 	int i;
 	for (i = 0; i < 5; i++) {
-		Unknown104[i] = 1;
+		DamageLevels[i] = 1;
 	}
 
 	for (i = 0; i < 6; i++) {
-		Unknown158[i] = NULL;
+		ThrusterModels[i] = NULL;
 	}
 }
 
@@ -94,37 +94,37 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 ClientObjectClass::~ClientObjectClass()
 {
 	ClientObjectDataClass::Remove_All(this);
-	if (Unknown118) {
-		Unknown118->Stop(true);
-		Unknown118->Remove_From_Scene();
-		Unknown118->Release_Ref();
-		Unknown118 = NULL;
+	if (WarpSound) {
+		WarpSound->Stop(true);
+		WarpSound->Remove_From_Scene();
+		WarpSound->Release_Ref();
+		WarpSound = NULL;
 	}
-	if (Unknown11C) {
-		Unknown11C->Stop(true);
-		Unknown11C->Remove_From_Scene();
-		Unknown11C->Release_Ref();
-		Unknown11C = NULL;
+	if (WarpSecondarySound) {
+		WarpSecondarySound->Stop(true);
+		WarpSecondarySound->Remove_From_Scene();
+		WarpSecondarySound->Release_Ref();
+		WarpSecondarySound = NULL;
 	}
-	if (Unknown120) {
-		Unknown120->Stop(true);
-		Unknown120->Remove_From_Scene();
-		Unknown120->Release_Ref();
-		Unknown120 = NULL;
+	if (EngineSound) {
+		EngineSound->Stop(true);
+		EngineSound->Remove_From_Scene();
+		EngineSound->Release_Ref();
+		EngineSound = NULL;
 	}
-	if (Unknown124) {
-		Unknown124->Stop(true);
-		Unknown124->Remove_From_Scene();
-		Unknown124->Release_Ref();
-		Unknown124 = NULL;
+	if (ThrustSound) {
+		ThrustSound->Stop(true);
+		ThrustSound->Remove_From_Scene();
+		ThrustSound->Release_Ref();
+		ThrustSound = NULL;
 	}
-	if (Unknown8C) {
-		delete Unknown8C;
-		Unknown8C = NULL;
+	if (Reports) {
+		delete Reports;
+		Reports = NULL;
 	}
-	if (UnknownB4) {
-		UnknownB4->Unknown_732690();
-		UnknownB4 = NULL;
+	if (LegoRoot) {
+		LegoRoot->Unknown_732690();
+		LegoRoot = NULL;
 	}
 	if (RenderObject) {
 		RenderObject->Remove();
@@ -141,7 +141,7 @@ ClientObjectClass::~ClientObjectClass()
 	}
 	GameID = (unsigned)-1;
 	for (int i = 0; i < 6; i++) {
-		Unknown158[i] = NULL;
+		ThrusterModels[i] = NULL;
 	}
 }
 
@@ -158,24 +158,24 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 		RenderObject->Remove();
 		RenderObject->Release_Ref();
 		RenderObject = NULL;
-		if (Unknown118) {
-			Unknown118->Attach_To_Object(NULL, -1);
+		if (WarpSound) {
+			WarpSound->Attach_To_Object(NULL, -1);
 		}
-		if (Unknown11C) {
-			Unknown11C->Attach_To_Object(NULL, -1);
+		if (WarpSecondarySound) {
+			WarpSecondarySound->Attach_To_Object(NULL, -1);
 		}
-		if (Unknown120) {
-			Unknown120->Attach_To_Object(NULL, -1);
+		if (EngineSound) {
+			EngineSound->Attach_To_Object(NULL, -1);
 		}
-		if (Unknown124) {
-			Unknown124->Attach_To_Object(NULL, -1);
+		if (ThrustSound) {
+			ThrustSound->Attach_To_Object(NULL, -1);
 		}
 	}
 	RenderObject = model;
 	BaseAsset = base_asset;
 	Scale = scale;
-	if (UnknownB4) {
-		UnknownB4->Set_Render_Object(base_asset, Create_Peek(RenderObject));
+	if (LegoRoot) {
+		LegoRoot->Set_Render_Object(base_asset, Create_Peek(RenderObject));
 	}
 	if (RenderObject) {
 		RenderObject->Add_Ref();
@@ -184,17 +184,17 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 		}
 		RenderObject->Set_Render_Hook(new UnknownB007A4Class);
 		Update_Radius();
-		if (Unknown118) {
-			Unknown118->Attach_To_Object(RenderObject, -1);
+		if (WarpSound) {
+			WarpSound->Attach_To_Object(RenderObject, -1);
 		}
-		if (Unknown11C) {
-			Unknown11C->Attach_To_Object(RenderObject, -1);
+		if (WarpSecondarySound) {
+			WarpSecondarySound->Attach_To_Object(RenderObject, -1);
 		}
-		if (Unknown120) {
-			Unknown120->Attach_To_Object(RenderObject, -1);
+		if (EngineSound) {
+			EngineSound->Attach_To_Object(RenderObject, -1);
 		}
-		if (Unknown124) {
-			Unknown124->Attach_To_Object(RenderObject, -1);
+		if (ThrustSound) {
+			ThrustSound->Attach_To_Object(RenderObject, -1);
 		}
 	} else {
 		Set_Radius(0);
@@ -202,38 +202,38 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 	if (scene) {
 		scene->Release_Ref();
 	}
-	Unknown_6FCB70();
+	Refresh_Model();
 }
 
 // 0x6F3810. Each attachment is read into EBX before Get_Bone_Index (+0xB0). Only a nonzero index reaches +0x84.
-void ClientObjectClass::Unknown_6F3810(RenderObjClass *model)
+void ClientObjectClass::Attach_Thruster_Models(RenderObjClass *model)
 {
-	RenderObjClass *front_left = Unknown158[0].Peek();	// NAME 2 builder: attachment at ~FL
+	RenderObjClass *front_left = ThrusterModels[0].Peek();	// NAME 2 builder: attachment at ~FL
 	if (int index = model->Get_Bone_Index("~FL")) {	// NAME 2 builder: bone index
 		model->Add_Sub_Object_To_Bone(front_left, index);
 	}
 
-	RenderObjClass *front_right = Unknown158[1].Peek();	// NAME 2 builder: attachment at ~FR
+	RenderObjClass *front_right = ThrusterModels[1].Peek();	// NAME 2 builder: attachment at ~FR
 	if (int index = model->Get_Bone_Index("~FR")) {	// NAME 2 builder: bone index
 		model->Add_Sub_Object_To_Bone(front_right, index);
 	}
 
-	RenderObjClass *back_left = Unknown158[2].Peek();	// NAME 2 builder: attachment at ~BL
+	RenderObjClass *back_left = ThrusterModels[2].Peek();	// NAME 2 builder: attachment at ~BL
 	if (int index = model->Get_Bone_Index("~BL")) {	// NAME 2 builder: bone index
 		model->Add_Sub_Object_To_Bone(back_left, index);
 	}
 
-	RenderObjClass *back_right = Unknown158[3].Peek();	// NAME 2 builder: attachment at ~BR
+	RenderObjClass *back_right = ThrusterModels[3].Peek();	// NAME 2 builder: attachment at ~BR
 	if (int index = model->Get_Bone_Index("~BR")) {	// NAME 2 builder: bone index
 		model->Add_Sub_Object_To_Bone(back_right, index);
 	}
 
-	RenderObjClass *full_thrust_left = Unknown158[4].Peek();	// NAME 2 builder: the full-thrust attachment at ~FL
+	RenderObjClass *full_thrust_left = ThrusterModels[4].Peek();	// NAME 2 builder: the full-thrust attachment at ~FL
 	if (int index = model->Get_Bone_Index("~FL")) {	// NAME 2 builder: bone index
 		model->Add_Sub_Object_To_Bone(full_thrust_left, index);
 	}
 
-	RenderObjClass *full_thrust_right = Unknown158[5].Peek();	// NAME 2 builder: the full-thrust attachment at ~FR
+	RenderObjClass *full_thrust_right = ThrusterModels[5].Peek();	// NAME 2 builder: the full-thrust attachment at ~FR
 	if (int index = model->Get_Bone_Index("~FR")) {	// NAME 2 builder: bone index
 		model->Add_Sub_Object_To_Bone(full_thrust_right, index);
 	}
@@ -241,7 +241,7 @@ void ClientObjectClass::Unknown_6F3810(RenderObjClass *model)
 	int sub_count = model->Get_Num_Sub_Objects();	// NAME 2 builder
 	for (int index = 0; index < sub_count; index++) {	// NAME 2 builder: sub-object index
 		RefCountPtr<RenderObjClass> sub_object = Create_Get(model->Get_Sub_Object(index));	// NAME 2 builder
-		Unknown_6F3810(sub_object.Peek());
+		Attach_Thruster_Models(sub_object.Peek());
 	}
 }
 
@@ -356,7 +356,7 @@ RenderObjClass *ClientObjectClass::Get_Render_Object()
 	return(RenderObject);
 }
 // 0x6F3BF0
-void ClientObjectClass::Unknown_6F3BF0(bool hidden)
+void ClientObjectClass::Set_Hidden(bool hidden)
 {
 	G_ASSERT(RenderObject != 0);
 	if (RenderObject) {
@@ -371,7 +371,7 @@ void ClientObjectClass::Unknown_6F3BF0(bool hidden)
 #include <math.h>
 
 // 0x6F3C60
-void ClientObjectClass::Unknown_20()
+void ClientObjectClass::Update()
 {
 	EmoteDataClass *emote = Get_Emote_Data(this, false);
 	if (emote) {
@@ -383,8 +383,8 @@ void ClientObjectClass::Unknown_20()
 		}
 		emote->Unknown_7E6860();
 	}
-	if (UnknownB4) {
-		UnknownB4->Process();
+	if (LegoRoot) {
+		LegoRoot->Process();
 	}
 	Matrix3D tm = Unknown_28(true);
 	if (Client->AvatarID == GameID) {
@@ -392,7 +392,7 @@ void ClientObjectClass::Unknown_20()
 		Vector3 pos = tm.Get_Translation(); Mono.Printf("Player Pos(%6.1f,%6.1f,%3.1f) ", pos.X, pos.Y, pos.Z);
 	}
 	switch (Type) {
-		case OBJECT_TYPE_LIGHT: Unknown_6FC9A0(); break;
+		case OBJECT_TYPE_LIGHT: Update_Light(); break;
 		case OBJECT_TYPE_UNKNOWN_41: return;
 	}
 
@@ -401,13 +401,13 @@ void ClientObjectClass::Unknown_20()
 			tm.Re_Orthogonalize();
 		}
 		RenderObject->Set_Transform(tm);
-		Unknown_6FD2C0();
+		Update_Model_Effects();
 	}
 	if (Type == OBJECT_TYPE_NPC || Type == OBJECT_TYPE_PC) {
-		Unknown_6FBEF0();
+		Update_Warp_State();
 	}
 	if (Type == OBJECT_TYPE_HARVESTABLE) {
-		Unknown_6FF1D0();
+		Update_Harvestable_State();
 	}
 	if (MaskTimer > 0.0f) {
 		MaskTimer -= (float)WW3D::Get_Frame_Time() / 1000.0f;
@@ -422,15 +422,15 @@ void ClientObjectClass::Unknown_20()
 
 
 // 0x6F3ED0 computes the target tilt from the current Z rotation rate.
-float ClientObjectClass::Unknown_6F3ED0()
+float ClientObjectClass::Get_Target_Tilt()
 {
 	Vector3 rotation = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 2 builder; was v: angular velocity from slot +0x14
 	float tilt = rotation.Z * -500.0f;	// NAME 2 builder; was x: the scaled Z component
 	float scale;	// NAME 2 builder; was k: the multiplier for the object's type
-	if (Unknown_6F5A40()) {
+	if (Is_PC()) {
 		scale = Unknown_B93AE8;
 	} else {
-		float turn = Unknown_6F4290();	// NAME 2 builder: remaining turn toward the heading
+		float turn = Get_Remaining_Turn();	// NAME 2 builder: remaining turn toward the heading
 		if (turn < 0.174532935f) {
 			return(0.0f);
 		} else {
@@ -448,9 +448,9 @@ float ClientObjectClass::Unknown_6F3ED0()
 	}
 }
 
-// Each branch loads &Unknown134 and pushes its own argument for Set_Desired. Get_Current preserves the rate store and Rotate_X uses tm directly.
+// Each branch loads &TiltAccel and pushes its own argument for Set_Desired. Get_Current preserves the rate store and Rotate_X uses tm directly.
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
-void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
+void ClientObjectClass::Apply_Tilt(Matrix3D &tm)
 {
 	if (!Is_Ship()) {
 		return;
@@ -458,35 +458,35 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 	if (Is_Organic()) {
 		return;
 	}
-	double target = Unknown_6F3ED0();
-	double current = Unknown144;
-	double rate = Unknown134.Get_Current();
-	double stop = (rate * rate) / (Unknown_6F4590() * 2.0f);
+	double target = Get_Target_Tilt();
+	double current = Tilt;
+	double rate = TiltAccel.Get_Current();
+	double stop = (rate * rate) / (Get_Tilt_Acceleration() * 2.0f);
 	double diff = fabs(target - current);
-	double limit = Unknown_6F45E0();
+	double limit = Get_Max_Tilt_Rate();
 	if (stop > limit) {
 		limit = stop;
 	}
 	if (diff > limit) {
 		if (target > current) {
-			Unknown134.Set_Desired(Unknown_6F45E0());
+			TiltAccel.Set_Desired(Get_Max_Tilt_Rate());
 		} else if (target < current) {
-			Unknown134.Set_Desired(-Unknown_6F45E0());
-		} else Unknown134.Set_Desired(0.0f);
+			TiltAccel.Set_Desired(-Get_Max_Tilt_Rate());
+		} else TiltAccel.Set_Desired(0.0f);
 	} else {
-		Unknown134.Set_Desired(0.0f);
+		TiltAccel.Set_Desired(0.0f);
 	}
-	if (Unknown134.IsActive) {
-		Unknown134.Update((float)WW3D::Get_Frame_Time());
+	if (TiltAccel.IsActive) {
+		TiltAccel.Update((float)WW3D::Get_Frame_Time());
 	}
-	Unknown144 = Unknown134.Get_Current() + Unknown144;
-	tm.Rotate_X(Unknown144);
+	Tilt = TiltAccel.Get_Current() + Tilt;
+	tm.Rotate_X(Tilt);
 }
 
 // 0x6F4290 (0x6F3ED0 calls it): the turn left toward the heading of the state's matrix, 0 within 0.001
-float ClientObjectClass::Unknown_6F4290()
+float ClientObjectClass::Get_Remaining_Turn()
 {
-	if (Unknown_6F5A40()) return(0.0f);
+	if (Is_PC()) return(0.0f);
 	int id = Client->CurrentTime;
 	Vector3 facing = PositionalState->Get_Current_Desired_Rotation(id);	// NAME 2 builder
 	float heading = facing.Z;
@@ -523,18 +523,18 @@ int ClientObjectClass::Unknown_6F4550() { return(0); }
 // 0x6F4570 (unreferenced in the client)
 int ClientObjectClass::Unknown_6F4570() { return(-1); }
 // 0x6F4590
-float ClientObjectClass::Unknown_6F4590()
+float ClientObjectClass::Get_Tilt_Acceleration()
 {
-	if (Unknown_6F5A40()) {
-		return(Unknown_6F45E0() * Unknown_B93AD8);
+	if (Is_PC()) {
+		return(Get_Max_Tilt_Rate() * Unknown_B93AD8);
 	}
-	return(Unknown_6F45E0() * Unknown_B93ADC);
+	return(Get_Max_Tilt_Rate() * Unknown_B93ADC);
 }
 
 // 0x6F45E0
-float ClientObjectClass::Unknown_6F45E0()
+float ClientObjectClass::Get_Max_Tilt_Rate()
 {
-	if (Unknown_6F5A40()) {
+	if (Is_PC()) {
 		return(Unknown_B93AE0);
 	}
 	return(Unknown_B93AE4);
@@ -546,59 +546,59 @@ Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
 	Matrix3D tm = PositionalState->Get_Current_Transform(Client->CurrentTime);	// NAME 2 builder: the transform now
 	if (thrust) {
-		Unknown_6F3FA0(tm);
-		float turn = Unknown144;
-		if (Unknown170) {
+		Apply_Tilt(tm);
+		float turn = Tilt;
+		if (HasThrusterModels) {
 			bool on = false;
 
 			const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "EngineThrustState");	// NAME 1 neutral: the set field
 			if (t) {
 				bool full = (t->Value == 2);
-				on = (t->Value == 1 || Unknown_6FC970());
+				on = (t->Value == 1 || Is_Warping());
 				if (full) {
-					if (Unknown124 && !Unknown124->Is_In_Scene()) {
-						Unknown124->Add_To_Scene(true);
+					if (ThrustSound && !ThrustSound->Is_In_Scene()) {
+						ThrustSound->Add_To_Scene(true);
 					}
-					Unknown158[0]->Set_Hidden(true);
-					Unknown158[1]->Set_Hidden(true);
-					Unknown158[2]->Set_Hidden(true);
-					Unknown158[3]->Set_Hidden(true);
-					Unknown158[4]->Set_Hidden(false);
-					Unknown158[5]->Set_Hidden(false);
+					ThrusterModels[0]->Set_Hidden(true);
+					ThrusterModels[1]->Set_Hidden(true);
+					ThrusterModels[2]->Set_Hidden(true);
+					ThrusterModels[3]->Set_Hidden(true);
+					ThrusterModels[4]->Set_Hidden(false);
+					ThrusterModels[5]->Set_Hidden(false);
 					goto done;
 				}
 			}
 			if (turn < -0.15707964f) {
-				if (Unknown124 && !Unknown124->Is_In_Scene() && !on) {
-					Unknown124->Add_To_Scene(true);
+				if (ThrustSound && !ThrustSound->Is_In_Scene() && !on) {
+					ThrustSound->Add_To_Scene(true);
 				}
-				Unknown158[0]->Set_Hidden(true);
-				Unknown158[1]->Set_Hidden(false);
-				Unknown158[2]->Set_Hidden(false);
-				Unknown158[3]->Set_Hidden(true);
-				Unknown158[4]->Set_Hidden(true);
-				Unknown158[5]->Set_Hidden(true);
+				ThrusterModels[0]->Set_Hidden(true);
+				ThrusterModels[1]->Set_Hidden(false);
+				ThrusterModels[2]->Set_Hidden(false);
+				ThrusterModels[3]->Set_Hidden(true);
+				ThrusterModels[4]->Set_Hidden(true);
+				ThrusterModels[5]->Set_Hidden(true);
 			} else if (turn > 0.15707964f) {
-				if (Unknown124 && !Unknown124->Is_In_Scene() && !on) {
-					Unknown124->Add_To_Scene(true);
+				if (ThrustSound && !ThrustSound->Is_In_Scene() && !on) {
+					ThrustSound->Add_To_Scene(true);
 				}
-				Unknown158[0]->Set_Hidden(false);
-				Unknown158[1]->Set_Hidden(true);
-				Unknown158[2]->Set_Hidden(true);
-				Unknown158[3]->Set_Hidden(false);
-				Unknown158[4]->Set_Hidden(true);
-				Unknown158[5]->Set_Hidden(true);
+				ThrusterModels[0]->Set_Hidden(false);
+				ThrusterModels[1]->Set_Hidden(true);
+				ThrusterModels[2]->Set_Hidden(true);
+				ThrusterModels[3]->Set_Hidden(false);
+				ThrusterModels[4]->Set_Hidden(true);
+				ThrusterModels[5]->Set_Hidden(true);
 			} else {
-				if (Unknown124 && Unknown124->Is_In_Scene()) {
-					Unknown124->Stop(true);
-					Unknown124->Remove_From_Scene();
+				if (ThrustSound && ThrustSound->Is_In_Scene()) {
+					ThrustSound->Stop(true);
+					ThrustSound->Remove_From_Scene();
 				}
-				Unknown158[0]->Set_Hidden(true);
-				Unknown158[1]->Set_Hidden(true);
-				Unknown158[2]->Set_Hidden(true);
-				Unknown158[3]->Set_Hidden(true);
-				Unknown158[4]->Set_Hidden(true);
-				Unknown158[5]->Set_Hidden(true);
+				ThrusterModels[0]->Set_Hidden(true);
+				ThrusterModels[1]->Set_Hidden(true);
+				ThrusterModels[2]->Set_Hidden(true);
+				ThrusterModels[3]->Set_Hidden(true);
+				ThrusterModels[4]->Set_Hidden(true);
+				ThrusterModels[5]->Set_Hidden(true);
 			}
 		}
 	}
@@ -730,7 +730,7 @@ done:
 
 
 // 0x6F4C20
-Vector3 ClientObjectClass::Unknown_24()
+Vector3 ClientObjectClass::Get_World_Position()
 {
 	Vector3 pos = PositionalState->Get_Current_Position(Client->CurrentTime);	// NAME 2 builder: the position now
 	if (Type == OBJECT_TYPE_PC) {
@@ -764,7 +764,7 @@ Vector3 ClientObjectClass::Unknown_24()
 }
 
 // 0x6F4E70 (unreferenced in the client). Clamp Z to the height band unless the state is 12, 13 or 14.
-bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
+bool ClientObjectClass::Clamp_Height(Vector3 &pos)
 {
 	if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
 		PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
@@ -784,7 +784,7 @@ bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
 }
 
 // 0x6F4F30 (unreferenced in the client). Clamp X and Y independently and return whether either changed.
-bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
+bool ClientObjectClass::Clamp_To_Bounds(Vector3 &pos)
 {
 	if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
 		PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
@@ -823,18 +823,18 @@ bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 }
 
 // 0x6F5050 (defined where the client has it, as 0x6F5120 before 0x6F5140: 0x6F51D0 then its atexit stub 0x6F5830 end the run)
-Vector3 ClientObjectClass::Unknown_2C()	// NAME 1 neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown
+Vector3 ClientObjectClass::Unknown_2C()  // NAME 1 neutral: virtual slot +0x2C, the state's velocity now; kept because claimed 0x5821C0 (ui_cpit.cpp) calls it
 {
 	return(PositionalState->Get_Current_Velocity(Client->CurrentTime));
 }
 
 // 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
-ReportList *ClientObjectClass::Unknown_6F5090()  // NAME 1 neutral: the +0x8C list
+ReportList *ClientObjectClass::Get_Report_List()  // NAME 2 builder: as the declaration
 {
-	if (!Unknown8C) {
-		Unknown8C = new ReportList;
+	if (!Reports) {
+		Reports = new ReportList;
 	}
-	return(Unknown8C);
+	return(Reports);
 }
 // (the set find: auxdata.h's Find_Valid; was this file's Unknown_Find_Valid, the same code)
 #include "sclient.h"
@@ -860,7 +860,7 @@ ReportList *ClientObjectClass::Unknown_6F5090()  // NAME 1 neutral: the +0x8C li
 static RenderObjClass *Make_Render_Obj(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift);	// NAME 2 builder [base_asset 2, client 2, scale 2, hsv_shift 2]: order-fit, provisional; was Unknown_6F51D0: it makes the model of a BASE-n section; the parameters are 0x6F5140's
 
 // 0x6F5120
-void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forwards to the aux data's slot +0x20, use not shown
+void ClientObjectClass::Clear_Changed()  // NAME 2 builder: as the declaration
 {
 	if (AuxData) {
 		((DeltaItem *)AuxData)->Clear_Changed();
@@ -868,7 +868,7 @@ void ClientObjectClass::Unknown_1C()	// NAME 1 neutral: virtual slot +0x1C, forw
 }
 
 // 0x6F5140
-RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *client, float scale, const Vector3 &hsv)
+RenderObjClass *ClientObjectClass::Create_Base_Asset_Model(int base_asset, ClientClass *client, float scale, const Vector3 &hsv)
 {
 	SpaceClientClass *sclient = client ? client->As_Space_Client() : NULL;	// NAME 2 builder: the client as its space client, NULL without one
 	WW3DAssetManager::Get_Instance()->Set_Activate_Fog_On_Load(true);
@@ -998,7 +998,7 @@ static RenderObjClass *Make_Render_Obj(int base_asset, ClientClass *client, floa
 
 
 // 0x6F5850
-bool ClientObjectClass::Unknown_6F5850()
+bool ClientObjectClass::Is_Ship_Or_Hulk()
 {
 	if (Type >= OBJECT_TYPE_NPC && (Type <= OBJECT_TYPE_PC || Type == OBJECT_TYPE_HULK)) {
 		return(true);
@@ -1007,9 +1007,9 @@ bool ClientObjectClass::Unknown_6F5850()
 }
 bool ClientObjectClass::Unknown_6F5880() { if (Type >= OBJECT_TYPE_NPC && (Type <= OBJECT_TYPE_PC || Type == OBJECT_TYPE_HULK)) return(true); return(false); }	// 0x6F5880 (0x6F5850's twin; 0x6FCB70 calls it out of line)  // NAME 1 neutral: a type test
 // 0x6F58B0
-bool ClientObjectClass::Unknown_6F58B0()
+bool ClientObjectClass::Is_Mechanical_Ship()
 {
-	if (Unknown_6F5850()) {
+	if (Is_Ship_Or_Hulk()) {
 		return(!Is_Organic());
 	}
 	return(false);
@@ -1051,7 +1051,7 @@ bool ClientObjectClass::Is_Ship() const
 }
 
 // 0x6F5A40
-bool ClientObjectClass::Unknown_6F5A40()
+bool ClientObjectClass::Is_PC()
 {
 	switch (Type) {
 		case OBJECT_TYPE_PC:
@@ -1198,7 +1198,7 @@ bool ClientObjectClass::Is_In_PVP() const
 }
 
 // 0x6F5F60
-bool ClientObjectClass::Unknown_6F5F60()
+bool ClientObjectClass::Is_PVP_Changed()
 {
 	return(Find_Changed<DeltaTemplate<bool> >(AuxData, "IsInPVP") != NULL);
 
@@ -1212,32 +1212,32 @@ bool ClientObjectClass::Unknown_6F5F60()
 // eff_o.cpp's effects, their factory (cdecl) and the unary end the warp state fills: eff_o.h, included first
 // The aux-data roots' constructors and the CREATE factory (0x6F6000-0x6FBEF0), to the end line below (tools/re/auxroots.py wrote them until 2026-12-03)
 // the CREATE factory (0x6F6000)
-AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	// NAME 1 neutral [type 2, unknown 1]: neutral (D10)
+AuxDataClass *ClientObjectClass::Create_Aux_Root(int type, int id)  // NAME 2 builder [type 2, id 2]: as the declaration
 {
 	switch (type) {
 		case OBJECT_TYPE_NPC:
 		case OBJECT_TYPE_PC:
-			return new ShipAuxDataClass(unknown);
+			return new ShipAuxDataClass(id);
 		case OBJECT_TYPE_HULK:
-			return new HulkAuxDataClass(unknown);
+			return new HulkAuxDataClass(id);
 		case OBJECT_TYPE_PLANET:
-			return new PlanetAuxDataClass(unknown);
+			return new PlanetAuxDataClass(id);
 		case OBJECT_TYPE_STARBASE:
-			return new StarBaseAuxDataClass(unknown);
+			return new StarBaseAuxDataClass(id);
 		case OBJECT_TYPE_LIGHT:
-			return new LightAuxDataClass(unknown);
+			return new LightAuxDataClass(id);
 		case OBJECT_TYPE_RESOURCE:
 		case OBJECT_TYPE_DECO:
 		case OBJECT_TYPE_UNKNOWN_41:
-			return new DecoAuxDataClass(unknown);
+			return new DecoAuxDataClass(id);
 		case OBJECT_TYPE_GATE:
-			return new GateAuxDataClass(unknown);
+			return new GateAuxDataClass(id);
 		case OBJECT_TYPE_MANUFACTURING_LAB:
-			return new ManufacturingLabAuxData(unknown);
+			return new ManufacturingLabAuxData(id);
 		case OBJECT_TYPE_HARVESTABLE:
-			return new HarvestableAuxDataClass(unknown);
+			return new HarvestableAuxDataClass(id);
 		case OBJECT_TYPE_ITEM:
-			return new ComponentAuxDataClass(unknown);
+			return new ComponentAuxDataClass(id);
 	}
 	return 0;
 }
@@ -1471,9 +1471,9 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 
 
 // 0x6FBEF0 (the warp state: PrivateWarpState's messages, then GlobalWarpState's sounds, effects and camera modes)
-void ClientObjectClass::Unknown_6FBEF0()
+void ClientObjectClass::Update_Warp_State()
 {
-	bool player = (Unknown_6F5A40() && GameID == Get_Client()->AvatarID);	// NAME 2 builder: the object is the player's own ship (type 1, the client's avatar id)
+	bool player = (Is_PC() && GameID == Get_Client()->AvatarID);	// NAME 2 builder: the object is the player's own ship (type 1, the client's avatar id)
 	{
 		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "PrivateWarpState");	// NAME 1 neutral [t 1]: the changed field
 		if (t) {
@@ -1506,7 +1506,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 		}
 	}
 	const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "GlobalWarpState");	// NAME 1 neutral [t 1]: the changed field
-	if (!t || Unknown128) {
+	if (!t || IgnoreWarpState) {
 		return;
 	}
 	WarpState = t->Value;
@@ -1541,33 +1541,33 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
 			}
-			if (Unknown118) {
-				Unknown118->Stop(true);
-				Unknown118->Remove_From_Scene();
-				Unknown118->Release_Ref();
+			if (WarpSound) {
+				WarpSound->Stop(true);
+				WarpSound->Remove_From_Scene();
+				WarpSound->Release_Ref();
 			}
-			if (Unknown11C) {
-				Unknown11C->Stop(true);
-				Unknown11C->Remove_From_Scene();
-				Unknown11C->Release_Ref();
+			if (WarpSecondarySound) {
+				WarpSecondarySound->Stop(true);
+				WarpSecondarySound->Remove_From_Scene();
+				WarpSecondarySound->Release_Ref();
 			}
-			if (player) { static const float v25 = 2.5f; Unknown118 = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, v25); } else { Unknown118 = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, 1.0f); }	// two calls, as the client pushes 2.5f and 1.0f separately (F8)
-			Unknown11C = SoundLibrary::Play_3D_Sound("Warp_Secondary", Unknown_28(true), 0, 1.0f);
-			if (Unknown118) {
-				Unknown118->Attach_To_Object(RenderObject, -1);
+			if (player) { static const float v25 = 2.5f; WarpSound = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, v25); } else { WarpSound = SoundLibrary::Play_3D_Sound(loop, Unknown_28(true), 0, 1.0f); }	// two calls, as the client pushes 2.5f and 1.0f separately (F8)
+			WarpSecondarySound = SoundLibrary::Play_3D_Sound("Warp_Secondary", Unknown_28(true), 0, 1.0f);
+			if (WarpSound) {
+				WarpSound->Attach_To_Object(RenderObject, -1);
 			}
-			if (Unknown11C) {
-				Unknown11C->Attach_To_Object(RenderObject, -1);
+			if (WarpSecondarySound) {
+				WarpSecondarySound->Attach_To_Object(RenderObject, -1);
 			}
 			if (player) {
 				((SpaceClientClass *)Get_Client())->CameraManager->Set_Bit(2);
 			}
-			if (Unknown_6F5A40() && Unknown184) {
+			if (Is_PC() && AreWingsOpen) {
 				Play_State_Animation(RenderObject, 1, 0);
-				Unknown184 = false;
+				AreWingsOpen = false;
 			}
-			Unknown14C = Get_Client()->Next_Local_ID();
-			effect = Unknown_6E9490(0x1BB, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			WarpEffectID = Get_Client()->Next_Local_ID();
+			effect = Unknown_6E9490(0x1BB, WarpEffectID, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
@@ -1595,21 +1595,21 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
 			}
-			if (Unknown118) {
-				Unknown118->Add_To_Scene(true);
+			if (WarpSound) {
+				WarpSound->Add_To_Scene(true);
 			}
-			if (Unknown11C) {
-				Unknown11C->Add_To_Scene(true);
+			if (WarpSecondarySound) {
+				WarpSecondarySound->Add_To_Scene(true);
 			}
-			if (!Unknown14C) {
+			if (!WarpEffectID) {
 				return;
 			}
-			EffectClass *old = Get_Client()->Get_Effect(Unknown14C);	// NAME 2 builder: the previous warp effect
+			EffectClass *old = Get_Client()->Get_Effect(WarpEffectID);	// NAME 2 builder: the previous warp effect
 			if (old) {
 				old->Unknown_6E6E30();
 			}
-			Unknown14C = Get_Client()->Next_Local_ID();
-			effect = Unknown_6E9490(0x2C6, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+			WarpEffectID = Get_Client()->Next_Local_ID();
+			effect = Unknown_6E9490(0x2C6, WarpEffectID, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
 			}
@@ -1630,8 +1630,8 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
 			}
-			if (Unknown_6F5A40() && Unknown184 != true) {
-				Play_State_Animation(RenderObject, 2, 0); Unknown184 = true;
+			if (Is_PC() && AreWingsOpen != true) {
+				Play_State_Animation(RenderObject, 2, 0); AreWingsOpen = true;
 			}
 			Stop_Warp_Effects(); break;
 	}
@@ -1640,34 +1640,34 @@ void ClientObjectClass::Unknown_6FBEF0()
 // 0x6FC880
 void ClientObjectClass::Stop_Warp_Effects()
 {
-	if (Unknown118) {
-		Unknown118->Stop(true);
-		Unknown118->Remove_From_Scene();
+	if (WarpSound) {
+		WarpSound->Stop(true);
+		WarpSound->Remove_From_Scene();
 	}
-	if (Unknown11C) {
-		Unknown11C->Stop(true);
-		Unknown11C->Remove_From_Scene();
+	if (WarpSecondarySound) {
+		WarpSecondarySound->Stop(true);
+		WarpSecondarySound->Remove_From_Scene();
 	}
-	if (Unknown14C) {
-		EffectClass *effect = Client->Get_Effect(Unknown14C);
+	if (WarpEffectID) {
+		EffectClass *effect = Client->Get_Effect(WarpEffectID);
 		if (effect) {
 			effect->Unknown_6E6E30();
 		}
-		Unknown14C = 0;
+		WarpEffectID = 0;
 	}
-	if (Unknown_6F5A40() && Unknown184 != true) {
+	if (Is_PC() && AreWingsOpen != true) {
 		Play_State_Animation(RenderObject, 2, 0);
-		Unknown184 = true;
+		AreWingsOpen = true;
 	}
 }
 // 0x6FC950
-void ClientObjectClass::Unknown_6FC950(bool value)
+void ClientObjectClass::Set_Ignore_Warp_State(bool value)
 {
-	Unknown128 = value;
+	IgnoreWarpState = value;
 }
 
 // 0x6FC970
-bool ClientObjectClass::Unknown_6FC970()
+bool ClientObjectClass::Is_Warping()
 {
 	if (Type == OBJECT_TYPE_NPC || Type == OBJECT_TYPE_PC) {
 		return(WarpState == 2);
@@ -1678,7 +1678,7 @@ bool ClientObjectClass::Unknown_6FC970()
 // (0x6FC9A0 goes through LightClass's setters, the far range through Set_Far_Attenuation_Range's doubles: exact, as the char * Get_Float / Set_Floats pair was; Set_Floats on (char *)light + 0xC8, or typed aux reads into the char * model, lose it)
 //
 // 0x6FC9A0
-void ClientObjectClass::Unknown_6FC9A0()
+void ClientObjectClass::Update_Light()
 {
 	LightAuxDataClass *aux = (LightAuxDataClass *)AuxData;	// NAME 2 builder: a light's aux root (CREATE type 8)
 	LightClass *light = (LightClass *)RenderObject;	// NAME 2 builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart)
@@ -1714,13 +1714,13 @@ void ClientObjectClass::Unknown_6FC9A0()
 
 // (the new flag is !visible, not !UnknownB0: the client keeps the argument in eax for it and the call)
 // 0x6FCB20
-void ClientObjectClass::Unknown_6FCB20(bool visible)
+void ClientObjectClass::Set_Visible(bool visible)
 {
 
 	if (visible != !IsHidden) {
 		IsHidden = !visible;
-		if (UnknownB4) {
-			UnknownB4->Unknown_18(visible);
+		if (LegoRoot) {
+			LegoRoot->Unknown_18(visible);
 		}
 	}
 }
@@ -1743,49 +1743,49 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 // No dead read (run 2026-12-03 eve, F5): the hue shift is 0x6F5140's const Vector3 & (a Vector3 temporary per site: the six share one slot as the client's, frame 0x58, with no braces), 0x6F5140 picks its space client in one conditional expression and reads +0x1320 through SpaceClientClass's inline Get_Unknown1320(), and the reset is 0x6FEAC0 itself, which the client holds out of line with no caller: so the client inlines 0x6F5140 and operator= at three sites, only the temporary's destructor at the fourth, nothing at the last two
 // 0x6FCB70 (Set_Model and SUBPARTS 0x6FEF70 call it last): the damage state reset, the sphere, the colorization,
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
-void ClientObjectClass::Unknown_6FCB70()
+void ClientObjectClass::Refresh_Model()
 {
 	Reset_Damage_State();
-	Unknown_6FED30();
+	Update_Bounding_Sphere();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
 	SpaceClientClass *sclient = Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Request_Ship_Rebuild();	// NAME 2 builder: the client as its SpaceClientClass
 	if (Is_Ship()) {
 
 
 		if (!Is_Organic()) {
-			Unknown158[0] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
-			Unknown158[2] = Create_Get(Unknown_6F5140(0x618, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
-			Unknown158[1] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
-			Unknown158[3] = Create_Get(Unknown_6F5140(0x617, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
-			Unknown158[4] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
-			Unknown158[5] = Create_Get(Unknown_6F5140(0x73F, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
-			Unknown170 = true;
+			ThrusterModels[0] = Create_Get(Create_Base_Asset_Model(0x618, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			ThrusterModels[2] = Create_Get(Create_Base_Asset_Model(0x618, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			ThrusterModels[1] = Create_Get(Create_Base_Asset_Model(0x617, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			ThrusterModels[3] = Create_Get(Create_Base_Asset_Model(0x617, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			ThrusterModels[4] = Create_Get(Create_Base_Asset_Model(0x73F, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			ThrusterModels[5] = Create_Get(Create_Base_Asset_Model(0x73F, Get_Client(), 1.0f, Vector3(0.0f, 0.0f, 0.0f)));
+			HasThrusterModels = true;
 			for (int i = 0; i < 6; i++) {
-				if (Unknown158[i]) {
-					Unknown158[i]->Set_Hidden(true);
+				if (ThrusterModels[i]) {
+					ThrusterModels[i]->Set_Hidden(true);
 				} else {
-					G_ASSERT(0); Unknown170 = false;
+					G_ASSERT(0); HasThrusterModels = false;
 				}
 			}
-			if (Unknown170) Unknown_6F3810(RenderObject);
+			if (HasThrusterModels) Attach_Thruster_Models(RenderObject);
 		}
 	}
 }
 
 
 // 0x6FD2C0
-void ClientObjectClass::Unknown_6FD2C0()
+void ClientObjectClass::Update_Model_Effects()
 {
 	FAIL_IF(!RenderObject) {return;}
-	Unknown_6FD310();
-	Unknown_6FDBD0();
-	Unknown_6FE1E0();
+	Update_Damage_Decals();
+	Update_Engine_Sounds();
+	Update_Damage_State();
 }
 // (the changed find: auxdata.h's Find_Changed; was this file's Find_Changed_Field, nested ifs: the same code)
 // 0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot / Line, inline at Blotch: the loops' Is_Changed calls spend the budget, no dead code)
-void ClientObjectClass::Unknown_6FD310()
+void ClientObjectClass::Update_Damage_Decals()
 {
-	if (!Unknown_6F5850()) {
+	if (!Is_Ship_Or_Hulk()) {
 		return;
 	}
 	ProjDecalManagerClass *proj_decal_manager = ((SpaceClientClass *)Client)->ProjDecalManager;
@@ -1888,7 +1888,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 // 0x6FD7A0 (the engine sounds 0x6FDBD0 call it for a type-1 object in view mode 1; its four creates read E&B's AssetManager 0xBDADC0 at 0x6FD82E / 0x6FD872 / 0x6FD909 / 0x6FD9A0, not WW3DAssetManager::TheInstance 0xBFAEE0): the engine models
 // plnt_eng_p1 / p2 and ste01p1 / p2, hidden, on every 'exhaust' bone of robj and its sub-objects
-void ClientObjectClass::Unknown_6FD7A0(RenderObjClass *robj)
+void ClientObjectClass::Add_Engine_Models(RenderObjClass *robj)
 {
 	FAIL_IF(!robj) {return;}
 	int count = robj->Get_Num_Bones();
@@ -1920,7 +1920,7 @@ void ClientObjectClass::Unknown_6FD7A0(RenderObjClass *robj)
 	int sub_count = robj->Get_Num_Sub_Objects();
 	for (int j = 0; j < sub_count; j++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(robj->Get_Sub_Object(j));
-		Unknown_6FD7A0(sub.Peek());
+		Add_Engine_Models(sub.Peek());
 	}
 }
 
@@ -1939,55 +1939,55 @@ void ClientObjectClass::Unknown_6FD7A0(RenderObjClass *robj)
 
 
 // 0x6FDBD0 (the engine sounds: the engine and thrust loops when EngineTrailType changed, then EngineThrustState)
-void ClientObjectClass::Unknown_6FDBD0()
+void ClientObjectClass::Update_Engine_Sounds()
 {
 	// (a dead NULL-root DeltaTemplate<int> find stood here, D272: free since run 2026-11-30; the line stays, since dropping it shifts co.cpp's later lines and loses 11 pairs)
-	if (!Unknown_6F58B0()) {
+	if (!Is_Mechanical_Ship()) {
 		return;
 	}
 	{
 		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "EngineTrailType");	// NAME 1 neutral [t 1]: the changed EngineTrailType field
 		if (t) {
 			if (Type == OBJECT_TYPE_PC && Client->As_Space_Client()->ViewMode == 1) {
-				Unknown_6FD7A0(RenderObject);
+				Add_Engine_Models(RenderObject);
 			}
-			if (Unknown120) {
-				Unknown120->Stop(true);
-				Unknown120->Remove_From_Scene();
-				Unknown120->Release_Ref();
-				Unknown120 = NULL;
+			if (EngineSound) {
+				EngineSound->Stop(true);
+				EngineSound->Remove_From_Scene();
+				EngineSound->Release_Ref();
+				EngineSound = NULL;
 			}
 			int trail = t->Value;
 			char sound[128];
-			if (Unknown_6F5A40()) {
+			if (Is_PC()) {
 				_snprintf(sound, sizeof(sound), "engine_loop_%d", trail + 1);
 			} else {
 				_snprintf(sound, sizeof(sound), "npc_engine_loop_%d", BaseAsset % 6);
 			}
-			Unknown120 = SoundLibrary::Play_3D_Sound(sound, Unknown_28(false), 0, 1.0f);
-			if (!Unknown120) {
-				Unknown120 = SoundLibrary::Play_3D_Sound("engine_loop_1", Unknown_28(false), 0, 1.0f);
+			EngineSound = SoundLibrary::Play_3D_Sound(sound, Unknown_28(false), 0, 1.0f);
+			if (!EngineSound) {
+				EngineSound = SoundLibrary::Play_3D_Sound("engine_loop_1", Unknown_28(false), 0, 1.0f);
 			}
-			if (Unknown120) {
-				Unknown120->Attach_To_Object(RenderObject, -1);
+			if (EngineSound) {
+				EngineSound->Attach_To_Object(RenderObject, -1);
 			}
-			if (Unknown124) {
-				Unknown124->Stop(true);
-				Unknown124->Remove_From_Scene();
-				Unknown124->Release_Ref();
-				Unknown124 = NULL;
+			if (ThrustSound) {
+				ThrustSound->Stop(true);
+				ThrustSound->Remove_From_Scene();
+				ThrustSound->Release_Ref();
+				ThrustSound = NULL;
 			}
-			if (Unknown_6F5A40()) {
+			if (Is_PC()) {
 				_snprintf(sound, sizeof(sound), "thrust_loop_%d", trail + 1);
 			} else {
 				_snprintf(sound, sizeof(sound), "npc_thrust_loop_%d", BaseAsset % 6);
 			}
-			Unknown124 = SoundLibrary::Play_3D_Sound(sound, Unknown_28(false), 0, 1.0f);
-			if (!Unknown124) {
-				Unknown124 = SoundLibrary::Play_3D_Sound("imploop1.wav", Unknown_28(false), 0, 1.0f);
+			ThrustSound = SoundLibrary::Play_3D_Sound(sound, Unknown_28(false), 0, 1.0f);
+			if (!ThrustSound) {
+				ThrustSound = SoundLibrary::Play_3D_Sound("imploop1.wav", Unknown_28(false), 0, 1.0f);
 			}
-			if (Unknown124) {
-				Unknown124->Attach_To_Object(RenderObject, -1);
+			if (ThrustSound) {
+				ThrustSound->Attach_To_Object(RenderObject, -1);
 			}
 		}
 	}
@@ -2004,33 +2004,33 @@ void ClientObjectClass::Unknown_6FDBD0()
 	}
 	bool camera = (GameID == Client->AvatarID && Client->As_Space_Client()->CameraManager->Unknown_79B690());	// NAME 2 builder
 	bool forced = (emote || camera);
-	bool on = (state == 1 || Unknown_6FC970() || forced);
-	if (UnknownFC != on) {
-		if (Unknown120) {
+	bool on = (state == 1 || Is_Warping() || forced);
+	if (IsEngineGlowOn != on) {
+		if (EngineSound) {
 			if (on && WarpState != 1) {
-				if (!Unknown_6FC970()) {
-					Unknown120->Add_To_Scene(true);
+				if (!Is_Warping()) {
+					EngineSound->Add_To_Scene(true);
 				}
-				if (Unknown124) {
-					Unknown124->Stop(true);
-					Unknown124->Remove_From_Scene();
+				if (ThrustSound) {
+					ThrustSound->Stop(true);
+					ThrustSound->Remove_From_Scene();
 				}
 			} else {
-				Unknown120->Stop(true);
-				Unknown120->Remove_From_Scene();
+				EngineSound->Stop(true);
+				EngineSound->Remove_From_Scene();
 			}
 		}
 		Set_Engine_Glow(RenderObject, on);
-		UnknownFC = on;
+		IsEngineGlowOn = on;
 	}
-	if (UnknownFC) {
-		if (Unknown100 > 0) {
-			Unknown100--;
+	if (IsEngineGlowOn) {
+		if (EngineGlowDelay > 0) {
+			EngineGlowDelay--;
 			Set_Engine_Glow(RenderObject, false);
 			return;
 		}
-		if (Unknown100 == 0) {
-			Unknown100 = -1;
+		if (EngineGlowDelay == 0) {
+			EngineGlowDelay = -1;
 			Set_Engine_Glow(RenderObject, true);
 		}
 	}
@@ -2111,27 +2111,27 @@ void ClientObjectClass::Unknown_6FDBD0()
 
 
 // a damage fraction's level: 4 from one half, 3 from a quarter, 2 above 0, else 1 (inline in 0x6FE1E0)
-static inline int Unknown_Damage_Level(const float &damage) { if (damage >= 0.5f) return(4); if (damage >= 0.25f) return(3); if (damage > 0.0f) return(2); return(1); }	// NAME 1 [damage]: what it is
+static inline int Get_Damage_Level(const float &damage) { if (damage >= 0.5f) return(4); if (damage >= 0.25f) return(3); if (damage > 0.0f) return(2); return(1); }  // NAME 2 builder [damage 2]: a damage fraction's level 1 to 4; was Unknown_Damage_Level
 
 
 // 0x6FE1E0 (the damage state: the damage sounds of a type-1 object, then the shield or hull and the four quadrants' levels into the model)
-void ClientObjectClass::Unknown_6FE1E0()
+void ClientObjectClass::Update_Damage_State()
 {
-	if (!Unknown_6F5850()) {
+	if (!Is_Ship_Or_Hulk()) {
 		return;
 	}
-	if (Client && Unknown_6F5A40()) {
+	if (Client && Is_PC()) {
 		unsigned now = Client->CurrentTime;
-		if ((unsigned)Unknown154 < now) {
-			if (Unknown104[0] == 4 || Unknown104[1] == 4 || Unknown104[2] == 4 || Unknown104[3] == 4 || Unknown104[4] == 4) {
+		if ((unsigned)NextDamageSoundTime < now) {
+			if (DamageLevels[0] == 4 || DamageLevels[1] == 4 || DamageLevels[2] == 4 || DamageLevels[3] == 4 || DamageLevels[4] == 4) {
 				SoundLibrary::Play_3D_Sound("Level_3_Ship_Damage", Unknown_28(true), 2, 1.0f);
-				Unknown154 = now + 4000;
-			} else if (Unknown104[0] == 3 || Unknown104[1] == 3 || Unknown104[2] == 3 || Unknown104[3] == 3 || Unknown104[4] == 3) {
+				NextDamageSoundTime = now + 4000;
+			} else if (DamageLevels[0] == 3 || DamageLevels[1] == 3 || DamageLevels[2] == 3 || DamageLevels[3] == 3 || DamageLevels[4] == 3) {
 				SoundLibrary::Play_3D_Sound("Level_2_Ship_Damage", Unknown_28(true), 2, 1.0f);
-				Unknown154 = now + 5000;
-			} else if (Unknown104[0] == 2 || Unknown104[1] == 2 || Unknown104[2] == 2 || Unknown104[3] == 2 || Unknown104[4] == 2) {
+				NextDamageSoundTime = now + 5000;
+			} else if (DamageLevels[0] == 2 || DamageLevels[1] == 2 || DamageLevels[2] == 2 || DamageLevels[3] == 2 || DamageLevels[4] == 2) {
 				SoundLibrary::Play_3D_Sound("Level_1_Ship_Damage", Unknown_28(true), 2, 1.0f);
-				Unknown154 = now + 6000;
+				NextDamageSoundTime = now + 6000;
 			}
 		}
 	}
@@ -2172,16 +2172,16 @@ void ClientObjectClass::Unknown_6FE1E0()
 	}
 	int level[ShipAuxDataClass::NUM_DAMAGE_QUADRANTS];	// NAME 2 builder: damage level in each quadrant
 	for (int i = 0; i < ShipAuxDataClass::NUM_DAMAGE_QUADRANTS; i++) {	// NAME 2 builder [i]: quadrant
-		level[i] = Unknown_Damage_Level(quadrant[i]);
-		if (level[i] == Unknown104[i]) level[i] = 0;
+		level[i] = Get_Damage_Level(quadrant[i]);
+		if (level[i] == DamageLevels[i]) level[i] = 0;
 	}
-	int hull_level = Unknown_Damage_Level(hull);
-	if (hull_level == Unknown104[4]) hull_level = 0;
+	int hull_level = Get_Damage_Level(hull);
+	if (hull_level == DamageLevels[4]) hull_level = 0;
 	if (level[0] == 0 && level[1] == 0 && level[2] == 0 && level[3] == 0 && hull_level == 0) {
 		return;
 	}
-	if (Unknown_6F5A40()) {
-		Unknown150 = Update_Damage_Particles(RenderObject, level, hull_level, Client, GameID, Unknown150);
+	if (Is_PC()) {
+		DamageEffectID = Update_Damage_Particles(RenderObject, level, hull_level, Client, GameID, DamageEffectID);
 	} else {
 		bool view = false;
 		switch (Client->As_Space_Client()->ViewMode) {
@@ -2197,25 +2197,25 @@ void ClientObjectClass::Unknown_6FE1E0()
 				break;
 		}
 		bool is_organic = Is_Organic();
-		Unknown150 = Update_Blood_Particles(RenderObject, hull_level, BaseAsset, GameID, is_organic, view, Client, Unknown150);
+		DamageEffectID = Update_Blood_Particles(RenderObject, hull_level, BaseAsset, GameID, is_organic, view, Client, DamageEffectID);
 	}
 	for (int j = 0; j < ShipAuxDataClass::NUM_DAMAGE_QUADRANTS; j++) {	// NAME 2 builder [j]: quadrant
-		if (level[j]) Unknown104[j] = level[j];
+		if (level[j]) DamageLevels[j] = level[j];
 	}
-	if (hull_level) Unknown104[4] = hull_level;
+	if (hull_level) DamageLevels[4] = hull_level;
 }
 
 // The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
 // 0x6FEAC0 (no caller in the client: 0x6FCB70 inlines it, with 0x6F58B0 / 0x6F5880 called there) the damage state back to level 1: the model's levels and +0x104
 void ClientObjectClass::Reset_Damage_State()
 {
-	if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) {
+	if ((Is_Mechanical_Ship() || Unknown_6F5880()) && RenderObject) {
 		int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1;	// NAME 2 builder [levels 2]: the four quadrants' damage levels
 		Set_Engine_Glow(RenderObject, 0);
-		Unknown150 = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, Unknown150);
-		UnknownFC = false;
-		for (int j = 0; j < 4; j++) Unknown104[j] = 1;	// NAME 2 builder [j 1]
-		Unknown104[4] = 1;
+		DamageEffectID = Update_Damage_Particles(RenderObject, levels, 1, Client, GameID, DamageEffectID);
+		IsEngineGlowOn = false;
+		for (int j = 0; j < 4; j++) DamageLevels[j] = 1;	// NAME 2 builder [j 1]
+		DamageLevels[4] = 1;
 	}
 }
 
@@ -2234,7 +2234,7 @@ void ClientObjectClass::Get_Bounding_Sphere(SphereClass *sphere)
 	sphere->Transform(Unknown_28(0));
 }
 // 0x6FED30
-void ClientObjectClass::Unknown_6FED30()
+void ClientObjectClass::Update_Bounding_Sphere()
 {
 	if (RenderObject == 0) {
 		Sphere.Init(Vector3(0.0f, 0.0f, 0.0f), Radius);
@@ -2248,10 +2248,10 @@ void ClientObjectClass::Unknown_6FED30()
 
 
 // 0x6FED80
-Matrix3D ClientObjectClass::Unknown_6FED80(const LegoBoneNameClass &lego)  // NAME 1 neutral
+Matrix3D ClientObjectClass::Get_Lego_Transform(const LegoBoneNameClass &lego)  // NAME 2 builder: as the declaration
 {
-	if (UnknownB4) {
-		return(UnknownB4->Get_Lego_Transform(lego));
+	if (LegoRoot) {
+		return(LegoRoot->Get_Lego_Transform(lego));
 	}
 	if (RenderObject) {
 		return(RenderObject->Get_Transform());
@@ -2260,7 +2260,7 @@ Matrix3D ClientObjectClass::Unknown_6FED80(const LegoBoneNameClass &lego)  // NA
 	return(Matrix3D::Identity);
 }
 // 0x6FEEE0
-void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
+void ClientObjectClass::Set_Relationship(const RelationshipClass &relationship)
 {
 	PlayerObjectRelationshipChangeEvent event(this, Relationship, relationship);
 	Relationship = relationship;
@@ -2271,27 +2271,27 @@ void ClientObjectClass::Unknown_6FEEE0(const RelationshipClass &relationship)
 // 0x6FEF70 (cpacket.cpp's SUBPARTS 180): the +0xB4 object drops the old sub parts' legos (last first), the
 // list takes the packet's names, and each gets its lego from 0x7294D0; then 0x6FCB70
 #include "unknown_7294d0.h"
-void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
+void ClientObjectClass::Set_Sub_Parts(SubPartsPacket *packet)
 {
-	if (UnknownB4) {
-		for (std::vector<LegoBoneNameClass>::reverse_iterator it = UnknownB8.rbegin(); it != UnknownB8.rend(); it++) {  // NAME 1 neutral
+	if (LegoRoot) {
+		for (std::vector<LegoBoneNameClass>::reverse_iterator it = SubPartLegos.rbegin(); it != SubPartLegos.rend(); it++) {  // NAME 1 neutral
 
-			UnknownB4->Remove(*it);
+			LegoRoot->Remove(*it);
 		}
 	}
-	UnknownB8.clear();
+	SubPartLegos.clear();
 	ClientClass *client = Get_Client();	// NAME 2 builder: the object's client
 	G_ASSERT(client);
 	unsigned count = packet->Get_Count();
 	for (unsigned i = 0; i < count; i++) {
 		const SubPart &part = packet->Get(i);  // NAME 2 builder: the sub part read
 		LegoBoneNameClass id(part.Name);  // NAME 1 neutral
-		UnknownB8.push_back(id);
-		if (UnknownB4 && client) {
-			RefCountPtr<ClientLegoInterface> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); UnknownB4->Add(lego);  // NAME 2 builder [lego 2]
+		SubPartLegos.push_back(id);
+		if (LegoRoot && client) {
+			RefCountPtr<ClientLegoInterface> lego = Unknown_7294D0(id, 1, part.Value, client, 1.0f); LegoRoot->Add(lego);  // NAME 2 builder [lego 2]
 		}
 	}
-	Unknown_6FCB70();
+	Refresh_Model();
 }
 
 
@@ -2321,7 +2321,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 
 // 0x6FF1D0
-void ClientObjectClass::Unknown_6FF1D0()
+void ClientObjectClass::Update_Harvestable_State()
 {
 	if (Type == OBJECT_TYPE_HARVESTABLE && RenderObject && RenderObject->Class_ID() == RSTRACK_CLASSID && AuxData) {
 		const DeltaTemplate<float> *t = Find_Changed<DeltaTemplate<float> >(AuxData, "PercentFull");	// NAME 1 neutral [t 1]: the changed field
@@ -2333,8 +2333,8 @@ void ClientObjectClass::Unknown_6FF1D0()
 			else if (percent < 0.3f) state = 2;
 			else if (percent < 0.75f) state = 1;
 			else state = 0;
-			if (Unknown148 != state) {
-				Unknown148 = state;
+			if (PercentFullState != state) {
+				PercentFullState = state;
 				((RenderStateTrackerClass *)RenderObject)->Activate_Render_State(state);
 			}
 		}
@@ -2353,12 +2353,12 @@ void ClientObjectClass::Get_Combat_Level(std::string &text)
 	text = buf;
 }
 
-// (Get_Name 0x6FF4B0 and Get_Display_Name 0x6FF7A0 pick Name or Owner, Owner first for type 1, in one conditional expression on the inline Unknown_6F5A40(): the client tests the type with its movsx / dec / je, and the four implicit AuxDataName temporaries of the one full expression take a slot each (the client's four, frame 0xD0 in Get_Name; an if / else on it gives the same code with the arms' slots shared, frame 0x68, and a switch (Type) one inline call fewer: Get_Name's assign then inlines its last _Eos, which the client calls))
+// (Get_Name 0x6FF4B0 and Get_Display_Name 0x6FF7A0 pick Name or Owner, Owner first for type 1, in one conditional expression on the inline Is_PC(): the client tests the type with its movsx / dec / je, and the four implicit AuxDataName temporaries of the one full expression take a slot each (the client's four, frame 0xD0 in Get_Name; an if / else on it gives the same code with the arms' slots shared, frame 0x68, and a switch (Type) one inline call fewer: Get_Name's assign then inlines its last _Eos, which the client calls))
 // 0x6FF4B0 the object's name: Name, else Owner (Owner first for type 1), else "Unknown" (the name read through DeltaString::Get(), as Get_Display_Name's)
 void ClientObjectClass::Get_Name(std::string &name)
 {
 	const DeltaString *t;	// NAME 1 neutral [t 1]: the set field
-	!Unknown_6F5A40() ? ((t = Find_Valid<DeltaString>(AuxData, "Name")) || (t = Find_Valid<DeltaString>(AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>(AuxData, "Owner")) || (t = Find_Valid<DeltaString>(AuxData, "Name")));
+	!Is_PC() ? ((t = Find_Valid<DeltaString>(AuxData, "Name")) || (t = Find_Valid<DeltaString>(AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>(AuxData, "Owner")) || (t = Find_Valid<DeltaString>(AuxData, "Name")));
 	name = t ? t->Get() : "Unknown";
 }
 
@@ -2366,7 +2366,7 @@ void ClientObjectClass::Get_Name(std::string &name)
 void ClientObjectClass::Get_Display_Name(std::string &text)
 {
 	const DeltaString *t;	// NAME 1 neutral [t 1]: the set field
-	!Unknown_6F5A40() ? ((t = Find_Valid<DeltaString>(AuxData, "Name")) || (t = Find_Valid<DeltaString>(AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>(AuxData, "Owner")) || (t = Find_Valid<DeltaString>(AuxData, "Name")));
+	!Is_PC() ? ((t = Find_Valid<DeltaString>(AuxData, "Name")) || (t = Find_Valid<DeltaString>(AuxData, "Owner"))) : ((t = Find_Valid<DeltaString>(AuxData, "Owner")) || (t = Find_Valid<DeltaString>(AuxData, "Name")));
 	const char *name = t ? t->Get() : "Unknown";	// NAME 2 builder: the picked Name / Owner text
 	if (Type == OBJECT_TYPE_NPC) {
 		text = std::string(name);
@@ -2387,7 +2387,7 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 
 
 // 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through co.h's member template Find_Changed_Field, one level over the changed find, as ui_buff 0x561030)
-bool ClientObjectClass::Unknown_6FFC80(std::string &text)
+bool ClientObjectClass::Get_Changed_Display_Name(std::string &text)
 {
 	if (Find_Changed_Field((const DeltaString *)NULL, "Owner")
 		|| Find_Changed_Field((const DeltaString *)NULL, "Name")
@@ -2463,7 +2463,7 @@ const char *ClientObjectClass::Get_Guild_Rank_Name()
 }
 
 // 0x6FFFF0
-void ClientObjectClass::Unknown_6FFFF0(std::string &text)
+void ClientObjectClass::Get_Guild_Label(std::string &text)
 {
 	if (Is_Guilded()) {
 		const char *guild = Get_Guild_Name();	// NAME 2 builder: the ship's guild name
@@ -2484,7 +2484,7 @@ void ClientObjectClass::Unknown_6FFFF0(std::string &text)
 
 
 // 0x700400
-bool ClientObjectClass::Unknown_700400()
+bool ClientObjectClass::Is_Guild_Info_Changed()
 {
 	if (Find_Changed_Field((const DeltaString *)NULL, "GuildName")
 		|| Find_Changed<DeltaTemplate<GuildRankType> >(AuxData, "GuildRank")
@@ -2505,7 +2505,7 @@ bool ClientObjectClass::Unknown_700400()
 
 
 // 0x700670
-bool ClientObjectClass::Unknown_700670(Vector3 &color)
+bool ClientObjectClass::Get_Guild_Color(Vector3 &color)
 {
 	if (!Is_Guilded()) {
 		return(false);
@@ -2568,10 +2568,10 @@ int ClientObjectClass::Unknown_700800() { return(0); }
 
 
 // 0x700820
-void ClientObjectClass::Unknown_700820(const Vector3 &position)
+void ClientObjectClass::Set_Masked_Color(const Vector3 &color)
 {
 	MaskTimer = 2.0f;
-	MaskedColor = position;
+	MaskedColor = color;
 }
 
 
@@ -2593,26 +2593,26 @@ bool ClientObjectClass::Is_Rescue_Beacon_Active()
 
 
 // 0x7008B0
-bool ClientObjectClass::Unknown_7008B0()
+bool ClientObjectClass::Turn_Off_Engine_Glow()
 {
-	if (!Unknown_6F58B0()) return(false);
+	if (!Is_Mechanical_Ship()) return(false);
 	if (!RenderObject) return(false);
 	Set_Engine_Glow(RenderObject, 0);
-	UnknownFC = false;
+	IsEngineGlowOn = false;
 	return(true);
 }
 
 // 0x7009A0
-void ClientObjectClass::Unknown_7009A0(bool on, bool force)
+void ClientObjectClass::Set_Wings_Open(bool on, bool force)
 {
-	if (force || on != Unknown184) {
+	if (force || on != AreWingsOpen) {
 		if (on) {
 			Play_State_Animation(RenderObject, 2, 0);
-			Unknown184 = true;
+			AreWingsOpen = true;
 			return;
 		}
 		Play_State_Animation(RenderObject, 1, 0);
-		Unknown184 = false;
+		AreWingsOpen = false;
 	}
 }
 
@@ -2668,7 +2668,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 **	+0xE8-+0xF4 0 (the sphere), +0xF8 0, +0xFC false, +0x100 -1, +0x118-+0x124 0, +0x128 false, the
 **	RelationshipClass at +0x12C (0x848C80), 0x498C10 at +0x134, +0x144 0, +0x148 -1, +0x14C-+0x154 0, six
 **	RefCountPtr at +0x158 (vector constructor 0x5464F0 / 0x4740B0), +0x170 false, +0x174-+0x180 0,
-**	+0x184 true; then the two vtables, AuxData = the factory Unknown_Create_Aux_Root(type, id),
+**	+0x184 true; then the two vtables, AuxData = the factory Create_Aux_Root(type, id),
 **	+0x98 = new PositionalStateClass (4 bytes, vtable 0xB006B8), +0x70 = this, +0xB4 = 0x731FA0(...) (a
 **	RefCountPtr assignment), 0x498F00 at +0x134 with a radius from the floats 0xB93AD8-0xB93AE4 by type,
 **	+0x104-+0x114 = 1 and the six RefCountPtrs cleared. The destructor 0x6F2FE0 has 7 EH states and

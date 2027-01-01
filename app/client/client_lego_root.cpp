@@ -19,7 +19,7 @@
 
 #include "..\shared\auth_product.h"
 // 0x731FA0 (cdecl, co.cpp's constructor): the object's lego root
-RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object)
+RefCountPtr<ClientLegoRootClass> Create_Client_Lego_Root(ClientObjectClass *object)
 {
 	return(Create_NEW(new ClientLegoRootClass(*object)));
 }
@@ -88,7 +88,7 @@ void ClientLegoRootClass::On_Radius_Changed(void)
 				Update_Attachment(i);
 			}
 		}
-		Object->Unknown_6FCB70();
+		Object->Refresh_Model();
 	}
 }
 

@@ -80,8 +80,8 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 				if (path.Is_Last()) {
 					ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
 					if (dest) {
-						Vector3 dest_pos = dest->Unknown_24();
-						float dist = (dest_pos - Client->Get_Avatar()->Unknown_24()).Length();
+						Vector3 dest_pos = dest->Get_World_Position();
+						float dist = (dest_pos - Client->Get_Avatar()->Get_World_Position()).Length();
 						dist = dist - (dest->Get_Radius() + range);
 						float speed = Client->Get_Avatar()->Unknown_2C().Length();
 						if (speed <= 0.001f) {
@@ -97,8 +97,8 @@ void WarpCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 				} else {
 					ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
 					if (dest) {
-						Vector3 dest_pos = dest->Unknown_24();
-						float dist = (dest_pos - Client->Get_Avatar()->Unknown_24()).Length();
+						Vector3 dest_pos = dest->Get_World_Position();
+						float dist = (dest_pos - Client->Get_Avatar()->Get_World_Position()).Length();
 						float speed = Client->Get_Avatar()->Unknown_2C().Length();
 						if (speed <= 0.001f) {
 							speed = 0.001f;
@@ -182,7 +182,7 @@ void WarpCameraControllerClass::Unknown_7981B0()
 	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	Vector3 dir;
 	if (dest) {
-		Vector3 target = dest->Unknown_24();
+		Vector3 target = dest->Get_World_Position();
 		dir = target - tm.Get_Translation();
 	} else {
 		dir = tm.Get_X_Vector();
@@ -225,7 +225,7 @@ void WarpCameraControllerClass::Unknown_798570()
 	float angle;
 	if (dest) {
 		Vector3 pos = tm.Get_Translation();
-		dist = (dest->Unknown_24() - pos).Length();
+		dist = (dest->Get_World_Position() - pos).Length();
 	}
 	angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;
 	if (The_Camera_Random(0, 1)) {
@@ -251,7 +251,7 @@ void WarpCameraControllerClass::Unknown_7987F0()
 	ClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());
 	Vector3 dir;
 	if (dest) {
-		Vector3 target = dest->Unknown_24();
+		Vector3 target = dest->Get_World_Position();
 		dir = target - tm.Get_Translation();
 	} else {
 		dir = tm.Get_X_Vector();

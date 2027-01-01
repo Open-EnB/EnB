@@ -76,7 +76,7 @@ ClientClass::~ClientClass()
 	while ((node = ObjectList.First_Valid()) != NULL) {
 		ObjectList.Remove(node);
 		ClientObjectClass *object = node->Get_Record();
-		object->Unknown_08();
+		object->Detach_All_Children();
 		delete object;
 	}
 	HashNodeClass<InfluenceRegionClass *> *record = InfluenceList.First_Valid();	// NAME 2 builder
@@ -441,7 +441,7 @@ bool ClientClass::Unknown_7283F0()
 {
 	ClientObjectClass *ship = Get_Ship();
 	FAIL_IF(!ship) {return(false);}
-	return(ship->Unknown_700400());
+	return(ship->Is_Guild_Info_Changed());
 }
 
 // 0x728430

@@ -68,7 +68,7 @@ void DockCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *m
 		if (Get_Flag(0)) {
 			Client->CameraManager->Set_Bit(0x0B);
 			if (ship) {
-				ship->Unknown100 = 3;
+				ship->EngineGlowDelay = 3;
 			}
 			*mode = 2;
 			return;
@@ -140,7 +140,7 @@ void DockCameraControllerClass::Prepare_Path()	// NAME 2 builder
 		if (Get_Flag(0)) {
 			Client->CameraManager->Set_Bit(0x0B);
 			if (ship) {
-				ship->Unknown100 = 3;
+				ship->EngineGlowDelay = 3;
 			}
 		} else if (Get_Flag(1)) {
 			Client->CameraManager->Set_Bit(0x13);
@@ -149,14 +149,14 @@ void DockCameraControllerClass::Prepare_Path()	// NAME 2 builder
 	}
 
 	if (Get_Flag(0)) {
-		ship->Unknown_7009A0(false, false);
-		ship->Unknown100 = 3;
+		ship->Set_Wings_Open(false, false);
+		ship->EngineGlowDelay = 3;
 	} else if (Get_Flag(1)) {
-		ship->Unknown_7009A0(true, true);
+		ship->Set_Wings_Open(true, true);
 	}
 
-	Vector3 end = target->Unknown_24();
-	Vector3 start = ship->Unknown_24();
+	Vector3 end = target->Get_World_Position();
+	Vector3 start = ship->Get_World_Position();
 	float speed = Default_Speed;
 	float scale = CameraManagerClass::Unknown_79B6B0();
 	float lead = scale * 3.0f;

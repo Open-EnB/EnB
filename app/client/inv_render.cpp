@@ -658,7 +658,7 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 		if (self) {
 			Distance = Unknown_7E6060(target, self);
 		}
-		if (target->Is_Ship() && !target->Unknown_6F5A40()) {
+		if (target->Is_Ship() && !target->Is_PC()) {
 			flag = true;
 		}
 	}

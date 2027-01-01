@@ -89,8 +89,8 @@ void TractorCameraControllerClass::Update_Phase()
 		Unknown14 = Client->CurrentTime + 1000;
 		Unknown0C->TargetID = ship->GameID;
 	} else {
-		Vector3 target_pos = target->Unknown_24();	// NAME 2 builder: target world position
-		Vector3 delta = target_pos - ship->Unknown_24();	// NAME 2 builder: offset from ship to target
+		Vector3 target_pos = target->Get_World_Position();	// NAME 2 builder: target world position
+		Vector3 delta = target_pos - ship->Get_World_Position();	// NAME 2 builder: offset from ship to target
 		float radius = target->Get_Radius();	// NAME 2 builder: target bounding radius
 		float distance = CameraManagerClass::Unknown_79B6B0();	// NAME 2 builder: camera reach distance
 		if (delta.Length2() < radius * radius + distance * distance) {
@@ -186,9 +186,9 @@ void TractorCameraControllerClass::Place_Module()
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle);
 	Vector3 offset(Unknown_B0519C * distance, c * Unknown_B051A0 * distance, s * Unknown_B051A0 * distance);
-	Vector3 target_pos = target->Unknown_24();
+	Vector3 target_pos = target->Get_World_Position();
 	Matrix3D tm;
-	tm.Obj_Look_At(ship->Unknown_24(), target_pos, 0.0f);
+	tm.Obj_Look_At(ship->Get_World_Position(), target_pos, 0.0f);
 	Unknown0C->Position = tm * offset;
 	Unknown0C->WorldUp = true;
 	Unknown0C->TargetID = Client->TractorTargetID;

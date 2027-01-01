@@ -165,7 +165,7 @@ bool VerbInterface::Process_Input(int event)
 				client->CameraManager->Set_Bit(8);
 				client->LandTargetID = Get_Object()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
-				client->Get_Ship()->Unknown_6FC950(true);
+				client->Get_Ship()->Set_Ignore_Warp_State(true);
 				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_LOOT:

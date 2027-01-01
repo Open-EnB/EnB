@@ -284,7 +284,7 @@ void NavigationListBuilder::Build_Nodes(std::vector<NavNodeStruct *> &nav_points
 	} else {
 		radius = dest->Get_Radius();
 	}
-	Vector3 pos = dest->Unknown_24();
+	Vector3 pos = dest->Get_World_Position();
 	nav_points.push_back(new NavNodeStruct(from, range));
 	nav_points.push_back(new NavNodeStruct(dest, radius));
 	HashNodeClass<ClientObjectClass *> *node = Client->ObjectList.First_Valid();
@@ -343,7 +343,7 @@ void NavigationListBuilder::Link_Nodes(std::vector<NavNodeStruct *> &nav_points,
 		NavNodeStruct *node1 = *it;
 		for (std::vector<NavNodeStruct *>::iterator other = next; other != nav_points.end(); ++other) {
 			NavNodeStruct *node2 = *other;
-			int flags = Unknown_832010(node1->Object->Unknown_24(), node1->Radius, node2->Object->Unknown_24(), node2->Radius, range1, range2, &distance);
+			int flags = Unknown_832010(node1->Object->Get_World_Position(), node1->Radius, node2->Object->Get_World_Position(), node2->Radius, range1, range2, &distance);
 			if (index != 1 && (flags & 2) == 2) {
 				node1->Links.push_back(NavLinkStruct(node2, distance));
 			}

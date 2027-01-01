@@ -707,9 +707,9 @@ void StarbaseInterface::One_Time()
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		StarbaseView->Create_Text(UnknownC0.D->GuildText, 3);
 		if (Client->Get_Guild_Name()) {
-			Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->GuildName);
+			Client->Get_Avatar()->Get_Guild_Label(UnknownC0.D->GuildName);
 			Vector3 color;
-			Client->Get_Avatar()->Unknown_700670(color);
+			Client->Get_Avatar()->Get_Guild_Color(color);
 			UnknownC0.D->GuildText->Change_Color(color);
 			// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 			UnknownC0.D->GuildRank = Client->Get_Avatar()->Get_Guild_Rank();
@@ -2293,9 +2293,9 @@ void StarbaseInterface::Update_Name_Tags()
 		Position_Name_Tags(UnknownC0.D);
 		if (Client->Get_Avatar()->Get_Guild_Rank() != UnknownC0.D->GuildRank) {
 			if (Client->Is_Guilded()) {
-				Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->GuildName);
+				Client->Get_Avatar()->Get_Guild_Label(UnknownC0.D->GuildName);
 				Vector3 color;
-				Client->Get_Avatar()->Unknown_700670(color);
+				Client->Get_Avatar()->Get_Guild_Color(color);
 				UnknownC0.D->GuildText->Change_Color(color);
 				UnknownC0.D->GuildRank = Client->Get_Avatar()->Get_Guild_Rank();
 			} else {
@@ -2340,14 +2340,14 @@ void StarbaseInterface::Update_Name_Tags()
 		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->AvatarID);	// (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)  // NAME 1 neutral: restates the type
 		if (object && object->Get_Guild_Rank() != savatar->GuildRank) {
 			if (object->Is_Guilded()) {
-				object->Unknown_6FFFF0(savatar->GuildName);
+				object->Get_Guild_Label(savatar->GuildName);
 				Vector3 color;
 				if (Is_Group_Member(savatar)) {
 					color.Set(0.66f, 0.0f, 0.66f);
 				} else {
 					color.Set(0.33f, 0.33f, 0.99f);
 				}
-				object->Unknown_700670(color);
+				object->Get_Guild_Color(color);
 				savatar->GuildText->Change_Color(color);
 				savatar->GuildRank = object->Get_Guild_Rank();
 			} else {
@@ -2775,9 +2775,9 @@ void StarbaseInterface::Add_Avatar(int id, const Matrix3D &transform, int flags)
 	StarbaseView->Create_Text(savatar->GuildText, 3);
 	ClientObjectClass *object = sclient->Find_Object(savatar->AvatarID);	// NAME 2 builder
 	if (object && object->Get_Guild_Name()) {
-		object->Unknown_6FFFF0(savatar->GuildName);
+		object->Get_Guild_Label(savatar->GuildName);
 		Vector3 color(0.33f, 0.33f, 0.99f);
-		object->Unknown_700670(color);
+		object->Get_Guild_Color(color);
 		savatar->GuildText->Change_Color(color);
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		savatar->GuildRank = object->Get_Guild_Rank();

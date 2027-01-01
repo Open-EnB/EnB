@@ -731,7 +731,7 @@ bool ChatGadgetClass::Reply_To_Target()
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 	FAIL_IF(!chatpanel) return(false);
 	ClientObjectClass *target;
-	if (sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40() && target->AuxData != NULL) {
+	if (sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Is_PC() && target->AuxData != NULL) {
 
 		const DeltaString *owner = Find_Valid<DeltaString>(target->AuxData, "Owner");	// NAME 2 builder: the target's set Owner field
 		const char *string = owner->String;

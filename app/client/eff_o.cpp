@@ -567,7 +567,7 @@ void UnaryEffectClass::Unknown_6E7AA0()
 	} else {
 		LegoBoneNameClass lego(SourceLego);  // NAME 2 builder
 		lego.Push_Back(std::string("EMITTER"));
-		SourceTransform = SourceObject->Unknown_6FED80(lego);
+		SourceTransform = SourceObject->Get_Lego_Transform(lego);
 	}
 }
 
@@ -657,7 +657,7 @@ void BinaryEffectClass::Set_Target_Object_ID(int game_id)
 	TargetObject = Client->Find_Object(game_id);
 	Unknown_73FDB0(&TargetNode, TargetObject);
 	if (TargetObject) {
-		TargetPosition = TargetObject->Unknown_24() + TargetOffset;
+		TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
 		return;
 	}
 	Message_Error("A/V Effects", "", __FILE__, __LINE__, "Set_Target_Object_ID couldn't find the object!");
@@ -680,25 +680,25 @@ void BinaryEffectClass::Unknown_6E82A0(short unknown36, short unknown34, Vector3
 		}
 		Vector3 delta;
 		if (SourceObject == NULL) {
-			delta = TargetObject->Unknown_24() - SourcePosition;
+			delta = TargetObject->Get_World_Position() - SourcePosition;
 		} else {
-			delta = TargetObject->Unknown_24() - SourceObject->Unknown_24();
+			delta = TargetObject->Get_World_Position() - SourceObject->Get_World_Position();
 		}
 		float spread = WWMath::Sqrt(delta.Length2()) * 0.005f;
 		Vector3 dir = delta;
 		dir.Normalize();
 		Vector3 right = Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir);
 		Vector3 up = Vector3::Cross_Product(dir, right);
-		Matrix3D tm(dir, right, up, TargetObject->Unknown_24());
+		Matrix3D tm(dir, right, up, TargetObject->Get_World_Position());
 		tm.Rotate_X(DEG_TO_RAD(unknown36));
 		TargetOffset.X = tm[0][2]; TargetOffset.Y = tm[1][2]; TargetOffset.Z = tm[2][2];
 		float scale = (unknown34 < 0) ? -unknown34 : unknown34 * spread + TargetObject->Get_Radius() * 0.67f;
 		TargetOffset *= scale;
 		target_offset = (delta + TargetOffset) * 1.25f;
 		if (SourceObject == NULL) {
-			TargetOffset = (SourcePosition + target_offset) - TargetObject->Unknown_24();
+			TargetOffset = (SourcePosition + target_offset) - TargetObject->Get_World_Position();
 		} else {
-			TargetOffset = (SourceObject->Unknown_24() + target_offset) - TargetObject->Unknown_24();
+			TargetOffset = (SourceObject->Get_World_Position() + target_offset) - TargetObject->Get_World_Position();
 		}
 	}
 }
@@ -716,7 +716,7 @@ void BinaryEffectClass::Unknown_18()
 		Unknown_6E8F80();
 	}
 	if (TargetObject) {
-		TargetPosition = TargetObject->Unknown_24() + TargetOffset;
+		TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
 	}
 }
 
@@ -728,10 +728,10 @@ void BinaryEffectClass::Unknown_1C()
 		Unknown_6E8F80();
 	}
 	if (TargetObject && (bool)Flag.Unknown8) {
-		TargetPosition = TargetObject->Unknown_24() + TargetOffset;
+		TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
 	}
 	if ((bool)Flag.Unknown13 && TargetObject) {
-		SphereClass sphere(TargetObject->Unknown_24(), TargetObject->Get_Radius());
+		SphereClass sphere(TargetObject->Get_World_Position(), TargetObject->Get_Radius());
 		LineSegClass line(SourcePosition, TargetPosition);
 		CastResultStruct result;
 		if (CollisionMath::Collide(line, sphere, &result)) {
@@ -851,12 +851,12 @@ void BinaryEffectClass::Unknown_6E8F80()
 {
 	FAIL_IF(!SourceObject) return;
 	if (SourceLego.Is_Empty()) {
-		SourcePosition = SourceObject->Unknown_24();
+		SourcePosition = SourceObject->Get_World_Position();
 		return;
 	}
 	LegoBoneNameClass lego(SourceLego);  // NAME 2 builder
 	lego.Push_Back(std::string("EMITTER"));
-	SourcePosition = SourceObject->Unknown_6FED80(lego).Get_Translation();
+	SourcePosition = SourceObject->Get_Lego_Transform(lego).Get_Translation();
 }
 
 
@@ -871,7 +871,7 @@ void BinaryEffectClass::Unknown_6E8F80()
 void BinaryEffectClass::Unknown_6E9190()
 {
 	FAIL_IF(!TargetObject) return;
-	TargetPosition = TargetObject->Unknown_24() + TargetOffset;
+	TargetPosition = TargetObject->Get_World_Position() + TargetOffset;
 }
 
 // 0x6E9230
@@ -1231,7 +1231,7 @@ INIClass *Get_Effect_INI()	// NAME 2 builder: order-fit, provisional; was Unknow
 EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool scale_to_radius = ini->Get_Bool(section, "ScaleToRadius", false);
 	bool source_based = ini->Get_Bool(section, "SourceBased", false);
@@ -1261,7 +1261,7 @@ EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool scale_to_radius = ini->Get_Bool(section, "ScaleToRadius", false);
 	bool in_front_of_object = ini->Get_Bool(section, "InFrontOfObject", false);
@@ -1289,7 +1289,7 @@ EffectClass *Unknown_6EA830(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool scale_to_radius = ini->Get_Bool(section, "ScaleToRadius", false);
 	bool in_front_of_object = ini->Get_Bool(section, "InFrontOfObject", false);
@@ -1317,7 +1317,7 @@ EffectClass *Unknown_6EAA40(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv, float speedup)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	LineEffectClass *effect = NULL;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_SEGLINE) {
@@ -1358,7 +1358,7 @@ EffectClass *Unknown_6EAC50(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
 	bool reset_mappers = ini->Get_Bool(section, "ResetMappers", false);
@@ -1382,7 +1382,7 @@ EffectClass *Unknown_6EAFA0(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
 	bool reset_mappers = ini->Get_Bool(section, "ResetMappers", false);
@@ -1413,7 +1413,7 @@ EffectClass *Unknown_6EB150(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool one_change = ini->Get_Bool(section, "OneChange", false);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
@@ -1447,7 +1447,7 @@ EffectClass *Unknown_6EB330(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EB590(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	bool one_change = ini->Get_Bool(section, "OneChange", false);
 	bool next_link_to_robj = ini->Get_Bool(section, "UnaryNextLinkToRObj", false);
@@ -1636,7 +1636,7 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EC570(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RefCountPtr<RenderObjClass> robj = Create_Get(ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv));
+	RefCountPtr<RenderObjClass> robj = Create_Get(ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv));
 	FAIL_IF(!robj) return(NULL);
 	char bone_prefix[256];
 	ini->Get_String(section, "BoneNamePrefix", "", bone_prefix, 254);
@@ -1691,7 +1691,7 @@ EffectClass *Unknown_6EC7D0(INIClass *ini, const char *section, unsigned id, uns
 EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv)	// NAME 1 neutral: a placeholder kept (eff_o.h's declaration scores the parameters)
 {
 	int base_asset = ini->Get_Int(section, "BaseAssetID", -1);
-	RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv);
+	RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(base_asset, client, scale, hsv);
 	FAIL_IF(!robj) return(NULL);
 	ParticleJetEffectClass *effect = NULL;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {

@@ -218,7 +218,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 
 	RenderObjClass *robj;
 	if (Type != 8) {
-		robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, HSV);
+		robj = ClientObjectClass::Create_Base_Asset_Model(BaseAsset, sclient, Scale, HSV);
 	} else {
 		robj = new LightClass(LightClass::POINT);
 	}
@@ -227,7 +227,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 		robj->Set_LOD_Bias(0.1f);
 	}
 	obj->Set_Render_Object(robj, BaseAsset, Scale);
-	obj->Unknown_04(BaseAsset);
+	obj->Load_Mount_Points(BaseAsset);
 	sclient->Add_Object(obj);
 	if (Type == 10) {
 		NebulaInfluenceClass *nebula = new NebulaInfluenceClass(sclient, --sclient->LocalIDCounter, robj);
@@ -311,7 +311,7 @@ bool SubPartsPacket::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		object->Unknown_6FEF70(this);
+		object->Set_Sub_Parts(this);
 	}
 	return(true);
 }
@@ -890,7 +890,7 @@ bool RemovePacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = client->Find_Object(GameID);
 	client->Remove_Object(GameID);
 	if (object) {
-		object->Unknown_08();
+		object->Detach_All_Children();
 		delete object;
 	}
 	return(true);
@@ -1246,10 +1246,10 @@ bool ChangeBaseAssetPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, HSVShift);	// NAME 1 neutral [robj 1]: a filler kept (the new model)
+		RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(BaseAsset, sclient, Scale, HSVShift);	// NAME 1 neutral [robj 1]: a filler kept (the new model)
 		object->Set_Render_Object(robj, BaseAsset, Scale);
 		robj->Release_Ref();
-		if (object->Unknown_6F5A40() && sclient->Is_In_Space()) {
+		if (object->Is_PC() && sclient->Is_In_Space()) {
 			sclient->Request_Ship_Rebuild();
 		}
 	}
@@ -2122,13 +2122,13 @@ bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instan
 		case 4:
 			sclient->CameraManager->Set_Bit(6);
 			{ int id = GameID; sclient->StargateID = id; }  // NAME 2 builder
-			sclient->Get_Ship()->Unknown_6FC950(true);
+			sclient->Get_Ship()->Set_Ignore_Warp_State(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			break;
 		case 5:
 			sclient->CameraManager->Set_Bit(0x0A);
 			{ int id = GameID; sclient->DockTargetID = id; }  // NAME 2 builder
-			sclient->Get_Ship()->Unknown_6FC950(true);
+			sclient->Get_Ship()->Set_Ignore_Warp_State(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			SoundLibrary::Play_2D_Sound("Docking_Init", 2);
 			if (sclient->MusicManager) {

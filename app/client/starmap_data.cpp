@@ -257,8 +257,8 @@ void StarmapDataClass::Create_Mesh()
 	RenderObjClass *robj = co->RenderObject;
 	if (!robj) { G_ASSERT(robj); } else {
 	bool is_ship = false;
-	if (co->Unknown_6F5A40()) {
-		is_ship = co->Unknown_7008B0();
+	if (co->Is_PC()) {
+		is_ship = co->Turn_Off_Engine_Glow();
 	}
 	Matrix3D old_tm = robj->Get_Transform();
 	Matrix3D rotation(true);

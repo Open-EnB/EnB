@@ -121,8 +121,8 @@ void LandCameraControllerClass::Unknown_793CE0()
 		return;
 	}
 	Matrix3D tm;
-	Vector3 target_pos = target->Unknown_24();
-	Vector3 ship_pos = ship->Unknown_24();
+	Vector3 target_pos = target->Get_World_Position();
+	Vector3 ship_pos = ship->Get_World_Position();
 	float radius = target->Get_Radius();
 	Vector3 dir = ship_pos - target_pos;
 	dir.Normalize();

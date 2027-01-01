@@ -296,7 +296,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 			G_ASSERT(obj);
 			client->Remove_Object((*itor).Unknown08);
 			if (obj) {
-				obj->Unknown_08();
+				obj->Detach_All_Children();
 				delete obj;
 			}
 		}
@@ -343,7 +343,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 		G_ASSERT(obj);
 		client->Remove_Object(BoneClientObjectList[i].ClientID);
 		if (obj) {
-			obj->Unknown_08();
+			obj->Detach_All_Children();
 			delete obj;
 		}
 		G_ASSERT(BoneClientObjectList[i].RenderObject);
@@ -1554,7 +1554,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptCommandClass *params)
 	G_ASSERT(ClientInterface);
 	ClientClass *client = Get_Client();
 
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(skybox, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the sky box's model
+	RenderObjClass *model = ClientObjectClass::Create_Base_Asset_Model(skybox, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the sky box's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 	Unknown140->Unknown_760770(skybox, true);

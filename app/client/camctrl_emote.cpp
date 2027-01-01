@@ -64,7 +64,7 @@ void EmoteCameraControllerClass::Update_Camera_Position()
 	}
 	float distance = CameraManagerClass::Unknown_79B6B0() * 4.0f;
 	Vector3 pos = Client->CameraManager->Position;
-	Vector3 ship_pos = ship->Unknown_24();
+	Vector3 ship_pos = ship->Get_World_Position();
 	Vector3 dir = ship_pos - pos;
 	if (dir.Length2() < distance * distance) {
 		dir.Normalize();
