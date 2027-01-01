@@ -31,8 +31,10 @@
  * handling inside the table, __stl_prime_list a static array (one copy per translation unit: 0xAE701C,
  * 0xAEB764, ...). This file stands for SGI's configuration (stl_config.h: under VC6 __STL_NULL_TMPL_ARGS is
  * empty, so the containers' friend operator== stand as SGI wrote them; std allocators, the hash_map's Alloc
- * being allocator<T> in the client's names) and the pieces of SGI's construct and function headers the
- * table needs (__construct / __destroy, select1st).
+ * being allocator<T> in the client's names) and the piece of SGI's construct header the table needs
+ * (__construct / __destroy). stl_function.h (select1st: the client's thunk table names it) is SGI's own, without
+ * what VC6's <functional> defines; its subtractive_rng is most of the IL the client's precompiled header has ahead
+ * of hash<string> (docs/workflow.md, "What decides inpkeys.obj's order").
  */
 
 #ifndef __ENB_SGISTL_HASH_MAP_H
@@ -75,20 +77,18 @@ inline void __construct(_T1* __p, const _T2& __value) { new ((void *)__p) _T1(__
 template <class _Tp>
 inline void __destroy(_Tp* __p) { __p->~_Tp(); }  // NAME 2: as __construct
 
+}
+
+#include "stl_function.h"
+
+namespace std {
+
 /* The buckets' allocator: VC6's allocator with SGI's static allocate(), which takes its memory as bytes
    (the client: n * 4, a negative count to 0, operator new), and SGI's construct */
 template<class _Ty> class _Bucket_allocator : public allocator<_Ty> {  // NAME 2: describes what it does
 public:
 	static pointer allocate(size_type _N, const void *) { return ((_Ty *)_Allocate((difference_type)(_N * sizeof (_Ty)), (char *)0)); }
 	void construct(pointer _P, const _Ty& _V) { __construct(_P, _V); }
-};
-
-/* stl_function.h */
-template <class _Pair>
-struct select1st : public unary_function<_Pair, typename _Pair::first_type> {
-	const typename _Pair::first_type& operator()(const _Pair& __x) const {
-		return __x.first;
-	}
 };
 
 }

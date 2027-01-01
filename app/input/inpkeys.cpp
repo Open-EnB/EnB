@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): the key names (provisional file name, see inpkeys.h). Notes at the end of the file.
-#include <windows.h>
 #include "inpkeys.h"
+#include <windows.h>
 #include <hash_map.h>
 
 static std::hash_map<std::string, unsigned int> KeyCodesByName;		// 0xBDA940  // NAME 2 builder; was KeyNameToCodeMap: order-fit (D319); what it holds; the note at the end
@@ -35,15 +35,12 @@ const std::string &Get_Keyboard_Key_Name(unsigned int key)  // NAME 2 builder
 std::string &Unknown_42B7E0(const KernelEventClass &event, std::string &name)
 {
 	name.erase();
-	if (event.Flags & 0x200) {
+	if (event.Flags & 0x200)
 		name += "Ctrl-";
-	}
-	if (event.Flags & 0x400) {
+	if (event.Flags & 0x400)
 		name += "Alt-";
-	}
-	if (event.Flags & 0x100) {
+	if (event.Flags & 0x100)
 		name += "Shift-";
-	}
 	name += Get_Keyboard_Key_Name(event.Key);
 	return name;
 }
@@ -197,10 +194,12 @@ void Unknown_42BC90()
 **	return loads a word). 0x42C330, between Init and the tables' instances, is the destructor of a
 **	struct of std::strings at +0x00..+0x58 (0x7D3CC0 calls it): nothing in this file uses one, so it is not
 **	reconstructed (a function the linker dropped may have; COMDAT placement).
-**	<windows.h> first (builder YX3): the file is in the input /YX stretch and creates its own precompiled
-**	header, whose inline bodies come out late by the inline functions ahead of them; windows.h's put
-**	the hash<string> functor 0x42DB00 where the client has it (pad-equivalent measured; w32window.cpp
-**	starts with it too, and winmsg.cpp fits with the same first include). The key codes are VK_ values.
+**	The own header first, then <windows.h> (2027-01-01; inpdsp.cpp and winmsg.cpp have the same order): the file
+**	creates its own precompiled header, and <string> ahead of <windows.h> gives that header <wchar.h>'s inline
+**	bodies, which ctype.h's wide part leaves out the other way round. With SGI's own stl_function.h in
+**	hash_map.h and the three one-statement ifs of 0x42B7E0 unbraced (13 bytes of IL each) that puts the
+**	hash<string> functor 0x42DB00 where the client has it; the code bytes are the same with braces
+**	(docs/workflow.md, "What decides inpkeys.obj's order"). The key codes are VK_ values.
 **	Get_Keyboard_Key_Name, KeyNamesByCode and KeyCodesByName are order-fit names (D319): 33 function names and 72
 **	pairs of map names tried, about 60 of the 2,376 put the static, its guard and the maps in the client's order.
 */
