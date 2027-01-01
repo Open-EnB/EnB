@@ -1888,13 +1888,15 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/avatar.cpp', 'AvatarClass::Clear_Animation_Queue'): ('out of line',
         "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
-        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"),
+        "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode'); Client read directly in Init loses 0x69B5E0 (2027-01-01)"),
     ('app/client/sclient.cpp', 'SpaceClientClass::Unknown_74DFF0'): ('accessor',
-        "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()')"),
+        "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()'); the lines.clear() beside them is the client's own erase call at "
+        "0x74E037, without it 0x74DFF0 is lost (2027-01-01)"),
     ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63CF30'): ('library layer',
-        "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0)"),
+        "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0); push_back(entry) loses 0x63CF30 and 0x644B50 (2027-01-01)"),
     ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
-        "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0"),
+        "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0; written out at both sites (size_type or iterator replace) loses 0x8331E0 0x8335D0 "
+        "0x8348B0 (2027-01-01)"),
     # DV2's rows (run 2026-12-09), each read with client.py
     ('app/common/udpconn.cpp', 'CordMgrTask::Get_Mgr'): ('client bytes',
         "the client's own call to Get_Instance (j_ 0x408A71) at 0x82DF40, its result unused, then Mgr read from "
@@ -1932,14 +1934,14 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
         "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
     ('app/client/ui_friends.cpp', 'FriendsInterface::Unknown_590E50', 'dead-store'): ('client bytes',
-        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"),
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it; without the local 0x590E50 is lost (2027-01-01)"),
     ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
-        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it"),
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it; without the local 0x5DA0D0 is lost (2027-01-01)"),
     ('app/wwudp/cordcon.cpp', 'CordCon::examinePacket', 'dead-store'): ('client bytes',
         "the client's own payload total: frame slot [esp+0x20] zeroed at 0x851736, the clipped len (esi) added at "
         "0x8518DF-0x8518E7, no other reference; removing it loses 0x8514D0 (PR #728, 2026-12-16)"),
     ('app/client/gd_buffgadg.cpp', 'BuffGadgetClass::Update_Info', 'dead-store'): ('client bytes',
-        "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"),
+        "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away; without the counter 0x6661F0 is lost (2027-01-01)"),
     ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',
         "TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 "
         "(cmp edi, esi; je; rep movsd at 0x8C1744)"),
@@ -2024,7 +2026,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "String_To_Value copies"),
     ('app/client/cpacket.cpp', 'StarbaseAvatarUpdatePacketClass::Process_Packet', 'dead-store'): ('source (D303)',
         "room is read: `(room = starbase->Room) != Room`, a named result, not a dead store (the scan misses an assignment "
-        "used as a value)"),
+        "used as a value); without the local 0x73A9F0 is lost (2027-01-01)"),
     ('app/shared/signal_base.h', '', 'class-view'): ('not a view',
         "SignalBaseClass::CallbackClass, a nested class (the RTTI scope of MemberCallback, vtable 0xAEDB58), not "
         "callback_manager.h's global CallbackClass (vtable 0xAEAA08): the name test ignores the scope"),
