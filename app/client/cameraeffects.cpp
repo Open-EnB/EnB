@@ -285,7 +285,7 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 // 0x6E3710
 bool UnknownAFFE64Class::Unknown_00()
 {
-	int time = WW3D::Get_Frame_Time(); float value = Unknown14.Get_Value((float)time);	// NAME 2 builder [time]: the frame time, an int here (converted after the IsActive test)
+	int time = WW3D::Get_Frame_Time(); float value = Unknown14.Get_Value((float)time);	// NAME 2 builder [time, value]: the frame time, an int here (converted after the IsActive test); the curve's value
 	if (value >= 1.0f) {
 		return(false);
 	}
@@ -349,7 +349,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 // 0x6E3B60
 bool UnknownAFFE84Class::Unknown_00()
 {
-	int time = WW3D::Get_Frame_Time(); float value = Unknown0C.Get_Value((float)time);	// NAME 2 builder [time]: the frame time, an int here (converted after the IsActive test)
+	int time = WW3D::Get_Frame_Time(); float value = Unknown0C.Get_Value((float)time);	// NAME 2 builder [time, value]: the frame time, an int here (converted after the IsActive test); the curve's value
 	if (value <= 0.0f) {
 		return(false);
 	}
@@ -371,7 +371,7 @@ UnknownAFFE70Class::UnknownAFFE70Class(CameraEffectsClass *owner, float amount) 
 // 0x6E3D30
 bool UnknownAFFE70Class::Unknown_00()
 {
-	int time = WW3D::Get_Frame_Time(); float value = Unknown0C.Get_Value((float)time);	// NAME 2 builder [time]: the frame time, an int here (converted after the IsActive test)
+	int time = WW3D::Get_Frame_Time(); float value = Unknown0C.Get_Value((float)time);	// NAME 2 builder [time, value]: the frame time, an int here (converted after the IsActive test); the curve's value
 	if (value >= 1.0f) {
 		return(false);
 	}
