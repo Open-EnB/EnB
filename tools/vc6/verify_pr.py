@@ -29,6 +29,9 @@
    verify rewrote (.work/verify/prPR.files/), so a contributor without VC6 need not commit them. Posted as
    the commit status `vc6-verify` on the PR's head and as one PR comment (updated in place on reruns), and
    saved to .work/verify/prPR.json. --no-post prints only.
+6. The exact image of the merge against its base's (verify_image.py, D332): report only. It builds on one of the
+   verify's VMs beside the match; the verdict is posted first and the comment then gets the figures. Nothing in it
+   can change the verdict or the exit status. --no-image leaves it out.
 
 A lost pair that docs/data/accepted-corrections.json lists (a false pair the user ruled on, D173), whose
 `moved_to` the same file gains in this verify (or whose `moved_to` is null: a decided loss, D175), is not a loss: it
@@ -42,6 +45,7 @@ The tools run are this checkout's own (and, through the gate, the PR's equal the
 a build VM's compiler.
 """
 import argparse
+import contextlib
 import datetime as dt
 import json
 import os
@@ -55,6 +59,11 @@ sys.path.insert(0, HERE)
 import wt  # noqa: E402
 import ledger  # noqa: E402
 import pairs_cmp  # noqa: E402
+import verify_image  # noqa: E402
+_agent = os.environ.get('ENB_AGENT')
+from vc6lock import pool_lease  # noqa: E402
+if _agent is None:              # the import names this checkout's agent; verify.py in the PR's worktree takes its own
+    os.environ.pop('ENB_AGENT', None)
 
 ROOT = wt.ROOT
 SELF = os.path.normpath(os.path.join(HERE, '..', '..'))     # this script's own checkout (pairs_cmp.ROOT)
@@ -216,6 +225,7 @@ def accepted_by(comments, head):
 
 
 def post(r, pr, res):
+    """Post the verdict (status and comment); the comment's id."""
     state = 'success' if res['verdict'] == 'success' else 'failure'
     desc = res['summary'][:139]
     gh('api', '-X', 'POST', f'repos/{r}/statuses/{pr["head"]}', '-f', f'state={state}', '-f', f'context={CONTEXT}',
@@ -226,8 +236,28 @@ def post(r, pr, res):
             if c['user']['login'] == me and (c.get('body') or '').startswith(MARK)]
     if mine:
         gh('api', '-X', 'PATCH', f'repos/{r}/issues/comments/{mine[-1]["id"]}', '-f', f'body={body}')
-    else:
-        gh('api', '-X', 'POST', f'repos/{r}/issues/{pr["number"]}/comments', '-f', f'body={body}')
+        return mine[-1]['id']
+    return json.loads(gh('api', '-X', 'POST', f'repos/{r}/issues/{pr["number"]}/comments', '-f', f'body={body}'))['id']
+
+
+def add_image(step, r, pr, res, rec, comment):
+    """Wait for verify_image.py's step and put its figures in the record and the posted comment (COMMENT its id, None
+    with --no-post). The verdict stands already: nothing here raises or changes it."""
+    try:
+        res['image'] = step.result()
+        print('\n'.join(verify_image.text(res['image'])) + f'\n(exact image step: {res["image"].get("seconds", "?")} s)')
+        res['report'] = report(pr, res)
+        save(rec, res)
+        if comment:
+            gh('api', '-X', 'PATCH', f'repos/{r}/issues/comments/{comment}', '-f',
+               'body=' + MARK + '\n' + res['report'])
+    except (Exception, SystemExit) as e:        # noqa: BLE001 (a report, not a gate)
+        print(f'exact image: not reported ({type(e).__name__}: {e})')
+
+
+def save(rec, res):
+    with open(os.path.join(OUT, f'{rec}.json'), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(res, f, indent=1, default=list)
 
 
 def report(pr, res):
@@ -272,6 +302,8 @@ def report(pr, res):
         acc = res['accepted']
         lines += ['', f'D66 moves accepted by {acc["by"]} for `{acc["sha"]}`'
                       + (f' ({acc["url"]})' if acc.get('url') else '') + '.']
+    if res.get('image'):
+        lines += [''] + verify_image.text(res['image'])
     lines += ['', '_`python tools/vc6/verify_pr.py` on the maintainer\'s host (docs/github-plan.md 4.5.5)._']
     return '\n'.join(lines)
 
@@ -287,6 +319,7 @@ def main():
     ap.add_argument('--no-replay', action='store_true', help='ignored: no replay since the freeze (D211)')
     ap.add_argument('--accept-d66', action='store_true',
                     help='the maintainer accepts the PR\'s D66 moves (as a comment `/accept-d66 SHA` does)')
+    ap.add_argument('--no-image', action='store_true', help='leave out the exact image\'s report (verify_image.py)')
     a = ap.parse_args()
 
     r = repo()
@@ -302,17 +335,20 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     res = {'pr': a.pr, 'head': pr['head'], 'when': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
            'reasons': []}
+    image = None                       # verify_image.py's step, once there is something to compile
     rec = f'pr{a.pr}'                  # pr{N}.test off master: never the record verify_watch.py lands from
 
-    def finish(verdict, summary):
+    def finish(verdict, summary, compared=False):
         res['verdict'], res['summary'] = verdict, summary
         res['report'] = report(pr, res)
-        with open(os.path.join(OUT, f'{rec}.json'), 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(res, f, indent=1, default=list)
-        print(res['report'])
+        save(rec, res)
+        print(res['report'], flush=True)
+        comment = None
         if not a.no_post:
-            post(r, pr, res)
-            print(f'\nposted {CONTEXT}={verdict} on {pr["head"][:9]} and the PR comment')
+            comment = post(r, pr, res)
+            print(f'\nposted {CONTEXT}={verdict} on {pr["head"][:9]} and the PR comment', flush=True)
+        if image and compared:
+            add_image(image, r, pr, res, rec, comment)
         sys.exit(0 if verdict == 'success' else 1)
 
     pre = f'refs/enb/pr/{a.pr}'
@@ -409,6 +445,7 @@ def main():
         wt.drop_worktree(vf)
     wt.git('worktree', 'add', '--detach', vf, merge)
     wt.furnish(vf, libs=False, pseudo=False)
+    lease = contextlib.ExitStack()      # the verify's VMs, which the exact image's build shares
     try:
         libs = wt.libs_touched(old, merge, a.lib)
         res['libs'] = libs
@@ -417,7 +454,14 @@ def main():
         verified = cand
         if libs:
             print(f'verify --lib {" ".join(libs)} --pool {a.pool} in {vf} (log {vf}.verify.log)', flush=True)
-            args = [sys.executable, *wt.tool(vf, 'verify.py', 'verify'), '--pool', str(a.pool)]
+            try:
+                lease.enter_context(pool_lease(a.pool, os.getpid()))
+            except SystemExit as e:
+                res['reasons'].append(f'no build VM: {e}')
+                finish('failure', 'verify failed (no build VM); see the log on the maintainer\'s host')
+            if not a.no_image:
+                image = verify_image.Step(vf, old, a.pr, vf + '.verify.log', libs).start()
+            args = [sys.executable, *wt.tool(vf, 'verify.py', 'verify')]
             for lib in libs:
                 args += ['--lib', lib]
             rc, tail = wt.run_logged(args, vf, vf + '.verify.log')
@@ -427,6 +471,8 @@ def main():
             verified = wt.pairs_of(ledger.load(None, repo=vf))
         else:
             print('no library touched: nothing to compile')
+            if not a.no_image:
+                image = verify_image.Step(vf, old, a.pr).start()
         if not maint:
             # a contributor's landing carries the generated documents as master's tools write them from the merged
             # sources, whatever the PR committed (and whatever a conflict left in them)
@@ -444,6 +490,8 @@ def main():
             dst = os.path.join(keep, *p.split('/'))
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copyfile(os.path.join(vf, *p.split('/')), dst)
+        if image:
+            image.verified()            # the ledger is written: the image can be linked
         res['rewritten'] = rewritten
         res['removed'] = removed
         gained, lost = sorted(verified - before), sorted(before - verified)
@@ -497,8 +545,11 @@ def main():
                    + (f', budget devices -{len(dev_removed)}' + (f' +{len(dev_added)}' if dev_added else '')
                       if dev_removed or dev_added else '')
                    + (f'; libraries {", ".join(libs)}' if libs else '; no library touched'))
-        finish('failure' if res['reasons'] else 'success', summary)
+        finish('failure' if res['reasons'] else 'success', summary, compared=True)
     finally:
+        if image:
+            image.cancel()              # before its worktree goes (nothing when it has finished)
+        lease.close()
         if not a.keep and os.path.isdir(vf):
             wt.drop_worktree(vf)
 
