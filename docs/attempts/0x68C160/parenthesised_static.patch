@@ -1,0 +1,20 @@
+diff --git a/app/client/inv_render.cpp b/app/client/inv_render.cpp
+index 7c6aae8a3..9cfeae8d8 100644
+--- a/app/client/inv_render.cpp
++++ b/app/client/inv_render.cpp
+@@ -67,6 +67,7 @@ public:
+ 	bool Usable;																			// +0x08  // NAME 1: what 0x68C6B0 does with it
+ };
+ 
++static SecondsClass (_RefreshInterval)(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD
+ // 0x68BF10
+ InventoryRenderClass::InventoryRenderClass(bool arg) :
+ 	LevelFont(0),
+@@ -77,7 +78,6 @@ InventoryRenderClass::InventoryRenderClass(bool arg) :
+ 	if (arg) LevelFont = new FontSys("INVENTORY_LEVEL", 0, 0);
+ 	CountFont = new FontSys("INVENTORY_COUNT", 0, 0);
+ }
+-static SecondsClass _RefreshInterval(3);	// 0xBE6588 ($E 0x68C130)  // NAME 2 builder; was RefreshInterval: order-fit, 40 names tried; added to the current time at 0x68C9AD
+ // 0x68C190
+ InventoryRenderClass::~InventoryRenderClass()
+ {
