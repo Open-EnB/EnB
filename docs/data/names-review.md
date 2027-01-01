@@ -927,8 +927,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `child_slot` | `app/client/co.h:94` | neutral: parameter of On_Detach |
 | 1 | `BufferStruct` | `app/client/co.h:100` | neutral (D10) |
 | 1 | `ElementStruct` | `app/client/co.h:101` | neutral (D10) |
-| 1 | `Unknown34` | `app/client/co.h:104` | neutral: a Mount line's third field, written by Load_Mount_Points, no reader found |
-| 1 | `Unknown38` | `app/client/co.h:105` | neutral: a Mount line's fourth field, written by Load_Mount_Points, no reader found |
+| 1 | `Unknown34` | `app/client/co.h:104` | neutral: a Mount line's third field, written by Read_Mount_Points, no reader found |
+| 1 | `Unknown38` | `app/client/co.h:105` | neutral: a Mount line's fourth field, written by Read_Mount_Points, no reader found |
 | 1 | `Get` | `app/client/co.h:114` | neutral |
 | 1 | `Count` | `app/client/co.h:115` | neutral |
 | 1 | `Data` | `app/client/co.h:117` | neutral |
@@ -15678,8 +15678,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/client/co.h:48` | builder: parameter of Create_Client_Lego_Root |
 | 2 | `owner` | `app/client/co.h:83` | builder: parameter of ClientLegoClass |
 | 2 | `ClientLegoClass` | `app/client/co.h:84` | builder: 0x7250F0 (scalar deleting 0x7250C0) |
-| 2 | `Load_Mount_Points` | `app/client/co.h:85` | builder: it reads cbasset.ini's Mount lines; was Unknown_04 |
-| 2 | `base_asset` | `app/client/co.h:85` | builder: parameter of Load_Mount_Points |
+| 2 | `Read_Mount_Points` | `app/client/co.h:85` | builder: it reads cbasset.ini's Mount lines; was Unknown_04 |
+| 2 | `base_asset` | `app/client/co.h:85` | builder: parameter of Read_Mount_Points |
 | 2 | `Detach_All_Children` | `app/client/co.h:86` | builder: it detaches and deletes every child; was Unknown_08 |
 | 2 | `Get_Attached_Radius` | `app/client/co.h:90` | builder: the radius that holds the attached objects; was Unknown_725C60 |
 | 2 | `center` | `app/client/co.h:90` | builder: parameter of Get_Attached_Radius |
@@ -24178,7 +24178,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ClientLegoClass::~ClientLegoClass` | `app/client/unknown_725050.cpp:11` | builder |
 | 2 | `ClientLegoClass::Detach_All_Children` | `app/client/unknown_725050.cpp:24` | builder |
 | 2 | `child` | `app/client/unknown_725050.cpp:28` | builder |
-| 2 | `ClientLegoClass::Load_Mount_Points` | `app/client/unknown_725050.cpp:41` | builder |
+| 2 | `ClientLegoClass::Read_Mount_Points` | `app/client/unknown_725050.cpp:41` | builder |
 | 2 | `the_ini` | `app/client/unknown_725050.cpp:43` | builder; was ini: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak) |
 | 2 | `model` | `app/client/unknown_725050.cpp:103` | builder |
 | 2 | `child_model` | `app/client/unknown_725050.cpp:104` | builder |

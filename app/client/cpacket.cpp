@@ -227,7 +227,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 		robj->Set_LOD_Bias(0.1f);
 	}
 	obj->Set_Render_Object(robj, BaseAsset, Scale);
-	obj->Load_Mount_Points(BaseAsset);
+	obj->Read_Mount_Points(BaseAsset);
 	sclient->Add_Object(obj);
 	if (Type == 10) {
 		NebulaInfluenceClass *nebula = new NebulaInfluenceClass(sclient, --sclient->LocalIDCounter, robj);

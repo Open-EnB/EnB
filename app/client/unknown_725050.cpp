@@ -38,7 +38,7 @@ void ClientLegoClass::Detach_All_Children()  // NAME 2 builder
 }
 
 // 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
-void ClientLegoClass::Load_Mount_Points(int base_asset)  // NAME 2 builder
+void ClientLegoClass::Read_Mount_Points(int base_asset)  // NAME 2 builder
 {
 	static INIClass the_ini;  // NAME 2 builder; was ini: order-fit (bssorder: the client puts its guard before it, 2 variables; a weak tiebreak)
 	if (!the_ini.Is_Loaded()) {
