@@ -211,7 +211,7 @@ public:
 	int TractorTargetID;	int Get_Tractor_Target_ID() { return(TractorTargetID); }	// +0x13B4. camctrl_tractor.cpp uses the getter, camera_manager.cpp reads the ID directly.	// NAME 3 agree qwen+sonnet [TractorTargetID 3 agree, Get_Tractor_Target_ID 2 builder]; was Unknown13B4
 	int LandTargetID;									// +0x13B8	// NAME 3 agree qwen+sonnet; was Unknown13B8
 	int Unknown13BC;									// +0x13BC
-	bool Unknown13C0;									// +0x13C0
+	bool IsFormationActive;									// +0x13C0  // NAME 2 builder: set and cleared with the group's formation (GroupInterface::Set_Formation_Active); was Unknown13C0
 	bool Unknown13C1;									// +0x13C1
 	Render2DTextClass *Text;							// +0x13C4 Init: font_med10.tga's text  // NAME 2: what it holds
 	RefCountPtr<Font3DInstanceClass> Font;				// +0x13C8 Init: font_med10.tga  // NAME 2: what it holds

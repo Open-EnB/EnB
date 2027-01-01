@@ -74,7 +74,7 @@ public:
 	Vector3 *Get_Color();							// 0x61D1C0 (the colour: as 0x627160)  // NAME 2 builder; was Unknown_61D1C0
 	bool *Get_Matte_Flag();								// 0x61D200 (the setting's matte flag: as 0x6271A0)  // NAME 2 builder; was Unknown_61D200
 	ShipCustomizationMetal *Get_Metal();			// 0x61D230 (the setting's metal: as 0x6271D0)  // NAME 2 builder; was Unknown_61D230
-	void Init_Decal_Gadgets();								// 0x61DAB0 (the insignia buttons: as ui_shipcust.cpp's 0x627FA0)  // NAME 2 builder; was Unknown_61DAB0: thunk hits only as a protected member (the sibling's access); access left as it is
+	protected: void Init_Decal_Gadgets(); public:								// 0x61DAB0 (the insignia buttons: as ui_shipcust.cpp's 0x627FA0)  // NAME 5 thunk probable; was Unknown_61DAB0: protected, as the sibling's 0x627FA0
 	void Update_Decal_Textures();								// 0x61DBF0 (the insignia list's textures: as 0x6280E0)  // NAME 5 thunk probable; was Unknown_61DBF0
 	void Rotate_Metal_Models();								// 0x61DF80 (the metal models: 'METAL00' ..)  // NAME 2 builder; was Unknown_61DF80
 	int *Unknown_61E8B0();								// 0x61E8B0 (the client's 0x74C960 for its avatar)  // NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed

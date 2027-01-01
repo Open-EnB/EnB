@@ -12,6 +12,8 @@ Newest first within each section. Dates are when the entry was written.
   (`inlinetrace.py fit`; 43 of 43 controls). Of the 24 written copy operators none can be implicit.
 - **The 2002 build as a judge** (o02): `table2002.py` pairs 3,188 of 5,987 changed functions (400 hidden pairs: 290 right, 0 wrong, 110 refused). Eight names now rest on assert text. Three inline
   forms traced, all supported.
+- **First naming pilot** (nam1, Sonnet medium, by the contributor guide): ui_group, ui_manu and ui_ship_cust have no open placeholder left (118 named, 17 neutral with a reason). Names of other lengths, and no
+  function's bytes moved. Its complaints about the guide are fixed; the board no longer counts constructors of unnamed classes: 3,860 open names in 444 units.
 - **Calls:** the 11 helpers known by shape only stay: both readings give the same bytes and nothing contradicts them. `Restore` is the member's name, so the method is `Restore_Shortcut_List`.
 - **Image:** 8,047,287 of 8,053,720, 136 bytes left, 0 functions worse or better than at #872.
 
@@ -380,7 +382,7 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
 4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): two marked rows are left: cordcon.cpp:185 (five natural loop forms cost about 190 rows each) and `ContextMapStruct` (not tried).
-5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 4,078 open names in 452 units, open to contributors and to runs alike. A name of another length can move image bytes
+5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 3,860 open names in 444 units, open to contributors and to runs alike. A name of another length can move image bytes
    (workflow.md §3.4, "The length of a member's"): link the exact image after each naming landing. Regenerate
    the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key

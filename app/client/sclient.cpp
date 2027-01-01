@@ -351,7 +351,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	TractorTargetID(0),
 	LandTargetID(0),
 	Unknown13BC(0),
-	Unknown13C0(false),
+	IsFormationActive(false),
 	Unknown13C1(false),
 	Text(NULL),
 	Unknown14EC(0),

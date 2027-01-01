@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5424 | 207 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5425 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5814 | 25 |
 | 2 | one namer's description of what it is or does | 16756 | 2868 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15537 | 3964 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15533 | 3964 |
 
 ## For review (score 3 and below)
 
@@ -1496,7 +1496,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown20` | `app/client/cpacket.cpp:2858` | untagged neutral name |
 | 1 | `Unknown30` | `app/client/cpacket.cpp:2858` | untagged neutral name |
 | 1 | `Unknown_5DA600` | `app/client/cpacket.cpp:2866` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/cpacket.cpp:3141` | untagged neutral name |
 | 1 | `Unknown_74E710` | `app/client/cpacket.cpp:3179` | untagged neutral name |
 | 1 | `Unknown_74EB00` | `app/client/cpacket.cpp:3188` | untagged neutral name |
 | 1 | `Unknown_74E580` | `app/client/cpacket.cpp:3205` | untagged neutral name |
@@ -4844,7 +4843,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1390` | `app/client/sclient.cpp:348` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/sclient.cpp:350` | untagged neutral name |
 | 1 | `Unknown13BC` | `app/client/sclient.cpp:353` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/sclient.cpp:354` | untagged neutral name |
 | 1 | `Unknown13C1` | `app/client/sclient.cpp:355` | untagged neutral name |
 | 1 | `Unknown14EC` | `app/client/sclient.cpp:357` | untagged neutral name |
 | 1 | `Unknown14F0` | `app/client/sclient.cpp:358` | untagged neutral name |
@@ -5257,7 +5255,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1394` | `app/client/sclient.h:208` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/sclient.h:210` | untagged neutral name |
 | 1 | `Unknown13BC` | `app/client/sclient.h:213` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/sclient.h:214` | untagged neutral name |
 | 1 | `Unknown13C1` | `app/client/sclient.h:215` | untagged neutral name |
 | 1 | `Unknown13CC` | `app/client/sclient.h:218` | untagged neutral name |
 | 1 | `Unknown14EC` | `app/client/sclient.h:219` | untagged neutral name |
@@ -8028,7 +8025,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown34` | `app/client/ui_group.cpp:1519` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_group.cpp:1533` | untagged neutral name |
 | 1 | `Unknown_5978A0` | `app/client/ui_group.cpp:1577` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/ui_group.cpp:1669` | untagged neutral name |
 | 1 | `ui_group.h` | `app/client/ui_group.h:4` | provisional header name for ui_group.cpp |
 | 1 | `owner` | `app/client/ui_group.h:22` | what it holds |
 | 1 | `text` | `app/client/ui_group.h:29` | neutral: parameter of Show_Symbol |
@@ -20771,6 +20767,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ViewMode` | `app/client/sclient.h:198` | what Do_Frame's asserts show |
 | 2 | `Task` | `app/client/sclient.h:204` | what it holds |
 | 2 | `Get_Tractor_Target_ID` | `app/client/sclient.h:211` | builder: parameter of TractorTargetID |
+| 2 | `IsFormationActive` | `app/client/sclient.h:214` | builder: set and cleared with the group's formation (GroupInterface::Set_Formation_Active); was Unknown13C0 |
 | 2 | `Text` | `app/client/sclient.h:216` | what it holds |
 | 2 | `Font` | `app/client/sclient.h:217` | what it holds |
 | 2 | `Get_Client` | `app/client/sclient.h:230` | what it returns |
@@ -23981,7 +23978,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Color` | `app/client/ui_ship_cust.h:74` | builder; was Unknown_61D1C0 |
 | 2 | `Get_Matte_Flag` | `app/client/ui_ship_cust.h:75` | builder; was Unknown_61D200 |
 | 2 | `Get_Metal` | `app/client/ui_ship_cust.h:76` | builder; was Unknown_61D230 |
-| 2 | `Init_Decal_Gadgets` | `app/client/ui_ship_cust.h:77` | builder; was Unknown_61DAB0: thunk hits only as a protected member (the sibling's access); access left as it is |
 | 2 | `Rotate_Metal_Models` | `app/client/ui_ship_cust.h:79` | builder; was Unknown_61DF80 |
 | 2 | `Update_Money_Texts` | `app/client/ui_ship_cust.h:81` | builder; was Unknown_61E8E0 |
 | 2 | `any` | `app/client/ui_ship_cust.h:81` | builder: parameter of Update_Money_Texts |
@@ -38149,7 +38145,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed 0x4A4520, 0x4A4540, 0x4A4570 and RefCountPtr | 1 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 1085 |
+| thunk probable | 1086 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (TCP slot 0x8299D0 | 2 |
 | thunk probable (long, the TCP slot UAEKXZ) | 2 |
@@ -39286,6 +39282,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x598370` | `app/client/ui_group.h:122` |
 | probable | `x625A60` | `app/client/ui_shipcust.h:106` |
 | probable | `x6277A0` | `app/client/ui_ship_cust.h:72` |
+| probable | `x627FA0` | `app/client/ui_ship_cust.h:77` |
 | probable | `x65EDD0` | `app/client/gadget.h:81` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
 | probable | `x66ADA0` | `app/client/gd_pip_scene.h:33` |

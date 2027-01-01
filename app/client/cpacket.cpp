@@ -3138,13 +3138,13 @@ bool CTAResponsePacketClass::Process_Packet(void *instance)
 		case 13:
 			break;
 		case 14:
-			sclient->Unknown13C0 = false;
+			sclient->IsFormationActive = false;
 			if (!sclient->Is_Group_Leader()) {
 				group_interface->Clear_Formation_Alert();
 			}
 			break;
 		case 15:
-			sclient->Unknown13C0 = true;
+			sclient->IsFormationActive = true;
 			if (!sclient->Is_Group_Leader()) {
 				group_interface->Set_Formation_Alert(true);
 			}

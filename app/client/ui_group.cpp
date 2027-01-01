@@ -1666,7 +1666,7 @@ void GroupInterface::Set_Formation_Active(bool active)
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
-	sclient->Unknown13C0 = active;
+	sclient->IsFormationActive = active;
 }
 
 

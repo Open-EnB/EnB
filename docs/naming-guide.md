@@ -15,9 +15,13 @@ The board is [data/describe.md](data/describe.md): one row per `.cpp` with its `
    style of its neighbours: `Capitalised_Words` for functions, `CamelCase` for members and types, lower case for parameters and locals.
 4. **Use the client's own words when it has any.** An assert's expression, a log string, an ini key or a format string beats a
    description. Those are score 5.
+   Rename one member of one class at a time: several classes can each have an `Unknown34`, so a replace over a whole file renames the
+   wrong ones. Look at the type in front of `.` or `->`.
 5. **Test a function's name:** `python tools/re/thunknames/tryname.py 0x591C30 Add_Friend Request_Add_Friend`. Two or three candidates, not a
    list: each extra one raises the chance of a false hit. `HIT` means the client used that name (score 5, `thunk probable`). `miss` and
-   `not testable` leave it a description (score 2). `on order` means the present name is already right. This tool reads your retail
+   `not testable` (the slot has no confirmed neighbours) leave it a description (score 2); do not try more names.
+   A hit that the tool shows under another access (`protected`) counts only if the declaration can take that access on the same line, as
+   `protected: void Foo(); public:`. Otherwise keep score 2 and say so in the tag. `on order` means the present name is already right. This tool reads your retail
    `client.exe`. Without one, skip the step and say so in the pull request: a maintainer tests the names.
 6. **Tag the declaring line.**
 
@@ -26,8 +30,8 @@ The board is [data/describe.md](data/describe.md): one row per `.cpp` with its `
        int Unknown2C;                       // NAME 1 neutral: cleared before the tooltip, no reader found
 
    Use the kind `builder` for your own descriptions, whether a person or an agent wrote them. Keep `; was <old name>`: it carries
-   the address or the offset.
-7. **Check.** All four must pass:
+   the address or the offset. Every declaration on a line you change needs a tag, parameters and locals too: `[name 2, index 2]`.
+7. **Check.** All four must pass (compare with the commit your branch started from; that is `origin/master` unless you were told otherwise):
 
        python tools/re/declcensus.py --changed origin/master     (ends with 0 untagged declarations)
        python tools/re/names.py                                  (0 malformed tags; commit the two files it writes)

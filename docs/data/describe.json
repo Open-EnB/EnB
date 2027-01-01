@@ -3,12 +3,12 @@
  "files": [
   {
    "name": "app/client/sbaseview",
-   "functions": 117,
+   "functions": 114,
    "members": 82,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
-   "open": 199,
+   "open": 196,
    "included_by": 19
   },
   {
@@ -23,12 +23,12 @@
   },
   {
    "name": "app/client/sclient",
-   "functions": 91,
-   "members": 33,
+   "functions": 90,
+   "members": 32,
    "globals": 1,
    "parameters": 0,
    "locals": 0,
-   "open": 125,
+   "open": 123,
    "included_by": 179
   },
   {
@@ -43,12 +43,12 @@
   },
   {
    "name": "app/client/sclient_views",
-   "functions": 51,
+   "functions": 50,
    "members": 32,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
-   "open": 83,
+   "open": 82,
    "included_by": 6
   },
   {
@@ -63,23 +63,13 @@
   },
   {
    "name": "app/client/charview",
-   "functions": 47,
+   "functions": 46,
    "members": 21,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
-   "open": 68,
-   "included_by": 10
-  },
-  {
-   "name": "app/client/avatar",
-   "functions": 10,
-   "members": 57,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
    "open": 67,
-   "included_by": 27
+   "included_by": 10
   },
   {
    "name": "app/client/ui_chat_panel",
@@ -90,6 +80,16 @@
    "locals": 0,
    "open": 66,
    "included_by": 32
+  },
+  {
+   "name": "app/client/avatar",
+   "functions": 8,
+   "members": 57,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 65,
+   "included_by": 27
   },
   {
    "name": "app/input/input",
@@ -113,23 +113,13 @@
   },
   {
    "name": "app/client/fontsys",
-   "functions": 19,
+   "functions": 17,
    "members": 32,
    "globals": 0,
    "parameters": 4,
    "locals": 0,
-   "open": 55,
+   "open": 53,
    "included_by": 7
-  },
-  {
-   "name": "app/client/ui_ship_cust",
-   "functions": 29,
-   "members": 21,
-   "globals": 2,
-   "parameters": 0,
-   "locals": 0,
-   "open": 52,
-   "included_by": 3
   },
   {
    "name": "app/client/ship_pip",
@@ -140,16 +130,6 @@
    "locals": 0,
    "open": 46,
    "included_by": 5
-  },
-  {
-   "name": "app/client/ui_group",
-   "functions": 26,
-   "members": 18,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 44,
-   "included_by": 7
   },
   {
    "name": "app/shared/dynamic_obj",
@@ -172,26 +152,6 @@
    "included_by": 6
   },
   {
-   "name": "app/client/ui_manu",
-   "functions": 19,
-   "members": 19,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 1,
-   "open": 39,
-   "included_by": 4
-  },
-  {
-   "name": "app/client/ui_shipcust",
-   "functions": 24,
-   "members": 11,
-   "globals": 3,
-   "parameters": 0,
-   "locals": 0,
-   "open": 38,
-   "included_by": 4
-  },
-  {
    "name": "app/packets/pkchatproxy",
    "functions": 2,
    "members": 32,
@@ -200,6 +160,16 @@
    "locals": 0,
    "open": 37,
    "included_by": 2
+  },
+  {
+   "name": "app/client/ui_shipcust",
+   "functions": 22,
+   "members": 11,
+   "globals": 3,
+   "parameters": 0,
+   "locals": 0,
+   "open": 36,
+   "included_by": 4
   },
   {
    "name": "app/client/extrap",
@@ -232,16 +202,6 @@
    "included_by": 117
   },
   {
-   "name": "app/client/starmap_pip",
-   "functions": 23,
-   "members": 9,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 32,
-   "included_by": 5
-  },
-  {
    "name": "app/packets/pkgroupserver",
    "functions": 0,
    "members": 16,
@@ -252,23 +212,33 @@
    "included_by": 2
   },
   {
+   "name": "app/client/starmap_pip",
+   "functions": 21,
+   "members": 9,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 30,
+   "included_by": 5
+  },
+  {
    "name": "app/client/ui_mfdm",
-   "functions": 29,
+   "functions": 25,
    "members": 2,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
-   "open": 31,
+   "open": 27,
    "included_by": 1
   },
   {
    "name": "app/client/unknown_7cef30",
-   "functions": 4,
+   "functions": 0,
    "members": 27,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
-   "open": 31,
+   "open": 27,
    "included_by": 5
   },
   {
@@ -372,16 +342,6 @@
    "included_by": 2
   },
   {
-   "name": "app/shared/gclass",
-   "functions": 16,
-   "members": 1,
-   "globals": 0,
-   "parameters": 5,
-   "locals": 0,
-   "open": 22,
-   "included_by": 2
-  },
-  {
    "name": "app/client/galaxy_map_render",
    "functions": 17,
    "members": 2,
@@ -410,6 +370,16 @@
    "locals": 0,
    "open": 21,
    "included_by": 19
+  },
+  {
+   "name": "app/shared/gclass",
+   "functions": 15,
+   "members": 1,
+   "globals": 0,
+   "parameters": 5,
+   "locals": 0,
+   "open": 21,
+   "included_by": 2
   },
   {
    "name": "app/client/unknown_authlogin",
@@ -462,16 +432,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/unknown_585920",
-   "functions": 13,
-   "members": 6,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 19,
-   "included_by": 8
-  },
-  {
    "name": "app/client/gd_attrb_skills",
    "functions": 11,
    "members": 7,
@@ -500,6 +460,16 @@
    "locals": 0,
    "open": 18,
    "included_by": 2
+  },
+  {
+   "name": "app/client/unknown_585920",
+   "functions": 12,
+   "members": 6,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 18,
+   "included_by": 8
   },
   {
    "name": "app/client/unknown_78a910",
@@ -532,16 +502,6 @@
    "included_by": 122
   },
   {
-   "name": "app/client/postate",
-   "functions": 8,
-   "members": 2,
-   "globals": 7,
-   "parameters": 0,
-   "locals": 0,
-   "open": 17,
-   "included_by": 13
-  },
-  {
    "name": "app/client/ui_slot_data",
    "functions": 14,
    "members": 3,
@@ -572,14 +532,14 @@
    "included_by": 2
   },
   {
-   "name": "app/client/ui_pda_equip",
-   "functions": 4,
-   "members": 12,
-   "globals": 0,
+   "name": "app/client/postate",
+   "functions": 7,
+   "members": 2,
+   "globals": 7,
    "parameters": 0,
    "locals": 0,
    "open": 16,
-   "included_by": 2
+   "included_by": 13
   },
   {
    "name": "app/packets/pkglobalhello",
@@ -602,26 +562,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/cameraeffects",
-   "functions": 7,
-   "members": 8,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 15,
-   "included_by": 0
-  },
-  {
-   "name": "app/client/eff_seek",
-   "functions": 13,
-   "members": 0,
-   "globals": 2,
-   "parameters": 0,
-   "locals": 0,
-   "open": 15,
-   "included_by": 2
-  },
-  {
    "name": "app/client/ui_attrb",
    "functions": 3,
    "members": 12,
@@ -630,6 +570,16 @@
    "locals": 0,
    "open": 15,
    "included_by": 6
+  },
+  {
+   "name": "app/client/ui_pda_equip",
+   "functions": 3,
+   "members": 12,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 15,
+   "included_by": 2
   },
   {
    "name": "app/client/ui_refinery",
@@ -652,14 +602,14 @@
    "included_by": 2
   },
   {
-   "name": "app/client/inv_render",
-   "functions": 7,
-   "members": 7,
-   "globals": 0,
+   "name": "app/client/eff_seek",
+   "functions": 12,
+   "members": 0,
+   "globals": 2,
    "parameters": 0,
    "locals": 0,
    "open": 14,
-   "included_by": 3
+   "included_by": 2
   },
   {
    "name": "app/client/ui_inv",
@@ -705,16 +655,6 @@
    "name": "app/client/ui_trade",
    "functions": 8,
    "members": 6,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 14,
-   "included_by": 2
-  },
-  {
-   "name": "app/client/unknown_7e1e40",
-   "functions": 5,
-   "members": 9,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
@@ -772,14 +712,14 @@
    "included_by": 117
   },
   {
-   "name": "app/client/nlp",
-   "functions": 12,
-   "members": 1,
+   "name": "app/client/inv_render",
+   "functions": 6,
+   "members": 7,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
    "open": 13,
-   "included_by": 2
+   "included_by": 3
   },
   {
    "name": "app/client/ui_chat_window",
@@ -820,6 +760,16 @@
    "locals": 0,
    "open": 13,
    "included_by": 2
+  },
+  {
+   "name": "app/client/cameraeffects",
+   "functions": 4,
+   "members": 8,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 12,
+   "included_by": 0
   },
   {
    "name": "app/client/co_subtypes",
@@ -872,6 +822,16 @@
    "included_by": 6
   },
   {
+   "name": "app/client/nlp",
+   "functions": 11,
+   "members": 1,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 12,
+   "included_by": 2
+  },
+  {
    "name": "app/client/pdaint",
    "functions": 11,
    "members": 1,
@@ -885,6 +845,16 @@
    "name": "app/client/ui_shard",
    "functions": 7,
    "members": 5,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 12,
+   "included_by": 2
+  },
+  {
+   "name": "app/client/unknown_7e1e40",
+   "functions": 3,
+   "members": 9,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
@@ -930,16 +900,6 @@
    "locals": 0,
    "open": 11,
    "included_by": 2
-  },
-  {
-   "name": "app/client/skill_render",
-   "functions": 10,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 11,
-   "included_by": 5
   },
   {
    "name": "app/client/ui_avsel",
@@ -1022,16 +982,6 @@
    "included_by": 8
   },
   {
-   "name": "app/client/eff_robj",
-   "functions": 10,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 10,
-   "included_by": 5
-  },
-  {
    "name": "app/client/manufacturing_category_ui_util",
    "functions": 10,
    "members": 0,
@@ -1040,6 +990,16 @@
    "locals": 0,
    "open": 10,
    "included_by": 2
+  },
+  {
+   "name": "app/client/skill_render",
+   "functions": 9,
+   "members": 1,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 10,
+   "included_by": 5
   },
   {
    "name": "app/client/slot_data",
@@ -1062,16 +1022,6 @@
    "included_by": 3
   },
   {
-   "name": "app/client/ui_interrupt",
-   "functions": 6,
-   "members": 4,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 10,
-   "included_by": 2
-  },
-  {
    "name": "app/client/ui_playeropt",
    "functions": 7,
    "members": 3,
@@ -1080,16 +1030,6 @@
    "locals": 0,
    "open": 10,
    "included_by": 3
-  },
-  {
-   "name": "app/client/unknown_723210",
-   "functions": 10,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 10,
-   "included_by": 2
   },
   {
    "name": "app/shared/land",
@@ -1132,6 +1072,16 @@
    "included_by": 2
   },
   {
+   "name": "app/client/eff_robj",
+   "functions": 9,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 9,
+   "included_by": 5
+  },
+  {
    "name": "app/client/fontdatabase",
    "functions": 6,
    "members": 1,
@@ -1163,6 +1113,16 @@
   },
   {
    "name": "app/client/ui_analyze",
+   "functions": 5,
+   "members": 4,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 9,
+   "included_by": 2
+  },
+  {
+   "name": "app/client/ui_interrupt",
    "functions": 5,
    "members": 4,
    "globals": 0,
@@ -1242,26 +1202,6 @@
    "included_by": 10
   },
   {
-   "name": "app/client/personality",
-   "functions": 6,
-   "members": 2,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 8,
-   "included_by": 5
-  },
-  {
-   "name": "app/client/smouse",
-   "functions": 4,
-   "members": 4,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 8,
-   "included_by": 5
-  },
-  {
    "name": "app/client/ui_mfd_extended_context_harvestable",
    "functions": 7,
    "members": 1,
@@ -1312,16 +1252,6 @@
    "included_by": 6
   },
   {
-   "name": "app/shared/g_assert",
-   "functions": 1,
-   "members": 5,
-   "globals": 2,
-   "parameters": 0,
-   "locals": 0,
-   "open": 8,
-   "included_by": 458
-  },
-  {
    "name": "app/shared/px_collision",
    "functions": 4,
    "members": 4,
@@ -1332,16 +1262,6 @@
    "included_by": 3
   },
   {
-   "name": "app/shared/uvcontrl",
-   "functions": 7,
-   "members": 0,
-   "globals": 1,
-   "parameters": 0,
-   "locals": 0,
-   "open": 8,
-   "included_by": 6
-  },
-  {
    "name": "app/client/chatgadg",
    "functions": 6,
    "members": 1,
@@ -1350,16 +1270,6 @@
    "locals": 0,
    "open": 7,
    "included_by": 3
-  },
-  {
-   "name": "app/client/decal",
-   "functions": 2,
-   "members": 5,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 7,
-   "included_by": 6
   },
   {
    "name": "app/client/gd_buffgadg",
@@ -1382,6 +1292,16 @@
    "included_by": 3
   },
   {
+   "name": "app/client/personality",
+   "functions": 5,
+   "members": 2,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 7,
+   "included_by": 5
+  },
+  {
    "name": "app/client/shiputils",
    "functions": 7,
    "members": 0,
@@ -1390,6 +1310,16 @@
    "locals": 0,
    "open": 7,
    "included_by": 7
+  },
+  {
+   "name": "app/client/smouse",
+   "functions": 3,
+   "members": 4,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 7,
+   "included_by": 5
   },
   {
    "name": "app/client/ui_avatr",
@@ -1450,6 +1380,16 @@
    "locals": 0,
    "open": 7,
    "included_by": 3
+  },
+  {
+   "name": "app/shared/g_assert",
+   "functions": 0,
+   "members": 5,
+   "globals": 2,
+   "parameters": 0,
+   "locals": 0,
+   "open": 7,
+   "included_by": 458
   },
   {
    "name": "app/shared/rs_hanim",
@@ -1532,16 +1472,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/influence",
-   "functions": 6,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 6,
-   "included_by": 2
-  },
-  {
    "name": "app/client/item/client_item_property_option",
    "functions": 3,
    "members": 2,
@@ -1580,16 +1510,6 @@
    "locals": 0,
    "open": 6,
    "included_by": 5
-  },
-  {
-   "name": "app/client/ui_power",
-   "functions": 6,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 6,
-   "included_by": 4
   },
   {
    "name": "app/client/ui_radio_entry",
@@ -1722,6 +1642,16 @@
    "included_by": 2
   },
   {
+   "name": "app/client/decal",
+   "functions": 0,
+   "members": 5,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 5,
+   "included_by": 6
+  },
+  {
    "name": "app/client/eff_line",
    "functions": 5,
    "members": 0,
@@ -1852,26 +1782,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/ui_experience",
-   "functions": 5,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 5,
-   "included_by": 3
-  },
-  {
-   "name": "app/client/ui_faction",
-   "functions": 4,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 5,
-   "included_by": 2
-  },
-  {
    "name": "app/client/ui_mount",
    "functions": 1,
    "members": 4,
@@ -1890,6 +1800,16 @@
    "locals": 0,
    "open": 5,
    "included_by": 2
+  },
+  {
+   "name": "app/client/ui_power",
+   "functions": 5,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 5,
+   "included_by": 4
   },
   {
    "name": "app/client/ui_radio_admin",
@@ -2052,6 +1972,16 @@
    "included_by": 6
   },
   {
+   "name": "app/client/influence",
+   "functions": 4,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 4,
+   "included_by": 2
+  },
+  {
    "name": "app/client/item/client_item_property_attribute",
    "functions": 1,
    "members": 2,
@@ -2112,26 +2042,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/pt_data",
-   "functions": 4,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 4,
-   "included_by": 4
-  },
-  {
-   "name": "app/client/skill_ability_names",
-   "functions": 1,
-   "members": 3,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 4,
-   "included_by": 6
-  },
-  {
    "name": "app/client/skill_data",
    "functions": 4,
    "members": 0,
@@ -2180,6 +2090,16 @@
    "locals": 0,
    "open": 4,
    "included_by": 5
+  },
+  {
+   "name": "app/client/ui_experience",
+   "functions": 4,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 4,
+   "included_by": 3
   },
   {
    "name": "app/client/ui_gm_view_missions",
@@ -2432,24 +2352,14 @@
    "included_by": 35
   },
   {
-   "name": "app/shared/rs_proj_sup",
-   "functions": 4,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 4,
-   "included_by": 1
-  },
-  {
-   "name": "app/shared/unknown_45e3f0",
+   "name": "app/shared/uvcontrl",
    "functions": 3,
-   "members": 1,
-   "globals": 0,
+   "members": 0,
+   "globals": 1,
    "parameters": 0,
    "locals": 0,
    "open": 4,
-   "included_by": 0
+   "included_by": 6
   },
   {
    "name": "app/client/avatar_pip",
@@ -2682,14 +2592,14 @@
    "included_by": 2
   },
   {
-   "name": "app/client/skill_data_peek",
-   "functions": 3,
-   "members": 0,
+   "name": "app/client/skill_ability_names",
+   "functions": 0,
+   "members": 3,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
    "open": 3,
-   "included_by": 2
+   "included_by": 6
   },
   {
    "name": "app/client/starmap_data",
@@ -2735,6 +2645,16 @@
    "name": "app/client/ui_cpit_inv",
    "functions": 1,
    "members": 2,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 3,
+   "included_by": 2
+  },
+  {
+   "name": "app/client/ui_faction",
+   "functions": 2,
+   "members": 1,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
@@ -2842,16 +2762,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/ui_popupmsg",
-   "functions": 2,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 3,
-   "included_by": 2
-  },
-  {
    "name": "app/client/ui_radio_main",
    "functions": 3,
    "members": 0,
@@ -2862,14 +2772,14 @@
    "included_by": 2
   },
   {
-   "name": "app/client/unknown_6bb7e0",
-   "functions": 2,
-   "members": 1,
+   "name": "app/client/unknown_723210",
+   "functions": 3,
+   "members": 0,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
    "open": 3,
-   "included_by": 3
+   "included_by": 2
   },
   {
    "name": "app/client/unknown_763e00",
@@ -2880,16 +2790,6 @@
    "locals": 0,
    "open": 3,
    "included_by": 2
-  },
-  {
-   "name": "app/client/unknown_fontsound",
-   "functions": 2,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 3,
-   "included_by": 4
   },
   {
    "name": "app/client/verbmanager",
@@ -2910,16 +2810,6 @@
    "locals": 0,
    "open": 3,
    "included_by": 5
-  },
-  {
-   "name": "app/common/sector_types",
-   "functions": 1,
-   "members": 2,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 3,
-   "included_by": 3
   },
   {
    "name": "app/input/winmsg",
@@ -3252,6 +3142,16 @@
    "included_by": 2
   },
   {
+   "name": "app/client/skill_data_peek",
+   "functions": 2,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 2,
+   "included_by": 2
+  },
+  {
    "name": "app/client/targeting",
    "functions": 0,
    "members": 2,
@@ -3482,16 +3382,6 @@
    "included_by": 3
   },
   {
-   "name": "app/common/effect_description",
-   "functions": 1,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 2,
-   "included_by": 4
-  },
-  {
    "name": "app/common/item_effect_description",
    "functions": 1,
    "members": 1,
@@ -3520,6 +3410,16 @@
    "locals": 0,
    "open": 2,
    "included_by": 2
+  },
+  {
+   "name": "app/common/sector_types",
+   "functions": 0,
+   "members": 2,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 2,
+   "included_by": 3
   },
   {
    "name": "app/common/target_generator_summary",
@@ -3730,6 +3630,16 @@
    "locals": 0,
    "open": 2,
    "included_by": 2
+  },
+  {
+   "name": "app/shared/rs_proj_sup",
+   "functions": 2,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 2,
+   "included_by": 1
   },
   {
    "name": "app/shared/unknown_490900",
@@ -4102,6 +4012,16 @@
    "included_by": 3
   },
   {
+   "name": "app/client/ui_popupmsg",
+   "functions": 0,
+   "members": 1,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 2
+  },
+  {
    "name": "app/client/ui_pship",
    "functions": 1,
    "members": 0,
@@ -4130,16 +4050,6 @@
    "locals": 0,
    "open": 1,
    "included_by": 2
-  },
-  {
-   "name": "app/client/unknown_51c800",
-   "functions": 1,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 1,
-   "included_by": 11
   },
   {
    "name": "app/client/unknown_58b680",
@@ -4182,6 +4092,26 @@
    "included_by": 2
   },
   {
+   "name": "app/client/unknown_6bb7e0",
+   "functions": 0,
+   "members": 1,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 3
+  },
+  {
+   "name": "app/client/unknown_fontsound",
+   "functions": 0,
+   "members": 1,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 4
+  },
+  {
    "name": "app/client/unknown_personality_manager",
    "functions": 1,
    "members": 0,
@@ -4192,14 +4122,14 @@
    "included_by": 0
   },
   {
-   "name": "app/common/manufacturing_defs",
-   "functions": 1,
-   "members": 0,
+   "name": "app/common/effect_description",
+   "functions": 0,
+   "members": 1,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
    "open": 1,
-   "included_by": 3
+   "included_by": 4
   },
   {
    "name": "app/common/memconn",
@@ -4252,16 +4182,6 @@
    "included_by": 5
   },
   {
-   "name": "app/common/unknown_835040",
-   "functions": 1,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 1,
-   "included_by": 3
-  },
-  {
    "name": "app/display/display",
    "functions": 1,
    "members": 0,
@@ -4270,16 +4190,6 @@
    "locals": 0,
    "open": 1,
    "included_by": 2
-  },
-  {
-   "name": "app/input/unknown_42f360",
-   "functions": 1,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 1,
-   "included_by": 1
   },
   {
    "name": "app/input/w32window",
@@ -4515,6 +4425,16 @@
    "name": "app/shared/rs_robj",
    "functions": 1,
    "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 0
+  },
+  {
+   "name": "app/shared/unknown_45e3f0",
+   "functions": 0,
+   "members": 1,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
