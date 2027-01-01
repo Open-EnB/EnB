@@ -1,24 +1,24 @@
 #include "client_item_property_special_effect.h"
 #include "..\..\common\item_info.h"	// ItemEffectClass (effect_description.h)
 
-RefCountPtr<ClientItemPropertySpecialEffectClass> ClientItemPropertySpecialEffectClass::Create(const EffectGeneratorSummary &effect)
+RefCountPtr<ClientItemEffectProperty> ClientItemEffectProperty::Create(const EffectGeneratorSummary &effect)
 {
 	std::string text = effect.Get_Name_Text();
 	std::string tooltip = effect.Get_Description();
-	return(Create_NEW(new ClientItemPropertySpecialEffectClass(text, tooltip)));
+	return(Create_NEW(new ClientItemEffectProperty(text, tooltip)));
 }
 
-ClientItemPropertySpecialEffectClass::ClientItemPropertySpecialEffectClass(const std::string &text, const std::string &tooltip) :
+ClientItemEffectProperty::ClientItemEffectProperty(const std::string &text, const std::string &tooltip) :
 	ClientItemSpecialProperty(100, tooltip, 0, 1),
 	Text(text)
 {
 }
 
-ClientItemPropertySpecialEffectClass::~ClientItemPropertySpecialEffectClass()
+ClientItemEffectProperty::~ClientItemEffectProperty()  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 {
 }
 
-std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialEffectClass::Get_Lines()
+std::vector<ClientItemPropertySpecialLineStruct> ClientItemEffectProperty::Get_Lines()  // NAME 2 builder: what it does
 {
 	std::vector<ClientItemPropertySpecialLineStruct> lines;
 	lines.push_back(ClientItemPropertySpecialLineStruct("Effect: ", true));
@@ -26,7 +26,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialEffect
 	return(lines);
 }
 
-bool ClientItemPropertySpecialEffectClass::Is_Usable()
+bool ClientItemEffectProperty::Is_Usable()  // NAME 2 builder: what it does
 {
 	return(true);
 }
@@ -36,7 +36,7 @@ bool ClientItemPropertySpecialEffectClass::Is_Usable()
 **	properties (table 0xAEDEDC, 0x34 bytes): Create 0x52B840 (the constructor inlined into it), the constructor
 **	0x52B9C0, the destructors 0x52BBC0 / 0x52BB90, the table's slots 0x52BC30 (Get_Lines) and 0x52BF50
 **	(Is_Usable), and what the compiler emits for them: ClientItemPropertySpecialLineStruct's destructors
-**	0x52BF00 / 0x52C710 and copy 0x52C580, Create_NEW<ClientItemPropertySpecialEffectClass> 0x52BF70,
+**	0x52BF00 / 0x52C710 and copy 0x52C580, Create_NEW<ClientItemEffectProperty> 0x52BF70,
 **	std::vector<ClientItemPropertySpecialLineStruct>'s destructor 0x52BFA0 and insert 0x52BFF0, std::_Construct
 **	0x52C3D0, and <string>'s guarded static 0x52C740 closing the object. No assert: the file's name is
 **	provisional (D137, NAME 2), after its siblings, which the client names.

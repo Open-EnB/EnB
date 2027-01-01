@@ -20,13 +20,13 @@
 #include <string>
 #include <vector>
 
-class ClientItemPropertySpecialFlagClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes
+class ClientItemTextSpecialProperty : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_flag.cpp, itself a NAME 2; table 0xAEE128, 0x34 bytes
 {
 public:
-	static RefCountPtr<ClientItemPropertySpecialFlagClass> Create(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52F9E0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: as the effect's / the members they fill
+	static RefCountPtr<ClientItemTextSpecialProperty> Create(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52F9E0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: as the effect's / the members they fill
 
-	ClientItemPropertySpecialFlagClass(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52FAC0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: the members they fill
-	virtual ~ClientItemPropertySpecialFlagClass();											// 0x52FCC0 (deleting 0x52FC90)
+	ClientItemTextSpecialProperty(int sort_order, const std::string &text, const std::string &tooltip, int unknown_1c, int unknown_20);	// 0x52FAC0  // NAME 3 agree qwen+sonnet [sort_order 1 neutral, text 1 neutral, tooltip 1 neutral, unknown_1c 1 neutral, unknown_20 1 neutral]: the members they fill
+	virtual ~ClientItemTextSpecialProperty();											// 0x52FCC0 (deleting 0x52FC90)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52FD30 (Text, not bold)
 	virtual bool Is_Usable();																// +0x18 0x52FF30 (always)
 

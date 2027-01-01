@@ -68,11 +68,11 @@ class CItemTemplateClass;
 
 
 
-// An effect as a special property: ClientItemPropertySpecialEffectClass, client_item_property_special_effect.h
+// An effect as a special property: ClientItemEffectProperty, client_item_property_special_effect.h
 // (two lines for three here and the #include above: the inline FAIL_IFs below keep their lines)
 
 // A flag as a special property
-// ClientItemPropertySpecialFlagClass: client_item_property_special_flag.h (one line for two here and the #include)
+// ClientItemTextSpecialProperty: client_item_property_special_flag.h (one line for two here and the #include)
 
 // The properties 0x521C10 makes (each Create allocates the property and hands it to Create_NEW)
 // The level, damage type and type: ClientItemTypeProperty, client_item_property_type.h (a ClientItemPropertyClass,

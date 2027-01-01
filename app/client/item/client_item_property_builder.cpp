@@ -836,7 +836,7 @@ void ClientItemPropertyBuilderClass::Unknown_528460(UIItemExaminationPropertyRou
 	// VC6's reverse iterator postfix decrement keeps the conversions at 0x52803A and 0x528142 out of line.
 	const std::vector<EffectGeneratorSummary> &items = effects.Get_Effects();  // NAME 2 builder: the effects being routed
 	for (std::vector<EffectGeneratorSummary>::const_reverse_iterator it = items.rend(); it != items.rbegin(); it--) {  // NAME 2 builder [it]: base points to the current effect
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialEffectClass::Create(*it.base());  // NAME 2 builder: special property for this effect
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemEffectProperty::Create(*it.base());  // NAME 2 builder: special property for this effect
 		router.Route(special);
 	}
 }
@@ -846,27 +846,27 @@ void ClientItemPropertyBuilderClass::Build_Flag_Properties(UIItemExaminationProp
 {
 	ItemFlagsStruct flags = *(const ItemFlagsStruct *)&Item->Flags;	// NAME 1 [flags, special]: neutral
 	if ((bool)flags.NotTradable) {
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Tradable", "This item cannot be traded or sold.", 0, true);
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemTextSpecialProperty::Create(3, "Not Tradable", "This item cannot be traded or sold.", 0, true);
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
 	if ((bool)flags.Temporary) {
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Temporary", "This item will disappear when player logs out.", 0, true);
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemTextSpecialProperty::Create(3, "Temporary", "This item will disappear when player logs out.", 0, true);  // NAME 2 builder: what it holds
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
 	if ((bool)flags.Unique) {
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Unique", "Player cannot have more than one of this item.", 0, true);
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemTextSpecialProperty::Create(3, "Unique", "Player cannot have more than one of this item.", 0, true);  // NAME 2 builder: what it holds
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
 	if ((bool)flags.NotStorable) {
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Storable", "This item cannot be placed in storage.", 0, true);
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemTextSpecialProperty::Create(3, "Not Storable", "This item cannot be placed in storage.", 0, true);  // NAME 2 builder: what it holds
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
 	if ((bool)flags.NotDestroyable) {
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Destroyable", "This item cannot be destroyed.", 0, true);
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemTextSpecialProperty::Create(3, "Not Destroyable", "This item cannot be destroyed.", 0, true);  // NAME 2 builder: what it holds
 		router.Route(RefCountPtr<const ClientItemPropertyClass>(special));
 	}
 	if ((bool)flags.NotManufacturable) {
-		RefCountPtr<ClientItemPropertyClass> special = ClientItemPropertySpecialFlagClass::Create(3, "Not Manufacturable", "This item cannot be analyzed or manufactured.", 0, true);
+		RefCountPtr<ClientItemPropertyClass> special = ClientItemTextSpecialProperty::Create(3, "Not Manufacturable", "This item cannot be analyzed or manufactured.", 0, true);  // NAME 2 builder: what it holds
 		router.Route(special);
 	}
 }
