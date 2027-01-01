@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5429 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5815 | 25 |
-| 2 | one namer's description of what it is or does | 17248 | 2852 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14722 | 3796 |
+| 2 | one namer's description of what it is or does | 17266 | 2852 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 14722 | 3795 |
 
 ## For review (score 3 and below)
 
@@ -4478,8 +4478,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SClientCallbackBaseClass` | `app/client/sclient.cpp:262` | neutral (D10) |
 | 1 | `SClientCallbackClass` | `app/client/sclient.cpp:263` | neutral (D10) |
 | 1 | `Unknown_BE81B0` | `app/client/sclient.cpp:298` | neutral (D10) |
-| 1 | `TestEffectStruct` | `app/client/sclient.cpp:300` | neutral (D10) |
-| 1 | `Unknown_BE7D80` | `app/client/sclient.cpp:300` | untagged neutral name |
 | 1 | `Unknown1288` | `app/client/sclient.cpp:310` | untagged neutral name |
 | 1 | `Unknown12B0` | `app/client/sclient.cpp:317` | untagged neutral name |
 | 1 | `Unknown12BC` | `app/client/sclient.cpp:320` | untagged neutral name |
@@ -4604,7 +4602,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `table` | `app/client/sclient.cpp:5371` | neutral |
 | 1 | `Unknown_49F200` | `app/client/sclient.cpp:5371` | untagged neutral name |
 | 1 | `Unknown_49F300` | `app/client/sclient.cpp:5371` | untagged neutral name |
-| 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5491` | neutral (D10) |
 | 1 | `Unknown_0C` | `app/client/sclient.cpp:5495` | untagged neutral name |
 | 1 | `Unknown_BE81C4` | `app/client/sclient.cpp:5901` | neutral: unreferenced, nothing shows its use; client 0xBE81C4 in sclient.obj's .bss slot 0xBE7D80-0xBE82A4 (S 1095-1097). PLACEMENT: provisional (D137): sclient or an object without .bss of ours before sound_manager could own it |
 | 1 | `Unknown764FD0Class` | `app/client/sclient.h:28` | neutral (D10) |
@@ -4692,7 +4689,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1394` | `app/client/sclient.h:208` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/sclient.h:210` | neutral: the camera control message 1's object, no reader |
 | 1 | `SClientMovieCallbackClass` | `app/client/sclient.h:226` | neutral (D10) |
-| 1 | `object` | `app/client/sclient.h:231` | neutral: parameter of Set_Override_Camera |
+| 1 | `Unknown_04` | `app/client/sclient.h:231` | neutral: the slot of scriptedmovie.h's ScriptedMovieInterfaceClass::Unknown_04, to be named with it (mclient.cpp overrides it too) |
+| 1 | `object` | `app/client/sclient.h:231` | neutral: parameter of Unknown_04 |
 | 1 | `sclient_views` | `app/client/sclient_views.h:12` | provisional (D137) |
 | 1 | `LoginUnknown18Class` | `app/client/sclient_views.h:34` | untagged neutral name |
 | 1 | `DecalLibraryClass` | `app/client/sclient_views.h:83` | neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it |
@@ -4960,6 +4958,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80A5A0` | `app/client/scriptedmovie.cpp:833` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/scriptedmovie.cpp:856` | untagged neutral name |
 | 1 | `on` | `app/client/scriptedmovie.cpp:875` | neutral: parameter of ScriptedMovieViewClass::On_Focus |
+| 1 | `Unknown_04` | `app/client/scriptedmovie.cpp:879` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/scriptedmovie.cpp:916` | untagged neutral name |
 | 1 | `Unknown_8027C0` | `app/client/scriptedmovie.cpp:968` | untagged neutral name |
 | 1 | `Unknown_802930` | `app/client/scriptedmovie.cpp:1006` | untagged neutral name |
@@ -5001,7 +5000,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ScriptedMovieEffectStruct` | `app/client/scriptedmovie.h:12` | neutral (D10) |
 | 1 | `ScriptedMovieInterfaceClass` | `app/client/scriptedmovie.h:24` | neutral (D10) |
 | 1 | `Unknown_00` | `app/client/scriptedmovie.h:27` | untagged neutral name |
-| 1 | `camera` | `app/client/scriptedmovie.h:28` | neutral: parameter of Set_Override_Camera |
+| 1 | `camera` | `app/client/scriptedmovie.h:28` | what 0x8023A0 passes |
+| 1 | `Unknown_04` | `app/client/scriptedmovie.h:28` | untagged neutral name |
 | 1 | `ScriptedMovieFadeClass` | `app/client/scriptedmovie.h:31` | neutral (D10) |
 | 1 | `time` | `app/client/scriptedmovie.h:35` | neutral |
 | 1 | `Unknown_80A5A0` | `app/client/scriptedmovie.h:35` | untagged neutral name |
@@ -20042,6 +20042,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `max` | `app/client/sclient.cpp:273` | builder: parameter of Split_Words |
 | 2 | `words` | `app/client/sclient.cpp:273` | builder: parameter of Split_Words |
 | 2 | `INIUsers` | `app/client/sclient.cpp:299` | what it counts |
+| 2 | `TestEffectStruct` | `app/client/sclient.cpp:300` | builder: testeffects.ini's records; was Unknown_BE7D80 |
 | 2 | `packet` | `app/client/sclient.cpp:673` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:753` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:753` | builder: parameter of dialog |
@@ -20182,7 +20183,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5183` | builder: the G_ASSERT's |
 | 2 | `it` | `app/client/sclient.cpp:5188` | builder: the id's place in the timed queue |
 | 2 | `t` | `app/client/sclient.cpp:5236` | builder: the set IsIncapacitated field |
+| 2 | `duration` | `app/client/sclient.cpp:5257` | builder: the record's fields |
+| 2 | `duration` | `app/client/sclient.cpp:5257` | builder: parameter of duration |
+| 2 | `desc_id` | `app/client/sclient.cpp:5257` | builder: parameter of duration |
+| 2 | `distance` | `app/client/sclient.cpp:5257` | builder: parameter of duration |
 | 2 | `lego` | `app/client/sclient.cpp:5258` | builder |
+| 2 | `count` | `app/client/sclient.cpp:5259` | builder: the record's fields |
+| 2 | `count` | `app/client/sclient.cpp:5259` | builder: parameter of count |
+| 2 | `interval` | `app/client/sclient.cpp:5259` | builder: parameter of count |
+| 2 | `target` | `app/client/sclient.cpp:5259` | builder: parameter of count |
+| 2 | `scale` | `app/client/sclient.cpp:5260` | builder: the record's fields |
+| 2 | `scale` | `app/client/sclient.cpp:5260` | builder: parameter of scale |
+| 2 | `hsv_shift` | `app/client/sclient.cpp:5260` | builder: parameter of scale |
+| 2 | `speedup` | `app/client/sclient.cpp:5260` | builder: parameter of scale |
+| 2 | `delay` | `app/client/sclient.cpp:5261` | builder: the record's fields |
+| 2 | `delay` | `app/client/sclient.cpp:5261` | builder: parameter of delay |
+| 2 | `name` | `app/client/sclient.cpp:5261` | builder: parameter of delay |
 | 2 | `sender` | `app/client/sclient.cpp:5305` | builder |
 | 2 | `color` | `app/client/sclient.cpp:5309` | builder |
 | 2 | `starbase` | `app/client/sclient.cpp:5312` | builder: what it holds |
@@ -20196,6 +20212,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `panel` | `app/client/sclient.cpp:5441` | builder |
 | 2 | `for` | `app/client/sclient.cpp:5481` | builder: 0x7518A0's matching loop uses lp in the assert at line 5466 |
 | 2 | `data` | `app/client/sclient.cpp:5483` | builder: the root created at line 5467 and deleted at 0x7555DE |
+| 2 | `Copy_Aux_Data` | `app/client/sclient.cpp:5491` | builder: one data tree's state set from another's encoding; was Unknown_Copy_Root |
+| 2 | `Copy_Aux_Data` | `app/client/sclient.cpp:5491` | builder: parameter of Copy_Aux_Data |
+| 2 | `to` | `app/client/sclient.cpp:5491` | builder: parameter of Copy_Aux_Data |
+| 2 | `from` | `app/client/sclient.cpp:5491` | builder: parameter of Copy_Aux_Data |
 | 2 | `player` | `app/client/sclient.cpp:5504` | builder |
 | 2 | `hull` | `app/client/sclient.cpp:5507` | builder |
 | 2 | `sclient.h` | `app/client/sclient.h:21` | d24: header name assumed from the class |
@@ -20420,7 +20440,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `IsChatStatusPending` | `app/client/sclient.h:220` | builder: a chat status request is due; was Unknown14F0 |
 | 2 | `UnspentReferralPoints` | `app/client/sclient.h:221` | builder; was Unknown14F4 |
 | 2 | `Get_Client` | `app/client/sclient.h:230` | what it returns |
-| 2 | `Set_Override_Camera` | `app/client/sclient.h:231` | builder: the movie callback's camera; was Unknown04 |
 | 2 | `Client` | `app/client/sclient.h:233` | what it holds |
 | 2 | `CameraManagerClass` | `app/client/sclient_views.h:71` | d24: class-from-file (D24) for camera_manager.cpp (constructor 0x798D20, 0x4C bytes) |
 | 2 | `GroupInterface` | `app/client/sclient_views.h:73` | d24: class-from-file (D24) for ui_group.cpp (the main view's +0x1D8; cpacket.cpp: CLIENT_CHAT_EVENT 165) |
@@ -20547,7 +20566,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `scriptedmovie.h` | `app/client/scriptedmovie.h:4` | d24: by convention (D24) from the client's scriptedmovie.cpp; PLACEMENT: provisional (D137): no string names the header; its classes left sclient.h by sclient's emission order |
 | 2 | `ID` | `app/client/scriptedmovie.h:14` | what Unknown_50 gets |
 | 2 | `EndTime` | `app/client/scriptedmovie.h:15` | what 0x807520 compares |
-| 2 | `Set_Override_Camera` | `app/client/scriptedmovie.h:28` | builder; was Unknown_04: what 0x8023A0 passes |
 | 2 | `Current` | `app/client/scriptedmovie.h:37` | what it holds |
 | 2 | `Target` | `app/client/scriptedmovie.h:38` | what it holds |
 | 2 | `Rate` | `app/client/scriptedmovie.h:39` | what it holds |

@@ -35,7 +35,7 @@
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
 #include "scriptedmovie.h"						// ScriptedMovieViewClass: view mode 6
 #include "skill_ability_names.h"				// SkillAbilityDatabase: Init 0x814620, Shutdown 0x814430
-void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'
+void Load_Test_Effects(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'	// NAME 2 builder [ini 2]: testeffects.ini's records; was Unknown_74CA90
 #include "inisup.h"								// INISection, before co_player_relationship.h's "class INISection;" (VC6 takes the first key: Section private)
 #include "co_player_relationship.h"				// Unknown_70A7E0 (gutter_color.ini), Unknown_70AD70, Unknown_70BAC0
 #include "client_lego_impl.h"							// the bone maps of cbasset.ini: Init_Bone_Maps 0x729BF0, Shutdown_Bone_Maps 0x729D60
@@ -264,13 +264,13 @@ typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, voi
 #include "cammod.h"
 
 // 0x73FEF0 (0x749590, 0x749A70, 0x749ED0): the text without its leading and trailing white space (not static: the client emits it first, before 0x740400)
-std::string Unknown_73FEF0(const char *text) {	// NAME 1 neutral [text 2]: a placeholder kept (the text trimmed of white space; moved only)
+std::string Trim_Text(const char *text) {	// NAME 2 builder [text 2]: the text trimmed of white space; was Unknown_73FEF0
 	const char *end = text + strlen(text) - 1;
 	while (isspace(*text)) text++;
 	while (end > text && isspace(*end)) end--;
 	return(std::string(text, end + 1)); }
 // 0x740050 (0x749590, 0x749ED0): the text cut at the delimiters into at most max words, the last one the rest of it (not static, as 0x73FEF0)
-void Unknown_740050(const char *text, const char *delimiters, unsigned max, std::vector<std::string> &words) {	// NAME 1 neutral [text 2, delimiters 2, max 2, words 2]: a placeholder kept (D10)
+void Split_Words(const char *text, const char *delimiters, unsigned max, std::vector<std::string> &words) {	// NAME 2 builder [text 2, delimiters 2, max 2, words 2]: at most max words; was Unknown_740050
 	if (max == 0) return;
 	if (max == 1) { words.push_back(text); return; }
 	char *copy = nstrdup(text);
@@ -297,7 +297,7 @@ void Unknown_740050(const char *text, const char *delimiters, unsigned max, std:
 
 static std::string Unknown_BE81B0("megan_wlc.wav");	// 0xBE81B0: not used (its initialiser 0x740400 and atexit destructor 0x7404C0 sit between 0x740050 and the constructor)  // NAME 1 [Unknown_BE81B0]: neutral (D10)
 static int INIUsers = 0;								// 0xBE81C0: Load_INIs / Unload_INIs  // NAME 2: what it counts
-struct TestEffectStruct; static std::vector<TestEffectStruct> Unknown_BE7D80;	// 0xBE7D80: testeffects.ini's records (0x74CA90; initialiser 0x740530, atexit 0x740570)  // NAME 1: neutral (D10)
+struct TestEffectStruct; static std::vector<TestEffectStruct> TestEffects;	// 0xBE7D80: testeffects.ini's records (0x74CA90; initialiser 0x740530, atexit 0x740570)	// NAME 2 builder: testeffects.ini's records; was Unknown_BE7D80
 // 0x7405E0
 SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 	IsInitializing(true),
@@ -396,7 +396,7 @@ void SpaceClientClass::Load_INIs()
 		Load_Actions("action.ini");
 		SkillNamesDatabase::Init("cskill_t.ini", "cskill_ex_t.ini");
 		SkillAbilityDatabase::Init("cskill_ability_t.ini", "cskill_ability_ex_t.ini");
-		Unknown_74CA90("testeffects.ini");
+		Load_Test_Effects("testeffects.ini");
 		Unknown_70A7E0(std::string("gutter_color.ini"));
 		ClientLegoImplClass::Initialize(std::string("cbasset.ini"));
 	}
@@ -3267,14 +3267,14 @@ bool SpaceClientClass::Handle_Tell_Command(const char *text)
 	}
 	char *rest = buffer + skip;	// NAME 2 builder: name and message after the command
 	std::vector<std::string> words;
-	Unknown_740050(rest, " ", 2, words);
+	Split_Words(rest, " ", 2, words);
 	if (words.size() != 2) {
 		if (skip == 6) Show_Message(CHAT_TYPE_TIP, "Usage: /tell <player> <message>.", 0);
 		else Show_Message(CHAT_TYPE_TIP, "Usage: /t <player> <message>.", 0);
 		return(true);
 	}
-	std::string name = Unknown_73FEF0(words[0].c_str());
-	std::string message = Unknown_73FEF0(words[1].c_str());
+	std::string name = Trim_Text(words[0].c_str());	// NAME 2 builder
+	std::string message = Trim_Text(words[1].c_str());	// NAME 2 builder
 	AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
 	if (avatar) {
 		avatar->Say_Text(message.c_str());
@@ -3404,12 +3404,12 @@ invalid:
 	char buffer[512];
 	Safe_Strncpy(buffer, 512, text);
 	std::vector<std::string> words;
-	Unknown_740050(buffer, " ", 2, words);
+	Split_Words(buffer, " ", 2, words);
 	if (words.size() != 2) {
 		Show_Message(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
 	}
-	std::string message = Unknown_73FEF0(words[1].c_str());
+	std::string message = Trim_Text(words[1].c_str());	// NAME 2 builder
 	if (message.length() == 0) {
 		Show_Message(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
@@ -4367,13 +4367,13 @@ struct TestEffectStruct	// NAME 2: testeffects.ini's record
 	unsigned Count; int Interval; bool Target; float Scale; Vector3 HSVShift; float Speedup; int Delay;	// +0x20 the volley, +0x24 its spacing, +0x28 the avatar is the target, +0x2C .. +0x3C the factory's, +0x40 subtracted from the start  // NAME 1 [Count, Interval, Target, Scale, HSVShift, Speedup, Delay]: what 0x750C20 does with them
 	char Name[0x20];	// +0x44 the message's %s  // NAME 1: what 0x750C20 prints
 };
-// Unknown_BE7D80 (0xBE7D80) holds them: defined above with INIUsers, where the client's CRT table puts its initialiser
+// TestEffects (0xBE7D80) holds them: defined above with INIUsers, where the client's CRT table puts its initialiser
 #include "..\shared\unknown_4a1590.h"
 
 // (each lookup is an if / else of two whole braced statements: the client's FAIL_IF lines 4391 / 4426 / 4469 leave about eight source lines a lookup, and VC6 weighs both statements before it merges their calls (a statement shape, D303 source), which takes push_back's insert in (its four size() called) and both _Tidy of the knob's string, assign(ptr, n) called; the knob reads lego_name's buffer twice, no local)
 // 0x74CA90 (Load_INIs: testeffects.ini): one record per section but [Defaults], each entry from the section or [Defaults];
 // a zero duration is the distance over effect.ini's AmmoSpeed of its EFFECT-<descid>\Weapon Usage section
-void Unknown_74CA90(const char *filename)
+void Load_Test_Effects(const char *filename)	// NAME 2 builder [filename 2]
 {
 	INIClass ini;
 	ini.Load(filename);
@@ -4469,7 +4469,7 @@ void Unknown_74CA90(const char *filename)
 		FAIL_IF(f_advance < 0.0f) f_advance = 0.0f;
 		record.Delay = (int)(f_advance * 1000.0f);
 		Safe_Strncpy(record.Name, sizeof(record.Name), section->Section);
-		Unknown_BE7D80.push_back(record);
+		TestEffects.push_back(record);
 	}
 }
 #include "shared/auxdata/aux_roots_send.h"			// HullPreviewAuxDataClass (0x7518A0)
@@ -5254,11 +5254,11 @@ bool SpaceClientClass::Is_Incapacitated()
 // 0x750C20 (no caller references it; debug): testeffects.ini's record INDEX played Count times, Interval apart, from or to the avatar and the point Distance ahead of it, and said in the chat panel
 void SpaceClientClass::Play_Test_Effect(int index)
 {
-	int duration = Unknown_BE7D80[index].Duration; int desc_id = Unknown_BE7D80[index].DescID; float distance = Unknown_BE7D80[index].Distance;
-	LegoBoneNameClass lego(Unknown_BE7D80[index].Lego);  // NAME 2 builder
-	unsigned count = Unknown_BE7D80[index].Count; int interval = Unknown_BE7D80[index].Interval; bool target = Unknown_BE7D80[index].Target;
-	float scale = Unknown_BE7D80[index].Scale; Vector3 hsv_shift = Unknown_BE7D80[index].HSVShift; float speedup = Unknown_BE7D80[index].Speedup;
-	int delay = Unknown_BE7D80[index].Delay; const char *name = Unknown_BE7D80[index].Name;
+	int duration = TestEffects[index].Duration; int desc_id = TestEffects[index].DescID; float distance = TestEffects[index].Distance;	// NAME 2 builder [duration 2, desc_id 2, distance 2]: the record's fields
+	LegoBoneNameClass lego(TestEffects[index].Lego);  // NAME 2 builder
+	unsigned count = TestEffects[index].Count; int interval = TestEffects[index].Interval; bool target = TestEffects[index].Target;	// NAME 2 builder [count 2, interval 2, target 2]: the record's fields
+	float scale = TestEffects[index].Scale; Vector3 hsv_shift = TestEffects[index].HSVShift; float speedup = TestEffects[index].Speedup;	// NAME 2 builder [scale 2, hsv_shift 2, speedup 2]: the record's fields
+	int delay = TestEffects[index].Delay; const char *name = TestEffects[index].Name;	// NAME 2 builder [delay 2, name 2]: the record's fields
 	Matrix3D tm = Get_Avatar()->Unknown_28(true);
 	Vector3 position = tm.Get_Translation() + tm.Get_X_Vector() * distance;
 	for (unsigned i = 0; i < count; i++) {
@@ -5488,7 +5488,7 @@ void SpaceClientClass::Delete_Aux_Data()
 }
 
 // the root to's state set from from's encoding (0x755600's two roots)
-template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutral (D10)
+template<class T> inline void Copy_Aux_Data(T *to, T *from)	// NAME 2 builder [Copy_Aux_Data 2, to 2, from 2]: one data tree's state set from another's encoding; was Unknown_Copy_Root
 {
 	LinearBuffer buf(0x400, 0x400);
 	DurationClass base(0);
@@ -5502,10 +5502,10 @@ template<class T> inline void Unknown_Copy_Root(T *to, T *from)	// NAME 1: neutr
 void SpaceClientClass::Reset_Aux_Data()
 {
 	PlayerAuxDataClass *player = new PlayerAuxDataClass;  // NAME 2 builder
-	Unknown_Copy_Root(AuxData, player);
+	Copy_Aux_Data(AuxData, player);
 	delete player;
 	HullPreviewAuxDataClass *hull = new HullPreviewAuxDataClass(AvatarID);  // NAME 2 builder
-	Unknown_Copy_Root((HullPreviewAuxDataClass *)PlayerVarAuxData[0], hull);
+	Copy_Aux_Data((HullPreviewAuxDataClass *)PlayerVarAuxData[0], hull);
 	delete hull;
 }
 
