@@ -1,9 +1,9 @@
 // Earth & Beyond client (reconstruction): app\Common\chat_defs.cpp (__FILE__ 0xBA9030). Notes at the end of the file.
 #include <string.h>
+#include <hash_map.h>	// its __stl_prime_list copy, the client's 0xB089FC: 0x8300D0 reads 0xB08974, so that one is chartemplate's and this one stands behind it (owner chat_defs or circbuff: interim, D137)
 #include "chat_defs.h"
 #include "..\shared\unknown_4a1590.h"
 #include "..\shared\g_assert.h"
-
 struct ChatEventString {	// NAME 3 agree qwen+sonnet: the client's FAIL_IF text 'str.Event != event' (its members); the type's name is assumed
 	ChatEventString(ChatEventType event, const char *name) : Event(event), Name(name) {}
 	ChatEventType Event;
