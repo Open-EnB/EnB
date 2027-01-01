@@ -1999,7 +1999,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape at 2 sites',
         "the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette "
         "0x848A10 (both exact; their address comments are missing, so the register sees no holder)"),
-    ('app/client/frameint.cpp', 'FrameInterfaceClass::Build_Memory_Statistics'): ('client bytes',
+    ('app/client/frameint.cpp', 'FrameTimerInt::Build_Memory_Statistics'): ('client bytes',
         "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
         "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
     # DEV, run 2026-12-09-day (item 0b (a)): helpers whose inlined code is the same at every call site of exact
@@ -2080,6 +2080,31 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "Set_Shader + Set_Material inlined for the trees and the shadows in 0x474B30 (exact)"),
     ('app/client/co.cpp', 'ClientObjectClass::Unknown_6FD310', 'dead-read'): ('not a device',
         "the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"),
+    ('app/client/ui_registration.cpp', 'RegistrationInterface::Unknown_5F89F0'): ('client bytes',
+        "the test before pop_back() is a statement that emits code in 0x5F89F0 (exact); EA's 2002 client has the same "
+        "body at 0x5D0CE0 but for member offsets (match2002.py diff)"),
+    ('app/client/tasks/settings_store.h', ''): ('not a device',
+        "the comment on Settings_Accessor only says that this scan reads Get_* calls as dead reads"),
+    # e02, run 2027-01-01: read in retail and in EA's 2002 client side by side (match2002.py)
+    ('app/client/ui_registration.cpp', 'Selected_Number'): ('shape at 5 sites',
+        "the bounds test, c_str() and atoi, else 0, at 0x5F958F in 0x5F9460 and 0x5FD15A / 0x5FD201 / 0x5FDB5B / "
+        "0x5FE721 in 0x5FBD30 (both exact); 2002's 0x5D1710 has 0x5F9460's block unchanged"),
+    ('app/client/cpacket.cpp', 'Group_Status'): ('client bytes',
+        "both builds call string's range constructor out of line for the member's name (0x73B26B in 0x73B150, exact; "
+        "0x6E4041 in 2002's 0x6E3F40, the block otherwise the same code); written in place VC6 inlines it, so the block is "
+        "one inline level deeper (the level is inferred, the helper's name is ours)"),
+    ('app/client/html/htmlview.cpp', 'Blend_Pixel_32'): ('client data',
+        "one pair of statics, 0xC41550 / 0xC41554, written at all four blends of 0x7778E0 (exact): one function's locals, "
+        "inlined four times; 2002's 0x71A600 is the same body"),
+    ('app/client/html/htmlview.cpp', 'Blend_Pixel_16'): ('client data',
+        "one pair of statics, 0xC4153C / 0xC4154C, written at all four blends of 0x777EE0 (exact): one function's locals, "
+        "inlined four times; 2002's 0x71AC00 is the same body"),
+    ('app/shared/symbol_substitution.cpp', 'Is_Escaped'): ('shape at 2 sites',
+        "const string::at 0x4FD950 called out of line in both searches of 0x4FD3B0 (exact), where VC6 inlines it without "
+        "the layer; 2002's 0x4ED360 has neither the test nor the 38 lines the three helpers fill"),
+    ('app/shared/symbol_substitution.cpp', 'Unescape_Symbols'): ('client bytes',
+        "string::erase(iterator) 0x4E2A00 called out of line at 0x4FD69B in 0x4FD3B0 (exact), where VC6 inlines it without "
+        "the layer; 2002's 0x4ED360 has neither the loop nor the 38 lines the three helpers fill"),
     ('app/client/option.h', 'Get_Instance'): ('accessor',
         "the getter of the client's own Set_Instance 0x7F1840 (the instance 0xBE8B38); the comment's 'dead read' "
         "says there is none"),
