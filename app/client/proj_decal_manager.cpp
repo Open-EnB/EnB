@@ -55,7 +55,7 @@ void ProjDecalManagerClass::Unknown_7633E0(DecalGeneratorClass *generator, const
 
 	FAIL_IF(!generator) return;
 	ProjectedDecalAssetClass &asset = ProjectedDecalAssetTable[proj_decal.ProjDecalAssetID];
-	const Vector3 &dir = *(const Vector3 *)&proj_decal.F00;
+	const Vector3 &dir = proj_decal.Direction;	// NAME 2 builder: from the model's middle to the projector
 	Vector3 z = dir;
 	Vector3 x(-z.Y, z.X, 0.0f);
 	Vector3 y; Vector3::Cross_Product(z, x, &y);
@@ -64,7 +64,7 @@ void ProjDecalManagerClass::Unknown_7633E0(DecalGeneratorClass *generator, const
 	Matrix3D tm;
 	tm.Set(x, y, z, pos);
 	generator->Set_Transform(tm);
-	float half_size = proj_decal.F10 * asset.BaseSize * 0.5f;
+	float half_size = proj_decal.Scale * asset.BaseSize * 0.5f;	// NAME 2 builder: half the side of the square the decal covers
 	generator->Set_Ortho_Projection(-half_size, half_size, -half_size, half_size, sphere.Radius * 0.5f, sphere.Radius * 2.0f);
 	RefCountPtr<MaterialPassClass> pass = Create_Get(generator->Get_Material());
 	pass->Set_Texture(asset.Texture.Peek(), 0);
