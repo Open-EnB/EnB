@@ -2694,6 +2694,9 @@
 "data:?$S17@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4EA": [
 "0xC416CC"
 ],
+"data:?$S40@?1??Get_Instance@SubsInterfaceClass@@SAPAV2@XZ@4EA": [
+"0xBDA909"
+],
 "data:??_8?$basic_iostream@DU?$char_traits@D@std@@@std@@7B?$basic_istream@DU?$char_traits@D@std@@@1@@": [
 "0xAECD10"
 ],
@@ -2720,9 +2723,6 @@
 ],
 "data:??_B?1??Get@DurationAccessorClass@@UBEABIXZ@51": [
 "0xC416DC"
-],
-"data:??_B?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@51": [
-"0xBDA909"
 ],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
@@ -4043,7 +4043,7 @@
 "data:?id@?$numpunct@D@std@@2V0locale@2@A": [
 "0xC40F80"
 ],
-"data:?instance@?1??Get_Unknown1AC@@YAPAVSubsInterfaceClass@@XZ@4V2@A": [
+"data:?instance@?1??Get_Instance@SubsInterfaceClass@@SAPAV2@XZ@4V2@A": [
 "0xBDA960"
 ],
 "data:?instance@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4V2@A": [
