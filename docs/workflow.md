@@ -202,6 +202,16 @@ unless `--lever` cites a new row of the table in §3.1.2.
   sound3dhandle) with no source change and a rerun gave the baseline: rerun before keeping such a gain. A
   single-file trial (`tryv2.py`, `zhall.py`) can report +1 for an address another file already holds: confirm
   with a full library verify.
+* **The inline budget, the rule itself (2027-01-01, read in C2.DLL; it outranks the measured notes below):** budget = 2 x the
+  caller's cost, at least 1,000, at most 35,000. For each call site in source order, a callee dearer than what is left is refused,
+  otherwise its cost is charged; its own calls share (budget left / sites left, this one included). A callee of cost 40 or
+  less is free and always taken (only the unit-wide 35,000 per callee stops it). Calls behind a `return` still count as
+  sites, which is why unreachable code "spends". `tools/vc6/inlinetrace.py show|cost` prints every decision with its numbers:
+  work out which budgets the client's calls allow first, then look for the source form whose cost fits.
+* **Three questions that replaced dead reads (0x5F3770, 0x6987A0, aux_projected_decal.h):** is a hand-written search loop that
+  reads `end()` once an inlined `std::find_if`? Do the asserts' line numbers leave room for the code at the site, or was it a
+  function? Is a run of floats a `Vector3` (its own copy operators give member-by-member copies, plain floats a `rep movsd`)?
+  A second build (EA's 2002 client, the February stage-1 slot) is a strong judge: one source has to fit both.
 * **The inline budget (/Ob2), measured:** each caller has a budget, raised by its own non-inline code. A
   callee costs its *source* size: dead code counts, which is why dead reads spend budget; `inline`, the order of
   definition, explicit instantiation and `auto_inline(off)` do not change a callee's cost (`auto_inline(off)`

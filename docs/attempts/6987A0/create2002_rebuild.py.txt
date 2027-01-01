@@ -1,0 +1,59 @@
+# EA's 2002 build as the second target of StarbaseInfoClass::Create_From_Packet (retail 0x6987A0, 2002's 0x6523B0).
+# build(text) turns the unit's retail text (2027-01-01's source) into the 2002 one; HEADERS are the header edits. Use:
+#   write build(text) to a file and the edited headers to DIR/app/client/sbase_info.h, DIR/app/packets/pkloungenpc.h (its
+#   "pk.h" and avatar_desc.h includes made absolute), then
+#   python tools/vc6/inlinetrace.py show app/client/sbase_info.cpp Create_From --text FILE --include DIR/app/client
+# Result with the source of that day: every row of 0x6523B0 but `add ebx, 0x10c` (ours 0x11c: the 2002 packet entry is
+# 0x10 shorter), the asserts' line numbers set aside. The client's decisions there that retail does not share: Add_NPC and
+# Add_Room inline operator[] and call its pair constructor.
+import re
+
+FACILITY = '''static inline int Convert_Facility_Type(int type)
+{
+	switch (type) {
+		case 0:	return(0);
+		case 1:	return(1);
+		case 2:	return(2);
+		case 3:	return(3);
+		case 4:	return(4);
+		case 5:	return(6);
+		case 6:	return(5);
+		case 8:	return(8);
+	}
+	return(StarbaseFacilityClass::INVALID);
+}
+'''
+NPC = '''StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, const AvatarDescriptionClass &desc) :
+	Slot(slot),
+	Unknown04(unknown04),
+	Booth(booth),
+	Desc(desc)
+{
+}
+'''
+HEADERS = {
+    'app/client/sbase_info.h': [(r'int booth, int \w+, const AvatarDescriptionClass &desc, const char \*name\);', 'int booth, const AvatarDescriptionClass &desc);'),
+                                (r'\n\tstd::string Name;[^\n]*', '\n'), (r'\n\tint Unknown1C;[^\n]*', '\n'), (r'\{ return\(Name\); \}', '{ return(std::string("")); }')],
+    'app/packets/pkloungenpc.h': [(r'\n\tint Unknown10;\t// \+0x10[^\n]*', '\n'), (r'\n\tstd::string Text;[^\n]*', '\n'), (r'\n\tint Length;[^\n]*', '\n')],
+}
+
+
+def body(text, start, new):
+    i = text.index(start)
+    return text[:i] + new + text[text.index('\n}\n', i) + 3:]
+
+
+def build(text):
+    text = body(text, 'static inline int Convert_Facility_Type(', FACILITY)
+    text = body(text, 'StarbaseNPCClass::StarbaseNPCClass(', NPC)
+    text, n = re.subn(r'\n\t\tint ambient_type = Convert_Ambient_Type\([^\n]*', '\n', text)
+    text, m = re.subn(r'booth, ambient_type, npc_entry->Desc, npc_entry->Text\.c_str\(\)', 'booth, npc_entry->Desc', text)
+    assert (n, m) == (1, 1)
+    return text
+
+
+def header(path, text):
+    for a, b in HEADERS[path]:
+        text, n = re.subn(a, lambda _: b, text)
+        assert n == 1, (path, a, n)
+    return text
