@@ -1804,6 +1804,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client's own call to RadarIconDataClass::Get_Color at 0x7BEA41 and 0x7BEA72"),
     ('app/client/radar_system.cpp', 'RadarSystem::Unknown_7BCA70'): ('client bytes',
         "the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"),
+    ('app/client/ui_chat_panel.cpp', 'ChatPanelInterface::One_Time', 'dead-read',
+     'Buttons[i]->FontStyle->Get_Sort_Level();'): ('client bytes',
+        "0x562B93 calls FontStyle slot +0x168 (FontSys vtable 0xAFECB4, via 0x40E09D to "
+        "DynamicMeshClass::Get_Sort_Level 0x67E950) and discards the result"),
     ('app/client/ui_attrb_skills.cpp', 'AttributeSkillsInterface::Unknown_54A900'): ('client bytes',
         "the client's own call to Get_Skill_Data at 0x54A92F"),
     ('app/client/meshsnd.cpp', 'MeshSoundClass::Update'): ('client bytes',
@@ -2089,6 +2093,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
 
 def evidence_of(r):
     """Client evidence that supports keeping a device's form, from the row alone (empty: source unproven)."""
+    # A source-specific entry covers only the recorded statements, including their count.
+    key = (r['file'], r['function'], r['kind'], r.get('source'))
+    if key in EVIDENCE:
+        return '%s: %s' % EVIDENCE[key]
     if (r['file'], r['function'], r['kind']) in EVIDENCE:      # one kind of device in the function (DV3)
         return '%s: %s' % EVIDENCE[(r['file'], r['function'], r['kind'])]
     if (r['file'], r['function']) in EVIDENCE:
