@@ -19,15 +19,15 @@
 #include <pk.h>
 
 // opcode 30005 (0x7535, ?): vtable 0xB08EB8, constructor 0x85E750, 0x20 bytes
-class Packet_7535Class : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x7535 (Print 'GameEditorRequestKeyValues')
+class GameEditorKVRequestPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was Packet_7535Class
 {
 public:
-	Packet_7535Class(int game_id, char subscribe, char *s);	// 0x85E640 (Data is the caller's text, not copied; Subscribe = subscribe != 0)
-	Packet_7535Class(PacketClass *raw);	// 0x85E750
-	virtual ~Packet_7535Class();	// +0x00 0x85E860 / 0x85E720
-	virtual PacketClass *Encode();	// +0x04 0x85E8A0  // NAME 2 d24: override of the NAME 5 virtual Encode
-	virtual bool Process_Packet(void *client);	// +0x08 0x868100 (clientstub.cpp)
-	virtual int Get_Data_Size();	// +0x0C 0x85E990
+	GameEditorKVRequestPacketClass(int game_id, bool subscribe, char *s);	// 0x85E640 (Data is the caller's text, not copied; Subscribe = subscribe != 0)  // NAME 5 thunk confirmed [game_id 2, subscribe 2, s 2]
+	GameEditorKVRequestPacketClass(PacketClass *raw);	// 0x85E750  // NAME 5 thunk confirmed [raw 2]
+	virtual ~GameEditorKVRequestPacketClass();	// +0x00 0x85E860 / 0x85E720  // NAME 5 thunk confirmed
+	virtual PacketClass *Encode();	// +0x04 0x85E8A0  // NAME 5 thunk confirmed
+	virtual bool Process_Packet(void *client);	// +0x08 0x868100 (clientstub.cpp)  // NAME 5 thunk confirmed [client 2]
+	virtual int Get_Data_Size();	// +0x0C 0x85E990  // NAME 5 thunk confirmed
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85E9B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
@@ -38,14 +38,14 @@ public:
 };
 
 // opcode 30006 (0x7536, ?): vtable 0xB08EE8, constructor 0x85EA90, 0x10 bytes
-class Packet_7536Class : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x7536
+class GameEditorKVCancelPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was Packet_7536Class
 {
 public:
-	Packet_7536Class(int game_id);	// 0x85EA00
-	Packet_7536Class(PacketClass *raw);	// 0x85EA90
-	virtual PacketClass *Encode();	// +0x04 0x85EB20  // NAME 2 d24: override of the NAME 5 virtual Encode
-	virtual bool Process_Packet(void *client);	// +0x08 0x868130 (clientstub.cpp l.119)
-	virtual int Get_Data_Size();	// +0x0C 0x85EBE0
+	GameEditorKVCancelPacketClass(int game_id);	// 0x85EA00  // NAME 5 thunk confirmed [game_id 2]
+	GameEditorKVCancelPacketClass(PacketClass *raw);	// 0x85EA90  // NAME 5 thunk confirmed [raw 2]
+	virtual PacketClass *Encode();	// +0x04 0x85EB20  // NAME 5 thunk confirmed
+	virtual bool Process_Packet(void *client);	// +0x08 0x868130 (clientstub.cpp l.119)  // NAME 5 thunk confirmed [client 2]
+	virtual int Get_Data_Size();	// +0x0C 0x85EBE0  // NAME 5 thunk confirmed
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85EC00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='

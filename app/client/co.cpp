@@ -205,45 +205,45 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 	Unknown_6FCB70();
 }
 
-static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)	// device (D302): inline-helper, holds 0x6F3810 (written out, a block or one shared local per bone: res 18, PH 2026-12-09)  // NAME 2 builder [model 2, object 2, bone_name 2]: hangs the object on the model's named bone
-{
-	int bone = model->Get_Bone_Index(bone_name);
-	if (bone) {
-		model->Add_Sub_Object_To_Bone(object, bone);
-	}
-}
-
-// 0x6F3810
+// 0x6F3810. Each attachment is read into EBX before Get_Bone_Index (+0xB0). Only a nonzero index reaches +0x84.
 void ClientObjectClass::Unknown_6F3810(RenderObjClass *model)
 {
-	Attach_To_Bone(model, Unknown158[0].Peek(), "~FL");
-	Attach_To_Bone(model, Unknown158[1].Peek(), "~FR");
-	Attach_To_Bone(model, Unknown158[2].Peek(), "~BL");
-	Attach_To_Bone(model, Unknown158[3].Peek(), "~BR");
-	Attach_To_Bone(model, Unknown158[4].Peek(), "~FL");
-	Attach_To_Bone(model, Unknown158[5].Peek(), "~FR");
-	int count = model->Get_Num_Sub_Objects();
-	for (int i = 0; i < count; i++) {
-		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object(i));
-		Unknown_6F3810(sub.Peek());
+	RenderObjClass *front_left = Unknown158[0].Peek();	// NAME 2 builder: attachment at ~FL
+	if (int index = model->Get_Bone_Index("~FL")) {	// NAME 2 builder: bone index
+		model->Add_Sub_Object_To_Bone(front_left, index);
+	}
+
+	RenderObjClass *front_right = Unknown158[1].Peek();	// NAME 2 builder: attachment at ~FR
+	if (int index = model->Get_Bone_Index("~FR")) {	// NAME 2 builder: bone index
+		model->Add_Sub_Object_To_Bone(front_right, index);
+	}
+
+	RenderObjClass *back_left = Unknown158[2].Peek();	// NAME 2 builder: attachment at ~BL
+	if (int index = model->Get_Bone_Index("~BL")) {	// NAME 2 builder: bone index
+		model->Add_Sub_Object_To_Bone(back_left, index);
+	}
+
+	RenderObjClass *back_right = Unknown158[3].Peek();	// NAME 2 builder: attachment at ~BR
+	if (int index = model->Get_Bone_Index("~BR")) {	// NAME 2 builder: bone index
+		model->Add_Sub_Object_To_Bone(back_right, index);
+	}
+
+	RenderObjClass *full_thrust_left = Unknown158[4].Peek();	// NAME 2 builder: the full-thrust attachment at ~FL
+	if (int index = model->Get_Bone_Index("~FL")) {	// NAME 2 builder: bone index
+		model->Add_Sub_Object_To_Bone(full_thrust_left, index);
+	}
+
+	RenderObjClass *full_thrust_right = Unknown158[5].Peek();	// NAME 2 builder: the full-thrust attachment at ~FR
+	if (int index = model->Get_Bone_Index("~FR")) {	// NAME 2 builder: bone index
+		model->Add_Sub_Object_To_Bone(full_thrust_right, index);
+	}
+
+	int sub_count = model->Get_Num_Sub_Objects();	// NAME 2 builder
+	for (int index = 0; index < sub_count; index++) {	// NAME 2 builder: sub-object index
+		RefCountPtr<RenderObjClass> sub_object = Create_Get(model->Get_Sub_Object(index));	// NAME 2 builder
+		Unknown_6F3810(sub_object.Peek());
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -539,17 +539,9 @@ float ClientObjectClass::Unknown_6F45E0()
 	}
 	return(Unknown_B93AE4);
 }
-static inline bool Clamp_In_Place(float &value, float min, float max)	// device (D302): inline-helper, holds 0x6F4C20 (written out at 0x6F4C20 as if / else if: res 28, two ifs: res 60, PH 2026-12-09)  // NAME 2 builder [value 2, min 2, max 2]: clamps in place, true when it moved
-{
-	if (value < min) {
-		value = min; return(true);
-	} else if (value > max) {
-		value = max; return(true);
-	} return(false);
-}
 
-// the XY clamp's result is a 'changed' flag set in the type test (else false) and tested after the join: the client's 'test al, al' after 'or al, cl' (X3; a test of 'x | y' in place loses the test); the EngineThrustState find is auxdata.h's set find by the literal (C28); 'Type == 1' at done (cmp byte, not the switch 0x6F5A40) and 'x | y' (or al, cl) are the client's (B12)
-// 0x6F4610
+// 0x6F4610. Find_Valid reads EngineThrustState by name (C28). At done the client compares the type byte
+// with 1 (B12). It tests AL again at 0x6F4A60 after combining the X and Y flags with OR at 0x6F4A5E (X3).
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
 	Matrix3D tm = PositionalState->Get_Current_Transform(Client->CurrentTime);	// NAME 2 builder: the transform now
@@ -612,61 +604,63 @@ Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 	}
 done:
 	if (Type == OBJECT_TYPE_PC) {
-		Vector3 pos = tm.Get_Translation();
-		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			if (Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y)) {
-				tm.Set_Translation(pos);
-			}
+		Vector3 pos = tm.Get_Translation();	// NAME 2 builder: position in the current transform
+		// As at 0x6F4EA7 and 0x6F4F73, capture the upper limit before the x87 load of the lower
+		// limit and then bind the coordinate. The two state tests make separate virtual calls.
+		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
+			float max_z = Client->ZBand.Y;	// NAME 2 builder
+			float min_z = Client->ZBand.X;	// NAME 2 builder
+			float &z = pos.Z;	// NAME 2 builder
+			bool changed_z = true;	// NAME 2 builder
+			if (z < min_z) z = min_z;
+			else if (z > max_z) z = max_z;
+			else changed_z = false;
+			if (changed_z) tm.Set_Translation(pos);
 		}
-		bool changed;	// NAME 2 builder: whether the X / Y clamp moved the position
-		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			bool x = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);  // NAME 2 builder: whether X was clamped
-			bool y = Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);  // NAME 2 builder: whether Y was clamped
-			changed = x | y;
-		} else changed = false;
-		if (changed) { tm.Set_Translation(pos); }
+
+		bool changed;	// NAME 2 builder: whether the X or Y clamp moved the position
+		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
+			float max_x = Client->MaxBounds.X;	// NAME 2 builder
+			float min_x = Client->MinBounds.X;	// NAME 2 builder
+			float &x = pos.X;	// NAME 2 builder
+			bool changed_x;	// NAME 2 builder
+			if (x < min_x) {
+				x = min_x;
+				changed_x = true;
+			} else if (x > max_x) {
+				x = max_x;
+				changed_x = true;
+			} else {
+				changed_x = false;
+			}
+
+			float max_y = Client->MaxBounds.Y;	// NAME 2 builder
+			float min_y = Client->MinBounds.Y;	// NAME 2 builder
+			float &y = pos.Y;	// NAME 2 builder
+			bool changed_y;	// NAME 2 builder
+			if (y < min_y) {
+				y = min_y;
+				changed_y = true;
+			} else if (y > max_y) {
+				y = max_y;
+				changed_y = true;
+			} else {
+				changed_y = false;
+			}
+			changed = changed_x | changed_y;
+		} else {
+			changed = false;
+		}
+		if (changed) {
+			tm.Set_Translation(pos);
+		}
 	}
 	return(tm);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -740,44 +734,89 @@ Vector3 ClientObjectClass::Unknown_24()
 {
 	Vector3 pos = PositionalState->Get_Current_Position(Client->CurrentTime);	// NAME 2 builder: the position now
 	if (Type == OBJECT_TYPE_PC) {
-		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y);
+		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
+			float max_z = Client->ZBand.Y;	// NAME 2 builder
+			float min_z = Client->ZBand.X;	// NAME 2 builder
+			float &z = pos.Z;	// NAME 2 builder
+			if (z < min_z) z = min_z;
+			else if (z > max_z) z = max_z;
 		}
-		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
-			Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
+		if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
+			PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
+			float max_x = Client->MaxBounds.X;	// NAME 2 builder
+			float min_x = Client->MinBounds.X;	// NAME 2 builder
+			float &x = pos.X;	// NAME 2 builder
+			if (x < min_x) x = min_x;
+			else if (x > max_x) x = max_x;
+
+			float max_y = Client->MaxBounds.Y;	// NAME 2 builder
+			float min_y = Client->MinBounds.Y;	// NAME 2 builder
+			float &y = pos.Y;	// NAME 2 builder
+			if (y < min_y) y = min_y;
+			else if (y > max_y) y = max_y;
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
 	G_ASSERT(pos.Is_Valid());
 	return(pos);
 }
 
-// 0x6F4E70 (unreferenced in the client: Unknown_24 clamps on its own) the height into the client's bounds unless the state is 12, 13 or 14
+// 0x6F4E70 (unreferenced in the client). Clamp Z to the height band unless the state is 12, 13 or 14.
 bool ClientObjectClass::Unknown_6F4E70(Vector3 &pos)
 {
-	if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		return(Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y));
+	if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
+		PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
+		PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
+		float max_z = Client->ZBand.Y;	// NAME 2 builder
+		float min_z = Client->ZBand.X;	// NAME 2 builder
+		float &z = pos.Z;	// NAME 2 builder
+		if (z < min_z) {
+			z = min_z;
+			return(true);
+		} else if (z > max_z) {
+			z = max_z;
+			return(true);
+		}
 	}
 	return(false);
 }
 
-// 0x6F4F30 (unreferenced in the client) X and Y into the client's bounds unless the state is 12, 13 or 14
+// 0x6F4F30 (unreferenced in the client). Clamp X and Y independently and return whether either changed.
 bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 {
-	if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-		bool clamped = Clamp_In_Place(pos.X, Client->MinBounds.X, Client->MaxBounds.X);
-		clamped |= Clamp_In_Place(pos.Y, Client->MinBounds.Y, Client->MaxBounds.Y);
+	if (PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_LINEAR &&
+		PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_HERMITE &&
+		PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
+		float max_x = Client->MaxBounds.X;	// NAME 2 builder
+		float min_x = Client->MinBounds.X;	// NAME 2 builder
+		float &x = pos.X;	// NAME 2 builder
+		bool clamped;	// NAME 2 builder
+		if (x < min_x) {
+			x = min_x;
+			clamped = true;
+		} else if (x > max_x) {
+			x = max_x;
+			clamped = true;
+		} else {
+			clamped = false;
+		}
+
+		float max_y = Client->MaxBounds.Y;	// NAME 2 builder
+		float min_y = Client->MinBounds.Y;	// NAME 2 builder
+		float &y = pos.Y;	// NAME 2 builder
+		bool changed_y;	// NAME 2 builder
+		if (y < min_y) {
+			y = min_y;
+			changed_y = true;
+		} else if (y > max_y) {
+			y = max_y;
+			changed_y = true;
+		} else {
+			changed_y = false;
+		}
+		clamped |= changed_y;
 		return(clamped);
 	}
 	return(false);
@@ -797,45 +836,6 @@ ReportList *ClientObjectClass::Unknown_6F5090()  // NAME 1 neutral: the +0x8C li
 	}
 	return(Unknown8C);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // (the set find: auxdata.h's Find_Valid; was this file's Unknown_Find_Valid, the same code)
 #include "sclient.h"
 #define RSTRACK_CLASSID	0x10001	// NAME 2: the class id the handlers test

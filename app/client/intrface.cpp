@@ -197,7 +197,7 @@ void InterfaceMemberClass::Activate()
 		ControlKeysManager *manager = ControlKeysRegistry::Get(Client ? Client->As_Space_Client() : 0);	// NAME 2 builder
 		Install_Control_Keys(manager);
 		if (manager) {
-			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceMemberClass::On_Keys_Saved);
+			ControlKeysManager::Get_Control_Keys_Signal_Map().Add(manager, this, &InterfaceMemberClass::On_Keys_Saved);
 		}
 		KeyList.Activate(View->Get_Unknown04(), Unknown70, this);
 		Active = true;
@@ -228,7 +228,7 @@ void InterfaceMemberClass::Deactivate()
 		ControlKeysManager *manager = ControlKeysRegistry::Get(Client ? Client->As_Space_Client() : 0);	// NAME 2 builder
 		KeyList.Deactivate(View->Get_Unknown04(), this);
 		if (manager) {
-			ControlKeysManager::Get_Signal_Map().Remove(manager, this, &InterfaceMemberClass::On_Keys_Saved, KeysSavedEvent());
+			ControlKeysManager::Get_Control_Keys_Signal_Map().Remove(manager, this, &InterfaceMemberClass::On_Keys_Saved, KeysSavedEvent());
 		}
 		Remove_Control_Keys(manager);
 		Unknown64.Unknown_6872A0(View->Get_Unknown04(), Unknown78);

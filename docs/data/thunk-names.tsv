@@ -201,7 +201,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401492	0x731B10	?resize@?$hashtable@U?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@HU?$hash@H@2@U?$select1st@U?$pair@$$CBHV?$RefCountPtr@VLegoBoneMapClass@@@@@std@@@2@U?$equal_to@H@2@V?$allocator@V?$RefCountPtr@VLegoBoneMapClass@@@@@2@@std@@QAEXI@Z		8947	off	stl30 respell	
 0x401497	0x718F10	?Get_Type@Unknown718D70Class@@UAEHXZ		8162	off		
 0x40149C	0x8B6CC0	?remove@Wstring@@QAEDJJ@Z		184	on		confirmed
-0x4014A1	0x868100	?Process_Packet@Packet_7535Class@@UAE_NPAX@Z		11810	off		
+0x4014A1	0x868100	?Process_Packet@GameEditorKVRequestPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_7535Class@@UAE_NPAX@Z	186	on	t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x4014A6	0x463CD0	?Get_Height_2@HeightMapClass@@QAEMII@Z	?Get_Height_2@HeightFieldClass@@QAEMII@Z	6137	off	prop	
 0x4014AB	0x47F940	?Set_Sort_Level@ProxyRenderObjClass@@UAEXH@Z	?Set_Sort_Level@ProxyRObj@@UAEXH@Z	191	on	t2-class ProxyRObj->ProxyRenderObjClass chance 6.2e-109 C	confirmed
 0x4014B0	0x5A80D0	?Get_Text@LineDisplayFont@@QBE?AV?$RefCountPtr@VFontSys@@@@XZ	?Get_Text@LineDisplayStringStruct@@QBE?AV?$RefCountPtr@VFontSys@@@@XZ	11629	off	prop	
@@ -2046,7 +2046,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x403FF8	0x7E5F90	?Unknown_Log@@YAHPBD0ZZ		1082	off		
 0x403FFD	0x629FA0	?_Lrotate@?$_Tree@HU?$pair@$$CBHUShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UShipCustGadgetStruct@@@2@@std@@IAEXPAU_Node@12@@Z		4439	off		
 0x404002	0x85F7F0	?Get_Debug_String@GameEditorProtocolVersionPacketClass@@UAEHPADH@Z	?Print@Packet_7543Class@@UAEHPADH@Z	2057	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x404007	0x85EB20	?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ	?Build@Packet_7536Class@@UAEPAVRawPacketClass@@XZ	7817	off	prop	
+0x404007	0x85EB20	?Encode@GameEditorKVCancelPacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_7536Class@@UAEPAVRawPacketClass@@XZ	2057	on	prop; t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x40400C	0x880E70	?Get_Channel@NameDecalPacketClass@@UAEHXZ		2059	on		confirmed
 0x404016	0x59E250	??_EIconChangeInterface@@W3AEPAXI@Z	??_EFoundersWindowClass@@W3AEPAXI@Z	2060	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x404020	0x5954C0	?Unknown_5954C0@GroupInterface@@QAEXXZ	?Unknown_5954C0@UIGroupClass@@QAEXXZ	6992	off	prop	
@@ -2325,7 +2325,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x404688	0x6DAD10	??_GInterfaceRenderClass@InterfaceStaticSortListClass@@UAEPAXI@Z		2328	on	symbols run 2026-12-13: current name in near part	confirmed
 0x40468D	0x467FD0	?Release_Vertex_Shader@DisplacementMapLandClass@@QAEXXZ	?Release_Vertex_Shader@LandUnknown466BE0Class@@QAEXXZ	690	off	prop	
 0x404692	0x6564C0	??8?$VectorClass@UItemStruct@TreeMenuInterface@@@@UBE_NABV0@@Z		2329	on	symbols run 2026-12-13: current name in near part	confirmed
-0x404697	0x85E640	??0Packet_7535Class@@QAE@HDPAD@Z		7069	off		
+0x404697	0x85E640	??0GameEditorKVRequestPacketClass@@QAE@H_NPAD@Z	??0Packet_7535Class@@QAE@HDPAD@Z	2330	on	t2-class GameEditorKVRequestPacketClass(int, bool, char *), bool fits the Subscribe flag and char * follows Data and strlen (#851)	confirmed
 0x40469C	0x67D540	??1ChatHistoryClass@@QAE@XZ	??1Unknown67D430EntryStruct@@QAE@XZ	2331	on	landed name in the source (2026-12-22 names)	confirmed
 0x4046AB	0x49B1C0	??_EBooleanOperatorClass@@UAEPAXI@Z	??_GBoolOperatorClass@@UAEPAXI@Z	2333	on	t2-class BoolOperatorClass->BooleanOperatorClass chance 4.2e-06 R02	confirmed
 0x4046B0	0x6500E0	?ID@?$DynamicVectorClass@PAVMeshInterfaceClass@@@@UAEHPBQAVMeshInterfaceClass@@@Z		2335	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
@@ -2460,7 +2460,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4049B2	0x795A80	?Unknown_08@StargateCameraControllerClass@@UAEXPAVVector3@@PAVQuaternion@@PAH2@Z	?Unknown_08@CameraController03Class@@UAEXPAVVector3@@PAVQuaternion@@PAH2@Z	12684	off	prop	
 0x4049B7	0x8BDF80	?getConnection@TCPMgr@@AAEDPAPAVTCPCon@@KGJW4DIRECTION@1@@Z		2439	on		confirmed
 0x4049C6	0x480AD0	??_EProxyRenderObjClass@@W7AEPAXI@Z	??_EProxyRObj@@W7AEPAXI@Z	2446	on	t1c-suffix ours ??_EProxyRObj@@W7AEPAXI@Z	confirmed
-0x4049CB	0x85E720	??_GPacket_7535Class@@UAEPAXI@Z		6714	off		
+0x4049CB	0x85E720	??_EGameEditorKVRequestPacketClass@@UAEPAXI@Z	??_GPacket_7535Class@@UAEPAXI@Z	2447	on	t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x4049D0	0x683D40	?Get_Date_Time@FileClass@@UAEKXZ		2447	on		confirmed
 0x4049D5	0x60E580	?Unknown_88@ScannerInterface@@UAEXPAVClientObjectClass@@@Z	?Unknown_88@UIScanClass@@UAEXPAVClientObjectClass@@@Z	7586	off	prop	
 0x4049DA	0x894550	??1ServerHandoffPacketClass@@UAE@XZ		2451	on		confirmed
@@ -2943,6 +2943,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4054CF	0x45E850	??_GRenderStateRenderObjClass@@UAEPAXI@Z	??_GUnknown45E850Class@@UAEPAXI@Z	2973	on	t2-class Unknown45E850Class->RenderStateRenderObjClass chance 5.2e-08 S00	confirmed
 0x4054D4	0x8A0800	??1RecustomizeAvatarStartPacketClass@@UAE@XZ		2974	on		confirmed
 0x4054D9	0x871320	??_EGalaxyMapInitPacketClass@@UAEPAXI@Z	??_GGalaxyMapRequestPacketClass@@UAEPAXI@Z	2974	on	t2-class GalaxyMapRequestPacketClass -> GalaxyMapInitPacketClass; combo 7/9, expected false 2e-15	confirmed
+0x4054E3	0x674F00	?Create_NEW@@YA?AV?$RefCountPtr@VMovableRenderObjectInterface@@@@PAVMovableRenderObjectInterface@@@Z		2976	on	t2-class MovableRenderObjectInterface from MovableDynamicWindowInterface, 5 independent groups in 9 class guesses (#842)	confirmed
 0x4054E8	0x712780	?Get_State@LerpNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z	?Unknown_1C@Unknown7125F0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z	2978	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4054F7	0x6BBC00	??1FontClass@@UAE@XZ		2982	on		confirmed
 0x4054FC	0x891750	?Get_Debug_String@GuildMessageGuildPacket@@UAEHPADH@Z	?Print@GuildMessageGuildPacketClass@@UAEHPADH@Z	2983	on	prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -3300,7 +3301,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x405D3F	0x4BC000	?Message_Info@@YAXPBD00H0ZZ		3303	on		confirmed
 0x405D44	0x86ED20	?Get_Data@PacketClass@@QAEXPAXH@Z	?Get@RawPacketClass@@QAEHPAXH@Z	3304	on	prop; t2-lvmethod run 2026-12-04 TA	confirmed
 0x405D4E	0x67D320	??0const_iterator@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@PAPAV32@@Z		3304	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x405D58	0x815260	?Unknown_815260@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z		8113	off		
+0x405D58	0x815260	?Get_Ability_Index@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?Unknown_815260@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	3305	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x405D67	0x8A1540	??_EClientRedirectPacketClass@@UAEPAXI@Z	??_GServerRedirectPacketClass@@UAEPAXI@Z	3308	on	t2-class ServerRedirectPacketClass->ClientRedirectPacketClass chance 5.7e-12 S01	confirmed
 0x405D6C	0x552C60	?Update_Render@AvatarDialogInterface@@UAEXXZ	?Update_Render@AvatarDialogClass@@UAEXXZ	3308	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x405D71	0x609250	?_Dec@const_iterator@?$_Tree@HU?$pair@$$CBHURegistrationComboStruct@@@std@@U_Kfn@?$map@HURegistrationComboStruct@@U?$less@H@std@@V?$allocator@URegistrationComboStruct@@@3@@2@U?$less@H@2@V?$allocator@URegistrationComboStruct@@@2@@std@@QAEXXZ		3677	off		
@@ -3838,7 +3839,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x406A46	0x47F190	?_Construct@std@@YAXPAV?$RefCountPtr@VMeshClass@@@@ABV2@@Z		3856	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x406A4B	0x8B9970	?SignedAdd@Wtime@@QAEXABV1@@Z		3857	on		confirmed
 0x406A50	0x4A34D0	?Value_To_String@@YAPADPADHJ@Z		753	off		
-0x406A55	0x85E8A0	?Build@Packet_7535Class@@UAEPAVPacketClass@@XZ	?Build@Packet_7535Class@@UAEPAVRawPacketClass@@XZ	8146	off	prop	
+0x406A55	0x85E8A0	?Encode@GameEditorKVRequestPacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_7535Class@@UAEPAVRawPacketClass@@XZ	3858	on	prop; t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x406A5A	0x671CB0	?Change_Render_Obj@TextEditorGadget@@UAEXPAVRenderObjClass@@@Z	?Set_Render_Obj@TextEditorGadgetClass@@UAEXPAVRenderObjClass@@@Z	3858	on	prop; symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x406A5F	0x44B720	?Unknown_DynA0@DynamicObjectClass@@UAE_NPAV1@ABVVector3@@1_N@Z	?Unknown_DynA0@DynObj@@UAE_NPAV1@ABVVector3@@1_N@Z	14623	off	prop	
 0x406A64	0x5191F0	?Set_Position@HorizontalDynamicWindow@@UAEXABVVector2@@@Z	?Set_Position@DynamicWindowHorizontalClass@@UAEXABVVector2@@@Z	3860	on	t2-class DynamicWindowHorizontalClass->HorizontalDynamicWindow chance 4.2e-09 S02	confirmed
@@ -3867,6 +3868,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x406AF0	0x444060	?Unknown_20@KernelTaskClass@@UAEHXZ	?Unknown_20@TaskClass@@UAEHXZ	13474	off	prop	
 0x406AF5	0x866C20	??0GlobalSetReferrerPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_0077Class@@QAE@PAVRawPacketClass@@@Z	3879	on	prop; prop	confirmed
 0x406AFA	0x4A3270	?Value_To_String@@YAPADPADHN@Z		762	off		
+0x406B09	0x674690	??1MovableRenderObjectInterface@@UAE@XZ		3886	on	t2-class MovableRenderObjectInterface from MovableDynamicWindowInterface, 5 independent groups in 9 class guesses (#842)	confirmed
 0x406B0E	0x5EABC0	??1RadioSelectInterface@@UAE@XZ	??1UIRadioJoinClass@@UAE@XZ	3887	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x406B13	0x886140	?Encode@TriggerEmotePacketClass@@UAEPAVPacketClass@@XZ	?Build@TriggerEmotePacketClass@@UAEPAVRawPacketClass@@XZ	3888	on	prop; sigaudit Build -> Encode	confirmed
 0x406B22	0x4A7EB0	??_GDeltaStringValueClass@@UAEPAXI@Z		4381	off		
@@ -4064,7 +4066,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x406FC3	0x78AF80	??1AmbientActionsClass@@QAE@XZ		4080	on	symbols run 2026-12-13: current name in near part	confirmed
 0x406FC8	0x7AF200	?insert@?$vector@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@@std@@@std@@QAEPAV?$RefCountPtr@VBaseRender@GalaxyMapRender@@@@PAV3@ABV3@@Z	?insert@?$vector@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderItemClass@@@@@std@@@std@@QAEPAV?$RefCountPtr@VGalaxyMapRenderItemClass@@@@PAV3@ABV3@@Z	4082	on	nested GalaxyMap classes, unsigned keys 2026-12-22	confirmed
 0x406FCD	0x4F72B0	?Get_Type_Name@?$KVPairTemplateClass@W4ShipCustomizationMetal@@@@UBEPBDXZ		5716	off		
-0x406FD2	0x85E990	?Get_Data_Size@Packet_7535Class@@UAEHXZ		4078	off		
+0x406FD2	0x85E990	?Get_Data_Size@GameEditorKVRequestPacketClass@@UAEHXZ	?Get_Data_Size@Packet_7535Class@@UAEHXZ	4084	on	t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x406FD7	0x6ADF60	??1?$list@PADV?$allocator@PAD@std@@@std@@QAE@XZ		4084	on		confirmed
 0x406FE6	0x869330	?Process_Packet@GuildDeductFeePacket@@UAE_NPAX@Z	?Process_Packet@GuildDeductFeePacketClass@@UAE_NPAX@Z	4086	on	r1 class GuildDeductFeePacketClass->GuildDeductFeePacket	confirmed
 0x406FEB	0x73A330	?Process_Packet@JobDescriptionPacketClass@@UAE_NPAX@Z		4086	on		confirmed
@@ -4427,7 +4429,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407815	0x821D80	?Connect@ConnectionAdapter@@UAE_N_N@Z		4433	on	symbols run 2026-12-13: current name in near part	confirmed
 0x40781A	0x808090	?Create_Special_Effect_On_Object@ScriptedMovieViewClass@@QAE_NPAVScriptedMovieLineClass@@@Z		9303	off		
 0x40781F	0x7C0240	?Unknown_1C@StarmapPIPClass@@UAEXH@Z	?Unknown_1C@StarmapPipClass@@UAEXH@Z	3286	off	prop	
-0x407824	0x674640	?Peek_Object@Unknown_AFB77CClass@@UAEPAVRenderObjClass@@XZ		12354	off		
+0x407824	0x674640	?Peek_Render_Object@MovableRenderObjectInterface@@UBEPAVRenderObjClass@@XZ	?Peek_Object@Unknown_AFB77CClass@@UAEPAVRenderObjClass@@XZ	4434	on	t2-lvmethod MovableRenderObjectInterface, both const getters also fit MovableDynamicWindowInterface (#842)	confirmed
 0x407829	0x7A5980	?Unknown_7A5980@GalaxyMapFocalPoint@@QAEXABVVector2@@00@Z	?Unknown_7A5980@GalaxyMapFocalPointClass@@QAEXABVVector2@@00@Z	5646	off	prop	
 0x40782E	0x6E8800	?Unknown_18@BinaryEffectClass@@UAEXXZ	?Unknown_18@UnknownB0009CEffectClass@@UAEXXZ	11456	off	prop	
 0x407833	0x645C80	?Process_Input@StarbaseActionInterface@@UAE_NH@Z	?Process_Input@UIStarbaseUnknown1F8Class@@UAE_NH@Z	4440	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
@@ -4559,6 +4561,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407B21	0x675280	??0UIMeshBttnClass@@QAE@PAVUIMeshClass@@PBDII@Z	??0ButtonGadgetClass@@QAE@PAVUIMeshClass@@PBDII@Z	4540	on	t2-class ButtonGadgetClass -> UIMeshBttnClass; combo 4/9, expected false 0.0001	confirmed
 0x407B2B	0x505740	?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAJ@Z		4542	on		confirmed
 0x407B30	0x505200	?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MBE?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AAVios_base@2@AAHAAI@Z		4542	on		confirmed
+0x407B35	0x815300	?Get_Skill_Index@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z		4543	on	t1c-int SkillAbilityDatabase, signed Get_Skill_Index result and unsigned Get_Skill_Abilities parameter (#838)	confirmed
 0x407B3A	0x7A49A0	??1GalaxyMapClient@@UAE@XZ	??1GalaxyMapClientClass@@UAE@XZ	4543	on	t1c-suffix ours ??1GalaxyMapClientClass@@UAE@XZ	confirmed
 0x407B3F	0x6FBDA0	??0ComponentAuxDataClass@@QAE@H@Z	??0DeltaComponentClass@@QAE@H@Z	4543	on	class-AX DeltaComponentClass->ComponentAuxDataClass	confirmed
 0x407B44	0x51BAC0	?Get_Bounding_Box@MultiLineTextDynamicWindow@@UBEXAAVAABoxClass@@@Z	?Get_Bounds@DynamicWindowMultiLineTextClass@@UAEXAAVAABoxClass@@@Z	4544	on	landed name in the source (2026-12-22 names)	confirmed
@@ -4711,7 +4714,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x407EA0	0x717290	?Unknown_717290@Unknown717010Class@@QAEXPAVAdvancedPositionalUpdatePacketClass@@H@Z		12415	off		
 0x407EA5	0x4EE4E0	??_EClosestValueLookupTable@@UAEPAXI@Z	??_GClosestLookupTableClass@@UAEPAXI@Z	4672	on	t2-class ClosestLookupTableClass->ClosestValueLookupTable chance 1.3e-09 S12	confirmed
 0x407EAA	0x8909D0	??_GGuildRecruitConfirmGuildPacket@@UAEPAXI@Z	??_GGuildRecruitConfirmGuildPacketClass@@UAEPAXI@Z	4673	on	t1c-suffix ours ??_GGuildRecruitConfirmGuildPacketClass@@UAEPAXI@Z	confirmed
-0x407EAF	0x674F30	??1?$RefCountPtr@VUnknown_AFB77CClass@@@@QAE@XZ		3761	off		
+0x407EAF	0x674F30	??1?$RefCountPtr@VMovableRenderObjectInterface@@@@QAE@XZ	??1?$RefCountPtr@VUnknown_AFB77CClass@@@@QAE@XZ	4674	on	t2-class MovableRenderObjectInterface from MovableDynamicWindowInterface, 5 independent groups in 9 class guesses (#842)	confirmed
 0x407EB4	0x666E90	?_Ucopy@?$vector@UElementDataStruct@BuffDataClass@@V?$allocator@UElementDataStruct@BuffDataClass@@@std@@@std@@IAEPAUElementDataStruct@BuffDataClass@@PBU34@0PAU34@@Z	?_Ucopy@?$vector@UBuffElementStruct@@V?$allocator@UBuffElementStruct@@@std@@@std@@IAEPAUBuffElementStruct@@PBU3@0PAU3@@Z	4674	on	tree-1221 proven class name landed in the source	confirmed
 0x407EB9	0x700C50	??_G?$DeltaTemplate@_N@@UAEPAXI@Z	??_G?$DeltaTemplateClass@_N@@UAEPAXI@Z	4675	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
 0x407EBE	0x632610	?_Rrotate@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@IAEXPAU_Node@12@@Z		4675	on		confirmed
@@ -4953,7 +4956,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x408436	0x47E6E0	??8?$VectorClass@VVector3@@@@UBE_NABV0@@Z		4885	on		confirmed
 0x40843B	0x696140	??1?$RefCountPtr@VVaultInterface@@@@QAE@XZ	??1?$RefCountPtr@VUIVaultClass@@@@QAE@XZ	4887	on	t2-class UIVaultClass->VaultInterface chance 5.4e-06 L00	confirmed
 0x408440	0x676100	??1WarpGadgetClass@@UAE@XZ		4888	on	symbols run 2026-12-08: current name in near part	confirmed
-0x408445	0x674660	??_GUnknown_AFB77CClass@@UAEPAXI@Z		9941	off		
+0x408445	0x674660	??_GMovableRenderObjectInterface@@UAEPAXI@Z	??_GUnknown_AFB77CClass@@UAEPAXI@Z	4888	on	t2-class MovableRenderObjectInterface from MovableDynamicWindowInterface, 5 independent groups in 9 class guesses (#842)	confirmed
 0x40844A	0x88D280	??_EGuildMessageSectorPacket@@UAEPAXI@Z		4889	on		confirmed
 0x40844F	0x795480	??1RescueCameraControllerClass@@UAE@XZ	??1CameraController11Class@@UAE@XZ	4890	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x408454	0x4B4300	?Prefix_Pop@KVEncoderBaseClass@@QAEXXZ	?Pop_Prefix@KVEncoderBaseClass@@QAEXXZ	4890	on	t2-lmethod ?Pop_Prefix@KVEncoderBaseClass@@QAEXXZ -> Prefix_Pop; chance 0.0066 n5m3	probable: single-slot t2-lmethod
@@ -5293,7 +5296,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x408C2E	0x7AF7E0	?_Destroy@?$vector@V?$RefCountPtr@VGateRender@GalaxyMapRender@@@@V?$allocator@V?$RefCountPtr@VGateRender@GalaxyMapRender@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VGateRender@GalaxyMapRender@@@@0@Z	?_Destroy@?$vector@V?$RefCountPtr@VGalaxyMapRenderGateClass@@@@V?$allocator@V?$RefCountPtr@VGalaxyMapRenderGateClass@@@@@std@@@std@@IAEXPAV?$RefCountPtr@VGalaxyMapRenderGateClass@@@@0@Z	5233	on	nested GalaxyMap classes, unsigned keys 2026-12-22	confirmed
 0x408C33	0x71E950	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		12862	off	stl30 respell	
 0x408C38	0x670910	?Get_Slot@SlotDataGadget@@QAEHXZ	?Unknown_670910@SlotDataGadgetClass@@QAEHXZ	5233	on	symbols run 2026-12-08: current name in near part	confirmed
-0x408C3D	0x85EA90	??0Packet_7536Class@@QAE@PAVPacketClass@@@Z	??0Packet_7536Class@@QAE@PAVRawPacketClass@@@Z	810	off	prop	
+0x408C3D	0x85EA90	??0GameEditorKVCancelPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_7536Class@@QAE@PAVRawPacketClass@@@Z	5235	on	prop; t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x408C42	0x89FD80	??0RecustomizeShipStartPacketClass@@QAE@HABVShipCustomizationDesc@@ABVShipRecustomizationCostClass@@HHHH@Z	??0RecustomizeShipStartPacketClass@@QAE@HABVShipCustDescClass@@ABVShipRecustomizationCostClass@@HHHH@Z	5739	off	prop	
 0x408C4C	0x757B00	?Read@?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z	?Read@?$DeltaTemplateClass@USkillLevelAvailabilityStruct@@@@UAE_NAAVLinearBufferClass@@ABVDurationClass@@@Z	12330	off	prop	
 0x408C51	0x86E630	??_EFireEquippedPacketClass@@UAEPAXI@Z		5239	on		confirmed
@@ -5334,7 +5337,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x408D1E	0x458650	?Unknown_34@RenderStateClass@@UAEXM@Z		6712	off		
 0x408D23	0x704160	?Write@?$DeltaTemplate@W4InterruptStateType@@@@MBE_NPAVLinearBuffer@@@Z	?Write@?$DeltaTemplateClass@W4InterruptStateType@@@@UAE_NAAVLinearBufferClass@@@Z	5272	on	symbols run 2026-12-13: current name in near part	confirmed
 0x408D28	0x43ACE0	?Set_Music_Type@MusicManagerClass@@AAEXH@Z		5275	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
-0x408D2D	0x85EA70	??1Packet_7536Class@@UAE@XZ		6590	off		
+0x408D2D	0x85EA70	??1GameEditorKVCancelPacketClass@@UAE@XZ	??1Packet_7536Class@@UAE@XZ	5276	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x408D32	0x757700	?clear@?$hashtable@U?$pair@$$CBIPAVAvatarClass@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAVAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVAvatarClass@@@2@@std@@QAEXXZ	?clear@?$hashtable@U?$pair@$$CBIPAVCharacterViewAvatarClass@@@std@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAVCharacterViewAvatarClass@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAVCharacterViewAvatarClass@@@2@@std@@QAEXXZ	5278	on	prop; stl30 SGI STL 3.0 compiled (VC6 SP4, explicit instantiation)	confirmed
 0x408D37	0x5D99F0	?Change_View@PlayerOptionsInterface@@UAEXPAVUIViewClass@@_N@Z	?Unknown_7C@UIPlayerOptClass@@UAEXPAVUIViewClass@@_N@Z	5278	on	prop; symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x408D3C	0x665630	?Get_Element_Count@BuffDataClass@@QBEIXZ	?Get_Element_Count@BuffInfoStruct@@QBEIXZ	5279	on	t2-class BuffInfoStruct->BuffDataClass chance 2.1e-06 S04	confirmed
@@ -5395,7 +5398,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x408E90	0x680320	?Unknown_680320@ChatWindowFont@@QAE_NPBDV?$RefCountPtr@VSceneClass@@@@@Z	?Unknown_680320@ChatFontSys@@QAE_NPBDV?$RefCountPtr@VSceneClass@@@@@Z	10921	off	prop	
 0x408E95	0x629B70	?_Erase@?$_Tree@HU?$pair@$$CBHUShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UShipCustGadgetStruct@@@2@@std@@IAEXPAU_Node@12@@Z		7061	off		
 0x408E9A	0x6D2310	?Unknown_6D2310@FontManager@@QAEXABV?$RefCountPtr@VRenderObjClass@@@@@Z	?Unknown_6D2310@FontManagerClass@@QAEXABV?$RefCountPtr@VRenderObjClass@@@@@Z	7392	off	prop	
-0x408E9F	0x674610	?Get_Position@Unknown_AFB77CClass@@UAE?AVVector3@@XZ		1377	off		
+0x408E9F	0x674610	?Get_Position@MovableRenderObjectInterface@@UBE?AVVector3@@XZ	?Get_Position@Unknown_AFB77CClass@@UAE?AVVector3@@XZ	5357	on	t2-lvmethod MovableRenderObjectInterface, both const getters also fit MovableDynamicWindowInterface (#842)	confirmed
 0x408EA4	0x537AD0	??0UIItemExaminationSpecialsClass@@QAE@PAVGadgetCollectionInterface@@@Z		13356	off		
 0x408EA9	0x494900	?Clear@?$VectorClass@VShadowTexClass@StaticShadowTexMgrClass@@@@UAEXXZ		5357	on		confirmed
 0x408EAE	0x4586B0	?Unknown_40@RenderStateClass@@UAEXMPAM@Z		12462	off		
@@ -6057,7 +6060,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x409DF9	0x5502F0	?Unknown_5502F0@StarbaseAvatarCreationInterface@@QAEXXZ		7541	off		
 0x409DFE	0x876B10	??1CreateAttachmentPacketClass@@UAE@XZ		6033	on		confirmed
 0x409E03	0x861BA0	??1GameEditorRemovePacketClass@@UAE@XZ	??1Packet_7534Class@@UAE@XZ	6033	on	t2-class Packet_7534Class->GameEditorRemovePacketClass chance 2e-15 S07	confirmed
-0x409E08	0x85EA40	??_GPacket_7536Class@@UAEPAXI@Z		13806	off		
+0x409E08	0x85EA40	??_GGameEditorKVCancelPacketClass@@UAEPAXI@Z	??_GPacket_7536Class@@UAEPAXI@Z	6033	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x409E12	0x4D0360	?Create@ExprMathLexerFactoryClass@@SAPAVExprLexer@@IHH@Z	?Create@ExprMathLexerFactoryClass@@SAPAVExprMathLexerClass@@IHH@Z	10099	off	prop	
 0x409E17	0x42F150	?Unknown_20@DirectMouseHandlerClass@@UAEXXZ	?Unknown_20@InputUnknownAE7134Class@@UAEXXZ	10449	off	prop	
 0x409E1C	0x6204F0	??0?$pair@Viterator@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@std@@_N@std@@QAE@ABViterator@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@1@AB_N@Z		8228	off		
@@ -6182,7 +6185,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A0BA	0x5F0170	?Slot10@Sub14CClass@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ		6441	off		
 0x40A0BF	0x714870	??0PositionalAdapterClass@@QAE@PAVPositionalStateClass@@@Z		6151	on	symbols run 2026-12-13: current name in near part	confirmed
 0x40A0C4	0x73F4B0	?Process_Packet@RecustomizeShipStartPacketClass@@UAE_NPAX@Z		6153	on		confirmed
-0x40A0C9	0x6745F0	?Set_Position@Unknown_AFB77CClass@@UAEXABVVector3@@@Z		485	off		
+0x40A0C9	0x6745F0	?Set_Position@MovableRenderObjectInterface@@UAEXABVVector3@@@Z	?Set_Position@Unknown_AFB77CClass@@UAEXABVVector3@@@Z	6153	on	t2-class MovableRenderObjectInterface from MovableDynamicWindowInterface, 5 independent groups in 9 class guesses (#842)	confirmed
 0x40A0CE	0x58B560	?copy@std@@YAPAPAVGadgetClass@@PAPAV2@00@Z		6153	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40A0D3	0x562440	??1ChatPanelInterface@@UAE@XZ		6154	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40A0D8	0x7FD5D0	?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVOptionIntClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVOptionIntClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVOptionIntClass@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVOptionIntClass@@@std@@@2@@Z	?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUIntOptionStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUIntOptionStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUIntOptionStruct@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUIntOptionStruct@@@std@@@2@@Z	6157	on	symbols run 2026-12-13: current name in near part	confirmed
@@ -7584,7 +7587,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40C234	0x827130	?Clear_Pending@MemoryListenerClass@@QAEXXZ		6479	off		
 0x40C239	0x712EE0	??_EStaticLerpNode@@UAEPAXI@Z	??_GUnknown712DB0Class@@UAEPAXI@Z	7210	on	t2-class CachedBlendNodeClass -> StaticLerpNode; combo 8/8, expected false 1e-20	confirmed
 0x40C23E	0x6D2EB0	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVFontSys@@@std@@@std@@@2@@std@@QAE@XZ		2716	off	stl30 respell	
-0x40C248	0x815230	?Unknown_815230@SkillAbilityNamesDatabase@@SAHXZ		1416	off		
+0x40C248	0x815230	?Max_Ability@SkillAbilityDatabase@@SAHXZ	?Unknown_815230@SkillAbilityNamesDatabase@@SAHXZ	7211	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x40C24D	0x6815A0	??1ChatLineData@@UAE@XZ	??1ChatLineClass@@UAE@XZ	7211	on	cs2-own ChatLineClass->ChatLineData chance 1.6e-07	confirmed
 0x40C252	0x5BB550	?Activate@MeshInterfaceClass@@UAEXXZ	?Unknown_58@Unknown5BB320Class@@UAEXXZ	7211	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x40C257	0x4AC9F0	?Find@LookupClass@@QAEPAVDeltaItem@@ABVAuxDataName@@@Z	?Find@LookupClass@@QAEPAVDeltaClass@@ABVNameClass@@@Z	13586	off	prop; prop	
@@ -8386,7 +8389,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40D558	0x4E2CC0	?_Freeze@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ		7615	on		confirmed
 0x40D55D	0x462D70	?Update_Obj_Space_Bounding_Volumes@RenderObjClass@@UAEXXZ		7615	on		confirmed
 0x40D562	0x860430	?Get_Data_Size@GameEditorMovePacketClass@@UAEHXZ	?Get_Data_Size@Packet_753AClass@@UAEHXZ	7616	on	t2-class Packet_753AClass->GameEditorMovePacketClass chance 3.5e-15 S02	confirmed
-0x40D567	0x85E720	??_GPacket_7535Class@@UAEPAXI@Z		6714	off		
+0x40D567	0x85E720	??_GGameEditorKVRequestPacketClass@@UAEPAXI@Z	??_GPacket_7535Class@@UAEPAXI@Z	7616	on	t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x40D56C	0x4DA340	?_Ucopy@?$vector@PAViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@V?$allocator@PAViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@3@@std@@IAEPAPAViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@2@PBQAV342@0PAPAV342@@Z		5265	off		
 0x40D571	0x4D94E0	?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAttributeInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAttributeInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVAttributeInfo@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z	?_M_bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAttributeInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVAttributeInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVAttributeInfo@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z	7616	on	stl30 SGI STL 3.0 compiled (VC6 SP4, explicit instantiation)	confirmed
 0x40D576	0x718510	??0ClientSideHermitePositionalStateClass@@QAE@IIVVector3@@0PAVPositionalStateClass@@@Z	??0Unknown718510Class@@QAE@HHVVector3@@0PAVPositionalStateClass@@@Z	7617	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
@@ -9060,7 +9063,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40E51B	0x721F40	?Unknown_721F40@ControlKeyListClass@@QAEXPAVLoginUnknown0CClass@@PAVRefCountClass@@PAVInterfaceMemberClass@@@Z	?Unknown_721F40@ControlKeyListClass@@QAEXPAVLoginUnknown0CClass@@PAVRefCountClass@@PAVInterfaceClass@@@Z	6521	off	prop	
 0x40E520	0x838520	??1SectorData@GalaxyMapClass@@EAE@XZ	??1GalaxyMapSectorClass@@UAE@XZ	7953	on	nested GalaxyMap classes, unsigned keys 2026-12-22	confirmed
 0x40E525	0x8019A0	?Unknown_8019A0@ScriptedMovieViewClass@@QAEXXZ		2910	off		
-0x40E52A	0x85E860	??1Packet_7535Class@@UAE@XZ		30	off		
+0x40E52A	0x85E860	??1GameEditorKVRequestPacketClass@@UAE@XZ	??1Packet_7535Class@@UAE@XZ	7954	on	t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x40E52F	0x7C3FB0	?Select_Next@TargetFindClass@@QAEPAVClientObjectClass@@PAV2@@Z		6062	off		
 0x40E534	0x757610	?ID@?$VectorClass@PAVAuxDataClass@@@@UAEHPBQAVAuxDataClass@@@Z	?ID@?$VectorClass@PAVSClientUnknown12C4Class@@@@UAEHPBQAVSClientUnknown12C4Class@@@Z	7954	on	tree-1221 proven class name landed in the source	confirmed
 0x40E539	0x72F1A0	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@Z		7954	on	symbols run 2026-12-13: current name in near part	confirmed
@@ -9520,7 +9523,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40EFF7	0x7B3EA0	??_GGalaxyMapLineRObj@@UAEPAXI@Z	??_GGalaxyMapLineRObjClass@@UAEPAXI@Z	8170	on	t1c-suffix ours ??_GGalaxyMapLineRObjClass@@UAEPAXI@Z	confirmed
 0x40EFFC	0x7885D0	?Unknown_7885D0@AvatarClass@@QAEX_N@Z	?Unknown_7885D0@CharacterViewAvatarClass@@QAEX_N@Z	1427	off	prop	
 0x40F001	0x538D10	??4?$RefCountPtr@VClientItemSpecialProperty@@@@QAEABV0@ABV0@@Z	??4?$RefCountPtr@VClientItemPropertySpecialClass@@@@QAEABV0@ABV0@@Z	8171	on	t2-class ClientItemPropertySpecialClass->ClientItemSpecialProperty chance 6.5e-33 L00	confirmed
-0x40F00B	0x85EA40	??_GPacket_7536Class@@UAEPAXI@Z		13806	off		
+0x40F00B	0x85EA40	??_EGameEditorKVCancelPacketClass@@UAEPAXI@Z	??_GPacket_7536Class@@UAEPAXI@Z	8174	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x40F010	0x82DA20	?Send_Packet@UDPConnectionClass@@UAE_NPAVVirtualPacketClass@@@Z	?Send_Packet@UDPConnection@@UAE_NPAVPacketClass@@@Z	8174	on	prop; t2-lvmethod run 2026-12-04 TA	confirmed
 0x40F015	0x462E50	?Get_LOD_Level@RenderObjClass@@UBEHXZ		8174	on		confirmed
 0x40F01A	0x457B60	??0RenderStateClass@@QAE@PBVRenderStateListClass@@HHI@Z	??0RenderStateClass@@QAE@PAVRenderStateListClass@@HHI@Z	8174	on	t1c-ptrcv ours ??0RenderStateClass@@QAE@PAVRenderStateListClass@@HHI@Z	confirmed
@@ -9556,7 +9559,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40F0D3	0x71E100	??1ControlKeyDefStruct@@QAE@XZ		10971	off		
 0x40F0D8	0x6636B0	??_EAttributeSkillsGadget@@MAEPAXI@Z	??_GUnknown664500Class@@UAEPAXI@Z	8186	on	t2-class Unknown664500Class->AttributeSkillsGadget chance 9e-08 R05	confirmed
 0x40F0DD	0x656E90	??_G?$VectorClass@ULineStruct@TreeMenuInterface@@@@UAEPAXI@Z		8186	on	symbols run 2026-12-13: current name in near part	confirmed
-0x40F0E2	0x85EBE0	?Get_Data_Size@Packet_7536Class@@UAEHXZ		10382	off		
+0x40F0E2	0x85EBE0	?Get_Data_Size@GameEditorKVCancelPacketClass@@UAEHXZ	?Get_Data_Size@Packet_7536Class@@UAEHXZ	8187	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x40F0EC	0x7AAF20	??0SectorRender@GalaxyMapRender@@QAE@ABV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@Z	??0GalaxyMapRenderSectorClass@@QAE@ABV?$RefCountPtr@VGalaxyMapSectorClass@@@@@Z	8187	on	nested GalaxyMap classes, unsigned keys 2026-12-22	confirmed
 0x40F0F1	0x7089C0	?Is_Changed@?$KVTemplatePairClass@W4ManufacturingValidityEnum@@@@UBE_NXZ	?Is_Changed@?$KVPairTemplateClass@W4UnknownB01394Enum@@@@UBE_NXZ	8187	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x40F0F6	0x4AB430	?Unknown_Set_Size@LinearBuffer@@QAEHH@Z	?Unknown_Set_Size@LinearBufferClass@@QAEHH@Z	8015	off	prop	
@@ -10013,7 +10016,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40FBA0	0x713BC0	??1DelayNode@@UAE@XZ	??1Unknown713B00Class@@UAE@XZ	8617	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x40FBA5	0x7A44C0	?__construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@QBVClientObjectClass@@PAVStarmapDataClass@@@std@@@1@ABQAU21@@Z		8619	on	symbols run 2026-12-13: current name in near part	confirmed
 0x40FBAA	0x6A2ED0	??0ShipStatsDisplayClass@@QAE@PAVSpaceClientClass@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z		8619	on	tree-1221 proven class name landed in the source	confirmed
-0x40FBAF	0x814620	?Unknown_814620@SkillAbilityNamesDatabase@@SAXPBD0@Z		10448	off		
+0x40FBAF	0x814620	?Init@SkillAbilityDatabase@@SAXPBD0@Z	?Unknown_814620@SkillAbilityNamesDatabase@@SAXPBD0@Z	8620	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x40FBB4	0x8B61D0	??4Wstring@@QAEAAV0@ABV0@@Z		8620	on		confirmed
 0x40FBB9	0x881D30	??_GDirLockResponseSectorPacketClass@@UAEPAXI@Z		8622	on		confirmed
 0x40FBBE	0x74D870	?Is_In_PVP@SpaceClientClass@@QBE_NXZ	?Unknown_74D870@SClient@@QAE_NXZ	8622	on	prop; t2-lmethod ?Unknown_74D870@SpaceClientClass@@QAE_NXZ -> Is_In_PVP; chance 0.0037 n2m1	probable: single-slot t2-lmethod
@@ -11243,7 +11246,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x411865	0x482E70	??1?$vector@PAVStarClass@@V?$allocator@PAVStarClass@@@std@@@std@@QAE@XZ	??1?$vector@PAVStarLayerClass@@V?$allocator@PAVStarLayerClass@@@std@@@std@@QAE@XZ	9805	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x41186A	0x47D1F0	??1?$vector@GV?$allocator@G@std@@@std@@QAE@XZ		9805	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x41186F	0x7AE4E0	??1?$RefCountPtr@VGateRender@GalaxyMapRender@@@@QAE@XZ	??1?$RefCountPtr@VGalaxyMapRenderGateClass@@@@QAE@XZ	9806	on	nested GalaxyMap classes, unsigned keys 2026-12-22	confirmed
-0x411874	0x868130	?Process_Packet@Packet_7536Class@@UAE_NPAX@Z		10378	off		
+0x411874	0x868130	?Process_Packet@GameEditorKVCancelPacketClass@@UAE_NPAX@Z	?Process_Packet@Packet_7536Class@@UAE_NPAX@Z	9808	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x411879	0x654840	??_ETradeInterface@@W3AEPAXI@Z	??_ETradeInterfaceClass@@W3AEPAXI@Z	9811	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x411883	0x5B8120	??0UIMeshClass@@QAE@PBDH@Z		9812	on		confirmed
 0x411888	0x8264B0	??_GMemoryConnectionClass@@UAEPAXI@Z		9813	on		confirmed
@@ -11506,7 +11509,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x411E6E	0x4B3B10	??_EKVEncoderBaseClass@@UAEPAXI@Z		10058	on		confirmed
 0x411E78	0x5D47A0	??1PetitionEntryInterface@@UAE@XZ	??1UIPetitionEntryClass@@UAE@XZ	10059	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x411E7D	0x7FB9C0	?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUVector3OptionStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUVector3OptionStruct@@@std@@@std@@@2@@std@@QBEIXZ		7078	off	stl30 respell	
-0x411E82	0x674660	??_GUnknown_AFB77CClass@@UAEPAXI@Z		9941	off		
+0x411E82	0x674660	??_EMovableRenderObjectInterface@@UAEPAXI@Z	??_GUnknown_AFB77CClass@@UAEPAXI@Z	10060	on	t2-class MovableRenderObjectInterface from MovableDynamicWindowInterface, 5 independent groups in 9 class guesses (#842)	confirmed
 0x411E87	0x669C70	?Update_Render@DelayGaugeGadget@@UAE_NM@Z	?Update_Render@TrailGaugeGadgetClass@@UAE_NM@Z	10061	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x411E91	0x739330	?Process_Packet@ManufactureSetPacketClass@@UAE_NPAX@Z		10063	on		confirmed
 0x411EA0	0x722660	?Insert_After@?$SList@VKeyInfo@@@@UAE_NPAVKeyInfo@@0@Z	?Insert_After@?$SList@UInterfaceKeyEntryStruct@@@@UAE_NPAUInterfaceKeyEntryStruct@@0@Z	10065	on	t2-class InterfaceKeyEntryStruct->KeyInfo; typesearch n6 (thunk order) 12 of 15 prefix groups, expected false 6e-29	confirmed
@@ -12306,7 +12309,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41317E	0x518F50	?Get_Current_Size@HorizontalDynamicWindow@@UBE?AVVector2@@XZ	?Get_Size@DynamicWindowHorizontalClass@@UAE?AVVector2@@XZ	10800	on	prop; t2-lmethod ?Get_Size@HorizontalDynamicWindow@@UAE?AVVector2@@XZ -> Get_Current_Size; chance 0.0037 n5m1	probable: single-slot t2-lmethod
 0x413183	0x4EDAD0	??_ELookupTableClass@@MAEPAXI@Z	??_ELookupTableClass@@UAEPAXI@Z	10800	on	t1c-access ours ??_ELookupTableClass@@UAEPAXI@Z	probable: single-slot t1c-access
 0x413188	0x67D240	?_Getmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ		10801	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x41318D	0x85EA00	??0Packet_7536Class@@QAE@H@Z		7518	off		
+0x41318D	0x85EA00	??0GameEditorKVCancelPacketClass@@QAE@H@Z	??0Packet_7536Class@@QAE@H@Z	10803	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x413192	0x813BE0	?Usage@SkillAbilityDataPeekClass@@QBE?AW4EffectGeneratorUsageBF@@H@Z	?Get_Usage@SkillAbilityDataPeekClass@@QAE?AW4EffectGeneratorUsageBF@@H@Z	10803	on	t2-lmethod ?Get_Usage@SkillAbilityDataPeekClass@@QAE?AW4EffectGeneratorUsageBF@@H@Z -> Usage; chance 0.015 n5m3	probable: single-slot t2-lmethod
 0x413197	0x8832D0	??0PointEffectPacketClass@@QAE@HABVDurationClass@@ABVVector3@@0FM1@Z		2478	off		
 0x41319C	0x6A5640	?Availability@SkillDataPeekClass@@QBEABUSkillLevelAvailabilityStruct@@H@Z	?Get_Availability@SkillDataPeekClass@@QAEAAUSkillLevelAvailabilityStruct@@H@Z	10804	on	landed name in the source (2026-12-22 names)	confirmed
@@ -13874,7 +13877,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x415663	0x821BE0	?Get_Stats@ForwardingConnectionClass@@UAE_NPAM00000PAH@Z		7844	off		
 0x41566D	0x4B6FF0	??1?$vector@PAVKVPairClass@@V?$allocator@PAVKVPairClass@@@std@@@std@@QAE@XZ		12304	on		confirmed
 0x415672	0x452B40	?On_Exit@PxPollCallback@@UAEXPAVPxBox@@@Z		7425	off		
-0x415677	0x8155B0	?Unknown_8155B0@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z		14555	off		
+0x415677	0x8155B0	?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUSkillAbilitiesStruct@@I@Z	?Unknown_8155B0@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z	12306	on	t1c-int SkillAbilityDatabase, signed Get_Skill_Index result and unsigned Get_Skill_Abilities parameter (#838)	confirmed
 0x415681	0x83A490	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIV?$RefCountPtr@VSectorData@GalaxyMapClass@@@@@std@@@std@@@2@@std@@QAE@XZ	??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBHV?$RefCountPtr@VGalaxyMapSectorClass@@@@@std@@@std@@@2@@std@@QAE@XZ	1189	off	stl30 respell; nested GalaxyMap classes, unsigned keys 2026-12-22	
 0x415686	0x717ED0	?Unknown_38@Unknown717010Class@@UAEIH@Z		11031	off		
 0x41568B	0x55ED20	?Enable_Buttons@AvatarSelectionInterface@@IAEXXZ	?Unknown_55ED20@AvatarSelectionInterface@@QAEXXZ	12308	on	t2-lmethod namevote 2026-11-29 Unknown_55ED20 -> Enable_Buttons (probable)	probable: single-slot t2-lmethod
@@ -14152,7 +14155,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x415D11	0x7058C0	??_G?$DeltaItemVector@VDeltaString@@@@UAEPAXI@Z	??_EDeltaCompoundClass@@UAEPAXI@Z	12581	on	prop; t2-class DeltaItemArrayClass->DeltaItemVector; stateenum + meet-in-the-middle n6: ??1 13/16 and ??0 5/7 states	confirmed
 0x415D16	0x8A96B0	?Get_Type@TaskRequestPacketClass@@UAEHXZ	?Get_Type@Packet_138CClass@@UAEHXZ	12583	on	prop	confirmed
 0x415D1B	0x538940	??1?$RefCountPtr@VUIItemExaminationSpecialClass@@@@QAE@XZ		7935	off		
-0x415D20	0x85EC00	?Print@Packet_7536Class@@UAEHPADH@Z		14863	off		
+0x415D20	0x85EC00	?Get_Debug_String@GameEditorKVCancelPacketClass@@UAEHPADH@Z	?Print@Packet_7536Class@@UAEHPADH@Z	12584	on	t2-class GameEditorKVCancelPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorCancelKeyValues, 7 independent groups in 3 guesses (#852)	confirmed
 0x415D25	0x706700	??_G?$DeltaTemplateAccessorClass@W4ItemStateEnum@@@@UAEPAXI@Z		10673	off		
 0x415D2A	0x5C3130	?Unknown_14@Unknown5C3030Class@@UAE_NXZ		491	off		
 0x415D3E	0x872450	??0IncapacitanceRequestRescuePacket@@QAE@PAVPacketClass@@@Z	??0Packet_008FClass@@QAE@PAVRawPacketClass@@@Z	12590	on	prop; t2-class Packet_008FClass -> IncapacitanceRequestRescuePacket; combo 9/9, expected false 7e-24	confirmed
@@ -15972,7 +15975,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41886D	0x577940	?Rotate_Z@Matrix3D@@QAEXM@Z		14427	on		confirmed
 0x418872	0x8149F0	??1SkillAbilitiesStruct@@QAE@XZ	??1Unknown8155B0Struct@@QAE@XZ	14428	on	symbols run 2026-12-04 TS: symbols.json name in near part	probable: weak class rename (rescore)
 0x418877	0x77D460	?Get_Sub_Object@AvatarClass@@UBEPAVRenderObjClass@@H@Z	?Get_Sub_Object@CharacterViewAvatarClass@@UBEPAVRenderObjClass@@H@Z	14428	on	r1 class CharacterViewAvatarClass->AvatarClass	confirmed
-0x418886	0x6744E0	?Unknown_6744E0@@YA?AV?$RefCountPtr@VUnknown_AFB77CClass@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z		427	off		
+0x418886	0x6744E0	?Create@MovableRenderObjectInterface@@SA?AV?$RefCountPtr@VMovableRenderObjectInterface@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z	?Unknown_6744E0@@YA?AV?$RefCountPtr@VUnknown_AFB77CClass@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z	14430	on	t2-class MovableRenderObjectInterface::Create as on MovableDynamicWindowInterface (#842)	confirmed
 0x41888B	0x7FC280	?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVOptionIntClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVOptionIntClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAVOptionIntClass@@@2@@std@@QAEXXZ	?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUIntOptionStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUIntOptionStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUIntOptionStruct@@@2@@std@@QAEXXZ	14432	on	symbols run 2026-12-13: current name in near part	confirmed
 0x418890	0x883230	?Get_Flag_Count@ObjectEffectPacketClass@@UAEHXZ		3177	off		
 0x418895	0x860D70	??_EGameEditorRequestPlanetUnitTypesPacketClass@@UAEPAXI@Z		14433	on		confirmed
@@ -16132,7 +16135,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418C28	0x42AB10	?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAUInputRecordStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAUInputRecordStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBIPAUInputRecordStruct@@@std@@@2@0@Z		9675	off	stl30 respell	
 0x418C2D	0x82D190	?Get_Remote_IP@UDPConnectionClass@@UAEKXZ	?Get_Address@UDPConnection@@UAEIXZ	14597	on	symbols run 2026-12-13: current name in near part	confirmed
 0x418C37	0x4DCCD0	?Detach_Owned_Mods@AttribDirCollective@@QAEXPAVAttributeDirectory@@@Z	?Detach_Owned_Mods@AttribDirCollective@@QAEXPAVAttribDir@@@Z	11281	off	prop	
-0x418C3C	0x814430	?Unknown_814430@SkillAbilityNamesDatabase@@SAXXZ		7892	off		
+0x418C3C	0x814430	?Shutdown@SkillAbilityDatabase@@SAXXZ	?Unknown_814430@SkillAbilityNamesDatabase@@SAXXZ	14599	on	t2-class SkillAbilityDatabase, 288 class names and 37 signatures (#838)	confirmed
 0x418C46	0x89D3C0	??_EMessageChatstreamPacketClass@@UAEPAXI@Z		14600	on		confirmed
 0x418C4B	0x75CFA0	?Create_NEW@@YA?AV?$RefCountPtr@VVertexMaterialClass@@@@PAVVertexMaterialClass@@@Z		14600	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x418C55	0x5E9890	?Process_Input@RadioMainInterface@@UAE_NH@Z	?Process_Input@UIRadioMainClass@@UAE_NH@Z	14601	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
@@ -16191,7 +16194,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418D9A	0x4586D0	?Unknown_44@RenderStateClass@@UAEXM@Z		12824	off		
 0x418D9F	0x899CB0	?_Ucopy@?$vector@ULoungeNPCRoomStruct@@V?$allocator@ULoungeNPCRoomStruct@@@std@@@std@@IAEPAULoungeNPCRoomStruct@@PBU3@0PAU3@@Z		7191	off		
 0x418DA4	0x8756B0	??0SubPartsPacket@@QAE@PAVPacketClass@@@Z	??0SubPartsPacket@@QAE@PAVRawPacketClass@@@Z	14659	on	prop	confirmed
-0x418DA9	0x85E750	??0Packet_7535Class@@QAE@PAVPacketClass@@@Z	??0Packet_7535Class@@QAE@PAVRawPacketClass@@@Z	3822	off	prop	
+0x418DA9	0x85E750	??0GameEditorKVRequestPacketClass@@QAE@PAVPacketClass@@@Z	??0Packet_7535Class@@QAE@PAVRawPacketClass@@@Z	14659	on	prop; t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x418DAE	0x729240	?Clear_In_List@?$HashNodeFriendClass@PAVInfluenceRegionClass@@VHashDefaultUserClass@@@@IAEXPAV?$HashNodeClass@PAVInfluenceRegionClass@@VHashDefaultUserClass@@@@@Z		14659	on	symbols run 2026-12-13: current name in near part	confirmed
 0x418DB3	0x829E00	?Set_Name_Unknown@TCPConnectionClass@@QAEXXZ	?Set_Name_Unknown@TCPConnection@@QAEXXZ	4029	off	prop	
 0x418DB8	0x518C50	?Is_Modified@HorizontalDynamicWindow@@UBE_NXZ	?Is_Dirty@DynamicWindowHorizontalClass@@UAE_NXZ	14661	on	prop; t2-lmethod ?Is_Dirty@HorizontalDynamicWindow@@UAE_NXZ -> Is_Modified; chance 0.015 n5m3	probable: single-slot t2-lmethod
@@ -16466,7 +16469,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41940C	0x4EDAB0	??0LookupTableClass@@QAE@XZ		14943	on		confirmed
 0x419411	0x72EA00	?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z		14944	on	symbols run 2026-12-13: current name in near part	confirmed
 0x419420	0x860BC0	?Encode@GameEditorTemplateListPacketClass@@UAEPAVPacketClass@@XZ	?Build@Packet_753DClass@@UAEPAVRawPacketClass@@XZ	14948	on	prop; prop; sigaudit Build -> Encode	confirmed
-0x419425	0x85E9B0	?Print@Packet_7535Class@@UAEHPADH@Z		13868	off		
+0x419425	0x85E9B0	?Get_Debug_String@GameEditorKVRequestPacketClass@@UAEHPADH@Z	?Print@Packet_7535Class@@UAEHPADH@Z	14950	on	t2-class GameEditorKVRequestPacketClass from GameEditorKVUpdatePacketClass, GameEditorKVModifyPacketClass and GameEditorRequestKeyValues, 7 independent groups in 4 guesses (#851)	confirmed
 0x419434	0x705710	?Write@?$DeltaTemplate@UProjectedDecalClass@@@@MBE_NPAVLinearBuffer@@@Z	?Write@?$DeltaTemplateClass@UProjectedDecalClass@@@@UAE_NAAVLinearBufferClass@@@Z	14951	on	symbols run 2026-12-13: current name in near part	confirmed
 0x419439	0x6C6670	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVColorInfo@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABQAVColorInfo@@@Z		14951	on	symbols run 2026-12-13: current name in near part	confirmed
 0x41943E	0x4AA1B0	??_GDeltaContainerRecordClass@@UAEPAXI@Z	??_GCompoundRecordClass@@UAEPAXI@Z	5523	off	nested GalaxyMap classes, unsigned keys 2026-12-22	

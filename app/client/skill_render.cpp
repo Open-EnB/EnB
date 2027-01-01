@@ -25,7 +25,7 @@ struct UnknownDurationSum { UnknownDurationSum(__int64 v) : Value(v) {} UnknownD
 #include "shortcut_range_gauge.h"	// ShortcutRangeGauge (0x6A3D60)
 
 // skill_ability_names.cpp's, skillnam.cpp's, slot_data_render.cpp's, ro_funcs.cpp's, distance_calc_client.cpp's
-#include "skill_ability_names.h"	// Unknown815320Struct, SkillAbilitiesStruct, SkillAbilityNamesDatabase
+#include "skill_ability_names.h"	// Unknown815320Struct, SkillAbilitiesStruct, SkillAbilityDatabase
 
 
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
@@ -248,7 +248,7 @@ void SkillRenderClass::Unknown_0C(std::string &out)
 	const char *name = SkillNamesDatabase::Unknown_818200(Unknown20);
 	std::string string;	// NAME 3 agree qwen+sonnet
 	Unknown_6A93E0(name, string);
-	Unknown_6A93E0(SkillAbilityNamesDatabase::Get_Ability(Ability)->Name.c_str(), string);
+	Unknown_6A93E0(SkillAbilityDatabase::Get_Ability_Record(Ability)->Name.c_str(), string);
 	out += string;
 }
 
@@ -298,7 +298,7 @@ const char *SkillRenderClass::Unknown_10(const char *serial_string)
 
 
 	FAIL_IF(string.empty()) return(0);
-	Set_Ability_Index(SkillAbilityNamesDatabase::Get_Ability_Index(string), false);
+	Set_Ability_Index(SkillAbilityDatabase::Get_Ability_Index(string), false);
 	Set_Slot(slot);
 	return(state);
 }
@@ -315,7 +315,7 @@ bool SkillRenderClass::Unknown_38(Vector3 &color)
 	unsigned int level = Peek_Skill_Data()->Get_Level(Unknown20);
 	color.Set(0.2f, 0.2f, 0.2f);
 	if (Ability >= 0) {
-		Unknown815320Struct *ability = SkillAbilityNamesDatabase::Get_Ability(Ability);
+		Unknown815320Struct *ability = SkillAbilityDatabase::Get_Ability_Record(Ability);	// NAME 2 builder: ability at the requested index
 		if (ability->Unknown18 <= level) {
 			color.X = ability->Color.X;
 			color.Y = ability->Color.Y;
@@ -351,7 +351,7 @@ void SkillRenderClass::Set_Slot(int slot)
 	if (slot == -1) {
 		Ability = -1;
 	} else if (Ability == -1) {
-		const SkillAbilitiesStruct &s_ability = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
+		const SkillAbilitiesStruct &s_ability = SkillAbilityDatabase::Get_Skill_Abilities(slot);	// NAME 2 builder: abilities for this skill
 		FAIL_IF(!s_ability.NumActivatable) return;
 
 		SkillDataClass *skill_data = Peek_Skill_Data();
@@ -385,10 +385,10 @@ const char *SkillRenderClass::Get_Tooltip_String(std::string *string)
 	if (SlotType == 1) {
 		return("LOC_SHORTCUT_OPEN");
 	}
-	Unknown815320Struct *ability = SkillAbilityNamesDatabase::Get_Ability(Ability);
+	Unknown815320Struct *ability = SkillAbilityDatabase::Get_Ability_Record(Ability);	// NAME 2 builder: ability at the requested index
 	unsigned int level = Peek_Skill_Data()->Get_Level(Unknown20);
 	bool enough = ability->Unknown18 <= level;
-	SkillAbilityNamesDatabase::Unknown_815720(string, ability->Unknown10, !enough, level);
+	SkillAbilityDatabase::Unknown_815720(string, ability->Unknown10, !enough, level);
 	switch (SlotType) {
 		default:
 

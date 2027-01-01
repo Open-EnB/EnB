@@ -198,15 +198,15 @@ void HTMLViewer::Layout(void)
 	}
 }
 
-static inline bool Has_Graph(char *str)	// device (D302): inline-helper, holds 0x7759E0  // NAME 2 builder [str 2]: true when str has a printable character (isgraph)
-{
-	int len = strlen(str);
-	for (int i = 0; i < len; i++) {
-		if (isgraph(str[i]))
-			return true;
-	}
-	return false;
-}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1137,8 +1137,14 @@ bool HTMLViewer::Add_Text(HtmlBlockClass *block, char *cptr_in, int maxlength, i
 			count++;
 		text.remove(pos, count);
 	}
-	if (!Has_Graph(text.get()))
-		return false;
+	p = text.get();
+	maxlength = strlen(p);
+	for (int i = 0; ; i++) {  // NAME 2 builder [i]: index of the byte tested by isgraph at 0x775B49
+		if (i >= maxlength)
+			return false;
+		if (isgraph(p[i]))
+			break;
+	}
 
 	text.replace("&nbsp;", " ");
 	char *line = text.get();
@@ -1487,7 +1493,9 @@ char *HTMLViewer::Click(int x, int y, int)
 	return NULL;
 }
 
-// 0x7772C0, Click's twin. The loop reload order depends on the pooled Anchor.HREF key (docs/attempts/7772C0/claim540.json). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x7772C0, Click's twin. With the Items reference VC6 reloads i (eax) before this (ecx) at 0x7772DB.
+// The order is still sensitive to the pooled Anchor.HREF key (docs/attempts/7772C0/claim540.json).
+// The 2026-12-05 call count found no live caller. Both retail and the two-stage client-exact link retain the body.
 char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 {
 	for (int i = Blocks.length() - 1; i >= 0; i--) {
@@ -1495,7 +1503,8 @@ char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 		Blocks.get(block, i);
 		int bx = block->Get_X() + x - block->Get_Abs_X();
 		int by = block->Get_Y() + y - block->Get_Abs_Y();
-		for (int j = 0; j < block->Items.length(); j++) {
+		const ArrayList<HtmlItemStruct *> &items = block->Items;  // NAME 2 builder: length read at 0x777320 and 0x77734E
+		for (int j = 0; j < items.length(); j++) {  // NAME 2 builder [j]: item index returned on a hit
 			HtmlItemStruct *item = block->Get_Item(j);
 			if (bx >= item->X && bx <= item->X + item->Width && by >= item->Y && by <= item->Y + item->Height) {
 				*index = j;

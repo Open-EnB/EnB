@@ -43,7 +43,13 @@ def device_index():
                         {'address': None, 'file': 'app/b.cpp', 'kind': 'dead-read', 'status': 'budget-held',
                          'marked': {'holds': ['0x1010', '0x2000']}},
                         {'address': None, 'file': 'app/c.cpp', 'kind': 'dead-read',
-                         'status': 'client-evidenced: the client reads it', 'marked': {'holds': ['0x3000']}}]}
+                         'status': 'client-evidenced: the client reads it', 'marked': {'holds': ['0x3000']}, 'held': ['0x3000']},
+                        {'address': None, 'file': 'app/d.cpp', 'kind': 'inline-helper', 'status': 'unmeasured',
+                         'held': ['0x7000', '0x7010']},
+                        {'address': None, 'file': 'app/e.cpp', 'kind': 'inline-helper', 'status': 'unmeasured',
+                         'marked': {'holds': []}, 'held': ['0x8000']},
+                        {'address': None, 'file': 'app/f.cpp', 'kind': 'inline-helper', 'status': 'unmeasured',
+                         'marked': {'holds': ['0x9000']}, 'held': ['0x9000', '0x9010']}]}
     pad = {'pairs': [{'lib': 'app', 'file': 'a', 'address': '0x1020', 'exact_shifts': [3]}]}
     d = tempfile.mkdtemp()
     for name, data in (('f.json', {'functions': funcs}), ('i.json', imports), ('d.json', devices), ('p.json', pad)):
@@ -60,6 +66,15 @@ class DeviceUnits(unittest.TestCase):
         self.assertEqual(ix.resolve('Device app\\a.cpp'), ('device app/a.cpp', [0x1000, 0x1010]))
         self.assertTrue(claims.is_device('device 0x1000'))
         self.assertFalse(claims.is_device('app\\a.cpp'))
+
+    def test_a_row_without_marked_addresses_is_claimed_through_its_callers(self):
+        ix = device_index()                     # #837: no mark (d.cpp), or a mark no address was read from (e.cpp)
+        self.assertEqual(ix.resolve('device app/d.cpp'), ('device app/d.cpp', [0x7000, 0x7010]))
+        self.assertEqual(ix.resolve('device 0x7010'), ('device 0x7010', [0x7010]))
+        self.assertEqual(ix.resolve('device 0x8000'), ('device 0x8000', [0x8000]))
+        self.assertEqual(ix.resolve('device app/f.cpp'), ('device app/f.cpp', [0x9000]))    # the mark's addresses win
+        with self.assertRaises(ValueError):     # client-evidenced: no open work
+            ix.resolve('device 0x3000')
 
     def test_a_board_unit_is_one_entry(self):
         with tempfile.TemporaryDirectory() as d:

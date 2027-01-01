@@ -3009,9 +3009,6 @@
 "data:?DefaultNativeScreenSize@WW3D@@0MA": [
 "0xBB964C"
 ],
-"data:?DefaultUserKeys@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
-"0xBE7BF8"
-],
 "data:?Default_Palette@@3PADA": [
 "0xB8F870"
 ],
@@ -3713,16 +3710,13 @@
 "data:?ZNear@DX8Wrapper@@1MA": [
 "0xC005B0"
 ],
-"data:?_AbilityIndex@SkillAbilityNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A": [
-"0xBE8DC8"
-],
 "data:?_ActiveInterface@SlotInfoInterface@@2PAV1@A": [
 "0xBE5E5C"
 ],
 "data:?_ActiveUI@TextGadgetClass@@2PAV1@A": [
 "0xBE66C0"
 ],
-"data:?_AllAbilities@SkillAbilityNamesDatabase@@0V?$vector@PAUUnknown815320Struct@@V?$allocator@PAUUnknown815320Struct@@@std@@@std@@A": [
+"data:?_AllAbilities@SkillAbilityDatabase@@0V?$vector@PAUUnknown815320Struct@@V?$allocator@PAUUnknown815320Struct@@@std@@@std@@A": [
 "0xBE8DA8"
 ],
 "data:?_AllSkills@SkillNamesDatabase@@0V?$vector@PAVSkillNameClass@@V?$allocator@PAVSkillNameClass@@@std@@@std@@A": [
@@ -3757,6 +3751,9 @@
 ],
 "data:?_DefaultSIM@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
 "0xBE7C30"
+],
+"data:?_DefaultUSR@ControlKeysManager@@2V?$vector@VKeyMappingClass@ControlKeysManager@@V?$allocator@VKeyMappingClass@ControlKeysManager@@@std@@@std@@A": [
+"0xBE7BF8"
 ],
 "data:?_DefaultVolume@SoundLibrary@@2MA": [
 "0xB6F408"
@@ -3806,11 +3803,8 @@
 "data:?_IntersectionNormal@IntersectionClass@@1VVector3@@A": [
 "0xC07488"
 ],
-"data:?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@A": [
+"data:?_KeyDefinitions@ControlKeysManager@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@std@@@2@@std@@A": [
 "0xBE7BC8"
-],
-"data:?_KeyIds@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@A": [
-"0xBE7B98"
 ],
 "data:?_Module@@3VCComModule@ATL@@A": [
 "0xBE87E8"
@@ -3914,7 +3908,7 @@
 "data:?_Nodes@GClass@@2V?$List@PAV?$DataNode@PAVUnknownGadgetBase00Class@@@@@@A": [
 "0xBE39F8"
 ],
-"data:?_NumActivated@SkillAbilityNamesDatabase@@0HA": [
+"data:?_NumActivated@SkillAbilityDatabase@@0HA": [
 "0xBE8DF8"
 ],
 "data:?_NumKeyDefs@ControlKeysManager@@2IA": [
@@ -3986,11 +3980,17 @@
 "data:?_References@CharTemplateClass@@2HA": [
 "0xBF3084"
 ],
+"data:?_RegisteredKeyNameMap@ControlKeysRegistry@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UKeyIdStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UKeyIdStruct@@@2@@std@@A": [
+"0xBE7B98"
+],
 "data:?_RingLoader@@3VRingLoaderClass@@A": [
 "0xBFA960"
 ],
-"data:?_SkillAbilities@SkillAbilityNamesDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A": [
+"data:?_SkillAbilities@SkillAbilityDatabase@@0V?$vector@USkillAbilitiesStruct@@V?$allocator@USkillAbilitiesStruct@@@std@@@std@@A": [
 "0xBE8DB8"
+],
+"data:?_SkillAbilityNameLookup@SkillAbilityDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@I@2@@std@@A": [
+"0xBE8DC8"
 ],
 "data:?_SkillIndex@SkillNamesDatabase@@0V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@A": [
 "0xBE8E38"

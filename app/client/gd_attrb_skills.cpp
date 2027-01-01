@@ -38,7 +38,7 @@ extern const int TooltipWidth;	// 0xB0804C: 40, the tooltip's width (read as an 
 
 
 
-#include "skill_ability_names.h"	// Unknown815320Struct, SkillAbilitiesStruct, SkillAbilityNamesDatabase
+#include "skill_ability_names.h"	// Unknown815320Struct, SkillAbilitiesStruct, SkillAbilityDatabase
 
 
 
@@ -241,7 +241,7 @@ int AttributeSkillsGadget::Unknown_663DF0(AttributeSkillsInterface *ui, int skil
 	SkillData = Create_Peek(ui->Get_Skill_Data());
 	Unknown6C = skill;
 	Unknown100->Change_Text(SkillNamesDatabase::Unknown_818200(skill), 0);
-	const SkillAbilitiesStruct &skill_a = SkillAbilityNamesDatabase::Get_Skill_Abilities(skill);
+	const SkillAbilitiesStruct &skill_a = SkillAbilityDatabase::Get_Skill_Abilities(skill);	// NAME 2 builder: abilities for this skill
 	int count = 0;
 	Unknown110 = skill_a.NumActivatable;
 	std::vector<Unknown815320Struct *>::const_iterator it = skill_a.Abilities.begin();
@@ -325,7 +325,7 @@ void AttributeSkillsGadget::Unknown_664500()
 	for (std::vector<SlotDataGadget *>::iterator it = SlotGadgets.begin(); it != SlotGadgets.end(); it++) {
 		SlotDataGadget *gadget = *it;
 		if (gadget->Is_Enabled()) {
-			Unknown815320Struct *ability = SkillAbilityNamesDatabase::Get_Ability(Unknown_6A7380(gadget)->Get_34());
+			Unknown815320Struct *ability = SkillAbilityDatabase::Get_Ability_Record(Unknown_6A7380(gadget)->Get_34());	// NAME 2 builder: ability at the requested index
 			bool on = ability->Get_18() <= (unsigned int)Unknown104;	// NAME 3 agree qwen+sonnet
 			if (on != gadget->ReportEvents) {
 				gadget->Unknown_670C90(on);
@@ -389,7 +389,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 
 
 			FAIL_IF(!skill_render) continue;
-			Unknown815320Struct *ability = SkillAbilityNamesDatabase::Get_Ability(skill_render->Get_34());
+			Unknown815320Struct *ability = SkillAbilityDatabase::Get_Ability_Record(skill_render->Get_34());	// NAME 2 builder: ability at the requested index
 			gadget->Unknown_670C90(ability->Get_18() <= (unsigned int)Unknown104);
 		}
 	}

@@ -1873,13 +1873,13 @@
  },
  {
   "address": "0x71D820",
-  "symbol": "??1?$hash_map@IPAUControlKeyDefStruct@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@PAUControlKeyDefStruct@@@3@@std@@QAE@XZ",
+  "symbol": "??1?$hash_map@IPBVKeyDefinitionClass@ControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@4@V?$allocator@PBVKeyDefinitionClass@ControlKeysManager@@@4@@std@@QAE@XZ",
   "evidence": "??A?$hash_map@IVControlKeysManager@@U?$hash@I@std@@U?$equal_to@I@3@V?$allocator@VControlKeysManager@@@3@@std@@QAEAAVControlKeysManager@@ABI@Z 0x71D4D0 (also 0x71D4D0, 0x7213F0) (control_keys_manager.cpp): unwind funclet 0xAC86DB 'mov ecx, dword ptr [ebp - 0xc8]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71D820 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x71EB40",
-  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@@std@@@std@@@2@@std@@QAE@XZ",
-  "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@UControlKeyDefStruct@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@UControlKeyDefStruct@@@std@@@2@@std@@QAE@XZ 0x719B50 (control_keys_manager.cpp): unwind funclet 0xAC84F0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71EB40 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@@std@@@std@@@2@@std@@QAE@XZ",
+  "evidence": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$auto_ptr@VKeyDefinitionClass@ControlKeysManager@@@std@@@2@@std@@QAE@XZ 0x719B50 (control_keys_manager.cpp): unwind funclet 0xAC84F0 'mov ecx, dword ptr [ebp - 0x10]; add ecx, 4; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x71EB40 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
  },
  {
   "address": "0x71EC90",
@@ -6036,8 +6036,8 @@
  },
  {
   "address": "0x404007",
-  "symbol": "j_?Encode@Packet_7536Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "symbol": "j_?Encode@GameEditorKVCancelPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27). Owner confirmed by nine retail thunk slots (#852).",
   "replaces": "j_?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ",
   "kind": "thunk"
  },
@@ -6225,8 +6225,8 @@
  },
  {
   "address": "0x406A55",
-  "symbol": "j_?Encode@Packet_7535Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "symbol": "j_?Encode@GameEditorKVRequestPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27). Owner confirmed by nine retail thunk slots (#851).",
   "replaces": "j_?Build@Packet_7535Class@@UAEPAVPacketClass@@XZ",
   "kind": "thunk"
  },
@@ -7786,15 +7786,15 @@
  },
  {
   "address": "0x85E8A0",
-  "symbol": "?Encode@Packet_7535Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "symbol": "?Encode@GameEditorKVRequestPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27). Owner confirmed by nine retail thunk slots (#851).",
   "replaces": "?Build@Packet_7535Class@@UAEPAVPacketClass@@XZ",
   "kind": "function"
  },
  {
   "address": "0x85EB20",
-  "symbol": "?Encode@Packet_7536Class@@UAEPAVPacketClass@@XZ",
-  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27)",
+  "symbol": "?Encode@GameEditorKVCancelPacketClass@@UAEPAVPacketClass@@XZ",
+  "evidence": "the packet virtual Build renamed Encode after the thunk order (SA1 audit, 248 off-order slots; binary.md 5.11; SA2a 2026-11-27). Owner confirmed by nine retail thunk slots (#852).",
   "replaces": "?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ",
   "kind": "function"
  },
@@ -15379,38 +15379,38 @@
  },
  {
   "address": "0x6744E0",
-  "symbol": "?Unknown_6744E0@@YA?AV?$RefCountPtr@VRenderObjTargetClass@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_6744E0",
+  "symbol": "?Create@MovableRenderObjectInterface@@SA?AV?$RefCountPtr@VMovableRenderObjectInterface@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). Static Create fits 0x418886, formerly Unknown_6744E0.",
   "replaces": "?Unknown_6744E0@@YA?AV?$RefCountPtr@VUnknown_AFB77CClass@@@@ABV?$RefCountPtr@VRenderObjClass@@@@@Z"
  },
  {
   "address": "0x6745F0",
-  "symbol": "?Set_Position@RenderObjTargetClass@@UAEXABVVector3@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::Set_Position",
+  "symbol": "?Set_Position@MovableRenderObjectInterface@@UAEXABVVector3@@@Z",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). Set_Position fits 0x40A0C9.",
   "replaces": "?Set_Position@Unknown_AFB77CClass@@UAEXABVVector3@@@Z"
  },
  {
   "address": "0x674610",
-  "symbol": "?Get_Position@RenderObjTargetClass@@UAE?AVVector3@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::Get_Position",
+  "symbol": "?Get_Position@MovableRenderObjectInterface@@UAE?AVVector3@@XZ",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The client getter is const at 0x408E9F. The source follows the shared base declaration.",
   "replaces": "?Get_Position@Unknown_AFB77CClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x674640",
-  "symbol": "?Get_Render_Object@RenderObjTargetClass@@UAEPAVRenderObjClass@@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::Peek_Object",
+  "symbol": "?Get_Render_Object@MovableRenderObjectInterface@@UAEPAVRenderObjClass@@XZ",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The client has Peek_Render_Object() const at 0x407824. The source follows the shared base declaration.",
   "replaces": "?Peek_Object@Unknown_AFB77CClass@@UAEPAVRenderObjClass@@XZ"
  },
  {
   "address": "0x674660",
-  "symbol": "??_GRenderObjTargetClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_AFB77CClass::scalar deleting dtor",
+  "symbol": "??_GMovableRenderObjectInterface@@UAEPAXI@Z",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The deleting destructor names at 0x408445 and 0x411E82 share this body.",
   "replaces": "??_GUnknown_AFB77CClass@@UAEPAXI@Z"
  },
  {
   "address": "0x674F30",
-  "symbol": "??1?$RefCountPtr@VRenderObjTargetClass@@@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$RefCountPtr@VUnknown_AFB77CClass@@@@QAE@XZ",
+  "symbol": "??1?$RefCountPtr@VMovableRenderObjectInterface@@@@QAE@XZ",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The RefCountPtr destructor fits 0x407EAF.",
   "replaces": "??1?$RefCountPtr@VUnknown_AFB77CClass@@@@QAE@XZ"
  },
  {
@@ -15656,8 +15656,8 @@
  },
  {
   "address": "0xAFB77C",
-  "symbol": "??_7RenderObjTargetClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown_AFB77CClass@@6B@",
+  "symbol": "??_7MovableRenderObjectInterface@@6B@",
+  "evidence": "MovableRenderObjectInterface, nine retail thunk slots (#842). The destructor at 0x674690 stores this vtable.",
   "replaces": "??_7Unknown_AFB77CClass@@6B@",
   "kind": "vtable"
  },
@@ -16495,33 +16495,33 @@
  },
  {
   "address": "0x814430",
-  "symbol": "?Unload@SkillAbilityNamesDatabase@@SAXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_814430",
-  "replaces": "?Unknown_814430@SkillAbilityNamesDatabase@@SAXXZ"
+  "symbol": "?Shutdown@SkillAbilityDatabase@@SAXXZ",
+  "evidence": "Shutdown in the six SkillAbilityDatabase thunk hits (#838), called by SpaceClientClass::Unload_INIs. Was Unload.",
+  "replaces": "?Unknown_814430@SkillAbilityDatabase@@SAXXZ"
  },
  {
   "address": "0x815260",
-  "symbol": "?Get_Ability_Index@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "symbol": "?Get_Ability_Index@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_815260",
-  "replaces": "?Unknown_815260@SkillAbilityNamesDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+  "replaces": "?Unknown_815260@SkillAbilityDatabase@@SAHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
  },
  {
   "address": "0x815320",
-  "symbol": "?Get_Ability@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_815320",
-  "replaces": "?Unknown_815320@SkillAbilityNamesDatabase@@SAPAUUnknown815320Struct@@H@Z"
+  "symbol": "?Get_Ability_Record@SkillAbilityDatabase@@SAPAUUnknown815320Struct@@H@Z",
+  "evidence": "Get_Ability_Record returns the ability entry by index. Provisional order-fit with null_entry at 0xBE8D60 and its guard at 0xBE8DA0 (#839). Was Get_Ability.",
+  "replaces": "?Unknown_815320@SkillAbilityDatabase@@SAPAUUnknown815320Struct@@H@Z"
  },
  {
   "address": "0x8155B0",
-  "symbol": "?Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z",
+  "symbol": "?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUUnknown8155B0Struct@@H@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_8155B0",
-  "replaces": "?Unknown_8155B0@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z"
+  "replaces": "?Unknown_8155B0@SkillAbilityDatabase@@SAABUUnknown8155B0Struct@@H@Z"
  },
  {
   "address": "0x815690",
-  "symbol": "?Get_Ability_Icon@SkillAbilityNamesDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z",
+  "symbol": "?Get_Ability_Icon@SkillAbilityDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Unknown_815690",
-  "replaces": "?Unknown_815690@SkillAbilityNamesDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z"
+  "replaces": "?Unknown_815690@SkillAbilityDatabase@@SAPAVTextureClass@@HPAVVector3@@@Z"
  },
  {
   "address": "0x816E60",
@@ -17520,9 +17520,9 @@
  },
  {
   "address": "0x8155B0",
-  "symbol": "?Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUSkillAbilitiesStruct@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was SkillAbilityNamesDatabase::Get_Skill_Abilities",
-  "replaces": "?Get_Skill_Abilities@SkillAbilityNamesDatabase@@SAABUUnknown8155B0Struct@@H@Z"
+  "symbol": "?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUSkillAbilitiesStruct@@I@Z",
+  "evidence": "Get_Skill_Abilities with an unsigned skill index fits the thunk at 0x415677 (#838). The unsigned range check now takes the argument directly.",
+  "replaces": "?Get_Skill_Abilities@SkillAbilityDatabase@@SAABUUnknown8155B0Struct@@H@Z"
  },
  {
   "address": "0x815640",
@@ -23221,14 +23221,14 @@
  },
  {
   "address": "0x85E9B0",
-  "symbol": "?Get_Debug_String@Packet_7535Class@@UAEHPADH@Z",
-  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7535Class::Print",
+  "symbol": "?Get_Debug_String@GameEditorKVRequestPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7535Class::Print. Owner confirmed by nine retail thunk slots (#851).",
   "replaces": "?Print@Packet_7535Class@@UAEHPADH@Z"
  },
  {
   "address": "0x85EC00",
-  "symbol": "?Get_Debug_String@Packet_7536Class@@UAEHPADH@Z",
-  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7536Class::Print",
+  "symbol": "?Get_Debug_String@GameEditorKVCancelPacketClass@@UAEHPADH@Z",
+  "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11): 248 of the 271 packet slots land, one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK); was Packet_7536Class::Print. Owner confirmed by nine retail thunk slots (#852).",
   "replaces": "?Print@Packet_7536Class@@UAEHPADH@Z"
  },
  {
