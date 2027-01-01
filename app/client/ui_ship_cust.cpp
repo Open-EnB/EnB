@@ -619,9 +619,9 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 
 
 
-static const float Unknown_AF77B4 = 1.0f;	// NAME 1 [Unknown_AF77B4]: neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis
-static const float Unknown_AF77B8 = 1.0f;	// NAME 1 [Unknown_AF77B8]: neutral (D10)
-static const float Unknown_AF77BC = 1.0f;	// NAME 1 [Unknown_AF77BC]: neutral (D10)
+static const float TurnSpeed = 1.0f;	// NAME 2 builder: the turn speed the held buttons set; was Unknown_AF77B4: three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis
+static const float PanSpeed = 1.0f;	// NAME 2 builder: the pan speed the held buttons set; was Unknown_AF77B8
+static const float ZoomSpeed = 1.0f;	// NAME 2 builder: the zoom speed the held buttons set; was Unknown_AF77BC
 
 
 
@@ -631,19 +631,19 @@ void StarbaseShipCustomizeInterface::Process_Frame_Input()
 
 
 	if (Gadgets[0x0E].Gadget->Is_Held()) {
-		ShipPreview->Set_Turn_Speed_X(Unknown_AF77B4);
+		ShipPreview->Set_Turn_Speed_X(TurnSpeed);
 	} else {
 
 		if (Gadgets[0x0D].Gadget->Is_Held()) {
-			ShipPreview->Set_Turn_Speed_X(-Unknown_AF77B4);
+			ShipPreview->Set_Turn_Speed_X(-TurnSpeed);
 		} else {
 
 			if (Gadgets[0x0B].Gadget->Is_Held()) {
-				ShipPreview->Set_Turn_Speed_Y(Unknown_AF77B4);
+				ShipPreview->Set_Turn_Speed_Y(TurnSpeed);
 			} else {
 
 				if (Gadgets[0x0C].Gadget->Is_Held()) {
-					ShipPreview->Set_Turn_Speed_Y(-Unknown_AF77B4);
+					ShipPreview->Set_Turn_Speed_Y(-TurnSpeed);
 				} else {
 					ShipPreview->Set_Turn_Speed_X(0.0f);
 					ShipPreview->Set_Turn_Speed_Y(0.0f);
@@ -653,19 +653,19 @@ void StarbaseShipCustomizeInterface::Process_Frame_Input()
 	}
 
 	if (Gadgets[0x2B].Gadget->Is_Held()) {
-		ShipPreview->Set_Pan_Speed_X(-Unknown_AF77B8);
+		ShipPreview->Set_Pan_Speed_X(-PanSpeed);
 	} else {
 
 		if (Gadgets[0x2A].Gadget->Is_Held()) {
-			ShipPreview->Set_Pan_Speed_X(Unknown_AF77B8);
+			ShipPreview->Set_Pan_Speed_X(PanSpeed);
 		} else {
 
 			if (Gadgets[0x2C].Gadget->Is_Held()) {
-				ShipPreview->Set_Pan_Speed_Y(-Unknown_AF77B8);
+				ShipPreview->Set_Pan_Speed_Y(-PanSpeed);
 			} else {
 
 				if (Gadgets[0x2D].Gadget->Is_Held()) {
-					ShipPreview->Set_Pan_Speed_Y(Unknown_AF77B8);
+					ShipPreview->Set_Pan_Speed_Y(PanSpeed);
 				} else {
 					ShipPreview->Set_Pan_Speed_X(0.0f);
 					ShipPreview->Set_Pan_Speed_Y(0.0f);
@@ -675,11 +675,11 @@ void StarbaseShipCustomizeInterface::Process_Frame_Input()
 	}
 
 	if (Gadgets[0x2E].Gadget->Is_Held()) {
-		ShipPreview->Set_Zoom_Speed(-Unknown_AF77BC);
+		ShipPreview->Set_Zoom_Speed(-ZoomSpeed);
 	} else {
 
 		if (Gadgets[0x2F].Gadget->Is_Held()) {
-			ShipPreview->Set_Zoom_Speed(Unknown_AF77BC);
+			ShipPreview->Set_Zoom_Speed(ZoomSpeed);
 		} else {
 			ShipPreview->Set_Zoom_Speed(0.0f);
 		}

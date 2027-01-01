@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5424 | 207 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5814 | 25 |
-| 2 | one namer's description of what it is or does | 16753 | 2868 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15540 | 3967 |
+| 2 | one namer's description of what it is or does | 16756 | 2868 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15537 | 3964 |
 
 ## For review (score 3 and below)
 
@@ -10397,9 +10397,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78` | `app/client/ui_ship_cust.cpp:236` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_ship_cust.cpp:427` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_ship_cust.cpp:431` | untagged neutral name |
-| 1 | `Unknown_AF77B4` | `app/client/ui_ship_cust.cpp:622` | neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
-| 1 | `Unknown_AF77B8` | `app/client/ui_ship_cust.cpp:623` | neutral (D10) |
-| 1 | `Unknown_AF77BC` | `app/client/ui_ship_cust.cpp:624` | neutral (D10) |
 | 1 | `Unknown_69F440` | `app/client/ui_ship_cust.cpp:727` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_ship_cust.cpp:729` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:780` | untagged neutral name |
@@ -23915,6 +23912,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mesh` | `app/client/ui_ship_cust.cpp:113` | builder: parameter of Unknown_B894A0 |
 | 2 | `Strings` | `app/client/ui_ship_cust.cpp:113` | builder: parameter of Unknown_B894A0 |
 | 2 | `text` | `app/client/ui_ship_cust.cpp:415` | builder |
+| 2 | `TurnSpeed` | `app/client/ui_ship_cust.cpp:622` | builder: the turn speed the held buttons set; was Unknown_AF77B4: three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
+| 2 | `PanSpeed` | `app/client/ui_ship_cust.cpp:623` | builder: the pan speed the held buttons set; was Unknown_AF77B8 |
+| 2 | `ZoomSpeed` | `app/client/ui_ship_cust.cpp:624` | builder: the zoom speed the held buttons set; was Unknown_AF77BC |
 | 2 | `font` | `app/client/ui_ship_cust.cpp:765` | builder |
 | 2 | `hidden` | `app/client/ui_ship_cust.cpp:767` | builder |
 | 2 | `shown` | `app/client/ui_ship_cust.cpp:768` | builder |
