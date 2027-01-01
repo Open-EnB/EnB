@@ -8,6 +8,7 @@ becomes an anchor (known to its callers and its callees) of the next round. A ch
     python tools/re/thunknames/table2002.py build [--tsv F]   make the pairs, write the table, print the summary
     python tools/re/thunknames/table2002.py test file|hidden|null   the controls and the null (below)
     python tools/re/thunknames/table2002.py names [--tsv F]   2a: the asserts and strings only the 2002 body has
+    python tools/re/thunknames/table2002.py control           2a's control: the names both builds' asserts give, and its null
     python tools/re/thunknames/table2002.py shifts [--tsv F]  2c: the member offsets that moved, by object file
     python tools/re/thunknames/table2002.py bodies ADDR [OLD] both bodies side by side, by the table's pair
 
@@ -422,6 +423,59 @@ def cmd_test(a):
     print(f'hidden control: {a.n} equal pairs hidden: right {right}, wrong {found - right}, refused {a.n - found}')
 
 
+def cmd_control(a):
+    """2a's control: every assert of a changed 2002 body, set against the retail assert at the same place of the aligned
+    bodies (the texts hidden from the alignment). The names of the 2002 text must be the retail text's. The nulls set
+    the 2002 body against the next function of the same file, and the pairs at random."""
+    data, got = load()
+    word = re.compile(r'[A-Za-z_]\w+')
+    tagged = collections.defaultdict(set)   # {our name tagged 5 by an assert or a string: the files that declare it}
+    for root, _, files in os.walk(os.path.join(paths.REPO, 'app')):
+        for f in files:
+            if f.endswith(('.cpp', '.h')):
+                for row in open(os.path.join(root, f), encoding='utf-8', errors='replace'):
+                    if re.search(r'// NAME 5 (assert|string)', row):
+                        for w in word.findall(row.split('//')[0]):
+                            tagged[w].add(f)
+
+    def places(x, b):
+        """[(the 2002 text, the retail text or None)]."""
+        shape = []
+        for side, v in (('old', b), ('new', x)):
+            sites = {r[0][-1]: r for r in data.asserts[side][v]}
+            hide = {j for r in sites.values() for j in r[0][:-1]}
+            shape.append([('ASSERT' if i in sites else r[1].split(' ')[0], sites.get(i))
+                          for i, r in enumerate(data.rows[side][v]) if i not in hide])
+        out = []
+        m = difflib.SequenceMatcher(None, [r[0] for r in shape[0]], [r[0] for r in shape[1]], False)
+        for i, j, n in m.get_matching_blocks():
+            if n >= 6:
+                out += [(shape[0][i + k][1][3], shape[1][j + k][1][3]) for k in range(n) if shape[0][i + k][1]]
+        return out
+
+    def score(pairs):
+        same = total = names = right = 0
+        for x, b in pairs:
+            for was, now in places(x, b):
+                if not was or not now:
+                    continue
+                total, same = total + 1, same + (was == now)
+                for w in set(word.findall(now)) & tagged.keys():
+                    names, right = names + 1, right + (w in word.findall(was))
+        return f'{total} aligned asserts, {same} with the same text; names our source carries at 5: {names}, {right} of them given by 2002'
+    keys = [(x, p[0]) for x, p in got.items() if p[1] == 'changed' and data.asserts['new'][x] and data.asserts['old'][p[0]]]
+    print('control:', score(keys))
+    file = collections.defaultdict(list)
+    for x, b in sorted(keys):
+        file[data.asserts['old'][b][0][2]].append((x, b))
+    other = [(v[i][0], v[(i + 1) % len(v)][1]) for v in file.values() if len(v) > 1 for i in range(len(v))]
+    print('null 1 (the next function of the file):', score(other))
+    random.seed(2002)
+    mixed = [b for _, b in keys]
+    random.shuffle(mixed)
+    print('null 2 (the pairs shuffled):', score(list(zip([x for x, _ in keys], mixed))))
+
+
 def cmd_names(a):
     """The assert expressions and strings of a 2002 body that the retail body lacks."""
     data, got = load()
@@ -508,6 +562,7 @@ def main():
     p.add_argument('--n', type=int, default=400)
     p.add_argument('--seed', type=int, default=2002)
     p.set_defaults(fn=cmd_test)
+    sub.add_parser('control').set_defaults(fn=cmd_control)
     p = sub.add_parser('bodies')
     p.add_argument('addr')
     p.add_argument('old', nargs='?')
