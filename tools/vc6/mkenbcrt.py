@@ -10,8 +10,9 @@ Why: LINK.EXE 6.00 sorts the import address table's contributions by DLL name wi
 which is not stable; the client was linked on a machine whose msvcrt.dll had VC6's qsort (the middle element as
 the pivot), this workstation's and the VMs' Windows 10 / 11 msvcrt.dll 7.0 take a median of three, so our IAT
 order (and every `call [__imp_X]` operand) differed from retail's (tools/vc6/idataorder.py). The exact link
-(build.py link --program client-exact, both stages, on the workstation) runs this LINK; every other link, the
-verify and the harness keep the installed one (D286).
+(build.py link --program client-exact, both stages) runs this LINK, in place on the workstation and from a copy in
+the link's work folder on a VM (made on the workstation only); every other link, the verify and the harness keep the
+installed one (D286).
 
 What it writes, outside the git tree (WORK, vc6.py's host scratch folder): LINK.EXE, the installed one with the
 import name `MSVCRT.dll` (RVA 0x68CAC) spelled `ENBCRT.dll`: three bytes, nothing else (the file has no checksum
