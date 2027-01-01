@@ -2038,9 +2038,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/timer_manager.h', '', 'class-view'): ('not a view',
         "the global MemberCallbackClass<T, F, A> template (table 0xAEA9F8), not AttribDirCollective's nested "
         "MemberCallbackClass (vtable 0xAEC344)"),
-    ('app/shared/auxdata/name.cpp', 'Wildcard'): ('identical code',
-        "not a budget layer: Match 0x4AD7D0 compiles identical with the static written in Match itself "
-        "(trybatch, DEV 2026-12-09); the member's function-local static gives 0x4AD870 (ret) its name"),
+    ('app/shared/auxdata/name.cpp', 'Wildcard'): ('client data',
+        "one local static, guard 0xBE3B28 and value 0xBE3B24 with one atexit 0x4AD870, shared by 0x4AD500, 0x4AD610, "
+        "0x4AD6F0 and 0x4AD7D0: one inline function's static (Match 0x4AD7D0 alone compiles the same with it in place)"),
     ('app/client/ui_option_font.cpp', 'OptionFontInterface::One_Time', 'dead-read'): ('client bytes',
         "the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's "
         "RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"),
@@ -2117,6 +2117,13 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/definition_auto_ptr.h', 'operator='): ('class semantics',
         "the pair of the user copy constructor (both re-acquire through Set): the implicit memberwise copy would "
         "share Pointer without an Acquire; no instance calls it in the client"),
+}
+
+
+HELD = {   # (file, function): a device with no client evidence that stays, because removing it loses exact pairs
+    ('app/client/sbase_info.cpp', 'Apply_Room_Flag'):
+        "the nine tests written out at the sites lose 0x47CE60 0x6987A0 0x699150 0x699330 0x6994D0 0x699830 0x69A300 "
+        "0x69A4F0 and gain 0x42A940 (2027-01-01; 44 earlier forms in attempts.csv)",
 }
 
 
@@ -2238,6 +2245,8 @@ def cmd_table(a):
             r['status'] = 'measure failed'
         elif ev:
             r['status'] = 'client-evidenced: ' + ev
+        elif (r['file'], r['function']) in HELD:
+            r['status'] = 'budget-held, source unproven: ' + HELD[(r['file'], r['function'])]
         elif r['kind'] in MEASURABLE:
             r['status'] = 'unmeasured'
         else:
