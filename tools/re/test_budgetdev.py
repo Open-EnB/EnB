@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import warnings
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -342,6 +343,10 @@ class RegisterTest(unittest.TestCase):
         st = {r['address']: r['status'] for r in read_json(B.OUT_JSON)['rows']}
         self.assertEqual(st['0x401300'], 'both exact (device not needed)')
         self.assertIn('residue unmeasured for 0x401000', st['0x401000'])
+        with mock.patch.dict(B.EVIDENCE, {('app/a.cpp', 'B::g'): ('client bytes', 'an unwind-map state')}):
+            B.cmd_table(None)                                 # no pair lost, but the client shows it: kept (0x5CC9D0)
+        st = {r['address']: r['status'] for r in read_json(B.OUT_JSON)['rows']}
+        self.assertEqual(st['0x401300'], 'no pair lost, kept, client-evidenced: client bytes: an unwind-map state')
         write_json(os.path.join(B.WORK, 'nearmiss.json'), {'app/a.cpp|1': {'file': 'app/a.cpp', 'rows': [
             B.row_key(rows[0])], 'near': {'0x401000': 'residue 4 -> 19'}, 'identical': False}})
         B.cmd_table(None)

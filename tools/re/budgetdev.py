@@ -81,7 +81,8 @@ measurement). `measure`, `forms`, `apply` and `nearmiss` re-scan each file they 
 file's current text, never stale offsets.
 
 Measured verdicts (per device row): `holds` (the file without the device loses exact pairs: listed), `free` (nothing
-lost: the device is not needed at this state of the file), `gains` (the file without it gains pairs), `error` (the
+lost: the device is not needed at this state of the file; with client evidence, such as an unwind-map state, the row
+says it is kept and `apply` leaves it), `gains` (the file without it gains pairs), `error` (the
 form did not compile). `evidence` is the client evidence for keeping the device's form (none found -> `source
 unproven`). Only `apply` edits the tree. Standard library plus trybatch / matchaudit (measure needs the VMs).
 """
@@ -1584,11 +1585,12 @@ def cmd_apply(a):
         # only devices of exact functions whose same-file callers it holds are exact too: a free device in a near
         # miss may still be that function's lever (the file check sees exact pairs, not a residue)
         exact = ledger().get(rel) or set()
-        keep = [r for r in rows if r['exact'] and all(int(h, 16) in exact for h in r.get('held', []))]
+        keep = [r for r in rows if r['exact'] and not evidence_of(r)
+                and all(int(h, 16) in exact for h in r.get('held', []))]
         for r in rows:
             if r not in keep:
-                print(f'apply {rel}: kept {r["kind"]} at line {r["lines"][0]} ({r["function"]}: not exact, or a '
-                      f'caller it holds is not)')
+                print(f'apply {rel}: kept {r["kind"]} at line {r["lines"][0]} ({r["function"]}: client-evidenced, '
+                      f'not exact, or a caller it holds is not)')
         held_back = {tuple(s) for r in rows if r not in keep for s in r['spans']}   # one pragma pair, several rows
         rows = [r for r in keep if not held_back & {tuple(s) for s in r['spans']}]
         if not rows:
@@ -2198,7 +2200,9 @@ def cmd_table(a):
         elif m and m['verdict'] == 'free' and near_hosts(r, allexact):
             r['status'], r['nearmiss'] = near_status(r, near_hosts(r, allexact), nms.get(row_key(r)) or {})
         elif m and m['verdict'] in ('free', 'gains'):
-            r['status'] = 'both exact (device not needed)' if m['verdict'] == 'free' else 'device costs pairs'
+            # pairs never see the unwind map or the object's order (0x5CC9D0: no pair lost, 117,000 image bytes lost)
+            r['status'] = ('no pair lost, kept, client-evidenced: ' + ev if ev else 'both exact (device not needed)') \
+                if m['verdict'] == 'free' else 'device costs pairs'
         elif m:
             r['status'] = 'measure failed'
         elif ev:
@@ -2219,7 +2223,7 @@ def cmd_table(a):
         if 'measure' in r:
             s['measured'] += 1
             s[r['measure']['verdict']] += 1
-            s['evidenced'] += r['status'].startswith('budget-held, client')
+            s['evidenced'] += r['status'].startswith(('budget-held, client', 'no pair lost, kept, client'))
     held = sorted({(r['file'], x) for r in rows if r.get('measure', {}).get('verdict') == 'holds'
                    for x in r['measure'].get('lost_ledger', [])})
     freesets = {k.split('|', 1)[1]: v for k, v in meas.items() if k.startswith('_freeset|')}
