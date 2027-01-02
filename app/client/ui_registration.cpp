@@ -923,7 +923,7 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	FontSysEditGadget *gadget = new FontSysEditGadget(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);  // NAME 2 builder [gadget 2]
 	value.Gadget = gadget;
 	gadget->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
-	gadget->Unknown_28(Layer);
+	gadget->Set_Layer(Layer);
 	gadget->Set_String(text, 0);
 	gadget->Unknown5C = password;
 	gadget->TextChanged = true;
@@ -1990,17 +1990,17 @@ void RegistrationInterface::Unknown_5F8DB0(bool arg)
 	if (arg) {
 		button->Set_Hidden(0);
 		if (style) {
-			style->Unknown4E4 = true;
+			style->IsMouseEnabled = true;
 			style->Set_Animation_Hidden(0);
-			style->Unknown_6D5EF0(0);
+			style->Set_Hidden_If_Shown(0);
 			style->Set_Hidden(0);
 		}
 	} else {
 		button->Set_Hidden(1);
 		if (style) {
-			style->Unknown4E4 = false;
+			style->IsMouseEnabled = false;
 			style->Set_Animation_Hidden(1);
-			style->Unknown_6D5EF0(1);
+			style->Set_Hidden_If_Shown(1);
 			style->Set_Hidden(1);
 		}
 	}

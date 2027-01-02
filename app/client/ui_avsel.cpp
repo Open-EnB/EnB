@@ -603,7 +603,7 @@ void AvatarSelectionInterface::Update_Referral_Result()
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Avatars[i]) {
-			Avatars[i]->Unknown_1C4();
+			Avatars[i]->Update_Avatar();
 		}
 	}
 	if (Unknown095 && CharacterView->Unknown_67AEA0(1)) {
@@ -728,7 +728,7 @@ void AvatarSelectionInterface::Update_Highlight()
 	if (!Unknown0F8 && !Unknown0F9 && !Unknown0FA && !Unknown0FB && !Unknown0FC && !Unknown0FD && DeletingSlot == -1 &&
 		CooldownTimer == 0.0f && !Unknown095 && !Unknown094 && !BuddyReferralUI) {
 		float x, y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		for (int i = 0; i < 5; i++) {
 			if (AvatarGadgets[i] && AvatarGadgets[i]->Is_Over(x, y) && SelectedSlot != i && y < 0.85f) {
 				highlighted = true;
@@ -807,7 +807,7 @@ void AvatarSelectionInterface::Update_Avatars(bool active)
 					CharacterView->ViewRObjs[1]->Add_Sub_Object_To_Bone(Avatars[i], name);
 					Avatars[i]->Set_Update_Mode(1);
 					AvatarGadgets[i] = new UIMeshBttnClass(Avatars[i]->Peek_Body_Obj(), *CharacterView->Get_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
-					AvatarGadgets[i]->Unknown2C_0A = true;
+					AvatarGadgets[i]->HighlightDisabled = true;
 					AvatarGadgets[i]->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(AvatarGadgets[i], i + 11, View, 1, 1);
 				}
@@ -1168,7 +1168,7 @@ void AvatarSelectionInterface::Open_Referral_Dialog()
 		Unknown64.Unknown_6870E0(ReferralButtons[i], i + 1, View, 1, 0);
 	}
 	ReferralEditBox = new FontSysEditGadget(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
-	ReferralEditBox->Unknown_28(Layer);
+	ReferralEditBox->Set_Layer(Layer);
 	ReferralEditBox->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	ReferralEditBox->Set_String("", false);
 	ReferralEditBox->Unknown5C = false;

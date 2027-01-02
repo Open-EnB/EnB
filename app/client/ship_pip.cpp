@@ -546,8 +546,8 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 			if (mouse) {
 				mouse->Set_Cursor(0x18);
 			}
-			Unknown_42ED80();
-			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
+			Center_Pointer();
+			Is_Over(Get_Pointer_X(), Get_Pointer_Y());
 			Unknown09C = PointerX;
 			Unknown0A0 = PointerY;
 			return(true);
@@ -569,8 +569,8 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 					mouse->Set_Cursor(0x16);
 				}
 			}
-			Unknown_42ED80();
-			Is_Over(Unknown_42EC90(), Unknown_42ECC0());
+			Center_Pointer();
+			Is_Over(Get_Pointer_X(), Get_Pointer_Y());
 			Unknown0A0 = PointerY;
 			return(true);
 		}

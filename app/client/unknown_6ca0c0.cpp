@@ -35,12 +35,12 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		return;
 	}
 
-	// Unknown270 is the effect clock (ms), Unknown274[0] its value at the last step. Unknown274[2], [3], [4], [5], [10]
-	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. Unknown254[k] = 2 marks a
+	// EffectTime is the effect clock (ms), EffectClocks[0] its value at the last step. EffectClocks[2], [3], [4], [5], [10]
+	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. ChangeTimers[k] = 2 marks a
 	// property changed (0 the shake offset, 1 the color, 2 the rotation (ScaleRotationAlpha[1]), 3 the alpha, 4 the scale (ScaleRotationAlpha[0]), 5 the spacing).
-	// IsComplete is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
-	int now = style->Unknown270;
-	int delta = now - style->Unknown274[0];
+	// IsComplete is 'complete' (Is_Complete), IsMeshCurrent cleared means the mesh must be rebuilt.
+	int now = style->EffectTime;	// NAME 2 builder [now 2]
+	int delta = now - style->EffectClocks[0];	// NAME 2 builder [delta 2]
 
 
 
@@ -49,41 +49,41 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 	switch (effect->EffectType) {
 
 	case FONT_EFFECT_PULSE: {
-		if (style->Unknown274[7] == 1) {
-			style->Unknown274[3] = 0;
+		if (style->EffectClocks[7] == 1) {
+			style->EffectClocks[3] = 0;
 		}
-		style->ScaleRotationAlpha[0] = (float)sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
-		style->Unknown254[4] = 2;
+		style->ScaleRotationAlpha[0] = (float)sin((float)style->EffectClocks[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
+		style->ChangeTimers[4] = 2;
 		style->IsComplete = true;
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 		break;
 	}
 
 	case FONT_EFFECT_BLINK: {
-		const int first_step = style->Unknown274[7] == 1;	// NAME 2 builder: the first step resets the blink clock
+		const int first_step = style->EffectClocks[7] == 1;	// NAME 2 builder: the first step resets the blink clock
 		if (first_step) {
-			style->Unknown274[3] = 0;
+			style->EffectClocks[3] = 0;
 		}
 		int period = (int)(500.0f / effect->Speed);
 		float half = (float)period * 0.5f;
-		float phase = (float)(style->Unknown274[3] % period);
+		float phase = (float)(style->EffectClocks[3] % period);	// NAME 2 builder [phase 2]
 		if (phase <= half) {
 			style->CurrentColor.Alpha = phase / half;
 		} else {
 			style->CurrentColor.Alpha = ((float)period - phase) / half;
 		}
-		style->Unknown254[3] = 2;
+		style->ChangeTimers[3] = 2;
 		style->IsComplete = true;
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 		break;
 	}
 
 	case FONT_EFFECT_ROTATE: {
-		if (style->Unknown274[7] == 1) {
+		if (style->EffectClocks[7] == 1) {
 			style->ScaleRotationAlpha[1] = -1.0f;
-			style->Unknown274[2] = 0;
+			style->EffectClocks[2] = 0;
 		}
-		float angle = (float)style->Unknown274[2] * effect->Speed * 0.0062831f;
+		float angle = (float)style->EffectClocks[2] * effect->Speed * 0.0062831f;	// NAME 2 builder [angle 2]
 		if (effect->Initial == effect->Intensity) {
 			style->ScaleRotationAlpha[1] = (float)-cos(angle);
 			style->IsComplete = true;
@@ -98,9 +98,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				style->ScaleRotationAlpha[1] = (float)-cos(angle);
 			}
 		}
-		style->Unknown254[2] = 2;
-		style->Unknown274[2] += delta;
-		style->Unknown4C5 = false;
+		style->ChangeTimers[2] = 2;
+		style->EffectClocks[2] += delta;
+		style->IsMeshCurrent = false;
 		break;
 	}
 
@@ -111,23 +111,23 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		} else {
 
 			if (effect->Initial < effect->Intensity) {
-				style->CurrentColor.Alpha = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial);
+				style->CurrentColor.Alpha = WWMath::Min(effect->Intensity, rate * (float)style->EffectClocks[4] + effect->Initial);
 
 
 
 			} else {
-				style->CurrentColor.Alpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4]);
+				style->CurrentColor.Alpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->EffectClocks[4]);
 
 
 
 			}
-			style->Unknown274[4] += delta;
+			style->EffectClocks[4] += delta;
 		}
 		if (style->CurrentColor.Alpha == effect->Intensity) {
 			style->IsComplete = true;
 		}
-		style->Unknown254[3] = 2;
-		style->Unknown4C5 = false;
+		style->ChangeTimers[3] = 2;
+		style->IsMeshCurrent = false;
 		break;
 	}
 
@@ -135,7 +135,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		// The letters revealed so far (Speed per 200 ms), the rest random characters (or spaces with Initial <= 0).
 
 		int length = style->Info.Text.Get_Length();	// NAME 2 builder: source text character count
-		int target = (int)((float)style->Unknown270 * effect->Speed) / 200;
+		int target = (int)((float)style->EffectTime * effect->Speed) / 200;	// NAME 2 builder [target 2]
 		int shown = min(length, target);	// NAME 2 builder: revealed character count
 		StringClass text;
 
@@ -202,8 +202,8 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 		style->Append_Ellipsis(text);
 
-		char *buffer = text.Get_Buffer(text.Get_Length()); style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing; style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
-		style->Unknown4C5 = false;
+		char *buffer = text.Get_Buffer(text.Get_Length()); style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing; style->TextureChanged = style->TextTexture.Print_Text(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
+		style->IsMeshCurrent = false;
 		rect[0] = 0;
 		rect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);
 		if (target > length) {
@@ -211,29 +211,29 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		} else {
 			style->IsComplete = false;
 		}
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 		break;
 	}
 
 	case FONT_EFFECT_SCROLL: {
-		// Position is the text's position; Unknown4DC / Unknown4E0 the x / y scale Render undoes
+		// Position is the text's position; CoordinateScaleX / CoordinateScaleY the x / y scale Render undoes
 		float step = (float)delta * effect->Speed / 50.0f;	// NAME 2 builder
 		switch (effect->Direction) {
 		case FONT_DIRECTION_UP:
 			if (style->CurrentLine > 0) {
-				// a line of a multi-line template stops at its last line's place (Unknown454)
-				style->Position.Y = WWMath::Min(style->Unknown454, step + style->Position.Y);
+				// a line of a multi-line template stops at its last line's place (LineStopY)
+				style->Position.Y = WWMath::Min(style->LineStopY, step + style->Position.Y);
 
 
 
 			} else {
-				style->Position.Y = step / style->Unknown4E0 + style->Position.Y;
+				style->Position.Y = step / style->CoordinateScaleY + style->Position.Y;
 			}
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 			break;
 		case FONT_DIRECTION_DOWN:
-			style->Position.Y = style->Position.Y - step / style->Unknown4E0;
-			style->Unknown4C5 = false;
+			style->Position.Y = style->Position.Y - step / style->CoordinateScaleY;
+			style->IsMeshCurrent = false;
 			break;
 		case FONT_DIRECTION_LEFT:
 			if (style->Object != NULL) {
@@ -241,9 +241,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				RefCountPtr<RenderObjClass> attach = Create_Get(style->Object->Get_Sub_Object_By_Name(style->Info.Attach));
 
 				if (attach == NULL || style->Info.WrapWidth != 0.0f) {
-					float move = step / style->Unknown4DC;
+					float move = step / style->CoordinateScaleX;	// NAME 2 builder [move 2]
 					style->Position.X = style->Position.X - move;
-					style->Unknown4C5 = false;
+					style->IsMeshCurrent = false;
 					if (style->Info.WrapWidth > 0.0f) {
 						style->ScrollDistance = move + style->ScrollDistance;
 						float wrap = style->Info.WrapWidth * 640.0f;
@@ -255,12 +255,12 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				} else {
 					AABoxClass bounds = attach->Get_Bounding_Box();	// NAME 2 builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30)
 					float width, height;
-					style->Unknown_6D5B10(width, height);
+					style->Get_Text_Size(width, height);
 					int box = (int)(bounds.Extent.X * 1.9f);	// NAME 2 builder: the box's width on screen, 1.9 times its X extent
 					if (width > (float)box) {
-						float move = step / style->Unknown4DC;
+						float move = step / style->CoordinateScaleX;	// NAME 2 builder [move 2]
 						style->Position.X = style->Position.X - move;
-						style->Unknown4C5 = false;
+						style->IsMeshCurrent = false;
 						style->ScrollDistance = move + style->ScrollDistance;
 						if (style->ScrollDistance > width) {
 							float sum = width;	// NAME 2 builder: total wrap shift (width + the box's width)
@@ -273,8 +273,8 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 			}
 			break;
 		case FONT_DIRECTION_RIGHT:
-			style->Position.X = step / style->Unknown4DC + style->Position.X;
-			style->Unknown4C5 = false;
+			style->Position.X = step / style->CoordinateScaleX + style->Position.X;
+			style->IsMeshCurrent = false;
 			break;
 		}
 		break;
@@ -282,12 +282,12 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_MOVE: {
 		// toward Info.Target (screen fractions), relative to the object's position
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 		float step = (float)delta * effect->Speed / 50.0f;	// NAME 2 builder
 		Vector3 pos;	// NAME 2 builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B)
 		if (style->UseAbsolutePosition) {
-			pos.X = style->Unknown464.X;
-			pos.Y = style->Unknown464.Y;
+			pos.X = style->AbsolutePosition.X;
+			pos.Y = style->AbsolutePosition.Y;
 		} else {
 			pos = style->Get_Position();
 		}
@@ -298,9 +298,9 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 			style->IsComplete = true;
 			return;
 		}
-		const float x_step = step / style->Unknown4DC;	// NAME 2 builder: horizontal movement in text coordinates
+		const float x_step = step / style->CoordinateScaleX;	// NAME 2 builder: horizontal movement in text coordinates
 		style->Position.X = Approach(style->Position.X, x, x_step);
-		style->Position.Y = Approach(style->Position.Y, y, step / style->Unknown4E0);
+		style->Position.Y = Approach(style->Position.Y, y, step / style->CoordinateScaleY);
 		style->IsComplete = false;
 		break;
 	}
@@ -313,24 +313,24 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		} else {
 			const bool growing = effect->Initial < effect->Intensity;	// NAME 2 builder: initial scale is below the target
 			if (growing) {
-				style->ScaleRotationAlpha[0] = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);
+				style->ScaleRotationAlpha[0] = WWMath::Min(effect->Intensity, rate * (float)style->EffectClocks[5] + effect->Initial);
 
 
 
 			} else if (effect->Initial > effect->Intensity) {
-				style->ScaleRotationAlpha[0] = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[5]);
+				style->ScaleRotationAlpha[0] = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->EffectClocks[5]);
 
 
 
 			}
-			style->Unknown274[5] += delta;
+			style->EffectClocks[5] += delta;
 		}
 		const bool at_target = style->ScaleRotationAlpha[0] == effect->Intensity;	// NAME 2 builder: current scale has reached the target
 		if (at_target) {
 			style->IsComplete = true;
 		}
-		style->Unknown254[4] = 2;
-		style->Unknown4C5 = false;
+		style->ChangeTimers[4] = 2;
+		style->IsMeshCurrent = false;
 		break;
 	}
 
@@ -341,11 +341,11 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		style->IsComplete = false;
 		int amount;
 		if (effect->EffectType == FONT_EFFECT_WIPE) {
-			int value = (int)((float)style->Unknown270 * effect->Speed / 100.0f);	// NAME 2 builder
+			int value = (int)((float)style->EffectTime * effect->Speed / 100.0f);	// NAME 2 builder
 			amount = max(1, value);
 		} else {
 			int length = style->Info.Text.Get_Length();
-			int target = (int)((float)style->Unknown270 * effect->Speed) / 200;
+			int target = (int)((float)style->EffectTime * effect->Speed) / 200;	// NAME 2 builder [target 2]
 			int shown = min(length, target);	// NAME 2 builder: revealed character count
 			StringClass text(style->Info.Text.Get_Buffer(length));
 			if (effect->Direction == FONT_DIRECTION_RIGHT) {
@@ -371,7 +371,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != style->TextRect[0]) style->Unknown4C5 = false;
+				if (old != style->TextRect[0]) style->IsMeshCurrent = false;
 				break;
 			}
 			case FONT_DIRECTION_RIGHT: {
@@ -382,7 +382,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != rect[1]) style->Unknown4C5 = false;
+				if (old != rect[1]) style->IsMeshCurrent = false;
 				break;
 			}
 			case FONT_DIRECTION_UP: {
@@ -393,7 +393,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != rect[2]) style->Unknown4C5 = false;
+				if (old != rect[2]) style->IsMeshCurrent = false;
 				break;
 			}
 			case FONT_DIRECTION_DOWN: {
@@ -404,7 +404,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != val) style->Unknown4C5 = false;
+				if (old != val) style->IsMeshCurrent = false;
 				break;
 			}
 			}
@@ -419,7 +419,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != rect[1]) style->Unknown4C5 = false;
+				if (old != rect[1]) style->IsMeshCurrent = false;
 				break;
 			}
 			case FONT_DIRECTION_RIGHT: {
@@ -430,7 +430,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != rect[0]) style->Unknown4C5 = false;
+				if (old != rect[0]) style->IsMeshCurrent = false;
 				break;
 			}
 			case FONT_DIRECTION_UP: {
@@ -442,7 +442,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != value) style->Unknown4C5 = false;
+				if (old != value) style->IsMeshCurrent = false;
 				break;
 			}
 			case FONT_DIRECTION_DOWN: {
@@ -453,7 +453,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 				if (at_limit) {
 					style->IsComplete = true;
 				}
-				if (old != rect[2]) style->Unknown4C5 = false;
+				if (old != rect[2]) style->IsMeshCurrent = false;
 				break;
 			}
 			}
@@ -463,19 +463,19 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_GLOW: {
 		// the brighter of the two colors, channel by channel
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 
 
 		style->TargetColor.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->ColorIndex]->RGB.X)) * 0.00392156f;
 		style->TargetColor.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->ColorIndex]->RGB.Y)) * 0.00392156f;
 		style->TargetColor.Color[2] = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->ColorIndex]->RGB.Z)) * 0.00392156f;
-		style->Unknown254[1] = 2;
+		style->ChangeTimers[1] = 2;
 		break;
 	}
 
 	case FONT_EFFECT_DROP: {
-		style->Unknown444 = 1;
-		style->Unknown418 = (int)effect->Offset.X;
+		style->DropLayer = 1;
+		style->DropOffsetX = (int)effect->Offset.X;
 		style->DropOffsetY = (int)effect->Offset.Y;
 		style->IsComplete = true;
 		break;
@@ -483,43 +483,43 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 
 	case FONT_EFFECT_CYCLE: {
 		// between the two colors on a sine
-		style->Unknown4C5 = false;
-		const int first_step = style->Unknown274[7] == 1;	// NAME 2 builder: the first step resets the color cycle clock
+		style->IsMeshCurrent = false;
+		const int first_step = style->EffectClocks[7] == 1;	// NAME 2 builder: the first step resets the color cycle clock
 		if (first_step) {
-			style->Unknown274[3] = 0;
+			style->EffectClocks[3] = 0;
 		}
 		const ColorInfo *second = style->Colors[1];	// NAME 2 builder
 		const ColorInfo *current = style->Colors[style->ColorIndex];	// NAME 2 builder
-		float wave = sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f);
+		float wave = sin((float)style->EffectClocks[3] * effect->Speed * 0.0062831f);	// NAME 2 builder [wave 2]
 		TPoint3D<int> half = (second->RGB - current->RGB) / 2;
 		TPoint3D<int> mid = (second->RGB + current->RGB) / 2;	// NAME 2 builder: midpoint RGB between second and current color
 		style->TargetColor.Color.X = (half.X * wave + mid.X) * 0.00392156f;
 		style->TargetColor.Color.Y = (half.Y * wave + mid.Y) * 0.00392156f;
 		style->TargetColor.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;
-		style->Unknown254[1] = 2;
+		style->ChangeTimers[1] = 2;
 		break;
 	}
 
 	case FONT_EFFECT_TOGGLE: {
 		// toward the second color
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 		const ColorInfo *second = style->Colors[1];	// NAME 2 builder
 		float step = (float)delta * effect->Speed / 100.0f;	// NAME 2 builder
 		style->TargetColor.Color.X = Approach(style->TargetColor.Color.X, (float)second->RGB.X * 0.00392156f, step);
 		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
 		style->TargetColor.Color.Z = Approach(style->TargetColor.Color.Z, (float)second->RGB.Z * 0.00392156f, step);
-		style->Unknown254[1] = 2;
+		style->ChangeTimers[1] = 2;
 		style->IsComplete = true;
 		break;
 	}
 
 	case FONT_EFFECT_SHAKE: {
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 		float dx = (float)rand() * effect->Intensity * (1.0f / 32768.0f);
 		float dy = (float)rand() * effect->Intensity * (1.0f / 32768.0f);
-		style->Unknown488[0] = effect->Intensity * 0.5f - dx;
-		style->Unknown488.Y = effect->Intensity * 0.5f - dy;
-		style->Unknown254[0] = 2;
+		style->EffectOffset[0] = effect->Intensity * 0.5f - dx;
+		style->EffectOffset.Y = effect->Intensity * 0.5f - dy;
+		style->ChangeTimers[0] = 2;
 		style->IsComplete = true;
 		break;
 	}
@@ -527,37 +527,37 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 	case FONT_EFFECT_REVERT: {
 		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
 		float step = (float)delta * effect->Speed / 1000.0f;	// NAME 2 builder
-		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
+		const int restore_scale = style->ChangeTimers[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
 			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_alpha = style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
+		const int restore_alpha = style->ChangeTimers[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
 		if (restore_alpha) {
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_rotation = style->Unknown254[2] == 0 && style->ScaleRotationAlpha[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
+		const int restore_rotation = style->ChangeTimers[2] == 0 && style->ScaleRotationAlpha[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
 		if (restore_rotation) {
 			style->ScaleRotationAlpha[1] = Approach(style->ScaleRotationAlpha[1], -1.0f, step);
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_line_y = style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y;	// NAME 2 builder: the current line returns to its original Y
+		const int restore_line_y = style->CurrentLine > 0 && style->EffectClocks[7] == 0 && style->Position.Y != style->HomePosition.Y;	// NAME 2 builder: the current line returns to its original Y
 		if (restore_line_y) {
-			style->Position.Y = style->Unknown470.Y;
-			style->Unknown4C5 = false;
+			style->Position.Y = style->HomePosition.Y;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_line_x = style->Unknown274[7] == 0 && style->Position.X != style->Unknown470.X;	// NAME 2 builder: the text returns to its original X
+		const int restore_line_x = style->EffectClocks[7] == 0 && style->Position.X != style->HomePosition.X;	// NAME 2 builder: the text returns to its original X
 		if (restore_line_x) {
-			style->Position[0] = style->Unknown470.X;
+			style->Position[0] = style->HomePosition.X;
 			style->ScrollDistance = 0;
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_font = style->FontIndex == 1 && style->Unknown274[7] == 0;	// NAME 2 builder: the first font is restored
+		const int restore_font = style->FontIndex == 1 && style->EffectClocks[7] == 0;	// NAME 2 builder: the first font is restored
 		if (restore_font) {
 			style->FontIndex = 0;
-			style->Unknown_6CE4E0(0);
-			style->Unknown4C5 = false;
+			style->Set_Font(0);
+			style->IsMeshCurrent = false;
 		}
 		break;
 	}
@@ -565,45 +565,45 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 	case FONT_EFFECT_SCROLL_REVERT: {
 		// as REVERT, the vertical position only
 		float step = (float)delta * effect->Speed / 1000.0f;	// NAME 2 builder
-		const int restore_scale = style->Unknown254[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
+		const int restore_scale = style->ChangeTimers[4] == 0 && style->ScaleRotationAlpha[0] != 1.0f;	// NAME 2 builder: undriven scale returns to 1
 		if (restore_scale) {
 			style->ScaleRotationAlpha[0] = Approach(style->ScaleRotationAlpha[0], 1.0f, step);
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_alpha = style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
+		const int restore_alpha = style->ChangeTimers[3] == 0 && style->CurrentColor.Alpha != 1.0f;	// NAME 2 builder: undriven alpha returns to 1
 		if (restore_alpha) {
 			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_rotation = style->Unknown254[2] == 0 && style->ScaleRotationAlpha[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
+		const int restore_rotation = style->ChangeTimers[2] == 0 && style->ScaleRotationAlpha[1] != -1.0f;	// NAME 2 builder: undriven rotation returns to -1
 		if (restore_rotation) {
 			style->ScaleRotationAlpha[1] = Approach(style->ScaleRotationAlpha[1], -1.0f, step);
-			style->Unknown4C5 = false;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_line_y = style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y;	// NAME 2 builder: the current line returns to its original Y
+		const int restore_line_y = style->CurrentLine > 0 && style->EffectClocks[7] == 0 && style->Position.Y != style->HomePosition.Y;	// NAME 2 builder: the current line returns to its original Y
 		if (restore_line_y) {
-			style->Position.Y = style->Unknown470.Y;
-			style->Unknown4C5 = false;
+			style->Position.Y = style->HomePosition.Y;
+			style->IsMeshCurrent = false;
 		}
-		const int restore_font = style->FontIndex == 1 && style->Unknown274[7] == 0;	// NAME 2 builder: the first font is restored
+		const int restore_font = style->FontIndex == 1 && style->EffectClocks[7] == 0;	// NAME 2 builder: the first font is restored
 		if (restore_font) {
 			style->FontIndex = 0;
-			style->Unknown_6CE4E0(0);
-			style->Unknown4C5 = false;
+			style->Set_Font(0);
+			style->IsMeshCurrent = false;
 		}
 		break;
 	}
 
 	case FONT_EFFECT_SWITCH: {
 		// to the other font (Info.FontType[1]) once, at the effect's start
-		const bool switch_font = style->Unknown274[9] == 0 || (style->Unknown274[7] == 1 && style->Unknown274[8] == 0);	// NAME 2 builder: the effect changes the active font
+		const bool switch_font = style->EffectClocks[9] == 0 || (style->EffectClocks[7] == 1 && style->EffectClocks[8] == 0);	// NAME 2 builder: the effect changes the active font
 		if (switch_font) {
 			style->FontIndex = 1 - style->FontIndex;
-			style->Unknown_6CE4E0(style->FontIndex);
+			style->Set_Font(style->FontIndex);
 		}
 		style->IsComplete = true;
-		style->Unknown4C5 = false;
-		style->Unknown274[9]++;
+		style->IsMeshCurrent = false;
+		style->EffectClocks[9]++;
 		break;
 	}
 
@@ -612,61 +612,61 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 		float rate = effect->Speed / 20.0f;	// NAME 2 builder
 		float spacing;
 		if (effect->Initial < effect->Intensity) {
-			spacing = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[10] + effect->Initial);
+			spacing = WWMath::Min(effect->Intensity, rate * (float)style->EffectClocks[10] + effect->Initial);
 
 
 		} else {
-			spacing = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[10]);
+			spacing = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->EffectClocks[10]);
 
 
 		}
-		style->Unknown448 = (int)spacing;
-		int &xs = style->Unknown448; style->Font->Set_XSpacing(xs);	// NAME 2 builder: alias read keeps the client's reload after the direct store (0x6CBEC7)
+		style->StretchSpacing = (int)spacing;
+		int &xs = style->StretchSpacing; style->Font->Set_XSpacing(xs);	// NAME 2 builder: alias read keeps the client's reload after the direct store (0x6CBEC7)
 		StringClass text(style->Info.Text);
 		style->Append_Ellipsis(text);
 
 
-		char *buffer = text.Get_Buffer(text.Get_Length()); style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
+		char *buffer = text.Get_Buffer(text.Get_Length()); style->TextureChanged = style->TextTexture.Print_Text(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
 		rect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);
 		style->TextRect[3] = style->TextHeight = style->Font->Get_Height();
-		style->Unknown274[10] += delta;
-		if ((float)style->Unknown448 == effect->Intensity) {
+		style->EffectClocks[10] += delta;
+		if ((float)style->StretchSpacing == effect->Intensity) {
 			style->IsComplete = true;
 		}
-		style->Unknown254[5] = 2;
-		bool &dirty = style->Unknown4C5; dirty = false;	// NAME 2 builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097)
+		style->ChangeTimers[5] = 2;
+		bool &dirty = style->IsMeshCurrent; dirty = false;	// NAME 2 builder: alias store pins IsMeshCurrent = false below ~StringClass's lea (0x6CC097)
 		break;
 	}
 
 	case FONT_EFFECT_STAY: {
-		// Time seconds (negative: until the others complete), then the next stage of the text's life (Unknown440)
+		// Time seconds (negative: until the others complete), then the next stage of the text's life (EffectPhase)
 		int limit = (int)(effect->Time * 1000.0f);
 		bool timed_out = now >= limit && limit >= 0;	// NAME 2 builder: whether positive stay time has elapsed
 		bool all_done = limit < 0 && style->IsComplete;
 		if (!timed_out && !all_done) {
 			break;
 		}
-		const int elapsed = style->Unknown274[11] + delta;	// NAME 2 builder: time accumulated in STAY
+		const int elapsed = style->EffectClocks[11] + delta;	// NAME 2 builder: time accumulated in STAY
 		if (elapsed >= (style->LineCount - style->CurrentLine) * (style->Info.TimeSpacing * 1000.0f)
 			|| style->Info.Spacing >= 0.0f) {
 			style->Reset_Effects();
-			style->Unknown274[2] = 0;
-			style->Unknown274[3] = 0;
-			style->Unknown274[1] = 0;
-			style->Unknown274[4] = 0;
-			style->Unknown274[9] = 0;
-			style->Unknown274[10] = 0;
-			style->Unknown274[11] = 0;
+			style->EffectClocks[2] = 0;
+			style->EffectClocks[3] = 0;
+			style->EffectClocks[1] = 0;
+			style->EffectClocks[4] = 0;
+			style->EffectClocks[9] = 0;
+			style->EffectClocks[10] = 0;
+			style->EffectClocks[11] = 0;
 			if (all_done) {
-				style->Unknown270 = 0;
-				style->Unknown274[0] = 0;
+				style->EffectTime = 0;
+				style->EffectClocks[0] = 0;
 				const int phase = style->Get_Effect_Phase();	// NAME 2 builder: current effect phase
 				if (phase == 2) {
-					// the last stage: Unknown450 says what then (0 again, 1 hide, 2 remove)
-					const int action = style->Unknown450;	// NAME 2 builder: the configured action after the last phase
+					// the last stage: EndAction says what then (0 again, 1 hide, 2 remove)
+					const int action = style->EndAction;	// NAME 2 builder: the configured action after the last phase
 					switch (action) {
 					case 0:
-						style->Unknown440 = 0;
+						style->EffectPhase = 0;
 						break;
 					case 1:
 						style->Set_Hidden(1);
@@ -677,7 +677,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 					}
 				} else {
 					const int next_phase = (style->Get_Effect_Phase() + 1) % 3;	// NAME 2 builder: the next of the three effect phases
-					style->Unknown440 = next_phase;
+					style->EffectPhase = next_phase;
 				}
 				if (style->RestoreText) {
 					// the text saved in Unknown2F0 back
@@ -686,15 +686,15 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 					style->Append_Ellipsis(text);
 
 
-					char *buffer = text.Get_Buffer(text.Get_Length()); style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing; style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
+					char *buffer = text.Get_Buffer(text.Get_Length()); style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing; style->TextureChanged = style->TextTexture.Print_Text(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
 					rect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);
 					style->TextRect[3] = style->TextHeight = style->Font->Get_Height();
 				}
 			} else {
 				style->ScaleRotationAlpha[1] = -1.0f;
-				style->Unknown270 -= limit;
-				style->Unknown274[0] -= limit;
-				style->Unknown440++;
+				style->EffectTime -= limit;
+				style->EffectClocks[0] -= limit;
+				style->EffectPhase++;
 			}
 			rect[0] = 0;
 			rect[1] = style->TextWidth;
@@ -702,14 +702,14 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 			style->Set_Complete(false);
 			rect[3] = style->TextHeight;
 			style->Clear_Revealed_Letters();
-			int *changed = style->Unknown254; changed[0] = 0;
+			int *changed = style->ChangeTimers; changed[0] = 0;	// NAME 2 builder [changed 2]
 			changed[1] = 0;
 			changed[2] = 0;
 			changed[3] = 0;
 			changed[4] = 0;
 			changed[5] = 0;
 		} else {
-			style->Unknown274[11] += delta;
+			style->EffectClocks[11] += delta;
 		}
 		break;
 	}
@@ -724,7 +724,7 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 #include "wwprofile.h"
 #include "..\..\wwlib\wwstring.h"
 #include <string.h>
-#include "..\input\input.h"	// Unknown_42EC60, Unknown_42ECF0
+#include "..\input\input.h"	// Is_Key_Down, Get_Pointer_Position
 
 // (ColorInfo / EffectsInfo: fontdatabase.h's; blank lines keep the assert's __LINE__)
 
@@ -752,38 +752,38 @@ void FontSys::Update_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 // its effect changed (+0x488 the offset, +0x27C, +0x4A4 the colour from Colors[+0x44C], +0x284, +0x288, and +0x29C
 // with the text rebuilt from Info.Text, "..." added while +0x406 says the line is clipped).
 // Exact: Font.Peek() read once, the buffer in a local for both calls, the "..." through Append_Ellipsis (C63, run 2026-12-03-night: the shared layer in place of the file-local Add_Dots)
-void FontSys::Unknown_6CCE60()
+void FontSys::Update_Effect_Timers()
 {
-	if (Unknown254[0] > 0 && --Unknown254[0] == 0) {
-		Unknown488[0] = 0;
-		Unknown488[1] = 0;
-		Unknown488[2] = 0;
+	if (ChangeTimers[0] > 0 && --ChangeTimers[0] == 0) {
+		EffectOffset[0] = 0;
+		EffectOffset[1] = 0;
+		EffectOffset[2] = 0;
 	}
-	if (Unknown254[2] > 0 && --Unknown254[2] == 0) {
-		Unknown274[2] = 0;
+	if (ChangeTimers[2] > 0 && --ChangeTimers[2] == 0) {
+		EffectClocks[2] = 0;
 	}
-	if (Unknown254[1] > 0 && --Unknown254[1] == 0) {
+	if (ChangeTimers[1] > 0 && --ChangeTimers[1] == 0) {
 		ColorInfo *&color = Colors[ColorIndex];	// NAME 2 builder
 		// the target colour: the current ini colour, 0..255 as 0..1
 		TargetColor.Color.X = (float)color->RGB.X * 0.00392156f;
 		TargetColor.Color.Y = (float)color->RGB.Y * 0.00392156f;
 		TargetColor.Color.Z = (float)color->RGB.Z * 0.00392156f;
 	}
-	if (Unknown254[3] > 0 && --Unknown254[3] == 0) {
-		Unknown274[4] = 0;
+	if (ChangeTimers[3] > 0 && --ChangeTimers[3] == 0) {
+		EffectClocks[4] = 0;
 	}
-	if (Unknown254[4] > 0 && --Unknown254[4] == 0) {
-		Unknown274[5] = 0;
+	if (ChangeTimers[4] > 0 && --ChangeTimers[4] == 0) {
+		EffectClocks[5] = 0;
 	}
-	if (Unknown254[5] > 0 && --Unknown254[5] == 0) {
-		Unknown274[10] = 0;
+	if (ChangeTimers[5] > 0 && --ChangeTimers[5] == 0) {
+		EffectClocks[10] = 0;
 		StringClass text = Info.Text;	// NAME 2 builder
 		Append_Ellipsis(text);
 
 
 		const char *buf = text.Get_Buffer(text.Get_Length());	// NAME 2 builder
 		Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing;	// FontSys is Font32Bit's friend  // NAME 2 builder
-		Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buf, 0);
+		TextureChanged = TextTexture.Print_Text(&Font, buf, 0);
 		TextRect[1] = TextWidth = Font->String_Pixel_Width(buf);
 		TextRect[3] = TextHeight = Font->Get_Height();
 	}
@@ -795,24 +795,24 @@ void FontSys::Unknown_6CCE60()
 // Exact: each branch has its own success tail (the client inlines the last Play copy further), a Vector3 sum for the box centre.
 bool FontSys::Is_Mouse_Over()
 {
-	if (Unknown440 != 1 || Unknown250 == 0 || !Unknown4E4) {
+	if (EffectPhase != 1 || MouseArea == 0 || !IsMouseEnabled) {
 		return false;
 	}
 	float sx = (float)Width * 0.0015625f;		// 1 / 640  // NAME 2 builder
 	float sy = (float)Height * 0.0020833334f;	// 1 / 480  // NAME 2 builder
 	float x;	// NAME 2 builder
 	float y;	// NAME 2 builder
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	x = (float)Width * x - (float)(Width / 2);
 	y = (float)(Height / 2) - (float)Height * y;
-	if (Unknown250 == 1) {
-		if ((float)Unknown430[3] * sy < y && (float)Unknown430[2] * sy > y &&
-			(float)Unknown430[0] * sx < x && (float)Unknown430[1] * sx > x) {
-			if (++Unknown274[7] == 1) {
+	if (MouseArea == 1) {
+		if ((float)ClipRect[3] * sy < y && (float)ClipRect[2] * sy > y &&
+			(float)ClipRect[0] * sx < x && (float)ClipRect[1] * sx > x) {
+			if (++EffectClocks[7] == 1) {
 				if (SoundEnabled) {
 					TheFontSoundManager->Play(Info.SoundOver);
 				}
-				Unknown274[1] = 0;
+				EffectClocks[1] = 0;
 			}
 			return true;
 		}
@@ -826,7 +826,7 @@ bool FontSys::Is_Mouse_Over()
 		}
 		Vector3 pos;	// NAME 2 builder
 		if (UseAbsolutePosition) {
-			pos = Unknown464 + Position;
+			pos = AbsolutePosition + Position;
 		} else {
 			pos = Get_Position() + Position;
 		}
@@ -843,46 +843,46 @@ bool FontSys::Is_Mouse_Over()
 			x = (float)a + x;
 		}
 		if (pos.Y - (float)b < y && y < pos.Y + (float)b && pos.X - (float)a < x && pos.X + (float)a > x) {
-			if (++Unknown274[7] == 1) {
+			if (++EffectClocks[7] == 1) {
 				if (SoundEnabled) {
 					TheFontSoundManager->Play(Info.SoundOver);
 				}
-				Unknown274[1] = 0;
+				EffectClocks[1] = 0;
 			}
 			return true;
 		}
 	}
-	Unknown274[7] = 0;
+	EffectClocks[7] = 0;
 	return false;
 }
 
 // 0x6CD6F0: true while the click effects run (+0x294 ms, from Info.TriggerTime): +0x250 2 starts them on button 1 down
 // over the text (0x6CD180's +0x290), 1 while +0x301 is set; the start resets the timers and plays Info.SoundClick.
-bool FontSys::Unknown_6CD6F0()
+bool FontSys::Is_Mouse_Clicked()
 {
-	if (Unknown440 != 1) {
+	if (EffectPhase != 1) {
 		return false;
 	}
-	if (Unknown250 == 0) {
+	if (MouseArea == 0) {
 		return false;
 	}
-	if (Unknown250 == 2 && Unknown274[8] > 0) {
+	if (MouseArea == 2 && EffectClocks[8] > 0) {
 		return true;
 	}
-	if (Unknown250 == 1 && Unknown274[8] > 0) {
-		if (Unknown301) {
+	if (MouseArea == 1 && EffectClocks[8] > 0) {
+		if (IsSelected) {
 			return true;
 		}
-		Unknown274[8] = 0;
+		EffectClocks[8] = 0;
 		return false;
 	}
-	if ((Unknown250 == 1 && Unknown301) || (Unknown250 == 2 && Unknown_42EC60(1, 0) && Unknown274[7] > 0)) {
-		Unknown274[8] = (int)(Info.TriggerTime * 1000.0f);
-		Unknown270 = 0;
-		Unknown274[0] = 0;
-		Unknown274[9] = 0;
-		Unknown274[10] = 0;
-		Unknown274[1] = 0;
+	if ((MouseArea == 1 && IsSelected) || (MouseArea == 2 && Is_Key_Down(1, 0) && EffectClocks[7] > 0)) {
+		EffectClocks[8] = (int)(Info.TriggerTime * 1000.0f);
+		EffectTime = 0;
+		EffectClocks[0] = 0;
+		EffectClocks[9] = 0;
+		EffectClocks[10] = 0;
+		EffectClocks[1] = 0;
 		RevealedCount = 0;
 		Set_Complete(false);
 		for (int i = 0; i < 0xFF; i++) {	// NAME 2 builder
@@ -903,32 +903,32 @@ bool FontSys::Unknown_6CD6F0()
 void FontSys::Trigger_Effect(int index, float time)
 {
 	int slot; if (index < 0) { slot = 0; } else { int clamped = index; if (index > 3) { clamped = 3; } slot = clamped; }	// NAME 2 builder [slot, clamped]: the effect's slot and the index clamped to 0..3
-	Unknown274[12 + slot] = (int)(time * 1000.0f);
+	EffectClocks[12 + slot] = (int)(time * 1000.0f);
 	EffectsInfo *effect = Effects[5][index];	// NAME 2 builder
 	if (effect == NULL) {
 		return;
 	}
 	switch (effect->EffectType) {
 		case 20:	// STRETCH
-			Unknown274[10] = 0;
+			EffectClocks[10] = 0;
 			break;
 		case 19:	// SWITCH
-			Unknown274[9] = 0;
+			EffectClocks[9] = 0;
 			break;
 		case 1:		// PULSE
-			Unknown274[3] = 0;
+			EffectClocks[3] = 0;
 			break;
 		case 3:		// ROTATE
-			Unknown274[2] = 0;
+			EffectClocks[2] = 0;
 			break;
 		case 4:		// FADE
-			Unknown270 = 0;
-			Unknown274[0] = 0;
-			Unknown274[4] = 0;
+			EffectTime = 0;
+			EffectClocks[0] = 0;
+			EffectClocks[4] = 0;
 			break;
 		case 5:		// RANDLETTER
-			Unknown270 = 0;
-			Unknown274[0] = 0;
+			EffectTime = 0;
+			EffectClocks[0] = 0;
 			RevealedCount = 0;
 			Set_Complete(false);
 			for (slot = 0; slot < 0xFF; slot++) {
@@ -940,7 +940,7 @@ void FontSys::Trigger_Effect(int index, float time)
 
 // 0x6CDAB0: an EffectOn effect's starting state, for Change_Text (ROTATE turns the y scale over, FADE starts at its
 // Initial alpha, RANDLETTER clears the shown letters, SCROLL puts the text back at Info.Offset, SCALE starts at Initial).
-void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: fontsys.h names the function
+void FontSys::Init_Effect(EffectsInfo *effect)	// NAME 2 builder [effect 2]
 {
 	if (effect == NULL) {
 		return;
@@ -955,14 +955,14 @@ void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: 
 			break;
 		case 4:		// FADE
 			CurrentColor.Alpha = effect->Initial;
-			Unknown274[4] = 0;
+			EffectClocks[4] = 0;
 			break;
 		case 9:		// SCALE
 			ScaleRotationAlpha[0] = effect->Initial;
-			Unknown274[5] = 0;
+			EffectClocks[5] = 0;
 			break;
 		case 5:		// RANDLETTER
-			Unknown270 = 0;
+			EffectTime = 0;
 			RevealedCount = 0;
 			{
 				for (int i = 0; i < 0xFF; i++) LetterRevealed[i] = 0;	// NAME 2 builder
@@ -989,32 +989,32 @@ void FontSys::Unknown_6CDAB0(EffectsInfo *effect)	// NAME 1 neutral [effect 2]: 
 
 
 // 0x6CDBC0: the client's profile label 'FontSys::Change_Text'. The new text (NULL or empty is " ") into +0x2F0 and Info.Text,
-// rendered into +0x2D0's texture when it changed, the text rectangle from the font. With unknown set the effects
+// rendered into +0x2D0's texture when it changed, the text rectangle from the font. With restart set the effects
 // start over (1: every effect state reset first; else, with EffectOff effects, the style only goes to state 2: the
 // off effects run first); without it the text is replaced in place (the position x back to +0x470's).
-void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text 2, unknown 1]: the client's profile label
+void FontSys::Change_Text(const char *text, int restart)	// NAME 2 builder [text 2, restart 2]: the client's profile label
 {
 	WWPROFILE("FontSys::Change_Text");
-	if (unknown == 0) {
+	if (restart == 0) {
 		Invalidate_Cached_Bounding_Volumes();
 		if (text == NULL) {
 			SavedText = " ";
 			Font->XSpacing = Font->MinXSpacing;
-			Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, SavedText, 0);
-			Unknown4C5 = false;
+			TextureChanged = TextTexture.Print_Text(&Font, SavedText, 0);
+			IsMeshCurrent = false;
 		} else if (SavedText != text) {
 			SavedText = text;
 			if (SavedText.Is_Empty()) {
 				SavedText = " ";
 			}
 			Font->XSpacing = Font->MinXSpacing;
-			Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, SavedText, 0);
-			Unknown4C5 = false;
+			TextureChanged = TextTexture.Print_Text(&Font, SavedText, 0);
+			IsMeshCurrent = false;
 		}
 		Info.Text = SavedText;
 		TextRect[1] = TextWidth = Font->String_Pixel_Width(SavedText);
 		TextRect[3] = TextHeight = Font->Get_Height();
-		Position.X = Unknown470.X;
+		Position.X = HomePosition.X;
 		ScrollDistance = 0;
 	} else {
 		Invalidate_Cached_Bounding_Volumes();
@@ -1027,14 +1027,14 @@ void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text
 		if (SavedText.Is_Empty()) {
 			SavedText = " ";
 		}
-		if ((Effects[2][0] == NULL && Effects[2][1] == NULL && Effects[2][2] == NULL) || unknown == 1) {
-			if (unknown == 1) {
-				Unknown444 = 0;
+		if ((Effects[2][0] == NULL && Effects[2][1] == NULL && Effects[2][2] == NULL) || restart == 1) {
+			if (restart == 1) {
+				DropLayer = 0;
 				ScaleRotationAlpha[0] = 1.0f;
 				ScaleRotationAlpha[1] = -1.0f;
-				Unknown488[0] = 0;
-				Unknown488[1] = 0;
-				Unknown488[2] = 0;
+				EffectOffset[0] = 0;
+				EffectOffset[1] = 0;
+				EffectOffset[2] = 0;
 				if (Colors[0] != NULL) {
 					FontStyleColorStruct *color = &CurrentColor;	// NAME 2 builder: the style colour restored from the font definition
 					color->Color.Set(
@@ -1053,26 +1053,26 @@ void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text
 				for (int j = 0; j < 0xFF; j++) {	// NAME 2 builder
 					LetterRevealed[j] = 0;
 				}
-				((UnknownFontSys254Struct *)Unknown254)->Reset();
+				((UnknownFontSys254Struct *)ChangeTimers)->Reset();
 			}
-			Unknown440 = 0;
+			EffectPhase = 0;
 			if (Info.Text != (const char *)SavedText) {
 				Info.Text = SavedText;
-				{ Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing; Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, SavedText.Peek_Buffer(), 0); Unknown4C5 = false; }	// NAME 2 builder [font 2]: the font it prints with
+				{ Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing; TextureChanged = TextTexture.Print_Text(&Font, SavedText.Peek_Buffer(), 0); IsMeshCurrent = false; }	// NAME 2 builder [font 2]: the font it prints with
 			}
 			TextRect[1] = TextWidth = Font->String_Pixel_Width(SavedText);
 			TextRect[3] = TextHeight = Font->Get_Height();
 			for (int i = 0; i < 4; i++) {	// NAME 2 builder
-				Unknown_6CDAB0(Effects[0][i]);
+				Init_Effect(Effects[0][i]);
 			}
 		} else {
 			RestoreText = true;
-			Unknown440 = 2;
+			EffectPhase = 2;
 		}
-		Unknown274[1] = 0;
-		Unknown274[2] = 0;
-		Unknown270 = 0;
-		Unknown274[0] = 0;
+		EffectClocks[1] = 0;
+		EffectClocks[2] = 0;
+		EffectTime = 0;
+		EffectClocks[0] = 0;
 	}
 	if (strcmp(SavedText, " ") == 0) {
 		IsBlank = true;
@@ -1103,7 +1103,7 @@ void FontSys::Change_Text(const char *text, int unknown)	// NAME 2 builder [text
 #include <stdio.h>
 #include <stdarg.h>
 // @0x6CE420
-void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
+void __cdecl FontSys::Set_Text(int restart, const char *format, ...)
 {
 	char buffer[0x400];	// NAME 2 builder
 	if (format) {
@@ -1112,9 +1112,9 @@ void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
 		_vsnprintf(buffer, sizeof(buffer), format, args);
 		va_end(args);
 		buffer[sizeof(buffer) - 1] = 0;
-		Change_Text(buffer, unknown);
+		Change_Text(buffer, restart);
 	} else {
-		Change_Text(NULL, unknown);
+		Change_Text(NULL, restart);
 	}
 }
 
@@ -1122,10 +1122,10 @@ void __cdecl FontSys::Set_Text(int unknown, const char *format, ...)
 void FontSys::Switch_Font()
 {
 	FontIndex = 1 - FontIndex;
-	Unknown_6CE4E0(FontIndex);
+	Set_Font(FontIndex);
 }
 
-void FontSys::Unknown_6CE4E0(int font_index)
+void FontSys::Set_Font(int font_index)
 {
 	FontIndex = font_index;
 	if (FontIndex < 0) {
@@ -1140,33 +1140,33 @@ void FontSys::Unknown_6CE4E0(int font_index)
 	FontStruct *font = fontDatabase->Find_Font(Info.FontType[FontIndex], Scale);	// NAME 2 builder
 	Font = font->font32Ptr;
 	Font->XSpacing = Font->MinXSpacing;
-	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
+	TextureChanged = TextTexture.Print_Text(&Font, buffer, 0);
 	TextRect[1] = TextWidth = Font->String_Pixel_Width(buffer);
 	TextRect[3] = TextHeight = Font->Get_Height();
-	Unknown4C5 = false;
+	IsMeshCurrent = false;
 }
 
-// 0x6CE7D0: the style restarted in state unknown (+0x440: 0 the EffectOn effects, 1 EffectConst, 2 EffectOff): the
+// 0x6CE7D0: the style restarted in effect phase `phase` (+0x440: 0 the EffectOn effects, 1 EffectConst, 2 EffectOff): the
 // clocks and effect states cleared, the text placed again (0x6D5D40) and its rectangle reset to the text's size.
-void FontSys::Unknown_6CE7D0(int unknown)	// NAME 1 neutral [unknown 1]: fontsys.h names the function
+void FontSys::Set_Effect_Phase(int phase)	// NAME 2 builder [phase 2]: the value EffectPhase takes
 {
 	int i;	// NAME 2 builder
-	Unknown440 = unknown;
+	EffectPhase = phase;
 	ShowDelay = 0;
-	Unknown270 = 0;
-	Unknown274[0] = 0;
-	Unknown274[1] = 0;
-	Unknown274[2] = 0;
-	Unknown274[3] = 0;
-	Unknown274[4] = 0;
-	Unknown274[5] = 0;
-	Unknown274[6] = 0;
-	Unknown274[7] = 0;
-	Unknown274[8] = 0;
-	Unknown274[9] = 0;
-	Unknown274[10] = 0;
-	Unknown274[11] = 0;
-	for (i = 0; i < 4; i++) Unknown274[12 + i] = 0;
+	EffectTime = 0;
+	EffectClocks[0] = 0;
+	EffectClocks[1] = 0;
+	EffectClocks[2] = 0;
+	EffectClocks[3] = 0;
+	EffectClocks[4] = 0;
+	EffectClocks[5] = 0;
+	EffectClocks[6] = 0;
+	EffectClocks[7] = 0;
+	EffectClocks[8] = 0;
+	EffectClocks[9] = 0;
+	EffectClocks[10] = 0;
+	EffectClocks[11] = 0;
+	for (i = 0; i < 4; i++) EffectClocks[12 + i] = 0;
 	Reset_Effects();
 	TextRect[0] = 0;
 	TextRect[1] = TextWidth;
@@ -1175,12 +1175,12 @@ void FontSys::Unknown_6CE7D0(int unknown)	// NAME 1 neutral [unknown 1]: fontsys
 	Set_Complete(false);
 	Clear_Revealed_Letters();
 
-	Unknown254[0] = 0;
-	Unknown254[1] = 0;
-	Unknown254[2] = 0;
-	Unknown254[3] = 0;
-	Unknown254[4] = 0;
-	Unknown254[5] = 0;
+	ChangeTimers[0] = 0;
+	ChangeTimers[1] = 0;
+	ChangeTimers[2] = 0;
+	ChangeTimers[3] = 0;
+	ChangeTimers[4] = 0;
+	ChangeTimers[5] = 0;
 }
 
 // 0x6CE910: on while the box has the focus (ColorIndex: which of Colors the text uses); a change redraws the text.
@@ -1189,10 +1189,10 @@ void FontSys::Set_Has_Focus(bool on)
 	int old = ColorIndex;	// NAME 2 builder
 	ColorIndex = (on != false);
 	if (ColorIndex != old) {
-		Unknown4C5 = false;
+		IsMeshCurrent = false;
 	}
-	if (Unknown254[1] == 0) {
-		Unknown254[1] = 1;
+	if (ChangeTimers[1] == 0) {
+		ChangeTimers[1] = 1;
 	}
 }
 
@@ -1212,18 +1212,18 @@ void FontSys::Set_Has_Focus(bool on)
 **	The constants from the client: 0.0062831 (2 pi / 1000 per ms), 500 / Speed (BLINK's period), 0.0005 / 0.002
 **	(FADE / SCALE rates), 0.02 (SCROLL / MOVE), 0.01 (WIPE, TOGGLE), 0.001 (REVERT), 0.05 (STRETCH), 1/255, 1.9
 **	(SCROLL's box: the attached object's bounding box Extent.X times 1.9), 1000 (STAY's Time in seconds); the
-**	strings " " (0xB6E948) and "..." (0xB750A8, appended while Unknown406 is set). The text texture is rebuilt through
-**	Unknown_6D8DC0 (fonttexture.cpp) on +0x2D0 with the font's XSpacing reset to MinXSpacing first (RANDLETTER, STAY).
+**	strings " " (0xB6E948) and "..." (0xB750A8, appended while IsTruncated is set). The text texture is rebuilt through
+**	Print_Text (fonttexture.cpp) on +0x2D0 with the font's XSpacing reset to MinXSpacing first (RANDLETTER, STAY).
 **
 **	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Alpha (alpha), TargetColor
-**	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is further down this file.
+**	(0..1), ScrollDistance (SCROLL's distance), EffectOffset (SHAKE's offset). 0x6CE4E0 (the font switch) is further down this file.
 **
 **	CB1 (run 2026-12-08, agy Gemini 4 Carbon high): masked 15 -> 13, regs 9 -> 7, raw 17 -> 13 (mismatched regions
 **	4 -> 3 of 110; 107 of 110 regions 0/0 raw exact, unwind map and all 4 jump tables equal):
 **	dropped six invented locals/references (top-level alpha, scale, rotation references, RANDLETTER's source
 **	reference, GLOW's z reference, and SCROLL LEFT's box_width local): without rotation's alias-store barrier
-**	ScaleRotationAlpha[1] = -1.0f lets VC6 hoist Unknown440's load above it at 0x6CC40B (r109 2 -> 0), paired with
-**	FontSys::Get_Effect_Phase() in STAY (matching Unknown_6D60C0 and Update_Text) to keep STRETCH's Append_Ellipsis
+**	ScaleRotationAlpha[1] = -1.0f lets VC6 hoist EffectPhase's load above it at 0x6CC40B (r109 2 -> 0), paired with
+**	FontSys::Get_Effect_Phase() in STAY (matching Update_Show_Delay and Update_Text) to keep STRETCH's Append_Ellipsis
 **	Store_Length out of line at 0x6CBF92; without box_width VC6 CSEs (float)box across width > (float)box and
 **	width + (float)box, restoring [esp+0x18] + [esp+0x1c] at 0x6CAED6 (r63 raw 2 -> 0); CYCLE's mid restored to
 **	natural TPoint3D<int> mid = (second->RGB + current->RGB) / 2, MOVE's x / y declared at first use, and STAY's
@@ -1237,8 +1237,8 @@ void FontSys::Set_Has_Focus(bool on)
 **	(171/171), r80 CYCLE (174/174) and r97 STAY (48/48) 0/0 exact while keeping amount in edi. Left (15): r43/r46/r49 13,
 **	r110 @0x6CC40B 2. Key-shift sweep (s04..s64) confirms 0x6CA0C0 is not key % 64 sensitive.
 **	N3 (run 2026-12-05, agy Neon): masked 24 -> 20, regs 18 -> 14, raw 26 -> 22 (mismatched regions 7 -> 5 of 111):
-**	STRETCH's Unknown448 stored directly then read through int &xs (r85 0x6CBEBB 2 -> 0: Font loads above the store
-**	and Unknown448 reloads after it), STRETCH's Unknown4C5 cleared through bool &dirty (r95 0x6CC089 2 -> 0: 254[5]
+**	STRETCH's StretchSpacing stored directly then read through int &xs (r85 0x6CBEBB 2 -> 0: Font loads above the store
+**	and StretchSpacing reloads after it), STRETCH's IsMeshCurrent cleared through bool &dirty (r95 0x6CC089 2 -> 0: 254[5]
 **	stays above ~StringClass's lea, 4C5 below it), SCROLL LEFT's wrap shift summed in float sum = width + box_width
 **	(keeps r64 0x6CAED6 0/0). Devices measured: Approach (fontsys.h) is client-evidenced (inlined in place 399-562,
 **	FADE only 120, by-ref void 324; client 0x6CA2A4 spills target by value); head/tail Get_Length() removed 231.
@@ -1251,7 +1251,7 @@ void FontSys::Set_Has_Focus(bool on)
 **	equal): SCROLL LEFT's box is an AABoxClass local whose Extent.X alone is written, the lone slot at [esp+0x30] of a
 **	24-byte object at 0x24 (0x6CAE6B / 0x6CAE74; a whole copy has the frame too but its two Vector3 copy expansions
 **	turn CYCLE's X sum, 0x6CB82A: 30; a Vector3 extent shares MOVE's slot and leaves 0x2C); MOVE's position is a
-**	Vector3 set per arm: X / Y from Unknown464 (y kept at pos.Y, [esp+0x40], 0x6CAFF9), or assigned from Get_Position,
+**	Vector3 set per arm: X / Y from AbsolutePosition (y kept at pos.Y, [esp+0x40], 0x6CAFF9), or assigned from Get_Position,
 **	whose temporary VC6 packs onto pos itself (lea edx, [esp+0x3c]; fld [eax]; the Y copied onto itself, 0x6CB010).
 **	Left (24): r43 / r46 / r49 13 (below), DOWN's wipe compares 5, three scheduled movs (0x6CBEBB, 0x6CC089, 0x6CC40B).
 **	RANDLETTER's appends (r43 / r46 / r49): the client's four random-order sites share one tail from cmp bl, [m_NullChar]
@@ -1278,7 +1278,7 @@ void FontSys::Set_Has_Focus(bool on)
 **	D302 (D14, run 2026-12-03-night, rule C5): the dead Get_Length / Peek_Buffer reads and the invented file-local layers
 **	Set_Complete (the +0x404 stores), Add_Dots and Copy_Text are gone: they held no pair, only residue (29 -> 365; the
 **	earlier form is stashed in docs/attempts/6CA0C0/). The notes below describe that earlier form.
-**	STRETCH stores Unknown448 through a reference local (B1x): the client rereads it for Set_XSpacing (0x6CBEC7), as VC6
+**	STRETCH stores StretchSpacing through a reference local (B1x): the client rereads it for Set_XSpacing (0x6CBEC7), as VC6
 **	does when the store goes through an alias; that also gives the copy's registers (EmptyString ecx, 0x6CBED3; 57 -> 43).
 **
 **	Read from the client's compares (B1, run 2026-11-27-night; residue 134 -> 69): RANDLETTER's and LETTER's shown clamp is
@@ -1286,12 +1286,12 @@ void FontSys::Set_Has_Focus(bool on)
 **	operator= out of line as the client, 0x6CBF44); FADE's and STRETCH's elapsed-time product is written in each branch
 **	(fimul after the Initial / Intensity compare, 0x6CA313, 0x6CBE75), STRETCH over a rate local; wipe-out UP keeps its
 **	clamp in a local (cmp ecx, eax after the +0x404 store, 0x6CB6A0); STRETCH stores rect[3] through style (fild
-**	Unknown448 hoisted above the +0x42C store, 0x6CC05E). GLOW is always.h's max(C1, Ck) (B1h: its arguments loaded right to left, Ck first, &Colors[k] kept in eax, 0x6CB6FB-0x6CB715; 69 -> 57).
+**	StretchSpacing hoisted above the +0x42C store, 0x6CC05E). GLOW is always.h's max(C1, Ck) (B1h: its arguments loaded right to left, Ck first, &Colors[k] kept in eax, 0x6CB6FB-0x6CB715; 69 -> 57).
 **	Stores through Vector3::operator[] (D3, run 2026-11-28; 43 -> 39): GLOW's and CYCLE's Z (Color[2]) and REVERT's
 **	47C[0] go through the returned reference, an alias store that keeps the next store below it as in the client (the
 **	+0x258 mark after the Z fstp, 0x6CB779 / 0x6CB8A6; +0x458 after the 47C store, 0x6CBC29); SHAKE's Y is .Y, the
 **	operator[] it spent going to REVERT's (inline budget, D272: REVERT's alone costs STAY's operator= its call 0x6CC2AC).
-**	STAY clears Unknown254 through a pointer local (39 -> 36): stores through one pointer keep their order, the client's
+**	STAY clears ChangeTimers through a pointer local (39 -> 36): stores through one pointer keep their order, the client's
 **	+0x254 .. +0x268 (0x6CC482; direct stores come out 25C, 260 first). Its live range costs LETTER's shown a stack slot
 **	(it takes esi, 0x6CB2D8) unless another goes: SCROLL's ScrollDistance is used directly (the reference local gave the same
 **	SCROLL code), and STAY's operator= has no dead read (the budget that sends its Get_Length out of line, 0x6CC2AC).
@@ -1311,8 +1311,8 @@ void FontSys::Set_Has_Focus(bool on)
 **	Interim file (D137, TXT3): FontSys's members 0x6CCE60-0x6CD900, right after the layout core 0x6CA0C0
 **	(unknown_6ca0c0.cpp, TXT2) and probably the same source file (fontsys.cpp's constructors are at 0x6D47C0, so
 **	the client's FontSys code spans two objects or one large one); no __FILE__ or string ties them yet.
-**	The +0x254 .. +0x29C words are fontmanager.h's Unknown254[6] / Unknown274[16] (+0x290 = Unknown274[7] the
-**	mouse-over frames, +0x294 = Unknown274[8] the click time left).
+**	The +0x254 .. +0x29C words are fontmanager.h's ChangeTimers[6] / EffectClocks[16] (+0x290 = EffectClocks[7] the
+**	mouse-over frames, +0x294 = EffectClocks[8] the click time left).
 **	Forms: +0x303 is cleared by a byte loop everywhere (VC6 turns it into the rep stosd / stosw / stosb with the
 **	lea edi first, as the client has it; memset puts the lea after the count): 0x6CD6F0 and 0x6CDAB0 exact.
 **	FX (run 2026-12-04): the +0x404 stores through FontSys::Set_Complete; 0x6CE7D0 clears the reveal state through
@@ -1321,7 +1321,7 @@ void FontSys::Set_Has_Focus(bool on)
 **	(the setter between the pair; Clear_Revealed_Letters with +0x404 inside fits them but loses 0x6CE7D0 and 0x6CA0C0
 **	27 -> 35); 0x6CDAB0 through it loses Change_Text. The Reset_XSpacing / Print_Text layers are gone:
 **	Change_Text's effects site written out loses (27) unless its buffer goes through SavedText.Peek_Buffer() (exact).
-**	0x6CE7D0: Unknown274[0..11] and Unknown254 are cleared one store each (a loop of 16 or 6 becomes rep stosd),
-**	the four timers +0x2A4 (Unknown274[12..15]) by a loop of their own, which VC6 unrolls with a second zero
+**	0x6CE7D0: EffectClocks[0..11] and ChangeTimers are cleared one store each (a loop of 16 or 6 becomes rep stosd),
+**	the four timers +0x2A4 (EffectClocks[12..15]) by a loop of their own, which VC6 unrolls with a second zero
 **	register (ecx), as the client has it; Unknown420 is written in index order (any other order moves the loads).
 */

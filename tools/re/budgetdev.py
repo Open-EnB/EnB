@@ -1317,6 +1317,23 @@ def follow_renamed_members(old_rows, new_rows, old_text, new_text, kinds):
     return done
 
 
+def named_in_place(d, old_text, new_text):
+    """True when added device d is code the old side already had under placeholder names: as many of its lines as it
+    adds are the old side's same line with nothing changed but Unknown... identifiers given a name. The old name hid
+    the device there (2027-01-01: `UnknownB0->Unknown_69CBE0();` is no dead read by its text, `StarbaseView->
+    Is_Interface_Active();` is). follow_renamed_members pairs the devices both sides show."""
+    old_lines, new_lines = code_of(old_text).split('\n'), code_of(new_text).split('\n')
+
+    def named(ln):
+        if not 0 < ln <= min(len(old_lines), len(new_lines)):
+            return False
+        a, b = TOKEN.findall(old_lines[ln - 1]), TOKEN.findall(new_lines[ln - 1])
+        diff = [(x, y) for x, y in zip(a, b) if x != y]
+        return len(a) == len(b) and bool(diff) and all(
+            x.startswith('Unknown') and re.match(r'(?!Unknown)[A-Za-z_]\w*$', y) for x, y in diff)
+    return sum(1 for ln in {x for r in d[5] for x in r['lines']} if named(ln)) >= d[4]
+
+
 def follow_renamed_holders(old_rows, new_rows):
     """Give old_rows' devices the new name of a function renamed in place (C29, run 2026-12-03: LookupClass::Is_Set ->
     DeltaLookup::Is_Valid read as two devices added). A holder known by name only (no address) that the new side
@@ -1376,7 +1393,10 @@ def device_changes(repo, since, to=None):
         if old:         # a member renamed in place: its device is the same (as for class renames, C32a)
             follow_renamed_members(o, n, old, new, CHECK_FAIL + CHECK_NOTE)
         follow_renamed_holders(o, n)
-        for d in added_devices(o, n, CHECK_FAIL):   # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
+        for d in added_devices(o, n, CHECK_FAIL):
+            if old and named_in_place(d, old, new):     # a rename adds no code
+                continue
+            # a device in a function of the EVIDENCE table (a coordinator's call) is the client's own code: a note
             (evident if d[5] and all(evidence_of(r) for r in d[5]) else fails).append(d)
         notes += added_devices(o, n, CHECK_NOTE)
         removed += added_devices(n, o, CHECK_FAIL + CHECK_NOTE)
@@ -1790,7 +1810,10 @@ def cmd_measure(a):
 
 EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a call (coordinator's, D246) that the
     # scan cannot see. Kinds: 'client bytes' (the dead code's own bytes), 'shape at N sites' (the helper's inlined code
-    # repeats at each call site of the client), 'out of line' (the client keeps the function's own body), 'accessor'
+    # repeats at each call site of the client), 'inline rule' (written out, the caller's budget cannot give the client's
+    # calls: inlinetrace.py fit), 'compiled' (the written-out forms were compiled and differ), 'shape only' (both readings
+    # give the client's object, so nothing but the repeated shape speaks for the helper),
+    # 'out of line' (the client keeps the function's own body), 'accessor'
     # (the name in the client's own assert strings), 'library layer' (an STL / shared-header layer, not this file's),
     # 'local static' (a function-local static's guard inlined), 'assert lines' (the client's __LINE__s leave no room for
     # the code at the site)
@@ -1824,19 +1847,20 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "(empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result "
         "unused (C58, F4, run 2026-12-03-night)"),
     # D24's rows judged real code (C22, T3, run 2026-12-03-day), each checked with client.py
-    ('app/client/cameraeffects.cpp', 'Get_Accel_Value'): ('shape at 3 sites',
-        "inlined in 0x6E3710, 0x6E3B60 and 0x6E3D30 (three classes' Unknown_00, all exact)"),
-    ('app/client/galaxy_map_robj.cpp', 'Swap_UV'): ('shape at 4 sites', "four inlined swaps in 0x7B3770 (exact)"),
-    ('app/client/shiputils.cpp', 'Remove_Damage_Objects'): ('shape at 4 sites',
-        "inlined twice in 0x810CF0 and twice in 0x8117D0 (both exact)"),
-    ('app/client/ui_starbase.cpp', 'Unknown_Is_Shown'): ('shape at 6 sites',
-        "inlined in 0x63A100 (exact) and five times in 0x639630 (shr eax, 4; and eax, 1 at 0x63976E / 0x639861 / "
-        "0x6399B7 / 0x639B07 / 0x639C74)"),
+    ('app/client/galaxy_map_robj.cpp', 'Swap_UV'): ('emission order',
+        "four swaps in 0x7B3770; written out the bytes are the same, but VC6 then emits GalaxyMapSystemRObj's "
+        "??_E thunks before GalaxyMapLineRObj's (the client: 0x7B4670 Line, 0x7B4690 System)"),
+    ('app/client/shiputils.cpp', 'Remove_Damage_Objects'): ('shape only',
+        "twice in 0x810CF0 and twice in 0x8117D0; written out at the four sites the object is the same"),
+    ('app/client/ui_starbase.cpp', 'Unknown_Is_Shown'): ('shape only',
+        "once in 0x63A100 and five times in 0x639630, the bit made a bool each time; bool(...) written at the "
+        "sites gives the same object"),
     # T3's rows left without evidence (D26, run 2026-12-03-day): Get_Tractor_Target_ID and Get_Ship_ID (one site each,
     # no out-of-line copy, no client name) are marked devices; Get_Slot_Data is the interface's accessor
-    ('app/client/ui_slot_data.h', 'Get_Slot_Data'): ('shape at 4 sites',
+    ('app/client/ui_slot_data.h', 'Get_Slot_Data'): ('inline rule',
         "the slot interface's +0x98 load at 0x63057C (0x630490), 0x6307E4 (0x6307B0), 0x630990 (0x630980) and "
-        "0x6A92DB (0x6A90A0), two files' callers; read directly, 0x630490 and 0x6A90A0 are lost (both exact)"),
+        "0x6A92DB (0x6A90A0), two files' callers; read directly no budget gives the calls of 0x630490 (inlinetrace.py fit), and "
+        "0x630490 and 0x6A90A0 are lost"),
     # DV1 (run 2026-12-09), each read with client.py: galaxy_map_render's container templates are template instances in
     # the object's COMDAT tail (D306) or share one FAIL_IF line across their inlined sites
     ('app/client/galaxy_map_render.cpp', 'Find_Item'): ('out of line', "the client's own copies 0x7B0D70 and 0x7B14A0; inlined elsewhere with one FAIL_IF '!result' "
@@ -1850,11 +1874,18 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/galaxy_map_render.cpp', 'Distance_To_Line'): ('shape at 2 sites',
         "0x7AD850 tests its stack address for NULL (lea ecx,[ebp+8]; test ecx,ecx at 0x7ADACF), the optional output's "
         "test left by inlining; the same length / fallback / cross-product shape in 0x7AD5B0 (exact) (PR #799)"),
-    ('app/client/galaxy_map_render.cpp', 'Add_Items'): ('shape at 3 sites', "FAIL_IF '!scene' at line 194 three times in 0x7A6AB0 (0x7A6B5A, 0x7A6BF7, 0x7A6C94)"),
-    ('app/client/galaxy_map_render.cpp', 'Remove_Items'): ('shape at 3 sites', "three container loops (+0x20 Remove_From_Scene) in 0x7A6DD0 (exact)"),
-    ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('shape at 3 sites', "three container loops in 0x7A8B70 (exact)"),
-    ('app/client/sbase_info.cpp', 'Convert_Room_Type'): ('shape at 3 sites', "three five-case room-type jump tables in "
-        "0x6987A0 (0x6987F6, 0x69892B, 0x698B37; exact)"),
+    ('app/client/galaxy_map_render.cpp', 'Add_Items'): ('assert line',
+        "FAIL_IF '!scene' at line 194 three times in 0x7A6AB0 (0x7A6B5A, 0x7A6BF7, 0x7A6C94); written out no "
+        "caller budget gives its calls (inlinetrace.py fit)"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Items'): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x7A6DD0 (three container loops) "
+        "(inlinetrace.py fit)"),
+    ('app/client/galaxy_map_render.cpp', 'Remove_Stale_Items'): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x7A8B70 (three container loops) "
+        "(inlinetrace.py fit)"),
+    ('app/client/sbase_info.cpp', 'Convert_Room_Type'): ('inline rule',
+        "three five-case jump tables in 0x6987A0; written out its calls need a budget of 1508-1556, the caller's "
+        "is 1702 or more (inlinetrace.py fit); compiled, 277 rows differ"),
     ('app/client/sbase_info.cpp', 'Convert_Facility_Type'): ('assert lines', "0x6987A0's asserts at 345 and 360 stand 15 "
         "lines apart as in EA's 2002 build (322, 337), whose table has a case less; both builds' calls behind it fit one "
         "source only with the translations as functions"),
@@ -1866,10 +1897,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/sbase_info.cpp', 'Convert_Room_Flags'): ('assert lines', "the 14 lines between 0x6987A0's asserts at 345 "
         "and 360 do not hold nine tests beside the rest; nine results is inferred: of the forms tried the only one whose "
         "calls behind it are the client's in both builds (0x6987A0 exact; 0x6523B0 but for its entry's size)"),
-    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Scale_Mult'): ('shape at 4 sites', "FAIL_IF 'CurMult < "
-        "WWMATH_EPSILON' at line 1039 in 0x7C0260, 0x7C1120, 0x7C1510 and 0x7C1A90"),
-    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Base_Scale'): ('shape at 2 sites', "FAIL_IF 'CurMult < "
-        "WWMATH_EPSILON' at line 1069 in 0x7C1510 and 0x7C1B70"),
+    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Scale_Mult'): ('assert line',
+        "FAIL_IF 'CurMult < WWMATH_EPSILON' at line 1039 in 0x7C0260, 0x7C1120, 0x7C1510 and 0x7C1A90"),
+    ('app/client/starmap_pip.cpp', 'StarmapPIPClass::Set_Base_Scale'): ('assert line',
+        "FAIL_IF 'CurMult < WWMATH_EPSILON' at line 1069 in 0x7C1510 and 0x7C1B70"),
     ('app/client/ui_talkt.cpp', 'Quit_Talk_Tree'): ('accessor', "the client's FAIL_IF text '!Quit_Talk_Tree(action)' at "
         "0x64D2D5"),
     # skillnam.cpp's SkillNameClass members: a second assert level under SkillNamesDatabase's 'index >= _AllSkills.size()'
@@ -1905,10 +1936,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client's own body at 0x781C50 (no direct callers: its callers inline it, as the comment says)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Init'): ('accessor',
         "Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode'); Client read directly in Init loses 0x69B5E0 (2027-01-01)"),
-    ('app/client/sclient.cpp', 'SpaceClientClass::Unknown_74DFF0'): ('accessor',
+    ('app/client/sclient.cpp', 'SpaceClientClass::Show_Guild_Message'): ('accessor',
         "Is_Active() in the client's own assert strings ('!Is_Active()', '!Get_Interface()->Is_Active()'); the lines.clear() beside them is the client's own erase call at "
         "0x74E037, without it 0x74DFF0 is lost (2027-01-01)"),
-    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63CF30'): ('library layer',
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Change_Avatar_Room'): ('library layer',
         "the vector insert inlined with std::_Construct 0x644B50 called out of line (0x63CFB0); push_back(entry) loses 0x63CF30 and 0x644B50 (2027-01-01)"),
     ('app/common/effect_description.cpp', 'Replace_Tag'): ('library layer',
         "over std::string::replace 0x834650, called out of line from Replace_Value 0x8331E0 and Fill_Values 0x8335D0; written out at both sites (size_type or iterator replace) loses 0x8331E0 0x8335D0 "
@@ -1920,17 +1951,12 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/common/effect_description.cpp', 'Set_Values'): ('assert',
         "one assert 'strings.size() == values.size()' (0xBA9500, line 0x13E) at both inlined copies in 0x8342A0 "
         "(0x83445A, 0x8344D1): one helper with parameters strings / values"),
-    ('app/client/cpacket.cpp', 'Lag_Add'): ('shape at 2 sites',
-        "inlined in 0x733DC0 and 0x734130 (both exact); written in place 0x734130 is res 17"),
-    ('app/packets/pkverbrequest.cpp', 'Read_Verbs'): ('shape at 3 sites',
-        "inlined in 0x8AF150 and twice in 0x8AFD10 (both exact)"),
-    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('shape at 3 sites',
-        "inlined in 0x8AF550 and twice in 0x8AFF40 (both exact)"),
-    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('shape at 3 sites',
-        "inlined in 0x8AF6D0 and twice in 0x8B0150 (both exact)"),
-    ('app/packets/pkchatproxy.cpp', 'Read_Strings'): ('shape at 2 sites', "inlined twice in 0x87AE80 (exact)"),
-    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape at 2 sites', "inlined twice in 0x87B3E0 (exact)"),
-    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape at 2 sites', "inlined twice in 0x87B5A0 (exact)"),
+    ('app/packets/pkverbrequest.cpp', 'Read_Verbs'): ('compiled',
+        "in 0x8AF150 and twice in 0x8AFD10; written out 9 and 181 rows differ"),
+    ('app/packets/pkchatproxy.cpp', 'Read_Strings'): ('inline rule',
+        "0x87AE80 calls string's constructor (cost 44) in the first list and expands it in the second: no budget "
+        "gives both in one body (inlinetrace.py fit); the other packets' lists 0x87B930 on are written out, and "
+        "the helper loses them"),
     ('app/shared/unknown_46c730.cpp', 'LandClass::Unknown_473780'): ('client bytes',
         "the client's own dist: kept on the x87 stack, fadd [0xAE7964] (2.0f) each step at 0x4739B0, popped at "
         "the loop's end; without it 0x473780 is lost (5 rows fewer)"),
@@ -1941,14 +1967,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the comment names the client's own AttribModIterator::operator= 0x4D7D50 (exact, out of line), not a device"),
     ('app/client/ui_pda_equip.cpp', 'PDAEquipInterface::Clear_Mounts'): ('out of line',
         "the client's own Clear_Mounts 0x5D2EB0 (exact): the comment says its plain clear() is the source, not a device"),
-    ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
-        "inlined in Attach_Mod 0x4D6820 and Recalculate 0x4D7060 (both exact)"),
-    ('app/common/manufacturing_defs.cpp', 'operator|='): ('shape at 4 sites',
-        "the bit-flag converters' String_To_Value accumulate through the same inline enum operator|= in four files "
-        "(manufacturing_defs 0x845AA0 exact, game_action_validity, unknown_835040, unknown_4f5570): a needed "
-        "operator, the enum has no |= of its own"),
-    ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
-        "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
+    ('app/common/manufacturing_defs.cpp', 'operator|='): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x845AA0 (the enum's |=; C++ needs an "
+        "operator into an enum) (inlinetrace.py fit)"),
     ('app/client/ui_friends.cpp', 'FriendsInterface::Unknown_590E50', 'dead-store'): ('client bytes',
         "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it; without the local 0x590E50 is lost (2027-01-01)"),
     ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
@@ -1962,9 +1983,9 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 "
         "(cmp edi, esi; je; rep movsd at 0x8C1744)"),
     # DU1 (run 2026-12-09, coordinator's call): Duration's member-wise copies, measured by full verifies
-    ('app/shared/duration.h', 'operator='): ('shape at 24 sites',
-        "member-wise __int64 copy through the reference: 0x4A6380 loads EndTime into edx:ecx before the test, "
-        "0x4FF390 stores RemainingTime from esi, 0x737960 rereads +0x10C4 after its store; the implicit copy loses 24 (DU1)"),
+    ('app/shared/duration.h', 'operator='): ('compiled',
+        "the implicit copy changes 12 functions in 7 of 13 units (0x737960, 0x4A6380, 0x4FF390 reread the source "
+        "after the store), the implicit copy constructor 5 in 2 more; a full verify loses 24 (DU1)"),
     # DV5 (run 2026-12-09): the inline-helper rows' audit. 'assert line': the helper's own assert / FAIL_IF, inlined
     # in exact callers, pushes a __LINE__ outside every caller's body (the code sat in its own body there)
     ('app/shared/damtype.cpp', 'Get_Info'): ('assert line',
@@ -1972,8 +1993,6 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "same lines in all nine getters 0x49D7D0-0x49DF70 (exact)"),
     ('app/common/effect_description.cpp', 'Set_Values'): ('assert line',
         "G_ASSERT 'strings.size() == values.size()' with line 318 at both inlined sites in 0x8342A0 (exact)"),
-    ('app/shared/boolpars.cpp', 'Duplicate_String'): ('assert line',
-        "G_ASSERT '(p != NULL)' with line 303, above its caller Parse 0x49A430's header (line 312; exact)"),
     ('app/shared/kv_util.cpp', 'Make_Section'): ('assert line',
         "G_ASSERT 'base' / 'append' / 'section' with lines 45-47 in 0x4BB0E0 (exact), whose header is line 180"),
     ('app/client/ui_verb.cpp', 'Verb_Type'): ('accessor',
@@ -1983,40 +2002,45 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client's assert text 'Get_Allocate_Count() == Get_Free_Count()' in 0x509EB0 (exact; no class named)"),
     ('app/dbgmgr/dbgmgr.cpp', 'Get_Free_Count'): ('accessor',
         "the client's assert text 'Get_Allocate_Count() == Get_Free_Count()' in 0x509EB0 (exact; no class named)"),
-    ('app/client/camctrl_pland.cpp', 'Unknown_Rotate'): ('shape at 2 sites',
-        "the same nine-product matrix rotation inlined twice in 0x794A90 (exact)"),
-    ('app/client/gutter_data.cpp', 'Pick_Justify'): ('shape at 3 sites',
-        "the 0.6 / 0.4 hysteresis test three times in 0x7B63C0 (exact)"),
-    ('app/client/viewbttn.cpp', 'Is_Cockpit_Moving'): ('shape at 2 sites',
-        "the Cpit NULL test and +0x144 setne twice in 0x6B58A0 (exact)"),
-    ('app/common/recustomization_cost.cpp', 'Color_Moved'): ('shape at 4 sites',
-        "the three-component 0.0001 fabs test four times in 0x8494C0 (exact)"),
-    ('app/common/recustomization_cost.cpp', 'Metal_Changed'): ('shape at 4 sites',
-        "the metal / colour change test four times in 0x8494C0 (exact)"),
-    ('app/common/unknown_verb.cpp', 'Find_Code'): ('shape at 2 sites', "the table search loop twice in 0x84C470 (exact)"),
-    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape at 2 sites',
-        "the count and string loop twice in Encode 0x87B3E0 (exact)"),
-    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape at 2 sites',
-        "the size loop twice in Get_Data_Size 0x87B5A0 (exact)"),
-    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('shape at 3 sites',
-        "the set's count and loop in 0x8AF550 and twice in 0x8AFF40 (exact)"),
-    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('shape at 3 sites',
-        "the 256-byte name buffer loop in 0x8AF6D0 and twice in 0x8B0150 (exact)"),
-    ('app/shared/kv_acc_time.cpp', 'Round_Tenths'): ('shape at 6 sites',
-        "the __int64 + 0.5 rounding twice in 0x4B13C0 and 0x4B14B0, once in 0x4B1660 and 0x4B16B0 (exact)"),
-    ('app/shared/symbol_substitution.cpp', 'Find_Unescaped_Dollar'): ('shape at 2 sites',
-        "the escaped-dollar search loop twice in 0x4FD3B0 (exact)"),
-    ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
-        "the compute / compare / Notify sequence in 0x4D7060 and 0x4D9FB0 (exact)"),
+    ('app/client/camctrl_pland.cpp', 'Unknown_Rotate'): ('compiled',
+        "the same nine-product rotation twice in 0x794A90; written out 50 rows differ (two forms): the client "
+        "builds the returned Vector3"),
+    ('app/client/gutter_data.cpp', 'Pick_Justify'): ('shape only',
+        "the 0.6 / 0.4 hysteresis test three times in 0x7B63C0; written out (three forms) the object is the same"),
+    ('app/client/viewbttn.cpp', 'Is_Cockpit_Moving'): ('compiled',
+        "the Cpit NULL test and +0x144's setne twice in 0x6B58A0: a bool result; written out 36 rows differ (two "
+        "forms)"),
+    ('app/common/recustomization_cost.cpp', 'Color_Moved'): ('shape only',
+        "the three-component 0.0001 test four times in 0x8494C0; written out the object is the same"),
+    ('app/common/recustomization_cost.cpp', 'Metal_Changed'): ('shape only',
+        "the metal / colour test four times in 0x8494C0; written out the object is the same"),
+    ('app/common/unknown_verb.cpp', 'Find_Code'): ('shape only',
+        "the table search twice in 0x84C470; two for loops written out give the same object"),
+    ('app/packets/pkchatproxy.cpp', 'Write_Strings'): ('shape only',
+        "the count and string loop twice in Encode 0x87B3E0; written out in two blocks the object is the same"),
+    ('app/packets/pkchatproxy.cpp', 'Get_Size_Strings'): ('shape only',
+        "the size loop twice in Get_Data_Size 0x87B5A0; written out with a size of its own per list the object is "
+        "the same"),
+    ('app/packets/pkverbrequest.cpp', 'Write_Verbs'): ('inline rule',
+        "in 0x8AF550 and twice in 0x8AFF40; written out 0x8AFF40's calls need a budget of 1296-2256, the caller's "
+        "is 1000 (inlinetrace.py fit); compiled, 84 rows differ"),
+    ('app/packets/pkverbrequest.cpp', 'Append_Verbs'): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x8AF6D0 and 0x8B0150 (the 256-byte "
+        "name buffer loop) (inlinetrace.py fit)"),
+    ('app/shared/kv_acc_time.cpp', 'Round_Tenths'): ('shape only',
+        "the __int64 + 0.5 rounding twice in 0x4B13C0 and 0x4B14B0, once in 0x4B1660 and 0x4B16B0; written out "
+        "the object is the same"),
+    ('app/shared/symbol_substitution.cpp', 'Find_Unescaped_Dollar'): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x4FD3B0 (the search loop twice) "
+        "(inlinetrace.py fit)"),
     ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocation_Count'): ('out of line',
         "the same bucket sum's own copy 0x53F250 (FastAllocatorGeneral::Get_Fast_Allocation_Count, frameint.cpp), "
         "inlined in 0x6A1180 (exact)"),
     ('app/shared/kv_encoder.cpp', 'Type_Name'): ('library layer',
         "the per-type name KVPairTemplateClass<Matrix3D> / <AccelClass>::Get_Type_Name return (0x4B2740 / 0x4B3460, "
         "exact, thunk-named), one of strconv_lib.h's Type_Name family; the literals sit beside 'Vector3' in .rdata"),
-    ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape at 2 sites',
-        "the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette "
-        "0x848A10 (both exact; their address comments are missing, so the register sees no holder)"),
+    ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape only',
+        "the clamp and texel read in 0x8488A0 and 0x848A10; written out the object is the same"),
     ('app/client/frameint.cpp', 'FrameTimerInt::Build_Memory_Statistics'): ('client bytes',
         "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
         "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
@@ -2029,24 +2053,34 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "Expanding the three source calls puts 0x48C590 before 0x48C500, reversing the client's order (#863)"),
     # DEV, run 2026-12-09-day (item 0b (a)): helpers whose inlined code is the same at every call site of exact
     # client functions, and rows that name no device
-    ('app/shared/px.cpp', 'Overlap'): ('shape at 8 sites',
-        "both overloads: the box test inlined in 0x44BFC0 / 0x44C2E0 / 0x44C520 / 0x44C690 (exact), the corner test at "
-        "Set_Corners 0x44C900's four sites (exact)"),
-    ('app/shared/px.cpp', 'Move'): ('shape at 4 sites', "the axis relink inlined at Set_Corners 0x44C900's four sites (exact)"),
-    ('app/shared/px.cpp', 'Notify_Once'): ('shape at 5 sites',
-        "the lower_bound + insert inlined at Set_Corners 0x44C900's five sites (exact)"),
-    ('app/shared/px.cpp', 'PxBoxAccess::Enter'): ('shape at 2 sites', "the On_Enter pair inlined twice in 0x44C900 (exact)"),
-    ('app/shared/px.cpp', 'PxBoxAccess::Exit'): ('shape at 2 sites', "the On_Exit pair inlined twice in 0x44C900 (exact)"),
-    ('app/shared/px_wrapper.cpp', 'Is_Close'): ('shape at 4 sites',
-        "both overloads: the 0.1 tolerance tests inlined in 0x456900 and 0x456B60 (both exact)"),
-    ('app/common/unknown_835040.cpp', 'Or_Bits'): ('shape at 2 sites',
-        "the word pair's load-before-store or, inlined for Low and High in 0x8357C0 (exact)"),
-    ('app/common/unknown_835040.cpp', 'operator|='): ('shape at 3 sites',
-        "the enum's |= (C++ needs an operator to or into an enum) inlined in the String_To_Value copies 0x4F58A0 / "
-        "0x835390 / 0x83D290"),
-    ('app/common/game_action_validity.cpp', 'operator|='): ('shape at 3 sites',
-        "the enum's |= (C++ needs an operator to or into an enum), the same form as unknown_835040.cpp's in the "
-        "String_To_Value copies"),
+    ('app/shared/px.cpp', 'Overlap'): ('compiled',
+        "the corner test at Set_Corners 0x44C900's four sites: written out its calls need a budget of 2166-2206, "
+        "the caller's is 2882 (inlinetrace.py fit); the box test in 0x44BFC0 / 0x44C2E0 / 0x44C520 / 0x44C690 is "
+        "shape only (written out the object is the same)"),
+    ('app/shared/px.cpp', 'Move'): ('inline rule',
+        "four times in 0x44C900; written out its calls need a budget of 2170-2210, the caller's is 2882 "
+        "(inlinetrace.py fit); one site written out loses clear() and 24 rows"),
+    ('app/shared/px.cpp', 'Notify_Once'): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x44C900 (the lower_bound + insert at "
+        "five sites) (inlinetrace.py fit)"),
+    ('app/shared/px.cpp', 'PxBoxAccess::Enter'): ('inline rule',
+        "twice in 0x44C900; written out its calls need a budget of 2704-2744, the caller's is 2882 "
+        "(inlinetrace.py fit); compiled, 21 rows differ and clear() is lost"),
+    ('app/shared/px.cpp', 'PxBoxAccess::Exit'): ('inline rule',
+        "twice in 0x44C900; written out its calls need a budget of 2704-2744, the caller's is 2882 "
+        "(inlinetrace.py fit); compiled, 21 rows differ and clear() is lost"),
+    ('app/shared/px_wrapper.cpp', 'Is_Close'): ('compiled',
+        "the Vector3 test: written out in 0x456900 76 rows differ; the float one in 0x456B60 is shape only "
+        "(written out the object is the same)"),
+    ('app/common/unknown_835040.cpp', 'Or_Bits'): ('shape only',
+        "0x8357C0 loads High before it stores Low: the two came by reference; reference locals in place give the "
+        "same object, the members themselves do not"),
+    ('app/common/unknown_835040.cpp', 'operator|='): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x835390 (the enum's |=; C++ needs an "
+        "operator into an enum) (inlinetrace.py fit)"),
+    ('app/common/game_action_validity.cpp', 'operator|='): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x83D290 and 0x83CA30 (the enum's |=; "
+        "C++ needs an operator into an enum) (inlinetrace.py fit)"),
     ('app/client/cpacket.cpp', 'StarbaseAvatarUpdatePacketClass::Process_Packet', 'dead-store'): ('source (D303)',
         "room is read: `(room = starbase->Room) != Room`, a named result, not a dead store (the scan misses an assignment "
         "used as a value); without the local 0x73A9F0 is lost (2027-01-01)"),
@@ -2068,12 +2102,14 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client's unwind map of 0x5CC9D0 keeps a NULL-action state (4 -> 0) for the compiled-out block's "
         "RefCountPtr local (OptionSliderInterface::One_Time hides a track the same way): the source had the block"),
     # G1, run 2026-12-13 (section 4 G): rows of the register settled by the client's own code
-    ('app/client/starmap_pip.cpp', 'Delete_Labels'): ('shape at 2 sites',
-        "the labels' delete loop and clear() inlined at both of 0x7C2850's sites (exact), ??_G 0x7C2D00 and erase called "
-        "there as the client (coordinator C9, run 2026-12-13)"),
-    ('app/client/cpacket.cpp', 'Lag_Add'): ('shape at 2 sites',
-        "the lag average's count++ and running mean inlined in 0x733DC0 and 0x734130 (both exact; coordinator C9, run "
-        "2026-12-13)"),
+    ('app/client/starmap_pip.cpp', 'Delete_Labels'): ('inline rule',
+        "twice in 0x7C2850, ??_G 0x7C2D00 and erase called there; written out its calls need a budget of "
+        "1000-1182, the caller's is 1410 or more (inlinetrace.py fit); through the client's own 0x7C2280 ??_G "
+        "(cost 50) gets 52 and goes in, 44 rows differ"),
+    ('app/client/cpacket.cpp', 'Lag_Add'): ('inline rule',
+        "0x733DC0 and 0x734130 store the count and then load +0x10CC again: the compiler took them for aliases, "
+        "so they came by reference (as members, 1 to 37 rows differ over 25 forms); with reference locals in "
+        "place 0x734130's calls need a budget of 1898-1970, the caller's is 2086 or more (inlinetrace.py fit)"),
     ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect', 'dead-read'): ('client bytes',
         "the client's own head / tail Get_Length() statements: a whole Get_Length (empty test, [buffer - 4], strlen, the "
         "length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD; without both the full verify loses 0x6CA0C0 "
@@ -2081,29 +2117,41 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/avatar.cpp', 'AvatarClass::Clear_Walk_Paths'): ('client bytes',
         "both clear() calls emit code in 0x7885D0 (exact): the first calls the iterator's ++ 0x78A7F0 and erase "
         "0x78A730, the second inlines the erase; two real statements, no dead code"),
-    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63DFE0'): ('out of line',
-        "the layer is the client's own StarbaseInterface::Unknown_63D280 (its body at 0x63D280, no caller), inlined here"),
-    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Unknown_63E770'): ('out of line',
-        "the layer is the client's own StarbaseInterface::Unknown_63D280 (its body at 0x63D280, no caller), inlined here"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Update_Symbol_Chat_Choice'): ('out of line',
+        "the layer is the client's own StarbaseInterface::Find_Avatar (its body at 0x63D280, no caller), inlined here"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Update_Leaving_Avatars'): ('out of line',
+        "the layer is the client's own StarbaseInterface::Find_Avatar (its body at 0x63D280, no caller), inlined here"),
     ('app/shared/unknown_46c730.cpp', 'Corner_Horizon_Scale'): ('client data',
         "two copies of the scale in 0x470F80 (exact), each read at eight sites (fmul [0xAE9AD0] / [0xAE9ACC]): VC6 "
         "folds equal float literals, so each is its own function-local static"),
     ('app/shared/unknown_46c730.cpp', 'Edge_Horizon_Scale'): ('client data',
         "two copies of the scale in 0x470F80 (exact), each read at eight sites (fmul [0xAE9AD0] / [0xAE9ACC]): VC6 "
         "folds equal float literals, so each is its own function-local static"),
-    ('app/client/cpacket.cpp', 'Is_Chat_Event_Flag_Set'): ('shape at 5 sites',
-        "the +0x10 flag as a bool at 0x73B8DA / 0x73BAAB / 0x73C03C / 0x73C172 / 0x73C2D2 in 0x73B150 (exact)"),
-    ('app/client/html/htmlview.cpp', 'Get_Colorref'): ('shape at 8 sites',
-        "the three strtoul reads of #RRGGBB at eight sites of 0x7710D0 (exact)"),
+    ('app/client/cpacket.cpp', 'Is_Chat_Event_Flag_Set'): ('inline rule',
+        "five times in 0x73B150; written out its calls need a budget of 7104-7352, the caller's is 7688 "
+        "(inlinetrace.py fit); compiled, 101 rows or more differ"),
+    ('app/client/html/htmlview.cpp', 'Get_Colorref'): ('compiled',
+        "the three strtoul reads of #RRGGBB at eight sites of 0x7710D0; written out 1,518 rows differ and a "
+        "library copy is lost (three forms)"),
     ('app/shared/auxdata/permstr.cpp', 'Create_Table'): ('client strings',
         "the asserts' line numbers 63 / 76 put the table's creation in its own definition above PermStringInit's "
         "constructor (line 224), inlined there (0x4AE1E0, exact)"),
     ('app/shared/auxdata/permstr.cpp', 'Destroy_Table'): ('client strings',
         "the assert's line number 85 puts the table's release in its own definition above PermStringInit's "
         "destructor (line 229)"),
-    ('app/shared/unknown_474530.cpp', 'Set_Decoration_Surface'): ('shape at 2 sites',
-        "Set_Shader + Set_Material inlined for the trees and the shadows in 0x474B30 (exact)"),
-    ('app/client/co.cpp', 'ClientObjectClass::Unknown_6FD310', 'dead-read'): ('not a device',
+    ('app/shared/unknown_474530.cpp', 'Set_Decoration_Surface'): ('compiled',
+        "Set_Shader + Set_Material for the trees and the shadows in 0x474B30; written out 48 rows differ"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Process_Input', 'dead-read'): ('client bytes',
+        "the client calls 0x69CBE0 itself (0x638754): a statement that emits code, not a dead read"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Activate_Target', 'dead-read'): ('client bytes',
+        "the client calls 0x69CBE0 itself (0x63B847 and 0x63B906): a statement that emits code, not a dead read"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Place_Own_Avatar', 'dead-read'): ('client bytes',
+        "the client calls 0x69CBE0 itself (0x63BFBF): a statement that emits code, not a dead read"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Place_Own_Avatar_At_Bone', 'dead-read'): ('client bytes',
+        "the client calls 0x69CBE0 itself (0x63C384 and 0x63C399): a statement that emits code, not a dead read"),
+    ('app/client/ui_starbase.cpp', 'StarbaseInterface::Check_Door_Exit', 'dead-read'): ('client bytes',
+        "the client calls 0x69CBE0 itself (0x63FDF8): a statement that emits code, not a dead read"),
+    ('app/client/co.cpp', 'ClientObjectClass::Update_Damage_Decals', 'dead-read'): ('not a device',
         "the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"),
     ('app/client/ui_registration.cpp', 'RegistrationInterface::Unknown_5F89F0'): ('client bytes',
         "the test before pop_back() is a statement that emits code in 0x5F89F0 (exact); EA's 2002 client has the same "
@@ -2111,15 +2159,15 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/tasks/settings_store.h', ''): ('not a device',
         "the comment on Settings_Accessor only says that this scan reads Get_* calls as dead reads"),
     # e02, run 2027-01-01: read in retail and in EA's 2002 client side by side (match2002.py)
-    ('app/client/ui_registration.cpp', 'Selected_Number'): ('shape at 5 sites',
-        "the bounds test, c_str() and atoi, else 0, at 0x5F958F in 0x5F9460 and 0x5FD15A / 0x5FD201 / 0x5FDB5B / "
-        "0x5FE721 in 0x5FBD30 (both exact); 2002's 0x5D1710 has 0x5F9460's block unchanged"),
-    ('app/client/cpacket.cpp', 'Group_Status'): ('client bytes',
-        "both builds call string's range constructor out of line for the member's name (0x73B26B in 0x73B150, exact; "
-        "0x6E4041 in 2002's 0x6E3F40, the block otherwise the same code); written in place VC6 inlines it, so the block is "
-        "one inline level deeper (the level is inferred, the helper's name is ours)"),
-    ('app/client/html/htmlview.cpp', 'Compare_Token'): ('shape at 55 sites',
-        "Wstring::get called, strcmp inlined, at each tag and attribute test of 0x7710D0 (exact; 2002's 0x713DF0 is the same "
+    ('app/client/ui_registration.cpp', 'Selected_Number'): ('inline rule',
+        "written out no caller budget from 1000 to 35000 gives the calls of 0x5FBD30 (the bounds test, c_str() "
+        "and atoi at four sites; once in 0x5F9460, 2002's 0x5D1710) (inlinetrace.py fit)"),
+    ('app/client/cpacket.cpp', 'Group_Status'): ('inline rule',
+        "0x73B150 calls string's range constructor 0x73F680 (cost 65) and then expands ~WWProfileSampleClass "
+        "(53): no budget gives both in one body (inlinetrace.py fit); 2002's 0x6E4041 calls the constructor too"),
+    ('app/client/html/htmlview.cpp', 'Compare_Token'): ('inline rule',
+        "55 sites in 0x7710D0: written out their calls need a budget of 12184-12264, the caller's is 15322 (inlinetrace.py "
+        "fit); Wstring::get called, strcmp inlined, at each tag and attribute test of 0x7710D0 (exact; 2002's 0x713DF0 is the same "
         "code); strcmp(token.get(), text) written at the sites gives 1,312 unequal instructions against either build "
         "(trybatch, 2027-01-01)"),
     ('app/client/html/htmlview.cpp', 'Blend_Pixel_32'): ('client data',
@@ -2128,9 +2176,10 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/html/htmlview.cpp', 'Blend_Pixel_16'): ('client data',
         "one pair of statics, 0xC4153C / 0xC4154C, written at all four blends of 0x777EE0 (exact): one function's locals, "
         "inlined four times; 2002's 0x71AC00 is the same body"),
-    ('app/shared/symbol_substitution.cpp', 'Is_Escaped'): ('shape at 2 sites',
-        "const string::at 0x4FD950 called out of line in both searches of 0x4FD3B0 (exact), where VC6 inlines it without "
-        "the layer; 2002's 0x4ED360 has neither the test nor the 38 lines the three helpers fill"),
+    ('app/shared/symbol_substitution.cpp', 'Is_Escaped'): ('inline rule',
+        "const string::at 0x4FD950 called out of line in both searches of 0x4FD3B0; written out no caller budget "
+        "from 1000 to 35000 gives that (inlinetrace.py fit); 2002's 0x4ED360 has neither the test nor the 38 "
+        "lines the three helpers fill"),
     ('app/shared/symbol_substitution.cpp', 'Unescape_Symbols'): ('client bytes',
         "string::erase(iterator) 0x4E2A00 called out of line at 0x4FD69B in 0x4FD3B0 (exact), where VC6 inlines it without "
         "the layer; 2002's 0x4ED360 has neither the loop nor the 38 lines the three helpers fill"),
@@ -2140,6 +2189,19 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/shared/definition_auto_ptr.h', 'operator='): ('class semantics',
         "the pair of the user copy constructor (both re-acquire through Set): the implicit memberwise copy would "
         "share Pointer without an Acquire; no instance calls it in the client"),
+    # the written copies that do have callers (run 2027-01-01-day, rul): where the body lies or what it does rules the
+    # implicit operator= out
+    ('app/shared/accel.cpp', 'AccelClass::operator='): ('client bytes',
+        "0x498FD0 copies Current first, out of the declaration order, and lies among accel.cpp's functions, which never "
+        "use it"),
+    ('app/common/lego_identifier.cpp', 'LegoBoneNameClass::operator='): ('emission order',
+        "0x843E80 lies among its own file's functions, not with the objects that use it first (0x6E7810 on)"),
+    ('app/shared/unknown_login_ticket.cpp', 'CharacterTicketClass::operator='): ('client bytes',
+        "0x8C16F0 tests for self-assignment; the implicit one does not"),
+    ('app/shared/auxdata/name.cpp', 'AuxDataName::operator='): ('client bytes',
+        "0x4AD460 loops up to Count instead of copying the whole array"),
+    ('app/shared/attrib_dir.cpp', 'AttributeDirectory::ModIterator::operator='): ('client bytes',
+        "0x4D7D50 copies through Clone"),
     ('app/packets/pktask.cpp', 'PacketSectorInfo::operator=', 'copy-operator'): ('emission order',
         "the implicit operator gives the bytes of 0x8A8970 too, but VC6 emits it early, out of the client's order "
         "(emitorder.py), and 0x8AA280 is lost (msr, 2027-01-01)"),
@@ -2152,6 +2214,11 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
 
 HELD = {   # (file, function): a device with no client evidence that stays, because removing it loses exact pairs
 }
+
+# The client never calls these operator= bodies. VC6 emits an implicit operator= only in an object that uses it (52 of the
+# client's 55 implicit ones have a caller), so a body without a caller was written by hand (run 2027-01-01-day, rul).
+UNCALLED_COPIES = {'0x466A40', '0x47FC90', '0x4917C0', '0x4A49C0', '0x4A71A0', '0x4A7DC0', '0x4B9340', '0x6B75C0',
+                   '0x6B8650', '0x6B9850', '0x6D9A50', '0x6E00C0', '0x6E2740', '0x83F7E0', '0x84E230', '0x8A8750'}
 
 
 def evidence_of(r):
@@ -2169,7 +2236,8 @@ def evidence_of(r):
             's' if len(r['instances']) > 1 else '', r['function'], ', '.join(r['instances'][:6]))
     # a one-line struct's operator has no class in its name, and its address is another function's of the same comment
     if r['kind'] == 'copy-operator' and r.get('exact') and r.get('address') and '::' in r['function']:
-        return f"the client's own out-of-line operator= at {r['address']} (exact)"
+        text = f"the client's own out-of-line operator= at {r['address']} (exact)"
+        return text + '; nothing calls it, so it is not the implicit one' if r['address'] in UNCALLED_COPIES else text
     return ''
 
 

@@ -31,8 +31,8 @@ FontSys::FontSys(const char *name, RenderObjClass *object, const char *text) :
 	if (Info.Text.Is_Empty()) {
 		Info.Text = " ";
 	}
-	Unknown_6D5170(object);
-	Unknown_6D6390();
+	Init_Style(object);
+	Init_Text();
 	Reset_Effects();
 	float wait = Info.Wait;
 	ShowDelay = (int)(wait * 1000.0f);
@@ -49,64 +49,64 @@ FontSys::FontSys(StringInfo def, RenderObjClass *object, const char *text) :
 	if (Info.Text.Is_Empty()) {
 		Info.Text = " ";
 	}
-	Unknown_6D5170(object);
-	Unknown_6D6390();
+	Init_Style(object);
+	Init_Text();
 	Reset_Effects();
 	ShowDelay = (int)(Info.Wait * 1000.0f);
 }
 
 // 0x6D5140: out of its container, then the reference dropped (~FontGroup, 0x6D0A70)
-void FontSys::Unknown_6D5140()
+void FontSys::Destroy()
 {
 	Remove();
 	Release_Ref();
 }
 
-struct UnknownFontSys2B4Struct { int Width; int Height; int Bits; bool Windowed; int Unknown10; int Unknown14; float Scale; void Init() { WW3D::Get_Device_Resolution(Width, Height, Bits, Windowed); Unknown10 = 0; Unknown14 = 0; Scale = 1.0f; } };	// NAME 3 agree qwen+sonnet [Scale, UnknownFontSys2B4Struct 1 neutral, Init 1 neutral, Unknown10 1 neutral, Unknown14 1 neutral]: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it
-struct UnknownFontSys430Struct { int Unknown00[4]; char Unknown10[0x85]; bool Unknown95; void Set() { Unknown00[0] = -320; Unknown00[2] = 240; Unknown00[1] = 320; Unknown00[3] = -240; Unknown95 = false; } };	// NAME 1 [UnknownFontSys430Struct, Set, Unknown00, Unknown10, Unknown95]: neutral (D10): FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known)
+struct UnknownFontSys2B4Struct { int Width; int Height; int Bits; bool Windowed; int TextWidth; int TextHeight; float Scale; void Init() { WW3D::Get_Device_Resolution(Width, Height, Bits, Windowed); TextWidth = 0; TextHeight = 0; Scale = 1.0f; } };	// NAME 2 builder [Width, Height, Bits, Windowed, TextWidth, TextHeight, Scale 1 neutral, UnknownFontSys2B4Struct 1 neutral, Init 1 neutral]: FontSys's names for the same bytes: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it
+struct UnknownFontSys430Struct { int ClipRect[4]; char Unknown10[0x85]; bool IsMeshCurrent; void Set() { ClipRect[0] = -320; ClipRect[2] = 240; ClipRect[1] = 320; ClipRect[3] = -240; IsMeshCurrent = false; } };	// NAME 2 builder [ClipRect, IsMeshCurrent, UnknownFontSys430Struct 1 neutral, Set 1 neutral, Unknown10 1 neutral]: FontSys's names for the same bytes; FontSys +0x430 (the -320, 320, 240, -240 rect) and +0x4C5 (the flag setters clear) through one base, as 0x6D5170 stores them after the resolution call's pushes; provisional view (what object holds both is not known)
 
-void FontSys::Unknown_6D5170(RenderObjClass *object)
+void FontSys::Init_Style(RenderObjClass *object)
 {
 	int i;
-	Unknown4DC = 1.0f;
-	Unknown4E0 = 1.0f;
+	CoordinateScaleX = 1.0f;
+	CoordinateScaleY = 1.0f;
 	Object = object;
 	SoundEnabled = true;
-	Unknown301 = false;
+	IsSelected = false;
 	Unknown402 = false;
 	UseAbsolutePosition = false;
 	IsComplete = false;
 	RestoreText = false;
-	Unknown406 = false;
+	IsTruncated = false;
 	IsBlank = false;
 	TransformDirty = true;
-	Unknown440 = 0;
+	EffectPhase = 0;
 	FontIndex = 0;
-	Unknown450 = 0;
-	Unknown250 = 2;
+	EndAction = 0;
+	MouseArea = 2;
 	Unknown410 = 0;
-	Unknown444 = 0;
+	DropLayer = 0;
 	ScaleRotationAlpha[0] = 1.0f;
 	ScaleRotationAlpha[1] = -1.0f;
 	ScaleRotationAlpha[2] = 1.0f;
-	Unknown448 = 0;
-	Unknown454 = 0.0f;
+	StretchSpacing = 0;
+	LineStopY = 0.0f;
 	ScrollDistance = 0;
 	LineCount = 0;
 	CurrentLine = 0;
-	Unknown418 = 0;
+	DropOffsetX = 0;
 	DropOffsetY = 0;
 	TextRect[0] = 0;
 	TextRect[2] = 0;
 	TextRect[1] = 1000;
 	TextRect[3] = 1000;
-	Unknown488[2] = 0;
-	Unknown488[1] = 0;
-	Unknown488[0] = 0;
-	UnknownFontSys430Struct &rect = *(UnknownFontSys430Struct *)Unknown430;	// NAME 2 builder: screen rectangle and its flag
-	rect.Unknown95 = false;
-	Unknown4C8[0] = -1;
-	Unknown4C8[1] = -1;
+	EffectOffset[2] = 0;
+	EffectOffset[1] = 0;
+	EffectOffset[0] = 0;
+	UnknownFontSys430Struct &rect = *(UnknownFontSys430Struct *)ClipRect;	// NAME 2 builder: screen rectangle and its flag
+	rect.IsMeshCurrent = false;
+	MeshPolys[0] = -1;
+	MeshPolys[1] = -1;
 	LastTranslation.X = 0.0f;
 	LastTranslation.Y = 0.0f;
 	LastTranslation.Z = 0.0f;
@@ -114,10 +114,10 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 	const TPoint2D<float> &offset = Info.Offset;	// NAME 2 builder: offset from the string definition
 	Position.X = offset.X * 640.0f;
 	Position.Y = offset.Y * 480.0f;
-	Unknown470 = Position;
+	HomePosition = Position;
 	rect.Set();
 	((UnknownFontSys2B4Struct *)&Width)->Init();
-	((UnknownFontSys254Struct *)Unknown254)->Reset();
+	((UnknownFontSys254Struct *)ChangeTimers)->Reset();
 	for (i = 0; i < 4; i++) {
 		Effects[0][i] = fontDatabase->Find_Effect(Info.EffectOn[i].Get_Buffer(Info.EffectOn[i].Get_Length()));
 		Effects[1][i] = fontDatabase->Find_Effect(Info.EffectConst[i].Get_Buffer(Info.EffectConst[i].Get_Length()));
@@ -127,7 +127,7 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 		Effects[5][i] = fontDatabase->Find_Effect(Info.EffectTriggered[i].Get_Buffer(Info.EffectTriggered[i].Get_Length()));
 	}
 	if (Effects[0][0] == NULL && Effects[0][1] == NULL && Effects[0][2] == NULL) {
-		Unknown440 = 1;
+		EffectPhase = 1;
 	}
 	ColorIndex = 0;
 	Colors[0] = fontDatabase->Find_Color(Info.Color[0]);
@@ -166,11 +166,11 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 	Font = font->font32Ptr;
 	Underline = Info.Underline;
 	if (Info.Underline) {
-		UnderlineTexture.Unknown_6D8DC0(&Font, "_", 0);
+		UnderlineTexture.Print_Text(&Font, "_", 0);
 	}
-	Unknown4C5 = false;
-	Unknown4E4 = true;
-	Unknown4E6 = false;
+	IsMeshCurrent = false;
+	IsMouseEnabled = true;
+	IsFlashing = false;
 }
 
 
@@ -219,7 +219,7 @@ void FontSys::Set_Container(RenderObjClass *con)
 
 
 // 0x6D5A80: a character cell's size: the text rectangle in 640 x 480 units, times Scale
-void FontSys::Unknown_6D5A80(float &width, float &height)
+void FontSys::Get_Scaled_Text_Size(float &width, float &height)
 {
 	width = (640.0f / (float)Width) * (float)(TextRect[1] - TextRect[0]);
 	height = (480.0f / (float)Height) * (float)(TextRect[3] - TextRect[2]);
@@ -228,7 +228,7 @@ void FontSys::Unknown_6D5A80(float &width, float &height)
 }
 
 // 0x6D5B10: the text rectangle in 640 x 480 units (0x6D5A80 without Scale)
-void FontSys::Unknown_6D5B10(float &width, float &height) const	// NAME 1 neutral [width 2 builder, height 2 builder]
+void FontSys::Get_Text_Size(float &width, float &height) const	// NAME 2 builder [width 2, height 2]
 {
 	width = (640.0f / (float)Width) * (float)(TextRect[1] - TextRect[0]);
 	height = (480.0f / (float)Height) * (float)(TextRect[3] - TextRect[2]);
@@ -248,7 +248,7 @@ void FontSys::Get_Obj_Space_Bounding_Box(AABoxClass &box) const
 {
 	float x;	// NAME 2 builder: the half width
 	float y;	// NAME 2 builder: the half height
-	Unknown_6D5B10(x, y);
+	Get_Text_Size(x, y);
 	x *= 0.5f, y *= 0.5f;
 	if (Info.Justify[1] == 3) {
 		box.Center.X = x;
@@ -277,22 +277,22 @@ void FontSys::Reset_Effects()
 			sub->Get_Position();	// the client's call 0x941E60 (0x6D5D72), its result unused
 			AABoxClass box = sub->Get_Bounding_Box();
 			int value = (int)(box.Center.X - box.Extent.X + Info.BoxOffset.X);
-			Unknown430[0] = value < -320 ? -320 : (value > 320 ? 320 : value);
+			ClipRect[0] = value < -320 ? -320 : (value > 320 ? 320 : value);
 			value = (int)(box.Center.X + box.Extent.X - Info.BoxOffset.X);
-			Unknown430[1] = value < -320 ? -320 : (value > 320 ? 320 : value);
+			ClipRect[1] = value < -320 ? -320 : (value > 320 ? 320 : value);
 			value = (int)(box.Center.Y + box.Extent.Y - Info.BoxOffset.Y);
-			Unknown430[2] = value < -240 ? -240 : (value > 240 ? 240 : value);
+			ClipRect[2] = value < -240 ? -240 : (value > 240 ? 240 : value);
 			value = (int)(box.Center.Y - box.Extent.Y + Info.BoxOffset.Y);
-			Unknown430[3] = value < -240 ? -240 : (value > 240 ? 240 : value);
+			ClipRect[3] = value < -240 ? -240 : (value > 240 ? 240 : value);
 			sub->Release_Ref();
-			Unknown250 = 1;
+			MouseArea = 1;
 			return;
 		}
-		Unknown250 = 2;
+		MouseArea = 2;
 	}
 }
 
-void FontSys::Unknown_6D5EF0(int onoff)
+void FontSys::Set_Hidden_If_Shown(int onoff)
 {
 	if (SoundEnabled || onoff) {
 		RenderObjClass::Set_Hidden(onoff);
@@ -300,7 +300,7 @@ void FontSys::Unknown_6D5EF0(int onoff)
 }
 
 // 0x6D5F40: the shader for Info.BlendType[FontIndex]; every case ends with no depth writes and an always-pass compare
-void FontSys::Unknown_6D5F40(ShaderClass &shader)
+void FontSys::Get_Blend_Shader(ShaderClass &shader)
 {
 	switch (Info.BlendType[FontIndex]) {
 		case 0:
@@ -343,33 +343,33 @@ void FontSys::Unknown_6D5F40(ShaderClass &shader)
 
 // 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts. Plays Info.SoundOn when it ends
 // (or at once without one) unless +0x440 says otherwise. The hidden bit is RenderObjClass's (+0x18; FontSys's Bits +0x2BC shadows it).
-// Exact with the hide / show through Unknown_6D5EF0 and the last test through Get_Effect_Phase() / Is_Shown() (the inline units that cut the two Play copies as the client's)
-bool FontSys::Unknown_6D60C0()
+// Exact with the hide / show through Set_Hidden_If_Shown and the last test through Get_Effect_Phase() / Is_Shown() (the inline units that cut the two Play copies as the client's)
+bool FontSys::Update_Show_Delay()
 {
-	if (Unknown274[6] == 0) {
-		Unknown274[6] = 1;
+	if (EffectClocks[6] == 0) {
+		EffectClocks[6] = 1;
 		return false;
 	}
 	int frame = WW3D::Get_Frame_Time();
-	int time = Unknown270;
+	int time = EffectTime;	// NAME 2 builder [time 2]
 	int delay = ShowDelay;
 	if (time < delay) {
-		Unknown274[0] = time;
+		EffectClocks[0] = time;
 		time += frame;
-		Unknown_6D5EF0(true);
-		Unknown270 = time;
+		Set_Hidden_If_Shown(true);
+		EffectTime = time;
 		if (time < delay) {
 			return true;
 		}
 	}
 	if (delay > 0) {
-		Unknown_6D5EF0(false);
+		Set_Hidden_If_Shown(false);
 
 
-		Unknown270 = time - delay;
-		Unknown274[0] -= delay;
+		EffectTime = time - delay;
+		EffectClocks[0] -= delay;
 		ShowDelay = 0;
-		Unknown274[1] = 0;
+		EffectClocks[1] = 0;
 		if (Get_Effect_Phase() == 0 && Is_Shown()) {
 			TheFontSoundManager->Play(Info.SoundOn);
 		}
@@ -378,21 +378,21 @@ bool FontSys::Unknown_6D60C0()
 	if (Get_Effect_Phase() == 0 && time == 0 && Is_Shown()) {
 		TheFontSoundManager->Play(Info.SoundOn);
 	}
-	if (Unknown274[6] != 0) {
-		Unknown274[0] = Unknown270;
-		Unknown270 += frame;
-		Unknown274[3] += frame;
-		Unknown274[1]++;
+	if (EffectClocks[6] != 0) {
+		EffectClocks[0] = EffectTime;
+		EffectTime += frame;
+		EffectClocks[3] += frame;
+		EffectClocks[1]++;
 	}
 	return false;
 }
 
 // 0x6D6390: the text printed, sized and shown; +0x408 says it is the blank " " (the constructors' default)
-void FontSys::Unknown_6D6390()
+void FontSys::Init_Text()
 {
 	const char *text = Info.Text;	// NAME 2 builder
 	if (strcmp(text, " ") == 0) IsBlank = true; else IsBlank = false;
-	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, text, 0);
+	TextureChanged = TextTexture.Print_Text(&Font, text, 0);
 	TextRect[1] = TextWidth = Font->String_Pixel_Width(text);
 	TextRect[3] = TextHeight = Font->Get_Height();
 	Update_Text(false);
@@ -415,7 +415,7 @@ void FontSys::Unknown_6D6390()
 
 
 /*
-**	0x6D64C0 FontSys::Update_Text (the client's profile label): with unknown set (Render) it runs the delay (0x6D60C0),
+**	0x6D64C0 FontSys::Update_Text (the client's profile label): with advance set (Render) it runs the delay (0x6D60C0),
 **	places the text (the transform's translation), refreshes a clipped last line with "...", steps the effects
 **	(0x6CA0C0 per list) and the timers; then, unless nothing changed (+0x4C5 with the same polygon count +0x4C8),
 **	rebuilds the mesh: per pass (+0x444: 1 adds the second colour +0x4B4, offset by +0x418 / +0x41C) one quad per
@@ -423,19 +423,19 @@ void FontSys::Unknown_6D6390()
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-void FontSys::Update_Text(int unknown)
+void FontSys::Update_Text(int advance)	// NAME 2 builder [advance 2]
 {
 	WWPROFILE("FontSys::Update_Text");
 	float *color = &CurrentColor.Color.X;		// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]
 	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
 
-	Vector3 pos(0.0f, 0.0f, 0.0f);	// NAME 2 builder [pos 2]: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E)
+	Vector3 pos(0.0f, 0.0f, 0.0f);	// NAME 2 builder [pos 2]: the text's place, set with advance == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E)
 
 	int i;
 
-	if (unknown == 1) {
-		Unknown444 = 0;
-		if (Unknown_6D60C0()) {
+	if (advance == 1) {
+		DropLayer = 0;
+		if (Update_Show_Delay()) {
 			return;
 		}
 		if (TransformDirty) {
@@ -443,32 +443,32 @@ void FontSys::Update_Text(int unknown)
 			Reset_Effects();
 		}
 		if (CurrentLine > 0) {
-			Unknown4C5 = false;
+			IsMeshCurrent = false;
 		}
-		pos = Unknown_6D8650();
+		pos = Get_Text_Position();
 		Transform.Set_Translation(pos);
 
 		int line_height = (int)((Scale * 480.0f) * TextHeight / Height);	// parenthesised: the client's (Scale * 480) * TextHeight order (0x6D664D); unparenthesised VC6 reassociates it to (TextHeight * Scale) * 480
-		if (CurrentLine > 0 && (float)Unknown430[3] < pos.Y) {
-			float limit = (float)(Unknown430[3] + line_height);
+		if (CurrentLine > 0 && (float)ClipRect[3] < pos.Y) {
+			float limit = (float)(ClipRect[3] + line_height);	// NAME 2 builder [limit 2]
 			bool refresh = false;
-			if (pos.Y < limit && CurrentLine != LineCount && !Unknown406) {
-				Unknown406 = true;
+			if (pos.Y < limit && CurrentLine != LineCount && !IsTruncated) {
+				IsTruncated = true;
 				refresh = true;
-			} else if (pos.Y > limit && CurrentLine != LineCount && Unknown406) {
-				Unknown406 = false;
+			} else if (pos.Y > limit && CurrentLine != LineCount && IsTruncated) {
+				IsTruncated = false;
 				refresh = true;
 			}
 			if (refresh) {
 				StringClass text = Info.Text;		// flat: the client inlines the copy's first Get_Length (0x6D6719) and calls operator=
-				// with Unknown_6D8650() + WWMath::Max the client's operator= is called out of line (0x6D6753)
+				// with Get_Text_Position() + WWMath::Max the client's operator= is called out of line (0x6D6753)
 				Append_Ellipsis(text);	// fontsys.h's shared "..." layer: the client calls the += copy's Get_Length and Store_Length (0x6D676E / 0x6D679B)
 				char *buffer = text.Get_Buffer(text.Get_Length());
 				Font.Peek()->XSpacing = Font.Peek()->MinXSpacing;
-				Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
+				TextureChanged = TextTexture.Print_Text(&Font, buffer, 0);
 				TextWidth = Font->String_Pixel_Width(buffer);
 				TextHeight = Font->Get_Height();
-				Unknown4C5 = false;
+				IsMeshCurrent = false;
 				TextRect[1] = TextWidth;
 				TextRect[3] = TextHeight;
 			}
@@ -477,10 +477,10 @@ void FontSys::Update_Text(int unknown)
 			if (Is_Mouse_Over() && ScaleRotationAlpha[2] >= 0.5f) {
 				Update_Effect(Effects[3][i]);
 			}
-			if (Unknown_6CD6F0()) {
+			if (Is_Mouse_Clicked()) {
 				Update_Effect(Effects[4][i]);
 			}
-			if (Unknown274[12 + i] > 0) {
+			if (EffectClocks[12 + i] > 0) {
 				Update_Effect(Effects[5][i]);
 			}
 			if (Get_Effect_Phase() == 0) {
@@ -491,7 +491,7 @@ void FontSys::Update_Text(int unknown)
 				Update_Effect(Effects[2][i]);
 			}
 		}
-		if (Unknown4E6) {
+		if (IsFlashing) {
 			float alpha = (float)WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 			alpha = alpha + alpha + color[3];
 			color[3] = alpha;
@@ -499,24 +499,24 @@ void FontSys::Update_Text(int unknown)
 				color[3] = alpha - 1.0f;
 			}
 		}
-		int elapsed = Unknown270 - Unknown274[0];
-		if (Unknown274[8] > 0) {
+		int elapsed = EffectTime - EffectClocks[0];	// NAME 2 builder [elapsed 2]
+		if (EffectClocks[8] > 0) {
 			if (IsComplete) {
-				Unknown274[8] = max(0, Unknown274[8] - elapsed);
+				EffectClocks[8] = max(0, EffectClocks[8] - elapsed);
 			} else {
-				Unknown274[8] = max(1, Unknown274[8] - elapsed);
+				EffectClocks[8] = max(1, EffectClocks[8] - elapsed);
 			}
 
 		}
 		for (i = 0; i < 4; i++) {
-			int left = Unknown274[12 + i] - elapsed;
-			Unknown274[12 + i] = max(0, left);
+			int left = EffectClocks[12 + i] - elapsed;	// NAME 2 builder [left 2]
+			EffectClocks[12 + i] = max(0, left);
 		}
 		TheFontSoundManager->Update();
-		Unknown_6CCE60();
+		Update_Effect_Timers();
 	}
 	if (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {
-		Unknown4C5 = false;
+		IsMeshCurrent = false;
 	}
 	int size = TextTexture.Size;
 	int width = TextWidth;
@@ -543,25 +543,25 @@ void FontSys::Update_Text(int unknown)
 	} else {
 		origin_y = (float)(height / 2);
 	}
-	int quads = 1; if (Unknown444 != 0) quads = 2;
+	int quads = 1; if (DropLayer != 0) quads = 2;	// NAME 2 builder [quads 2]
 	if (Underline && !IsBlank) {
 		quads *= 2;
 	}
 	int polys = quads * strips * 2;
-	if (Unknown4C5 && Unknown4C8[0] == polys) {
+	if (IsMeshCurrent && MeshPolys[0] == polys) {
 		return;
 	}
-	if (Unknown4C8[1] < polys) {
+	if (MeshPolys[1] < polys) {
 		Resize(polys, polys * 2);
-		Unknown4C8[1] = polys;
+		MeshPolys[1] = polys;
 	}
-	Unknown4C5 = true;
-	Unknown4C8[0] = polys;
+	IsMeshCurrent = true;
+	MeshPolys[0] = polys;
 	Reset_Mesh_Counters();
-	ShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99)
+	ShaderClass shader; Get_Blend_Shader(shader); Set_Shader(shader);	// NAME 2 builder [shader 2]: the pass shader (Get_Blend_Shader fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99)
 	color[0] = Approach(color[0], target[0], 1.0f);		// the colour steps to the target, 1 a frame
 	color[1] = Approach(color[1], target[1], 1.0f);
-	float blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;	// NAME 2 builder [blue 2, pass 2]: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text
+	float blue = Approach(color[2], target[2], 1.0f); int pass = DropLayer; color[2] = blue;	// NAME 2 builder [blue 2, pass 2]: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text
 	for (; pass >= 0; pass--) {
 		if (pass) {
 			// NAME 2 builder [pass_color 2]: second layer RGB at 0x6D6D24 with the text's capped alpha
@@ -589,7 +589,7 @@ void FontSys::Update_Text(int unknown)
 			float px = (float)strip_x;	// NAME 2 builder: horizontal strip position before scaling to screen pixels
 			float top;
 			if (pass != 0) {
-				px -= origin_x - (float)Unknown418;
+				px -= origin_x - (float)DropOffsetX;
 				top = origin_y - (float)DropOffsetY;
 			} else {
 				px -= origin_x;
@@ -602,10 +602,10 @@ void FontSys::Update_Text(int unknown)
 			screen_y *= pos.Y;
 			screen_y += top * Scale;
 			screen[1] = (int)screen_y;	// y
-			clip_x[0] = (int)(Unknown430[0] * sx);
-			clip_x[1] = (int)(Unknown430[1] * sx);
-			clip_y[0] = (int)(Unknown430[2] * sy);
-			clip_y[1] = (int)(Unknown430[3] * sy);
+			clip_x[0] = (int)(ClipRect[0] * sx);
+			clip_x[1] = (int)(ClipRect[1] * sx);
+			clip_y[0] = (int)(ClipRect[2] * sy);
+			clip_y[1] = (int)(ClipRect[3] * sy);
 			rect_x[0] = (int)(TextRect[0] * Scale);
 			rect_x[1] = (int)(TextRect[1] * Scale);
 			rect_y[0] = (int)(TextRect[2] * Scale);
@@ -647,13 +647,13 @@ void FontSys::Update_Text(int unknown)
 				float v_size = ((float)rows / fheight) * strip_v;
 				float xs = (640.0f / (float)Width * Scale) * ScaleRotationAlpha[0];	// NAME 2 builder [xs 2, ys 2]: the cell's x / y scale
 				float ys = (480.0f / (float)Height * Scale) * ScaleRotationAlpha[0];
-				if (Unknown4DC > 1.0f) xs /= Unknown4DC;
-				if (Unknown4E0 > 1.0f) ys /= Unknown4E0;
+				if (CoordinateScaleX > 1.0f) xs /= CoordinateScaleX;
+				if (CoordinateScaleY > 1.0f) ys /= CoordinateScaleY;
 				float x = (float)qx * xs;
 				float y = (float)qy * ys;
-				float w = WWMath::Max(0.1f / Unknown4DC, xs * qw);
+				float w = WWMath::Max(0.1f / CoordinateScaleX, xs * qw);	// NAME 2 builder [w 2]
 
-				float h = WWMath::Max(0.1f / Unknown4E0, (float)rows * ys);
+				float h = WWMath::Max(0.1f / CoordinateScaleY, (float)rows * ys);	// NAME 2 builder [h 2]
 
 				float v_low = v_size + va;
 				float v_high = va;
@@ -909,8 +909,8 @@ void FontSys::Update_Text(int unknown)
 // 0x6D8270: draws the text: places it on a pixel centre (a Vector3 in pixels built after the scales: the client's frame 0x84, x87 order)
 void FontSys::Render(RenderInfoClass &rinfo)
 {
-	Unknown4C4 = false;
-	if (Unknown440 <= 2) {
+	TextureChanged = false;
+	if (EffectPhase <= 2) {
 		G_ASSERT(SortLevel == SORT_LEVEL_NONE || !Model->Get_Flag(MeshGeometryClass::SORT));
 		if (WW3D::Are_Static_Sort_Lists_Enabled() && SortLevel != SORT_LEVEL_NONE) {
 			WW3D::Add_To_Static_Sort_List(this, SortLevel);
@@ -918,11 +918,11 @@ void FontSys::Render(RenderInfoClass &rinfo)
 		}
 		Vector3 pos = Get_Position();
 		Update_Text(true);
-		if (PolyCount != 0 && Is_Not_Hidden_At_All() && Unknown270 >= ShowDelay) {
+		if (PolyCount != 0 && Is_Not_Hidden_At_All() && EffectTime >= ShowDelay) {
 			Matrix3D tm = Transform;
 			Vector3 translation = tm.Get_Translation();	// NAME 2 builder [translation 2]: the text's place, scaled up by +0x4DC / +0x4E0
-			if (Unknown4DC > 1.0f) translation.X *= Unknown4DC;
-			if (Unknown4E0 > 1.0f) translation.Y *= Unknown4E0;
+			if (CoordinateScaleX > 1.0f) translation.X *= CoordinateScaleX;
+			if (CoordinateScaleY > 1.0f) translation.Y *= CoordinateScaleY;
 			float sx = 640.0f / (float)Width;
 			float sy = 480.0f / (float)Height;
 			Vector3 pixel(translation.X / sx, translation.Y / sy, 0.001f);	// NAME 2 builder [pixel 2]: the place in screen pixels, snapped to a pixel's centre and scaled back (defined after sx: the client's fld X; fmul sx at 0x6D8415)
@@ -930,8 +930,8 @@ void FontSys::Render(RenderInfoClass &rinfo)
 			pixel.Y = floor(pixel.Y) + 0.5;
 			pixel.X *= sx;
 			pixel.Y *= sy;
-			if (Unknown4DC > 1.0f) pixel.X /= Unknown4DC;
-			if (Unknown4E0 > 1.0f) pixel.Y /= Unknown4E0;
+			if (CoordinateScaleX > 1.0f) pixel.X /= CoordinateScaleX;
+			if (CoordinateScaleY > 1.0f) pixel.Y /= CoordinateScaleY;
 			tm.Set_Translation(pixel);
 			DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 			Model->Render(rinfo);
@@ -941,25 +941,25 @@ void FontSys::Render(RenderInfoClass &rinfo)
 }
 
 // 0x6D8650: the text's position: +0x464 (with +0x302 set) or the transform's, plus +0x47C and the effects' offset +0x488
-Vector3 FontSys::Unknown_6D8650()
+Vector3 FontSys::Get_Text_Position()
 {
 	Vector3 pos;
 	if (UseAbsolutePosition) {
-		pos = Unknown464 + Position + Unknown488;
+		pos = AbsolutePosition + Position + EffectOffset;
 	} else {
-		pos = Get_Position() + Position + Unknown488;
+		pos = Get_Position() + Position + EffectOffset;
 	}
 	return pos;
 }
 
-void FontSys::Unknown_6D8780(float x, float y)
+void FontSys::Set_Coordinate_Scale(float x, float y)
 {
-	if (x >= 1.0f) Unknown4DC = x;
-	if (y >= 1.0f) Unknown4E0 = y;
+	if (x >= 1.0f) CoordinateScaleX = x;
+	if (y >= 1.0f) CoordinateScaleY = y;
 }
 
 // 0x6D87D0: the text (Info.Text)
-const char *FontSys::Unknown_6D87D0()
+const char *FontSys::Peek_Text()
 {
 	return Info.Text;
 }
@@ -971,7 +971,7 @@ void FontSys::Set_Transform(const Matrix3D &m)
 	TransformDirty = true;
 	if (LastTranslation != m.Get_Translation()) {
 		LastTranslation = m.Get_Translation();
-		Unknown4C5 = false;
+		IsMeshCurrent = false;
 	}
 }
 
@@ -980,22 +980,22 @@ void FontSys::Set_Position(const Vector3 &v)
 {
 	RenderObjClass::Set_Position(v);
 	TransformDirty = true;
-	Unknown4C5 = false;
+	IsMeshCurrent = false;
 }
 
 // 0x6D88F0: the screen rectangle the text is clipped to (+0x430: left, right, top, bottom)
-void FontSys::Unknown_6D88F0(int left, int top, int right, int bottom)
+void FontSys::Set_Clip_Rect(int left, int top, int right, int bottom)
 {
-	Unknown430[0] = left;
-	Unknown430[2] = top;
-	Unknown430[1] = right;
-	Unknown430[3] = bottom;
-	Unknown4C5 = false;
+	ClipRect[0] = left;
+	ClipRect[2] = top;
+	ClipRect[1] = right;
+	ClipRect[3] = bottom;
+	IsMeshCurrent = false;
 }
 
 void FontSys::Set_Height(float height)
 {
-	Unknown4C5 = false;
+	IsMeshCurrent = false;
 	ScaleRotationAlpha[0] = height;
 }
 
@@ -1003,14 +1003,14 @@ void FontSys::Set_Underline(bool on)
 {
 	Underline = on;
 	if (on) {
-		UnderlineTexture.Unknown_6D8DC0(&Font, "_", 0);
+		UnderlineTexture.Print_Text(&Font, "_", 0);
 	}
-	Unknown4C5 = false;
+	IsMeshCurrent = false;
 }
 
-bool FontSys::Unknown_6D89C0()
+bool FontSys::Has_No_Phase_Effects()
 {
-	switch (Unknown440) {
+	switch (EffectPhase) {
 		case 0:
 			return Effects[0][0] == NULL && Effects[0][1] == NULL && Effects[0][2] == NULL;
 		case 1:
@@ -1021,9 +1021,9 @@ bool FontSys::Unknown_6D89C0()
 	return true;
 }
 
-void FontSys::Unknown_6D8A80(bool on)
+void FontSys::Set_Flashing(bool on)
 {
-	Unknown4E6 = on;
+	IsFlashing = on;
 	if (!on) {
 		CurrentColor.Alpha = 1.0f;
 	}

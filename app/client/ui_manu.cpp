@@ -100,17 +100,17 @@ ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, LayerCla
 	CurrentLevel(-1),
 	State(UI_CLOSED),
 	TargetAuxData(0),
-	Unknown0BA4(0),
-	Unknown0BA8(0),
+	PendingRequest(0),
+	ManufactureDelay(0),
 	PDAWasOpen(false),
-	Unknown0BAD(false),
-	Unknown0BAE(false),
+	ShowingPreviousAttempts(false),
+	IsComponentPanelShown(false),
 	PendingItemId(-1),
-	Unknown0BB4(false),
+	IsManufacturePressed(false),
 	NextFilterTime(0),
 	FilterRequestCount(0)
 {
-	memset(Unknown0B80, -1, sizeof(Unknown0B80));
+	memset(Picks, -1, sizeof(Picks));
 	memset(CategoryColumns, 0, sizeof(CategoryColumns));
 	memset(Unknown0CC, 0, sizeof(Unknown0CC));
 	memset(RowButtons, 0, sizeof(RowButtons));
@@ -118,7 +118,7 @@ ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, LayerCla
 	memset(RowNameTexts, 0, sizeof(RowNameTexts));
 	memset(RowValueTexts, 0, sizeof(RowValueTexts));
 	memset(ListNames, 0, sizeof(ListNames));
-	memset(Unknown98C, 1, sizeof(Unknown98C));
+	memset(IsEntryEmpty, 1, sizeof(IsEntryEmpty));
 	memset(TechLevelFilters, 0, sizeof(TechLevelFilters));
 	Unknown_BE67BC->Load("FA_TSM01A.INI");
 }
@@ -233,7 +233,7 @@ public:
 	{
 		bool result = CheckGadgetClass::Action(event, x, y, mask);  // NAME 2 builder
 		if (result) {
-			Owner->Unknown_5B6A80(Checked, USER_INPUT);
+			Owner->Set_All_Tech_Level_Filters(Checked, USER_INPUT);
 		}
 		return(result);
 	}
@@ -306,7 +306,7 @@ void ManufacturingInterface::One_Time()
 	RefCountPtr<TextureClass> recent = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("IM_recent.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (recent) { RenderObjClass *mesh = Unknown0CC[5]->RObj;	// NAME 3 agree qwen+sonnet
 		Unknown_495FD0(mesh, recent.Peek(), 0);
-		Unknown0CC[5]->Unknown2C_06 = 0;
+		Unknown0CC[5]->IsTooltipQuick = 0;
 		GadgetClass::Set_Tooltip(Unknown0CC[5], "UI_MANUFACTURE", "ICON_RECENT");
 	}
 	GadgetClass::Set_Tooltip(Unknown0CC[6], "UI_MANUFACTURE", "ICON_GO");
@@ -407,7 +407,7 @@ void ManufacturingInterface::Activate()
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
 		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
-		Unknown_5B2820();
+		Reset_Selection();
 
 
 
@@ -428,21 +428,21 @@ void ManufacturingInterface::Activate()
 			RowValueTexts[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
 			RowValueTexts[i]->Change_Text("", 0);
 		}
-		StarbaseView->Unknown_69DC40();
+		StarbaseView->Show_Backdrop();
 		Unknown0B4->Activate();
 		ResultStrip->Activate();
 		OverStrip->Activate();
 		MeshInterfaceClass::Activate();
-		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
+		ClientObjectClass *target = Client->As_Space_Client()->Get_Manufacturing_Object();	// NAME 2 builder
 		if (target) {
 			TargetAuxData = target->AuxData;
 		}
-		Unknown_5B4B10();
-		Unknown_5B3E00();
+		Show_Cost_And_Quality();
+		Select_Single_Categories();
 		Update_Buttons();
-		Unknown_5B2BD0(true);
+		Update_Category_List(true);
 		Update_Slots();
-		sclient->Unknown_744560(0x17);
+		sclient->Send_UI_Trigger(0x17);
 	}
 }
 
@@ -450,8 +450,8 @@ void ManufacturingInterface::Activate()
 void ManufacturingInterface::Deactivate()
 {
 	State = UI_CLOSED;
-	StarbaseView->Unknown_69DC60();
-	Unknown0BAE = false;
+	StarbaseView->Hide_Backdrop();
+	IsComponentPanelShown = false;
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
 	((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 0));
@@ -464,7 +464,7 @@ void ManufacturingInterface::Deactivate()
 	TargetAuxData = 0;
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	MeshInterfaceClass::Deactivate();
-	sclient->Unknown_744560(0x18);
+	sclient->Send_UI_Trigger(0x18);
 	for (int i = 0; i < 10; i++) {
 		if (RowNameTexts[i]) {
 			RowNameTexts[i]->Change_Text("", 0);
@@ -478,45 +478,45 @@ void ManufacturingInterface::Deactivate()
 // 0x5B1230
 void ManufacturingInterface::Update_Render()
 {
-	Unknown_5B5320();
-	if (Unknown0BA8 != 0.0f) {
-		Unknown0BA8 -= (float)(__int64)(WW3D::Get_Frame_Time()) / 1000.0f;
-		if (Unknown0BA8 >= 0.0f) {
+	Update_Target_Texts();
+	if (ManufactureDelay != 0.0f) {
+		ManufactureDelay -= (float)(__int64)(WW3D::Get_Frame_Time()) / 1000.0f;
+		if (ManufactureDelay >= 0.0f) {
 			goto slider;
 		}
-		Unknown0BA8 = 0;
-		Unknown_5B1AF0(4, true, Unknown_B81868[5]);
-	} else if (Unknown0BA4 != 0) {
+		ManufactureDelay = 0;
+		Set_Info_Text(4, true, Unknown_B81868[5]);
+	} else if (PendingRequest != 0) {
 		bool done = false;
-		if (Unknown0BA4 == 1) {
+		if (PendingRequest == 1) {
 
 			const UIManuComponentsClass *components = Find_Changed<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder: the changed ManufactureComponents field
 			if (components) {
-				Unknown0BA4 = 0;
+				PendingRequest = 0;
 				done = true;
-				if (Unknown0BAD) {
-					Unknown_5B4680();
+				if (ShowingPreviousAttempts) {
+					Select_Current_Category();
 				}
-				if (!Unknown0BAE) {
+				if (!IsComponentPanelShown) {
 					InterfaceMesh->Unknown_5B8DF0(0, "tsm01a.tsm01a-1", false, 0, 0, 0, -1);
-					Unknown0BAE = true;
+					IsComponentPanelShown = true;
 				}
 				if (OverStrip) {
 					OverStrip->Set_Drag_Enabled(true);
 				}
 			}
 		}
-		if (Unknown0BA4 == 2) {
+		if (PendingRequest == 2) {
 			const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder
 			ManufacturingValidityEnum value = validity->Get_Value();	// NAME 2 builder: the Validity field's enum value
 			if (Is_Validity_Attempt(value)) {
-				Unknown0BA4 = 0;
-				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
+				PendingRequest = 0;
+				Set_Info_Text(4, true, Unknown_B81880[1]);
 				SoundLibrary::Play_2D_Sound("success_1.wav", 2);
-				if (Unknown0BAD) {
+				if (ShowingPreviousAttempts) {
 					Show_Previous_Attempts(false);
 				}
-				Unknown_5B39B0(PendingItemId);
+				Request_Item(PendingItemId);
 				Update_Slots();
 				goto refresh;
 			}
@@ -545,20 +545,20 @@ slider:
 // 0x5B16C0
 bool ManufacturingInterface::Process_Input(int key)
 {
-	if (Unknown0BA8 != 0.0f) {
+	if (ManufactureDelay != 0.0f) {
 		return(true);
 	}
-	Unknown0BB4 = false;
+	IsManufacturePressed = false;
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			StarbaseView->Unknown_69F440();
+			StarbaseView->Request_Close();
 			return(true);
 		case 2:
 		case 3:
 		case 4:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5B1C20(key - 2);
+			Select_Category_Level(key - 2);
 			return(true);
 		case 8:
 		case 9:
@@ -573,8 +573,8 @@ bool ManufacturingInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			const int row = key - 8;	// NAME 2 builder: the level 3 row, keys 8 through 17 at 0x5B1754
 			if (ListCount != 0 && row < ListCount && CurrentLevel == 3) {
-				Unknown0B80[CurrentLevel] = FirstRow + row;
-				Unknown_5B3850();
+				Picks[CurrentLevel] = FirstRow + row;
+				Request_Selected_Item();
 				Update_Slots();
 				Update_Buttons();
 			}
@@ -586,7 +586,7 @@ bool ManufacturingInterface::Process_Input(int key)
 		case 21:
 		case 22:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5B2060(key - 18);
+			Select_Category(key - 18);
 			return(true);
 		case 23:
 		case 24:
@@ -594,7 +594,7 @@ bool ManufacturingInterface::Process_Input(int key)
 		case 26:
 		case 27:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5B2060(key - 23);
+			Select_Category(key - 23);
 			return(true);
 		case 28:
 		case 29:
@@ -602,17 +602,17 @@ bool ManufacturingInterface::Process_Input(int key)
 		case 31:
 		case 32:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_5B2060(key - 28);
+			Select_Category(key - 28);
 			return(true);
 		case 5:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			if (!Unknown0BAD) {
+			if (!ShowingPreviousAttempts) {
 				Show_Previous_Attempts(true);
 			}
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("manufacture_1.wav", 2);
-			Unknown0BB4 = true;
+			IsManufacturePressed = true;
 			Start_Manufacture();
 			return(true);
 	}
@@ -645,7 +645,7 @@ bool ManufacturingInterface::Process_Input(int key)
 
 
 // 0x5B1AF0
-void ManufacturingInterface::Unknown_5B1AF0(int index, bool show, const char *text)  // NAME 1 neutral
+void ManufacturingInterface::Set_Info_Text(int index, bool show, const char *text)
 {
 	int i = index; const char *name = Unknown_B81868[i]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));	// the index local: the same code out of line, but its inline copies in 0x5B5320 / 0x5B4850 load the name first as the client's
 	FAIL_IF(!font) return;
@@ -654,9 +654,9 @@ void ManufacturingInterface::Unknown_5B1AF0(int index, bool show, const char *te
 }
 
 // 0x5B1C20
-void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
+void ManufacturingInterface::Select_Category_Level(int level)
 {
-	Unknown0BAD = false;
+	ShowingPreviousAttempts = false;
 	Clear_List();
 	if (!TargetAuxData) {
 		return;
@@ -664,14 +664,14 @@ void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
 	if (CurrentLevel != level) {
 		CurrentLevel = level;
 		Enable_Filter_Buttons();
-		Unknown_5B2BD0(true);
+		Update_Category_List(true);
 		Update_Slots();
 	} else {
 		CurrentLevel = 3;
 		Enable_Filter_Buttons();
 		CategoryColumns[level]->Set_Visible(false);
 		for (int i = 0; i < 10; i++) {
-			RowNameTexts[i]->Unknown4E4 = true;
+			RowNameTexts[i]->IsMouseEnabled = true;
 		}
 
 		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's 'KnownFormula' list, when set
@@ -683,10 +683,10 @@ void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
 
 
 		G_ASSERT(list);
-		Unknown_5B3260(list);
+		Fill_Formula_List(list);
 	}
 	Update_Buttons();
-	Unknown_5B4850();
+	Cancel_Manufacture();
 }
 
 
@@ -702,11 +702,11 @@ void ManufacturingInterface::Unknown_5B1C20(int level)  // NAME 1 neutral
 
 
 // 0x5B1ED0
-void ManufacturingInterface::Unknown_5B1ED0(int row)  // NAME 1 neutral
+void ManufacturingInterface::Select_Row(int row)
 {
 	if (ListCount != 0 && row < ListCount && CurrentLevel == 3) {
-		Unknown0B80[CurrentLevel] = FirstRow + row;
-		Unknown_5B3850();
+		Picks[CurrentLevel] = FirstRow + row;
+		Request_Selected_Item();
 
 
 
@@ -717,22 +717,22 @@ void ManufacturingInterface::Unknown_5B1ED0(int row)  // NAME 1 neutral
 }
 
 // 0x5B2060
-void ManufacturingInterface::Unknown_5B2060(int index)  // NAME 1 neutral
+void ManufacturingInterface::Select_Category(int index)
 {
 	if (CurrentLevel < 3) {
 		if (CategoryColumns[CurrentLevel]->Buttons[index]->Is_Enabled()) {
-			Unknown0B80[CurrentLevel] = CategoryColumns[CurrentLevel]->IDs[index];
+			Picks[CurrentLevel] = CategoryColumns[CurrentLevel]->IDs[index];
 			for (int i = CurrentLevel + 1; i <= 3; i++) {
-				Unknown0B80[i] = -1;
+				Picks[i] = -1;
 			}
 			CurrentLevel++;
 			Enable_Filter_Buttons();
 			if (CurrentLevel == 3) {
-				Unknown_5B2FE0();
+				Send_Item_Category();
 			}
 		}
 	}
-	Unknown_5B2BD0(true);
+	Update_Category_List(true);
 	Update_Slots();
 	Update_Buttons();
 }
@@ -740,7 +740,7 @@ void ManufacturingInterface::Unknown_5B2060(int index)  // NAME 1 neutral
 // 0x5B21A0
 void ManufacturingInterface::Highlight_Row(int row)
 {
-	if (Unknown0B80[CurrentLevel] == FirstRow + row) {
+	if (Picks[CurrentLevel] == FirstRow + row) {
 		RowNameTexts[row]->Set_Has_Focus(true);
 		RowValueTexts[row]->Set_Has_Focus(true);
 	} else {
@@ -757,9 +757,9 @@ void ManufacturingInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unkno
 			for (int row = 0; row < 10; row++) {
 				char name[64];
 				char text[64];
-				Unknown_5B2A80(name, text, FirstRow + row);
+				Get_List_Entry(name, text, FirstRow + row);
 				RowNameTexts[row]->Change_Text(name, 0);
-				RowNameTexts[row]->Unknown4E4 = true;
+				RowNameTexts[row]->IsMouseEnabled = true;
 				RowValueTexts[row]->Change_Text(text, 0);
 				Highlight_Row(row);
 			}
@@ -769,12 +769,12 @@ void ManufacturingInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unkno
 			return;
 		}
 		for (int row = 0; row < 10; row++) {
-			RowNameTexts[row]->Unknown4E4 = false;
+			RowNameTexts[row]->IsMouseEnabled = false;
 			RowNameTexts[row]->Change_Text("", 0);
 		}
 		for (int i = 0; i < 3; i++) {
 			if (i == CurrentLevel) {
-				CategoryColumns[i]->Unknown_5B7570(Unknown98C, Unknown0B80[0], Unknown0B80[1]);
+				CategoryColumns[i]->Unknown_5B7570(IsEntryEmpty, Picks[0], Picks[1]);
 			} else {
 				CategoryColumns[i]->Set_Visible(false);
 			}
@@ -800,20 +800,20 @@ void ManufacturingInterface::Update_Buttons()
 
 	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Valid<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when set
 	bool valid = (validity && validity->Get_Value() == MANUFACTURING_VALIDITY_VALID) ? true : false;	// NAME 2 builder [valid 2]
-	if (Unknown0BA4 == 0 && valid) {
+	if (PendingRequest == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
 		go->Set_Alpha(1.0f);
 	} else {
 		Unknown0CC[6]->Enable(false);
 		go->Set_Alpha(0.33f);
-		Unknown_5B1AF0(2, true, "");
-		Unknown_5B1AF0(3, true, "");
+		Set_Info_Text(2, true, "");
+		Set_Info_Text(3, true, "");
 	}
 	Unknown0CC[1]->Enable(true);
 }
 
 // 0x5B2820
-void ManufacturingInterface::Unknown_5B2820()
+void ManufacturingInterface::Reset_Selection()
 {
 	CurrentLevel = -1;
 	Enable_Filter_Buttons();
@@ -849,7 +849,7 @@ void ManufacturingInterface::Scroll_To_Pick()
 	GadgetSlider *slider = ListSlider;
 	int top = (int)slider->Value;
 	int bottom = top + 9;
-	int pick = Unknown0B80[3];
+	int pick = Picks[3];  // NAME 2 builder: the picked list entry
 	if (pick >= 0) {
 		if (pick < top) {
 			slider->Set_Value((float)pick, 0);
@@ -862,7 +862,7 @@ void ManufacturingInterface::Scroll_To_Pick()
 }
 
 // 0x5B2A80
-void ManufacturingInterface::Unknown_5B2A80(char *name, char *text, int index)  // NAME 1 neutral
+void ManufacturingInterface::Get_List_Entry(char *name, char *text, int index)
 {
 	const char *entry;
 	if (index >= ListCount || (entry = ListNames[index]) == NULL) {
@@ -879,7 +879,7 @@ void ManufacturingInterface::Clear_List()
 {
 	for (unsigned int i = 0; i < 500; i++) {
 		ListNames[i] = "";
-		Unknown98C[i] = true;
+		IsEntryEmpty[i] = true;
 	}
 	ListCount = 0;
 	Setup_List_Slider(0);
@@ -887,9 +887,9 @@ void ManufacturingInterface::Clear_List()
 
 // 0x5B2BD0
 // The client inlines Clear_List through Set_Range (0x5B2C73), then calls Update_List_Slider (0x5B2C7A).
-void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [force 2]
+void ManufacturingInterface::Update_Category_List(bool force)  // NAME 2 builder [force 2]
 {
-	if (!Unknown0BAD && CurrentLevel != 3) {
+	if (!ShowingPreviousAttempts && CurrentLevel != 3) {
 		const DeltaItemVector<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		unsigned int i;
 		if (categories && (force || categories->Is_Changed())) {
@@ -898,26 +898,26 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 			unsigned int count;
 			switch (CurrentLevel) {
 				case 0:
-					count = tree->Unknown084.size();
+					count = tree->PrimaryCategories.size();
 					for (i = 0; i < count; i++) {
-						Unknown98C[i] = Is_Category_Empty(tree, i);
+						IsEntryEmpty[i] = Is_Category_Empty(tree, i);
 					}
 					break;
-				case 1: { int a = Unknown0B80[0];
-					count = tree->Unknown084[a]->Unknown1A8.size();
+				case 1: { int a = Picks[0];  // NAME 2 builder: the pick on level 0
+					count = tree->PrimaryCategories[a]->Categories.size();
 					for (i = 0; i < count; i++) {
-						Unknown98C[i] = Is_Subcategory_Empty(tree, a, i);
+						IsEntryEmpty[i] = Is_Subcategory_Empty(tree, a, i);
 					}
 					break; }
-				case 2: { int a = Unknown0B80[0]; int b = Unknown0B80[1];
-					count = tree->Unknown084[a]->Unknown1A8[b]->Unknown230.size();
+				case 2: { int a = Picks[0]; int b = Picks[1];  // NAME 2 builder [a, b]: the picks on levels 0 and 1
+					count = tree->PrimaryCategories[a]->Categories[b]->Subcategories.size();
 					for (i = 0; i < count; i++) {
-						Unknown98C[i] = !tree->Unknown084[a]->Unknown1A8[b]->Unknown230[i]->Unknown230;
+						IsEntryEmpty[i] = !tree->PrimaryCategories[a]->Categories[b]->Subcategories[i]->IsVisible;
 					}
 					break; }
 			}
 			if (count < 500) {
-				memset(&Unknown98C[count], 1, 500 - count);
+				memset(&IsEntryEmpty[count], 1, 500 - count);
 			}
 			Update_Slots();
 		}
@@ -925,38 +925,38 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 }
 
 // 0x5B2F20: the 'KnownFormula' list through auxdata.h's changed find (inlined into 0x5B5320, whose only call the client makes out of line)
-void ManufacturingInterface::Unknown_5B2F20()
+void ManufacturingInterface::Update_Formula_List()
 {
-	if (!Unknown0BAD && CurrentLevel == 3) {
+	if (!ShowingPreviousAttempts && CurrentLevel == 3) {
 
 		const UIManuListClass *list = Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 		if (list) {
-			Unknown_5B3260(list);
+			Fill_Formula_List(list);
 		}
 	}
 }
 
 // 0x5B2FE0: send the selected manufacturing subcategory ID to the server.
-void ManufacturingInterface::Unknown_5B2FE0()
+void ManufacturingInterface::Send_Item_Category()
 {
 	if (CurrentLevel == 3) {
-		int a = Unknown0B80[0];
-		int b = Unknown0B80[1];
-		int c = Unknown0B80[2];
+		int a = Picks[0];  // NAME 2 builder: the pick on level 0
+		int b = Picks[1];  // NAME 2 builder: the pick on level 1
+		int c = Picks[2];  // NAME 2 builder: the pick on level 2
 
 		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder
 		if (categories) {
 			int id = categories->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->ID.Get_Value();	// NAME 2 builder: selected manufacturing subcategory identifier
 			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
 			Clear_List();
-			Unknown0BAD = false;
+			ShowingPreviousAttempts = false;
 			Enable_Filter_Buttons();
 		}
 	}
 }
 
 // 0x5B3260
-void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
+void ManufacturingInterface::Fill_Formula_List(const UIManuListClass *list)
 {
 	int i = 0;
 	int pick = -1;
@@ -970,7 +970,7 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 				break;
 			}
 			ListNames[i] = name;
-			Unknown98C[i] = false;
+			IsEntryEmpty[i] = false;
 			if (PendingItemId != -1 && PendingItemId == entry->Unknown1A8) {
 				pick = i;
 			}
@@ -980,9 +980,9 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 	}
 	for (i = ListCount; i < 500; i++) {
 		ListNames[i] = NULL;
-		Unknown98C[i] = true;
+		IsEntryEmpty[i] = true;
 	}
-	Unknown0B80[3] = pick;
+	Picks[3] = pick;
 	Setup_List_Slider(ListCount);
 	Scroll_To_Pick();
 	CurrentLevel = 3;
@@ -993,47 +993,47 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 // 0x5B3580
 void ManufacturingInterface::Redraw_Previous_Attempts(bool force)
 {
-	if (!Unknown0BAD) return;
+	if (!ShowingPreviousAttempts) return;
 	const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
 	if (!list) return;
 	if (force) {
-		Unknown_5B3260(list);
+		Fill_Formula_List(list);
 	} else if (list->Is_Changed()) {
-		Unknown_5B3260(list);
+		Fill_Formula_List(list);
 	}
 }
 
 // 0x5B3640
 void ManufacturingInterface::Show_Previous_Attempts(bool all)
 {
-	if (!Unknown0BAD) {
+	if (!ShowingPreviousAttempts) {
 		PendingItemId = -1;
 	}
-	Unknown0BAD = true;
+	ShowingPreviousAttempts = true;
 	Redraw_Previous_Attempts(true);
 
 
 	Enable_Filter_Buttons();
 	if (all) {
 		for (int i = 0; i < 4; i++) {	// NAME 1 neutral
-			Unknown0B80[i] = -1;
+			Picks[i] = -1;
 		}
 	} else {
-		Unknown0B80[3] = -1;
+		Picks[3] = -1;
 	}
 	Redraw_Previous_Attempts(true);
 	Update_Buttons();
-	Unknown_5B4850();
+	Cancel_Manufacture();
 }
 
 // 0x5B3850
-void ManufacturingInterface::Unknown_5B3850()
+void ManufacturingInterface::Request_Selected_Item()
 {
 	int pick;	// NAME 2 builder: the level 3 index at +0xB8C, negative for none
-	if ((pick = Unknown0B80[3]) < 0) return;
+	if ((pick = Picks[3]) < 0) return;
 
 	// NAME 2 builder [selection]: the checked vector index and the previous-attempts flag at +0xBAD (0x5B3857, 0x5B3865)
-	std::pair<unsigned int, bool> selection = std::make_pair(pick, Unknown0BAD);
+	std::pair<unsigned int, bool> selection = std::make_pair(pick, ShowingPreviousAttempts);
 	const UIManuListClass *list;	// NAME 2 builder: the list shown, when set
 	if (selection.second) {
 		list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");
@@ -1041,16 +1041,16 @@ void ManufacturingInterface::Unknown_5B3850()
 		list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");
 	}
 	if (!list) return;
-	Unknown_5B39B0(((KnownFormulaData *)list->Items[selection.first])->ItemID.Get_Value());
+	Request_Item(((KnownFormulaData *)list->Items[selection.first])->ItemID.Get_Value());
 }
 
 // 0x5B39B0
-void ManufacturingInterface::Unknown_5B39B0(int item_id)  // NAME 1 neutral
+void ManufacturingInterface::Request_Item(int item_id)
 {
 	if (item_id != -1) {
 		int player = Client->As_Space_Client()->PlayerID;
 		((ClientClass *)Client)->Send_Packet(&ManufactureSetItemIDPacketClass(player, item_id));
-		Unknown0BA4 = 1;
+		PendingRequest = 1;
 		PendingItemId = item_id;
 	}
 }
@@ -1058,18 +1058,18 @@ void ManufacturingInterface::Unknown_5B39B0(int item_id)  // NAME 1 neutral
 // 0x5B3A70
 void ManufacturingInterface::Start_Manufacture()
 {
-	if (Unknown0B80[3] >= 0) {
+	if (Picks[3] >= 0) {
 		int player = Client->As_Space_Client()->PlayerID;
 		((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 2));
-		Unknown0BA4 = 2;
-		Unknown0BA8 = Unknown_AF2D18;
+		PendingRequest = 2;
+		ManufactureDelay = Unknown_AF2D18;
 		if (OverStrip) {
 			OverStrip->Set_Drag_Enabled(false);
 		}
 		Unknown0CC[6]->Enable(false);
 		FontSys *style = TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object());
 		style->ScaleRotationAlpha[2] = 0.33f;
-		style->Unknown4C5 = false;
+		style->IsMeshCurrent = false;
 	}
 }
 
@@ -1095,7 +1095,7 @@ bool ManufacturingInterface::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, 
 		ItemCategoryData *level2 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b);	// NAME 2 builder: selected category
 		int count = level2->Subcategories.Get_Size();	// NAME 2 builder: child subcategory count
 		for (int i = 0; i < count; i++) {
-			if (!Unknown_5B3D70(tree, a, b, i)) {
+			if (!Is_Item_Type_Empty(tree, a, b, i)) {
 				return(false);
 			}
 		}
@@ -1104,7 +1104,7 @@ bool ManufacturingInterface::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, 
 }
 
 // 0x5B3D70
-bool ManufacturingInterface::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)  // NAME 1 neutral
+bool ManufacturingInterface::Is_Item_Type_Empty(UIManuNodeClass *tree, int a, int b, int c)
 {
 	if (tree) {
 		int count3 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)	// NAME 2 builder: selected subcategory child count
@@ -1120,7 +1120,7 @@ bool ManufacturingInterface::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b,
 }
 
 // 0x5B3E00: advance through the manufacturing category levels while each has a single visible choice.
-void ManufacturingInterface::Unknown_5B3E00()
+void ManufacturingInterface::Select_Single_Categories()
 {
 	const DeltaItemVector<DeltaPrimaryCategoryClass> *categories =	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");
@@ -1141,15 +1141,15 @@ void ManufacturingInterface::Unknown_5B3E00()
 		}
 
 		if (found == 0) {
-			Unknown0B80[0] = -2;
+			Picks[0] = -2;
 			return;
 		}
 		if (found != 1) {
 			return;
 		}
 		CurrentLevel = 0;
-		Unknown_5B2BD0(true);
-		Unknown0B80[0] = pick;
+		Update_Category_List(true);
+		Picks[0] = pick;
 		Update_Category_Icon(0);
 	}
 	CurrentLevel = 1;
@@ -1157,10 +1157,10 @@ void ManufacturingInterface::Unknown_5B3E00()
 	{
 		int pick = -1;	// NAME 2 builder: the selected index at this level
 		found = 0;
-		count = categories->Get_Item(Unknown0B80[0])->Categories.Get_Size();
+		count = categories->Get_Item(Picks[0])->Categories.Get_Size();
 
 		for (int b = 0; b < count; b++) {	// NAME 1 neutral [b]: existing category scan index
-			if (!Is_Subcategory_Empty(tree, Unknown0B80[0], b)) {
+			if (!Is_Subcategory_Empty(tree, Picks[0], b)) {
 				found++;
 				pick = b;
 			}
@@ -1170,8 +1170,8 @@ void ManufacturingInterface::Unknown_5B3E00()
 		if (found != 1) {
 			return;
 		}
-		Unknown_5B2BD0(true);
-		Unknown0B80[1] = pick;
+		Update_Category_List(true);
+		Picks[1] = pick;
 		Update_Category_Icon(1);
 	}
 	CurrentLevel = 2;
@@ -1179,12 +1179,12 @@ void ManufacturingInterface::Unknown_5B3E00()
 	{
 		int pick = -1;	// NAME 2 builder: the selected index at this level
 		found = 0;
-		count = categories->Get_Item(Unknown0B80[0])->Categories.Get_Item(Unknown0B80[1])
+		count = categories->Get_Item(Picks[0])->Categories.Get_Item(Picks[1])
 			->Subcategories.Get_Size();
 
 
 		for (int c = 0; c < count; c++) {	// NAME 1 neutral [c]: existing subcategory scan index
-			if (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], c)) {
+			if (!Is_Item_Type_Empty(tree, Picks[0], Picks[1], c)) {
 				pick = c;
 				found++;
 			}
@@ -1192,13 +1192,13 @@ void ManufacturingInterface::Unknown_5B3E00()
 		if (found != 1) {
 			return;
 		}
-		Unknown_5B2BD0(true);
-		Unknown0B80[2] = pick;
+		Update_Category_List(true);
+		Picks[2] = pick;
 		Update_Category_Icon(2);
 	}
 	CurrentLevel = 3;
 	Enable_Filter_Buttons();
-	Unknown_5B2FE0();
+	Send_Item_Category();
 }
 
 // 0x5B42F0
@@ -1208,34 +1208,34 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 	char file[64];
 	switch (level) {
 		case 2:
-			if (Unknown0B80[0] >= 0 && Unknown0B80[1] >= 0 && Unknown0B80[2] < 0) {
+			if (Picks[0] >= 0 && Picks[1] >= 0 && Picks[2] < 0) {
 				sprintf(name, "ICON_DEFAULT");
 				sprintf(file, "IM_default.tga");
 			} else {
-				sprintf(name, "ICON_%d%d%d", Unknown0B80[0], Unknown0B80[1], Unknown0B80[2]);
-				sprintf(file, "IM_%d%d%d.tga", Unknown0B80[0], Unknown0B80[1], Unknown0B80[2]);
+				sprintf(name, "ICON_%d%d%d", Picks[0], Picks[1], Picks[2]);
+				sprintf(file, "IM_%d%d%d.tga", Picks[0], Picks[1], Picks[2]);
 			}
 			break;
 		case 1:
-			if (Unknown0B80[0] >= 0 && Unknown0B80[1] < 0) {
+			if (Picks[0] >= 0 && Picks[1] < 0) {
 				sprintf(name, "ICON_DEFAULT");
 				sprintf(file, "IM_default.tga");
 			} else {
-				sprintf(name, "ICON_%d%d", Unknown0B80[0], Unknown0B80[1]);
-				sprintf(file, "IM_%d%d.tga", Unknown0B80[0], Unknown0B80[1]);
+				sprintf(name, "ICON_%d%d", Picks[0], Picks[1]);
+				sprintf(file, "IM_%d%d.tga", Picks[0], Picks[1]);
 			}
 			break;
 		case 0:
-			if (Unknown0B80[0] < 0 && Unknown0B80[0] != -2) {
+			if (Picks[0] < 0 && Picks[0] != -2) {
 				sprintf(name, "ICON_DEFAULT");
 				sprintf(file, "IM_default.tga");
 			} else {
-				sprintf(name, "ICON_%d", Unknown0B80[0]);
-				sprintf(file, "IM_%d.tga", Unknown0B80[0]);
+				sprintf(name, "ICON_%d", Picks[0]);
+				sprintf(file, "IM_%d.tga", Picks[0]);
 			}
 			break;
 	}
-	Unknown0CC[level + 2]->Unknown2C_06 = 0;
+	Unknown0CC[level + 2]->IsTooltipQuick = 0;
 	GadgetClass::Set_Tooltip(Unknown0CC[level + 2], "UI_MANUFACTURE", name);
 	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(file, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
 	if (texture) {
@@ -1256,19 +1256,19 @@ void ManufacturingInterface::Update_Category_Icon(int level)
 }
 
 // The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through ManufacturingInterface's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
-void ManufacturingInterface::Unknown_5B4680()
+void ManufacturingInterface::Select_Current_Category()
 {
 	const DeltaTemplate<MfgSubCategoryEnum> *current = Find_Valid<DeltaTemplate<MfgSubCategoryEnum> >(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
 		const DeltaItemVector<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemVector<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
-			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {
-				UIManuLevel1Class *level1 = tree->Unknown084[a];
-				for (unsigned int b = 0; b < level1->Unknown1A8.size(); b++) {
-					UIManuLevel2Class *level2 = level1->Unknown1A8[b];
-					for (unsigned int c = 0; c < level2->Unknown230.size(); c++) {
-						if (current->Get_Value() == level2->Unknown230[c]->Unknown1A8) {
+			for (unsigned int a = 0; a < tree->PrimaryCategories.size(); a++) {  // NAME 2 builder: primary category index
+				UIManuLevel1Class *level1 = tree->PrimaryCategories[a];  // NAME 2 builder: primary category
+				for (unsigned int b = 0; b < level1->Categories.size(); b++) {  // NAME 2 builder: category index
+					UIManuLevel2Class *level2 = level1->Categories[b];  // NAME 2 builder: category
+					for (unsigned int c = 0; c < level2->Subcategories.size(); c++) {  // NAME 2 builder: subcategory index
+						if (current->Get_Value() == level2->Subcategories[c]->ID) {
 							Set_Selection(a, b, c);
 							Update_Category_Icons();
 
@@ -1287,15 +1287,15 @@ void ManufacturingInterface::Unknown_5B4680()
 
 
 // 0x5B4850
-void ManufacturingInterface::Unknown_5B4850()
+void ManufacturingInterface::Cancel_Manufacture()
 {
 	int player = Client->As_Space_Client()->PlayerID;
 	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Unknown0CC[6]->Enable(false);
 	RefCountPtr<FontSys> go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 	go->Set_Alpha(0.33f);
-	Unknown_5B1AF0(2, true, "");
-	Unknown_5B1AF0(3, true, "");
+	Set_Info_Text(2, true, "");
+	Set_Info_Text(3, true, "");
 }
 
 
@@ -1449,14 +1449,14 @@ void ManufacturingInterface::Unknown_5B4850()
 
 
 // 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through AuxDataClass::Find_Valid_Field, the set find one template level up (DV4: was the file-local device Find_Set_Target_Field). F3 c1-c4
-void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
+void ManufacturingInterface::Show_Cost_And_Quality()
 {
 	MoneyType cost;	// NAME 2 builder
 	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
-	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
+	Set_Info_Text(1, true, cost.Amount_As_Text(false).c_str());
 
 	const DeltaTemplate<float> *min = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder
 	const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder
@@ -1481,7 +1481,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 	} else strcpy(text, Unknown_B81880[2]); } else {
 		strcpy(text, Unknown_B81880[2]);
 	}
-	Unknown_5B1AF0(2, true, text);
+	Set_Info_Text(2, true, text);
 
 	if (expected) {
 		float expected_quality = expected->Get_Value();	// NAME 2 builder
@@ -1498,7 +1498,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 	} else {
 		strcpy(text, Unknown_B81880[2]);
 	}
-	Unknown_5B1AF0(3, true, text);
+	Set_Info_Text(3, true, text);
 
 	const UIManuTechLevelFilterClass *filter = Find_Valid<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder
 	if (filter) { unsigned int bits = filter->Get_Value();	// NAME 2 builder
@@ -1513,7 +1513,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 // 0x5B5CD0
 static std::string Get_Selected_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 2 builder [auxdata 2, client 2]; was Unknown_5B5CD0: order-fit (D319); the name of the item selected for manufacture; about 2,000 function names tried, chosen because it orders ui_refinery's copy too
 {
-	static std::string unknown_item("Unknown Item");
+	static std::string unknown_item("Unknown Item");  // NAME 2 builder: the static "Unknown Item" string
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
 
@@ -1560,21 +1560,21 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 }
 
 // @0x5B5320
-void ManufacturingInterface::Unknown_5B5320()
+void ManufacturingInterface::Update_Target_Texts()
 {	const DeltaTemplate<ManufacturingValidityEnum> *validity = Find_Changed<DeltaTemplate<ManufacturingValidityEnum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
 	if (validity) {
 		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);	// NAME 2 builder [value, reason]
-		if (reason.length() && !Unknown0BB4) {
+		if (reason.length() && !IsManufacturePressed) {
 			ClientClass *client = Client; std::string item = Get_Selected_Item_Name((AuxDataClass *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
-			((ClientClass *)Client)->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
+			((ClientClass *)Client)->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 		}
 	}
 
 	MoneyType cost;	const DeltaMoney *negotiated = Find_Changed<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
 	if (negotiated) {
 		cost = negotiated->Get_Value();
-		Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
+		Set_Info_Text(1, true, cost.Amount_As_Text(false).c_str());
 	}
 	const DeltaTemplate<float> *min = Find_Changed<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder [min 2]
 
@@ -1633,7 +1633,7 @@ void ManufacturingInterface::Unknown_5B5320()
 		} else {
 			strcpy(text, Unknown_B81880[2]);
 		}
-		Unknown_5B1AF0(2, true, text);
+		Set_Info_Text(2, true, text);
 	}
 
 	if (expected) {
@@ -1646,7 +1646,7 @@ void ManufacturingInterface::Unknown_5B5320()
 			FAIL_IF(expected_quality > 3.0f) expected_quality = 3.0f;
 			sprintf(text, "%2.0f%%", expected_quality * 100.0f);
 		}
-		Unknown_5B1AF0(3, true, text);
+		Set_Info_Text(3, true, text);
 	}
 	const UIManuTechLevelFilterClass *filter = Find_Changed<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder: the 'TechLevelFilterBitfield' field, when changed
 	if (filter) {
@@ -1655,14 +1655,14 @@ void ManufacturingInterface::Unknown_5B5320()
 		}
 	}
 
-	if (Unknown0BAD) {				Redraw_Previous_Attempts(false);
+	if (ShowingPreviousAttempts) {				Redraw_Previous_Attempts(false);
 
 
 
 	} else if (CurrentLevel == 3) {
-		Unknown_5B2F20();
+		Update_Formula_List();
 	} else {
-		Unknown_5B2BD0(false);
+		Update_Category_List(false);
 	}
 }
 
@@ -1760,7 +1760,7 @@ void ManufacturingInterface::Set_Tech_Level_Filter(int tech_level, bool on, int 
 		ManufactureSetTechLevelFilterPacketClass packet(client->PlayerID, on, bit);
 		((ClientClass *)Client)->Send_Packet(&packet);
 		FilterRequestCount++; if (FilterRequestCount > MaxFilterRequests) {
-			Unknown_5B6D30();
+			Show_Filter_Warning();
 			Enable_Filter_Buttons(); } } if (!on) {
 		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(false);
 	} else {
@@ -1790,7 +1790,7 @@ void ManufacturingInterface::Set_Tech_Level_Filter(int tech_level, bool on, int 
 
 
 // 0x5B6A80
-void ManufacturingInterface::Unknown_5B6A80(bool on, int source)  // NAME 1 neutral
+void ManufacturingInterface::Set_All_Tech_Level_Filters(bool on, int source)
 {
 	if (source == USER_INPUT) {
 		int player = ((ClientClass *)Client)->PlayerID;
@@ -1798,7 +1798,7 @@ void ManufacturingInterface::Unknown_5B6A80(bool on, int source)  // NAME 1 neut
 		((ClientClass *)Client)->Send_Packet(&packet);
 		FilterRequestCount++;
 		if (FilterRequestCount > MaxFilterRequests) {
-			Unknown_5B6D30();
+			Show_Filter_Warning();
 			Enable_Filter_Buttons();
 		}
 	}
@@ -1816,7 +1816,7 @@ void ManufacturingInterface::Unknown_5B6A80(bool on, int source)  // NAME 1 neut
 // 0x5B6CA0
 void ManufacturingInterface::Enable_Filter_Buttons()
 {
-	bool on = (!Unknown0BAD && CurrentLevel == 3 && FilterRequestCount <= MaxFilterRequests) ? true : false;
+	bool on = (!ShowingPreviousAttempts && CurrentLevel == 3 && FilterRequestCount <= MaxFilterRequests) ? true : false;  // NAME 2 builder: the filter buttons are usable
 	for (int i = 0; i < 10; i++) {
 		TechLevelFilters[i].OnButton->Enable(on);
 		TechLevelFilters[i].OnButton->Unknown_8C(!on);
@@ -1829,11 +1829,11 @@ void ManufacturingInterface::Enable_Filter_Buttons()
 
 
 // 0x5B6D30
-void ManufacturingInterface::Unknown_5B6D30()
+void ManufacturingInterface::Show_Filter_Warning()
 {
 	FAIL_IF(!Client) return;
 	FAIL_IF(!Client->As_Space_Client()) return;
-	Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)"Warning: Exceeded filter request count.  Please wait.", 0);
+	Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)"Warning: Exceeded filter request count.  Please wait.", 0);
 }
 
 /*

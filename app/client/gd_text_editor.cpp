@@ -138,7 +138,7 @@ TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPt
 	Set_Sort_Order(-1001);
 	Set_First_Sort_Group(true);
 	if (slider) {
-		slider->Unknown_65FFC0(-1, this);
+		slider->Set_Relative_Sort_Order(-1, this);
 	}
 	Cursor = Unknown_685680(iface, RefCountPtr<RenderObjClass>());
 	Edit = new StringEditClass(maxlen, text, TEXT_GADGET_FLAGS, NULL);
@@ -181,7 +181,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		Split->Set_Font(first->Font);
 		float width = 0;
 		float height = 0;
-		first->Unknown_6D5B10(width, height);
+		first->Get_Text_Size(width, height);
 		height = height + 1.0f;
 		height = floor(height);
 		LineHeight = height;
@@ -521,11 +521,11 @@ bool TextEditorGadget::Cursor_End()
 void TextEditorGadget::Activate()
 {
 	if (LeftStuckOn != this && LeftStuckOn == NULL) {
-		if ((Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
-			Unknown_BE5F34 = 1;
+		if ((LastEventMask & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
+			LastEventMask = 1;
 		}
 		Sticky_Acquire();
-		Unknown_A8 = Unknown_42EE00(true);
+		Unknown_A8 = Enable_Key_Repeat(true);
 		if (Unknown60) {
 			Edit->Clear();
 			Unknown60 = false;
@@ -540,7 +540,7 @@ void TextEditorGadget::Drop_Focus()
 {
 	if (LeftStuckOn == this) {
 		Sticky_Release();
-		Unknown_42EE00(Unknown_A8);
+		Enable_Key_Repeat(Unknown_A8);
 	}
 }
 
@@ -554,10 +554,10 @@ bool TextEditorGadget::Has_Focus()
 bool TextEditorGadget::Unknown_6732A0()
 {
 	if (LeftStuckOn != this) {
-		Unknown_BE5F34 = 1;
+		LastEventMask = 1;
 		Clear_Sticky();
 		Sticky_Acquire();
-		Unknown_A8 = Unknown_42EE00(true);
+		Unknown_A8 = Enable_Key_Repeat(true);
 		return true;
 	}
 	return false;
@@ -596,7 +596,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 		strncpy(buffer, line, i);
 		buffer[i] = '\0';
 		measure->Change_Text(buffer, 0);
-		measure->Unknown_6D5B10(width, height);
+		measure->Get_Text_Size(width, height);
 		column = i;
 		if (width >= Offset_From_First_Line(this, px)) {
 			break;

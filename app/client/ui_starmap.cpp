@@ -352,7 +352,7 @@ void StarmapInterface::Deactivate()
 // @0x7C8490
 bool StarmapInterface::Process_Input(int key)
 {
-	bool modified = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
+	bool modified = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
 	switch (key) {
 	case 2:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
@@ -372,9 +372,9 @@ bool StarmapInterface::Process_Input(int key)
 		StarmapHowToWindow->Deactivate();
 		GalaxyMapHowToWindow->Deactivate();
 		if (Maximized) {
-			Client->As_Space_Client()->Unknown_744560(0x16);
+			Client->As_Space_Client()->Send_UI_Trigger(0x16);
 		} else {
-			Client->As_Space_Client()->Unknown_744560(0x15);
+			Client->As_Space_Client()->Send_UI_Trigger(0x15);
 		}
 		Maximized = !Maximized;
 		ResizeUp->Set_Hidden(Maximized);

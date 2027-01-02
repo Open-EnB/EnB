@@ -76,7 +76,7 @@ void FindMembersInterface::One_Time()
 			Buttons[i] = Add_Button(i + 1, Unknown_B7FB40[i], NULL);
 			GadgetClass::Set_Tooltip(Buttons[i], "UI_GROUPFIND", Unknown_B7FB40[i]);
 			if (i > 0) {
-				Buttons[i]->Unknown2C_0A = true;
+				Buttons[i]->HighlightDisabled = true;
 			}
 		}
 		char name[0x20];
@@ -84,7 +84,7 @@ void FindMembersInterface::One_Time()
 			_snprintf(name, sizeof(name), "name%02d", i + 1);
 			RowButtons[i] = Add_Button(i + 6, name, NULL);
 			GadgetClass::Set_Tooltip(RowButtons[i], "UI_FIND_LEAVE", "CLICK_TARGET");
-			RowButtons[i]->Unknown2C_0A = true;
+			RowButtons[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_opt01", i + 1);
 			RowTexts[i].Name = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "rc%02d_opt01", i + 1);
@@ -287,7 +287,7 @@ void FindMembersInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Un
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 8; i++) {
 		if (RowButtons[i]->Is_Over(x, y)) {
 			RowTexts[i].Name->Set_Has_Focus(true);

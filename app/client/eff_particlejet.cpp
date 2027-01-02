@@ -49,9 +49,9 @@ Vector3 ParticleJetEffectClass::Get_Closest_Position(const Vector3 &position)
 	return(line.Find_Point_Closest_To(position));
 }
 
-void ParticleJetEffectClass::Unknown_18()
+void ParticleJetEffectClass::On_Start()	// NAME 2 builder; was Unknown_18
 {
-	BinaryEffectClass::Unknown_18();
+	BinaryEffectClass::On_Start();
 
 
 
@@ -133,9 +133,9 @@ void ParticleJetEffectClass::Unknown_18()
 
 
 
-void ParticleJetEffectClass::Unknown_1C()
+void ParticleJetEffectClass::On_Update()	// NAME 2 builder; was Unknown_1C
 {
-	BinaryEffectClass::Unknown_1C();
+	BinaryEffectClass::On_Update();
 
 	FAIL_IF(!Emitter) return;
 	Matrix3D transform;
@@ -156,7 +156,7 @@ void ParticleJetEffectClass::Unknown_1C()
 
 
 
-void ParticleJetEffectClass::Unknown_20()
+void ParticleJetEffectClass::On_End()	// NAME 2 builder; was Unknown_20
 {
 	FAIL_IF(!Emitter) return;
 	Emitter->Remove();

@@ -324,8 +324,8 @@ void ScriptedMovieTaskClass::Run()
 void ScriptedMovieTaskClass::Process_Input()  // NAME 2 builder
 {
 	KernelEventClass event;
-	while (Unknown_42EA80(&event)) {
-		Unknown_42E8A0(&event);
+	while (Peek_Event(&event)) {
+		Get_Event(&event);
 		if (event.Key != 0) {
 			Handle_Input(&event);
 		}

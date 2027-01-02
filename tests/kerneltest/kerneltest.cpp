@@ -26,7 +26,7 @@ unsigned int Get_Milliseconds() { return Clock; }	// the scripted clock: overrid
 int Unknown_9179D0() { return 0; }
 KernelEventClass Pending;
 bool Has_Pending = false;
-bool Unknown_42EA80(KernelEventClass *event)
+bool Peek_Event(KernelEventClass *event)
 {
 	if (!Has_Pending) {
 		return false;
@@ -34,7 +34,7 @@ bool Unknown_42EA80(KernelEventClass *event)
 	*event = Pending;
 	return true;
 }
-void Unknown_42E8A0(KernelEventClass *)
+void Get_Event(KernelEventClass *)
 {
 	Has_Pending = false;
 	fprintf(Out, "event passed on\n");

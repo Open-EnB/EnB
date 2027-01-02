@@ -47,13 +47,13 @@ class UIScutProxyGadgetClass;
 // A gadget's flash (+0x20, 0x10 bytes): the model, its clone in the scene and the click indicator
 struct GadgetFlashStruct  // NAME 1: neutral (D10)
 {
-	GadgetFlashStruct() : Model(NULL), Clone(NULL), Indicator(NULL), Unknown0C(false) {}
+	GadgetFlashStruct() : Model(NULL), Clone(NULL), Indicator(NULL), WasHovered(false) {}  // NAME 2 builder
 	~GadgetFlashStruct();												// 0x660320
 
 	RenderObjClass *Model;												// +0x00 (slot +0x24's)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	RenderObjClass *Clone;												// +0x04 (its clone, in the model's scene)  // NAME 1: neutral (D10)
 	UserClickIndicatorClass *Indicator;									// +0x08 (0x3C bytes, user_click_indicator.cpp)  // NAME 3 agree qwen+sonnet: neutral (D10)
-	bool Unknown0C;														// +0x0C (0x6609A0: held)
+	bool WasHovered;														// +0x0C (0x6609A0: held)  // NAME 2 builder: Update_Flash sets it once the gadget is hovered in front, and stops the flash when the pointer leaves; was Unknown0C
 };
 
 class GadgetClass  // NAME 5: the client's RTTI .?AVGadgetClass@@
@@ -84,23 +84,23 @@ public:
 	virtual RObjProxyGadgetClass *As_RObjProxyGadget() { return(NULL); }								// +0x0C 0x50A8E0 (gd_proxy.h's RObjProxyGadgetClass answers this one: 0x66B510)  // NAME 2: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
 	virtual SlotDataGadget *As_SlotDataGadget() { return(NULL); }								// +0x10 0x50A900 (gd_slot_data.h's SlotDataGadget answers this one: 0x670740)  // NAME 3 agree qwen+sonnet: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
 	virtual UIScutProxyGadgetClass *As_UIScutProxyGadget() { return(NULL); }								// +0x14 0x50A920 (the shortcut bar's proxy button, gd_scut_proxy.h's UIScutProxyGadgetClass, answers this one: 0x66CA10, ui_scut.cpp's 0x610F30)  // NAME 2: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
-	virtual GadgetClass *Unknown_18() { return(NULL); }								// +0x18 0x50A940 (the rectangle gadget of constructor 0x6B56A0, table 0xAFE0C4, answers this one: 0x6B57B0)
-	virtual GadgetClass *Unknown_1C() { return(NULL); }								// +0x1C 0x50A960 (the rectangle gadget of constructor 0x6B6050, table 0xAFE174, answers this one: 0x6B60A0)
+	virtual GadgetClass *As_ViewButton() { return(NULL); }								// +0x18 0x50A940 (the rectangle gadget of constructor 0x6B56A0, table 0xAFE0C4, answers this one: 0x6B57B0)  // NAME 2 builder: what it answers (the As_ family); thunk miss; was Unknown_18
+	virtual GadgetClass *As_StarbaseViewButton() { return(NULL); }								// +0x1C 0x50A960 (the rectangle gadget of constructor 0x6B6050, table 0xAFE174, answers this one: 0x6B60A0)  // NAME 2 builder: what it answers (the As_ family); thunk miss; was Unknown_1C
 	virtual void Update_Tooltip(bool current) {}									// +0x20 0x50A980  // NAME 5 thunk confirmed [current 2 builder]; was Unknown_20: with SlotDataGadget's 0x670990, joint chance 3.2e-6 (SL, run 2026-12-04); current: true for the gadget the tooltip turns to, false for the one it leaves
-	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { return(NULL); }	// +0x24 0x50A9A0 (the flash's model, where it is and its animation frame)  // NAME 1 [position, frame, indicator]: what 0x6603A0 / 0x6609A0 do with them
-	virtual void Unknown_28(LayerClass *layer) {}						// +0x28 0x50A9C0 (the windows pass their layer)  // NAME 3 agree qwen+sonnet [layer]: what the windows pass
+	virtual RenderObjClass *Get_Flash_Model(Vector3 *position, float *frame, bool indicator) { return(NULL); }	// +0x24 0x50A9A0 (the flash's model, where it is and its animation frame)  // NAME 2 builder [position 2, frame 2, indicator 2]: the model Start_Flashing and Update_Flash flash; thunk miss; was Unknown_24
+	virtual void Set_Layer(LayerClass *layer) {}						// +0x28 0x50A9C0 (the windows pass their layer)  // NAME 2 builder [layer 2]: the overrides put their cursor or model into the layer's scene; thunk miss; was Unknown_28
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x65F4B0 (the event gets the id; the peer's slot +0x44: RA's ControlClass::Action, CONTROL.CPP:122-145)	// NAME 2 builder [event 2, x 2, y 2, mask 2]
 	virtual bool Is_Over(float x, float y) = 0;						// +0x30 (pure; 0x65F780: the pointer over the gadget)  // NAME 5 thunk confirmed [x 1, y 1]: what 0x65F780 passes
 	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65F500 (flags &= Flags, then slot +0x2C)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: RA's GadgetClass::Clicked_On, the same body (REDALERT\GADGET.CPP:193-215: flags &= Flags, then Action); thunk miss (the event type's name is unproven)
-	virtual int Unknown_38() { return(0); }								// +0x38 0x50A9E0
-	virtual int Unknown_3C(int arg) { return(0); }						// +0x3C 0x50AA00  // NAME 1 [arg]: neutral
+	virtual int Unknown_38() { return(0); }								// +0x38 0x50A9E0  // NAME 1 neutral: returns 0, no override and no caller found
+	virtual int Unknown_3C(int arg) { return(0); }						// +0x3C 0x50AA00  // NAME 1 neutral [arg 1]: returns 0, no override and no caller found
 	virtual void Enable(bool on);									// +0x40 0x65F640 (bit 5 of +0x2C; off: the held gadgets and the flash cleared)  // NAME 5 thunk confirmed [on 1]
 	virtual void Peer_To_Peer(unsigned int mask, KernelEventClass *event, GadgetClass *gadget) {}	// +0x44 0x50AA20 (slot +0x2C: a peer gadget's event)  // NAME 2 builder [mask 2, event 2, gadget 2]; was Unknown_44: RA's GadgetClass::Peer_To_Peer(unsigned flags, KeyNumType &key, ControlClass &whom), the same arguments in the same order; thunk miss (the event type's name is unproven)
 	virtual void Set_Peer(GadgetClass *peer) { Peer = peer; }		// +0x48 0x50AA40  // NAME 5 thunk probable [peer 2]; was Set_Owner: RA's ControlClass::Make_Peer sets the same Peer
 	virtual GadgetClass *Peek_Peer() { return(Peer); }					// +0x4C 0x50AA60  // NAME 5 thunk probable; was Get_Owner
-	virtual void Unknown_50() {}										// +0x50 0x50AA80
-	virtual void Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 builder [manager 2, iface 2]: the FAIL_IF's
-	virtual void Unknown_58(GadgetListManager *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 1 neutral [manager 2]: the FAIL_IF's
+	virtual void Unknown_50() {}										// +0x50 0x50AA80  // NAME 1 neutral: empty here; camctl's override calls its control's slot +0x04 when the pointer leaves the band
+	virtual void Add_To_Manager(GadgetListManager *manager, InterfaceMemberClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 builder [manager 2, iface 2]: puts the gadget on the manager; thunk miss (Add, Add_To_List, Add_To_Manager); was Unknown_54
+	virtual void Remove(GadgetListManager *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 5 thunk confirmed [manager 2]; was Unknown_58: this and RenderObjGadgetClass's override both hit
 	virtual int Get_ID() { return(Id); }								// +0x5C 0x50AAA0  // NAME 5 thunk probable; was Get_Id: RA's ControlClass::Get_ID
 	virtual bool Is_Enabled() const { return(Enabled); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 5 thunk probable: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6602F0 (zero)  // NAME 5 thunk [box 3 agree]: what it fills / thunk order probable, binary.md 5.11
@@ -114,61 +114,61 @@ public:
 	void Set_ToolTip(const char *text);								// 0x65F2D0 (the tooltip's text; ui_chat_panel.cpp passes NULL)  // NAME 5 thunk probable [text 2] ; was Set_Unknown14
 	const char *Get_Tooltip_Text();										// 0x65F320  // NAME 3 agree qwen+sonnet; was Get_Unknown14: neutral (D10): the member it returns
 	static void Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...);	// 0x65F340 ('_%d' after the name)  // NAME 2: describes what it does; NAME 1 [gadget, format]: neutral
-	static GadgetClass *Unknown_65F5F0(GadgetListManager *manager, bool a, bool b);	// 0x65F5F0 (FAIL_IF '!manager': the manager's 0x661AA0)  // NAME 1 neutral [manager 2, a 1, b 1]: the FAIL_IF's
+	static GadgetClass *Find_Under_Pointer(GadgetListManager *manager, bool enabled_only, bool topmost);	// 0x65F5F0 (FAIL_IF '!manager': the manager's 0x661AA0)  // NAME 2 builder [manager 2, enabled_only 2, topmost 2]: the manager's first gadget under the pointer; was Unknown_65F5F0
 	static KernelEventClass Process_Input(GadgetListManager *manager);	// 0x65F780 (the input queue's next event to the manager's gadgets)  // NAME 3 agree qwen+sonnet [manager 1 neutral]: describes what it does / neutral
-	void Set_Sort_Order(int arg);										// 0x65FFA0 (+0x0C; ui_group.cpp passes -1)	// NAME 5 thunk probable [arg 1]; was Unknown_65FFA0
-	void Unknown_65FFC0(int arg, GadgetClass *gadget);					// 0x65FFC0 (+0x0C: the gadget's, or this one's, plus arg)  // NAME 1 [arg, gadget]: neutral
+	void Set_Sort_Order(int order);										// 0x65FFA0 (+0x0C; ui_group.cpp passes -1)	// NAME 5 thunk probable [order 2]; was Unknown_65FFA0
+	void Set_Relative_Sort_Order(int offset, GadgetClass *gadget);					// 0x65FFC0 (+0x0C: the gadget's, or this one's, plus arg)  // NAME 2 builder [offset 2, gadget 2]: sort order = that gadget's (or its own) plus offset; was Unknown_65FFC0
 	void Set_First_Sort_Group(bool on);									// 0x65FFF0 (FAIL_IF 'InList', 'LastSortGroup')  // NAME 2: the FAIL_IFs; NAME 1 [on]: neutral
 	void Set_Last_Sort_Group(bool on);									// 0x660070 (FAIL_IF 'InList', 'FirstSortGroup')  // NAME 2: the FAIL_IFs; NAME 1 [on]: neutral
 	void Start_Flashing(bool indicator, UIViewClass *view);				// 0x6603A0 (G_ASSERT '!Flash': the flash started; ui_group.cpp)	// NAME 5 thunk probable [indicator 1, view 1]; was Unknown_6603A0
 	void Stop_Flashing();												// 0x6607D0 (the flash stopped, FlashingGadgetEvent)	// NAME 5 thunk probable; was Unknown_6607D0
 	void Update_Flash_Transform();												// 0x6608F0 (the flash's clone to the model's transform)	// NAME 5 thunk probable; was Unknown_6608F0
 	bool Is_Double_Clicked() const;												// 0x660940	// NAME 5 thunk probable; was Is_Unknown2C_00: (D10)
-	InterfaceMemberClass *Get_Interface() { return(Unknown08); }				// (inline: gadget_list_manager.cpp's 0x661BB0 copies it)  // NAME 3 agree qwen+sonnet: neutral (D10): what it returns
-	bool Is_Mouse_Over() { return(Unknown2C_02); }					// (inline: gadget_list_manager.cpp's 0x661AA0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02: neutral (D10)
-	bool Is_Hovered_Front() { return((bool)(Is_Mouse_Over() ? Unknown2C_03 : 0)); }	// (inline, one word load: Update_Flash 0x6609A0, ui_talkt.cpp's 0x64E7A0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
-	bool Is_Unknown2C_04() { return(Unknown2C_04); }					// (inline: 0x661AA0)  // NAME 1: neutral (D10)
-	bool Is_Unknown2C_06() { return(Unknown2C_06); }					// (inline: tooltip.cpp's 0x6AB5B0 / 0x6AB930, the short delay)  // NAME 1: neutral (D10)
+	InterfaceMemberClass *Get_Interface() { return(Interface); }				// (inline: gadget_list_manager.cpp's 0x661BB0 copies it)  // NAME 3 agree qwen+sonnet: neutral (D10): what it returns
+	bool Is_Mouse_Over() { return(IsMouseOver); }					// (inline: gadget_list_manager.cpp's 0x661AA0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02: neutral (D10)
+	bool Is_Hovered_Front() { return((bool)(Is_Mouse_Over() ? IsFrontHover : 0)); }	// (inline, one word load: Update_Flash 0x6609A0, ui_talkt.cpp's 0x64E7A0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
+	bool Is_Topmost_Under_Pointer() { return(IsTopmostUnderPointer); }					// (inline: 0x661AA0)  // NAME 2 builder: the first gadget in the list under the pointer; was Is_Unknown2C_04
+	bool Is_Tooltip_Quick() { return(IsTooltipQuick); }					// (inline: tooltip.cpp's 0x6AB5B0 / 0x6AB930, the short delay)  // NAME 2 builder: tooltip.cpp shortens the delay from 1200 to 30; was Is_Unknown2C_06
 	bool Is_Tooltip_Changed() { return(TooltipChanged); }					// (inline: tooltip.cpp's 0x6AB5B0, the tooltip changed)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_07: neutral (D10)
-	bool Is_Unknown2C_08() { return(Unknown2C_08); } inline bool Is_Held();	// (inline: gd_slot_data.cpp's 0x671150; Is_Held: inline, below: gd_text_editor.cpp 0x6720A0)  // NAME 1: neutral (D10); Is_Held: what it answers
+	bool Is_Tooltip_Shown() { return(IsTooltipShown); } inline bool Is_Held();	// (inline: gd_slot_data.cpp's 0x671150; Is_Held: inline, below: gd_text_editor.cpp 0x6720A0)  // NAME 2 builder: its tooltip window is up (Is_Held: either button sticks on it); was Is_Unknown2C_08
 	bool Is_First_Sort_Group() { return(FirstSortGroup); }				// (inline: 0x661BB0)  // NAME 2: as Set_First_Sort_Group
 	bool Is_Last_Sort_Group() { return(LastSortGroup); }				// (inline: 0x661BB0)  // NAME 2: as Set_Last_Sort_Group
 	void Set_Selected(bool on) { IsSelected = on; }						// (inline: +0x2C bit 11; 0x61BD80 exact at 0x61BAC0/0x61BCE0, twin ui_shipcust.cpp exact at 0x6257A0/0x6259C0)  // NAME 2 builder [on 2]: sets IsSelected
-	void Toggle_Unknown2C_00();											// 0x660960 (bit 0, with +0x28's half second)  // NAME 1: neutral (D10)
+	void Update_Double_Click();											// 0x660960 (bit 0, with +0x28's half second)  // NAME 2 builder: a second press within half a second sets IsDoubleClicked; was Toggle_Unknown2C_00
 	void Update_Flash();												// 0x6609A0 (FAIL_IF '!Flash': the flash's frame)	// NAME 3 agree qwen+sonnet; was Unknown_6609A0
 
 	int Id;																// +0x04 (from the counter 0xB8C9E0; slot +0x5C)  // NAME 2: what slot +0x2C writes into the event
-	InterfaceMemberClass *Unknown08;											// +0x08 (slot +0x54's interface; 0x65F780 emits GadgetGroupToFrontEvent with it)  // NAME 2 builder
-	int Unknown0C;														// +0x0C (0x65FFA0 / 0x65FFC0)
+	InterfaceMemberClass *Interface;											// +0x08 (slot +0x54's interface; 0x65F780 emits GadgetGroupToFrontEvent with it)  // NAME 2 builder
+	int SortOrder;														// +0x0C (0x65FFA0 / 0x65FFC0)  // NAME 2 builder: Set_Sort_Order's member; was Unknown0C
 	unsigned int Flags;													// +0x10 (the constructor's; slot +0x34 masks with it)  // NAME 2 builder; was Mask: RA's GadgetClass::Flags (the FlagEnum bits it accepts)
-	char *Unknown14;													// +0x14 (the tooltip's text: 0x65EFB0, 0x65F2D0; 0x65F320 returns it)
+	char *Tooltip;													// +0x14 (the tooltip's text: 0x65EFB0, 0x65F2D0; 0x65F320 returns it)  // NAME 2 builder: the text Set_ToolTip stores; was Unknown14
 	GadgetClass *Peer;													// +0x18 (slots +0x48 / +0x4C; slot +0x2C calls its +0x44)  // NAME 2 builder; was Owner: RA's ControlClass::Peer (set by Set_Peer, told by slot +0x2C, RA's Action)
-	int Unknown1C;														// +0x1C
+	int Unknown1C;														// +0x1C  // NAME 1 neutral: the constructor clears it, no reader found
 	GadgetFlashStruct *Flash;											// +0x20 (the asserts' '!Flash')  // NAME 5 assert: gadget.cpp l.864
-	char *Unknown24;													// +0x24 (the tooltip's name, '%s_%s': 0x65F340)
-	float Unknown28;													// +0x28 (slot +0x34: a timer, 0.5 when bit 0 is set)
-	unsigned int Unknown2C_00 : 1;										// +0x2C bit 0 (slot +0x34 toggles it)
+	char *TooltipName;													// +0x24 (the tooltip's name, '%s_%s': 0x65F340)  // NAME 2 builder: what Set_Tooltip_Name stores; was Unknown24
+	float DoubleClickTimer;													// +0x28 (slot +0x34: a timer, 0.5 when bit 0 is set)  // NAME 2 builder: half a second after a left press, counted down; was Unknown28
+	unsigned int IsDoubleClicked : 1;										// +0x2C bit 0 (slot +0x34 toggles it)  // NAME 2 builder: Is_Double_Clicked's bit; was Unknown2C_00
 	unsigned int InList : 1;											// +0x2C bit 1 (FAIL_IF 'InList'; slot +0x54 sets it)  // NAME 2 builder: the FAIL_IFs'
-	unsigned int Unknown2C_02 : 1;										// +0x2C bit 2 (0x65F780: under the pointer; the windows' mouse-over sound)
-	unsigned int Unknown2C_03 : 1;										// +0x2C bit 3
-	unsigned int Unknown2C_04 : 1;										// +0x2C bit 4
+	unsigned int IsMouseOver : 1;										// +0x2C bit 2 (0x65F780: under the pointer; the windows' mouse-over sound)  // NAME 2 builder: Is_Mouse_Over's bit; was Unknown2C_02
+	unsigned int IsFrontHover : 1;										// +0x2C bit 3  // NAME 2 builder: set on the front enabled gadget under the pointer (Is_Hovered_Front); was Unknown2C_03
+	unsigned int IsTopmostUnderPointer : 1;										// +0x2C bit 4  // NAME 2 builder: set on the first gadget in the list under the pointer; was Unknown2C_04
 	unsigned int Enabled : 1;										// +0x2C bit 5 (slot +0x40 / +0x60 Is_Enabled; the constructor sets it)	// NAME 3 agree qwen+sonnet; was Unknown2C_05
-	unsigned int Unknown2C_06 : 1;										// +0x2C bit 6
+	unsigned int IsTooltipQuick : 1;										// +0x2C bit 6  // NAME 2 builder: the buff gadget sets it while hovered, the tooltip delay is short; was Unknown2C_06
 	unsigned int TooltipChanged : 1;										// +0x2C bit 7 (the tooltip changed)	// NAME 3 agree qwen+sonnet; was Unknown2C_07
-	unsigned int Unknown2C_08 : 1;										// +0x2C bit 8
+	unsigned int IsTooltipShown : 1;										// +0x2C bit 8  // NAME 2 builder: Show_Window sets it, Hide_Window clears it; was Unknown2C_08
 	unsigned int Destroyed : 1;											// +0x2C bit 9 (G_ASSERT 'Destroyed')  // NAME 2 builder: the assert's
-	unsigned int Unknown2C_0A : 1;										// +0x2C bit 10 (0x6603A0: no model)
+	unsigned int HighlightDisabled : 1;										// +0x2C bit 10 (0x6603A0: no model)  // NAME 2 builder: skips the flash model and the emissive highlight; nothing sets it; was Unknown2C_0A
 	unsigned int IsSelected : 1;										// +0x2C bit 11 (0x6609A0: the flash stays)	// NAME 3 agree qwen+sonnet; was Unknown2C_0B
 	unsigned int FirstSortGroup : 1;									// +0x2C bit 12 (FAIL_IF 'FirstSortGroup')  // NAME 2 builder: the FAIL_IF's
 	unsigned int LastSortGroup : 1;										// +0x2C bit 13 (FAIL_IF 'LastSortGroup')  // NAME 2 builder: the FAIL_IF's
-	unsigned int Unknown2C_0E : 18;										// +0x2C bits 14-31 (the constructor leaves them)
+	unsigned int Unknown2C_0E : 18;										// +0x2C bits 14-31 (the constructor leaves them)  // NAME 1 neutral: unused bits, the constructor leaves them
 };
 
 // The gadget intrface.cpp news for a partial deactivation (0x40 bytes, constructor 0x660D30, table 0xAF9B80)
 class Gadget2DClass : public GadgetClass  // NAME 5 thunk confirmed; was RectangleGadgetClass
 {
 public:
-	Gadget2DClass(int a, int b, int c, int d, int e);	// 0x660D30 (intrface.cpp passes 0, 0, 0, 0, 0)  // NAME 1 [a, b, c, d, e, Gadget2DClass 2]: neutral
+	Gadget2DClass(int x, int y, int width, int height, int mask);	// 0x660D30 (intrface.cpp passes 0, 0, 0, 0, 0)  // NAME 2 builder [x 2, y 2, width 2, height 2, mask 2]: the 640 x 480 rectangle and the base's mask; was a, b, c, d, e
 	virtual bool Is_Over(float x, float y);							// +0x30 0x660DD0  // NAME 5 thunk confirmed [x 2 builder, y 2 builder]: override of GadgetClass's confirmed Is_Over family
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x660E40  // NAME 2 d24 [box 3 agree]: what it fills / override of the NAME 5 virtual
 
@@ -203,6 +203,6 @@ extern GadgetClass *RightStuckOn;										// 0xBE5F28 (held by the second butto
 inline bool GadgetClass::Is_Held() { return(LeftStuckOn == this || RightStuckOn == this); }	// NAME 2 builder
 
 extern KernelEventClass LastProcessedEvent;	// 0xBE5EB0 (gadget.cpp's 0x65F780: the last input event)  // NAME 2 builder; was Unknown_BE5EB0: order-fit, 25 names tried
-extern unsigned int Unknown_BE5F34;	// 0xBE5F34 (gadget.cpp's: the event mask; slot +0x2C, the key modifiers)  // NAME 1 [Unknown_BE5F34]: neutral (D10)
+extern unsigned int LastEventMask;	// 0xBE5F34 (gadget.cpp's: the event mask; slot +0x2C, the key modifiers)  // NAME 2 builder: the mask of the last event a gadget took; was Unknown_BE5F34
 
 #endif // __GADGET_H

@@ -287,7 +287,7 @@ bool UIMeshSliderClass::Action(KernelEventClass *event, float x, float y, unsign
 
 
 
-RenderObjClass *UIMeshSliderClass::Unknown_24(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral [position 2, frame 2, indicator 2]
+RenderObjClass *UIMeshSliderClass::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)  // NAME 1 neutral [position 2, frame 2, indicator 2]
 {
 	RenderObjClass *retval = Unknown0BC ? Pull : RObj;
 	FAIL_IF(!retval) return(NULL);

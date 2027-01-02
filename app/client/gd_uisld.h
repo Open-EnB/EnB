@@ -28,7 +28,7 @@ public:
 	UIMeshSliderClass(RenderObjClass *screen, const char *pull, const char *bar, const LayerClass *layer, bool horizontal, float extra);	// 0x675370 (the gadget's model the screen's 'bar_*')  // NAME 3 agree qwen+sonnet [screen 1 neutral, pull 1 neutral, bar 1 neutral, layer 1 neutral, horizontal 1 neutral, extra 1 neutral]: what the pages pass and what 0x6755E0 does with them
 	UIMeshSliderClass(RenderObjClass *screen, const char *pull, const char *bar, bool horizontal, float extra);	// 0x6754F0 (no layer)  // NAME 1 [screen, pull, bar, horizontal, extra]: as above
 	protected: virtual ~UIMeshSliderClass(); public:							// +0x00 0x675810 (the pull's bone put back and released; deleting 0x6754C0)  // NAME 5 thunk probable: protected, as the base
-	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x675C10 (FAIL_IF '!retval': the pull while it is held, else the bar)
+	virtual RenderObjClass *Get_Flash_Model(Vector3 *position, float *frame, bool indicator);	// +0x24 0x675C10 (FAIL_IF '!retval': the pull while it is held, else the bar)  // NAME 2 builder [position 2, frame 2, indicator 2]: GadgetClass's; was Unknown_24
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x675A90 (pressed, dragged, released)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y);			// +0x30 0x675900 (the pointer on the pull, else the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Enable(bool on);					// +0x40 0x6758E0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual

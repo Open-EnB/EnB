@@ -574,9 +574,9 @@ void MainViewClass::Render_Overlays()
 	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
 	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	if (Get_Client()->Unknown05) {
-		sclient->Unknown_750260(0);
+		sclient->Render_Audio_Info(0);
 		Draw_Profile_Results();
-		if (sclient->Unknown14EC == 1) {
+		if (sclient->DebugPage == 1) {
 			StringClass text;
 			text.Format("PB=%d SB=%d LB=%d LOD=%d\n", PolyBudget, Get_Client()->StarBudget, LandPolyBudget, LandLOD);
 			sclient->Text->Draw_Text(text, 0xFFFF0000);
@@ -904,7 +904,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 	FAIL_IF(!client) return;
 	DurationClass time = client->Get_Server_Time();	float hours = (float)time.Get();	hours *= 2.777778e-07f;	// NAME 2 builder [time 2, hours 2]
 	if (Get_Client()->DebugMode) {
-		float offset = Get_Client()->Unknown1390;	hours += offset;
+		float offset = Get_Client()->DebugHourOffset;	hours += offset;	// NAME 2 builder
 	}
 	if (!Unknown168) {
 		Orbitals->Update(camera, hours, Get_Client()->ViewMode == 1);
@@ -1146,7 +1146,7 @@ void MainViewClass::Draw_Profile_Results()
 {
 	static StringClass profile_string(1024, true);
 	static StringClass working_string(255, true);
-	if (Client->As_Space_Client()->Unknown14EC != 3) return;
+	if (Client->As_Space_Client()->DebugPage != 3) return;
 	Client->As_Space_Client()->Text->Draw_Text(profile_string, 0xFF00FF00);
 	// Only update every 1/4 second
 	static unsigned int last_time = 0;
@@ -1458,7 +1458,7 @@ void MainViewClass::Unknown_512400()
 		return;
 	}
 	if (co != Get_Target_Object() && client->ChatPanel.Peek()) {
-		if (co->Unknown_6F5A40()) {
+		if (co->Is_PC()) {
 			if (co->Get_Game_ID() != client->ChatPanel->Unknown118) client->ChatPanel->Unknown_563910(co->Get_Game_ID(), true);
 		} else {
 			client->ChatPanel->Unknown_563910(0, false);
@@ -1816,7 +1816,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 			goto gen;
 		case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_PLANET: case OBJECT_TYPE_NEBULA:
 			{
-				Vector3 dir = object->Unknown_24() - eye;
+				Vector3 dir = object->Get_World_Position() - eye;	// NAME 2 builder
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
 				oolen_o = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_o;
@@ -1838,7 +1838,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 			break;
 		default: gen:
 			{
-				Vector3 dir = object->Unknown_24() - eye;
+				Vector3 dir = object->Get_World_Position() - eye;	// NAME 2 builder
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
 				oolen_g = WWMath::Inv_Sqrt(dist2);
 				dir *= oolen_g;
@@ -1912,7 +1912,7 @@ void MainViewClass::Unknown_513540(int base_asset)
 		}
 	}
 
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the backdrop's model
+	RenderObjClass *model = ClientObjectClass::Create_Base_Asset_Model(base_asset, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the backdrop's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 }
@@ -2154,7 +2154,7 @@ void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 		Scene->Remove_All_Render_Objects();
 		if (on) Debris->Activate();
 	}
-	Client->Unknown_7511A0();
+	Client->Reload_Avatars();
 	if (oldmode == newmode) return;
 	G_ASSERT(Get_Client()->Get_Mode() == newmode);
 	switch (oldmode) {

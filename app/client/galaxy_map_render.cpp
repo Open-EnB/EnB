@@ -1348,8 +1348,8 @@ GalaxyMapRender::SectorRender::SectorRender(const RefCountPtr<GalaxyMapClass::Se
 	Name->Change_Text(Data->Name.c_str(), 0);
 	Name->Set_Height(0.1f);
 	Name->Set_Sort_Level(SectorNameSortLevel);
-	Name->Unknown450 = 2;
-	Name->Unknown_6D88F0(0xff000001, 0xffffff, 0xffffff, 0xff000001);
+	Name->EndAction = 2;
+	Name->Set_Clip_Rect(0xff000001, 0xffffff, 0xffffff, 0xff000001);
 }
 
 GalaxyMapRender::SectorRender::~SectorRender()  // NAME 5 thunk confirmed
@@ -1562,10 +1562,10 @@ void GalaxyMapRender::SectorRender::Unknown_7AC130(bool visible, bool show_inter
 			Name->Set_Transform(tm);
 			Name->Set_Justify(2, 0);
 		}
-		Name->Unknown_6CE7D0(0);
+		Name->Set_Effect_Phase(0);
 		if (!Name->Peek_Scene()) { Name->Add(robj->Peek_Scene()); }
 	} else if (Name->Peek_Scene()) {
-		Name->Unknown_6CE7D0(2);
+		Name->Set_Effect_Phase(2);
 	}
 }
 
@@ -1730,9 +1730,9 @@ float GalaxyMapRender::GateRender::Unknown_7AD090(bool show_inter, bool show_int
 		name->Set_Transform(tm);
 		Vector3 color; const Vector3 &to_color = To->Get_Color(color, false); name->Change_Color(to_color);	// NAME 2 builder [color 2, to_color 2]: the far sector's colour
 		if (!name->Peek_Scene()) { name->Add(line->Peek_Scene()); }
-		name->Unknown_6CE7D0(0);
+		name->Set_Effect_Phase(0);
 	} else {
-		name->Unknown_6CE7D0(2);
+		name->Set_Effect_Phase(2);
 	}
 	return(angle);
 }
@@ -1918,10 +1918,10 @@ void GalaxyMapRender::GateRender::Unknown_7AD850(const Vector3 &point)  // NAME 
 		to_name->Set_Justify(1, 3);
 		from_name->Set_Justify(2, 4);
 	}
-	to_name->Unknown_6CE7D0(0);
+	to_name->Set_Effect_Phase(0);
 	to_name->Set_Transform(tm);
 	if (!to_name->Peek_Scene()) to_name->Add(Line->Peek_Scene());
-	from_name->Unknown_6CE7D0(0);
+	from_name->Set_Effect_Phase(0);
 	from_name->Set_Transform(tm);
 	if (!from_name->Peek_Scene()) from_name->Add(Line->Peek_Scene());
 }

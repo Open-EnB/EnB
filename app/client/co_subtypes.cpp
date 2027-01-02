@@ -59,7 +59,7 @@ void ClientTurretClass::On_Detach(ClientLegoClass *parent, int slot, int child_s
 
 
 // 0x70E850
-void ClientTurretClass::Unknown_20()  // NAME 1 neutral
+void ClientTurretClass::Update()  // NAME 2 builder
 {
 	if (TargetID == -1 || ParentID == -1) {
 		return;
@@ -69,7 +69,7 @@ void ClientTurretClass::Unknown_20()  // NAME 1 neutral
 		return;
 	}
 	RenderObjClass *model = Client->Find_Object(ParentID)->RenderObject;
-	Vector3 target_pos = target->Unknown_24();
+	Vector3 target_pos = target->Get_World_Position();	// NAME 2 builder
 	Matrix3D bone(true);
 	bone = model->Get_Bone_Transform(Bone);
 	Matrix3D inverse(true);

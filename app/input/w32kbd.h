@@ -25,9 +25,9 @@ class Win32KeyboardHandlerClass : public KeyboardHandlerClass	// NAME 3 agree qw
 public:
 	Win32KeyboardHandlerClass(KeyQueueClass *queue);								// 0x430490	// NAME 3 agree qwen+sonnet
 	virtual ~Win32KeyboardHandlerClass();											// 0x430600 (scalar deleting)
-	virtual void Unknown_04();														// 0x430700
-	virtual void Unknown_08();														// 0x430750
-	virtual bool Unknown_0C(int unknown1, int unknown2);							// 0x430CA0  // NAME 1 [unknown1, unknown2]: neutral (D10)
+	virtual void Add_Message_Handlers();														// 0x430700  // NAME 2 builder: the base's; was Unknown_04
+	virtual void Remove_Message_Handlers();														// 0x430750  // NAME 2 builder: the base's; was Unknown_08
+	virtual bool Is_Key_Down(int key_code, int check_modifiers);							// 0x430CA0  // NAME 2 builder [key_code 2, check_modifiers 2]; was Unknown_0C
 	virtual bool Set_Key_Repeat(bool enable);											// 0x4306D0	// NAME 5 thunk probable [enable 3 agree]; was Set_Repeat
 };
 

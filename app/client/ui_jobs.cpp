@@ -176,12 +176,12 @@ void JobsInterface::Activate()
 		Unknown_5A32B0();
 		Unknown0B0->Change_View(View, true);
 		if (sclient->StarbaseView) {
-			sclient->StarbaseView->Unknown_69DC40();
+			sclient->StarbaseView->Show_Backdrop();
 		}
 		MeshInterfaceClass::Activate();
 		Update_Slots();
 		Unknown_5A3890();
-		sclient->Unknown_744560(0x1B);
+		sclient->Send_UI_Trigger(0x1B);
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 6, 0));
 		Unknown_5A3440(0);
 	}
@@ -194,12 +194,12 @@ void JobsInterface::Deactivate()
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
 		if (sclient->StarbaseView) {
-			sclient->StarbaseView->Unknown_69DC60();
+			sclient->StarbaseView->Hide_Backdrop();
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 9, 0));
 		Unknown0B0->Deactivate();
 		MeshInterfaceClass::Deactivate();
-		sclient->Unknown_744560(0x1C);
+		sclient->Send_UI_Trigger(0x1C);
 	}
 }
 
@@ -217,7 +217,7 @@ bool JobsInterface::Process_Input(int key)
 		switch (key) {
 			case 2:
 				SoundLibrary::Play_2D_Sound("INTERFACE_MenuSlide01C.wav", 2);
-				(View->Unknown_30())->Unknown_69F440();
+				(View->Unknown_30())->Request_Close();
 				return(true);
 			case 3:
 				Unknown_5A3440(0);
@@ -829,15 +829,15 @@ void JobsInterface::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 	switch (packet->AcceptStatus) {
 		case 0:
 			if (CurrentCategory == 1) {
-				_snprintf(buffer, sizeof(buffer), "%s mission will be added to your journal if you satisfy the cargo requirements of this mission.", jobtitle->Unknown_6D87D0());
+				_snprintf(buffer, sizeof(buffer), "%s mission will be added to your journal if you satisfy the cargo requirements of this mission.", jobtitle->Peek_Text());
 				Unknown_5A3930("Acquiring Trade Job", buffer, "");
 			} else {
-				_snprintf(buffer, sizeof(buffer), "%s mission added to journal.", jobtitle->Unknown_6D87D0());
+				_snprintf(buffer, sizeof(buffer), "%s mission added to journal.", jobtitle->Peek_Text());
 				Unknown_5A3930("Job Accepted", buffer, "");
 			}
 			break;
 		case 1:
-			_snprintf(buffer, sizeof(buffer), "The (%s) mission has either just been taken by another player or has been retracted by the sponsor.", jobtitle->Unknown_6D87D0());
+			_snprintf(buffer, sizeof(buffer), "The (%s) mission has either just been taken by another player or has been retracted by the sponsor.", jobtitle->Peek_Text());
 			Unknown_5A3930("Job no longer available", buffer, "");
 			break;
 		case 2:

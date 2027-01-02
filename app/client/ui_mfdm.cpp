@@ -388,11 +388,11 @@ void Unknown5C3030Class::Unknown_08()
 	tm.Rotate_Z(1.5707964f);
 	robj->Set_Transform(tm);
 	bool hidden = object->IsHidden;
-	object->Unknown_6FCB20(false);
+	object->Set_Visible(false);
 	RObj2Texture render(Vector2i(0x80, 0x80), Vector2i(0, 0), Vector2i(0, 0));
 	TextureClass *texture = render.Render_TextureMap(robj);
 	robj->Set_Transform(saved);
-	object->Unknown_6FCB20(!hidden);
+	object->Set_Visible(!hidden);
 	MeshClass *mesh = (MeshClass *)Owner->RObj->Get_Sub_Object_By_Name("scanner_click");
 	MaterialInfoClass *minfo = mesh->Get_Material_Info();
 
@@ -698,7 +698,7 @@ void UIMFDPositionItemClass::Unknown_10()
 			return;
 		}
 	}
-	Vector3 position = object->Unknown_24();
+	Vector3 position = object->Get_World_Position();	// NAME 2 builder
 	if (Position.X != position.X) {
 		Fonts[1]->Set_Text(0, "%d", (int)position.X);
 	}

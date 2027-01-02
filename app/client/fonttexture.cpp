@@ -14,7 +14,7 @@ int Unknown_6D8B90Class::Count = 0;			// 0xBE67CC
 int Unknown_BE67D0 = 0;					// 0xBE67D0: counts the surface's re-creations  // NAME 1 [Unknown_BE67D0]: neutral (D10)
 int Unknown_BE67D4 = 0;					// 0xBE67D4: counts the textures 0x6D8DC0 re-creates  // NAME 1 [Unknown_BE67D4]: neutral (D10)
 
-int Unknown_6D8B90Class::Unknown_BE67D8 = 0;	// 0xBE67D8
+int Unknown_6D8B90Class::CreatedCount = 0;	// 0xBE67D8
 
 
 Unknown_6D8B90Class::Unknown_6D8B90Class() :
@@ -24,7 +24,7 @@ Unknown_6D8B90Class::Unknown_6D8B90Class() :
 {
 	Texture = new TextureClass(Size, Size, WW3D_FORMAT_A4R4G4B4, MIP_LEVELS_1, TextureClass::POOL_MANAGED, false);
 	Count++;
-	Unknown_BE67D8++;
+	CreatedCount++;
 }
 
 
@@ -87,10 +87,10 @@ bool Unknown_6D8B90Class::Is_Printed(RefCountPtr<Font32Bit> *font, const char *s
 
 
 
-bool Unknown_6D8B90Class::Unknown_6D8DC0(RefCountPtr<Font32Bit> *font, const char *str, int unknown)
+bool Unknown_6D8B90Class::Print_Text(RefCountPtr<Font32Bit> *font, const char *str, int strips)	// NAME 2 builder [font 2, str 2]
 {
 	FAIL_IF(!str) str = "";
-	if (Is_Printed(font, str) && unknown == 0) {
+	if (Is_Printed(font, str) && strips == 0) {
 		return false;
 	}
 	if (Text != NULL) {
@@ -131,8 +131,8 @@ bool Unknown_6D8B90Class::Unknown_6D8DC0(RefCountPtr<Font32Bit> *font, const cha
 	SurfaceClass::SurfaceDescription tdesc;
 	surface->Get_Description(tdesc);
 	int rows;
-	if (unknown != 0) {
-		Size = Find_POT(fh * unknown);
+	if (strips != 0) {
+		Size = Find_POT(fh * strips);
 		if ((int)tdesc.Width != Size) {
 			REF_PTR_RELEASE(surface);
 			REF_PTR_RELEASE(Texture);
@@ -140,7 +140,7 @@ bool Unknown_6D8B90Class::Unknown_6D8DC0(RefCountPtr<Font32Bit> *font, const cha
 			Unknown_BE67D4++;
 			surface = Texture->Get_Surface_Level(0);
 		}
-		rows = unknown;
+		rows = strips;
 	} else {
 		Size = Find_POT((int)ceil(sqrt((double)(fh * fw))));
 		if ((Size / fh) * Size < fw) {

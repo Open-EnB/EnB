@@ -436,7 +436,7 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 {
 	WW3D::Set_Thumbnail_Enabled(true);
 	Deactivate();
-	StarbaseView->Unknown_69DC60();
+	StarbaseView->Hide_Backdrop();
 	if (ColorPull) {
 		delete ColorPull;
 		ColorPull = NULL;
@@ -469,14 +469,14 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 void StarbaseAvatarCreationInterface::One_Time()
 {
 	int i;
-	StarbaseView->Unknown_69DC40();
+	StarbaseView->Show_Backdrop();
 	InterfaceSortScopeClass sort(this);
 	SpaceClientClass *client = StarbaseView->Client;
-	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Unknown_74C960(client->Get_Avatar_ID());
+	AvatarDescriptionClass *avatar = (AvatarDescriptionClass *)client->Get_Avatar_Desc_Data(client->Get_Avatar_ID());	// NAME 2 builder
 	Avatar = Create_NEW(new AvatarClass(avatar, 1, 1, client->Peek_Environment_Map_Manager()));
 	Avatar->Set_Update_Mode(1);
 	Avatar->Set_Head_Mode(false);
-	Avatar->Unknown232 = true;
+	Avatar->IsFidgetDisabled = true;
 	OriginalDesc = *avatar;
 	TattooOffset = Avatar->Desc.Tattoo_Offset;
 	TattooOffset.Y = 1.0f - TattooOffset.Y;
@@ -524,7 +524,7 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Set_Palette("fa_skin_color.tga");
 	Set_Palette("fa_avatar_color.tga");
 	Avatar->Apply_Appearance_Colors(client->Peek_Environment_Map_Manager());
-	Avatar->Unknown232 = true;
+	Avatar->IsFidgetDisabled = true;
 	ShipPip->Unknown_84(Avatar);
 	Show_Active_Mode();
 
@@ -556,7 +556,7 @@ void StarbaseAvatarCreationInterface::Update_Render()
 	Update_Color();
 	Rotate_Metal_Buttons();
 	ShipPip->Unknown_78();
-	((AvatarClass *)ShipPip->Peek_Model())->Unknown_1C4();
+	((AvatarClass *)ShipPip->Peek_Model())->Update_Avatar();
 	MeshInterfaceClass::Update_Render();
 }
 
@@ -591,7 +591,7 @@ bool StarbaseAvatarCreationInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case AVCUST_BTN_CANCEL:
-			StarbaseView->Unknown_69F440();
+			StarbaseView->Request_Close();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
 		case AVCUST_BTN_TURN:
@@ -700,7 +700,7 @@ void StarbaseAvatarCreationInterface::Create_Color_Pull()
 	RenderObjClass *palette = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("COLOR_PALETTE");
 	Unknown_496AE0(palette, 0);
 	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	ColorPull->Gadget->Unknown2C_0A = true;
+	ColorPull->Gadget->HighlightDisabled = true;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
 	ColorPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("PULL_COLOR");
@@ -716,7 +716,7 @@ void StarbaseAvatarCreationInterface::Create_Head_Pull()
 	RefCountPtr<RenderObjClass> area = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
 	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
-	HeadPull->Gadget->Unknown2C_0A = true;
+	HeadPull->Gadget->HighlightDisabled = true;
 	HeadPull->Unknown_5859A0();
 	HeadPull->Pull = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("HEAD_PULL");
 	Unknown_496AE0(HeadPull->Pull, 1);
@@ -961,11 +961,11 @@ void StarbaseAvatarCreationInterface::Cycle_Beard(int dir)
 void StarbaseAvatarCreationInterface::Apply_Recustomization()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	client->Unknown_74C530(Get_Client()->Get_Avatar_ID());
-	client->Unknown_74C3B0(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
+	client->Remove_Avatar(Get_Client()->Get_Avatar_ID());
+	client->Add_Avatar(Get_Client()->Get_Avatar_ID(), *Avatar->Get_Desc());
 	StarbaseInterface *starbase = (StarbaseInterface *)client->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (starbase) {
-		starbase->Unknown_6435E0();
+		starbase->Reload_Own_Avatar();
 	}
 	client->Send_Packet(&RecustomizeAvatarDonePacketClass(client->Get_Player_ID(), *Avatar->Get_Desc()));
 }
@@ -1056,7 +1056,7 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 		float x;
 		float y;
 		float top, left, width, height;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -1139,7 +1139,7 @@ void StarbaseAvatarCreationInterface::Update_Color()
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -2281,7 +2281,7 @@ void StarbaseAvatarCreationInterface::Update_Confirmation()
 		if (button) {
 			if (button == 1) {
 				Apply_Recustomization();
-				StarbaseView->Unknown_69F440();
+				StarbaseView->Request_Close();
 			}
 			View->Get_Unknown34()->Deactivate();
 		}

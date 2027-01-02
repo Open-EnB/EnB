@@ -41,7 +41,7 @@ void Unknown764FD0Class::Load_From_Options()
 }
 
 // @0x765540
-void Unknown764FD0Class::Unknown_765540()
+void Unknown764FD0Class::Save_To_Options()
 {
 	OptionVec3Class *option;	// NAME 2 builder
 
@@ -144,7 +144,7 @@ void Unknown764FD0Class::Unknown_765540()
 }
 
 // @0x765BE0
-void Unknown764FD0Class::Unknown_765BE0()
+void Unknown764FD0Class::Reset_To_Defaults()
 {
 	Unknown00[0].Set(0.31f, 1.0f, 0.0f);
 	Unknown00[1].Set(0.9f, 0.9f, 0.9f);
@@ -173,7 +173,7 @@ void Unknown764FD0Class::Unknown_765BE0()
 }
 
 // @0x765DF0
-Vector3 Unknown764FD0Class::Unknown_765DF0(int index)
+Vector3 Unknown764FD0Class::Get_Color(int index)
 {
 	if (index < 24 && index >= 0) {
 		return(Unknown00[index]);

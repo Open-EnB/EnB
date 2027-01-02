@@ -2937,6 +2937,9 @@
 "data:?ArrowSizeInset@@3HA": [
 "0xB8D440"
 ],
+"data:?AsciiKeyState@@3PAEA": [
+"0xBDA96C"
+],
 "data:?AssetManager@@3PAVENBAssetManager@@A": [
 "0xBDADC0"
 ],
@@ -2984,6 +2987,9 @@
 ],
 "data:?CreateThumbnailIfNotFound@ThumbnailManagerClass@@0_NA": [
 "0xBFAEA5"
+],
+"data:?CreatedCount@Unknown_6D8B90Class@@2HA": [
+"0xBE67D8"
 ],
 "data:?CurrentAdapterIdentifier@DX8Wrapper@@1U_D3DADAPTER_IDENTIFIER8@@A": [
 "0xBFF838"
@@ -3044,6 +3050,9 @@
 ],
 "data:?Error@?$Int@$0EA@@@2HA": [
 "0xC1F250"
+],
+"data:?EventQueue@@3PAVInputQueueClass@@A": [
+"0xBDA968"
 ],
 "data:?ExitButtonText@@3PAPBDA": [
 "0xBE5D70"
@@ -3120,8 +3129,14 @@
 "data:?IsSortingEnabled@WW3D@@0_NA": [
 "0xBB9644"
 ],
+"data:?JoystickHandler@@3PAVInputUnknownBDAA78Class@@A": [
+"0xBDAA78"
+],
 "data:?KeyRepeatCount@@3HA": [
 "0xBDAA84"
+],
+"data:?KeyboardHandler@@3PAVKeyboardHandlerClass@@A": [
+"0xBDAA70"
 ],
 "data:?LandHorizonTable@@3PAY0BAA@VVector3@@A": [
 "0xBDC0E8"
@@ -3131,6 +3146,9 @@
 ],
 "data:?LastEventGadget@@3PAVGadgetClass@@A": [
 "0xBE5F2C"
+],
+"data:?LastEventMask@@3IA": [
+"0xBE5F34"
 ],
 "data:?LastInIndex@BandwidthAccountingClass@@2HA": [
 "0xBB13F0"
@@ -3195,8 +3213,20 @@
 "data:?MouseCursors@@3PAPAUMouseCursorEntry@@A": [
 "0xBE7C70"
 ],
+"data:?MouseHandler@@3PAVMouseHandlerClass@@A": [
+"0xBDAA74"
+],
 "data:?MungeSortOnLoad@WW3D@@0_NA": [
 "0xBFAE51"
+],
+"data:?NPCMaxTiltRate@@3MA": [
+"0xB93AE4"
+],
+"data:?NPCTiltAccelerationFactor@@3MA": [
+"0xB93ADC"
+],
+"data:?NPCTiltScale@@3MA": [
+"0xB93AEC"
 ],
 "data:?Network_INI@NetworkINIClass@@2VINIClass@@A": [
 "0xBE8EA8"
@@ -3209,6 +3239,15 @@
 ],
 "data:?OverbrightModifyOnLoad@WW3D@@0_NA": [
 "0xBFAE52"
+],
+"data:?PCMaxTiltRate@@3MA": [
+"0xB93AE0"
+],
+"data:?PCTiltAccelerationFactor@@3MA": [
+"0xB93AD8"
+],
+"data:?PCTiltScale@@3MA": [
+"0xB93AE8"
 ],
 "data:?Packet_Stats@PacketStatsConnection@@2V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UPacketStatsStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@UPacketStatsStruct@@@2@@std@@A": [
 "0xBE9008"
@@ -3389,6 +3428,9 @@
 ],
 "data:?TooltipWidth@@3HB": [
 "0xB0804C"
+],
+"data:?TopmostGadgetUnderPointer@@3PAVGadgetClass@@A": [
+"0xBE5F30"
 ],
 "data:?TotalCost@PredictiveLODOptimizerClass@@0MA": [
 "0xC0754C"
@@ -3599,24 +3641,6 @@
 "data:?Unknown_B90C60@@3PAHA": [
 "0xB90C60"
 ],
-"data:?Unknown_B93AD8@@3MA": [
-"0xB93AD8"
-],
-"data:?Unknown_B93ADC@@3MA": [
-"0xB93ADC"
-],
-"data:?Unknown_B93AE0@@3MA": [
-"0xB93AE0"
-],
-"data:?Unknown_B93AE4@@3MA": [
-"0xB93AE4"
-],
-"data:?Unknown_B93AE8@@3MA": [
-"0xB93AE8"
-],
-"data:?Unknown_B93AEC@@3MA": [
-"0xB93AEC"
-],
 "data:?Unknown_B9489C@@3_NA": [
 "0xB9489C"
 ],
@@ -3635,21 +3659,6 @@
 "data:?Unknown_BA8C20@@3PAPADA": [
 "0xBA8C20"
 ],
-"data:?Unknown_BDA968@@3PAVInputQueueClass@@A": [
-"0xBDA968"
-],
-"data:?Unknown_BDA96C@@3PAEA": [
-"0xBDA96C"
-],
-"data:?Unknown_BDAA70@@3PAVKeyboardHandlerClass@@A": [
-"0xBDAA70"
-],
-"data:?Unknown_BDAA74@@3PAVMouseHandlerClass@@A": [
-"0xBDAA74"
-],
-"data:?Unknown_BDAA78@@3PAVInputUnknownBDAA78Class@@A": [
-"0xBDAA78"
-],
 "data:?Unknown_BDB1B8@@3VRandom3Class@@A": [
 "0xBDB1B8"
 ],
@@ -3662,12 +3671,6 @@
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
 ],
-"data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
-"0xBE5F30"
-],
-"data:?Unknown_BE5F34@@3IA": [
-"0xBE5F34"
-],
 "data:?Unknown_BE67BC@@3PAVFontStringFilesClass@@A": [
 "0xBE67BC"
 ],
@@ -3676,9 +3679,6 @@
 ],
 "data:?Unknown_BE67D4@@3HA": [
 "0xBE67D4"
-],
-"data:?Unknown_BE67D8@Unknown_6D8B90Class@@2HA": [
-"0xBE67D8"
 ],
 "data:?Unknown_BE8AD4@@3PAVRegistrationCallbackClass@@A": [
 "0xBE8AD4"

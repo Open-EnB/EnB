@@ -243,7 +243,7 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 		break;
 	}
 	if (font) {
-		font->Unknown301 = false;
+		font->IsSelected = false;
 		font = NULL;
 	}
 	CurrentTab = tab;
@@ -254,23 +254,23 @@ void CharacterInfoInterface::Unknown_573E80(int tab)
 		AttributesTab->Activate();
 		font = TheFontManager->Get_Style("ATTRIBUTES_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Update_Menu_Fonts();
-		client->Unknown_744560(4);
+		client->Send_UI_Trigger(4);
 		break;
 	case 2:
 		MissionTab->Activate();
 		font = TheFontManager->Get_Style("MISSIONS_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Update_Menu_Fonts();
-		client->Unknown_744560(5);
+		client->Send_UI_Trigger(5);
 		break;
 	case 3:
 		FactionTab->Activate();
 		font = TheFontManager->Get_Style("FACTION_MENU", InterfaceMesh->Peek_Mesh_Object());
 		Update_Menu_Fonts();
-		client->Unknown_744560(6);
+		client->Send_UI_Trigger(6);
 		break;
 	}
 	if (font) {
-		font->Unknown301 = true;
+		font->IsSelected = true;
 	}
 }
 
@@ -284,9 +284,9 @@ void CharacterInfoInterface::Update_Menu_Fonts()
 			FontSys *font = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
 			if (font) {
 				if (CurrentTab - 1 == i) {
-					font->Unknown_6CE7D0(0);
+					font->Set_Effect_Phase(0);
 				} else {
-					font->Unknown_6CE7D0(1);
+					font->Set_Effect_Phase(1);
 				}
 			}
 		}

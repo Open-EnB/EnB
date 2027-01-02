@@ -54,7 +54,7 @@
 
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
-#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+#include "..\input\input.h"	// Get_Pointer_Position / Is_Key_Down (input.cpp)
 
 
 
@@ -166,7 +166,7 @@ UIStarbaseSymbolChatOptionStruct::~UIStarbaseSymbolChatOptionStruct()
 // 0x644F80
 StarbaseActionInterface::StarbaseActionInterface(SpaceClientClass *sclient) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass((ClientClass *)sclient),
-	Unknown84(0),
+	ChosenOption(0),
 	Window(NULL),
 	Section(NULL),
 	Gadget(NULL),
@@ -286,7 +286,7 @@ void StarbaseActionInterface::Activate()
 		InterfaceSortScopeClass scope(this);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
@@ -309,7 +309,7 @@ void StarbaseActionInterface::Deactivate()
 bool StarbaseActionInterface::Process_Input(int key)
 {
 	if (key) {
-		Unknown84 = key;
+		ChosenOption = key;
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		return(true);
 	}
@@ -332,10 +332,10 @@ void StarbaseActionInterface::Rebuild_Options()
 }
 
 // 0x645DC0
-int StarbaseActionInterface::Unknown_645DC0()  // NAME 1 neutral
+int StarbaseActionInterface::Take_Chosen_Option()
 {
-	int option = Unknown84;
-	Unknown84 = 0;
+	int option = ChosenOption;	// NAME 2 builder
+	ChosenOption = 0;
 	return(option);
 }
 

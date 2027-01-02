@@ -76,7 +76,7 @@
 
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
-#include "..\input\input.h"	// Unknown_42EC60 (0x42EC60): *0xBDAA70's slot +0x0C
+#include "..\input\input.h"	// Is_Key_Down (0x42EC60): *0xBDAA70's slot +0x0C
 
 
 
@@ -455,9 +455,9 @@ void ChatPanelInterface::One_Time()
 		}
 	}
 	if (Buttons[6] && Buttons[5]) {
-		Buttons[6]->Unknown_65FFC0(-1, Buttons[5]);
-		if (Buttons[1]) Buttons[1]->Unknown_65FFC0(-1, Buttons[6]);
-		if (Buttons[2]) Buttons[2]->Unknown_65FFC0(-1, Buttons[6]);
+		Buttons[6]->Set_Relative_Sort_Order(-1, Buttons[5]);
+		if (Buttons[1]) Buttons[1]->Set_Relative_Sort_Order(-1, Buttons[6]);
+		if (Buttons[2]) Buttons[2]->Set_Relative_Sort_Order(-1, Buttons[6]);
 	}
 	Show_Message_Button(false, NULL);
 	ReplyList = Create_NEW(new ChatReplyInterface(Client->As_Space_Client()));
@@ -542,7 +542,7 @@ void ChatPanelInterface::Update_Inactive() {}
 bool ChatPanelInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;	// NAME 2 builder
+	bool modifier = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;	// NAME 2 builder
 	switch (key) {
 		case 1:
 			Unknown_564030(true);
@@ -561,7 +561,7 @@ bool ChatPanelInterface::Process_Input(int key)
 			}
 			return(true);
 		case 4:
-			sclient->Unknown_750800();
+			sclient->Accept_Offered_Action();
 			if (Buttons[4]) Buttons[4]->Enable(false);
 			return(true);
 		case 5:
@@ -709,7 +709,7 @@ void ChatPanelInterface::Show_Avatar_Name(bool on)
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("avatar_name_TSI05B", Interface_Mesh()));
 	FAIL_IF(!font) return;
 	if (on) {
-		if (strcmp(AvatarName.c_str(), font->Unknown_6D87D0()) != 0) font->Change_Text(AvatarName.c_str(), 0);
+		if (strcmp(AvatarName.c_str(), font->Peek_Text()) != 0) font->Change_Text(AvatarName.c_str(), 0);
 		if (Unknown120) {
 			Unknown_564150(true);
 			Unknown_564400(false);
@@ -836,7 +836,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 	if (channel == 9) {
 		Unknown248 = Unknown1D8;
 		if (strcmp(Unknown1D8.c_str(), "") == 0) {
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No one to reply to.", 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "No one to reply to.", 0);
 			return(false);
 		}
 		char buffer[64];
@@ -847,7 +847,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 	} else if (channel >= 6) {
 		Unknown248 = Unknown_565BC0();
 		if (strcmp(Unknown_565BC0(), "") == 0) {
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No one to talk to.", 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "No one to talk to.", 0);
 			return(false);
 		}
 		char buffer[64];
@@ -857,7 +857,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 	} else {
 		switch (channel) {
 			case -1:
-				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No valid default channel set.", 0);
+				sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "No valid default channel set.", 0);
 				return(false);
 			case 0:
 				CurrentChannelName = "Broadcast";
@@ -869,7 +869,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				break;
 			case 2:
 				if (!sclient->Is_Guilded()) {
-					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a guild.", 0);
+					sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not in a guild.", 0);
 					Unknown148 = old;
 					return(false);
 				}
@@ -878,7 +878,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				break;
 			case 3:
 				if (!sclient->Is_In_Group()) {
-					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
+					sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
 					Unknown148 = old;
 					return(false);
 				}
@@ -887,7 +887,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				break;
 			case 5: {
 				if (strcmp(Unknown1F4.c_str(), "") == 0) {
-					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channel.", 0);
+					sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channel.", 0);
 					return(false);
 				}
 				CurrentChannelName = Unknown1F4;
@@ -898,7 +898,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 			}
 			case 4: {
 				if (strcmp(PrivateChannelName.c_str(), "") == 0) {
-					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any private channel.", 0);
+					sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any private channel.", 0);
 					return(false);
 				}
 				CurrentChannelName = PrivateChannelName;
@@ -1225,7 +1225,7 @@ bool ChatPanelInterface::Unknown_567540(int arg)
 				ReplyList->Unknown_56EED0(names, ReplyListMode);
 				ReplyList->Activate();
 			} else {
-				SpaceClientClass *sclient = Client->As_Space_Client(); sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to reply - no one to reply to.", 0); return(false);	// NAME 2 builder
+				SpaceClientClass *sclient = Client->As_Space_Client(); sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Unable to reply - no one to reply to.", 0); return(false);	// NAME 2 builder
 			} return(true);
 		}
 	}
@@ -1255,7 +1255,7 @@ void ChatPanelInterface::Unknown_567760()
 			ReplyList->Deactivate();
 			ReplyListMode = 0;
 		}
-		if (!Unknown_42EC60(1, 0) && !Unknown_42EC60(2, 0)) {
+		if (!Is_Key_Down(1, 0) && !Is_Key_Down(2, 0)) {
 			Unknown1F0 = true;
 			return;
 		}
@@ -1426,7 +1426,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (!sclient) return;
-	int id = Client->AvatarID; AvatarClass *avatar = sclient->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id)
+	int id = Client->AvatarID; AvatarClass *avatar = sclient->Get_Loaded_Avatar_Object(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id)
 	int gender = 0;
 	if (avatar) gender = avatar->Get_Desc()->Gender;
 	InterfaceSortScopeClass sort(this);
@@ -1481,14 +1481,14 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			if (missing) {
 				if (chosen) {
 					_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
-					sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+					sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 					Set_Default_Channel(channel);
 
 
 					Unknown1F4 = name;
 				} else {
 					Unknown1F4 = "";
-					sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "No default destination available for chat.", 0);
+					sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, "No default destination available for chat.", 0);
 					Set_Default_Channel(-1);
 
 
@@ -1497,7 +1497,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				if (label) label->Set_Value(Unknown1F4.c_str());
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
-				sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+				sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 				Set_Default_Channel(channel);
 
 
@@ -1989,7 +1989,7 @@ void ChatPanelInterface::Unknown_569A00()
 {
 	if (!ActiveCombo) return;
 	SpaceClientClass *sclient = Client->As_Space_Client(); int id = Client->AvatarID;	// NAME 2 builder [sclient, id]: sclient the space client (As_Space_Client), id the client's AvatarID
-	AvatarClass *avatar = sclient->Unknown_74C840(id);
+	AvatarClass *avatar = sclient->Get_Loaded_Avatar_Object(id);	// NAME 2 builder
 	std::string text(ActiveCombo->Get_Selected_Text());
 	int gender = 0;
 	if (avatar) gender = avatar->Get_Desc()->Gender;
@@ -2027,7 +2027,7 @@ void ChatPanelInterface::Unknown_569A00()
 		return;
 	}
 	if (!strcmp(text.c_str(), "Font Size")) {
-		sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Not implemented at this time", 0);
+		sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, "Not implemented at this time", 0);
 	} else if (!strcmp(text.c_str(), "Find / Leave")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_NEW((ChatPanelUIBase *)new GroupOptionsInterface(Client->As_Space_Client()));
@@ -2134,7 +2134,7 @@ void ChatPanelInterface::Unknown_569A00()
 
 			char buffer[64];
 			_snprintf(buffer, sizeof(buffer), "Setting chat channel to %s.", text.c_str());
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 			return;
 		}
 	}
@@ -2143,7 +2143,7 @@ void ChatPanelInterface::Unknown_569A00()
 	if (!strcmp(text.c_str(), name)) {
 		char buffer[64];
 		_snprintf(buffer, sizeof(buffer), "Setting chat channel to %s.", text.c_str());
-		sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+		sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 		Unknown1F4 = name;
 		Set_Default_Channel(4);
 
@@ -2329,7 +2329,7 @@ void ChatPanelInterface::Chat_With_Target()
 	if (sclient->MainView) {
 		co = sclient->MainView->Get_Target_Object();
 		if (!co) return;
-		if (!co->Unknown_6F5A40()) return;
+		if (!co->Is_PC()) return;
 	}
 	std::string name("");
 	co->Get_Name(name);

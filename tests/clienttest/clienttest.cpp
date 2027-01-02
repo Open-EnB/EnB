@@ -125,7 +125,7 @@ public:
 	virtual bool Should_Delete() { return false; }
 };
 extern HWND Main_Window;
-extern InputQueueClass *Unknown_BDA968;
+extern InputQueueClass *EventQueue;
 static FakeTaskClass Fake_Task;
 static KernelClass *Fake_Kernel = 0;
 void Set_Stub_Focused(bool on)
@@ -250,7 +250,7 @@ static void Scene10C_Remove_All_Slot() { Trace("mainview scene Remove_All_Render
 static int Fake_Dialog_Storage[0x1F8 / sizeof(int)];	// sclient.h's DialogBoxInterface (0x1F8 bytes): its functions are real (unknown_msgbox.cpp), its slots are Dialog_Table's zero slots
 static void *Dialog_Table[64];
 static struct FakeUIViewStruct { char Unknown00[0x34]; void *Dialog; } Fake_UI_View = { { 0 }, Fake_Dialog_Storage };
-// SpaceClientClass::Unknown_742530 (the view switch, real since 2026-10-31) calls slot +0x7C (two arguments) of the PDA, the chat panel,
+// SpaceClientClass::Set_Current_View (the view switch, real since 2026-10-31) calls slot +0x7C (two arguments) of the PDA, the chat panel,
 // the hot keys and the line display, and slot +0x5C of the main view's +0x34 object: these fakes have a table that pops them
 static void *Switch_Table[64];
 static void __stdcall Switch_7C_Slot(void *, int) {}
@@ -339,7 +339,7 @@ const char *Aux_Root_Name(const void *root)
 }
 // co.cpp's constructor asks co.cpp's factory 0x6F6000 for the object's root (clienttest.py's stage_co compiles
 // co.cpp without it): the types the factory gives a root (packet-flow.md 2.4) get the harness's, the others none
-AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
+AuxDataClass *ClientObjectClass::Create_Aux_Root(int type, int)
 {
 	switch (type) {
 		case 0: case 1: case 3: case 4: case 8: case 11: case 12: case 25: case 34: case 37: case 38: case 39: case 41:
@@ -512,7 +512,7 @@ class Test_Effect_Class : public EffectClass
 {
 public:
 	Test_Effect_Class(unsigned id) : EffectClass(The_Client, id, 0, 0, 0) {}	// (the client: the per-frame update 0x6E6AD0 reads its clock)
-	virtual void Unknown_24(int) {}
+	virtual void Link_Effect(int) {}
 };
 
 static EffectClass *New_Effect(unsigned id)
@@ -718,8 +718,8 @@ static void Test_Lists(SpaceClientClass *client)
 	Check((last == e1 || last == e2) && client->Get_Effect(40) == 0, "Remove_Effects 40 takes both, returns the last");
 	Check(client->Get_Effect(40 + 257) == e3, "297 left");
 	Check(client->Remove_Effect(41) == 0, "Remove_Effects 41: NULL");
-	Unknown_6E6A90(e1);
-	Unknown_6E6A90(e2);
+	Delete_Effect(e1);
+	Delete_Effect(e2);
 }
 
 // ------------------------------------------------------------------------- (2) DEBUG and the redirect
@@ -1002,10 +1002,10 @@ static int Frame(SpaceClientClass *client, unsigned ticks, bool focused)
 {
 	Test_Ticks = ticks;
 	Trace("frame at %u%s", ticks, focused ? ", focused" : "");
-	InputDispatcherClass *dispatcher = client->Unknown1270;
-	client->Unknown1270 = Frame_Dispatcher();
+	InputDispatcherClass *dispatcher = client->InputDispatcher;
+	client->InputDispatcher = Frame_Dispatcher();
 	int result = client->Do_Frame(focused);
-	client->Unknown1270 = dispatcher;
+	client->InputDispatcher = dispatcher;
 	return(result);
 }
 
@@ -1115,7 +1115,7 @@ static void Test_Path(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Check(object->Radius == 12.5f, "Set_Model's radius from cbasset.ini (BASE-900: (Radius 20 + RadiusAdjust 5) x scale 0.5 = 12.5)");
 	bool parts = model != 0 && model->Bones == 6;
 	for (int i = 0; i < 6; i++) {
-		parts = parts && object->Unknown158[i].Peek() != 0 && object->Unknown158[i].Peek()->Is_Hidden();
+		parts = parts && object->ThrusterModels[i].Peek() != 0 && object->ThrusterModels[i].Peek()->Is_Hidden();
 	}
 	Check(parts, "the ship's six part models (base assets 0x618, 0x617, 0x73F), hidden, hung on its ~FL ~FR ~BL ~BR bones");
 	Check(object->PositionalState != 0 && object->PositionalState->Get_Type() == 0, "the new object holds the constructor's default state (type 0)");
@@ -1218,7 +1218,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 			"type 24's slot +0x34 (0x70DCF0) put the radius into the proximity object's +0x04 as well; +0x220 is false");
 		Check(proximity->Get_Type() == 24 && strcmp(proximity->Get_Name(), "Unnamed ClientProximityObject") == 0,
 			"through the proximity object: slot +0x20 (0x70E220) gives the type 24, slot +0x30 (0x70DD20) the name 'Unnamed ClientProximityObject'");
-		Check(object24->Unknown_40() == (int)object24 && object24->Unknown_44() == object24,
+		Check(object24->As_Proximity_Object() == (int)object24 && object24->Unknown_44() == object24,
 			"type 24's slots +0x40 (0x70DCB0) and +0x44 (0x70E330) return the object");
 	}
 
@@ -1441,19 +1441,19 @@ static void Test_Verbs(SpaceClientClass *client)
 class StarbaseInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	void Clienttest_Unknown_63CF30(int avatar_id, int new_room);
-	void Clienttest_Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action);
-	void Clienttest_Unknown_6437A0(int unknown, AvatarDescriptionClass *desc);
-	void Clienttest_Unknown_640110(int state);
+	void Clienttest_Change_Avatar_Room(int avatar_id, int new_room);
+	void Clienttest_Update_Starbase_Avatar(int avatar_id, float orient, Vector3 *position, int action);
+	void Clienttest_Recustomize_Avatar(int unknown, AvatarDescriptionClass *desc);
+	void Clienttest_Set_Action_Flags(int state);
 };
 static std::string Starbase_Log;
-void StarbaseInterface::Clienttest_Unknown_63CF30(int avatar_id, int new_room)
+void StarbaseInterface::Clienttest_Change_Avatar_Room(int avatar_id, int new_room)
 {
 	char b[64];
 	sprintf(b, "63CF30(%d, %d) ", avatar_id, new_room);
 	Starbase_Log += b;
 }
-void StarbaseInterface::Clienttest_Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action)
+void StarbaseInterface::Clienttest_Update_Starbase_Avatar(int avatar_id, float orient, Vector3 *position, int action)
 {
 	char b[96];
 	sprintf(b, "63E5C0(%d, %g, (%g %g %g), %d) ", avatar_id, orient, position->X, position->Y, position->Z, action);
@@ -1530,7 +1530,7 @@ static void Test_Starbase(SpaceClientClass *client)
 // the real StarbaseAvatarCreationInterface method (ui_avatar_cust.h, app.lib(ui_avatar_cust.obj)): it copies the costs to the
 // window's +0x390 and sets +0x3CC, which the test reads back on a zeroed window of the class's size (0x3D0).
 static std::string Recustomize_Log;
-void StarbaseInterface::Clienttest_Unknown_6437A0(int unknown, AvatarDescriptionClass *desc)
+void StarbaseInterface::Clienttest_Recustomize_Avatar(int unknown, AvatarDescriptionClass *desc)
 {
 	char t[64];
 	sprintf(t, "6437A0(%d, %s) ", unknown, desc ? "desc" : "NULL");
@@ -1666,13 +1666,13 @@ static void Test_CTA(SpaceClientClass *client)
 	client->Process_Packets();
 	Check(Group_Log == "", "CTA_RESPONSE 189 without a group interface: the FAIL_IF '!group_interface', nothing called");
 	*group = (GroupInterface *)fake_group;
-	client->Unknown13C0 = true;
+	client->IsFormationActive = true;
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 14, true)));
 	client->Process_Packets();
-	bool cleared = (client->Unknown13C0 == false);
+	bool cleared = (client->IsFormationActive == false);
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 15, true)));
 	client->Process_Packets();
-	bool set = (client->Unknown13C0 == true);
+	bool set = (client->IsFormationActive == true);
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 17, true)));
 	Memory->Incoming.push_back(Built_Message(&CTAResponsePacketClass(9, 13, true)));
 	client->Process_Packets();
@@ -1681,7 +1681,7 @@ static void Test_CTA(SpaceClientClass *client)
 	Check(cleared && set && Group_Log == "",
 		"CTA_RESPONSE 189: type 14 clears +0x13C0 and calls 0x5981B0, 15 sets it and calls 0x598200(true), 17 passes AvatarID 9 to 0x5982A0, 13 nothing (the player leads no group: 0x74D690 false)");
 	*group = saved;
-	client->Unknown13C0 = false;
+	client->IsFormationActive = false;
 	Memory->Received = 0;
 }
 
@@ -1696,7 +1696,7 @@ static void Test_CTA(SpaceClientClass *client)
 // MESSAGE_CHATSTREAM: no avatar for ShipID, nothing happens (0x74C840 finds none). FIND_MEMBER: the chat panel's
 // +0xF8 interface's slot +0x90 result's +0xA8 (ui_groupfind.cpp) gets the packet (0x59A400) when its +0x7C is set.
 static std::string Trade_Log;
-void StarbaseInterface::Clienttest_Unknown_640110(int state) { char b[32]; sprintf(b, "640110(%d) ", state); Trade_Log += b; }
+void StarbaseInterface::Clienttest_Set_Action_Flags(int state) { char b[32]; sprintf(b, "640110(%d) ", state); Trade_Log += b; }
 static void *Trade_Table[64];
 static void Trade_58_Slot() { Trade_Log += "+58 "; }
 static void Trade_5C_Slot() { Trade_Log += "+5C "; }
@@ -1898,13 +1898,13 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 	client->CurrentView = (UIViewClass *)main_view;
 	// the dialog shown (+0x7C Active): the real 0x588A70 queues the question (0x589140) instead of building the box
 	((char *)Fake_Dialog_Storage)[0x7C] = 1;
-	client->Unknown119C = "";
+	client->PendingGuildName = "";
 	Memory->Incoming.push_back(Two_Strings(200, "Alex", "Earthlings"));
 	client->Process_Packets();
-	Check(client->Unknown119C == "Alex", "GUILD_RECRUIT_CONFIRM_SECTOR 200: the question to the current view's dialog, +0x119C = the inviter");
+	Check(client->PendingGuildName == "Alex", "GUILD_RECRUIT_CONFIRM_SECTOR 200: the question to the current view's dialog, +0x119C = the inviter");
 	Memory->Incoming.push_back(Two_Strings(216, "Old Guild", "New Guild"));
 	client->Process_Packets();
-	Check(client->Unknown119C == "", "216: the rename question to the dialog, +0x119C = \"\"");
+	Check(client->PendingGuildName == "", "216: the rename question to the dialog, +0x119C = \"\"");
 	((char *)Fake_Dialog_Storage)[0x7C] = 0;
 	client->CurrentView = view;
 
@@ -2028,10 +2028,10 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 		PacketClass *raw = new PacketClass(204, 4 + 2 + name.size());
 		raw->Add_Data(&types[t], 4);
 		raw->Add_Data(name);
-		client->Unknown119C = "";
+		client->PendingGuildName = "";
 		Memory->Incoming.push_back(Raw_Bytes(raw));
 		client->Process_Packets();
-		asked += (client->Unknown119C == "Alex");
+		asked += (client->PendingGuildName == "Alex");
 	}
 	Check(asked == 11, "GUILD_SIMPLE_SECTOR_CLIENT 204: each of the eleven types asks its question (+0x119C = the name)");
 	((char *)Fake_Dialog_Storage)[0x7C] = 0;
@@ -2097,11 +2097,11 @@ int main(int argc, char **argv)
 	}
 	Hook_Get_Ticks();
 	Hook_Audio_Functions();
-	// Unknown_42EDB0 (input.cpp, real now) polls the mouse only when GetForegroundWindow() is the game window
+	// Update_Pointer (input.cpp, real now) polls the mouse only when GetForegroundWindow() is the game window
 	// Main_Window; a window that is never the foreground one keeps it from the mouse object (not created here)
 	Main_Window = (HWND)1;
-	// Unknown_42EA80 (input.cpp, real now) peeks the key queue: an empty real one (no events, no mouse tracking)
-	Unknown_BDA968 = new KeyQueueClass;
+	// Peek_Event (input.cpp, real now) peeks the key queue: an empty real one (no events, no mouse tracking)
+	EventQueue = new KeyQueueClass;
 	SetUnhandledExceptionFilter(Crash_Filter);
 	{
 		// a vectored handler runs first, even over a corrupt frame chain (XP and later)
@@ -2218,7 +2218,7 @@ int main(int argc, char **argv)
 	Fake_Dialog_Storage[0] = (int)Dialog_Table;
 	client->PDAWindow = (PDAInterface *)Switch_Pda;
 	client->HotKeys = (HotKeysInterface *)Switch_Hot_Keys;
-	// Unknown_742530 calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
+	// Set_Current_View calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
 	static char fake_mouse[0x40];
 	client->Mouse = (LoginUnknown18Class *)fake_mouse;
 	*(void **)&main_view.Unknown04[0x34 - 0x04] = Switch_Main_34;

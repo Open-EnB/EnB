@@ -54,7 +54,7 @@
 
 
 #include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
-#include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
+#include "..\input\input.h"	// Get_Pointer_Position / Is_Key_Down (input.cpp)
 
 
 
@@ -104,45 +104,45 @@ UIStarbaseUnknownCCClass::~UIStarbaseUnknownCCClass()
 		NameTag->Remove();
 		NameTag = NULL;
 	}
-	if (Unknown10) {
-		Unknown10->Remove();
-		Unknown10 = NULL;
+	if (GuildText) {
+		GuildText->Remove();
+		GuildText = NULL;
 	}
-	if (Unknown14) {
-		GadgetClass::Destroy(Unknown14);
-		Unknown14 = NULL;
+	if (Gadget) {
+		GadgetClass::Destroy(Gadget);
+		Gadget = NULL;
 	}
 }
 // 0x633010
-bool UIStarbaseUnknownCCClass::Unknown_633010()	// NAME 1: neutral (D10)
+bool UIStarbaseUnknownCCClass::Is_Busy()
 {
 	bool r = false;	// NAME 1: neutral
-	if ((Unknown18 & 0x3E) || Avatar->Unknown318.size()) r = true;
+	if ((ActionFlags & 0x3E) || Avatar->WalkPath.size()) r = true;
 	return(r);
 }
 
 // 0x633040
-void UIStarbaseUnknownCCClass::Unknown_633040()	// NAME 1: neutral (D10)
+void UIStarbaseUnknownCCClass::Update_Chat_Bubble()
 {
-	if (Unknown20 > 0.0f) {
-		Unknown20 -= WW3D::Get_Frame_Time() / 1000.0f;
-		if (Unknown20 < 0.0f) {
-			Unknown20 = 0;
+	if (ChatBubbleTime > 0.0f) {
+		ChatBubbleTime -= WW3D::Get_Frame_Time() / 1000.0f;
+		if (ChatBubbleTime < 0.0f) {
+			ChatBubbleTime = 0;
 			NameTag->Change_Text(Avatar->Desc.First_Name, 0);
-			NameTag->Unknown_6D8A80(false);
+			NameTag->Set_Flashing(false);
 		}
 	}
 }
 
 // 0x6330E0
-void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)	// NAME 1 [color 2]: neutral (D10)
+void UIStarbaseUnknownCCClass::Show_Chat_Bubble(const Vector3 &color)
 {
-	Unknown20 = 2.0f;
+	ChatBubbleTime = 2.0f;
 	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
 	FontSys *tag = (FontSys *)NameTag.Peek();	// NAME 2: NameTag
 	tag->Change_Color(color);
 
-	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
+	((FontSys *)NameTag.Peek())->Set_Flashing(true);
 }
 
 
@@ -363,7 +363,7 @@ void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)	// NAME 1 [c
 
 
 // 0x633180
-void UIStarbaseUnknownCCClass::Unknown_633180()	// NAME 1 neutral
+void UIStarbaseUnknownCCClass::Update_Name_Text()
 {
 	FAIL_IF(!Avatar && !AmbientAvatar) return;
 	FAIL_IF(!NameTag) return;
@@ -375,11 +375,11 @@ void UIStarbaseUnknownCCClass::Unknown_633180()	// NAME 1 neutral
 	}
 	NameTag->Change_Text(name.c_str(), 0);
 	NameTag->Set_Hidden(true);
-	NameTag->Unknown_6CE7D0(2);
-	if (Unknown10) {
-		Unknown10->Change_Text(Unknown24.c_str(), 0);
-		Unknown10->Set_Hidden(true);
-		Unknown10->Unknown_6CE7D0(2);
+	NameTag->Set_Effect_Phase(2);
+	if (GuildText) {
+		GuildText->Change_Text(GuildName.c_str(), 0);
+		GuildText->Set_Hidden(true);
+		GuildText->Set_Effect_Phase(2);
 	}
 }
 
@@ -391,63 +391,63 @@ void UIStarbaseUnknownCCClass::Unknown_633180()	// NAME 1 neutral
 StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name) :	// NAME 1 neutral
 	MeshInterfaceClass(new UIMeshClass(name, 1), view, *layer),
 	Room(index),
-	UnknownB0((StarbaseViewClass *)view),
+	StarbaseView((StarbaseViewClass *)view),
 	RoomInfo(NULL),
-	UnknownB8(0),
+	ViewButton(0),
 	ExtraBones(NULL),
 	UnknownD4(100),
-	Unknown180(0),
-	Unknown184(NULL),
+	ExitGadget(0),
+	ShipModel(NULL),
 	Unknown188(NULL),
-	Unknown18C(false),
-	Unknown190(0),
-	Unknown194(NULL),
-	Unknown1A0(NULL),
-	Unknown1AC(0),
-	Unknown1B0(false),
-	Unknown1B1(false),
-	Unknown1B2(false),
-	Unknown1B3(false),
-	Unknown1B4(-1.0f),
-	Unknown1B8(0.5f),
-	Unknown1EC(0.0f, 0.0f, 0.0f),
-	Unknown1F8(NULL),
-	Unknown1FC(false),
-	Unknown1FD(false),
+	RebuildShip(false),
+	ShipObject(0),
+	AttachedModels(NULL),
+	AnimatedModels(NULL),
+	ArrivalDelay(0),
+	BlackMarketOpen(false),
+	IsCameraReturning(false),
+	IsLeaving(false),
+	IsAutoForward(false),
+	PositionSendTimer(-1.0f),
+	SortTimer(0.5f),
+	LastFreePosition(0.0f, 0.0f, 0.0f),
+	SymbolChatMenu(NULL),
+	AwaitingCamera(false),
+	IsSuspended(false),
 	Unknown1FE(false),
 	Unknown1FF(false),
-	Unknown200(false),
-	Unknown201(false),
-	Unknown214(false),
-	Unknown215(false),
-	Unknown216(false),
-	Unknown217(false),
-	Unknown218(false),
-	Unknown219(false),
-	Unknown21A(false),
+	IsArriving(false),
+	IsDeparting(false),
+	MoveForwardHeld(false),
+	MoveBackwardHeld(false),
+	TurnLeftHeld(false),
+	TurnRightHeld(false),
+	TiltUpHeld(false),
+	TiltDownHeld(false),
+	IsMouseSteering(false),
 	Unknown21B(false),
-	Unknown21C(false),
-	Unknown220(0)
+	HasLeftRoom(false),
+	TeleportEffectID(0)
 {
 	int i;	// NAME 1 neutral
 	for (i = 0; i < 4; i++) {
-		UnknownF8[i] = 0;
-		Unknown108[i] = NULL;
+		FacilityGadgets[i] = 0;
+		FacilityModels[i] = NULL;
 	}
 	for (i = 0; i < 4; i++) {
-		Unknown118[i] = 0;
-		Unknown128[i] = NULL;
-		Unknown138[i] = false;
+		DoorGadgets[i] = 0;
+		DoorModels[i] = NULL;
+		DoorOpen[i] = false;
 	}
 	for (i = 0; i < 14; i++) {
-		Unknown13C[i] = 0;
+		NPCSlots[i] = 0;
 	}
-	UnknownB0 = View->Unknown_30();
+	StarbaseView = View->Unknown_30();
 	KeyList.Add(KernelEventClass(2, 0), (void *)0x2B);
 	KeyList.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
-	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	StarbaseInfoClass *info_list = StarbaseView->Info;	// NAME 2 builder
 	RoomInfo = info_list->Find_Room(Unknown_B8A870[Room]);
-	info_list = UnknownB0->Info;	// 0x6337FE reloads the view after Find_Room.
+	info_list = StarbaseView->Info;	// 0x6337FE reloads the view after Find_Room.
 	int column = info_list->Style;	// NAME 2 builder
 	char model[32];	// NAME 2 builder
 	if (RoomInfo->Unknown0B) {
@@ -467,13 +467,13 @@ StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int i
 StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
 {
 	int i;	// NAME 1 neutral
-	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Game_ID());
-		delete Unknown190;
-		Unknown190 = NULL;
+	if (ShipObject) {
+		Client->Remove_Object(ShipObject->Get_Game_ID());
+		delete ShipObject;
+		ShipObject = NULL;
 	}
 	StarbaseInterface::Deactivate();
-	Unknown1F8 = NULL;
+	SymbolChatMenu = NULL;
 	RoomInfo = NULL;
 	InterfaceMesh->Unknown_5B9930(-1);
 	if (ExtraBones) {
@@ -481,43 +481,43 @@ StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
 		ExtraBones = NULL;
 	}
 	delete UnknownC0.D;
-	if (Unknown180) {
-		GadgetClass::Destroy(Unknown180);
-		Unknown180 = NULL;
+	if (ExitGadget) {
+		GadgetClass::Destroy(ExitGadget);
+		ExitGadget = NULL;
 	}
-	if (Unknown184) {
-		Unknown184->Remove();
-		Unknown184 = NULL;
+	if (ShipModel) {
+		ShipModel->Remove();
+		ShipModel = NULL;
 	}
 	for (i = 0; i < 14; i++) {
-		delete Unknown13C[i];
+		delete NPCSlots[i];
 	}
 	for (i = 0; i < 4; i++) {
-		if (Unknown128[i]) {
-			Unknown128[i]->Remove();
-			Unknown128[i] = NULL;
+		if (DoorModels[i]) {
+			DoorModels[i]->Remove();
+			DoorModels[i] = NULL;
 		}
 	}
 	for (i = 0; i < 4; i++) {
-		if (Unknown108[i]) {
-			Unknown108[i]->Remove();
-			Unknown108[i] = NULL;
+		if (FacilityModels[i]) {
+			FacilityModels[i]->Remove();
+			FacilityModels[i] = NULL;
 		}
 	}
 	std::list<RefCountPtr<RenderObjClass> >::iterator it;	// NAME 1 neutral
-	for (it = Unknown194.begin(); it != Unknown194.end(); it++) {
+	for (it = AttachedModels.begin(); it != AttachedModels.end(); it++) {
 		RefCountPtr<RenderObjClass> robj = *it;	// NAME 2 builder
 		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
 		robj->Remove();
 	}
-	Unknown194.clear();
-	for (it = Unknown1A0.begin(); it != Unknown1A0.end(); it++) {
+	AttachedModels.clear();
+	for (it = AnimatedModels.begin(); it != AnimatedModels.end(); it++) {
 		RefCountPtr<RenderObjClass> robj = *it;	// NAME 2 builder
 		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
 		robj->Set_Animation();
 		robj->Remove();
 	}
-	Unknown1A0.clear();
+	AnimatedModels.clear();
 }
 
 
@@ -676,8 +676,8 @@ void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as
 // Each 0x38-byte allocation (0x6342D4, 0x63459D, 0x634751, 0x63CA8F) clears +0x00 through +0x20,
 // constructs the empty string at +0x24 and stores -1 at +0x34.
 inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass()	// NAME 1 neutral: the avatar entry at +0xCC, +0x13C or in the +0xD4 map
-	: Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL),
-	  Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}
+	: AvatarID(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), GuildText(NULL),
+	  Gadget(0), ActionFlags(0), Unknown1C(0), ChatBubbleTime(0), GuildName(""), GuildRank(-1) {}
 
 // 0x634140 tests each of the fourteen slots before fetching its NPC again. The two kinds of NPC share
 // the loop increment. Only the ordinary avatar path needs a bone on the interface mesh.
@@ -685,40 +685,40 @@ inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass()	// NAME 1 neutral: t
 void StarbaseInterface::One_Time()
 {
 	RefCountPtr<RenderObjClass> robj;
-	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	StarbaseInfoClass *info_list = StarbaseView->Info;	// NAME 2 builder
 	int column = info_list->Style;	// NAME 2 builder
 	{
 		InterfaceSortScopeClass scope(this);
-		UnknownB8 = new StarbaseViewButton(0, 0, 640, 480, UnknownB0);
-		UnknownB8->Set_Last_Sort_Group(true);
-		UnknownB8->Set_Sort_Order(1000);
-		Unknown64.Unknown_6870E0(UnknownB8, 0x2D, View, true, false);
-		Unknown_5BB4F0(UnknownB8);
+		ViewButton = new StarbaseViewButton(0, 0, 640, 480, StarbaseView);
+		ViewButton->Set_Last_Sort_Group(true);
+		ViewButton->Set_Sort_Order(1000);
+		Unknown64.Unknown_6870E0(ViewButton, 0x2D, View, true, false);
+		Unknown_5BB4F0(ViewButton);
 		InterfaceMesh->Peek_Mesh_Object()->Set_Ignore_LOD_Cost(true);
-		Unknown1F8 = Create_NEW(new StarbaseActionInterface(Get_Client()->As_Space_Client()));
-		Unknown1F8->One_Time();
+		SymbolChatMenu = Create_NEW(new StarbaseActionInterface(Get_Client()->As_Space_Client()));
+		SymbolChatMenu->One_Time();
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 		UnknownC0.D = new UIStarbaseUnknownCCClass;
-		UnknownB0->Unknown_6A1880(UnknownC0.D->NameTag, 0);
+		StarbaseView->Create_Text(UnknownC0.D->NameTag, 0);
 		unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 		UnknownC0.D->Avatar = Create_Get((AvatarClass *)Get_Client()->As_Space_Client()->Get_Avatar_Object(id));
 		UnknownC0.D->NameTag->Change_Text(UnknownC0.D->Avatar->Desc.First_Name, 0);
 		UnknownC0.D->NameTag->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-		UnknownB0->Unknown_6A1880(UnknownC0.D->Unknown10, 3);
+		StarbaseView->Create_Text(UnknownC0.D->GuildText, 3);
 		if (Client->Get_Guild_Name()) {
-			Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
+			Client->Get_Avatar()->Get_Guild_Label(UnknownC0.D->GuildName);
 			Vector3 color;
-			Client->Get_Avatar()->Unknown_700670(color);
-			UnknownC0.D->Unknown10->Change_Color(color);
+			Client->Get_Avatar()->Get_Guild_Color(color);
+			UnknownC0.D->GuildText->Change_Color(color);
 			// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-			UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
+			UnknownC0.D->GuildRank = Client->Get_Avatar()->Get_Guild_Rank();
 		} else {
-			UnknownC0.D->Unknown24 = "";
+			UnknownC0.D->GuildName = "";
 		}
-		UnknownC0.D->Unknown10->Change_Text(UnknownC0.D->Unknown24.c_str(), 0);
-		UnknownC0.D->Unknown10->Set_Hidden(true);
-		UnknownC0.D->Unknown10->Unknown_6CE7D0(2);
+		UnknownC0.D->GuildText->Change_Text(UnknownC0.D->GuildName.c_str(), 0);
+		UnknownC0.D->GuildText->Set_Hidden(true);
+		UnknownC0.D->GuildText->Set_Effect_Phase(2);
 		char name[32];
 		char model[32];
 		int i;	// NAME 1 neutral: the loops' slot counter
@@ -726,41 +726,41 @@ void StarbaseInterface::One_Time()
 			if (RoomInfo->Find_NPC(i)) {
 				StarbaseNPCClass *npc = RoomInfo->Find_NPC(i);	// NAME 2 builder
 				if (npc->Unknown1C) {
-					Unknown13C[i] = new UIStarbaseUnknownCCClass;
-					Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
-					Unknown13C[i]->Unknown14 = new UIMeshBttnClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-					Unknown13C[i]->Unknown14->Unknown2C_0A = true;
-					Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
-					Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
+					NPCSlots[i] = new UIStarbaseUnknownCCClass;
+					NPCSlots[i]->AmbientAvatar = Create_NEW(Create_Ambient_Avatar(npc));
+					NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->AmbientAvatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+					NPCSlots[i]->Gadget->HighlightDisabled = true;
+					NPCSlots[i]->Gadget->Set_Last_Sort_Group(true);
+					Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, true);
 				} else {
 					_snprintf(name, sizeof(name), "avatar%02d", i);
 					if (InterfaceMesh->Peek_Object()->Get_Bone_Index(name)) {
-						Unknown13C[i] = new UIStarbaseUnknownCCClass;
+						NPCSlots[i] = new UIStarbaseUnknownCCClass;
 						if (npc->Booth == 9) {
 							robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
 							Unknown_496AE0(robj.Peek(), false);
 							InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-							Unknown13C[i]->Unknown14 = new UIMeshBttnClass(robj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-							Unknown13C[i]->Unknown14->Unknown2C_0A = true;
-							Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
+							NPCSlots[i]->Gadget = new UIMeshBttnClass(robj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+							NPCSlots[i]->Gadget->HighlightDisabled = true;
+							Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, false);
 						} else {
 							AvatarDescriptionClass desc(npc->Desc);	// NAME 2 builder
-							Unknown13C[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Get_Client()->As_Space_Client()->Peek_Environment_Map_Manager()));
-							if (Unknown13C[i]->Avatar) {
-								Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;	// NAME 2 builder
-								Unknown13C[i]->Avatar->Set_Update_Mode(1);
-								Unknown13C[i]->Avatar->Enable_Shadow(true);
-								Unknown13C[i]->Unknown14 = new UIMeshBttnClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-								Unknown13C[i]->Unknown14->Unknown2C_0A = true;
-								Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
-								Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
-								Unknown13C[i]->Unknown24 = npc->Get_Name();
+							NPCSlots[i]->Avatar = Create_NEW(new AvatarClass(&desc, true, false, Get_Client()->As_Space_Client()->Peek_Environment_Map_Manager()));
+							if (NPCSlots[i]->Avatar) {
+								Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); NPCSlots[i]->Avatar->MoveTransform = tm;	// NAME 2 builder
+								NPCSlots[i]->Avatar->Set_Update_Mode(1);
+								NPCSlots[i]->Avatar->Enable_Shadow(true);
+								NPCSlots[i]->Gadget = new UIMeshBttnClass(NPCSlots[i]->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+								NPCSlots[i]->Gadget->HighlightDisabled = true;
+								NPCSlots[i]->Gadget->Set_Last_Sort_Group(true);
+								Unknown64.Unknown_6870E0(NPCSlots[i]->Gadget, i + 2, View, true, true);
+								NPCSlots[i]->GuildName = npc->Get_Name();
 								if (npc->Booth >= 2 && npc->Booth <= 9) {
 									WW3D::Enable_Overbright_Modify_On_Load(false);
 									robj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
 									if (robj) {
 										InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-										Unknown194.push_back(robj);
+										AttachedModels.push_back(robj);
 									}
 									WW3D::Enable_Overbright_Modify_On_Load(true);
 								}
@@ -786,40 +786,40 @@ void StarbaseInterface::One_Time()
 			StarbaseFacilityClass *terminal = RoomInfo->Find_Facility(i);
 			if (terminal) {
 				if (wall) _snprintf(model, sizeof(model), "%s_wall_term", Unknown_B8A950[column]); else _snprintf(model, sizeof(model), "%s_monitor", Unknown_B8A950[column]);
-				Unknown108[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
+				FacilityModels[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 			}
-			if (Unknown108[i]) {
-				Unknown_496AE0(Unknown108[i].Peek(), false);
-				if (wall) ExtraBones->Add_Sub_Object_To_Bone(Unknown108[i].Peek(), name); else InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown108[i].Peek(), name);
+			if (FacilityModels[i]) {
+				Unknown_496AE0(FacilityModels[i].Peek(), false);
+				if (wall) ExtraBones->Add_Sub_Object_To_Bone(FacilityModels[i].Peek(), name); else InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(FacilityModels[i].Peek(), name);
 				if (terminal->Type != -1) {
 					RefCountPtr<RenderObjClass> icon = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(FacilityIcons[terminal->Type]));	// NAME 2 builder
 					if (wall) ExtraBones->Add_Sub_Object_To_Bone(icon.Peek(), name); else InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(icon.Peek(), name);
-					Unknown194.push_back(icon);
+					AttachedModels.push_back(icon);
 				}
-				UnknownF8[i] = new UIMeshBttnClass(Unknown108[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-				UnknownF8[i]->Unknown2C_0A = true;
-				UnknownF8[i]->Set_Last_Sort_Group(true);
-				Unknown64.Unknown_6870E0(UnknownF8[i], i + 0x11, View, true, false);
+				FacilityGadgets[i] = new UIMeshBttnClass(FacilityModels[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+				FacilityGadgets[i]->HighlightDisabled = true;
+				FacilityGadgets[i]->Set_Last_Sort_Group(true);
+				Unknown64.Unknown_6870E0(FacilityGadgets[i], i + 0x11, View, true, false);
 			}
 		} }
 		for (i = 0; i < 4; i++) {
 			if (Unknown_B8AA3C[Room * 4 + i] == NULL) {
 				continue;
 			}
-			if (Unknown_B8AABC[Room * 4 + i] >= 0 && UnknownB0->Info->Find_Room(Unknown_B8AABC[Room * 4 + i]) != NULL) {
+			if (Unknown_B8AABC[Room * 4 + i] >= 0 && StarbaseView->Info->Find_Room(Unknown_B8AABC[Room * 4 + i]) != NULL) {
 				_snprintf(model, sizeof(model), "%sbar06", Unknown_B8A950[column]);
-				Unknown128[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
-				if (Unknown128[i]) {
-					Unknown_496AE0(Unknown128[i].Peek(), false);
-					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown128[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
-					Unknown118[i] = new UIMeshBttnClass(Unknown128[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-					Unknown118[i]->Unknown2C_0A = true;
-					Unknown118[i]->Enable(false);
-					Unknown118[i]->Set_Last_Sort_Group(true);
-					Unknown64.Unknown_6870E0(Unknown118[i], i + 0x16, View, true, false);
+				DoorModels[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
+				if (DoorModels[i]) {
+					Unknown_496AE0(DoorModels[i].Peek(), false);
+					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(DoorModels[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
+					DoorGadgets[i] = new UIMeshBttnClass(DoorModels[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+					DoorGadgets[i]->HighlightDisabled = true;
+					DoorGadgets[i]->Enable(false);
+					DoorGadgets[i]->Set_Last_Sort_Group(true);
+					Unknown64.Unknown_6870E0(DoorGadgets[i], i + 0x16, View, true, false);
 					int key = Unknown_B8AABC[Room * 4 + i];
 					std::string sign("");
-					if (UnknownB0->Info->Find_Room(key)->Unknown0B) {
+					if (StarbaseView->Info->Find_Room(key)->Unknown0B) {
 						switch (column) {
 							case 0: sign = Unknown_B8A9B8[key]; break;
 							case 1: sign = Unknown_B8A9D0[key]; break;
@@ -832,49 +832,49 @@ void StarbaseInterface::One_Time()
 					robj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(sign.c_str()));
 					if (robj) {
 						InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), Unknown_B8AA3C[Room * 4 + i]);
-						Unknown194.push_back(robj);
+						AttachedModels.push_back(robj);
 					}
 				}
 			} else {
 				if (Room == 0) {
 					_snprintf(model, sizeof(model), "%s%s", Unknown_B8A978[column], Unknown_B8A8A0[0]);
-					Unknown128[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
+					DoorModels[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 				} else {
 					_snprintf(model, sizeof(model), "%sbar%s", Unknown_B8A950[column], Unknown_B8A8A0[Room]);
-					Unknown128[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
+					DoorModels[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 				}
-				if (Unknown128[i]) {
-					Unknown_496AE0(Unknown128[i].Peek(), false);
-					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown128[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
+				if (DoorModels[i]) {
+					Unknown_496AE0(DoorModels[i].Peek(), false);
+					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(DoorModels[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
 				}
 			}
 		}
 
 		if (Room == 0) { ClientObjectClass *ship = Client->Get_Ship(); if (ship) {	// NAME 2 builder: holds Client->Get_Ship()
-			Unknown184 = Create_Get(ship->Get_Render_Object());
-			Unknown_496AE0(Unknown184.Peek(), false);
-			Unknown_496DB0(Unknown184.Peek());
-			Unknown184->Set_LOD_Bias(100.0f);
-			Unknown184->Set_Hidden(false);
-			Play_State_Animation(Unknown184.Peek(), 1, 1.0f);
+			ShipModel = Create_Get(ship->Get_Render_Object());
+			Unknown_496AE0(ShipModel.Peek(), false);
+			Unknown_496DB0(ShipModel.Peek());
+			ShipModel->Set_LOD_Bias(100.0f);
+			ShipModel->Set_Hidden(false);
+			Play_State_Animation(ShipModel.Peek(), 1, 1.0f);
 			RefCountPtr<RenderObjClass> extents;
 			if (ExtraBones) { extents = Create_Get(ExtraBones->Get_Sub_Object_By_Name("ship_extents00"));
 			} else { G_ASSERT(ExtraBones);
-				extents = Unknown184;
+				extents = ShipModel;
 			}
 
 			extents->Scale(0.6f, 0.6f, 0.6f);
-			Unknown180 = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-			Unknown180->Unknown2C_0A = true;
-			Unknown180->Set_Last_Sort_Group(true);
-			Unknown64.Unknown_6870E0(Unknown180, 1, View, true, true);
+			ExitGadget = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+			ExitGadget->HighlightDisabled = true;
+			ExitGadget->Set_Last_Sort_Group(true);
+			Unknown64.Unknown_6870E0(ExitGadget, 1, View, true, true);
 		} }
 		if (RoomInfo->HasBar) {
 			_snprintf(model, sizeof(model), "%sbar05", Unknown_B8A950[column]);
 			robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 			if (robj) {
 				InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), "bar");
-				Unknown194.push_back(robj);
+				AttachedModels.push_back(robj);
 			}
 		}
 		if (RoomInfo->HasTables) {
@@ -887,7 +887,7 @@ void StarbaseInterface::One_Time()
 				robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 				if (robj) {
 					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-					Unknown194.push_back(robj);
+					AttachedModels.push_back(robj);
 				}
 				table++; }
 		}
@@ -897,7 +897,7 @@ void StarbaseInterface::One_Time()
 		if (mesh) {
 			mesh_name = mesh->Get_Name();
 		}
-		UnknownB0->Unknown_6A24C0(Room, mesh, mesh_name);
+		StarbaseView->Load_Room_Sounds(Room, mesh, mesh_name);
 		int n = 1; while (true) {
 			if (RoomInfo->Unknown0B) {
 				_snprintf(model, sizeof(model), "%s3_%dmd", Unknown_B8ABBC[Room][column], n);
@@ -907,11 +907,11 @@ void StarbaseInterface::One_Time()
 				_snprintf(model, sizeof(model), "%s_%dmd", Unknown_B8ABBC[Room][column], n);
 			}
 			robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
-			UnknownB0->Unknown_6A2500(Room, robj.Peek(), mesh_name);
+			StarbaseView->Load_Model_Sounds(Room, robj.Peek(), mesh_name);
 			if (!robj) {
 				break;
 			}
-			Unknown1A0.push_back(robj);
+			AnimatedModels.push_back(robj);
 			if (RoomInfo->Unknown0B) {
 				_snprintf(model, sizeof(model), "%s3_%dmd.%s3_%dan", Unknown_B8ABBC[Room][column], n, Unknown_B8ABBC[Room][column], n);
 			} else if (RoomInfo->Unknown0A) {
@@ -927,46 +927,46 @@ void StarbaseInterface::One_Time()
 	}
 }
 
-// 0x6366A0 forms: the ship block as a call to 0x63C4B0 (no caller in the client: its body is inlined in 0x6366A0, 0x640360 and 0x6415B0; it replaced the file helper Unknown_Show_Ship, FX1 2026-12-11) gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); the column through info_list, Peek_Environment_Map_Manager(), Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
+// 0x6366A0 forms: the ship block as a call to 0x63C4B0 (no caller in the client: its body is inlined in 0x6366A0, 0x640360 and 0x6415B0; it replaced the file helper Unknown_Show_Ship, FX1 2026-12-11) gives the client's ??_H; the +0x138 store through a pointer local holds the StarbaseView load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); the column through info_list, Peek_Environment_Map_Manager(), DoorOpen as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
 // through (or 'camera_3rd' on arrival), the ship and its animation in the hangar, the NPC slots, the parts, the fog)
 void StarbaseInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	MeshInterfaceClass::Activate();
-	Unknown1F8->Change_View(Get_View(), false);
-	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	SymbolChatMenu->Change_View(Get_View(), false);
+	StarbaseInfoClass *info_list = StarbaseView->Info;	// NAME 2 builder
 	int column = info_list->Style;	// NAME 2 builder
 	Client->As_Space_Client()->Peek_Environment_Map_Manager()->Unknown_760770(100000, true);	// (the client loads +0x1338 into eax first, 0x6366FC: the accessor)
-	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
-	Unknown21C = false;
-	Unknown1B3 = false;
-	Unknown1B2 = false;
+	StarbaseView->Set_View_Object(1, Create_Get(InterfaceMesh->Get_Object()));
+	HasLeftRoom = false;
+	IsAutoForward = false;
+	IsLeaving = false;
 	UnknownC0.A = -1;
 	UnknownC0.B = -1;
 	UnknownC0.C = -1;
-	int *flags = (int *)Unknown138; *flags = 0;	// the four flags as one dword store (the client: mov [esi+0x138], ebp)
+	int *flags = (int *)DoorOpen; *flags = 0;	// the four flags as one dword store (the client: mov [esi+0x138], ebp)	// NAME 2 builder
 	int i;	// NAME 1: neutral (D10)
-	if (UnknownB0->Unknown58 == -1) {
-		UnknownB0->Unknown_69E260("camera_3rd");
-		Unknown1FD = true;
-		Unknown1AC = 4;
+	if (StarbaseView->LastRoom == -1) {
+		StarbaseView->Set_Camera_To_Bone("camera_3rd");
+		IsSuspended = true;
+		ArrivalDelay = 4;
 	} else {
 		for (i = 0; i < 4; i++) {
-			int leads_to = Unknown_B8AB3C[Room * 4 + i];	if (leads_to == UnknownB0->Unknown58) {	// NAME 2 builder: the room door i leads to (the room the avatar came from)
-				Unknown_63C080(Unknown_B8AB7C[Room * 4 + i], true, true);
-				UnknownB0->Unknown_69E510(UnknownC0.D->Avatar->Get_Camera_Transform());
+			int leads_to = Unknown_B8AB3C[Room * 4 + i];	if (leads_to == StarbaseView->LastRoom) {	// NAME 2 builder: the room door i leads to (the room the avatar came from)
+				Place_Own_Avatar_At_Bone(Unknown_B8AB7C[Room * 4 + i], true, true);
+				StarbaseView->Set_Camera_Transform(UnknownC0.D->Avatar->Get_Camera_Transform());
 				break;
 			}
 		}
-		Unknown200 = false;
-		Unknown1FC = false;
-		Unknown1B1 = false;
+		IsArriving = false;
+		AwaitingCamera = false;
+		IsCameraReturning = false;
 	}
 	if (!Room) {
-		RenderObjClass *ship = Unknown184.Peek();
-		if (ship && !Unknown1AC) {
-			Unknown_63C4B0(ship, "ship");
+		RenderObjClass *ship = ShipModel.Peek();	// NAME 2 builder
+		if (ship && !ArrivalDelay) {
+			Add_Object_At_Bone(ship, "ship");
 		}
 		char anim[32];
 		if (RoomInfo->Unknown0A) {
@@ -974,7 +974,7 @@ void StarbaseInterface::Activate()
 		} else {
 			_snprintf(anim, sizeof(anim), "%sa.%sa-1", Unknown_B8A978[column], Unknown_B8A978[column]);
 		}
-		UnknownB0->Unknown_69F540(Create_Peek(InterfaceMesh->Peek_Object()), anim, 1, true, false);
+		StarbaseView->Start_Animation(Create_Peek(InterfaceMesh->Peek_Object()), anim, 1, true, false);
 	}
 	int view;
 	switch (Room) {
@@ -994,39 +994,39 @@ void StarbaseInterface::Activate()
 			view = 0x27;
 			break;
 	}
-	Client->As_Space_Client()->Unknown_744560(view);
+	Client->As_Space_Client()->Send_UI_Trigger(view);
 	for (i = 0; i < 14; i++) {
-		if (Unknown13C[i]) {
-			if (Unknown13C[i]->Avatar) {
-				((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(Unknown13C[i]->Avatar.Peek());
-				UnknownB0->Unknown70.Peek()->Add_Light_Environment(Unknown13C[i]->Avatar.Peek());
-			} else if (Unknown13C[i]->AmbientAvatar) {
-				((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(Unknown13C[i]->AmbientAvatar.Peek());
-				UnknownB0->Unknown70.Peek()->Add_Light_Environment(Unknown13C[i]->AmbientAvatar.Peek());
+		if (NPCSlots[i]) {
+			if (NPCSlots[i]->Avatar) {
+				((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(NPCSlots[i]->Avatar.Peek());
+				StarbaseView->RoomScene.Peek()->Add_Light_Environment(NPCSlots[i]->Avatar.Peek());
+			} else if (NPCSlots[i]->AmbientAvatar) {
+				((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(NPCSlots[i]->AmbientAvatar.Peek());
+				StarbaseView->RoomScene.Peek()->Add_Light_Environment(NPCSlots[i]->AmbientAvatar.Peek());
 			}
-			UnknownB0->Unknown_6A1880(Unknown13C[i]->NameTag, 1);
-			if (Unknown13C[i]->Unknown24.length()) {
-				UnknownB0->Unknown_6A1880(Unknown13C[i]->Unknown10, 1);
+			StarbaseView->Create_Text(NPCSlots[i]->NameTag, 1);
+			if (NPCSlots[i]->GuildName.length()) {
+				StarbaseView->Create_Text(NPCSlots[i]->GuildText, 1);
 			}
-			Unknown13C[i]->Unknown_633180();
+			NPCSlots[i]->Update_Name_Text();
 		}
 	}
-	Unknown_640810();
+	Load_Lights();
 	std::list<RefCountPtr<RenderObjClass> >::iterator it;
-	for (it = Unknown194.begin(); it != Unknown194.end(); it++) {
+	for (it = AttachedModels.begin(); it != AttachedModels.end(); it++) {
 		RefCountPtr<RenderObjClass> robj = *it;
 		robj->Set_Hidden(false);
 	}
-	for (it = Unknown1A0.begin(); it != Unknown1A0.end(); it++) {
+	for (it = AnimatedModels.begin(); it != AnimatedModels.end(); it++) {
 		RefCountPtr<RenderObjClass> robj = *it;
 		InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), "root");
 	}
 	if (RoomInfo->Unknown0C) {
-		UnknownB0->Unknown_6A20C0(RoomInfo->Unknown18, RoomInfo->FogStart, RoomInfo->FogEnd);
+		StarbaseView->Set_Fog(RoomInfo->Unknown18, RoomInfo->FogStart, RoomInfo->FogEnd);
 	}
 	bool third = OptionManagerClass::Instance->Get_Bool("Starbase_Third_Person_Mode");
-	if ((third && !UnknownC0.D->Avatar->Unknown2F5) || (!third && UnknownC0.D->Avatar->Unknown2F5)) {
-		UnknownC0.D->Avatar->Unknown2F5 = !UnknownC0.D->Avatar->Unknown2F5;
+	if ((third && !UnknownC0.D->Avatar->IsThirdPerson) || (!third && UnknownC0.D->Avatar->IsThirdPerson)) {
+		UnknownC0.D->Avatar->IsThirdPerson = !UnknownC0.D->Avatar->IsThirdPerson;
 	}
 
 	Client->As_Space_Client()->Mouse->Set_Cursor(2);
@@ -1039,60 +1039,60 @@ void StarbaseInterface::Activate()
 void StarbaseInterface::Deactivate()
 {
 	int i;
-	if (Unknown220) {
-		EffectClass *effect = Client->Get_Effect(Unknown220);	// NAME 2 builder: holds Client->Get_Effect(Unknown220)
+	if (TeleportEffectID) {
+		EffectClass *effect = Client->Get_Effect(TeleportEffectID);	// NAME 2 builder: holds Client->Get_Effect(Unknown220)
 		if (effect) {
-			effect->Unknown_6E6E30();
+			effect->End_Now();
 		}
-		Unknown220 = 0;
+		TeleportEffectID = 0;
 	}
-	if (Unknown184) {
-		Unknown184->Remove();
+	if (ShipModel) {
+		ShipModel->Remove();
 	}
-	UnknownB0->Unknown_6A2100();
+	StarbaseView->Clear_Fog();
 	for (i = 0; i < 6; i++) {
-		UnknownB0->Unknown_69F480(i);
+		StarbaseView->Stop_Channel(i);
 	}
-	UnknownB0->Unknown_69DB50(1);
-	Unknown_640CC0();
+	StarbaseView->Release_View_Object(1);
+	Remove_Lights();
 	std::list<RefCountPtr<RenderObjClass> >::iterator it;
-	for (it = Unknown1A0.begin(); it != Unknown1A0.end(); it++) {
+	for (it = AnimatedModels.begin(); it != AnimatedModels.end(); it++) {
 		RefCountPtr<RenderObjClass> robj = *it;
 		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
 	}
-	for (it = Unknown194.begin(); it != Unknown194.end(); it++) {
+	for (it = AttachedModels.begin(); it != AttachedModels.end(); it++) {
 		RefCountPtr<RenderObjClass> robj = *it;
 		robj->Set_Hidden(true);
 	}
 	std::list<UIStarbaseUnknownECStruct *>::iterator entry;
-	for (entry = UnknownEC.begin(); entry != UnknownEC.end(); entry++) {
+	for (entry = LeavingAvatars.begin(); entry != LeavingAvatars.end(); entry++) {
 		delete *entry;
 	}
-	UnknownEC.clear();
+	LeavingAvatars.clear();
 	for (i = 0; i < 14; i++) {
-		if (Unknown13C[i]) {
-			if (Unknown13C[i]->Avatar) {
-				Unknown13C[i]->Avatar->Remove();
+		if (NPCSlots[i]) {
+			if (NPCSlots[i]->Avatar) {
+				NPCSlots[i]->Avatar->Remove();
 			}
-			if (Unknown13C[i]->AmbientAvatar) {
-				Unknown13C[i]->AmbientAvatar->Remove();
+			if (NPCSlots[i]->AmbientAvatar) {
+				NPCSlots[i]->AmbientAvatar->Remove();
 			}
-			if (Unknown13C[i]->NameTag) {
-				Unknown13C[i]->NameTag->Remove();
-				Unknown13C[i]->NameTag = NULL;
+			if (NPCSlots[i]->NameTag) {
+				NPCSlots[i]->NameTag->Remove();
+				NPCSlots[i]->NameTag = NULL;
 			}
 		}
 	}
-	UnknownC0.D->Avatar->Unknown230 = true;
-	UnknownC0.D->Avatar->Unknown36C = false;
+	UnknownC0.D->Avatar->IsLookAroundEnabled = true;
+	UnknownC0.D->Avatar->KeepMoveTransform = false;
 	UnknownC0.D->Avatar->Enable_Shadow(false);
 	UnknownC0.D->Avatar->Clear_Teleport_Effect();
 	UnknownC0.D->Avatar->Remove();
 	UnknownC0.D->NameTag->Set_Hidden(true);
-	if (UnknownC0.D->Unknown10) {
-		UnknownC0.D->Unknown10->Set_Hidden(true);
+	if (UnknownC0.D->GuildText) {
+		UnknownC0.D->GuildText->Set_Hidden(true);
 	}
-	UnknownB0->Unknown_6A1130();
+	StarbaseView->Stop_Music();
 	int view;
 	switch (Room) {
 		case 0:
@@ -1111,9 +1111,9 @@ void StarbaseInterface::Deactivate()
 			view = 0x27;
 			break;
 	}
-	Client->As_Space_Client()->Unknown_744560(view);
+	Client->As_Space_Client()->Send_UI_Trigger(view);
 	MeshInterfaceClass::Deactivate();
-	Unknown_63C890();
+	Remove_All_Avatars();
 }
 
 #include "..\common\distance_calc.h"	// Unknown_831E90 0x831E90: the distance between two spheres
@@ -1433,23 +1433,23 @@ inline RefCountPtr<CharacterInfoInterface> PDAInterface::Get_Character() { retur
 // attributes window when it is shown)
 void StarbaseInterface::Update_Render()
 {
-	if (!Room && Unknown1AC > 0 && --Unknown1AC == 0) {
-		Unknown_6415B0();
+	if (!Room && ArrivalDelay > 0 && --ArrivalDelay == 0) {
+		Start_Arrival();
 	}
-	Unknown_640360();
-	Unknown_63FF80();
-	Unknown_63DFE0();
-	Unknown_63A100();
-	Unknown_639630();
-	Unknown_63E770();
-	Unknown_63AAF0();
-	Unknown_641C00();
-	Unknown_63B310();
-	Unknown_63AC60();
-	Unknown_63C590();
+	Update_Ship_Model();
+	Update_Timers();
+	Update_Symbol_Chat_Choice();
+	Update_Movement();
+	Update_Hover();
+	Update_Leaving_Avatars();
+	Update_Avatars();
+	Keep_Distance_From_NPCs();
+	Update_Camera();
+	Update_Name_Tags();
+	Update_Doors();
 	MeshInterfaceClass::Update_Render();
-	Unknown_6390A0();
-	Unknown_63FCB0();
+	Update_Arrival_And_Departure();
+	Check_Door_Exit();
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	if (sclient && sclient->PDAWindow) {
 		CharacterInfoInterface *cinfo = sclient->PDAWindow->Get_Character().Peek();
@@ -1464,11 +1464,11 @@ void StarbaseInterface::Update_Render()
 // the movement and camera keys of 0x637130)
 bool StarbaseInterface::Process_Input(int key)
 {
-	if (Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active) {
+	if (AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active) {
 		return(false);
 	}
 	if (key >= 100) {
-		Unknown_63B630(100, key - 100);
+		Activate_Target(100, key - 100);
 		return(true);
 	}
 	switch (key) {
@@ -1477,7 +1477,7 @@ bool StarbaseInterface::Process_Input(int key)
 		case 0x13:
 		case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown_63B630(0x11, key - 0x11);
+			Activate_Target(0x11, key - 0x11);
 			return(true);
 		case 2:
 		case 3:
@@ -1494,13 +1494,13 @@ bool StarbaseInterface::Process_Input(int key)
 		case 14:
 		case 15:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Unknown_63B630(2, key - 2);
+			Activate_Target(2, key - 2);
 			return(true);
 		case 1:
-			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->Unknown318.empty()) {
-				int column = UnknownB0->Info->Style;
-				Unknown_63B5A0();
-				UnknownB0->Unknown_69E6E0("camera_leave", 6, false, 0);
+			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->WalkPath.empty()) {
+				int column = StarbaseView->Info->Style;	// NAME 2 builder
+				Clear_Mouse_Hover();
+				StarbaseView->Move_Camera_To_Bone("camera_leave", 6, false, 0);
 				InterfaceMesh->Unknown_5B9830();
 				char anim[64];
 				if (RoomInfo->Unknown0A) {
@@ -1511,36 +1511,36 @@ bool StarbaseInterface::Process_Input(int key)
 				InterfaceMesh->Queue_Animation(0, 0, anim, false, 0, 0, 0, -1);
 				SoundLibrary::Play_2D_Sound(Unknown_B8A8D8[column], 2);
 				UnknownC0.D->Avatar->Trigger_Teleport(3);
-				UnknownB0->Unknown_69CBE0();
+				StarbaseView->Is_Interface_Active();
 				UnknownC0.E = 4;
-				Unknown_63E2B0();
-				Unknown_63E4B0(-1, Room);
-				Unknown21C = true;
-				Unknown1FC = true;
-				Unknown201 = true;
-				Unknown1B2 = true;
-				Unknown_641B00();
-				UnknownB0->Unknown_6A23E0(Unknown214, Unknown215, Unknown216, Unknown217, Unknown1B3);
+				Send_Avatar_Change();
+				Send_Room_Change(-1, Room);
+				HasLeftRoom = true;
+				AwaitingCamera = true;
+				IsDeparting = true;
+				IsLeaving = true;
+				Stop_Movement();
+				StarbaseView->Save_Movement_Keys(MoveForwardHeld, MoveBackwardHeld, TurnLeftHeld, TurnRightHeld, IsAutoForward);
 			}
 			return(true);
 		case 0x1D:
-			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->Unknown318.empty()) {
-				if (Unknown1B3) {
+			if (UnknownC0.D->Avatar && UnknownC0.D->Avatar->WalkPath.empty()) {
+				if (IsAutoForward) {
 					UnknownC0.D->Avatar->Stop_Forward_Backward();
 				} else if (!(UnknownC0.D->Avatar->MoveFlags & 1)) {
 					UnknownC0.D->Avatar->Move_Forward(false);
 				}
-				Unknown1B3 = !Unknown1B3;
+				IsAutoForward = !IsAutoForward;
 			}
 			return(true);
 		case 0x1B:
-			if (UnknownC0.D->Avatar && !Unknown1B1) {
-				UnknownC0.D->Avatar->Unknown2F5 = !UnknownC0.D->Avatar->Unknown2F5;
-				UnknownB0->Unknown_69E510(UnknownC0.D->Avatar->Get_Camera_Transform());
-				Unknown1BC = UnknownC0.D->Avatar->Get_Camera_Transform();
+			if (UnknownC0.D->Avatar && !IsCameraReturning) {
+				UnknownC0.D->Avatar->IsThirdPerson = !UnknownC0.D->Avatar->IsThirdPerson;
+				StarbaseView->Set_Camera_Transform(UnknownC0.D->Avatar->Get_Camera_Transform());
+				LastCameraTransform = UnknownC0.D->Avatar->Get_Camera_Transform();
 				OptionBoolClass *option = OptionManagerClass::Instance->Find_Bool("Starbase_Third_Person_Mode");  // NAME 2 builder
 				if (option) {
-					option->Value = UnknownC0.D->Avatar->Unknown2F5;
+					option->Value = UnknownC0.D->Avatar->IsThirdPerson;
 				}
 			}
 			return(true);
@@ -1554,73 +1554,73 @@ bool StarbaseInterface::Process_Input(int key)
 			return(true);
 		case 0x1E:
 			if (AvatarClass *avatar = UnknownC0.D->Avatar.Peek()) {
-				avatar->Unknown310 = 0;
-				avatar->Unknown30C = 0;
+				avatar->OrbitAngle = 0;
+				avatar->TiltAngle = 0;
 			}
 			return(true);
 		case 0x21:
-			Unknown214 = true;
+			MoveForwardHeld = true;
 			return(true);
 		case 0x22:
-			Unknown214 = false;
+			MoveForwardHeld = false;
 			return(true);
 		case 0x1F:
-			Unknown215 = true;
+			MoveBackwardHeld = true;
 			return(true);
 		case 0x20:
-			Unknown215 = false;
+			MoveBackwardHeld = false;
 			return(true);
 		case 0x25:
-			Unknown217 = true;
+			TurnRightHeld = true;
 			return(true);
 		case 0x26:
-			Unknown217 = false;
+			TurnRightHeld = false;
 			return(true);
 		case 0x23:
-			Unknown216 = true;
+			TurnLeftHeld = true;
 			return(true);
 		case 0x24:
-			Unknown216 = false;
+			TurnLeftHeld = false;
 			return(true);
 		case 0x29:
-			Unknown218 = true;
+			TiltUpHeld = true;
 			return(true);
 		case 0x2A:
-			Unknown218 = false;
+			TiltUpHeld = false;
 			return(true);
 		case 0x27:
-			Unknown219 = true;
+			TiltDownHeld = true;
 			return(true);
 		case 0x28:
-			Unknown219 = false;
+			TiltDownHeld = false;
 			return(true);
 		case 0x2B:
-			Unknown21A = true;
+			IsMouseSteering = true;
 			return(true);
 		case 0x2C:
-			Unknown21A = false;
+			IsMouseSteering = false;
 			return(true);
 	}
 	return(false);
 }
 
 // 0x638CB0
-void StarbaseInterface::Unknown_88()
+void StarbaseInterface::Suspend()
 {
-	Unknown1B3 = false;
-	Unknown1FD = true;
+	IsAutoForward = false;
+	IsSuspended = true;
 	int i;
 	for (i = 0; i < 4; i++) {
-		if (UnknownF8[i]) {
-			UnknownF8[i]->Enable(false);
+		if (FacilityGadgets[i]) {
+			FacilityGadgets[i]->Enable(false);
 		}
 	}
 	for (i = 0; i < 14; i++) {
-		if (Unknown13C[i] && Unknown13C[i]->Unknown14) {
-			Unknown13C[i]->Unknown14->Enable(false);
+		if (NPCSlots[i] && NPCSlots[i]->Gadget) {
+			NPCSlots[i]->Gadget->Enable(false);
 		}
 	}
-	Unknown_63B5A0();
+	Clear_Mouse_Hover();
 
 
 
@@ -1635,43 +1635,43 @@ void StarbaseInterface::Unknown_88()
 }
 
 // 0x638DA0
-void StarbaseInterface::Unknown_8C() {
-	if (Unknown1FD) {
-		Unknown1FD = false;
-		Unknown1FC = true;
-		Unknown1B1 = true;
-		UnknownB0->Unknown_69EB20(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, true);
-		if (Unknown1B0 && UnknownC0.B >= 0) {
-			RenderObjClass *model = ((RenderObjGadgetClass *)Unknown13C[UnknownC0.B]->Unknown14)->RObj;
-			UnknownB0->Unknown_69F540(Create_Peek(model), "vb_blackmkt.vb_blackmkt-2", 0, false, false);
-			Unknown1B0 = false;
+void StarbaseInterface::Resume() {
+	if (IsSuspended) {
+		IsSuspended = false;
+		AwaitingCamera = true;
+		IsCameraReturning = true;
+		StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, true);
+		if (BlackMarketOpen && UnknownC0.B >= 0) {
+			RenderObjClass *model = ((RenderObjGadgetClass *)NPCSlots[UnknownC0.B]->Gadget)->RObj;	// NAME 2 builder
+			StarbaseView->Start_Animation(Create_Peek(model), "vb_blackmkt.vb_blackmkt-2", 0, false, false);
+			BlackMarketOpen = false;
 		}
 		UnknownC0.A = -1;
 		UnknownC0.B = -1;
 		UnknownC0.C = -1;
-		Unknown1B3 = false;
+		IsAutoForward = false;
 		int i;
 		for (i = 0; i < 4; i++) {
-			if (UnknownF8[i]) {
-				UnknownF8[i]->Enable(true);
+			if (FacilityGadgets[i]) {
+				FacilityGadgets[i]->Enable(true);
 			}
 		}
 		for (i = 0; i < 14; i++) {
-			if (Unknown13C[i]) {
-				if (Unknown13C[i]->Unknown14) {
-					Unknown13C[i]->Unknown14->Enable(true);
+			if (NPCSlots[i]) {
+				if (NPCSlots[i]->Gadget) {
+					NPCSlots[i]->Gadget->Enable(true);
 				}
-				if (Unknown13C[i]->AmbientAvatar) {
-					Unknown13C[i]->AmbientAvatar->Unknown_78A200();
-					Unknown13C[i]->AmbientAvatar->Set_Sequential(true);
+				if (NPCSlots[i]->AmbientAvatar) {
+					NPCSlots[i]->AmbientAvatar->Resume_Walk_Path();
+					NPCSlots[i]->AmbientAvatar->Set_Sequential(true);
 				}
 			}
 		}
-		if (!UnknownB0->Unknown_69CBE0()) {
+		if (!StarbaseView->Is_Interface_Active()) {
 			UnknownC0.E = 0;
-			Unknown_63E2B0();
+			Send_Avatar_Change();
 		}
-		Unknown_641B00();
+		Stop_Movement();
 
 
 
@@ -1689,14 +1689,14 @@ void StarbaseInterface::Unknown_8C() {
 void StarbaseInterface::Change_View(UIViewClass *view, bool arg)
 {
 	InterfaceMemberClass::Change_View(view, arg);
-	Unknown1F8->Change_View(view, false);
+	SymbolChatMenu->Change_View(view, false);
 }
 
 // 0x639030
-void StarbaseInterface::Unknown_639030(const char *text)
+void StarbaseInterface::Play_NPC_Chat(const char *text)
 {
 	if (UnknownC0.B >= 0) {
-		UIStarbaseUnknownCCClass *entry = Unknown13C[UnknownC0.B];
+		UIStarbaseUnknownCCClass *entry = NPCSlots[UnknownC0.B];	// NAME 2 builder
 		if (entry->Avatar != NULL) {
 			entry->Avatar->Play_Chat_Command(text, true, false);
 			return;
@@ -1816,50 +1816,50 @@ void StarbaseInterface::Unknown_639030(const char *text)
 
 // 0x6390A0 (0x638390's frame: the arrival walk to a 'Spawn%02d' bone, then the facility's or NPC's interface once the
 // camera has arrived, the departure once the leaving animation ends)
-void StarbaseInterface::Unknown_6390A0()
+void StarbaseInterface::Update_Arrival_And_Departure()
 {
-	if (Unknown1FD) {
+	if (IsSuspended) {
 		return;
 	}
-	if (!Room && Unknown200) {
+	if (!Room && IsArriving) {
 		if (InterfaceMesh->Unknown_5BA320(0, false)) {
-			Unknown_63E4B0(Room, -1);
+			Send_Room_Change(Room, -1);
 			char name[64];
 			if (ExtraBones) {
 				_snprintf(name, sizeof(name), "Spawn%02d", GlobalRandom(0, 0x11));
 				Matrix3D tm = ExtraBones->Get_Bone_Transform(name);
-				Unknown_63BDB0(tm);
+				Place_Own_Avatar(tm);
 			} else {
 				_snprintf(name, sizeof(name), "Spawn%02d", GlobalRandom(0, 4));
-				Unknown_63C080(name, false, false);
+				Place_Own_Avatar_At_Bone(name, false, false);
 			}
 			UnknownC0.D->Avatar->Trigger_Teleport(2);
-			Unknown200 = false;
-			Unknown1FC = true;
-			Unknown1B1 = true;
+			IsArriving = false;
+			AwaitingCamera = true;
+			IsCameraReturning = true;
 		} else {
 			Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("camera_3rd");
-			UnknownB0->Unknown_69E510(tm);
+			StarbaseView->Set_Camera_Transform(tm);
 		}
 	}
-	if (Unknown1FC && UnknownB0->UnknownE4 == 0.0f) {
-		Unknown1FC = false;
+	if (AwaitingCamera && StarbaseView->CameraMoveDuration == 0.0f) {
+		AwaitingCamera = false;
 		if (UnknownC0.B >= 0) {
 			StarbaseNPCClass *npc = RoomInfo->Find_NPC(UnknownC0.B);
 			if (npc->Booth >= StarbaseNPCClass::NO_BOOTH && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
-				UnknownB0->Unknown_69F8F0(11, npc->Unknown04);
-				if (UnknownB0->Unknown190) {
-					UnknownB0->Unknown190->Set_NPC_Name(&static_cast<const std::string &>(npc->Desc.Get_Full_Name())[0]);	// 0x639377 reads the buffer or _Nullstr(), with no mutable _Freeze.
+				StarbaseView->Open_Interface(11, npc->Unknown04);
+				if (StarbaseView->TalkTree) {
+					StarbaseView->TalkTree->Set_NPC_Name(&static_cast<const std::string &>(npc->Desc.Get_Full_Name())[0]);	// 0x639377 reads the buffer or _Nullstr(), with no mutable _Freeze.
 				}
 			}
 		} else if (UnknownC0.A >= 0) {
-			StarbaseFacilityClass *facility = RoomInfo->Find_Facility(UnknownC0.A); UnknownB0->Unknown_69F8F0(Unknown_B90C60[facility->Type], 0);
+			StarbaseFacilityClass *facility = RoomInfo->Find_Facility(UnknownC0.A); StarbaseView->Open_Interface(Unknown_B90C60[facility->Type], 0);	// NAME 2 builder
 		}
 	}
-	if (Unknown201 && UnknownC0.D->Avatar->Unknown318.empty()) {
+	if (IsDeparting && UnknownC0.D->Avatar->WalkPath.empty()) {
 		if (Get_Interface_Mesh()->Unknown_5BA320(0, false)) {
-			UnknownB0->Unknown170 = true;
-			Unknown201 = false;
+			StarbaseView->LeaveRequested = true;
+			IsDeparting = false;
 		}
 		if (!UnknownC0.D->Avatar->TeleportMode && UnknownC0.D->Avatar->Is_Avatar_Hidden()) {
 			UnknownC0.D->Avatar->Remove();
@@ -1868,12 +1868,12 @@ void StarbaseInterface::Unknown_6390A0()
 		}
 	}
 }
-static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// device (D302): inline-helper, holds 0x63A100 (N21 2026-12-05: in place as the ternary, through Is_Unknown2C_04(), a bool / int cast: 0x63A100 0 -> 1 register-only; as && 2-3; 0x639630 3 -> 8)	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
+static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->IsTopmostUnderPointer : false); }	// the client makes the bit a bool at each site: bool(...) written in place gives the same bytes  // (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and cursors while the own avatar stands within reach of them; all unlit while it cannot act)
-void StarbaseInterface::Unknown_639630()
+void StarbaseInterface::Update_Hover()
 {
 	int i;
-	UnknownB0->Unknown_6A0E50();
+	StarbaseView->Hide_Mouse_Text();
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	bool busy = false;
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
@@ -1884,89 +1884,89 @@ void StarbaseInterface::Unknown_639630()
 			if (panel->UnknownEC) busy = true;
 		}
 	}
-	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201 || !UnknownC0.D->Avatar->Unknown318.empty() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
-		if (Unknown180) {
-			Unknown180->Enable(false);
+	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting || !UnknownC0.D->Avatar->WalkPath.empty() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
+		if (ExitGadget) {
+			ExitGadget->Enable(false);
 		}
 		for (i = 0; i < 4; i++) {
-			if (UnknownF8[i]) {
-				UnknownF8[i]->Enable(false);
+			if (FacilityGadgets[i]) {
+				FacilityGadgets[i]->Enable(false);
 			}
 		}
 		for (i = 0; i < 14; i++) {
-			if (Unknown13C[i]) {
-				Unknown13C[i]->Unknown14->Enable(false);
+			if (NPCSlots[i]) {
+				NPCSlots[i]->Gadget->Enable(false);
 			}
 		}
 		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
-			if (savatar->Unknown14) {
-				savatar->Unknown14->Enable(false);
+			if (savatar->Gadget) {
+				savatar->Gadget->Enable(false);
 			}
 		}
 		return;
 	}
-	if (Unknown21A) {
+	if (IsMouseSteering) {
 		return;
 	}
 
 	for (i = 0; i < 4; i++) {
-		GadgetClass *gadget = Unknown118[i];
-		if (gadget && Unknown_Is_Shown(gadget) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)gadget)->Peek_Render_Obj(), 10.0f)) {
+		GadgetClass *gadget = DoorGadgets[i];	// NAME 2 builder
+		if (gadget && Unknown_Is_Shown(gadget) && Is_Within_Range(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)gadget)->Peek_Render_Obj(), 10.0f)) {
 			if (!busy) {
 				sclient->Mouse->Set_Cursor(7);
 			}
-			UnknownB0->Unknown_6A0E80(Unknown_B8AAFC[Room * 4 + i]);
+			StarbaseView->Set_Mouse_Text(Unknown_B8AAFC[Room * 4 + i]);
 		}
 	}
-	if (!Room && Unknown180) {
-		if (Unknown_Is_Shown(Unknown180) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown180)->Peek_Render_Obj(), 100.0f)) {
-			Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown180)->Peek_Render_Obj(), 100.0f);
-			Unknown180->Enable(true);
+	if (!Room && ExitGadget) {
+		if (Unknown_Is_Shown(ExitGadget) && Is_Within_Range(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)ExitGadget)->Peek_Render_Obj(), 100.0f)) {
+			Is_Within_Range(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)ExitGadget)->Peek_Render_Obj(), 100.0f);
+			ExitGadget->Enable(true);
 			if (!busy) {
 				sclient->Mouse->Set_Cursor(7);
 			}
-			UnknownB0->Unknown_6A0E80("Exit Starbase");
+			StarbaseView->Set_Mouse_Text("Exit Starbase");
 		} else {
-			Unknown180->Enable(false);
+			ExitGadget->Enable(false);
 		}
 	}
 	for (i = 0; i < 4; i++) {
 
-		if (UnknownF8[i]) {
-			if (Unknown_Is_Shown(UnknownF8[i]) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)UnknownF8[i])->Peek_Render_Obj(), 5.0f)) {
+		if (FacilityGadgets[i]) {
+			if (Unknown_Is_Shown(FacilityGadgets[i]) && Is_Within_Range(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)FacilityGadgets[i])->Peek_Render_Obj(), 5.0f)) {
 
 				StarbaseFacilityClass *facility = RoomInfo->Find_Facility(i);
 				FAIL_IF(!facility) {
-					UnknownF8[i]->Enable(false);
+					FacilityGadgets[i]->Enable(false);
 					continue;
 				}
-				UnknownF8[i]->Enable(true);
-				UnknownB0->Unknown_6A0E80(FacilityNames[facility->Type]);
+				FacilityGadgets[i]->Enable(true);
+				StarbaseView->Set_Mouse_Text(FacilityNames[facility->Type]);
 				if (!busy) sclient->Mouse->Set_Cursor(6);
 			} else {
-				UnknownF8[i]->Enable(false);
+				FacilityGadgets[i]->Enable(false);
 			}
 		}
 	}
 	for (i = 0; i < 14; i++) {
 
-		if (Unknown13C[i] && Unknown13C[i]->Unknown14) {
-			GadgetClass *gadget = Unknown13C[i]->Unknown14;
+		if (NPCSlots[i] && NPCSlots[i]->Gadget) {
+			GadgetClass *gadget = NPCSlots[i]->Gadget;	// NAME 2 builder
 			RenderObjClass *obj = NULL;
-			if (Unknown13C[i]->Avatar) {
-				obj = Unknown13C[i]->Avatar.Peek();
-			} else if (Unknown13C[i]->AmbientAvatar) {
-				obj = Unknown13C[i]->AmbientAvatar.Peek();
+			if (NPCSlots[i]->Avatar) {
+				obj = NPCSlots[i]->Avatar.Peek();
+			} else if (NPCSlots[i]->AmbientAvatar) {
+				obj = NPCSlots[i]->AmbientAvatar.Peek();
 			}
-			if (Unknown_Is_Shown(gadget) && !((RenderObjGadgetClass *)gadget)->Peek_Render_Obj()->Is_Hidden() && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), obj, 6.0f)) {
-				Unknown13C[i]->Unknown14->Enable(true);
-				if (!obj) UnknownB0->Unknown_6A0E80("Black Market");
+			if (Unknown_Is_Shown(gadget) && !((RenderObjGadgetClass *)gadget)->Peek_Render_Obj()->Is_Hidden() && Is_Within_Range(UnknownC0.D->Avatar.Peek(), obj, 6.0f)) {
+				NPCSlots[i]->Gadget->Enable(true);
+				if (!obj) StarbaseView->Set_Mouse_Text("Black Market");
 				if (!busy) sclient->Mouse->Set_Cursor(5);
 			} else {
-				Unknown13C[i]->Unknown14->Enable(false);
+				NPCSlots[i]->Gadget->Enable(false);
 			}
 		}
 	}
@@ -1977,20 +1977,20 @@ void StarbaseInterface::Unknown_639630()
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
-		if (savatar->Unknown14) {
-			if (Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)) {
+		if (savatar->Gadget) {
+			if (Unknown_Is_Shown(savatar->Gadget) && Is_Within_Range(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)) {
 				if (!busy) {
 					sclient->Mouse->Set_Cursor(5);
 				}
-				if (!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00)) {
-					UnknownB0->Unknown_6A0E80("");
-					savatar->Unknown14->Enable(true);
+				if (!savatar->Is_Busy() && !Is_Avatar_Leaving(savatar->AvatarID)) {
+					StarbaseView->Set_Mouse_Text("");
+					savatar->Gadget->Enable(true);
 				} else {
-					UnknownB0->Unknown_6A0E80("Busy");
-					savatar->Unknown14->Enable(false);
+					StarbaseView->Set_Mouse_Text("Busy");
+					savatar->Gadget->Enable(false);
 				}
 			} else {
-				savatar->Unknown14->Enable(false);
+				savatar->Gadget->Enable(false);
 			}
 		}
 	}
@@ -1998,7 +1998,7 @@ void StarbaseInterface::Unknown_639630()
 
 
 // 0x63A100
-void StarbaseInterface::Unknown_63A100()
+void StarbaseInterface::Update_Movement()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	FAIL_IF(!sclient) return;
@@ -2008,47 +2008,47 @@ void StarbaseInterface::Unknown_63A100()
 		busy = Settings_Accessor()->Unknown34 || panel->UnknownEC;
 
 	}
-	if (!Unknown_42EC60(2, 0)) {
-		Unknown21A = false;
+	if (!Is_Key_Down(2, 0)) {
+		IsMouseSteering = false;
 	}
-	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || Unknown1FC || Unknown1FD || Unknown1FE || Unknown1FF || Unknown200 || Unknown201
-		|| UnknownC0.D->Avatar->Unknown318.size() || UnknownB0->Unknown_69CCD0() || Unknown1F8->Active || !sclient->Unknown_74B5E0()) {
+	if (!UnknownC0.D->Avatar || UnknownC0.D->Avatar->TeleportMode || AwaitingCamera || IsSuspended || Unknown1FE || Unknown1FF || IsArriving || IsDeparting
+		|| UnknownC0.D->Avatar->WalkPath.size() || StarbaseView->Is_Any_Interface_Active() || SymbolChatMenu->Active || !sclient->Has_Focus()) {
 		if (sclient->Mouse->Get_Cursor() != 2 && sclient->Mouse->Get_Cursor() < 0x16 && !busy) {
 			sclient->Mouse->Set_Cursor(2);
 		}
-		if (!UnknownC0.D->Avatar->Unknown318.size()) {
+		if (!UnknownC0.D->Avatar->WalkPath.size()) {
 			if (UnknownC0.D->Avatar != NULL) {
 				UnknownC0.D->Avatar->Stop_All_Movement();
 			}
-			Unknown214 = false;
-			Unknown215 = false;
-			Unknown216 = false;
-			Unknown217 = false;
-			Unknown218 = false;
-			Unknown219 = false;
-			Unknown21A = false;
-			Unknown1B3 = false;
+			MoveForwardHeld = false;
+			MoveBackwardHeld = false;
+			TurnLeftHeld = false;
+			TurnRightHeld = false;
+			TiltUpHeld = false;
+			TiltDownHeld = false;
+			IsMouseSteering = false;
+			IsAutoForward = false;
 		}
 		return;
 	}
 	if (sclient->ChatPanel->ChatInt->Unknown_570F20()) {
-		Unknown214 = false;
-		Unknown215 = false;
-		Unknown216 = false;
-		Unknown217 = false;
-		Unknown218 = false;
-		Unknown219 = false;
+		MoveForwardHeld = false;
+		MoveBackwardHeld = false;
+		TurnLeftHeld = false;
+		TurnRightHeld = false;
+		TiltUpHeld = false;
+		TiltDownHeld = false;
 	}
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
-	bool key = Unknown_42EC60(0x11, 0);
+	Get_Pointer_Position(&x, &y);
+	bool key = Is_Key_Down(0x11, 0);  // NAME 2 builder
 	if (OptionManagerClass::Instance->Get_Bool("Starbase_Default_Run")) {
 		UnknownC0.D->Avatar->Set_Running(true);
 	} else {
 		UnknownC0.D->Avatar->Set_Running(false);
 	}
-	if (Unknown21A) {
+	if (IsMouseSteering) {
 		bool top = y < 0.5f;
 		bool middle;
 		if (x <= 0.4f || x >= 0.6f) {
@@ -2057,7 +2057,7 @@ void StarbaseInterface::Unknown_63A100()
 			middle = true;
 		}
 		if (x <= 0.2f || x >= 0.8f || key) {
-			if (!Unknown1B3) {
+			if (!IsAutoForward) {
 				UnknownC0.D->Avatar->Stop_Forward_Backward();
 			}
 		} else {
@@ -2120,25 +2120,25 @@ void StarbaseInterface::Unknown_63A100()
 		}
 		return;
 	}
-	if (sclient->Mouse->Get_Cursor() != 2 && (Unknown_Is_Shown(UnknownB8) || sclient->Mouse->Get_Cursor() < 0x16) && !busy) {
+	if (sclient->Mouse->Get_Cursor() != 2 && (Unknown_Is_Shown(ViewButton) || sclient->Mouse->Get_Cursor() < 0x16) && !busy) {
 		sclient->Mouse->Set_Cursor(2);
 	}
-	if (Unknown214) {
+	if (MoveForwardHeld) {
 		if ((bool)(((unsigned int)UnknownC0.D->Avatar->MoveFlags >> 1) & 1)) {
 			UnknownC0.D->Avatar->Move_Forward(false);
 		} else {
 			UnknownC0.D->Avatar->Move_Forward(true);
 		}
-	} else if (Unknown215) {
+	} else if (MoveBackwardHeld) {
 		if (UnknownC0.D->Avatar->MoveFlags & 1) {
 			UnknownC0.D->Avatar->Move_Backward(false);
 		} else {
 			UnknownC0.D->Avatar->Move_Backward(true);
 		}
-	} else if (!Unknown1B3) {
+	} else if (!IsAutoForward) {
 		UnknownC0.D->Avatar->Stop_Forward_Backward();
 	}
-	if (Unknown217) {
+	if (TurnRightHeld) {
 		if (key) {
 			UnknownC0.D->Avatar->Stop_Turn();
 			UnknownC0.D->Avatar->Orbit_Right(1.0f);
@@ -2146,7 +2146,7 @@ void StarbaseInterface::Unknown_63A100()
 			UnknownC0.D->Avatar->Stop_Orbit();
 			UnknownC0.D->Avatar->Turn_Right(1.0f);
 		}
-	} else if (Unknown216) {
+	} else if (TurnLeftHeld) {
 		if (key) {
 			UnknownC0.D->Avatar->Stop_Turn();
 			UnknownC0.D->Avatar->Orbit_Left(1.0f);
@@ -2164,9 +2164,9 @@ void StarbaseInterface::Unknown_63A100()
 		UnknownC0.D->Avatar->Stop_Orbit();
 		UnknownC0.D->Avatar->Stop_Turn();
 	}
-	if (Unknown218) {
+	if (TiltUpHeld) {
 		UnknownC0.D->Avatar->Tilt_Up(1.0f);
-	} else if (Unknown219) {
+	} else if (TiltDownHeld) {
 		UnknownC0.D->Avatar->Tilt_Down(1.0f);
 	} else if (y > 0.99f && key) {
 		UnknownC0.D->Avatar->Tilt_Down(1.0f);
@@ -2178,30 +2178,30 @@ void StarbaseInterface::Unknown_63A100()
 }
 
 // 0x63AAF0
-void StarbaseInterface::Unknown_63AAF0()
+void StarbaseInterface::Update_Avatars()
 {
 	if (UnknownC0.D->Avatar) {
-		UnknownC0.D->Avatar->Unknown_1C4();
-		if (UnknownC0.D->Avatar->Unknown318.size() == 0) {
-			Unknown_63BC30(UnknownC0.D->Avatar);
+		UnknownC0.D->Avatar->Update_Avatar();
+		if (UnknownC0.D->Avatar->WalkPath.size() == 0) {
+			Resolve_Collision(UnknownC0.D->Avatar);
 		}
-		Unknown_640F50(UnknownC0.D->Avatar.Peek());
+		Drop_To_Floor(UnknownC0.D->Avatar.Peek());
 	}
 	for (int i = 0; i < 14; i++) {
-		if (Unknown13C[i]) {
-			if (Unknown13C[i]->Avatar) {
-				Unknown13C[i]->Avatar->Unknown_1C4();
+		if (NPCSlots[i]) {
+			if (NPCSlots[i]->Avatar) {
+				NPCSlots[i]->Avatar->Update_Avatar();
 			}
-			if (Unknown13C[i]->AmbientAvatar) {
-				Unknown13C[i]->AmbientAvatar->Unknown_1C4();
+			if (NPCSlots[i]->AmbientAvatar) {
+				NPCSlots[i]->AmbientAvatar->Update_Avatar();
 			}
 		}
 	}
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
-		savatar->Avatar->Unknown_1C4();
-		Unknown_640F50(savatar->Avatar.Peek());
+		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 5 assert: the 2002 build's '!savatar' (0x604230 l.1973)
+		savatar->Avatar->Update_Avatar();
+		Drop_To_Floor(savatar->Avatar.Peek());
 	}
 }
 
@@ -2283,53 +2283,53 @@ void StarbaseInterface::Unknown_63AAF0()
 
 // Forms of 0x63AC60 that hold its bytes: FontSys::Set_Color per colour with four dead Peek() reads after it (the client's stores through the tag, its first Unknown24 = "" assign out of line); FontSys::Set_Color at the guild texts (the client's zero register in the loop); ++it (its frame 0x2C) (FB18's empty slot loop before the tag loop, a device, is gone since FontSys::Change_Color copies TargetColor member by member, FC2 2026-12-12)
 // 0x63AC60 (0x638390's frame: the name tags shown or hidden, their guild texts and colours kept up to date)
-void StarbaseInterface::Unknown_63AC60()
+void StarbaseInterface::Update_Name_Tags()
 {
 	if (OptionManagerClass::Instance->Get_Bool("Show_Self_Name") && UnknownC0.D->Avatar && !UnknownC0.D->Avatar->Is_Avatar_Hidden()) {
 		UnknownC0.D->NameTag->Set_Hidden(false);
-		if (UnknownC0.D->Unknown10) {
-			UnknownC0.D->Unknown10->Set_Hidden(false);
+		if (UnknownC0.D->GuildText) {
+			UnknownC0.D->GuildText->Set_Hidden(false);
 		}
-		Unknown_63F490(UnknownC0.D);
-		if (Client->Get_Avatar()->Get_Guild_Rank() != UnknownC0.D->Unknown34) {
+		Position_Name_Tags(UnknownC0.D);
+		if (Client->Get_Avatar()->Get_Guild_Rank() != UnknownC0.D->GuildRank) {
 			if (Client->Is_Guilded()) {
-				Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
+				Client->Get_Avatar()->Get_Guild_Label(UnknownC0.D->GuildName);
 				Vector3 color;
-				Client->Get_Avatar()->Unknown_700670(color);
-				UnknownC0.D->Unknown10->Change_Color(color);
-				UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
+				Client->Get_Avatar()->Get_Guild_Color(color);
+				UnknownC0.D->GuildText->Change_Color(color);
+				UnknownC0.D->GuildRank = Client->Get_Avatar()->Get_Guild_Rank();
 			} else {
-				UnknownC0.D->Unknown24 = "";
-				UnknownC0.D->Unknown34 = -1;
+				UnknownC0.D->GuildName = "";
+				UnknownC0.D->GuildRank = -1;
 			}
-			UnknownC0.D->Unknown10->Change_Text(UnknownC0.D->Unknown24.c_str(), 0);
+			UnknownC0.D->GuildText->Change_Text(UnknownC0.D->GuildName.c_str(), 0);
 		}
 	} else {
 		UnknownC0.D->NameTag->Set_Hidden(true);
-		if (UnknownC0.D->Unknown10) {
-			UnknownC0.D->Unknown10->Set_Hidden(true);
+		if (UnknownC0.D->GuildText) {
+			UnknownC0.D->GuildText->Set_Hidden(true);
 		}
 	}
 
 	for (int i = 0; i < 14; i++) {
-		if (Unknown13C[i]) {
-			Unknown_63F490(Unknown13C[i]);
+		if (NPCSlots[i]) {
+			Position_Name_Tags(NPCSlots[i]);
 		}
 	}
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
-		if (UnknownB0->Unknown_69CCD0()) {
-			if (savatar->NameTag->Unknown440 == 1) {
-				savatar->NameTag->Unknown_6CE7D0(2);
+		if (StarbaseView->Is_Any_Interface_Active()) {
+			if (savatar->NameTag->EffectPhase == 1) {
+				savatar->NameTag->Set_Effect_Phase(2);
 			}
 			continue;
 		}
-		Unknown_63F490(savatar);
-		savatar->Unknown_633040();
-		if (savatar->Unknown20 <= 0.0f) {
-			if (Unknown_641EB0(savatar)) {
+		Position_Name_Tags(savatar);
+		savatar->Update_Chat_Bubble();
+		if (savatar->ChatBubbleTime <= 0.0f) {
+			if (Is_Group_Member(savatar)) {
 				savatar->NameTag->Change_Color(Vector3(0.66f, 0.0f, 0.66f));
 			} else {
 				savatar->NameTag->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
@@ -2337,49 +2337,49 @@ void StarbaseInterface::Unknown_63AC60()
 
 		}
 
-		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->Unknown00);	// (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)  // NAME 1 neutral: restates the type
-		if (object && object->Get_Guild_Rank() != savatar->Unknown34) {
+		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->AvatarID);	// (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)  // NAME 1 neutral: restates the type
+		if (object && object->Get_Guild_Rank() != savatar->GuildRank) {
 			if (object->Is_Guilded()) {
-				object->Unknown_6FFFF0(savatar->Unknown24);
+				object->Get_Guild_Label(savatar->GuildName);
 				Vector3 color;
-				if (Unknown_641EB0(savatar)) {
+				if (Is_Group_Member(savatar)) {
 					color.Set(0.66f, 0.0f, 0.66f);
 				} else {
 					color.Set(0.33f, 0.33f, 0.99f);
 				}
-				object->Unknown_700670(color);
-				savatar->Unknown10->Change_Color(color);
-				savatar->Unknown34 = object->Get_Guild_Rank();
+				object->Get_Guild_Color(color);
+				savatar->GuildText->Change_Color(color);
+				savatar->GuildRank = object->Get_Guild_Rank();
 			} else {
-				savatar->Unknown24.assign("");
-				savatar->Unknown34 = -1;
+				savatar->GuildName.assign("");
+				savatar->GuildRank = -1;
 			}
-			savatar->Unknown10->Change_Text(savatar->Unknown24.c_str(), 0);
+			savatar->GuildText->Change_Text(savatar->GuildName.c_str(), 0);
 		}
 	}
 }
 
 // 0x63B310
-void StarbaseInterface::Unknown_63B310()
+void StarbaseInterface::Update_Camera()
 {
-	if (!Unknown21B && UnknownC0.D->Avatar != NULL && !Unknown200 && !Unknown1B2 && !Unknown1FD) {
+	if (!Unknown21B && UnknownC0.D->Avatar != NULL && !IsArriving && !IsLeaving && !IsSuspended) {
 		Matrix3D tm = UnknownC0.D->Avatar->Get_Camera_Transform();	// NAME 2 builder
-		if (UnknownC0.D->Avatar->Unknown2F5 && !Unknown1FC) {
-			tm = Unknown_63E930(tm);
+		if (UnknownC0.D->Avatar->IsThirdPerson && !AwaitingCamera) {
+			tm = Clip_Camera_Transform(tm);
 		}
-		if (Unknown1B1) {
-			if (UnknownB0->UnknownE4 == 0.0f) {
-				Unknown1B1 = false;
+		if (IsCameraReturning) {
+			if (StarbaseView->CameraMoveDuration == 0.0f) {
+				IsCameraReturning = false;
 			}
-			UnknownB0->Unknown_69EB20(tm, 1, false);
+			StarbaseView->Move_Camera(tm, 1, false);
 		} else if (UnknownC0.B < 0 && UnknownC0.A < 0) {
-			UnknownB0->Unknown_69E510(tm);
+			StarbaseView->Set_Camera_Transform(tm);
 		}
 	}
 }
 
 // 0x63B5A0
-void StarbaseInterface::Unknown_63B5A0()
+void StarbaseInterface::Clear_Mouse_Hover()
 {
 	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
 	bool busy = false;
@@ -2392,11 +2392,11 @@ void StarbaseInterface::Unknown_63B5A0()
 	if (client->Mouse->Get_Cursor() != 2 && !busy) {
 		client->Mouse->Set_Cursor(2);
 	}
-	UnknownB0->Unknown_6A0E50();
+	StarbaseView->Hide_Mouse_Text();
 }
 
 // 0x63B630 (0x638500's keys: 2 an NPC slot, 0x11 a terminal, 100 a symbol chat option; the camera turned to it)
-void StarbaseInterface::Unknown_63B630(int type, int index)
+void StarbaseInterface::Activate_Target(int type, int index)
 {
 	UnknownC0.A = -1;
 	UnknownC0.B = -1;
@@ -2405,49 +2405,49 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 		case 2:
 			UnknownC0.B = index;
 			UnknownC0.D->Avatar->Stop_All_Movement();
-			Unknown_63D2F0(UnknownC0.B);
+			Face_NPC(UnknownC0.B);
 			if (RoomInfo->Find_NPC(UnknownC0.B)->Booth == StarbaseNPCClass::BOOTH_BLACKMKT) {
-				UnknownB0->Unknown_69F540(Create_Peek(((RenderObjGadgetClass *)Unknown13C[UnknownC0.B]->Unknown14)->Peek_Render_Obj()), "vb_blackmkt.vb_blackmkt-1", 0, false, false);
-				Unknown1B0 = true;
+				StarbaseView->Start_Animation(Create_Peek(((RenderObjGadgetClass *)NPCSlots[UnknownC0.B]->Gadget)->Peek_Render_Obj()), "vb_blackmkt.vb_blackmkt-1", 0, false, false);
+				BlackMarketOpen = true;
 			}
-			UnknownB0->Unknown_69CBE0();
+			StarbaseView->Is_Interface_Active();
 			UnknownC0.E = 0x20;
-			Unknown_63E2B0();
+			Send_Avatar_Change();
 			break;
 		case 0x11:
 			if (RoomInfo->Find_Facility(index)->Type == StarbaseFacilityClass::BROWSER && Settings_Accessor()->Unknown34) {
-				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Cannot activate web terminal while using the embedded browser feature", 0);
-				Unknown_63B5A0();
+				Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_SYSTEM, "Cannot activate web terminal while using the embedded browser feature", 0);
+				Clear_Mouse_Hover();
 				return;
 			}
 			UnknownC0.A = index;
 			UnknownC0.D->Avatar->Stop_All_Movement();
-			Unknown_63DCD0(UnknownC0.A);
+			Face_Facility(UnknownC0.A);
 			char name[32];
 			if (!Room && ExtraBones) {
 				_snprintf(name, sizeof(name), "cam_wterm%02d", index);
 				Matrix3D tm = ExtraBones->Get_Bone_Transform(name);
-				UnknownB0->Unknown_69EB20(tm, 1, true);
+				StarbaseView->Move_Camera(tm, 1, true);
 			} else {
 				_snprintf(name, sizeof(name), "cam_terminal%02d", index);
-				UnknownB0->Unknown_69E6E0(name, 1, false, 0);
+				StarbaseView->Move_Camera_To_Bone(name, 1, false, 0);
 			}
-			Unknown1FC = true;
-			UnknownB0->Unknown_69CBE0();
+			AwaitingCamera = true;
+			StarbaseView->Is_Interface_Active();
 			UnknownC0.E = 0x10;
-			Unknown_63E2B0();
+			Send_Avatar_Change();
 			break;
 		case 100:
 			UnknownC0.C = index;
-			Unknown1F8->Rebuild_Options();
-			Unknown1F8->Activate();
+			SymbolChatMenu->Rebuild_Options();
+			SymbolChatMenu->Activate();
 			break;
 	}
-	Unknown_63B5A0();
+	Clear_Mouse_Hover();
 }
 
 // 0x63BA70
-bool StarbaseInterface::Unknown_63BA70(RenderObjClass *a, RenderObjClass *b, float radius)
+bool StarbaseInterface::Is_Within_Range(RenderObjClass *a, RenderObjClass *b, float radius)
 {
 	Vector3 pa = a->Get_Transform().Get_Translation();
 	Vector3 pb = b->Get_Transform().Get_Translation();
@@ -2458,7 +2458,7 @@ bool StarbaseInterface::Unknown_63BA70(RenderObjClass *a, RenderObjClass *b, flo
 }
 
 // 0x63BB10
-void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
+void StarbaseInterface::Set_Gadget_Sort_Distance(GadgetClass *gadget)
 {
 	if (gadget && ((RenderObjGadgetClass *)gadget)->RObj && UnknownC0.D->Avatar) {
 		Vector3 pos = ((RenderObjGadgetClass *)gadget)->RObj->Get_Transform().Get_Translation();
@@ -2474,7 +2474,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 }
 
 // 0x63BC30
-void StarbaseInterface::Unknown_63BC30(RefCountPtr<AvatarClass> &avatar) {
+void StarbaseInterface::Resolve_Collision(RefCountPtr<AvatarClass> &avatar) {
 	int tries = 0;
 	Matrix3D tm = avatar->Get_Previous_Transform();	// NAME 2 builder
 	while (true) {
@@ -2486,65 +2486,65 @@ void StarbaseInterface::Unknown_63BC30(RefCountPtr<AvatarClass> &avatar) {
 			break;
 		} }
 	if (tries >= 10) {
-		tm.Set_Translation(Unknown1EC);
-		avatar->Unknown330 = tm;
+		tm.Set_Translation(LastFreePosition);
+		avatar->MoveTransform = tm;
 	} else {
 		Vector3 pos = tm.Get_Translation();
-		if ((pos - Unknown1EC).Length() > 1.0f) {
-			Unknown1EC = pos;
+		if ((pos - LastFreePosition).Length() > 1.0f) {
+			LastFreePosition = pos;
 		}
 	}
 }
 
 // 0x63BDB0
 // @0x0063BDB0
-void StarbaseInterface::Unknown_63BDB0(const Matrix3D &transform)
+void StarbaseInterface::Place_Own_Avatar(const Matrix3D &transform)
 {
 	Matrix3D tm;
 	if (!UnknownC0.D->Avatar) {
 		return;
 	}
 	UnknownC0.D->Avatar->Remove();
-	UnknownB0->Unknown70.Peek()->Add_Render_Object(UnknownC0.D->Avatar.Peek());
-	UnknownB0->Unknown70.Peek()->Add_Light_Environment(UnknownC0.D->Avatar.Peek());
-	UnknownB0->Unknown_69DFC0(UnknownC0.D->Avatar, transform, false);
-	UnknownB0->Unknown_69EB20(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, 1);
+	StarbaseView->RoomScene.Peek()->Add_Render_Object(UnknownC0.D->Avatar.Peek());
+	StarbaseView->RoomScene.Peek()->Add_Light_Environment(UnknownC0.D->Avatar.Peek());
+	StarbaseView->Place_Avatar(UnknownC0.D->Avatar, transform, false);
+	StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, 1);
 	UnknownC0.D->Avatar->Set_Update_Mode(1);
-	UnknownC0.D->Avatar->Unknown230 = false;
-	UnknownC0.D->Avatar->Unknown36C = true;
+	UnknownC0.D->Avatar->IsLookAroundEnabled = false;
+	UnknownC0.D->Avatar->KeepMoveTransform = true;
 	UnknownC0.D->Avatar->Enable_Shadow(true);
 	UnknownC0.D->Avatar->BodyObj->Set_LOD_Bias(100.0f);
 	UnknownC0.D->Avatar->Stop_All_Movement();
-	Unknown_640F50(UnknownC0.D->Avatar.Peek());
+	Drop_To_Floor(UnknownC0.D->Avatar.Peek());
 	if (UnknownC0.D->Avatar != NULL) {
 		UnknownC0.D->Avatar->Stop_All_Movement();
 	}
-	Unknown214 = false;
-	Unknown215 = false;
-	Unknown216 = false;
-	Unknown217 = false;
-	Unknown218 = false;
-	Unknown219 = false;
-	Unknown21A = false;
-	Unknown1B3 = false;
-	if (Unknown_42EC60(2, 0)) {
-		Unknown21A = true;
+	MoveForwardHeld = false;
+	MoveBackwardHeld = false;
+	TurnLeftHeld = false;
+	TurnRightHeld = false;
+	TiltUpHeld = false;
+	TiltDownHeld = false;
+	IsMouseSteering = false;
+	IsAutoForward = false;
+	if (Is_Key_Down(2, 0)) {
+		IsMouseSteering = true;
 	}
-	UnknownB0->Unknown_6A2430(&Unknown214, &Unknown215, &Unknown216, &Unknown217, &Unknown1B3);
-	if (Unknown1B3 && UnknownC0.D != NULL) {
+	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
+	if (IsAutoForward && UnknownC0.D != NULL) {
 		UnknownC0.D->Avatar->Move_Forward(false);
 	}
-	tm = UnknownC0.D->Avatar->Unknown330;
-	Unknown1EC = tm.Get_Translation();
-	UnknownB0->Unknown_69CBE0();
+	tm = UnknownC0.D->Avatar->MoveTransform;
+	LastFreePosition = tm.Get_Translation();
+	StarbaseView->Is_Interface_Active();
 	UnknownC0.E = 0x40;
-	Unknown_63E2B0();
-	Unknown1B4 = 0.0f;
+	Send_Avatar_Change();
+	PositionSendTimer = 0.0f;
 }
 
 // 0x63C080
 // @0x0063C080
-void StarbaseInterface::Unknown_63C080(const char *name, bool a, bool b)
+void StarbaseInterface::Place_Own_Avatar_At_Bone(const char *name, bool snap_camera, bool offset)
 {
 	Matrix3D tm;
 	if (!UnknownC0.D->Avatar) {
@@ -2554,77 +2554,77 @@ void StarbaseInterface::Unknown_63C080(const char *name, bool a, bool b)
 	UnknownC0.D->Avatar = NULL;
 	unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 	UnknownC0.D->Avatar = Create_Get((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
-	UnknownB0->Unknown70.Peek()->Add_Render_Object(UnknownC0.D->Avatar.Peek());
-	UnknownB0->Unknown70.Peek()->Add_Light_Environment(UnknownC0.D->Avatar.Peek());
-	UnknownB0->Unknown_69DC80(UnknownC0.D->Avatar, name, b);
-	if (a) {
-		UnknownB0->Unknown_69E510(UnknownC0.D->Avatar->Get_Camera_Transform());
+	StarbaseView->RoomScene.Peek()->Add_Render_Object(UnknownC0.D->Avatar.Peek());
+	StarbaseView->RoomScene.Peek()->Add_Light_Environment(UnknownC0.D->Avatar.Peek());
+	StarbaseView->Place_Avatar_At_Bone(UnknownC0.D->Avatar, name, offset);
+	if (snap_camera) {
+		StarbaseView->Set_Camera_Transform(UnknownC0.D->Avatar->Get_Camera_Transform());
 	} else {
-		UnknownB0->Unknown_69EB20(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, 1);
+		StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Camera_Transform(), 1, 1);
 	}
 	UnknownC0.D->Avatar->Set_Update_Mode(1);
-	UnknownC0.D->Avatar->Unknown230 = false;
-	UnknownC0.D->Avatar->Unknown36C = true;
+	UnknownC0.D->Avatar->IsLookAroundEnabled = false;
+	UnknownC0.D->Avatar->KeepMoveTransform = true;
 	UnknownC0.D->Avatar->Enable_Shadow(true);
 	UnknownC0.D->Avatar->BodyObj->Set_LOD_Bias(100.0f);
 	UnknownC0.D->Avatar->Stop_All_Movement();
-	Unknown_640F50(UnknownC0.D->Avatar.Peek());
+	Drop_To_Floor(UnknownC0.D->Avatar.Peek());
 	if (UnknownC0.D->Avatar != NULL) {
 		UnknownC0.D->Avatar->Stop_All_Movement();
 	}
-	Unknown214 = false;
-	Unknown215 = false;
-	Unknown216 = false;
-	Unknown217 = false;
-	Unknown218 = false;
-	Unknown219 = false;
-	Unknown21A = false;
-	Unknown1B3 = false;
-	if (Unknown_42EC60(2, 0)) {
-		Unknown21A = true;
+	MoveForwardHeld = false;
+	MoveBackwardHeld = false;
+	TurnLeftHeld = false;
+	TurnRightHeld = false;
+	TiltUpHeld = false;
+	TiltDownHeld = false;
+	IsMouseSteering = false;
+	IsAutoForward = false;
+	if (Is_Key_Down(2, 0)) {
+		IsMouseSteering = true;
 	}
-	UnknownB0->Unknown_6A2430(&Unknown214, &Unknown215, &Unknown216, &Unknown217, &Unknown1B3);
-	if (Unknown1B3 && UnknownC0.D != NULL) {
+	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
+	if (IsAutoForward && UnknownC0.D != NULL) {
 		UnknownC0.D->Avatar->Move_Forward(false);
 	}
-	tm = UnknownC0.D->Avatar->Unknown330;
-	Unknown1EC = tm.Get_Translation();
-	if (b) {
-		if (!UnknownB0->Unknown_69CBE0()) {
+	tm = UnknownC0.D->Avatar->MoveTransform;
+	LastFreePosition = tm.Get_Translation();
+	if (offset) {
+		if (!StarbaseView->Is_Interface_Active()) {
 			UnknownC0.E = 0;
-			Unknown_63E2B0();
+			Send_Avatar_Change();
 		}
 	} else {
-		UnknownB0->Unknown_69CBE0();
+		StarbaseView->Is_Interface_Active();
 		UnknownC0.E = 0x40;
-		Unknown_63E2B0();
+		Send_Avatar_Change();
 	}
-	Unknown1B4 = 0.0f;
+	PositionSendTimer = 0.0f;
 }
 
 // 0x63C4B0
-void StarbaseInterface::Unknown_63C4B0(RenderObjClass *obj, const char *bone)
+void StarbaseInterface::Add_Object_At_Bone(RenderObjClass *obj, const char *bone)
 {
 	Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(bone);
-	((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(obj);
-	UnknownB0->Unknown70.Peek()->Add_Light_Environment(obj);
+	((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(obj);
+	StarbaseView->RoomScene.Peek()->Add_Light_Environment(obj);
 	obj->Set_Transform(tm);
 }
 
 // 0x63C590
-void StarbaseInterface::Unknown_63C590()
+void StarbaseInterface::Update_Doors()
 {
 	for (int i = 0; i < 4; i++) {
 		bool open = false;
-		if (Unknown118[i]) {
-			if (Unknown_63BA70(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown118[i])->Peek_Render_Obj(), 10.0f)) {
+		if (DoorGadgets[i]) {
+			if (Is_Within_Range(UnknownC0.D->Avatar.Peek(), ((RenderObjGadgetClass *)DoorGadgets[i])->Peek_Render_Obj(), 10.0f)) {
 
 
 				open = true;
 			} else {
 				UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 				for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
-					if (Unknown_63BA70((*it).second->Avatar.Peek(), ((RenderObjGadgetClass *)Unknown118[i])->Peek_Render_Obj(), 10.0f)) {
+					if (Is_Within_Range((*it).second->Avatar.Peek(), ((RenderObjGadgetClass *)DoorGadgets[i])->Peek_Render_Obj(), 10.0f)) {
 
 
 						open = true;
@@ -2633,14 +2633,14 @@ void StarbaseInterface::Unknown_63C590()
 				}
 			}
 		}
-		if ((Unknown138[i] && !open) || (!Unknown138[i] && open)) {
-			if (UnknownB0->Unknown_69F850(i + 2)) {
-				int column = UnknownB0->Info->Style;
+		if ((DoorOpen[i] && !open) || (!DoorOpen[i] && open)) {
+			if (StarbaseView->Is_Animation_Done(i + 2)) {
+				int column = StarbaseView->Info->Style;	// NAME 2 builder
 				char anim[64];
 				_snprintf(anim, sizeof(anim), "%sbar06.%sbar06-1", Unknown_B8A950[column], Unknown_B8A950[column]);
-				UnknownB0->Unknown_69F540(Unknown128[i], anim, i + 2, false, !open);
+				StarbaseView->Start_Animation(DoorModels[i], anim, i + 2, false, !open);
 				if (open) SoundLibrary::Play_2D_Sound(Unknown_B8A900[column], 2); else SoundLibrary::Play_2D_Sound(Unknown_B8A928[column], 2);
-				Unknown138[i] = open;
+				DoorOpen[i] = open;
 			}
 		}
 	}
@@ -2705,7 +2705,7 @@ void StarbaseInterface::Unknown_63C590()
 
 
 // 0x63C890
-void StarbaseInterface::Unknown_63C890()
+void StarbaseInterface::Remove_All_Avatars()
 {
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
@@ -2716,8 +2716,8 @@ void StarbaseInterface::Unknown_63C890()
 		savatar->Avatar->Clear_Teleport_Effect();
 		savatar->Avatar->Clear_Walk_Paths(false);
 		savatar->Avatar->Stop_All_Movement();
-		if (savatar->Unknown14) {
-			Unknown64.Remove_Gadget(savatar->Unknown14);
+		if (savatar->Gadget) {
+			Unknown64.Remove_Gadget(savatar->Gadget);
 		}
 		delete savatar;
 	}
@@ -2759,42 +2759,42 @@ void StarbaseInterface::Unknown_63C890()
 
 // (the view's +0x80 layer: 0x63CA50 reads it through the inline StarbaseViewClass::Get_Unknown80 for the button: read directly the view and the avatar swap ecx / edx)
 // 0x63CA50 ('(%s) Adding avatar %s in room %d': a known avatar's entry made, its name tags and gadget, into +0xD4)
-void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int flags)
+void StarbaseInterface::Add_Avatar(int id, const Matrix3D &transform, int flags)
 {
 	InterfaceSortScopeClass scope(this);
 	MeshInterfaceClass::Deactivate();
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	UIStarbaseUnknownCCClass *savatar = new UIStarbaseUnknownCCClass;
-	savatar->Unknown00 = id;
+	savatar->AvatarID = id;
 	savatar->Avatar = Create_Get(sclient->Get_Avatar_Object(id));
 	savatar->Avatar->Set_Transform(transform);
-	savatar->Avatar->Unknown330 = transform;
+	savatar->Avatar->MoveTransform = transform;
 	savatar->Avatar->Enable_Shadow(true);
 	savatar->Avatar->Set_Update_Mode(1);
 	savatar->Avatar->BodyObj->Set_LOD_Bias(1.0f);
-	UnknownB0->Unknown_6A1880(savatar->Unknown10, 3);
-	ClientObjectClass *object = sclient->Find_Object(savatar->Unknown00);
+	StarbaseView->Create_Text(savatar->GuildText, 3);
+	ClientObjectClass *object = sclient->Find_Object(savatar->AvatarID);	// NAME 2 builder
 	if (object && object->Get_Guild_Name()) {
-		object->Unknown_6FFFF0(savatar->Unknown24);
+		object->Get_Guild_Label(savatar->GuildName);
 		Vector3 color(0.33f, 0.33f, 0.99f);
-		object->Unknown_700670(color);
-		savatar->Unknown10->Change_Color(color);
+		object->Get_Guild_Color(color);
+		savatar->GuildText->Change_Color(color);
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
-		savatar->Unknown34 = object->Get_Guild_Rank();
+		savatar->GuildRank = object->Get_Guild_Rank();
 	} else {
-		savatar->Unknown24 = "";
+		savatar->GuildName = "";
 	}
-	savatar->Unknown18 = flags;
+	savatar->ActionFlags = flags;
 	if (flags & 1) savatar->Avatar->Set_Running(true); else savatar->Avatar->Set_Running(false);
-	UnknownB0->Unknown_6A1880(savatar->NameTag, 0);
-	savatar->Unknown_633180();
+	StarbaseView->Create_Text(savatar->NameTag, 0);
+	savatar->Update_Name_Text();
 	UnknownD4[id] = savatar;
-	savatar->Unknown14 = new UIMeshBttnClass(savatar->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
-	savatar->Unknown14->Unknown2C_0A = true;
-	savatar->Unknown14->Set_Last_Sort_Group(true);
-	Get_Unknown64().Unknown_6870E0(savatar->Unknown14, id + 100, View, true, true);
-	((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(savatar->Avatar.Peek());
-	UnknownB0->Unknown70.Peek()->Add_Light_Environment(savatar->Avatar.Peek());
+	savatar->Gadget = new UIMeshBttnClass(savatar->Avatar->BodyObj.Peek(), StarbaseView->Get_Room_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
+	savatar->Gadget->HighlightDisabled = true;
+	savatar->Gadget->Set_Last_Sort_Group(true);
+	Get_Unknown64().Unknown_6870E0(savatar->Gadget, id + 100, View, true, true);
+	((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(savatar->Avatar.Peek());
+	StarbaseView->RoomScene.Peek()->Add_Light_Environment(savatar->Avatar.Peek());
 	MeshInterfaceClass::Activate();
 	if (flags & 0x40) {
 		savatar->Avatar->Trigger_Teleport(2);
@@ -2803,15 +2803,15 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 }
 
 // 0x63CF30
-void StarbaseInterface::Unknown_63CF30(int avatar_id, int new_room)
+void StarbaseInterface::Change_Avatar_Room(int avatar_id, int new_room)
 {
-	for (std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin(); it != UnknownEC.end(); ++it) {
+	for (std::list<UIStarbaseUnknownECStruct *>::iterator it = LeavingAvatars.begin(); it != LeavingAvatars.end(); ++it) {	// NAME 2 builder
 		if (avatar_id == (*it)->ID) {
 			return;
 		}
 	}
 	UIStarbaseUnknownECStruct *entry = new UIStarbaseUnknownECStruct(avatar_id);
-	UnknownEC.insert(UnknownEC.end(), entry);	// (inlined with its _Construct 0x644B50 called; push_back's extra layer calls insert out of line)
+	LeavingAvatars.insert(LeavingAvatars.end(), entry);	// (inlined with its _Construct 0x644B50 called; push_back's extra layer calls insert out of line)
 	if (Room == 0 && new_room == -1) {
 		UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(avatar_id);	// NAME 2 builder
 		if (found != UnknownD4.end()) {
@@ -2827,7 +2827,7 @@ void StarbaseInterface::Unknown_63CF30(int avatar_id, int new_room)
 
 
 // 0x63D060
-void StarbaseInterface::Unknown_63D060(unsigned int id)
+void StarbaseInterface::Remove_Avatar(unsigned int id)
 {
 	MeshInterfaceClass::Deactivate();
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
@@ -2837,8 +2837,8 @@ void StarbaseInterface::Unknown_63D060(unsigned int id)
 		if (savatar) {
 			Message_Info("Sbase", "", __FILE__, __LINE__, "(%s) Removing avatar %s from room %d", UnknownC0.D->Avatar->Desc.First_Name, savatar->Avatar->Desc.First_Name, Room);
 			savatar->Avatar->Clear_Teleport_Effect();
-			if (savatar->Unknown14) {
-				Unknown64.Remove_Gadget(savatar->Unknown14);
+			if (savatar->Gadget) {
+				Unknown64.Remove_Gadget(savatar->Gadget);
 			}
 			delete savatar;
 		}
@@ -2848,14 +2848,14 @@ void StarbaseInterface::Unknown_63D060(unsigned int id)
 }
 
 // 0x63D1F0
-void StarbaseInterface::Unknown_63D1F0(int id, Matrix3D transform, int flags)
+void StarbaseInterface::Move_Avatar(int id, Matrix3D transform, int flags)
 {
 	UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(id);	// NAME 2 builder
 	if (it != UnknownD4.end()) {
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		if (savatar) {
 			savatar->Avatar->Add_Walk_Goal(transform, true);
-			savatar->Unknown18 = flags;
+			savatar->ActionFlags = flags;
 			if (flags & 1) {
 				savatar->Avatar->Set_Running(true);
 			} else {
@@ -2866,7 +2866,7 @@ void StarbaseInterface::Unknown_63D1F0(int id, Matrix3D transform, int flags)
 }
 
 // 0x63D280
-UIStarbaseUnknownCCClass *StarbaseInterface::Unknown_63D280(unsigned int id)
+UIStarbaseUnknownCCClass *StarbaseInterface::Find_Avatar(unsigned int id)
 {
 	UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);	// NAME 2 builder
 	if (found != UnknownD4.end()) return((*found).second); return(NULL);	// (find inlined, its buckets' size() 0x644470 called)
@@ -2874,37 +2874,37 @@ UIStarbaseUnknownCCClass *StarbaseInterface::Unknown_63D280(unsigned int id)
 
 // 0x63D2F0
 // @0x0063D2F0
-void StarbaseInterface::Unknown_63D2F0(int index)
+void StarbaseInterface::Face_NPC(int index)
 {
-	if (Unknown13C[index]->Avatar != NULL) {
-		Matrix3D tm1 = Unknown13C[index]->Avatar->Get_Transform();
+	if (NPCSlots[index]->Avatar != NULL) {
+		Matrix3D tm1 = NPCSlots[index]->Avatar->Get_Transform();	// NAME 1 neutral: a working transform
 		Matrix3D tm2 = UnknownC0.D->Avatar->Get_Transform();
 		Vector3 diff = tm2.Get_Translation() - tm1.Get_Translation();
 		diff.Normalize();
 		Vector3 z = tm2.Get_Z_Vector();
 		Vector3 cross = Vector3::Cross_Product(z, diff);
 		tm1.Set(diff, cross, z, tm1.Get_Translation());
-		Unknown13C[index]->Avatar->Set_Walk_Goal(tm1);
+		NPCSlots[index]->Avatar->Set_Walk_Goal(tm1);
 		tm2.Set(-diff, -cross, z, tm2.Get_Translation());
 		UnknownC0.D->Avatar->Set_Walk_Goal(tm2);
-		UnknownB0->Unknown_69EB20(UnknownC0.D->Avatar->Get_Dialogue_Camera(Unknown13C[index]->Avatar.Peek()), 1, 1);
-		Unknown1FC = true;
+		StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Dialogue_Camera(NPCSlots[index]->Avatar.Peek()), 1, 1);
+		AwaitingCamera = true;
 	}
-	if (Unknown13C[index]->AmbientAvatar != NULL) {
-		Unknown13C[index]->AmbientAvatar->Unknown_78A080();
-		Unknown13C[index]->AmbientAvatar->Set_Sequential(false);
-		Matrix3D tm1 = Unknown13C[index]->AmbientAvatar->Get_Transform();
+	if (NPCSlots[index]->AmbientAvatar != NULL) {
+		NPCSlots[index]->AmbientAvatar->Suspend_Walk_Path();
+		NPCSlots[index]->AmbientAvatar->Set_Sequential(false);
+		Matrix3D tm1 = NPCSlots[index]->AmbientAvatar->Get_Transform();	// NAME 1 neutral: a working transform
 		Matrix3D tm2 = UnknownC0.D->Avatar->Get_Transform();
 		Vector3 diff = tm2.Get_Translation() - tm1.Get_Translation();
 		diff.Normalize();
 		Vector3 z = tm2.Get_Z_Vector();
 		Vector3 cross = Vector3::Cross_Product(z, diff);
 		tm1.Set(diff, cross, z, tm1.Get_Translation());
-		Unknown13C[index]->AmbientAvatar->Set_Walk_Goal(tm1);
+		NPCSlots[index]->AmbientAvatar->Set_Walk_Goal(tm1);
 		tm2.Set(-diff, -cross, z, tm2.Get_Translation());
 		UnknownC0.D->Avatar->Set_Walk_Goal(tm2);
-		UnknownB0->Unknown_69EB20(UnknownC0.D->Avatar->Get_Dialogue_Camera(Unknown13C[index]->AmbientAvatar.Peek()), 1, 1);
-		Unknown1FC = true;
+		StarbaseView->Move_Camera(UnknownC0.D->Avatar->Get_Dialogue_Camera(NPCSlots[index]->AmbientAvatar.Peek()), 1, 1);
+		AwaitingCamera = true;
 	}
 }
 
@@ -2943,11 +2943,11 @@ enum { MAX_FACILITY = 4 };	// the facility gadgets +0xF8 / +0x108 (0x63DCD0's FA
 
 
 // 0x63DCD0
-void StarbaseInterface::Unknown_63DCD0(int facility)
+void StarbaseInterface::Face_Facility(int facility)
 {
 	FAIL_IF(facility < 0 || facility >= MAX_FACILITY) return;
-	if (UnknownF8[facility] && Unknown108[facility]) {
-		Matrix3D tm1 = Unknown108[facility]->Get_Transform();
+	if (FacilityGadgets[facility] && FacilityModels[facility]) {
+		Matrix3D tm1 = FacilityModels[facility]->Get_Transform();	// NAME 1 neutral: a working transform
 		Matrix3D tm = UnknownC0.D->Avatar->Get_Transform();
 		Vector3 diff = tm1.Get_Translation() - tm.Get_Translation();
 		diff.Normalize();
@@ -2961,27 +2961,27 @@ void StarbaseInterface::Unknown_63DCD0(int facility)
 // (0x63DFE0: the avatar through the inline layer 0x63D280 (no caller in the client): its find 0x643E60 and both const_iterator conversions 0x6439B0 out of line as the client, FO1 2026-12-11)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
-void StarbaseInterface::Unknown_63DFE0()
+void StarbaseInterface::Update_Symbol_Chat_Choice()
 {
-	if (Unknown1F8->Is_Active()) {
-		if (UnknownB0->Unknown_69CCD0()) {
-			Unknown1F8->Deactivate();
+	if (SymbolChatMenu->Is_Active()) {
+		if (StarbaseView->Is_Any_Interface_Active()) {
+			SymbolChatMenu->Deactivate();
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 		// (0x63D280, which has no caller in the client, inlined: its find and const_iterator conversions out of line)
-		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(UnknownC0.C);	// NAME 2 builder
+		UIStarbaseUnknownCCClass *savatar = Find_Avatar(UnknownC0.C);	// NAME 2 builder
 		if (savatar == NULL) {
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
-			Unknown1F8->Deactivate();
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
+			SymbolChatMenu->Deactivate();
 			return;
 		}
-		if (savatar->Unknown_633010()) {
-			Unknown1F8->Deactivate();
+		if (savatar->Is_Busy()) {
+			SymbolChatMenu->Deactivate();
 			return;
 		}
-		int option = Unknown1F8->Unknown_645DC0();
+		int option = SymbolChatMenu->Take_Chosen_Option();	// NAME 2 builder
 		if (option) {
-			unsigned int target = savatar->Unknown00; switch (option) {	// NAME 2 builder: the avatar the chosen option acts on
+			unsigned int target = savatar->AvatarID; switch (option) {	// NAME 2 builder: the avatar the chosen option acts on
 				case 3:
 					{
 						StarbaseViewClass *view = (StarbaseViewClass *)sclient->StarbaseView;
@@ -3000,31 +3000,31 @@ void StarbaseInterface::Unknown_63DFE0()
 					}
 					break;
 			}
-			Unknown1F8->Deactivate();
-			Unknown_641B00();
+			SymbolChatMenu->Deactivate();
+			Stop_Movement();
 		}
 	}
 }
 
 // (0x63E2B0: the matrix in its own block gives the flag test's own load of the avatar; the position through a Matrix3D copy gives the client's y / z int copies into its Row[1][3] / Row[2][3])
 // 0x63E2B0
-void StarbaseInterface::Unknown_63E2B0()	// NAME 1 neutral: sends the own avatar's Starbase_Avatar_Change packet; no thunk name to test (sbaseview.h's declaration)
+void StarbaseInterface::Send_Avatar_Change()
 {
-	if (!Unknown21C) {
+	if (!HasLeftRoom) {
 		int flags = UnknownC0.E;	// NAME 2 builder: the packet's flags
-		if (UnknownC0.D->Avatar->Unknown2F4) {
+		if (UnknownC0.D->Avatar->IsRunning) {
 			flags |= 1;
 		}
-		float orient; { Matrix3D tm = UnknownC0.D->Avatar->Unknown330;	// NAME 2 builder [orient 2, tm 2]: the avatar's heading and transform
+		float orient; { Matrix3D tm = UnknownC0.D->Avatar->MoveTransform;	// NAME 2 builder [orient 2, tm 2]: the avatar's heading and transform
 		orient = tm.Get_Z_Rotation(); }
-		Vector3 position = Matrix3D(UnknownC0.D->Avatar->Unknown330).Get_Translation();	// NAME 2 builder: the avatar's position
+		Vector3 position = Matrix3D(UnknownC0.D->Avatar->MoveTransform).Get_Translation();	// NAME 2 builder: the avatar's position
 		SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
 		int room = -1;	// NAME 2 builder: the room sent (-1 outside)
 		if (Room >= 0) {
 			room = Room;
 		}
 		client->Send_Packet(&Starbase_Avatar_ChangePacketClass(Client->Get_Avatar_ID(), room, orient, &position, flags));
-		Unknown_641FA0();
+		Update_Gadget_Sort_Orders();
 	}
 }
 
@@ -3061,7 +3061,7 @@ void StarbaseInterface::Unknown_63E2B0()	// NAME 1 neutral: sends the own avatar
 
 
 // 0x63E4B0
-void StarbaseInterface::Unknown_63E4B0(int new_room, int old_room)
+void StarbaseInterface::Send_Room_Change(int new_room, int old_room)
 {
 	int room = -1;
 	int old = -1;
@@ -3077,9 +3077,9 @@ void StarbaseInterface::Unknown_63E4B0(int new_room, int old_room)
 }
 
 // 0x63E5C0
-void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *position, int action)
+void StarbaseInterface::Update_Starbase_Avatar(int avatar_id, float orient, Vector3 *position, int action)
 {
-	for (std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin(); it != UnknownEC.end(); ++it) {
+	for (std::list<UIStarbaseUnknownECStruct *>::iterator it = LeavingAvatars.begin(); it != LeavingAvatars.end(); ++it) {	// NAME 2 builder
 		if (avatar_id == (*it)->ID) {
 			return;
 		}
@@ -3092,11 +3092,11 @@ void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *pos
 		found = UnknownD4.find(avatar_id);
 		UIStarbaseUnknownCCClass *savatar = found != UnknownD4.end() ? (*found).second : NULL;	// NAME 2 builder
 		if (!savatar) {
-			if (client->Unknown_74C960(avatar_id)) {
-				Unknown_63CA50(avatar_id, tm, action);
+			if (client->Get_Avatar_Desc_Data(avatar_id)) {
+				Add_Avatar(avatar_id, tm, action);
 			}
 		} else {
-			Unknown_63D1F0(avatar_id, tm, action);
+			Move_Avatar(avatar_id, tm, action);
 		}
 	}
 }
@@ -3104,17 +3104,17 @@ void StarbaseInterface::Unknown_63E5C0(int avatar_id, float orient, Vector3 *pos
 // (0x63E770: the avatar through the inline layer 0x63D280 as 0x63DFE0; the avatar read through RefCountPtr's -> at each test spends the budget that sends end()'s const_iterator conversion 0x6439B0 out of line, FO1 2026-12-11)
 // (0x63E770: earlier rounds' forms (a file-static find layer, dead size() reads, inline_depth, statement shapes) in docs/attempts/63E770)
 // 0x63E770
-void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
+void StarbaseInterface::Update_Leaving_Avatars()
 {
 	float time = WW3D::Get_Frame_Time();	// NAME 2 builder: the frame's seconds (scaled on its own line: the client's qword stores before push ebx)
 	time /= 1000.0f;
-	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
-	while (it != UnknownEC.end()) {
+	std::list<UIStarbaseUnknownECStruct *>::iterator it = LeavingAvatars.begin();	// NAME 1 neutral
+	while (it != LeavingAvatars.end()) {
 		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
 		entry->Time += time;
-		UIStarbaseUnknownCCClass *savatar = Unknown_63D280(entry->ID);	// NAME 2 builder
+		UIStarbaseUnknownCCClass *savatar = Find_Avatar(entry->ID);	// NAME 2 builder
 		if (savatar) {
-			if (savatar->Avatar->Unknown318.size() && entry->Time <= 10.0f) {
+			if (savatar->Avatar->WalkPath.size() && entry->Time <= 10.0f) {
 				++it;
 				continue;
 			}
@@ -3123,16 +3123,16 @@ void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
 				continue;
 			}
 		}
-		Unknown_63D060(entry->ID);
+		Remove_Avatar(entry->ID);
 		delete entry;
-		it = UnknownEC.erase(it);
+		it = LeavingAvatars.erase(it);
 	}
 }
 
 // 0x63E8F0
-bool StarbaseInterface::Unknown_63E8F0(int id)
+bool StarbaseInterface::Is_Avatar_Leaving(int id)
 {
-	for (std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin(); it != UnknownEC.end(); ++it) {
+	for (std::list<UIStarbaseUnknownECStruct *>::iterator it = LeavingAvatars.begin(); it != LeavingAvatars.end(); ++it) {	// NAME 2 builder
 		if (id == (*it)->ID) {
 			return(true);
 		}
@@ -3143,7 +3143,7 @@ bool StarbaseInterface::Unknown_63E8F0(int id)
 // (move *= Fraction, out.Set_Translation(start.Get_Translation()) + out.Adjust_Translation(move), then midpoint with +0x1BC)
 // 0x63E930 (0x63B310: the camera transform pulled in against the room's model: a 0.5 box swept from above the avatar's
 // head to the camera; on a hit the camera halfway between the hit and the last camera position +0x1BC, kept there)
-Matrix3D StarbaseInterface::Unknown_63E930(const Matrix3D &tm)
+Matrix3D StarbaseInterface::Clip_Camera_Transform(const Matrix3D &tm)
 {
 	CastResultStruct result;
 	Matrix3D start(true);
@@ -3162,15 +3162,15 @@ Matrix3D StarbaseInterface::Unknown_63E930(const Matrix3D &tm)
 	Matrix3D out = tm;
 	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
 		move *= result.Fraction; out.Set_Translation(start.Get_Translation()); out.Adjust_Translation(move);
-		out.Set_Translation((out.Get_Translation() + Unknown1BC.Get_Translation()) * 0.5f);
+		out.Set_Translation((out.Get_Translation() + LastCameraTransform.Get_Translation()) * 0.5f);
 	}
-	Unknown1BC = out;
+	LastCameraTransform = out;
 	return(out);
 }
 
 // The hit returned as "? true : false": the client tests it again (test al, al; setne al) after Cast_OBBox (O7)
 // 0x63F0D0 (0x63F490: the room's model between two points: a 0.1 box swept from one to the other)
-bool StarbaseInterface::Unknown_63F0D0(const Vector3 &from, const Vector3 &to)
+bool StarbaseInterface::Is_View_Blocked(const Vector3 &from, const Vector3 &to)
 {
 	CastResultStruct result;
 	Matrix3D start(true);
@@ -3190,7 +3190,7 @@ bool StarbaseInterface::Unknown_63F0D0(const Vector3 &from, const Vector3 &to)
 // (0.0f stored to [2][3] in both branches of screen.Z < 0.0f so VC6 keeps 0.0f on x87; WWMath::Min(2.0f, 25.0f/distance))
 // 0x63F490 (0x63AC60: an avatar's name tags put on the screen above its 'ROOTTRANSFORM' bone, sized by its distance from
 // the camera (25 / distance, at most 2), hidden when it is too far or the room's model is between them)
-void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
+void StarbaseInterface::Position_Name_Tags(UIStarbaseUnknownCCClass *savatar)
 {
 	if (!savatar->Avatar && !savatar->AmbientAvatar) {
 		return;
@@ -3198,7 +3198,7 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 	if (!savatar->NameTag) {
 		return;
 	}
-	if (UnknownB0->Unknown_69CC10()) {
+	if (StarbaseView->Is_Window_Active()) {
 		savatar->NameTag->Set_Hidden(true);
 		return;
 	}
@@ -3211,7 +3211,7 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 		tm.Adjust_Z_Translation(savatar->AmbientAvatar->Get_Avatar_Height(true) + 1.5f);
 	}
 	Vector3 screen;
-	Unknown_585FD0(UnknownB0->Unknown6C.Peek(), tm.Get_Translation(), &screen);
+	Unknown_585FD0(StarbaseView->RoomCamera.Peek(), tm.Get_Translation(), &screen);
 	Matrix3D tag_tm = savatar->NameTag->Get_Transform();
 	if (screen.Z < 0.0f) {
 		tag_tm[0][3] = screen.X * 640.0f;
@@ -3223,7 +3223,7 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 		tag_tm[2][3] = 0.0f;
 	}
 	savatar->NameTag->Set_Transform(tag_tm);
-	if (savatar->Unknown10) {
+	if (savatar->GuildText) {
 		Matrix3D guild(true);
 		if (savatar->Avatar) {
 			guild = savatar->Avatar->Get_Bone_Transform("ROOTTRANSFORM");
@@ -3232,8 +3232,8 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 			guild = savatar->AmbientAvatar->Get_Bone_Transform("ROOTTRANSFORM");
 			guild.Adjust_Z_Translation(savatar->AmbientAvatar->Get_Avatar_Height(true) + 0.5f);
 		}
-		Vector3 guild_screen; Unknown_585FD0(UnknownB0->Unknown6C.Peek(), guild.Get_Translation(), &guild_screen);
-		Matrix3D guild_tm; guild_tm = savatar->Unknown10->Get_Transform();
+		Vector3 guild_screen; Unknown_585FD0(StarbaseView->RoomCamera.Peek(), guild.Get_Translation(), &guild_screen);	// NAME 2 builder
+		Matrix3D guild_tm; guild_tm = savatar->GuildText->Get_Transform();	// NAME 2 builder
 		if (guild_screen.Z < 0.0f) {
 			guild_tm[0][3] = guild_screen.X * 640.0f;
 			guild_tm[1][3] = guild_screen.Y * -480.0f;
@@ -3243,44 +3243,44 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 			guild_tm[1][3] = 3000.0f;
 			guild_tm[2][3] = 0.0f;
 		}
-		savatar->Unknown10->Set_Transform(guild_tm);
+		savatar->GuildText->Set_Transform(guild_tm);
 	}
-	Matrix3D camera_tm = UnknownB0->Unknown6C->Get_Transform();
+	Matrix3D camera_tm = StarbaseView->RoomCamera->Get_Transform();	// NAME 2 builder
 	float distance = (tm.Get_Translation() - camera_tm.Get_Translation()).Length();
 	float scale = WWMath::Min(2.0f, 25.0f / distance);
-	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->Unknown4C5 = false;	// NAME 2 builder: the avatar's name tag
-	if (savatar->Unknown10) {
-		FontSys *text = savatar->Unknown10.Peek(); text->ScaleRotationAlpha[0] = scale; text->Unknown4C5 = false;	// NAME 2 builder: the second name text (+0x10)
+	FontSys *tag = savatar->NameTag.Peek(); tag->ScaleRotationAlpha[0] = scale; tag->IsMeshCurrent = false;	// NAME 2 builder: the avatar's name tag
+	if (savatar->GuildText) {
+		FontSys *text = savatar->GuildText.Peek(); text->ScaleRotationAlpha[0] = scale; text->IsMeshCurrent = false;	// NAME 2 builder: the second name text (+0x10)
 	}
-	bool hidden = Unknown_63F0D0(camera_tm.Get_Translation(), tm.Get_Translation());
+	bool hidden = Is_View_Blocked(camera_tm.Get_Translation(), tm.Get_Translation());	// NAME 2 builder
 	if (scale < 0.5f || hidden) {
-		if (savatar->NameTag->Unknown440 == 1) {
-			savatar->NameTag->Unknown_6CE7D0(2);
+		if (savatar->NameTag->EffectPhase == 1) {
+			savatar->NameTag->Set_Effect_Phase(2);
 		}
-		if (savatar->Unknown10 && savatar->Unknown10->Unknown440 == 1) {
-			savatar->Unknown10->Unknown_6CE7D0(2);
+		if (savatar->GuildText && savatar->GuildText->EffectPhase == 1) {
+			savatar->GuildText->Set_Effect_Phase(2);
 		}
 	} else {
 		savatar->NameTag->Set_Hidden(false);
-		if (savatar->NameTag->Unknown440 == 2) {
-			savatar->NameTag->Unknown_6CE7D0(0);
+		if (savatar->NameTag->EffectPhase == 2) {
+			savatar->NameTag->Set_Effect_Phase(0);
 		}
-		if (savatar->Unknown10) {
-			savatar->Unknown10->Set_Hidden(false);
+		if (savatar->GuildText) {
+			savatar->GuildText->Set_Hidden(false);
 		}
-		if (savatar->Unknown10 && savatar->Unknown10->Unknown440 == 2) {
-			savatar->Unknown10->Unknown_6CE7D0(0);
+		if (savatar->GuildText && savatar->GuildText->EffectPhase == 2) {
+			savatar->GuildText->Set_Effect_Phase(0);
 		}
 	}
 }
 
 // 0x63FCB0 (the frame 0xBC counts two Matrix3D copies, the bone's and the avatar's, both declared before the positions;
 // 0x638390's frame: the own avatar within 5 of a door's 'cam_door_*_out' bone leaves the room through it)
-void StarbaseInterface::Unknown_63FCB0()
+void StarbaseInterface::Check_Door_Exit()
 {
 	for (int i = 0; i < 4; i++) {
 		int key = Unknown_B8AABC[Room * 4 + i];
-		if (key >= 0 && UnknownB0->Info->Find_Room(key)) {
+		if (key >= 0 && StarbaseView->Info->Find_Room(key)) {
 			char name[32];
 			_snprintf(name, sizeof(name), "%s", Unknown_B8AA7C[Room * 4 + i]);
 			if (strcmp(name, "") != 0) {
@@ -3291,15 +3291,15 @@ void StarbaseInterface::Unknown_63FCB0()
 				Vector3 diff = pos - door;
 				if (WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y) < 5.0f) {
 					int room = Unknown_B8AB3C[Room * 4 + i];
-					UnknownB0->Unknown_69CBE0();
+					StarbaseView->Is_Interface_Active();
 					UnknownC0.E = 4;
-					Unknown_63E2B0();
-					Unknown_63E4B0(room, Room);
-					UnknownB0->Unknown_6A23E0(Unknown214, Unknown215, Unknown216, Unknown217, Unknown1B3);
-					UnknownB0->Unknown_69F460(room);
-					Unknown_641B00();
-					Unknown21C = true;
-					(View->Unknown_30())->Unknown1E0 = Vector3(diff.X * 0.9f, diff.Y * 0.9f, 0);
+					Send_Avatar_Change();
+					Send_Room_Change(room, Room);
+					StarbaseView->Save_Movement_Keys(MoveForwardHeld, MoveBackwardHeld, TurnLeftHeld, TurnRightHeld, IsAutoForward);
+					StarbaseView->Request_Room(room);
+					Stop_Movement();
+					HasLeftRoom = true;
+					(View->Unknown_30())->AvatarOffset = Vector3(diff.X * 0.9f, diff.Y * 0.9f, 0);
 				}
 			}
 		}
@@ -3307,50 +3307,50 @@ void StarbaseInterface::Unknown_63FCB0()
 }
 
 // 0x63FF80
-void StarbaseInterface::Unknown_63FF80()
+void StarbaseInterface::Update_Timers()
 {
 	float time = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
-	if (Unknown1B8 > 0.0f && (Unknown1B8 -= time) < 0.0f) {
-		Unknown1B8 = 0.5f;
-		Unknown_641FA0();
+	if (SortTimer > 0.0f && (SortTimer -= time) < 0.0f) {
+		SortTimer = 0.5f;
+		Update_Gadget_Sort_Orders();
 	}
 	if ((UnknownC0.E & 0x40) && UnknownC0.D->Avatar->TeleportMode == 0) {
-		if (!UnknownB0->Unknown_69CBE0()) {
+		if (!StarbaseView->Is_Interface_Active()) {
 			UnknownC0.E = 0;
-			Unknown_63E2B0();
+			Send_Avatar_Change();
 		}
 	}
-	if (!Unknown1FD) {
-		if (!UnknownB0->Unknown_69CCD0() && !Unknown1F8->Active) {
+	if (!IsSuspended) {
+		if (!StarbaseView->Is_Any_Interface_Active() && !SymbolChatMenu->Active) {
 			if (UnknownC0.D->Avatar->MoveFlags == 0) {
-				Unknown1B4 = 0.0f;
+				PositionSendTimer = 0.0f;
 				return;
 			}
-			if (Unknown1B4 >= 0.0f && (Unknown1B4 -= time) < 0.0f) {
-				Unknown1B4 = 0.5f;
-				Unknown_63E2B0();
+			if (PositionSendTimer >= 0.0f && (PositionSendTimer -= time) < 0.0f) {
+				PositionSendTimer = 0.5f;
+				Send_Avatar_Change();
 			}
 		}
 	}
 }
 
 // 0x640110
-void StarbaseInterface::Unknown_640110(int state)
+void StarbaseInterface::Set_Action_Flags(int state)
 {
-	if (!UnknownB0->Unknown_69CBE0() || state != 0) {
+	if (!StarbaseView->Is_Interface_Active() || state != 0) {
 		UnknownC0.E = state;
-		Unknown_63E2B0();
+		Send_Avatar_Change();
 	}
 }
 
 // 0x640150
-void StarbaseInterface::Unknown_640150()
+void StarbaseInterface::Move_To_Safe_Spot()
 {
 	Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("safe_spot");
 	tm.In_Place_Pre_Rotate_Z(The_Camera_Random.Get_Float() * (WWMATH_PI * 2.0f));
 	UnknownC0.D->Avatar->Set_Transform(tm);
-	UnknownC0.D->Avatar->Unknown330 = tm;
-	Unknown_63E2B0();
+	UnknownC0.D->Avatar->MoveTransform = tm;
+	Send_Avatar_Change();
 }
 
 
@@ -3466,56 +3466,56 @@ void StarbaseInterface::Unknown_640150()
 
 
 
-// (0x640360: the ship block through Unknown_63C4B0 gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
+// (0x640360: the ship block through Add_Object_At_Bone gives the client's ??_H, the out-of-line Vector4 constructor 0x468E70, at its first copy only)
 // 0x640360
-void StarbaseInterface::Unknown_640360()
+void StarbaseInterface::Update_Ship_Model()
 {
-	if (Unknown18C) {
+	if (RebuildShip) {
 		MeshInterfaceClass::Deactivate();
-		if (Unknown180) {
-			Unknown64.Remove_Gadget(Unknown180);
-			GadgetClass::Destroy(Unknown180);
-			Unknown180 = NULL;
+		if (ExitGadget) {
+			Unknown64.Remove_Gadget(ExitGadget);
+			GadgetClass::Destroy(ExitGadget);
+			ExitGadget = NULL;
 		}
-		if (Unknown184) {
-			Unknown184->Remove();
-			Unknown184 = NULL;
+		if (ShipModel) {
+			ShipModel->Remove();
+			ShipModel = NULL;
 		}
 		ClientObjectClass *ship_object = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 		if (ship_object) {
-			Unknown184 = Create_Get(ship_object->Get_Render_Object());
-			Unknown_496DB0(Unknown184.Peek());
-			Unknown184->Set_LOD_Bias(100.0f);
-			RenderObjClass *ship = Unknown184.Peek();
-			Unknown_63C4B0(ship, "ship");
+			ShipModel = Create_Get(ship_object->Get_Render_Object());
+			Unknown_496DB0(ShipModel.Peek());
+			ShipModel->Set_LOD_Bias(100.0f);
+			RenderObjClass *ship = ShipModel.Peek();	// NAME 2 builder
+			Add_Object_At_Bone(ship, "ship");
 
 
 
-			Play_State_Animation(Unknown184.Peek(), 1, 1.0f);
+			Play_State_Animation(ShipModel.Peek(), 1, 1.0f);
 			RefCountPtr<RenderObjClass> extents;
 			if (ExtraBones) {
 				extents = Create_Get(ExtraBones->Get_Sub_Object_By_Name("ship_extents00")); } else {
 				G_ASSERT(ExtraBones);
-				extents = Unknown184;
+				extents = ShipModel;
 			}
-			Unknown180 = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
-			Unknown180->Set_Last_Sort_Group(true);
-			Unknown180->Unknown2C_0A = true;
-			Unknown64.Unknown_6870E0(Unknown180, 1, View, true, true);
+			ExitGadget = new UIMeshBttnClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+			ExitGadget->Set_Last_Sort_Group(true);
+			ExitGadget->HighlightDisabled = true;
+			Unknown64.Unknown_6870E0(ExitGadget, 1, View, true, true);
 		}
 		MeshInterfaceClass::Activate();
-		Unknown18C = false;
-	} else if (Unknown184) {
+		RebuildShip = false;
+	} else if (ShipModel) {
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship");
-		Unknown184->Set_Transform(tm);
+		ShipModel->Set_Transform(tm);
 	}
 }
 
 // 0x640810
-void StarbaseInterface::Unknown_640810()
+void StarbaseInterface::Load_Lights()
 {
 	int i = 0;
-	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	StarbaseInfoClass *info_list = StarbaseView->Info;	// NAME 2 builder
 	int style = info_list->Style;	// NAME 2 builder; was a
 	int room = Room;	// NAME 2 builder
 	int variant = 1;	// NAME 2 builder; was c: the room model suffix, also used by 0x640D80
@@ -3524,7 +3524,7 @@ void StarbaseInterface::Unknown_640810()
 	} else if (RoomInfo->Unknown0A) {
 		variant = 2;
 	}
-	Unknown_640CC0();
+	Remove_Lights();
 	while (true) {
 		char name[64];  // NAME 1: neutral
 		_snprintf(name, sizeof(name), "D_LIGHT%02d", i);
@@ -3534,15 +3534,15 @@ void StarbaseInterface::Unknown_640810()
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name);
 		LightClass *light = StarbaseLightsManagerClass::Get_Instance()->Create_Light(style, room, variant, i);	// NAME 2 builder
 		light->Set_Transform(tm);
-		((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(light);
+		((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(light);
 		Lights.push_back(light);
 		i++;
 	}
 	if (i) {
 		Vector3 color = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(style, room, variant);	// NAME 2 builder
-		Unknown_640E90(color);
+		Set_Ambient_Color(color);
 		float fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(style, room, variant);	// NAME 2 builder
-		Unknown_640EC0(fill);
+		Set_Fill_Intensity(fill);
 	} else {
 		Matrix3D tm(true);
 		tm.Set_Translation(Vector3(100.0f, 50.0f, 10.0f));
@@ -3554,16 +3554,16 @@ void StarbaseInterface::Unknown_640810()
 		light->Set_Specular(Vector3(0.0f, 0.0f, 0.0f));
 		light->Set_Diffuse(Vector3(0.8f, 0.6f, 0.4f));
 		light->Set_Transform(tm);
-		((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(light);
+		((SceneClass *)StarbaseView->RoomScene.Peek())->Add_Render_Object(light);
 		light->Add_Ref();
 		Lights.push_back(light);
-		Unknown_640EC0(0.7f);
+		Set_Fill_Intensity(0.7f);
 	}
 }
 
 // Inlined into 0x640810 above, so before the pragma
 // 0x640CC0
-void StarbaseInterface::Unknown_640CC0()
+void StarbaseInterface::Remove_Lights()
 {
 	for (std::vector<LightClass *>::iterator it = Lights.begin(); it != Lights.end(); it++) {
 		LightClass *light = *it;
@@ -3574,58 +3574,58 @@ void StarbaseInterface::Unknown_640CC0()
 }
 
 // 0x640D80
-void StarbaseInterface::Unknown_640D80(int *a, int *b, int *c)
+void StarbaseInterface::Get_Light_Set(int *style, int *room, int *variant)
 {
-	*a = UnknownB0->Info->Style;
-	*b = Room;
+	*style = StarbaseView->Info->Style;
+	*room = Room;
 	if (RoomInfo->Unknown0B) {
-		*c = 3;
+		*variant = 3;
 	} else {
-		*c = RoomInfo->Unknown0A ? 2 : 1;
+		*variant = RoomInfo->Unknown0A ? 2 : 1;
 	}
 }
 
 // 0x640DF0
-std::vector<LightClass *> StarbaseInterface::Unknown_640DF0()
+std::vector<LightClass *> StarbaseInterface::Get_Lights()
 {
 	return(Lights);
 }
 
 // 0x640E90
-void StarbaseInterface::Unknown_640E90(const Vector3 &color)
+void StarbaseInterface::Set_Ambient_Color(const Vector3 &color)
 {
-	UnknownB0->Unknown70.Peek()->Set_Ambient_Color(color);
+	StarbaseView->RoomScene.Peek()->Set_Ambient_Color(color);
 }
 
 // 0x640EC0
-void StarbaseInterface::Unknown_640EC0(float fill)
+void StarbaseInterface::Set_Fill_Intensity(float fill)
 {
-	UnknownB0->Unknown70.Peek()->Set_Fill_Intensity(fill);
+	StarbaseView->RoomScene.Peek()->Set_Fill_Intensity(fill);
 }
 
 // 0x640EF0
-void StarbaseInterface::Unknown_640EF0(int index)
+void StarbaseInterface::Select_Light(int index)
 {
 }
 
 // 0x640F10
-void StarbaseInterface::Unknown_640F10()
+void StarbaseInterface::Close_Light_Editing()
 {
 }
 
 // 0x640F30
-void StarbaseInterface::Unknown_640F30(int index, float range)
+void StarbaseInterface::Set_Light_Range(int index, float range)
 {
 }
 
 // 0x640F50 (the avatar dropped onto the room's model: a 0.5 box swept 50 down from its position at its height)
 // (move *= Fraction, then m.Set_Translation(tm.Get_Translation()) + m.Adjust_Translation(move))
 // 0x640F50
-void StarbaseInterface::Unknown_640F50(AvatarClass *avatar)
+void StarbaseInterface::Drop_To_Floor(AvatarClass *avatar)
 {
 	CastResultStruct result;
 	Matrix3D tm(true);
-	tm.Set_Translation(Matrix3D(avatar->Unknown330).Get_Translation());
+	tm.Set_Translation(Matrix3D(avatar->MoveTransform).Get_Translation());
 
 	tm.Adjust_Z_Translation(avatar->Get_Avatar_Height(true));
 	Vector3 move(0.0f, 0.0f, -50.0f);
@@ -3638,31 +3638,31 @@ void StarbaseInterface::Unknown_640F50(AvatarClass *avatar)
 	model_tm.Get_Orthogonal_Inverse(inv);
 	OBBoxCollisionTestClass local_test(test, inv);
 	if (InterfaceMesh->Peek_Mesh_Object()->Cast_OBBox(local_test)) {
-		move *= result.Fraction; Matrix3D m = avatar->Unknown330;
+		move *= result.Fraction; Matrix3D m = avatar->MoveTransform;	// NAME 1 neutral
 		m.Set_Translation(tm.Get_Translation()); m.Adjust_Translation(move);
-		avatar->Unknown330 = m;
+		avatar->MoveTransform = m;
 	}
-	avatar->Unknown23C = result.SurfaceType;
+	avatar->SurfaceType = result.SurfaceType;
 }
 
 // 0x6415B0
-void StarbaseInterface::Unknown_6415B0()
+void StarbaseInterface::Start_Arrival()
 {
 	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder
-	RenderObjClass *ship = Unknown184.Peek();
-	int column = UnknownB0->Info->Style;
+	RenderObjClass *ship = ShipModel.Peek();	// NAME 2 builder
+	int column = StarbaseView->Info->Style;	// NAME 2 builder
 	if (ship) {
-		Unknown_63C4B0(ship, "ship");
+		Add_Object_At_Bone(ship, "ship");
 
 	}
 	char anim[64];
-	if (client->Unknown13C1) {
+	if (client->IsRescueArrival) {
 		if (RoomInfo->Unknown0A) {
 			_snprintf(anim, sizeof(anim), "%sa2.%sa2-tele", Unknown_B8A978[column], Unknown_B8A978[column]);
 		} else {
 			_snprintf(anim, sizeof(anim), "%sa.%sa-tele", Unknown_B8A978[column], Unknown_B8A978[column]);
 		}
-		Unknown_6417D0();
+		Start_Teleport_Effect();
 	} else {
 		if (RoomInfo->Unknown0A) {
 			_snprintf(anim, sizeof(anim), "%sa2.%sa2-in", Unknown_B8A978[column], Unknown_B8A978[column]);
@@ -3673,9 +3673,9 @@ void StarbaseInterface::Unknown_6415B0()
 	}
 	InterfaceMesh->Queue_Animation(0, 0, anim, false, 0, 0, 0, -1);
 	InterfaceMesh->Process();
-	Unknown1FD = false;
-	Unknown200 = true;
-	client->Unknown13C1 = false;
+	IsSuspended = false;
+	IsArriving = true;
+	client->IsRescueArrival = false;
 }
 
 // The file's later functions, at their asserts' lines (FAIL_IF '!savatar' l.3995)
@@ -3813,84 +3813,84 @@ void StarbaseInterface::Unknown_6415B0()
 
 
 // 0x6417D0
-void StarbaseInterface::Unknown_6417D0()
+void StarbaseInterface::Start_Teleport_Effect()
 {
-	Unknown_6418F0();
+	Create_Ship_Object();
 	Vector3 hsv_shift(0.0f, 0.0f, 0.0f);
-	EffectClass *effect = Unknown_6E9490(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
+	EffectClass *effect = Create_Effect(0x30E, Client->Next_Local_ID(), 0, Client->CurrentTime, Client, 1.0f, hsv_shift, 1.0f, -1, 0);	// NAME 2 builder: the EffectClass its initialiser returns
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
-		source->Set_Source_Object_ID(Unknown190->Get_Game_ID());
+		source->Set_Source_Object_ID(ShipObject->Get_Game_ID());
 	}
 	StarbaseViewClass *view = (StarbaseViewClass *)Client->As_Space_Client()->StarbaseView;	// NAME 1 neutral: restates StarbaseViewClass
-	Client->Add_Effect(effect, view->Unknown_5C(), view->Unknown6C.Peek());
-	Unknown220 = effect->ID;
+	Client->Add_Effect(effect, view->Unknown_5C(), view->RoomCamera.Peek());
+	TeleportEffectID = effect->ID;
 }
 
 // 0x6418F0
-void StarbaseInterface::Unknown_6418F0()
+void StarbaseInterface::Create_Ship_Object()
 {
-	Unknown_641AB0();
+	Remove_Ship_Object();
 
 
 
 
-	Unknown190 = new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
-	Unknown190->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), Unknown190->PositionalState, "ship");
-	Unknown190->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
-	SphereClass sphere = Unknown184->Get_Bounding_Sphere();
-	Unknown190->Set_Radius(sphere.Radius);
-	Client->ClientClass::Add_Object(Unknown190);
+	ShipObject = new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
+	ShipObject->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), ShipObject->PositionalState, "ship");
+	ShipObject->Set_Render_Object(ShipModel.Peek(), -1, 1.0f);
+	SphereClass sphere = ShipModel->Get_Bounding_Sphere();	// NAME 2 builder
+	ShipObject->Set_Radius(sphere.Radius);
+	Client->ClientClass::Add_Object(ShipObject);
 }
 
 // 0x641AB0
-void StarbaseInterface::Unknown_641AB0()
+void StarbaseInterface::Remove_Ship_Object()
 {
-	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Game_ID());
-		delete Unknown190;
-		Unknown190 = NULL;
+	if (ShipObject) {
+		Client->Remove_Object(ShipObject->Get_Game_ID());
+		delete ShipObject;
+		ShipObject = NULL;
 	}
 }
 
 // 0x641B00
-void StarbaseInterface::Unknown_641B00()
+void StarbaseInterface::Stop_Movement()
 {
 	if (UnknownC0.D->Avatar != NULL) {
 		UnknownC0.D->Avatar->Stop_All_Movement();
 	}
-	Unknown214 = false;
-	Unknown215 = false;
-	Unknown216 = false;
-	Unknown217 = false;
-	Unknown218 = false;
-	Unknown219 = false;
-	Unknown21A = false;
-	Unknown1B3 = false;
+	MoveForwardHeld = false;
+	MoveBackwardHeld = false;
+	TurnLeftHeld = false;
+	TurnRightHeld = false;
+	TiltUpHeld = false;
+	TiltDownHeld = false;
+	IsMouseSteering = false;
+	IsAutoForward = false;
 }
 
 // 0x641B70
-void StarbaseInterface::Unknown_641B70()
+void StarbaseInterface::Restore_Movement_Keys()
 {
-	if (Unknown_42EC60(2, 0)) {
-		Unknown21A = true;
+	if (Is_Key_Down(2, 0)) {
+		IsMouseSteering = true;
 	}
-	UnknownB0->Unknown_6A2430(&Unknown214, &Unknown215, &Unknown216, &Unknown217, &Unknown1B3);
-	if (Unknown1B3 && UnknownC0.D != NULL) {
+	StarbaseView->Get_Saved_Movement_Keys(&MoveForwardHeld, &MoveBackwardHeld, &TurnLeftHeld, &TurnRightHeld, &IsAutoForward);
+	if (IsAutoForward && UnknownC0.D != NULL) {
 		UnknownC0.D->Avatar->Move_Forward(false);
 	}
 }
 
 // 0x641C00 (the own avatar pushed 5 away from each NPC: the NPC's transform is a Matrix3D copy, the push in place:
 // diff *= push, Adjust_Translation; the frame 0x98 counts the copy)
-void StarbaseInterface::Unknown_641C00()
+void StarbaseInterface::Keep_Distance_From_NPCs()
 {
 	if (UnknownC0.D->Avatar) {
 		for (int i = 0; i < 14; i++) {
-			if (Unknown13C[i] && Unknown13C[i]->Avatar) {
-				AvatarClass *npc = Unknown13C[i]->Avatar.Peek();
-				Matrix3D tm = UnknownC0.D->Avatar->Unknown330;
+			if (NPCSlots[i] && NPCSlots[i]->Avatar) {
+				AvatarClass *npc = NPCSlots[i]->Avatar.Peek();	// NAME 2 builder
+				Matrix3D tm = UnknownC0.D->Avatar->MoveTransform;	// NAME 1 neutral
 				Matrix3D npc_tm = npc->Get_Transform();
 				Vector3 diff = tm.Get_Translation() - npc_tm.Get_Translation();
 				float distance = diff.Length();
@@ -3899,7 +3899,7 @@ void StarbaseInterface::Unknown_641C00()
 					diff.Normalize();
 					diff *= push;
 					tm.Adjust_Translation(diff);
-					UnknownC0.D->Avatar->Unknown330 = tm;
+					UnknownC0.D->Avatar->MoveTransform = tm;
 				}
 			}
 		}
@@ -3907,7 +3907,7 @@ void StarbaseInterface::Unknown_641C00()
 }
 
 // 0x641EB0
-bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAME 1 neutral
+bool StarbaseInterface::Is_Group_Member(UIStarbaseUnknownCCClass *savatar)
 {
 	if (savatar && Client->As_Space_Client()->Is_In_Group()) {
 		AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
@@ -3916,7 +3916,7 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 			if (group) {
 				for (int i = 0; i < 5; i++) {	// NAME 1 neutral
-					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Items[i])->GameID.Value) {
+					if (savatar->AvatarID == ((DeltaGroupMember *)group->Members.Items[i])->GameID.Value) {
 						return(true);
 					}
 				}
@@ -3966,34 +3966,34 @@ bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAM
 
 
 // 0x641FA0
-void StarbaseInterface::Unknown_641FA0()
+void StarbaseInterface::Update_Gadget_Sort_Orders()
 {
 	int i;
 	if (UnknownC0.D->Avatar) {
 		MeshInterfaceClass::Deactivate();
 		for (i = 0; i < 4; i++) {
-			if (Unknown118[i]) {
-				Unknown_63BB10(Unknown118[i]);
+			if (DoorGadgets[i]) {
+				Set_Gadget_Sort_Distance(DoorGadgets[i]);
 			}
 		}
 		if (Room == 0) {
-			Unknown_63BB10(Unknown180);
+			Set_Gadget_Sort_Distance(ExitGadget);
 		}
 		for (i = 0; i < 4; i++) {
-			if (UnknownF8[i]) {
-				Unknown_63BB10(UnknownF8[i]);
+			if (FacilityGadgets[i]) {
+				Set_Gadget_Sort_Distance(FacilityGadgets[i]);
 			}
 		}
 		for (i = 0; i < 14; i++) {
-			if (Unknown13C[i]) {
-				Unknown_63BB10(Unknown13C[i]->Unknown14);
+			if (NPCSlots[i]) {
+				Set_Gadget_Sort_Distance(NPCSlots[i]->Gadget);
 			}
 		}
 		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
-			Unknown_63BB10(savatar->Unknown14);
+			Set_Gadget_Sort_Distance(savatar->Gadget);
 		}
 		MeshInterfaceClass::Activate();
 	}
@@ -4006,19 +4006,19 @@ void StarbaseInterface::Unknown_641FA0()
 
 
 // 0x6425D0
-void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
+void StarbaseInterface::Show_Avatar_Chat_Bubble(const char *name, const Vector3 &color)
 {
 	UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
 	for (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {
 		UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 		FAIL_IF(!savatar) continue;
 		if (stricmp(savatar->Avatar->Desc.First_Name, name) == 0) {
-			savatar->Unknown20 = 2.0f;
+			savatar->ChatBubbleTime = 2.0f;
 			((FontSys *)savatar->NameTag.Peek())->Change_Text("\".....\"", 0);
 			FontSys *tag = (FontSys *)savatar->NameTag.Peek();
 			tag->Change_Color(color);
 
-			((FontSys *)savatar->NameTag.Peek())->Unknown_6D8A80(true);
+			((FontSys *)savatar->NameTag.Peek())->Set_Flashing(true);
 			return;
 		}
 	}
@@ -4027,13 +4027,13 @@ void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740
-AvatarAmbientClass *StarbaseInterface::Unknown_642740(StarbaseNPCClass *npc)  // NAME 1 neutral
+AvatarAmbientClass *StarbaseInterface::Create_Ambient_Avatar(StarbaseNPCClass *npc)
 {
 	if (!ExtraBones) {
 		return(NULL);
 	}
 	char file_name[64];
-	StarbaseInfoClass *info_list = UnknownB0->Info;	// NAME 2 builder
+	StarbaseInfoClass *info_list = StarbaseView->Info;	// NAME 2 builder
 	int style = info_list->Style;	// NAME 2 builder
 	_snprintf(file_name, sizeof(file_name), "%sstarbase_ambient.ini", Unknown_B8A950[style]);
 	INIClass ini(file_name);
@@ -4106,7 +4106,7 @@ AvatarAmbientClass *StarbaseInterface::Unknown_642740(StarbaseNPCClass *npc)  //
 		bottom = top + 1;
 	}
 	avatar->Set_Transform(start);
-	avatar->Unknown330 = start;
+	avatar->MoveTransform = start;
 	avatar->Enable_Shadow(true);
 	avatar->Set_Update_Mode(1);
 	avatar->BodyObj->Set_LOD_Bias(1.0f);
@@ -4115,14 +4115,14 @@ AvatarAmbientClass *StarbaseInterface::Unknown_642740(StarbaseNPCClass *npc)  //
 }
 
 // 0x6435E0
-void StarbaseInterface::Unknown_6435E0()
+void StarbaseInterface::Reload_Own_Avatar()
 {
 	Matrix3D tm = UnknownC0.D->Avatar->Get_Transform();
 	UnknownC0.D->Avatar->Remove();
 	UnknownC0.D->Avatar = NULL;
 	unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 	UnknownC0.D->Avatar = Create_Get((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
-	Unknown_63BDB0(tm);
+	Place_Own_Avatar(tm);
 }
 
 
@@ -4174,18 +4174,18 @@ void StarbaseInterface::Unknown_6435E0()
 
 
 // 0x6437A0
-void StarbaseInterface::Unknown_6437A0(int unknown, AvatarDescriptionClass *desc)
+void StarbaseInterface::Recustomize_Avatar(int avatar_id, AvatarDescriptionClass *desc)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 	FAIL_IF(!sclient) return;
-	sclient->Unknown_74C530(unknown);
-	sclient->Unknown_74C3B0(unknown, *desc);
-	UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(unknown);	// NAME 2 builder
+	sclient->Remove_Avatar(avatar_id);
+	sclient->Add_Avatar(avatar_id, *desc);
+	UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(avatar_id);	// NAME 2 builder
 	if (it != UnknownD4.end()) {
 		AvatarClass *avatar = (*it).second->Avatar.Peek();	// NAME 2 builder
-		int flags = (*it).second->Unknown18;	// NAME 2 builder
+		int flags = (*it).second->ActionFlags;	// NAME 2 builder
 		Matrix3D tm = avatar->Get_Transform();
-		Unknown_63D060(unknown);
-		Unknown_63CA50(unknown, tm, flags);
+		Remove_Avatar(avatar_id);
+		Add_Avatar(avatar_id, tm, flags);
 	}
 }

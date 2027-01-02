@@ -102,7 +102,7 @@ void EmoteDataClass::Unknown_7E6860()
 		CurrentEmote = EmoteQueue.front();
 		EmoteQueue.pop();
 		StartTime = Peek_Client()->CurrentTime;
-		if (Peek_Client_Object() != 0 && Peek_Client_Object()->Unknown_6F5A40()) {
+		if (Peek_Client_Object() != 0 && Peek_Client_Object()->Is_PC()) {
 			SoundLibrary::Play_2D_Sound(EmoteSounds[CurrentEmote], 2);
 		} else {
 			Sound = Create_NEW(SoundLibrary::Play_3D_Sound(EmoteSounds[CurrentEmote], Matrix3D(true), 1, 1.0f));

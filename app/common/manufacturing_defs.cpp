@@ -378,7 +378,7 @@ ManufacturingModeBitFlag Mode_To_Bit_Flag(ManufacturingModeEnum mode)	// NAME 2 
 {
 	switch (mode) {
 		case MODE_NONE:			return(MODE_NONE_BF);
-		case MODE_MANUFACTURE:	return(MODE_MANUFACTURE_BF);
+		case MODE_MANUFACTURING:	return(MODE_MANUFACTURING_BF);
 		case MODE_ANALYZE:		return(MODE_ANALYZE_BF);
 		case MODE_DISMANTLE:	return(MODE_DISMANTLE_BF);
 		case MODE_REFINING:		return(MODE_REFINING_BF);
@@ -395,7 +395,7 @@ ManufacturingModeEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)	// NAME 2 
 {
 	switch (flag) {
 		case MODE_NONE_BF:	return(MODE_NONE);
-		case MODE_MANUFACTURE_BF:	return(MODE_MANUFACTURE);
+		case MODE_MANUFACTURING_BF:	return(MODE_MANUFACTURING);
 		case MODE_ANALYZE_BF:	return(MODE_ANALYZE);
 		case MODE_DISMANTLE_BF:	return(MODE_DISMANTLE);
 		case MODE_REFINING_BF:	return(MODE_REFINING);
@@ -405,7 +405,7 @@ ManufacturingModeEnum Bit_Flag_To_Mode(ManufacturingModeBitFlag flag)	// NAME 2 
 	return(MODE_NONE);
 }
 
-inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits) // device (D302): inline-helper, holds 0x845AA0 (written out as a cast: residue 1; the same operator as unknown_4f5570.cpp's; DV5)	// NAME 2 builder [value 2, bits 2]: accumulated flag bits
+inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, unsigned int bits) // needed by 0x845AA0: written out no budget gives its calls  // NAME 2 builder [value 2, bits 2]: accumulated flag bits
 {
 	value = (ManufacturingModeBitFlag)(value | bits);
 	return(value);

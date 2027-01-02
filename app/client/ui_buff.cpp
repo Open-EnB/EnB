@@ -218,7 +218,7 @@ void BuffInterface::Update_Buffs()
 	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 	if (avatar && avatar->AuxData) {
 		float x, y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		const DeltaBuffsClass *buffs = Find_Changed<DeltaBuffsClass>(avatar->AuxData, "BuffArray");	// NAME 2 builder: the ship's 'BuffArray', when changed
 
 		bool shown = false;

@@ -127,7 +127,7 @@ OrbitalObjectClass *OrbitalObjectClass::Create(INIClass &ini, const char *sectio
 	hsv.X = ini.Get_Float(section, "HUE", 0);
 	hsv.Y = ini.Get_Float(section, "SAT", 0);
 	hsv.Z = ini.Get_Float(section, "VAL", 0);
-	orb->Object = ClientObjectClass::Unknown_6F5140(object, client, scale, hsv);
+	orb->Object = ClientObjectClass::Create_Base_Asset_Model(object, client, scale, hsv);
 	G_ASSERT(orb->Object);
 	orb->StartAngle = ini.Get_Float(section, "STARTANGLE", 0);
 	orb->RX = ini.Get_Float(section, "RX", 0);

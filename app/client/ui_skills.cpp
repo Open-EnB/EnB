@@ -197,7 +197,7 @@ void SkillsInterface::Use_Ability(SlotDataGadget *gadget)
 	int ability = skill_render->Ability;
 	if (ability != -1) {
 		if (!abilities.Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Is_Incapacitated()) {
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 		} else {
 			Get_Client()->Send_Packet(&SkillAbilityPacketClass(Get_Client()->Get_Avatar_ID(), 0, ability));
 		}
@@ -246,7 +246,7 @@ void SkillsInterface::On_Drop(SlotDataGadget *gadget)
 		}
 		SlotDrag->Cancel();
 		if (from_slot != -1) {
-			GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
+			GadgetClass *target = GadgetClass::Find_Under_Pointer(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
 			if (target) {
 				UIScutProxyGadgetClass *button = target->As_UIScutProxyGadget();	// NAME 2 builder
 				if (button && ShortcutUI) {

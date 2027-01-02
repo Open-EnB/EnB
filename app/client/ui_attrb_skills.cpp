@@ -356,7 +356,7 @@ void AttributeSkillsInterface::Unknown_54A900()
 		if (skip == 0) {
 			AttributeSkillsGadget *gadget = UnknownC4[index];
 			FAIL_IF(!gadget) continue;
-			gadget->Unknown_28(&Layer);
+			gadget->Set_Layer(&Layer);
 			if (gadget->Unknown_6645A0(level, level < 9)) {
 				skip = 1;
 			}
@@ -445,7 +445,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 		SkillsInterface::Deactivate();
 	}
 	Unknown_54B050();
-	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Get_Loaded_Avatar_Object(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
 		SkillDataClass *list = Get_Skill_Data();
@@ -588,7 +588,7 @@ void AttributeSkillsInterface::Unknown_54B370()
 // 0x54B400
 void AttributeSkillsInterface::Unknown_54B400()
 {
-	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Get_Loaded_Avatar_Object(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
 		UnknownFC->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);

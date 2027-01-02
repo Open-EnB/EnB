@@ -135,7 +135,7 @@ bool UIAnimProcessClass::Unknown_08(float time)
 	FAIL_IF(!anim) return(false);
 	float rate = anim->Get_Frame_Rate();
 	float frame = AnimComboData->Get_Frame();
-	if (FastAnim && Unknown_42EC60(0x10, 0) && Unknown_42EC60(0x11, 0) && Unknown_42EC60(0x12, 0)) {
+	if (FastAnim && Is_Key_Down(0x10, 0) && Is_Key_Down(0x11, 0) && Is_Key_Down(0x12, 0)) {
 		rate *= 4.0;
 	}
 	float step;

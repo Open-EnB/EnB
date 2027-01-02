@@ -127,7 +127,7 @@ void VaultInterface::One_Time()	// NAME 1 neutral
 		InterfaceMesh = NULL;
 		return;
 	}
-	int first = ((GadgetClass *)first_bttn)->Unknown0C;
+	int first = ((GadgetClass *)first_bttn)->SortOrder;  // NAME 2 builder
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(VaultButtonNames[i]);
@@ -276,7 +276,7 @@ void VaultInterface::Change_Sort(bool reverse)
 		} else {
 			_snprintf(buffer, sizeof(buffer), "Sorting Vault by %s", sort_name.c_str());
 		}
-		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+		Client->As_Space_Client()->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 		Client->Send_Packet(&InvSortPacketClass(Client->Get_Avatar_ID(), (InventoryEnum)3, sort1, sort2, sort3, SortReverse));
 		if (reverse) {
 			OptionBoolClass *option = options->Find_Bool("Inv_Sort_Vault_Reverse");  // NAME 2 builder

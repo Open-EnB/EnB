@@ -39,7 +39,7 @@ void LandCameraControllerClass::Start()
 	Unknown_793CE0();
 	Unknown10 = Client->CurrentTime;
 	Unknown14 = Client->Next_Local_ID();
-	EffectClass *effect = Unknown_6E9490(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(0x16A, Unknown14, 4000, Unknown10, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);	// NAME 2 builder
 
 
 
@@ -104,7 +104,7 @@ void LandCameraControllerClass::Stop()
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
 	if (effect) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 	}
 }
 
@@ -121,8 +121,8 @@ void LandCameraControllerClass::Unknown_793CE0()
 		return;
 	}
 	Matrix3D tm;
-	Vector3 target_pos = target->Unknown_24();
-	Vector3 ship_pos = ship->Unknown_24();
+	Vector3 target_pos = target->Get_World_Position();	// NAME 2 builder
+	Vector3 ship_pos = ship->Get_World_Position();	// NAME 2 builder
 	float radius = target->Get_Radius();
 	Vector3 dir = ship_pos - target_pos;
 	dir.Normalize();

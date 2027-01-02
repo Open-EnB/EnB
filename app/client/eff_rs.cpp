@@ -31,9 +31,9 @@ Vector3 RenderStateEffectClass::Get_Closest_Position(const Vector3 &)
 }
 
 // 0x6F03C0
-void RenderStateEffectClass::Unknown_18()
+void RenderStateEffectClass::On_Start()
 {
-	UnaryEffectClass::Unknown_18();
+	UnaryEffectClass::On_Start();
 	if (SourceObject && RenderStateID >= 0) {
 		RenderObjClass *robj = SourceObject->Get_Render_Object();
 		if (robj) {

@@ -60,13 +60,13 @@ bool CamCtlGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, un
 				dy = -1.0f;
 			}
 			unsigned int keys = 0;
-			if (Unknown_42EC60(0x10, 0)) {
+			if (Is_Key_Down(0x10, 0)) {
 				keys = 0x100;
 			}
-			if (Unknown_42EC60(0x11, 0)) {
+			if (Is_Key_Down(0x11, 0)) {
 				keys |= 0x200;
 			}
-			if (Unknown_42EC60(0x12, 0)) {
+			if (Is_Key_Down(0x12, 0)) {
 				keys |= 0x400;
 			}
 			Control->Unknown_00(dx, dy, keys);

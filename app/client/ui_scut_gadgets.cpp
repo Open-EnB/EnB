@@ -67,7 +67,7 @@ ShortcutGadgetsInterface::ShortcutGadgetsInterface(const std::string &name, Spac
 	Unknown_8B44E0(sclient->Ticket.Character_ID, id);
 	Section = std::string(id) + "_" + name;
 	Init_Name(sclient);
-	Load(SavedShortcuts);
+	Load(Restore);
 }
 
 // @0x613A20
@@ -101,7 +101,7 @@ void ShortcutGadgetsInterface::Clear_UI()
 int ShortcutGadgetsInterface::Get_State()
 {
 	if (ShortcutUI && ShortcutUI->Is_Active()) {
-		return (SavedShortcuts.size() != 0) ? STATE_NOT_RESTORED : STATE_RESTORED;
+		return (Restore.size() != 0) ? STATE_NOT_RESTORED : STATE_RESTORED;
 	}
 	return STATE_NO_UI;
 }
@@ -133,13 +133,13 @@ bool ShortcutGadgetsInterface::Restore_Shortcuts()
 
 
 	FAIL_IF(Get_State() != STATE_NOT_RESTORED) return(true);
-	bool restored = Restore(SavedShortcuts);
-	SavedShortcuts.clear();
+	bool restored = Restore_Shortcut_List(Restore);	// NAME 2 builder: what it returns
+	Restore.clear();
 	return(restored);
 }
 
 // @0x614040
-bool ShortcutGadgetsInterface::Restore(const std::list<ShortcutDataStruct> &list)
+bool ShortcutGadgetsInterface::Restore_Shortcut_List(const std::list<ShortcutDataStruct> &list)
 {
 	bool restored = false;
 	for (std::list<ShortcutDataStruct>::const_iterator it = list.begin(); it != list.end(); ++it) {
@@ -249,8 +249,8 @@ bool ShortcutGadgetsInterface::Delete_Shortcut(int scut)
 // @0x614730
 void ShortcutGadgetsInterface::Delete_Shortcuts()
 {
-	Build(SavedShortcuts);
-	Save(SavedShortcuts);
+	Build(Restore);
+	Save(Restore);
 	int lp = ShortcutGadgets.size();	// NAME 2 builder: next index in reverse order
 	while (lp--) {
 		Delete_Shortcut(lp);
@@ -452,4 +452,6 @@ void ShortcutGadgetsInterface::Init_Name(ClientClass *client)
 **	vector's _Ucopy 0x615770, _Ufill 0x6157B0, std::copy 0x6157F0, std::_Construct 0x615830 (ShortcutDataStruct) and 0x6159F0 (a pointer).
 **	Set_UI calls Delete_Shortcut at 0x614660. Clear_UI inlines that loop body and calls std::copy at 0x6157F0.
 **	Both inline Delete_Shortcuts, whose own body at 0x614730 also inlines the copy.
+**	0x614360 against the 2002 build (0x5E7990), 2027-01-01: with that body's plain test of Restore.size() in place of
+**	Get_State(), push_back inlines the vector's second size() as it does there (inlinetrace.py).
 */

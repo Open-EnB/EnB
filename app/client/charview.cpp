@@ -384,10 +384,10 @@ int CharacterViewClass::Render(bool on)
 	Unknown_67C530();
 
 	if (AvatarRObj) {
-		AvatarRObj->Unknown_1C4();
+		AvatarRObj->Update_Avatar();
 	}
 	if (NarratorRObj) {
-		NarratorRObj->Unknown_1C4();
+		NarratorRObj->Update_Avatar();
 		Unknown_67B090();
 		Unknown_67B120();
 
@@ -417,7 +417,7 @@ int CharacterViewClass::Render(bool on)
 	}
 	for (int i = 0; i < 2; i++) {
 		if (PlatformAvatars[i]) {
-			PlatformAvatars[i]->Unknown_1C4();
+			PlatformAvatars[i]->Update_Avatar();
 		}
 	}
 
@@ -550,7 +550,7 @@ void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 			AvatarRObj->Set_Update_Mode(1);
 			AvatarRObj->Set_Head_Mode(false);
 
-			AvatarRObj->Unknown232 = true;
+			AvatarRObj->IsFidgetDisabled = true;
 		}
 		TheDX8MeshRenderer.Invalidate();
 	}
@@ -954,7 +954,7 @@ void CharacterViewClass::Unknown_67B390(int race, int profession)
 				PlatformAvatars[i]->Set_Update_Mode(1);
 				PlatformAvatars[i]->Trigger_Teleport(4);
 				PlatformAvatars[i]->Set_Head_Mode(false);
-				PlatformAvatars[i]->Unknown232 = true;
+				PlatformAvatars[i]->IsFidgetDisabled = true;
 			}
 		}
 	}

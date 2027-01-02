@@ -34,9 +34,9 @@ class PassEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+sonnet: eff
 public:
 	PassEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1);	// 0x6ED6C0 (flag 0x80 set)  // NAME 3 agree qwen+sonnet [client 3 agree, id 5 thunk confirmed, start_time 3 agree, duration 3 agree, cycle_time 3 agree, pass 1 neutral, projection0 1 neutral, projection1 1 neutral]: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12)
 	virtual Vector3 Get_Closest_Position(const Vector3 &position);	// +0x08 0x6EDB70 (Transform's translation)  // NAME 5 thunk confirmed [position 2]; was Unknown_08
-	virtual void Unknown_18();							// +0x18 0x6EDC00 (the pass onto the model's render hook, the projections sized; FAIL_IF '!rend_hook' l.89)
-	virtual void Unknown_1C();							// +0x1C 0x6EE260 (the texture transforms from the camera; FAIL_IF '!Camera' l.196, '!texture' l.210 / l.238)
-	virtual void Unknown_20();							// +0x20 0x6EEB90 (the pass off the render hook; FAIL_IF '!rend_hook' l.277)
+	virtual void On_Start();							// +0x18 0x6EDC00 (the pass onto the model's render hook, the projections sized; FAIL_IF '!rend_hook' l.89)	// NAME 2 builder; was Unknown_18
+	virtual void On_Update();							// +0x1C 0x6EE260 (the texture transforms from the camera; FAIL_IF '!Camera' l.196, '!texture' l.210 / l.238)	// NAME 2 builder; was Unknown_1C
+	virtual void On_End();							// +0x20 0x6EEB90 (the pass off the render hook; FAIL_IF '!rend_hook' l.277)	// NAME 2 builder; was Unknown_20
 
 	void Set_Projection_Scale(const Vector2 &scale, unsigned stage);	// 0x6EDBB0 (FAIL_IF 'stage > 1' l.69)  // NAME 3 agree qwen+sonnet [scale 3 agree]; was Unknown_6EDBB0: what it sets; stage: the FAIL_IF's
 	void Set_Emitters_Invisible(const RefCountPtr<RenderObjClass> &robj, bool invisible);	// 0x6EECD0 (the particle emitters in the model and its sub-objects hidden or shown; FAIL_IF '!robj' l.288)  // NAME 3 agree qwen+sonnet [invisible 3 agree]; was Unknown_6EECD0: ParticleEmitterClass::Set_Invisible's; robj: the FAIL_IF's

@@ -131,7 +131,7 @@ bool LogoffConfirmationPacketClass::Process_Packet(void *instance)  // NAME 5 th
 {
 	WWPROFILE("LogoffConfirmationPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder: client cast
-	sclient->Unknown_743290();
+	sclient->Finish_Logoff();
 	return(true);
 }
 
@@ -141,7 +141,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 	WWPROFILE("StartPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	sclient->PlayerID = Get_Player_ID();
-	sclient->Unknown_745160();
+	sclient->Finish_Initializing();
 	sclient->LoadingView->Stop_Loading();
 	sclient->Send_Packet(&RequestTimePacketClass());
 	sclient->Send_Packet(&StartAckPacketClass(PlayerID));
@@ -218,7 +218,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 
 	RenderObjClass *robj;
 	if (Type != 8) {
-		robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, HSV);
+		robj = ClientObjectClass::Create_Base_Asset_Model(BaseAsset, sclient, Scale, HSV);
 	} else {
 		robj = new LightClass(LightClass::POINT);
 	}
@@ -227,7 +227,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 		robj->Set_LOD_Bias(0.1f);
 	}
 	obj->Set_Render_Object(robj, BaseAsset, Scale);
-	obj->Unknown_04(BaseAsset);
+	obj->Read_Mount_Points(BaseAsset);
 	sclient->Add_Object(obj);
 	if (Type == 10) {
 		NebulaInfluenceClass *nebula = new NebulaInfluenceClass(sclient, --sclient->LocalIDCounter, robj);
@@ -311,7 +311,7 @@ bool SubPartsPacket::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		object->Unknown_6FEF70(this);
+		object->Set_Sub_Parts(this);
 	}
 	return(true);
 }
@@ -320,7 +320,7 @@ bool SubPartsPacket::Process_Packet(void *instance)
 bool AvatarDescPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("AvatarDescPacketClass::Process_Packet()");
-	((ClientClass *)instance)->As_Space_Client()->Unknown_74C3B0(GameID, Desc);
+	((ClientClass *)instance)->As_Space_Client()->Add_Avatar(GameID, Desc);
 	return(true);
 }
 
@@ -369,7 +369,7 @@ bool ConstantPositionalUpdatePacketClass::Process_Packet(void *instance)
 
 
 
-static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// device (D302): inline-helper, holds 0x733DC0 0x734130 (written out: residue 12 / 17; DV5)	// NAME 1 neutral [avg 2, count 2, window 2, delta 2]: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
+static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// needed by 0x733DC0 / 0x734130: the client reloads +0x10CC after the count's store, so the two came by reference; as reference locals in place the calls of 0x734130 miss its budget  // NAME 1 neutral [avg 2, count 2, window 2, delta 2]: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
 
 // 0x733DC0
 bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
@@ -611,7 +611,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	UnaryEffectClass *target = effect->As_Unary_Effect();
 	if (target) {
@@ -639,7 +639,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass((unsigned)TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, 1.0f, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	UnaryEffectClass *target = effect->As_Unary_Effect();
 	if (target) {
@@ -666,12 +666,12 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
@@ -681,7 +681,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 		} else {
 			binary->Flags &= ~0x2000;
 		}
-		binary->Unknown_6E82A0(Unknown36, Unknown34, TargetOffset);
+		binary->Compute_Target_Offset(Unknown36, Unknown34, TargetOffset);
 	} else {
 
 		Message_Error("A/V Effects", "", __FILE__, __LINE__, "A non-binary effect descriptor %d was given for an effect between two objects", EffectDescID);
@@ -704,12 +704,12 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
@@ -720,7 +720,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		if (Unknown34 != 0 && target_binary) {
 			Vector3 other = target_binary->TargetPosition; position = position * 0.5f + other * 0.5f;
 		}
-		binary->Unknown_38(position);
+		binary->Set_Target_Position(position);
 	} else {
 
 
@@ -755,12 +755,12 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, 0, time, sclient, Scale, HSVShift, Speedup, DurationLinkedEffectDescID, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, 0, time, sclient, Scale, HSVShift, Speedup, DurationLinkedEffectDescID, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
@@ -770,7 +770,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 		} else {
 			binary->Flags &= ~0x2000;
 		}
-		binary->Unknown_6E82A0(Unknown36, Unknown34, TargetOffset);
+		binary->Compute_Target_Offset(Unknown36, Unknown34, TargetOffset);
 	} else {
 
 		Message_Error("A/V Effects", "", __FILE__, __LINE__, "A non-binary effect descriptor %d was given for a duration-linked effect between two objects", EffectDescID);
@@ -794,16 +794,16 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	int time = (DurationClass(TimeStamp) - sclient->ServerTimeOffset).Get();
 	int duration = Duration >= 0 ? Duration : -1;
-	EffectClass *effect = Unknown_6E9490(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);
+	EffectClass *effect = Create_Effect(EffectDescID, EffectID, duration, time, sclient, Scale, HSVShift, Speedup, -1, 0);	// NAME 2 builder
 	FAIL_IF(!effect) return(true);
 	BinaryEffectClass *binary = effect->As_Binary_Effect();
 	if (binary) {
 		if (!SourceLego.Is_Empty()) {
-			binary->Unknown_2C(SourceGameID, SourceLego);
+			binary->Set_Source_Lego(SourceGameID, SourceLego);
 		} else {
 			binary->Set_Source_Object_ID(SourceGameID);
 		}
-		binary->Unknown_38(TargetPoint);
+		binary->Set_Target_Position(TargetPoint);
 	} else {
 
 
@@ -824,7 +824,7 @@ bool RemoveEffectPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	EffectClass *effect = sclient->Get_Effect(EffectID);
 	if (effect) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 	}
 	return(true);
 }
@@ -838,7 +838,7 @@ bool DecalPacketClass::Process_Packet(void *instance)
 	if (object) {
 		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
-			Unknown_80E8C0(model, Decals, sclient->Unknown1334);
+			Unknown_80E8C0(model, Decals, sclient->DecalLibrary);
 			model->Release_Ref();
 		}
 	}
@@ -885,12 +885,12 @@ bool RemovePacketClass::Process_Packet(void *instance)
 	WWPROFILE("RemovePacketClass::Process_Packet()");
 	ClientClass *client = (ClientClass *)instance;
 	if (!client->As_Space_Client()->Is_In_Space()) {
-		client->As_Space_Client()->Unknown_74C530(GameID);
+		client->As_Space_Client()->Remove_Avatar(GameID);
 	}
 	ClientObjectClass *object = client->Find_Object(GameID);
 	client->Remove_Object(GameID);
 	if (object) {
-		object->Unknown_08();
+		object->Detach_All_Children();
 		delete object;
 	}
 	return(true);
@@ -942,7 +942,7 @@ bool MessageStringPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("MessageStringPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown_74D990(Color, String, 0);
+	sclient->Show_Message(Color, String, 0);
 	return(true);
 }
 
@@ -954,10 +954,10 @@ bool MessageTimePacketClass::Process_Packet(void *instance)
 	char buffer[64];
 	sprintf(buffer, "Server Time: %s", ctime(&Time));
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown_74D990(Color, buffer, 0);
+	sclient->Show_Message(Color, buffer, 0);
 	time(&now);
 	sprintf(buffer, "Local Time: %s", ctime(&now));
-	sclient->Unknown_74D990(Color, buffer, 0);
+	sclient->Show_Message(Color, buffer, 0);
 	return(true);
 }
 
@@ -1077,7 +1077,7 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)  // NAME 5 [in
 {
 	WWPROFILE("MessageChatstreamPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	AvatarClass *avatar = sclient->Unknown_74C840(ShipID);  // NAME 2 builder
+	AvatarClass *avatar = sclient->Get_Loaded_Avatar_Object(ShipID);  // NAME 2 builder
 	if (avatar) {
 		avatar->Play_Chat_Stream(ChatString, Chatsize, true);
 		if (Color == 3 || Color == 4) {
@@ -1098,7 +1098,7 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)  // NAME 5 [in
 					_snprintf(text, len, "%s (group): ", name.c_str());
 				}
 				avatar->Get_Chat_Stream()->Get_Text(text);
-				sclient->Unknown_74D990(Color, text, 0);
+				sclient->Show_Message(Color, text, 0);
 				delete [] text;
 				SoundLibrary::Play_2D_Sound("private_message_beep", 2);
 			}
@@ -1246,11 +1246,11 @@ bool ChangeBaseAssetPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, HSVShift);	// NAME 1 neutral [robj 1]: a filler kept (the new model)
+		RenderObjClass *robj = ClientObjectClass::Create_Base_Asset_Model(BaseAsset, sclient, Scale, HSVShift);	// NAME 1 neutral [robj 1]: a filler kept (the new model)
 		object->Set_Render_Object(robj, BaseAsset, Scale);
 		robj->Release_Ref();
-		if (object->Unknown_6F5A40() && sclient->Is_In_Space()) {
-			sclient->Unknown_74D950();
+		if (object->Is_PC() && sclient->Is_In_Space()) {
+			sclient->Request_Ship_Rebuild();
 		}
 	}
 	return(true);
@@ -1397,14 +1397,14 @@ bool ServerHandoffPacketClass::Process_Packet(void *instance)
 	Unknown_Log("HANDOFF:INF", "Received ServerHandoff packet to: %d", Ticket.Unknown18);
 	SpaceClientClass *client = (SpaceClientClass *)instance;
 	G_ASSERT(client);
-	client->Unknown_745750();
+	client->Reset_For_Handoff();
 	client->MainView->Unknown_513FC0();
 	client->HeightMap = 0;
 	client->LagAccumulator = 0;
 	client->IsInitializing = true;
 	client->ServerTimeOffset = 0;
 	client->Unknown10D0 = 0;
-	client->Unknown12D4 = 4;
+	client->ExitCode = 4;
 	client->Ticket = Ticket;
 	client->LoadingView->Unknown_691830(Source_Sector, Source_System, Name, System);
 	return(true);
@@ -1430,13 +1430,13 @@ bool SetClientTypePacketClass::Process_Packet(void *instance)
 	Unknown_Log("HANDOFF:INF", "Client type set to %d", Type);
 	switch (Type) {
 		case 0:
-			sclient->Unknown_745F30(0);
+			sclient->Set_View_Mode(0);
 			break;
 		case 1:
-			sclient->Unknown_745F30(1);
+			sclient->Set_View_Mode(1);
 			break;
 		case 2:
-			sclient->Unknown_745F30(5);
+			sclient->Set_View_Mode(5);
 			break;
 		default:
 			G_ASSERT(0);
@@ -1469,9 +1469,9 @@ bool ServerParametersPacketClass::Process_Packet(void *instance)
 	sclient->ImpulseRate = ImpulseRate;
 	sclient->DecayRates.X = DecayVelocity;
 	sclient->DecayRates.Y = DecaySpin;
-	sclient->Unknown_745000(BackdropBaseAsset);
+	sclient->Set_Backdrop_Base_Asset(BackdropBaseAsset);
 	sclient->MainView->Unknown_513700(SectorNum);
-	sclient->Unknown_750A70(SectorNum);
+	sclient->Set_Sector(SectorNum);
 	switch (sclient->ViewMode) {
 		case 1:
 			sclient->MainView->Unknown_5137F0(SectorNum);
@@ -1491,10 +1491,10 @@ bool ModeChangePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	switch (Mode) {
 		case 0:
-			sclient->Unknown_74B600();
+			sclient->Show_HUD();
 			break;
 		case 1:
-			sclient->Unknown_74B640();
+			sclient->Hide_HUD();
 			break;
 	}
 	return(true);
@@ -1518,7 +1518,7 @@ bool StarbaseSetPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	switch (Action) {
 		case 0:
-			sclient->Unknown_74B680(0, StarbaseID);
+			sclient->Enter_Starbase(0, StarbaseID);
 			break;
 		case 1:
 		{
@@ -1540,7 +1540,7 @@ bool StarbaseSetPacketClass::Process_Packet(void *instance)
 					G_ASSERT(!"Bad exit mode in StarbaseSetPacketClass::Process_Packet()");
 					break;
 			}
-			sclient->Unknown_74BA30(0, StarbaseID, mode);
+			sclient->Leave_Starbase(0, StarbaseID, mode);
 			break;
 		}
 	}
@@ -1552,7 +1552,7 @@ bool StarbaseTowPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("StarbaseTowPacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
-	sclient->Unknown_74B680(0, StarbaseID1);
+	sclient->Enter_Starbase(0, StarbaseID1);
 	return(true);
 }
 
@@ -1596,7 +1596,7 @@ bool LoungeNPCPacketClass::Process_Packet(void *instance)
 	WWPROFILE("LoungeNPCPacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
-		sclient->StarbaseView->Unknown_6A0FD0(this);
+		sclient->StarbaseView->Load_Starbase_Info(this);
 	}
 	return(true);
 }
@@ -1606,8 +1606,8 @@ bool TalkTreePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("TalkTreePacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
-	if (sclient->Unknown1298) {
-		sclient->Unknown1298->Process_Packet(this);
+	if (sclient->CurrentTalkTree) {
+		sclient->CurrentTalkTree->Process_Packet(this);
 	}
 	return(true);
 }
@@ -1617,8 +1617,8 @@ bool TalkTreeActionPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("TalkTreeActionPacketClass::Process_Packet(void * instance)");
 	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
-	if (sclient->Unknown1298) {
-		sclient->Unknown1298->Unknown_64D230(Action);
+	if (sclient->CurrentTalkTree) {
+		sclient->CurrentTalkTree->Unknown_64D230(Action);
 	}
 	return(true);
 }
@@ -1777,7 +1777,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 		}
 	} else if (Source == avatar_id) {
 		if (damage_text) {
-			damage_text->Unknown_6D8780(320.0f, 240.0f);
+			damage_text->Set_Coordinate_Scale(320.0f, 240.0f);
 			int id = -(--sclient->LocalIDCounter);
 			Unknown6EF4C0EffectClass *effect = new Unknown6EF4C0EffectClass(sclient, id, time, 2000, 0, damage_text, Vector2(0.0f, 0.1f), Vector3(0.0f, 0.0f, 0.0f));
 			effect->Set_Source_Object_ID(Victim);
@@ -1785,7 +1785,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 			sclient->Add_Effect((EffectClass *)effect, mainview->Unknown_48(), mainview->Unknown_7C());
 		}
 		if (header_text) {
-			header_text->Unknown_6D8780(320.0f, 240.0f);
+			header_text->Set_Coordinate_Scale(320.0f, 240.0f);
 			int id = -(--sclient->LocalIDCounter);
 			Unknown6EF4C0EffectClass *effect = new Unknown6EF4C0EffectClass(sclient, id, time, 2000, 0, header_text, Vector2(0.0f, 0.2f), Vector3(0.0f, 0.0f, 0.0f));
 			effect->Set_Source_Object_ID(Victim);
@@ -1888,7 +1888,7 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 bool ManufactureSetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ManufactureSetPacketClass::Process_Packet(void * instance)");
-	((ClientClass *)instance)->As_Space_Client()->Unknown1328 = ManufactureID;
+	((ClientClass *)instance)->As_Space_Client()->ManufactureID = ManufactureID;
 	return(true);
 }
 
@@ -2086,9 +2086,9 @@ bool TradePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: t
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
-			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;  // NAME 2 builder
-			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
-			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
+			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Set_Action_Flags(8); break;  // NAME 2 builder
+			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
+			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;
 			case 4: trade->Unknown_5E2F70(false); break;
 			case 5: trade->Unknown_5E3050(true); break;
@@ -2121,14 +2121,14 @@ bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instan
 			break;
 		case 4:
 			sclient->CameraManager->Set_Bit(6);
-			{ int id = GameID; sclient->Unknown13BC = id; }  // NAME 2 builder
-			sclient->Get_Ship()->Unknown_6FC950(true);
+			{ int id = GameID; sclient->StargateID = id; }  // NAME 2 builder
+			sclient->Get_Ship()->Set_Ignore_Warp_State(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			break;
 		case 5:
 			sclient->CameraManager->Set_Bit(0x0A);
 			{ int id = GameID; sclient->DockTargetID = id; }  // NAME 2 builder
-			sclient->Get_Ship()->Unknown_6FC950(true);
+			sclient->Get_Ship()->Set_Ignore_Warp_State(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			SoundLibrary::Play_2D_Sound("Docking_Init", 2);
 			if (sclient->MusicManager) {
@@ -2320,7 +2320,7 @@ bool StarbaseAvatarUpdatePacketClass::Process_Packet(void *instance)
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	int room;  // NAME 2 builder: the starbase's room (a named result, D303 source)
 	if (!starbase || (room = starbase->Room) != Room || !starbase->Active) return(true);
-	starbase->Unknown_63E5C0(AvatarID, Orient, &Vector3(Unknown14, Unknown18, Unknown1C), ActionFlag);
+	starbase->Update_Starbase_Avatar(AvatarID, Orient, &Vector3(Unknown14, Unknown18, Unknown1C), ActionFlag);
 	return(true);
 }
 
@@ -2335,7 +2335,7 @@ bool StarbaseAvatarRoomUpdatePacketClass::Process_Packet(void *instance)
 	if (!sclient->StarbaseView) return(true);
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 	if (!starbase || !starbase->Active) return(true);
-	starbase->Unknown_63CF30(AvatarID, NewRoom);
+	starbase->Change_Avatar_Room(AvatarID, NewRoom);
 	return(true);
 }
 
@@ -2403,9 +2403,9 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 		char buffer[128];
 		_snprintf(buffer, sizeof(buffer), "%3d : %s : %s", it->Unknown00, it->Unknown08, ctime((time_t *)&it->Unknown04));
 		buffer[strlen(buffer) - 1] = 0;
-		sclient->Unknown_74D990(CHAT_TYPE_TIP, buffer, 0);
+		sclient->Show_Message(CHAT_TYPE_TIP, buffer, 0);
 	}
-	sclient->Unknown_74D990(CHAT_TYPE_TIP, "Usage: /mail read X or /mail delete X", 0);
+	sclient->Show_Message(CHAT_TYPE_TIP, "Usage: /mail read X or /mail delete X", 0);
 	return(true);
 }
 
@@ -2418,12 +2418,12 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 	sclient->Print(6, "From: %s", Unknown10);
 	_snprintf(sent, sizeof(sent), "Sent: %s", ctime((time_t *)&Unknown0C));
 	sent[strlen(sent) - 1] = 0;
-	sclient->Unknown_74D990(CHAT_TYPE_TIP, sent, 0);
+	sclient->Show_Message(CHAT_TYPE_TIP, sent, 0);
 	Wstring line;  // NAME 2 builder
 	Wstring text(Unknown54);  // NAME 2 builder
 	int pos = text.getToken(0, "\r\n", line);  // NAME 2 builder
 	while (pos != -1) {
-		sclient->Unknown_74D990(CHAT_TYPE_TIP, line.get(), 0);
+		sclient->Show_Message(CHAT_TYPE_TIP, line.get(), 0);
 		pos = text.getToken(pos, "\r\n", line);
 	}
 	return(true);
@@ -2483,7 +2483,7 @@ bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance
 // All five panel events turn +0x10 into a bool (0x73B8DA, 0x73BAAB, 0x73C03C, 0x73C172, 0x73C2D2).
 static inline bool Is_Chat_Event_Flag_Set(const ClientChatEventPacketClass *event) { return(event->Unknown10 != 0); }  // NAME 2 builder [event 2]: the +0x10 flag passed to the chat panel
 // The '<S>' group symbol message carries the CONTEXT flag (0x64AD73, 0x64B33B, 0x596F1D), the name up to '`', then the symbol. 0x597164 stores the flag after lookup by name.
-static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// device (D302): inline-helper, holds 0x73F680 0x73B150 (DV2 2026-12-09: written in place the full verify loses the range constructor 0x73F680 outright, cpacket's out-of-line copy, and 0x73B150 goes from res 134 to 175, frame 0x568 against the client's 0x558; one site, no out-of-line copy)
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Show_Member_Symbol(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the CONTEXT flag (0 / 1), the name's end ('`'), the member's name	// needed by 0x73B150: its string range constructor (cost 65) stays out and ~WWProfileSampleClass (53) goes in, which no budget gives in one body
 
 
 // 0x73B150
@@ -2520,12 +2520,12 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	switch (Unknown0C) {
 		case 1:
 			_snprintf(buffer, sizeof(buffer), "%s logged in.", from);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 2:
 			_snprintf(buffer, sizeof(buffer), "%s logged out.", from);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 11:
@@ -2534,40 +2534,40 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 
 		case 3:
 			if (!strnicmp(chan, "Sector", 6)) {
-				sclient->Unknown_74D990(CHAT_TYPE_BROADCAST, (char *)text, 0);
-				sclient->Unknown_750F70(name, 2);
+				sclient->Show_Message(CHAT_TYPE_BROADCAST, (char *)text, 0);
+				sclient->Show_Chat_Event(name, 2);
 			} else if (!strnicmp(chan, "Group", 5)) {
 				_snprintf(buffer, sizeof(buffer), "[%s] %s: %s", chan, from, text);
-				sclient->Unknown_74D990(CHAT_TYPE_GROUP, buffer, 0);
-				sclient->Unknown_750F70(name, 4);
+				sclient->Show_Message(CHAT_TYPE_GROUP, buffer, 0);
+				sclient->Show_Chat_Event(name, 4);
 			} else if (!strnicmp(chan, "Guild", 5)) {
 				_snprintf(buffer, sizeof(buffer), "[%s] %s: %s", chan, from, text);
-				sclient->Unknown_74D990(CHAT_TYPE_GUILD, buffer, 0);
-				sclient->Unknown_750F70(name, 8);
+				sclient->Show_Message(CHAT_TYPE_GUILD, buffer, 0);
+				sclient->Show_Chat_Event(name, 8);
 			} else {
 				_snprintf(buffer, sizeof(buffer), "[%s] %s: %s", chan, from, text);
 				if (!stricmp(chan, "General")) {
-					sclient->Unknown_750F70(name, 9);
+					sclient->Show_Chat_Event(name, 9);
 				} else if (!stricmp(chan, "Out of Context")) {
-					sclient->Unknown_750F70(name, 10);
+					sclient->Show_Chat_Event(name, 10);
 				} else if (!stricmp(chan, "Market")) {
-					sclient->Unknown_750F70(name, 12);
+					sclient->Show_Chat_Event(name, 12);
 				} else if (!stricmp(chan, "New Players")) {
-					sclient->Unknown_750F70(name, 11);
+					sclient->Show_Chat_Event(name, 11);
 				} else if (atoi(chan) > 0) {
-					sclient->Unknown_750F70(name, 13);
+					sclient->Show_Chat_Event(name, 13);
 				} else if (!stricmp(chan, "Terran") || !stricmp(chan, "Jenquai") || !stricmp(chan, "Progen")) {
-					sclient->Unknown_750F70(name, 14);
+					sclient->Show_Chat_Event(name, 14);
 				} else {
-					sclient->Unknown_750F70(name, 15);
+					sclient->Show_Chat_Event(name, 15);
 				}
 				break;
 			}
 			return(true);
 
 		case 5:
-			sclient->Unknown_74D990(CHAT_TYPE_LOCAL, (char *)text, 0);
-			sclient->Unknown_750F70(name, 7);
+			sclient->Show_Message(CHAT_TYPE_LOCAL, (char *)text, 0);
+			sclient->Show_Chat_Event(name, 7);
 			return(true);
 
 		case 4:
@@ -2576,7 +2576,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				ClientObjectClass *object;  // NAME 2 builder
 				unsigned id;  // NAME 2 builder
 				if (Unknown78 && (object = sclient->Find_Object(name)) != NULL &&
-					(avatar = sclient->Unknown_74C840(id = object->Get_Game_ID())) != NULL) {
+					(avatar = sclient->Get_Loaded_Avatar_Object(id = object->Get_Game_ID())) != NULL) {
 					int length = Unknown78;  // NAME 2 builder
 					char *stream = Unknown74;  // NAME 2 builder
 					avatar->Play_Chat_Stream(stream, length, true);
@@ -2585,13 +2585,13 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 					if (sclient->Get_Avatar_ID() == id ||
 						!avatar->Get_Chat_Stream()->Has_Text()) return(true);
 					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);
-					sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);
-					sclient->Unknown_750F70(name, 3);
+					sclient->Show_Message(CHAT_TYPE_TELL, buffer, 0);
+					sclient->Show_Chat_Event(name, 3);
 				} else {
 					panel->Unknown_565D80(Unknown14.c_str());
 					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);
-					sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);
-					sclient->Unknown_750F70(name, 3);
+					sclient->Show_Message(CHAT_TYPE_TELL, buffer, 0);
+					sclient->Show_Chat_Event(name, 3);
 				}
 				SoundLibrary::Play_2D_Sound("private_message_beep", 2);
 				if (sclient->ChatPanel) sclient->ChatPanel->Unknown_565D80(name);
@@ -2629,35 +2629,35 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 		case 19:
 			if (options) options->Unknown_5DA780(Get_Unknown54());
 			_snprintf(buffer, sizeof(buffer), "%s is now ignoring %s.", from, text);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 20:
 			if (options) options->Remove_Player(Get_Unknown54());
 			_snprintf(buffer, sizeof(buffer), "%s is no longer ignoring %s.", from, text);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 21:
 			if (friends) friends->Add_Friend(Get_Unknown54(), Get_Unknown64());
 			_snprintf(buffer, sizeof(buffer), "%s is now friends with %s.", from, text);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 22:
 			if (friends) friends->Remove_Player(Get_Unknown54());
 			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", from, text);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 27:
 			_snprintf(buffer, sizeof(buffer), "%s has been gagged by GM %s.", text, name);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 28:
 			_snprintf(buffer, sizeof(buffer), "GM %s has removed the gag on %s.", name, text);
-			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 
 		case 12:
@@ -2722,12 +2722,12 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 
 		case 25:
 			_snprintf(buffer, sizeof(buffer), "Only members of your Friends List may see if you are online.");
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 			return(true);
 
 		case 26:
 			_snprintf(buffer, sizeof(buffer), "All players may see you on their Friends List.");
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 			return(true);
 
 		default:
@@ -2736,19 +2736,19 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 
 	if (buffer[0]) {
 		if (!stricmp(chan, "General")) {
-			sclient->Unknown_74D990(CHAT_TYPE_GENERAL_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_GENERAL_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "Out of Context")) {
-			sclient->Unknown_74D990(CHAT_TYPE_OOC_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_OOC_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "Market")) {
-			sclient->Unknown_74D990(CHAT_TYPE_MARKET_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_MARKET_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "New Players")) {
-			sclient->Unknown_74D990(CHAT_TYPE_NEWBIE_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_NEWBIE_CHANNEL, buffer, 0);
 		} else if (atoi(chan) > 0) {
-			sclient->Unknown_74D990(CHAT_TYPE_PRIVATE_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_PRIVATE_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "Terran") || !stricmp(chan, "Jenquai") || !stricmp(chan, "Progen")) {
-			sclient->Unknown_74D990(CHAT_TYPE_RACE_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_RACE_CHANNEL, buffer, 0);
 		} else {
-			sclient->Unknown_74D990(CHAT_TYPE_CLASS_CHANNEL, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_CLASS_CHANNEL, buffer, 0);
 		}
 	}
 	return(true);
@@ -3032,7 +3032,7 @@ bool ClientChatErrorPacketClass::Process_Packet(void *instance)
 			default: _snprintf(buffer, sizeof(buffer), "ERROR: error handling unknown request %d (%s)", Unknown10, error); break;
 		}
 		if (buffer[0]) {
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 		}
 	} else {
 		switch (Unknown10) {
@@ -3046,7 +3046,7 @@ bool ClientChatErrorPacketClass::Process_Packet(void *instance)
 			case 20: _snprintf(buffer, sizeof(buffer), "Kicked %s from channel %s.", name, channel); break;
 		}
 		if (buffer[0]) {
-			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
+			sclient->Show_Message(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 		}
 	}
 	return(true);
@@ -3138,19 +3138,19 @@ bool CTAResponsePacketClass::Process_Packet(void *instance)
 		case 13:
 			break;
 		case 14:
-			sclient->Unknown13C0 = false;
+			sclient->IsFormationActive = false;
 			if (!sclient->Is_Group_Leader()) {
-				group_interface->Unknown_5981B0();
+				group_interface->Clear_Formation_Alert();
 			}
 			break;
 		case 15:
-			sclient->Unknown13C0 = true;
+			sclient->IsFormationActive = true;
 			if (!sclient->Is_Group_Leader()) {
-				group_interface->Unknown_598200(true);
+				group_interface->Set_Formation_Alert(true);
 			}
 			break;
 		case 17:
-			group_interface->Unknown_5982A0(AvatarID);
+			group_interface->Flash_Assist_Button(AvatarID);
 			break;
 		default:
 
@@ -3176,7 +3176,7 @@ bool ConfirmedActionOfferPacket::Process_Packet(void *instance)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	sclient->Unknown_74E710(Message, ID, Type);
+	sclient->Offer_Confirmed_Action(Message, ID, Type);
 	return(true);
 }
 
@@ -3185,7 +3185,7 @@ bool ConfirmedActionTimeoutPacket::Process_Packet(void *instance)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	sclient->Unknown_74EB00(Type, ID);
+	sclient->Expire_Confirmed_Action(Type, ID);
 	return(true);
 }
 
@@ -3202,63 +3202,63 @@ bool GuildSimpleSectorClientPacket::Process_Packet(void *instance)
 			text = "Are you sure you want to create a guild named '";
 			text += OptionalParam;
 			text += "'?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_LEADER_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_LEADER_CONFIRM", OptionalParam.c_str());
 			break;
 		case 1:
 			text = "Are you sure you want to promote ";
 			text += OptionalParam;
 			text += "?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_PROMOTE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_PROMOTE_CONFIRM", OptionalParam.c_str());
 			break;
 		case 3:
 			text = "Are you sure you want ";
 			text += OptionalParam;
 			text += " to become the guild leader?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_NEWLEADER_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_NEWLEADER_CONFIRM", OptionalParam.c_str());
 			break;
 		case 5:
 			text = "Are you sure you want to demote ";
 			text += OptionalParam;
 			text += "?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_DEMOTE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_DEMOTE_CONFIRM", OptionalParam.c_str());
 			break;
 		case 7:
 			text = "Are you sure you want to remove ";
 			text += OptionalParam;
 			text += " from the guild?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_REMOVE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_REMOVE_CONFIRM", OptionalParam.c_str());
 			break;
 		case 9:
 			text = "Are you sure you want to leave the guild?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_LEAVE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_LEAVE_CONFIRM", OptionalParam.c_str());
 			break;
 		case 11:
 			text = "Are you sure you want to disband your whole guild?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_DISBAND_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_DISBAND_CONFIRM", OptionalParam.c_str());
 			break;
 		case 13:
 			text = "Are you sure you want to disband '";
 			text += OptionalParam;
 			text += "'?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_GM_DISBAND_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_GM_DISBAND_CONFIRM", OptionalParam.c_str());
 			break;
 		case 16:
 			text = "Are you sure you want to remove '";
 			text += OptionalParam;
 			text += "' from their guild?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_GM_REMOVE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_GM_REMOVE_CONFIRM", OptionalParam.c_str());
 			break;
 		case 18:
 			text = "Are you sure you want to promote '";
 			text += OptionalParam;
 			text += "' within their guild?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_GM_PROMOTE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_GM_PROMOTE_CONFIRM", OptionalParam.c_str());
 			break;
 		case 20:
 			text = "Are you sure you want to demote '";
 			text += OptionalParam;
 			text += "' within their guild?";
-			sclient->Unknown_74E580(text.c_str(), "GUILD_GM_DEMOTE_CONFIRM", OptionalParam.c_str());
+			sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_GM_DEMOTE_CONFIRM", OptionalParam.c_str());
 			break;
 		default:
 
@@ -3293,7 +3293,7 @@ bool GuildRecruitConfirmSectorPacket::Process_Packet(void *instance)
 	text += " is inviting you to join ";
 	text += GuildName;
 	text += ". Do you accept?";
-	sclient->Unknown_74E580(text.c_str(), "GUILD_RECRUIT_CONFIRM", InviterName.c_str());
+	sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_RECRUIT_CONFIRM", InviterName.c_str());
 	return(true);
 }
 #include "..\shared\symbol_substitution.h"
@@ -3310,7 +3310,7 @@ bool GuildMessageSectorPacket::Process_Packet(void *instance)
 	symbols.Add_Symbol("GuildName", GuildName);
 	std::string text(Get_Guild_Message_Text(MessageType));
 	Substitute_Symbols(text, symbols);
-	sclient->Unknown_74DFF0(8, text.c_str(), MessageType, 0);
+	sclient->Show_Guild_Message(8, text.c_str(), MessageType, 0);
 	if (Get_Guild_Message_Sound(MessageType)) {
 		SoundLibrary::Play_2D_Sound(Get_Guild_Message_Sound(MessageType), 2);
 	}
@@ -3330,7 +3330,7 @@ bool GuildPlayerPermissionsPacket::Process_Packet(void *instance)
 	WWPROFILE("GuildPlayerPermissionsPacket::Process_Packet");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	sclient->Unknown_7517E0(Unknown0C, Unknown10, Unknown14, Unknown18);
+	sclient->Set_Guild_Rank_Rights(Unknown0C, Unknown10, Unknown14, Unknown18);
 	return(true);
 }
 
@@ -3342,7 +3342,7 @@ bool GuildRankNamesSectorPacket::Process_Packet(void *instance)
 	WWPROFILE("GuildRankNamesSectorPacket::Process_Packet");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	sclient->Unknown_751850(Ranks);
+	sclient->Set_Guild_Rank_Names(Ranks);
 	return(true);
 }
 
@@ -3360,7 +3360,7 @@ bool GuildGMRenameConfirmSectorPacket::Process_Packet(void *instance)
 	text += "' to '";
 	text += NewGuildName;
 	text += "'?";
-	sclient->Unknown_74E580(text.c_str(), "GUILD_GM_RENAME_CONFIRM", "");
+	sclient->Show_Guild_Confirmation(text.c_str(), "GUILD_GM_RENAME_CONFIRM", "");
 	return(true);
 }
 
@@ -3410,7 +3410,7 @@ bool ReferralPointsAvailablePacketClass::Process_Packet(void *instance)
 	WWPROFILE("ReferralPointsAvailablePacketClass::Process_Packet");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
-	sclient->Unknown_751460(PointsTotal, PointsSpent);
+	sclient->Show_Referral_Points(PointsTotal, PointsSpent);
 	return(true);
 }
 
@@ -3446,7 +3446,7 @@ bool RecustomizeAvatarUpdatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
 	StarbaseInterface *starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
-	starbase->Unknown_6437A0(Unknown118, &Desc);
+	starbase->Recustomize_Avatar(Unknown118, &Desc);
 	return(true);
 }
 

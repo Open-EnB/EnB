@@ -269,7 +269,7 @@ void MFDInterface::Deactivate()
 
 bool MFDInterface::Process_Input(int key)
 {
-	bool shift = (Unknown_BE5F34 & GadgetClass::RIGHTPRESS) != 0;	// NAME 2 builder
+	bool shift = (LastEventMask & GadgetClass::RIGHTPRESS) != 0;	// NAME 2 builder
 	bool object = Object != NULL;
 	switch (key) {
 		case 1:
@@ -654,8 +654,8 @@ void MFDInterface::Set_Name(UIMFDValueStruct &value)
 void MFDInterface::Set_Turn_To(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
-		Vector3 d = value.Target->Unknown_24();
-		Vector3 s = value.Self->Unknown_24();
+		Vector3 d = value.Target->Get_World_Position();	// NAME 1 neutral
+		Vector3 s = value.Self->Get_World_Position();	// NAME 1 neutral
 		d -= s;
 		UIMFDValueStruct dir = value;
 		float angle = (float)atan2(d.X, d.Y);
@@ -680,8 +680,8 @@ void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 	if (value.Target != value.Self) {
 		value.Int = -1;
 		value.Flags |= 0x20;
-		const Vector3 &a = value.Self->Unknown_24();
-		Vector3 b = value.Target->Unknown_24();
+		const Vector3 &a = value.Self->Get_World_Position();	// NAME 1 neutral
+		Vector3 b = value.Target->Get_World_Position();	// NAME 1 neutral
 		float dist = (b - a).Length();
 		ClientObjectClass *target = value.Target;
 		dist = dist - (value.Self->Get_Radius() + target->Get_Radius());

@@ -323,8 +323,8 @@ void ScannerInterface::Deactivate()
 // @0x60E300
 bool ScannerInterface::Process_Input(int key)
 {
-	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
-	bool alt = (Unknown_BE5F34 & GadgetClass::ALTHELD) != 0;  // NAME 2 builder; was control: the alt key held (ALTHELD, the event's Alt bit)
+	bool modifier = (LastEventMask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
+	bool alt = (LastEventMask & GadgetClass::ALTHELD) != 0;  // NAME 2 builder; was control: the alt key held (ALTHELD, the event's Alt bit)
 	bool next;
 	bool plain;
 	switch ((unsigned)key - 5u) {
@@ -469,7 +469,7 @@ bool ScannerInterface::Process_Input(int key)
 	return(false);
 }
 
-// (exact with the gadget's Is_Unknown2C_08(): its bool return gives the client's shr / test dl, 1; TL1)
+// (exact with the gadget's Is_Tooltip_Shown(): its bool return gives the client's shr / test dl, 1; TL1)
 // @0x60E480
 void ScannerInterface::Update_Render()
 {
@@ -478,9 +478,9 @@ void ScannerInterface::Update_Render()
 	if (sclient != NULL) {
 		RadarSystem *radar = sclient->MainView->Radar;  // NAME 2 builder
 		if (radar != NULL) {	// (+0x48: radar_system.h's GutterCount)
-			if (Buttons[2]->Is_Unknown2C_08()) {
+			if (Buttons[2]->Is_Tooltip_Shown()) {
 				GadgetClass::Set_Tooltip(Buttons[2], "UI_SCAN", UIScanButtonNames[2], radar->GutterCount);
-			} else if (Buttons[1]->Is_Unknown2C_08()) {
+			} else if (Buttons[1]->Is_Tooltip_Shown()) {
 				GadgetClass::Set_Tooltip(Buttons[1], "UI_SCAN", UIScanButtonNames[1], radar->GutterCount);
 			}
 		}
@@ -687,10 +687,10 @@ void ScannerInterface::Unknown_60ED60(ClientObjectClass *target, const std::stri
 	}
 	if (assessment.empty()) {
 		ConFont->Set_Hidden(1);
-		ConFont->Unknown_6CE7D0(1);
+		ConFont->Set_Effect_Phase(1);
 		return;
 	}
-	ConFont->Unknown_6CE7D0(2);
+	ConFont->Set_Effect_Phase(2);
 	ConFont->Set_Hidden(0);
 	std::string text = assessment;
 	if (level >= 0) {
@@ -710,7 +710,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 {
 	if (!object) {
 		ConFont->Set_Hidden(1);
-		ConFont->Unknown_6CE7D0(1);
+		ConFont->Set_Effect_Phase(1);
 		return;
 	}
 

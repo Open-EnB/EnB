@@ -135,13 +135,13 @@ void PDAEquipInterface::One_Time()
 	RefCountPtr<RenderObjClass> robj;
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("skills01"));
 	UIMeshGadgetClass *stats = new UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS);	// NAME 2 builder
-	stats->Unknown_65FFC0(1, (GadgetClass *)first);
+	stats->Set_Relative_Sort_Order(1, (GadgetClass *)first);
 	Unknown64.Unknown_6870E0(stats, 0x10, View, 1, 0);
 	stats->Unknown5C_03 = 0;
 	GadgetClass::Set_Tooltip(stats, "UI_PDA_EQUIP", "STATS_PANEL");
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("exit"));
 	Exit = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
-	Exit->Unknown_65FFC0(1, (GadgetClass *)first);
+	Exit->Set_Relative_Sort_Order(1, (GadgetClass *)first);
 	GadgetClass::Set_Tooltip(Exit, "UI_PDA_EQUIP", "EXIT");
 	Unknown64.Unknown_6870E0(Exit, 0x11, View, 1, 1);
 
@@ -153,7 +153,7 @@ void PDAEquipInterface::One_Time()
 	ShipPip = new ShipEquipPipClass(Client->As_Space_Client());
 	GadgetShipEquipPipClass *pip = new GadgetShipEquipPipClass(ShipPip);
 	Unknown64.Unknown_6870E0(pip, 0x12, View, 1, 0);
-	pip->Unknown_65FFC0(1, (GadgetClass *)first);
+	pip->Set_Relative_Sort_Order(1, (GadgetClass *)first);
 }
 
 // functional from the pseudocode (D64); 0x5D2EB0 inlined
@@ -498,4 +498,7 @@ void PDAEquipInterface::Clear_Mounts()
 **	form), which sends Cast out of line as the client has it. The destructor removes the mesh's fonts through
 **	0x6D2310 (the reference form). The FAIL_IF '!future_weapons' (l.363) is the client's own test: it fires when the
 **	ship's 'Inventory.FutureWeapons' is missing or its ChangeState is clear (0x5D2210's bytes test the same).
+**
+**	0x5D2C50 against the 2002 build (0x5AEE90), 2027-01-01: with its virtual Get_Client() put back, this source inlines the
+**	erase of Mounts.clear() and calls std::copy and _Destroy, as that body does (inlinetrace.py).
 */

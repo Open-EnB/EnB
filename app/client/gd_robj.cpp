@@ -99,14 +99,14 @@ void RenderObjGadgetClass::Set_Font_Style(FontSys *style)
 
 void RenderObjGadgetClass::Set_Emissive(float r, float g, float b)
 {
-	if (!(bool)Unknown2C_0A) {
+	if (!(bool)HighlightDisabled) {
 		Unknown_496110(RObj, r, g, b);
 	}
 }
 
 void RenderObjGadgetClass::Set_Emissive(const Vector3 &color)
 {
-	if (!(bool)Unknown2C_0A) {
+	if (!(bool)HighlightDisabled) {
 		Unknown_496110(RObj, color.X, color.Y, color.Z);
 	}
 }
@@ -118,7 +118,7 @@ void RenderObjGadgetClass::Set_Opacity(float opacity)
 
 void RenderObjGadgetClass::Unknown_66C2D0()
 {
-	if (!(bool)Unknown2C_0A && !Highlighted) {
+	if (!(bool)HighlightDisabled && !Highlighted) {
 		Vector3 color = Unknown_9C();	// NAME 3 agree qwen+sonnet
 		Set_Emissive(color.X, color.Y, color.Z);	// channels, not Set_Emissive(color): that form loses 0x66C000, 0x66C2D0 and 0x66C360
 		if (FontStyle) {
@@ -130,7 +130,7 @@ void RenderObjGadgetClass::Unknown_66C2D0()
 
 void RenderObjGadgetClass::Unknown_66C360()
 {
-	if (!(bool)Unknown2C_0A && Highlighted) {
+	if (!(bool)HighlightDisabled && Highlighted) {
 		Vector3 color = Unknown_A0();	// NAME 3 agree qwen+sonnet
 		Set_Emissive(color.X, color.Y, color.Z);
 		if (FontStyle) {
@@ -171,7 +171,7 @@ bool RenderObjGadgetClass::Is_Over(float x, float y)
 	return(false);
 }
 
-RenderObjClass *RenderObjGadgetClass::Unknown_24(Vector3 *position, float *frame, bool indicator)
+RenderObjClass *RenderObjGadgetClass::Get_Flash_Model(Vector3 *position, float *frame, bool indicator)
 {
 	if (!Unknown5C_03) {
 		return(NULL);
@@ -184,7 +184,7 @@ RenderObjClass *RenderObjGadgetClass::Unknown_24(Vector3 *position, float *frame
 	return(RObj);
 }
 
-void RenderObjGadgetClass::Unknown_28(LayerClass *layer)
+void RenderObjGadgetClass::Set_Layer(LayerClass *layer)
 {
 	bool inscene = InScene;
 	if (inscene) {
@@ -213,16 +213,16 @@ void RenderObjGadgetClass::Remove_Layer()
 	}
 }
 
-void RenderObjGadgetClass::Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface)
+void RenderObjGadgetClass::Add_To_Manager(GadgetListManager *manager, InterfaceMemberClass *iface)
 {
 	Add_Layer();
-	GadgetClass::Unknown_54(manager, iface);
+	GadgetClass::Add_To_Manager(manager, iface);
 }
 
-void RenderObjGadgetClass::Unknown_58(GadgetListManager *manager)
+void RenderObjGadgetClass::Remove(GadgetListManager *manager)
 {
 	Remove_Layer();
-	GadgetClass::Unknown_58(manager);
+	GadgetClass::Remove(manager);
 }
 
 const Matrix3D &RenderObjGadgetClass::Get_Transform() const

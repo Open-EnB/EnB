@@ -69,10 +69,10 @@ void StargateCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, in
 		case 0: {
 			Unknown0C->Update_Camera(pos, rot);
 			bool close = false;
-			unsigned int id = Client->Unknown13BC;
+			unsigned int id = Client->StargateID;	// NAME 2 builder
 			ClientObjectClass *gate = Client->Find_Object(id);
 			if (gate && gate->Is_Stargate()) {
-				float dist = Vector3::Distance(gate->Unknown_24(), Client->Get_Avatar()->Unknown_24());
+				float dist = Vector3::Distance(gate->Get_World_Position(), Client->Get_Avatar()->Get_World_Position());	// NAME 2 builder
 				if (dist < (gate->Get_Radius() + distance) * 0.5f) {
 					close = true;
 				} }
@@ -108,7 +108,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 	}
 
 	float distance = CameraManagerClass::Unknown_79B6B0();
-	unsigned int id = Client->Unknown13BC; ClientObjectClass *gate = Client->Find_Object(id);	// NAME 2 builder [id, gate]: the gate's object id (a local as 0x795A30's) and the gate
+	unsigned int id = Client->StargateID; ClientObjectClass *gate = Client->Find_Object(id);	// NAME 2 builder [id, gate]: the gate's object id (a local as 0x795A30's) and the gate
 	if (gate && gate->Is_Stargate()) {
 		Vector3 pos; Vector3 offset;
 		if (phase) {
@@ -126,7 +126,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 			offset.Set(distance, c * distance, s * distance); offset.Scale(Vector3(5.0f, 3.0f, 3.0f)); pos = tm * offset;
 		} else {
 			Matrix3D avatar_tm = Client->Get_Avatar()->Unknown_28(false);
-			avatar_tm.Set_Translation(Client->Get_Avatar()->Unknown_24());
+			avatar_tm.Set_Translation(Client->Get_Avatar()->Get_World_Position());
 			float angle = The_Camera_Random.Get_Float() * (WWMATH_PI / 4.0f);
 			Unknown18 = The_Camera_Random() % 4;
 			switch (Unknown18) {
@@ -139,7 +139,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 			float s = WWMath::Sin(angle);
 			float c = WWMath::Cos(angle);	// NAME 2 builder: the angle's cosine
 			offset.Set(distance, c * distance, s * distance); offset.Scale(Vector3(3.0f, 1.5f, 1.5f)); Matrix3D lookat;	// NAME 2 builder [lookat]: the frame looking from the avatar at the gate
-			lookat.Obj_Look_At(avatar_tm.Get_Translation(), gate->Unknown_24(), 0.0f);
+			lookat.Obj_Look_At(avatar_tm.Get_Translation(), gate->Get_World_Position(), 0.0f);
 			pos = lookat * offset;
 		}
 		{ WarpCameraModuleClass *module = Unknown0C; module->Position.X = pos.X; module->Position.Y = pos.Y; module->Position.Z = pos.Z; }
@@ -183,8 +183,8 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 		FAIL_IF(!ship) {
 			return;
 		}
-		Vector3 gate_pos = gate->Unknown_24();
-		Vector3 ship_pos = ship->Unknown_24();
+		Vector3 gate_pos = gate->Get_World_Position();	// NAME 2 builder
+		Vector3 ship_pos = ship->Get_World_Position();	// NAME 2 builder
 		ship->PositionalState = new ClientSideLinearPositionalStateClass(ship_pos, gate_pos, Unknown_B04FF8, Client->CurrentTime, ship->PositionalState);
 	}
 }

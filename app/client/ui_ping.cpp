@@ -100,7 +100,7 @@ void PingInterface::One_Time()
 		Unknown_496AE0(color.Peek(), 0);
 		Button = new UIMeshBttnClass(color.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Button, 1, View, 1, 0);
-		Button->Unknown2C_0A = true;
+		Button->HighlightDisabled = true;
 		GadgetClass::Set_Tooltip(Button, "UI_PING", "PING");
 	}
 

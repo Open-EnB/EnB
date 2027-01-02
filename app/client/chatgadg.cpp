@@ -325,7 +325,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 					case 8:
 					case 9:
 						{
-							AvatarClass *avatar = (AvatarClass *)sclient->Unknown_74C840(Client->Get_Avatar_ID());
+							AvatarClass *avatar = (AvatarClass *)sclient->Get_Loaded_Avatar_Object(Client->Get_Avatar_ID());	// NAME 2 builder
 							if (avatar != NULL) {
 								avatar->Say_Text(text);
 								ClientChatRequestPacketClass packet(1, Client->Get_Player_ID());	// NAME 2 builder
@@ -346,7 +346,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						break;
 					case 1:
 						if (sclient->Is_In_Space()) {
-							AvatarClass *avatar = sclient->Unknown_74C840(Client->Get_Avatar_ID());
+							AvatarClass *avatar = sclient->Get_Loaded_Avatar_Object(Client->Get_Avatar_ID());	// NAME 2 builder
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Say_Text(text);
 								
@@ -365,7 +365,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						break;
 					case 0:
 						if (sclient->Is_In_Space()) {
-							AvatarClass *avatar = sclient->Unknown_74C840(Client->Get_Avatar_ID());
+							AvatarClass *avatar = sclient->Get_Loaded_Avatar_Object(Client->Get_Avatar_ID());	// NAME 2 builder
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Say_Text(text);
 								
@@ -384,7 +384,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						break;
 					case 4:
 						if (!strcmp(chatpanel->Unknown_5682C0().c_str(), "")) {
-							sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any channels.", 0);
+							sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any channels.", 0);
 						} else {
 							ClientChatRequestPacketClass packet(0, Client->Get_Player_ID());	// NAME 2 builder
 							packet.Unknown24 = chatpanel->Unknown_5682C0();
@@ -394,7 +394,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						break;
 					case 5:
 						if (!strcmp(chatpanel->Unknown_568440().c_str(), "")) {
-							sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channels.", 0);
+							sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channels.", 0);
 						} else {
 							ClientChatRequestPacketClass packet(0, Client->Get_Player_ID());	// NAME 2 builder
 							packet.Unknown24 = chatpanel->Unknown_568440();
@@ -407,7 +407,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, CLIENT_CHAT_TO_GROUP, NULL));
 						} else {
-							Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
+							Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
 						}
 						break;
 					case 2:
@@ -415,7 +415,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 							
 							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, CLIENT_CHAT_TO_GUILD, NULL));
 						} else {
-							Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a guild.", 0);
+							Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Not in a guild.", 0);
 						}
 						break;
 				}
@@ -627,7 +627,7 @@ bool ChatGadgetClass::Unknown_65E250(int index)
 	ChatINI->Put_String(key.section, key.entry, text);
 	ChatINI->Save("chat.ini");
 	sprintf(message, "Quick message %s has been saved in %s.", key.entry, "chat.ini");
-	sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, message, 0);
+	sclient->Show_Message(CHAT_TYPE_CONTEXT, message, 0);
 	return(true);
 }
 
@@ -731,7 +731,7 @@ bool ChatGadgetClass::Reply_To_Target()
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
 	FAIL_IF(!chatpanel) return(false);
 	ClientObjectClass *target;
-	if (sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40() && target->AuxData != NULL) {
+	if (sclient->MainView != NULL && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Is_PC() && target->AuxData != NULL) {
 
 		const DeltaString *owner = Find_Valid<DeltaString>(target->AuxData, "Owner");	// NAME 2 builder: the target's set Owner field
 		const char *string = owner->String;

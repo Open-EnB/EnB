@@ -4,6 +4,30 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2027-01-01 (afternoon; coordinator session on run/2027-01-02, follows #872, the user at hand): the order of VC6's adjustor thunks is read; the 2002 build judges names and forms; 0 pairs lost, image unchanged
+
+- **Adjustor thunks:** C1XX walks a unit's classes in the order of `address & 0x3FFF` (workflow.md §3.4): 9 of 9 traced compiles, five wrong masks 0 of 9. This is why longer names move the image,
+  and the rule behind ww3d2's ten thunks.
+- **Budget forms** (rul): `Get_Accel_Value` is gone (AccelClass::Get_Value gives the bytes at its three sites). Six marks became proofs: no caller budget fits the calls with the helper written out
+  (`inlinetrace.py fit`; 43 of 43 controls). Of the 24 written copy operators none can be implicit.
+- **The 2002 build as a judge** (o02): `table2002.py` pairs 3,188 of 5,987 changed functions (400 hidden pairs: 290 right, 0 wrong, 110 refused). Eight names now rest on assert text. Three inline
+  forms traced, all supported.
+- **First naming pilot** (nam1, Sonnet medium, by the contributor guide): ui_group, ui_manu and ui_ship_cust have no open placeholder left (118 named, 17 neutral with a reason). Names of other lengths, and no
+  function's bytes moved. Its complaints about the guide are fixed; the board no longer counts constructors of unnamed classes: 3,860 open names in 444 units.
+- **Shared headers named** (nam2, Sonnet medium): sbaseview and sclient, with their uses in 59 files of app/; 3,545 names open. Five names are thunk hits. Two functions with `static` locals cost 70 image bytes under
+  their first names, since a static's `.bss` key hashes its function's name. `On_Key_Event` and `Render_Audio_Info` put all five variables in the client's order (`bsskey.py diagnose`): order-fit and weak, about a
+  quarter of the candidates fit. The guide says how to check; `budgetdev.py check` no longer takes a named placeholder for added dead code.
+- **co, avatar and eff_o named** (nam3, Sonnet medium): 222 of 227 settled, `Set_Wings_Open` a thunk hit; 3,284 names open in 439 units. One virtual with statics swapped two of them and left 18,523 residue bytes
+  that verify and pairs_cmp did not show; `Read_Mount_Points` keeps the client's order. sclient's `Is_PVP_Flagged` was wrong and is `Is_PVP_Changed`. `slotrename.py` lists the calls it used to skip in silence.
+- **gadget, input and fontsys named** (nam4, Sonnet medium): `GadgetClass::Remove` (base and override) and `FontSys::Peek_Text` are thunk hits; 3,125 names open in 435 units. ui_registration's stand-in follows `Set_Layer` on the local branch
+  stage1/2027-01-01: push it as build/2004-02-05 once #876 is on master, not before (until then the PR check's image part has no comparable image; measured here: 136 bytes left, 0 worse).
+- **Test bed at e8a1b85d1:** the default set 26 / 26 SAME (`detrun.py`); a first run with the scenarios sorted by name stopped at `options_combo` on both clients (workflow.md §3).
+- **Not done:** pad-held.json was not measured again (from 5eb9dbf90a, earlier the same day; the source changes since are renames and the few budget forms above).
+- **Short functions' names:** a renamed short virtual keeps its pair but drops off `short_known` without a `symbols_named.json` row; three of nam3's had. `pairs_cmp.py` now prints them (`lost the short name`).
+- **ww3d2's ten thunks, not pursued further:** they give about five yes/no facts, and 2 of 12 senseless include lists met them all, so tracing the order cannot single out a list.
+- **Calls:** the 11 helpers known by shape only stay: both readings give the same bytes and nothing contradicts them. `Restore` is the member's name, so the method is `Restore_Shortcut_List`.
+- **Image:** 8,047,287 of 8,053,720, 136 bytes left, 0 functions worse or better than at #872.
+
 ### 2027-01-01 (day; coordinator session on run/2027-01-01-day, PR #872, the user at hand): the last three budget devices without client evidence are gone; VC6's inline rule read out of C2.DLL
 
 - **Landed first:** contributors' #865, #866, #867 on master, master into #864, #864 merged by the user; build/2004-02-05 pushed at b0f8a50a3.
@@ -359,7 +383,8 @@ replaces: [archive/next-steps-2026-12-21.md](archive/next-steps-2026-12-21.md).
 the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imageresidue.py --tsv` lists the 136 bytes left.
 
 1. **The last image bytes.** Each group has a known mechanism; what is missing is evidence or a user's word, not a search:
-   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; new lead: the lengths of names in the headers move them too, workflow.md §3.4, "The length of a member's"); 0x68C160 (22, and about 33 that follow it: only a
+   ww3d2's adjustor thunks (34 with their vtable slots; they follow the `/I` list, no list fits with a control; the rule is read: classes in the order of `address & 0x3FFF`, workflow.md §3.4 "The length of a member's", [vtablewalk.py](attempts/vtable_walk/vtablewalk.py);
+   five groups cannot tell one list from another, so this waits for new evidence of the list); 0x68C160 (22, and about 33 that follow it: only a
    parenthesised `static SecondsClass (_RefreshInterval)(3);` fits, not adopted: the user, 2027-01-01; patch in attempts/0x68C160); version's two unused variables (24; names searched, 2.6 million
    tried, placeholders stay, D319); skill_ability_names (the struct's name).
 2. **Margins.** co.cpp's pairs hold at key shifts 0 and 61-63 only and inpkeys.cpp within 8 bytes of `.pch` offset: an edit to a header they include can undo either. 0x5F3770 has no room for 2 more units of cost (`inlinetrace.py`). Check with
@@ -367,9 +392,9 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
 3. **Names** ([data/name-bounties.md](data/name-bounties.md)): `wordsearch.py` and the near hits of run 2027-01-01 (sigpass: 256 against 52.8 expected by
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
-4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): no device without client evidence is left (D302).
-5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 4,078 open names in 452 units, open to contributors and to runs alike. A name of another length can move image bytes
-   (workflow.md §3.4, "The length of a member's"): find the rule, and link the exact image after each naming landing. Regenerate
+4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): two marked rows are left: cordcon.cpp:185 (five natural loop forms cost about 190 rows each) and `ContextMapStruct` (not tried).
+5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 3,125 open names in 435 units, open to contributors and to runs alike. A name of another length can move image bytes
+   (workflow.md §3.4, "The length of a member's"): link the exact image after each naming landing. Regenerate
    the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
    parity; two malformed tags in nav_list_builder.h (lines 30 and 34); 20 unidentified C++ objects.

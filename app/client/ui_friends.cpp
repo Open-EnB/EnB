@@ -113,7 +113,7 @@ void FriendsInterface::One_Time()
 		for (i = 0; i < 7; i++) {
 			_snprintf(name, sizeof(name), "name%02d", i);
 			Unknown0F0[i] = Add_Button(i + 0xD, name, NULL);
-			Unknown0F0[i]->Unknown2C_0A = true;
+			Unknown0F0[i]->HighlightDisabled = true;
 			_snprintf(name, sizeof(name), "name%02d_TSI28A", i);
 			Unknown114[i] = Create_Peek(TheFontManager->Get_Style(name, Interface_Mesh()));
 			_snprintf(name, sizeof(name), "LOCATION%02d_TSI28A", i);
@@ -398,7 +398,7 @@ void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknow
 {
 	float x;
 	float y;
-	Unknown_42ECF0(&x, &y);
+	Get_Pointer_Position(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		int selected = (Top + i == Selection);
 		if (Unknown0F0[i]->Is_Over(x, y) || selected) {
@@ -411,7 +411,7 @@ void FriendsInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknow
 		} else {
 			Unknown114[i]->Set_Has_Focus(false);
 			Unknown130[i]->Set_Has_Focus(false);
-			if (stricmp(Unknown130[i]->Unknown_6D87D0(), "offline") == 0) {
+			if (stricmp(Unknown130[i]->Peek_Text(), "offline") == 0) {
 				Unknown114[i]->Set_Alpha(0.5f);
 				Unknown130[i]->Set_Alpha(0.5f);
 			}
@@ -645,7 +645,7 @@ void FriendsInterface::Add_Target_As_Friend()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *target;
-	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Unknown_6F5A40()) {
+	if (!sclient->Is_In_Space() && sclient && sclient->MainView && (target = sclient->MainView->Get_Target_Object()) != NULL && target->Is_PC()) {
 		// (the packet sent through InterfaceMemberClass's inline Get_Client(): with the id read through Get_Player_ID() it keeps the name's _Tidy(false) out of line, as in the client; D10, in place of a dead PlayersInfo.size())
 		std::string name;
 		target->Get_Name(name);
@@ -721,7 +721,7 @@ void FriendsInterface::Chat_With_Selected()
 	FriendsInfoClass *friend_info = PlayersInfo[Selection];
 	FAIL_IF(!friend_info) return;
 	if (strcmp(friend_info->Location.c_str(), "offline") == 0) {
-		sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Friend not online.", 0);
+		sclient->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Friend not online.", 0);
 		return;
 	}
 	cpanel->Unknown_5658B0(friend_info->Name.c_str());
@@ -757,7 +757,7 @@ ClientObjectClass *FriendsInterface::Get_Target_Player()
 	ClientObjectClass *target = NULL;
 	if (sclient && sclient->MainView) {
 		target = sclient->MainView->Get_Target_Object();
-		if (target == NULL || !target->Unknown_6F5A40()) {
+		if (target == NULL || !target->Is_PC()) {
 			return(NULL);
 		}
 	}

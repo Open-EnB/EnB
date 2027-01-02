@@ -133,7 +133,7 @@ static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (the view's +0x140, its destructor 0x679820) and Unknown67D360Class (0x67D360)
 #include "decal.h"	// DecalLibraryClass (the view's +0x144) and Unknown619280Class (0x619280)
 #include "shiputils.h"	// Set_Engine_Glow, Update_Damage_Particles, 0x80E8C0, 0x80EFF0, 0x80FF20
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0)
 
 // the skybox's interface: backint.cpp's BackgroundInt (backint.h, through sclient.h)
 
@@ -230,7 +230,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 
 		G_ASSERT(sclient->EnvironmentMapManager);
 		Unknown140 = sclient->EnvironmentMapManager;
-		DecalMaterialManager = sclient->Unknown1334;
+		DecalMaterialManager = sclient->DecalLibrary;
 	} else {
 		Unknown140 = new EnvironmentMapManagerClass;
 		Unknown140->Init("envmaps.ini");
@@ -296,7 +296,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 			G_ASSERT(obj);
 			client->Remove_Object((*itor).Unknown08);
 			if (obj) {
-				obj->Unknown_08();
+				obj->Detach_All_Children();
 				delete obj;
 			}
 		}
@@ -343,7 +343,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 		G_ASSERT(obj);
 		client->Remove_Object(BoneClientObjectList[i].ClientID);
 		if (obj) {
-			obj->Unknown_08();
+			obj->Detach_All_Children();
 			delete obj;
 		}
 		G_ASSERT(BoneClientObjectList[i].RenderObject);
@@ -430,7 +430,7 @@ void ScriptedMovieViewClass::Shutdown()
 	}
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient) {
-		sclient->Unknown_745050();
+		sclient->Reload_Environment_Maps();
 	} else {
 		delete Unknown140;
 		delete DecalMaterialManager;
@@ -913,7 +913,7 @@ void ScriptedMovieViewClass::Unknown_802420()
 	}
 	if (Unknown6F) {
 		float x, y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		if (fabs(Unknown70 - x) > 0.0001f || fabs(Unknown74 - y) > 0.0001f) {
 			Unknown70 = x;
 			Unknown74 = y;
@@ -1554,7 +1554,7 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptCommandClass *params)
 	G_ASSERT(ClientInterface);
 	ClientClass *client = Get_Client();
 
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(skybox, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the sky box's model
+	RenderObjClass *model = ClientObjectClass::Create_Base_Asset_Model(skybox, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the sky box's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 	Unknown140->Unknown_760770(skybox, true);
@@ -2499,13 +2499,13 @@ EffectClass *ScriptedMovieViewClass::Unknown_8070C0(ClientClass *client, ScriptC
 		id = --client->LocalIDCounter;
 		Vector3 hsv(hue, saturation, value);
 		time = duration;
-		effect = Unknown_6E9490(desc_id, id, time, client->CurrentTime, client, scale, hsv, 1.0f, -1, true);
+		effect = Create_Effect(desc_id, id, time, client->CurrentTime, client, scale, hsv, 1.0f, -1, true);
 	}
 
 
 	G_ASSERT(effect);
 	if (!Unknown172) {
-		effect->Unknown_6E6E30();
+		effect->End_Now();
 		return(NULL);
 	}
 	if (duration > 0.0f) {
@@ -2546,7 +2546,7 @@ void ScriptedMovieViewClass::Unknown_807520(unsigned int time)
 			G_ASSERT(Get_Client());
 			EffectClass *effect = Get_Client()->Get_Effect((*itor).ID);
 			if (effect) {
-				effect->Unknown_6E6E30();
+				effect->End_Now();
 			}
 			itor = Effects.erase(itor);
 		} else {

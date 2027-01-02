@@ -41,7 +41,7 @@ public:
 
 	CharacterViewClass *CharacterView;				// +0x84 (the view's slot +0x28)  // NAME 3 agree qwen+sonnet: as ui_class.h's
 	LoginTaskClass *LoginTask;						// +0x88 (the view's +0x14's slot +0x08)  // NAME 3 agree qwen+sonnet: as ui_class.h's
-	int FirstRow;									// +0x8C (the first row shown)	// NAME 3 agree qwen+sonnet; was Unknown8C
+	int ShardOffset;								// +0x8C (the first row shown)	// NAME 5 assert: the 2002 build's FAIL_IF '(int)SortedGalaxies.size() <= ShardOffset' (0x5EA330, retail 0x616DA0); was FirstRow, Unknown8C
 	int ShardSelection;								// +0x90 (-1: none)  // NAME 5 assert: ui_shard.cpp l.707
 	int ExitMode;									// +0x94 (how it leaves: 9 next, 10 back)	// NAME 3 agree qwen+sonnet; was Unknown94
 	FontSysEditGadget *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's

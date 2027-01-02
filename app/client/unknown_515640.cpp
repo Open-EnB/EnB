@@ -43,7 +43,7 @@ void HeightGaugeInterfaceClass::Update_Render()
 	if (Gauge != NULL && avatar != NULL) {
 		float low = Client->ZBand.X;	// NAME 2 builder: holds Client->ZBand.X
 		float high = Client->ZBand.Y;	// NAME 2 builder: holds Client->ZBand.Y
-		float t = (avatar->Unknown_24().Z - low) / (high - low);
+		float t = (avatar->Get_World_Position().Z - low) / (high - low);	// NAME 1 neutral
 		Gauge->Set_Level(1.0f - t, 0.0f);
 	}
 }

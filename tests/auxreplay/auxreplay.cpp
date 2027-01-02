@@ -134,7 +134,7 @@ public:
 	virtual void On_Invalidate(DeltaItem *delta) { R::On_Invalidate(delta); Touched.Note(2, delta); }
 };
 
-// The factory 0x6F6000's cases (co.cpp's Unknown_Create_Aux_Root) with tracked roots
+// The factory 0x6F6000's cases (co.cpp's Create_Aux_Root) with tracked roots
 static AuxDataClass *Create(int type, const char **name)
 {
 	switch (type) {

@@ -208,7 +208,7 @@ void SymbolChatInterface::Activate()
 		Unknown84 = 0;
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
@@ -253,9 +253,9 @@ void SymbolChatInterface::Update_Render()
 	if (Active) {
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		if (!Gadget->Is_Over(x, y)) {
-			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
+			if (Is_Key_Down(1, 0) || Is_Key_Down(2, 0)) {
 				Deactivate();
 			}
 		}

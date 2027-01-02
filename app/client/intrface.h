@@ -96,7 +96,7 @@ public:
 	int SortMode;																			// +0x74	// NAME 3 agree qwen+sonnet; was Unknown74
 	InterfaceMemberClass *Unknown78;																// +0x78 (this, or the parent's: 0x5417D0)  // NAME 2 builder
 	bool Active;																			// +0x7C (FAIL_IF '!Active'; the views' slot +0x14 tests it)  // NAME 2 builder: the FAIL_IF's
-	GadgetClass *PartialDeactivatedGadget;															// +0x80 (0x541550 news it, 0x40 bytes, 0x660D30)  // NAME 2 builder: the assert's
+	GadgetClass *PartialDeactivatedGadget;															// +0x80 (0x541550 news it, 0x40 bytes, 0x660D30; new since the 2002 build with 0x541550 and 0x541690: the derived windows' members moved by 4 more)  // NAME 2 builder: the assert's
 };
 
 // What InterfaceMemberClass holds at +0x70 (0x0C bytes, table 0xAEEF70: Delete_This, the deleting destructor 0x540CB0, 0x540C90):

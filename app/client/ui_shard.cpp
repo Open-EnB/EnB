@@ -62,7 +62,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
-	FirstRow(0),
+	ShardOffset(0),
 	ShardSelection(-1),
 	ExitMode(0),
 	NameGadget(NULL),
@@ -119,7 +119,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	}
 	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
 	NameGadget->Set_String(Default_Name_Text, 0);
-	NameGadget->Unknown_28(&layer);
+	NameGadget->Set_Layer(&layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
 	KeyList.Add(KernelEventClass(0x1B), (void *)12);
 	KeyList.Add(KernelEventClass(0x0D), (void *)9);
@@ -340,7 +340,7 @@ void ShardInterface::Unknown_616DA0()
 	char name[32];
 	char text[32];
 	int row;	// NAME 3 agree qwen+sonnet
-	if ((int)SortedGalaxies.size() <= FirstRow) {
+	if ((int)SortedGalaxies.size() <= ShardOffset) {
 		for (row = 0; row < 6; row++) {
 			sprintf(name, "Galaxy%02d_fe02a", row);
 			TheFontManager->Set_Text(name, "", model, 0);
@@ -353,7 +353,7 @@ void ShardInterface::Unknown_616DA0()
 		return;
 	}
 	row = 0;
-	for (int index = FirstRow; index < (int)SortedGalaxies.size() && row < 6; row++, index++) {
+	for (int index = ShardOffset; index < (int)SortedGalaxies.size() && row < 6; row++, index++) {	// NAME 2 builder [index]: the galaxy shown in the row
 		sprintf(name, "Galaxy%02d_fe02a", row);
 		TheFontManager->Set_Text(name, SortedGalaxies[index].Name, model, 0);
 		sprintf(name, "Pop%02d_fe02a", row);
@@ -368,7 +368,7 @@ void ShardInterface::Unknown_616DA0()
 			_snprintf(text, sizeof(text), "%.0f%% full", (double)full);
 		}
 		TheFontManager->Set_Text(name, text, model, 0);
-		if (ShardSelection == row + FirstRow) {
+		if (ShardSelection == row + ShardOffset) {
 			Buttons[row]->Start_Flashing(false, NULL);
 			Buttons[row]->IsSelected = 1;
 		} else {
@@ -395,14 +395,14 @@ void ShardInterface::Unknown_616DA0()
 // @0x617190
 void ShardInterface::Update_Arrows()
 {
-	if (FirstRow == 0) {
+	if (ShardOffset == 0) {
 		Arrows[0]->Enable(false);
 		((RenderObjGadgetClass *)Arrows[0])->Unknown_8C(true);
 	} else {
 		Arrows[0]->Enable(true);
 		((RenderObjGadgetClass *)Arrows[0])->Unknown_8C(false);
 	}
-	if (FirstRow >= (int)SortedGalaxies.size() - 6) {
+	if (ShardOffset >= (int)SortedGalaxies.size() - 6) {
 		Arrows[1]->Enable(false);
 		((RenderObjGadgetClass *)Arrows[1])->Unknown_8C(true);
 	} else {
@@ -415,8 +415,8 @@ void ShardInterface::Update_Arrows()
 // @0x617270
 void ShardInterface::Scroll_Up()
 {
-	if (FirstRow != 0) {
-		FirstRow--;
+	if (ShardOffset != 0) {
+		ShardOffset--;
 		Unknown_616DA0();
 	}
 }
@@ -425,8 +425,8 @@ void ShardInterface::Scroll_Up()
 // @0x6172A0
 void ShardInterface::Scroll_Down()
 {
-	if (FirstRow < (int)SortedGalaxies.size() - 6) {
-		FirstRow++;
+	if (ShardOffset < (int)SortedGalaxies.size() - 6) {
+		ShardOffset++;
 		Unknown_616DA0();
 	}
 }
@@ -444,7 +444,7 @@ void ShardInterface::Enable_Buttons()
 	}
 	for (i = 0; i < 6; i++) {
 		FontSys *pop = TheFontManager->Get_Style(Unknown_B89074[i], CharacterView->Peek_Model());
-		if (FirstRow + i >= (int)SortedGalaxies.size()) {
+		if (ShardOffset + i >= (int)SortedGalaxies.size()) {
 			Buttons[i]->Enable(false);
 			pop->Set_Hidden(1);
 		} else {
@@ -532,7 +532,7 @@ void ShardInterface::Unknown_6176F0()
 // @0x6179D0
 void ShardInterface::Unknown_6179D0(int row)
 {
-	ShardSelection = FirstRow + row;
+	ShardSelection = ShardOffset + row;
 	Unknown_616DA0();
 	Enable_Buttons();
 }

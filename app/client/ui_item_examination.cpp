@@ -91,7 +91,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	if (CloseButton) {
 		DynamicWindowGadgetClass *gadget = new DynamicWindowGadgetClass(CloseButton, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);	// NAME 2 builder
 		gadget->Set_ToolTip("Close this window");
-		gadget->Unknown2C_06 = false;
+		gadget->IsTooltipQuick = false;
 		Add_Gadget(gadget, 1, -2);
 		gadget->Set_Sort_Order(-1000);
 		gadget->Unknown5C_03 = true;
@@ -110,7 +110,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	Add_Element(right, 1);
 	GadgetClass *mover = Unknown_51A9C0(this);	// NAME 1 [mover]: neutral
 	Add_Gadget(mover, 2, -2);
-	mover->Unknown_65FFC0(-1, main_gadget);
+	mover->Set_Relative_Sort_Order(-1, main_gadget);
 }
 
 ItemExaminationInterface::~ItemExaminationInterface()

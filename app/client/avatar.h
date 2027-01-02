@@ -106,7 +106,7 @@ public:
 	virtual void Prepare_LOD(CameraClass &camera);		// 0x77D3E0 (the body's)
 	// No Get_Obj_Space_Bounding_Sphere / _Box override: 0x77BFA0 / 0x77BFE0 are CompositeRenderObjClass's inline bodies (composite.h), this object's COMDAT copies, which retail's CompositeRenderObjClass, DistLODClass and Animatable3DObjClass tables hold too (the library has no copy of them)
 	virtual int Get_Num_Sub_Objects() const { return(1); }	// 0x77C030 (the body)  // NAME 2 builder: RenderObjClass's
-	virtual void Unknown_1C4();							// 0x783B50 (per-frame update)  // NAME 1 neutral
+	virtual void Update_Avatar();							// 0x783B50 (per-frame update)  // NAME 2 builder; was Unknown_1C4
 
 	void Release_Creation_Sources();					// 0x77D4A0 (the accessories' meshes out of the head prototype, the creation prototypes released, +0x233 cleared)  // NAME 2 builder; was Unknown_77D4A0
 	void Init_Appearance();								// 0x77D7F0 (0x781680, the fidget delay, 0x77DA20, the morph weights at once, 0x781EA0; unreferenced: the constructor inlines it)  // NAME 2 builder; was Unknown_77D7F0
@@ -131,8 +131,8 @@ public:
 	void Set_First_Name(const char *name);				// 0x77E370 (Desc's First_Name through 0x4C1460, converted; unreferenced)  // NAME 2 builder [name 2]; was Unknown_77E370
 	void Set_Last_Name(const char *name);				// 0x77E3A0 (Desc's Last_Name through 0x4C15F0, converted; unreferenced)	// NAME 5 thunk probable [name 1]; was Unknown_77E3A0
 	void Play_Stream_Block(int kind);					// 0x785080 (+0xE8 emptied, one block by kind, the end block; unreferenced)  // NAME 2 builder [kind 2]; was Unknown_785080
-	void Unknown_77E350(int a);							// 0x77E350 (empty; unreferenced)  // NAME 1 [a]: neutral
-	void Unknown_7860A0();								// 0x7860A0 (empty; unreferenced)  // NAME 1: neutral
+	void Unknown_77E350(int a);							// 0x77E350 (empty; unreferenced)  // NAME 1 [a 1]: neutral, empty and unreferenced
+	void Unknown_7860A0();								// 0x7860A0 (empty; unreferenced)  // NAME 1: neutral, empty and unreferenced
 	void Get_Head_Camera(Matrix3D *camera_m, bool close_up);	// 0x786410 (*camera_m at the avatar's head for close-ups; FAIL_IF '!camera_m')  // NAME 2 builder [camera_m 5 assert, close_up 2]; was Unknown_786410
 	Matrix3D Get_Chase_Camera();						// 0x786EB0 (+0x330 set; skel_reference at K_HEAD's height + 0.2, half a unit along X, pitched by +0x30C; 0x787A90)  // NAME 2 builder; was Unknown_786EB0
 	Matrix3D Get_Dialogue_Camera(RenderObjClass *other);	// 0x787450 (+0x330 set; a camera behind and above skel_reference, looking 7 above the point between it and other's; the UI's 0x63D2F0)  // NAME 2 builder [other 2]; was Unknown_787450
@@ -176,7 +176,7 @@ public:
 	void Move_Forward(bool keep);						// 0x786B60 (flag 1)  // NAME 5 thunk confirmed [keep 1 neutral]; was Set_Pickable
 	void Move_Backward(bool keep);						// 0x786BF0 (flag 2)  // NAME 5 thunk confirmed [keep 1 neutral]; was Unknown_786BF0
 	void Stop_Forward_Backward();						// 0x786C70 (flags 1 / 2 off)  // NAME 2 builder; was Unknown_786C70
-	void Stop_Forward_Backward_Inline() { if (WalkState != WALK_STATE_STOPPED) { AnimState = ANIM_STATE_IDLE; WalkState = WALK_STATE_STOPPED; Unknown214 = true; } MoveFlags &= AVATAR_MOVE_CLEAR_FORWARD_BACK; }	// (0x786B60 / 0x786BF0: 0x786C70 inline)  // NAME 2 builder; was Unknown_Inline_786C70
+	void Stop_Forward_Backward_Inline() { if (WalkState != WALK_STATE_STOPPED) { AnimState = ANIM_STATE_IDLE; WalkState = WALK_STATE_STOPPED; ForceNextAnim = true; } MoveFlags &= AVATAR_MOVE_CLEAR_FORWARD_BACK; }	// (0x786B60 / 0x786BF0: 0x786C70 inline)  // NAME 2 builder; was Unknown_Inline_786C70
 	void Turn_Right(float rate);					// 0x786CC0 (flag 8)	// NAME 5 thunk probable [rate 1]; was Unknown_786CC0
 	void Turn_Left(float rate);					// 0x786CF0 (flag 4)	// NAME 5 thunk probable [rate 1]; was Unknown_786CF0
 	void Stop_Turn();									// 0x786D20 (flags 4 / 8 off)  // NAME 2 builder; was Unknown_786D20
@@ -194,8 +194,8 @@ public:
 	void Pop_Walk_Goal();								// 0x788890 (the path's first goal off)  // NAME 2 builder; was Unknown_788890
 	void Update_Path_Movement();						// 0x788900 (the movement flags toward the path's first goal)  // NAME 2 builder; was Unknown_788900
 	void Update_Teleport_Effect();						// 0x7897D0 (the teleport effect's time)  // NAME 2 builder; was Unknown_7897D0
-	void Unknown_78A080();								// 0x78A080  // NAME 1: neutral
-	void Unknown_78A200();								// 0x78A200  // NAME 1: neutral
+	void Suspend_Walk_Path();								// 0x78A080  // NAME 2 builder; was Unknown_78A080
+	void Resume_Walk_Path();								// 0x78A200  // NAME 2 builder; was Unknown_78A200
 	void Play_Idle();									// 0x781EA0 (the idle: breathe / bored / sit_breathe; sets +0x220)  // NAME 2 builder; was Unknown_781EA0
 	std::string Format_Body_Anim_Name(int anim);		// 0x781D10 ('%s.ABANIM%02d-%02d': skeleton, personality, anim)  // NAME 2 builder [anim 2]; was Unknown_781D10
 	void Set_Default_Face_Keys();						// 0x782CA0 (the face animation's brow and blink keys over the gesture animation)  // NAME 2 builder; was Unknown_782CA0
@@ -240,12 +240,12 @@ public:
 
 	// +0xBC: sizeof(CompositeRenderObjClass)
 	RefCountPtr<HMorphAnimClass> HeadMorph;			// +0xBC (0x77DA20: the face animation, channels 0 mouth, 1 brows, 2 eyelids; a RefCountPtr: 0x77B870 constructs, 0x77C080 destroys it as a member)	// NAME 3 agree qwen+sonnet; was Unknown0BC
-	RefCountPtr<HAnimClass> Unknown0C0[2];				// +0xC0 (0x7831C0: the gesture animation, [1] the one blended to; RefCountPtrs: 0x77B870 constructs them through 0x78A440, 0x77C080 destroys them through 0x57B6E0)
-	bool Unknown0C8[2];									// +0xC8 (0x783620: the frame reached)
-	float Unknown0CC[2];								// +0xCC (0x783620: the frame)
-	float Unknown0D4[2];								// +0xD4 (0x783620: the frame to stop at)
-	int Unknown0DC[2];									// +0xDC (0x783620: flags, -1 none)
-	int Unknown0E4;										// +0xE4 (0x783B50: the WW3D frame count of the last update)
+	RefCountPtr<HAnimClass> GestureAnims[2];				// +0xC0 (0x7831C0: the gesture animation, [1] the one blended to; RefCountPtrs: 0x77B870 constructs them through 0x78A440, 0x77C080 destroys them through 0x57B6E0)  // NAME 2 builder; was Unknown0C0
+	bool IsGestureDone[2];									// +0xC8 (0x783620: the frame reached)  // NAME 2 builder; was Unknown0C8
+	float GestureFrames[2];								// +0xCC (0x783620: the frame)  // NAME 2 builder; was Unknown0CC
+	float GestureStopFrames[2];								// +0xD4 (0x783620: the frame to stop at)  // NAME 2 builder; was Unknown0D4
+	int GestureFlags[2];									// +0xDC (0x783620: flags, -1 none)  // NAME 2 builder; was Unknown0DC
+	int LastUpdateFrame;										// +0xE4 (0x783B50: the WW3D frame count of the last update)  // NAME 2 builder; was Unknown0E4
 	ChatEditStream Stream;						// +0xE8 (0x77B870: 0x4C4430; the NLP's command stream, 0x784A50)  // NAME 2 builder; was Unknown0E8
 	NLPClass *PlayerNLP;							// +0xF4 (0x77B870: 0x78EB50)  // NAME 2: PlayerNLP != 0 assert
 	AvatarDescriptionClass *Get_Desc() { return(&Desc); }	// (inline: ui_avatr.cpp's 0x559350 calls an out-of-line copy, 0x559490)  // NAME 1: neutral (D10), as ui_avatar_cust.cpp's view
@@ -254,42 +254,42 @@ public:
 	int AnimState;										// +0x208  // NAME 2 builder; was Unknown208
 	int WalkState;										// +0x20C  // NAME 2 builder; was Unknown20C
 	int PostureState;									// +0x210  // NAME 2 builder; was Unknown210
-	bool Unknown214;									// +0x214 (0x67A440 sets it)
-	bool Unknown215;									// +0x215
+	bool ForceNextAnim;									// +0x214 (0x67A440 sets it)  // NAME 2 builder; was Unknown214
+	bool SkipBlend;									// +0x215  // NAME 2 builder; was Unknown215
 	float BlendTime;									// +0x218 (0x7831C0: the blend time, 0.5)  // NAME 5 assert: avatar.cpp l.2331; was Unknown218
-	float Unknown21C;									// +0x21C (0x783620: the blend time left)
+	float BlendTimeLeft;									// +0x21C (0x783620: the blend time left)  // NAME 2 builder; was Unknown21C
 	bool Is_Idle() { return(IsIdle); }		// (ui_login.cpp)  // NAME 2 builder; was Is_Unknown220
 	bool IsIdle;									// +0x220 (Play_Idle sets it; gestures, walking, posture changes and chat clear it)  // NAME 2 builder; was Unknown220
-	bool Unknown221;									// +0x221
-	int Unknown224;										// +0x224 (0x781EA0: random part of the fidget delay)
-	float Unknown228;									// +0x228
-	float Unknown22C;									// +0x22C (0x783B50: the time idle)
-	bool Unknown230;									// +0x230 (0x77B870 sets it)
+	bool IsLoaded;									// +0x221  // NAME 2 builder; was Unknown221
+	int RandomFidgetDelay;										// +0x224 (0x781EA0: random part of the fidget delay)  // NAME 2 builder; was Unknown224
+	float MorphStepTime;									// +0x228  // NAME 2 builder; was Unknown228
+	float IdleTime;									// +0x22C (0x783B50: the time idle)  // NAME 2 builder; was Unknown22C
+	bool IsLookAroundEnabled;									// +0x230 (0x77B870 sets it)  // NAME 2 builder; was Unknown230
 	bool IsHeadMode;									// +0x231 (0x67A440 clears it)	// NAME 3 agree qwen+sonnet; was Unknown231
-	bool Unknown232;									// +0x232 (0x67A440 sets it)
-	void Set_Head_Mode(bool on) { IsHeadMode = on; Unknown214 = true; }	// NAME 2 builder [on 2]; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it)
-	bool Unknown233;									// +0x233 (0x77B870 sets it)
-	float Unknown234;									// +0x234 (0x781410: K_HEAD's height above skel_reference)
-	int Unknown238;										// +0x238 (0x783620: footsteps played)
-	int Unknown23C;										// +0x23C (0x783620: the surface type)
-	int Unknown240;										// +0x240
-	int Unknown244;										// +0x244 (0x781EA0: the bored count)
-	int Unknown248;										// +0x248
-	int Unknown24C;										// +0x24C
-	float Unknown250;									// +0x250 (0x7854B0: the head's yaw to look at, degrees; 0x781EA0 clears it)
-	float Unknown254;									// +0x254 (0x7854B0: the head's yaw, degrees)
-	float Unknown258;									// +0x258 (0x7854B0: the head's pitch to look at; 0x781EA0 clears it)
-	float Unknown25C;									// +0x25C (0x7854B0: the head's pitch, degrees)
-	float Unknown260;									// +0x260 (0x7854B0: the time not yet stepped, 20 steps a second)
-	float Unknown264;									// +0x264 (0x7854B0: random yaw offset -10..10; 0x781EA0 clears it)
-	float Unknown268;									// +0x268 (0x7854B0: random pitch offset -5..5; 0x781EA0 clears it)
-	unsigned int Unknown26C;							// +0x26C (0x7854B0: the step count)
-	unsigned int Unknown270;							// +0x270 (0x7854B0: the step of the next random offsets)
-	float Unknown274[NUM_MORPH_WEIGHTS];				// +0x274 (0x781410: the body morph weights shown, stepped toward Desc.Body_Weight)  // NAME 1 neutral
-	float Unknown288[NUM_MORPH_WEIGHTS];				// +0x288 (0x781570: the head morph weights shown, stepped toward Desc.Head_Weight)  // NAME 1 neutral
-	bool Unknown29C;									// +0x29C (0x781410: the body morph still stepping)
-	bool Unknown29D;									// +0x29D (0x781570: the head morph still stepping)
-	std::vector<Unknown_AvatarQueueStruct *> Unknown2A0;	// +0x2A0 (the animation queue: 0x781880 pushes, 0x782200 plays, 0x784700 / 0x77C080 empty it)
+	bool IsFidgetDisabled;									// +0x232 (0x67A440 sets it)  // NAME 2 builder; was Unknown232
+	void Set_Head_Mode(bool on) { IsHeadMode = on; ForceNextAnim = true; }	// NAME 2 builder [on 2]; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it)
+	bool HasCreationSources;									// +0x233 (0x77B870 sets it)  // NAME 2 builder; was Unknown233
+	float HeadHeight;									// +0x234 (0x781410: K_HEAD's height above skel_reference)  // NAME 2 builder; was Unknown234
+	int FootstepsPlayed;										// +0x238 (0x783620: footsteps played)  // NAME 2 builder; was Unknown238
+	int SurfaceType;										// +0x23C (0x783620: the surface type)  // NAME 2 builder; was Unknown23C
+	int BrowKey;										// +0x240  // NAME 2 builder; was Unknown240
+	int BoredCount;										// +0x244 (0x781EA0: the bored count)  // NAME 2 builder; was Unknown244
+	int TalkFramesLeft;										// +0x248  // NAME 2 builder; was Unknown248
+	int LipSyncFrame;										// +0x24C  // NAME 2 builder; was Unknown24C
+	float LookYawTarget;									// +0x250 (0x7854B0: the head's yaw to look at, degrees; 0x781EA0 clears it)  // NAME 2 builder; was Unknown250
+	float HeadYaw;									// +0x254 (0x7854B0: the head's yaw, degrees)  // NAME 2 builder; was Unknown254
+	float LookPitchTarget;									// +0x258 (0x7854B0: the head's pitch to look at; 0x781EA0 clears it)  // NAME 2 builder; was Unknown258
+	float HeadPitch;									// +0x25C (0x7854B0: the head's pitch, degrees)  // NAME 2 builder; was Unknown25C
+	float LookStepTime;									// +0x260 (0x7854B0: the time not yet stepped, 20 steps a second)  // NAME 2 builder; was Unknown260
+	float RandomLookYaw;									// +0x264 (0x7854B0: random yaw offset -10..10; 0x781EA0 clears it)  // NAME 2 builder; was Unknown264
+	float RandomLookPitch;									// +0x268 (0x7854B0: random pitch offset -5..5; 0x781EA0 clears it)  // NAME 2 builder; was Unknown268
+	unsigned int LookSteps;							// +0x26C (0x7854B0: the step count)  // NAME 2 builder; was Unknown26C
+	unsigned int NextLookStep;							// +0x270 (0x7854B0: the step of the next random offsets)  // NAME 2 builder; was Unknown270
+	float ShownBodyWeight[NUM_MORPH_WEIGHTS];				// +0x274 (0x781410: the body morph weights shown, stepped toward Desc.Body_Weight)  // NAME 2 builder; was Unknown274
+	float ShownHeadWeight[NUM_MORPH_WEIGHTS];				// +0x288 (0x781570: the head morph weights shown, stepped toward Desc.Head_Weight)  // NAME 2 builder; was Unknown288
+	bool IsBodyMorphing;									// +0x29C (0x781410: the body morph still stepping)  // NAME 2 builder; was Unknown29C
+	bool IsHeadMorphing;									// +0x29D (0x781570: the head morph still stepping)  // NAME 2 builder; was Unknown29D
+	std::vector<Unknown_AvatarQueueStruct *> AnimQueue;	// +0x2A0 (the animation queue: 0x781880 pushes, 0x782200 plays, 0x784700 / 0x77C080 empty it)  // NAME 2 builder; was Unknown2A0
 	RefCountPtr<RenderObjClass> HeadSource;	// +0x2B0  // NAME 5 assert: avatar.cpp l.957
 	RefCountPtr<RenderObjClass> BodySource;	// +0x2B4  // NAME 5 assert: avatar.cpp l.1313
 	RefCountPtr<RenderObjClass> HeadObj;				// +0x2B8  // NAME 5 assert: avatar.cpp l.1367
@@ -308,27 +308,27 @@ public:
 	RefCountPtr<RenderObjClass> WeaponBack;	// +0x2E0  // NAME 1: neutral (D10)
 	RefCountPtr<RenderObjClass> MaskObj;	// +0x2E4  // NAME 1: neutral (D10)
 	RefCountPtr<AudibleSoundClass> SpeechSound;			// +0x2E8 (0x784E00 / 0x784C90, 0x7861B0 a RefCountPtr)  // NAME 2: plays speech sound
-	char *Unknown2EC;									// +0x2EC (nstrdup in 0x784C90, delete in 0x784E00)
-	float Unknown2F0;									// +0x2F0 (60.0f in 0x784C90)
-	bool Unknown2F4;									// +0x2F4 (0x77B870 sets it; 0x783620: running footsteps)
-	bool Unknown2F5;									// +0x2F5 (0x77B870 sets it; 0x786DC0 / 0x786E00 test it)
+	char *TutorialName;									// +0x2EC (nstrdup in 0x784C90, delete in 0x784E00)  // NAME 2 builder; was Unknown2EC
+	float TutorialRepeatTime;									// +0x2F0 (60.0f in 0x784C90)  // NAME 2 builder; was Unknown2F0
+	bool IsRunning;									// +0x2F4 (0x77B870 sets it; 0x783620: running footsteps)  // NAME 2 builder; was Unknown2F4
+	bool IsThirdPerson;									// +0x2F5 (0x77B870 sets it; 0x786DC0 / 0x786E00 test it)  // NAME 2 builder; was Unknown2F5
 	int MoveFlags;										// +0x2F8 (the movement flags: 1 / 2 forward / back, 4 / 8 turn, 0x10 / 0x20 +0x30C, 0x40 / 0x80 +0x310)  // NAME 2 builder; was Unknown2F8
-	float Unknown2FC;									// +0x2FC (the turn rate, 1.0: 0x786CC0 / 0x786CF0)
-	float Unknown300;									// +0x300 (+0x30C's rate, 1.0: 0x786D40 / 0x786D70)
-	float Unknown304;									// +0x304 (+0x310's rate, 1.0: 0x786DC0 / 0x786E00)
-	float Unknown308;									// +0x308 (the speed, 0x783B50: -10 .. 10, 25 running)
-	float Unknown30C;									// +0x30C (0x783B50: -0.8 .. 0.4 by flags 0x10 / 0x20)
-	float Unknown310;									// +0x310 (0x783B50: by flags 0x40 / 0x80)
-	int Unknown314;										// +0x314
-	std::list<Matrix3D *> Unknown318;					// +0x318 (the path to walk: 0x788730 adds, 0x788900 follows)
-	std::list<Matrix3D *> Unknown324;					// +0x324 (0x7885D0 clears it)
-	Matrix3D Unknown330;								// +0x330  // NAME 1: neutral (D10)
-	Vector3 Unknown360;									// +0x360 (0x783B50: the step moved this frame)
-	bool Unknown36C;									// +0x36C (0x77B870 clears it; set: 0x77D1E0 leaves +0x330 alone)
-	RefCountPtr<RenderObjClass> Unknown370;			// +0x370 (0x788F90's av_teleNN; a RefCountPtr: 0x77C080 releases it through 0x5988A0, operator =(0))
-	RefCountPtr<HAnimClass> Unknown374;				// +0x374 (0x788F90's av_teleNNa animation; a RefCountPtr: 0x77C080 releases it through 0x78A460, operator =(0))
-	float Unknown378;									// +0x378 (0x7897D0: the time left at which the body shows / hides; -100 done)
-	float Unknown37C;									// +0x37C (0x7897D0: the time left)
+	float TurnRate;									// +0x2FC (the turn rate, 1.0: 0x786CC0 / 0x786CF0)  // NAME 2 builder; was Unknown2FC
+	float TiltRate;									// +0x300 (+0x30C's rate, 1.0: 0x786D40 / 0x786D70)  // NAME 2 builder; was Unknown300
+	float OrbitRate;									// +0x304 (+0x310's rate, 1.0: 0x786DC0 / 0x786E00)  // NAME 2 builder; was Unknown304
+	float Speed;									// +0x308 (the speed, 0x783B50: -10 .. 10, 25 running)  // NAME 2 builder; was Unknown308
+	float TiltAngle;									// +0x30C (0x783B50: -0.8 .. 0.4 by flags 0x10 / 0x20)  // NAME 2 builder; was Unknown30C
+	float OrbitAngle;									// +0x310 (0x783B50: by flags 0x40 / 0x80)  // NAME 2 builder; was Unknown310
+	int BreatheNumber;										// +0x314  // NAME 2 builder; was Unknown314
+	std::list<Matrix3D *> WalkPath;					// +0x318 (the path to walk: 0x788730 adds, 0x788900 follows)  // NAME 2 builder; was Unknown318
+	std::list<Matrix3D *> SavedWalkPath;					// +0x324 (0x7885D0 clears it)  // NAME 2 builder; was Unknown324
+	Matrix3D MoveTransform;								// +0x330  // NAME 2 builder; was Unknown330
+	Vector3 FrameStep;									// +0x360 (0x783B50: the step moved this frame)  // NAME 2 builder; was Unknown360
+	bool KeepMoveTransform;									// +0x36C (0x77B870 clears it; set: 0x77D1E0 leaves +0x330 alone)  // NAME 2 builder; was Unknown36C
+	RefCountPtr<RenderObjClass> TeleportObj;			// +0x370 (0x788F90's av_teleNN; a RefCountPtr: 0x77C080 releases it through 0x5988A0, operator =(0))  // NAME 2 builder; was Unknown370
+	RefCountPtr<HAnimClass> TeleportAnim;				// +0x374 (0x788F90's av_teleNNa animation; a RefCountPtr: 0x77C080 releases it through 0x78A460, operator =(0))  // NAME 2 builder; was Unknown374
+	float TeleportShowTime;									// +0x378 (0x7897D0: the time left at which the body shows / hides; -100 done)  // NAME 2 builder; was Unknown378
+	float TeleportTimeLeft;									// +0x37C (0x7897D0: the time left)  // NAME 2 builder; was Unknown37C
 	int TeleportMode;									// +0x380 (0x7897D0: the teleport effect, 0 none, 2 / 4 show the body)  // NAME 2 builder; was Unknown380
 };
 

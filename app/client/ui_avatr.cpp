@@ -79,7 +79,7 @@ class AABoxClass;
 // (the client's 0x5860B0 reads the pointer from its first slot and returns nothing in eax)
 
 
-#include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0: the pointer, 0..1)
+#include "..\input\input.h"	// Get_Pointer_Position (0x42ECF0: the pointer, 0..1)
 
 #include "..\shared\ro_funcs.h"	// 0x495FD0, 0x496AE0, 0x496C00, 0x497300
 #include "..\main\unknown_4441e0.h"	// GlobalRandom (0xBDBB84)
@@ -526,7 +526,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		CharacterView->Unknown_67AB20(1, "FE01C");
 		CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);
 		CharacterView->Unknown_67A440(&CharacterView->Unknown088, false);
-		CharacterView->Peek_Unknown194()->Unknown232 = true;
+		CharacterView->Peek_Unknown194()->IsFidgetDisabled = true;
 	}
 	CharacterView->Unknown_67B4F0(false);
 	Unknown_BE67BC->Load("fa_fe_avatar00.ini");
@@ -566,7 +566,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		ShipPip = new ShipPIPClass(1);
 		ShipPip->Unknown_74(desc->Desc.Race);
 		ShipPip->Unknown_80C220(CharacterView);
-		ShipPip->Unknown_65FFC0(1, NULL);
+		ShipPip->Set_Relative_Sort_Order(1, NULL);
 		ShipPip->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 		Unknown64.Unknown_6870E0(ShipPip, 0x36, View, 1, 0);
 		ShipPip->Unknown_7C(Create_Peek(CharacterView->Peek_Unknown194()));
@@ -598,7 +598,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 
 		CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Get_Desc()->Race], 1);
 		CharacterView->Peek_Unknown194()->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
-		CharacterView->Peek_Unknown194()->Unknown232 = true;
+		CharacterView->Peek_Unknown194()->IsFidgetDisabled = true;
 		ShipPip->Unknown_84(Create_Peek(CharacterView->Peek_Unknown194()));
 	Show_Tab_Gadgets(0, true);
 	if (ShipPip) {
@@ -670,7 +670,7 @@ void AvatarCreationInterface::Update_Render()
 	Update_Color();
 	Rotate_Metal_Buttons();
 	ShipPip->Unknown_78();
-	((AvatarClass *)ShipPip->Peek_Model())->Unknown_1C4();
+	((AvatarClass *)ShipPip->Peek_Model())->Update_Avatar();
 }
 
 // The cases in the client's body order (jump table 0x555B20 by address: 4, 1, 2, 3, 0xF, 0x10, 0x3A, 5, 0xA, ...),
@@ -871,7 +871,7 @@ void AvatarCreationInterface::Create_Color_Pull()
 	RenderObjClass *palette = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("COLOR_PALETTE");	// NAME 2 builder
 	Unknown_496AE0(palette, 0);
 	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
-	ColorPull->Gadget->Unknown2C_0A = 1;
+	ColorPull->Gadget->HighlightDisabled = 1;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
 	ColorPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("PULL_COLOR");
@@ -888,7 +888,7 @@ void AvatarCreationInterface::Create_Morph_Pulls()
 	RefCountPtr<RenderObjClass> area = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("BODY_AREA"));	// NAME 2 builder
 	Unknown_496AE0(area.Peek(), 0);
 	BodyPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
-	BodyPull->Gadget->Unknown2C_0A = 1;
+	BodyPull->Gadget->HighlightDisabled = 1;
 	BodyPull->Unknown_5859A0();
 	BodyPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("BODY_PULL");
 	Unknown_496AE0(BodyPull->Pull, 1);
@@ -896,7 +896,7 @@ void AvatarCreationInterface::Create_Morph_Pulls()
 	area = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
 	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
-	HeadPull->Gadget->Unknown2C_0A = 1;
+	HeadPull->Gadget->HighlightDisabled = 1;
 	HeadPull->Unknown_5859A0();
 	HeadPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("HEAD_PULL");
 	Unknown_496AE0(HeadPull->Pull, 1);
@@ -1273,7 +1273,7 @@ void AvatarCreationInterface::Switch_Gender()
 	Save_Description();
 	RefCountPtr<AvatarClass> avatar = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 	avatar->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
-	avatar->Unknown232 = true;
+	avatar->IsFidgetDisabled = true;
 	ShipPip->Unknown_84(avatar);
 	CharacterView->Stop_Speech();
 	if (avatar->Get_Desc()->Gender == 1) {
@@ -1497,7 +1497,7 @@ void AvatarCreationInterface::Update_Morph_Pull(int which)
 		gadget->Get_Bounding_Box(box);
 		float x;
 		float y; float top, left, width, height;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);
@@ -1593,7 +1593,7 @@ void AvatarCreationInterface::Update_Color()
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
 		float y;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);

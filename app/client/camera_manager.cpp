@@ -119,10 +119,10 @@ void CameraManagerClass::Unknown_7993E0()
 	if (Client->LoadingView) {
 		Client->LoadingView->Start_Loading();
 	}
-	int id = Client->Unknown13BC;
+	int id = Client->StargateID;	// NAME 2 builder
 	FAIL_IF(id == -1) {return;}
 	Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 19, id, 0));
-	Client->Unknown13BC = -1;
+	Client->StargateID = -1;
 }
 
 void CameraManagerClass::Unknown_7994D0()
@@ -194,7 +194,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 		ENBSceneClass *scene = (ENBSceneClass *)Client->MainView->Unknown_64();
 		OBBoxClass box = cam->Get_Near_Clip_Bounding_Box();
 		OBBoxClass moved;
-		Vector3 delta = Position - object->Unknown_24();
+		Vector3 delta = Position - object->Get_World_Position();	// NAME 2 builder
 		Matrix3D shift;
 		shift.Make_Identity();
 		shift.Set_Translation(-delta);
@@ -214,7 +214,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 			if (fraction < t) {
 				fraction = t;
 			}
-			Position = object->Unknown_24() + delta * fraction;
+			Position = object->Get_World_Position() + delta * fraction;
 		}
 	}
 }
@@ -270,8 +270,8 @@ void CameraManagerClass::Unknown_799E40()
 		if (path.Is_Last()) {
 			ClientObjectClass *dest = Client->Find_Object(path.Get_Current());
 			if (dest) {
-				Vector3 dest_pos = dest->Unknown_24();
-				Vector3 diff = dest_pos - Client->Get_Avatar()->Unknown_24(); float dist = diff.Length();
+				Vector3 dest_pos = dest->Get_World_Position();	// NAME 2 builder
+				Vector3 diff = dest_pos - Client->Get_Avatar()->Get_World_Position(); float dist = diff.Length();	// NAME 2 builder [dist 2]
 				if (dist - (dest->Get_Radius() + 75.0f) < 15000.0f) {
 					warp = false;
 				}
@@ -294,7 +294,7 @@ void CameraManagerClass::Unknown_799E40()
 			Unknown_799DA0(&new_state, 1);
 		}
 	} else if (Unknown_79B330(6)) {
-		if (!Client->Unknown_74D730() && State != 3) {
+		if (!Client->Is_Under_Attack() && State != 3) {
 			if (State != 0) {
 				if (!Unknown_799DA0(&new_state, 3)) {
 					Unknown_799DA0(&new_state, 0);
@@ -311,7 +311,7 @@ void CameraManagerClass::Unknown_799E40()
 	} else if (Unknown_79B330(7)) {
 		Unknown_799DA0(&new_state, 1);
 	} else if (Unknown_79B330(8)) {
-		if (!Client->Unknown_74D730() && State != 5) {
+		if (!Client->Is_Under_Attack() && State != 5) {
 			if (State != 0) {
 				if (!Unknown_799DA0(&new_state, 5)) {
 					Unknown_799DA0(&new_state, 0);
@@ -326,7 +326,7 @@ void CameraManagerClass::Unknown_799E40()
 		Unknown_799DA0(&new_state, 0);
 		Unknown_7994D0();
 	} else if (Unknown_79B330(10)) {
-		if (!Client->Unknown_74D730() && State != 6) {
+		if (!Client->Is_Under_Attack() && State != 6) {
 			if (State != 0) {
 				if (Unknown_799DA0(&new_state, 6)) {
 					Controllers[6]->Set_Flag(0);
@@ -357,11 +357,11 @@ void CameraManagerClass::Unknown_799E40()
 	} else if (Unknown_79B330(14)) {
 		Unknown_799DA0(&new_state, 1);
 	} else if (Unknown_79B330(15)) {
-		if (!Client->Unknown_74D730()) {
+		if (!Client->Is_Under_Attack()) {
 			int id = Client->TractorTargetID; ClientObjectClass *target = Client->Find_Object(id);	// NAME 2 builder [id 2, target 2]: the tractor target, as in camctrl_tractor.cpp
 			ClientObjectClass *avatar = Client->Get_Avatar();
 			if (target && avatar) {
-				Vector3 target_pos = target->Unknown_24(); Vector3 diff = target_pos - avatar->Unknown_24();
+				Vector3 target_pos = target->Get_World_Position(); Vector3 diff = target_pos - avatar->Get_World_Position();	// NAME 2 builder [diff 2]
 				float radius = target->Get_Radius(); float d2 = diff.Length2();
 				if (d2 > (radius * radius + 5625.0f) * 2.0f) {
 					Unknown_799DA0(&new_state, 8);
@@ -502,7 +502,7 @@ void CameraManagerClass::Unknown_799E40()
 	if ((Position - pos).Length2() > 6250000.0f) {
 		mode = 2;
 	}
-	if (!Is_State_Allowed(2) && Client->Get_Avatar() && Client->Get_Avatar()->Unknown_6FC970()) {
+	if (!Is_State_Allowed(2) && Client->Get_Avatar() && Client->Get_Avatar()->Is_Warping()) {
 		mode = 2;
 	}
 	switch (mode) {

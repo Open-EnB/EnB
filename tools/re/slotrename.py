@@ -385,6 +385,8 @@ def plan(index, root, slots):
                     unresolved.append((s, off, old))
                 elif typ in h:
                     edits.append((s, off, old, slots[old], 'on a ' + typ))
+                elif not index.member(typ, old):    # the scan took the variable for a class without this member: say so
+                    unresolved.append((s, off, old))
                 continue
             cls = index.enclosing_class(s, off)
             fn = index.enclosing_def(s, off)

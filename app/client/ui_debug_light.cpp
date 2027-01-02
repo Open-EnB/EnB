@@ -18,7 +18,7 @@
 #include "vector4.h"
 #include "wwmath.h"
 #include "..\shared\auth_product.h"
-#include "..\input\input.h"	// Unknown_42ECF0
+#include "..\input\input.h"	// Get_Pointer_Position
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0, Unknown_496C00
 #include "unknown_585920.h"	// UIAvatrPullClass
 
@@ -71,7 +71,7 @@ void DebugLightInterface::One_Time()
 		RefCountPtr<RenderObjClass> palette = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("COLOR_PALETTE"));
 		Unknown_496AE0(palette.Peek(), false);
 		Pull->Gadget = new Unknown_671300Class(palette.Peek(), 0, 0, 0, 0);
-		Pull->Gadget->Unknown2C_0A = true;
+		Pull->Gadget->HighlightDisabled = true;
 		Pull->Pull = InterfaceMesh->Get_Sub_Object_By_Name("PULL_COLOR");
 		Unknown_496AE0(Pull->Pull, true);
 		Pull->Unknown_5859A0();
@@ -263,7 +263,7 @@ void DebugLightInterface::Update_Color_Pad()
 		Pull->Gadget->Get_Bounding_Box(box);
 		float y;
 		float x;
-		Unknown_42ECF0(&x, &y);
+		Get_Pointer_Position(&x, &y);
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		x = WWMath::Min(x, box.Center.X + box.Extent.X);

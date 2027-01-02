@@ -130,19 +130,19 @@ void StarmapPIPClass::Unknown_24(bool modified)
 	switch (LabelMode) {
 		case 0:
 			LabelMode = 1;
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
 			break;
 		case 1:
 			LabelMode = 2;
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of all visible ships.", 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of all visible ships.", 0);
 			break;
 		case 2:
 			LabelMode = 3;
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display all visible labels in the sector.", 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_CONTEXT, "Starmap PIP will now display all visible labels in the sector.", 0);
 			break;
 		case 3:
 			LabelMode = 0;
-			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
+			Client->As_Space_Client()->Show_Message(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
 			break;
 	}
 	OptionIntClass *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");  // NAME 2 builder
@@ -303,7 +303,7 @@ void StarmapPIPClass::Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *m
 	if (!id) {
 		Unknown60 = 0;
 	} else if (co) {
-		Vector3 pos = co->Unknown_24();	// NAME 2 builder: centre in world coordinates
+		Vector3 pos = co->Get_World_Position();	// NAME 2 builder: centre in world coordinates
 		Set_Center(pos.X, pos.Y);
 	}
 }
@@ -363,7 +363,7 @@ void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 	ClientObjectClass *co = sdata->Peek_Client_Object();
 	FAIL_IF(!co) return;
 
-	Vector3 pos = co->Unknown_24();
+	Vector3 pos = co->Get_World_Position();	// NAME 2 builder
 	float radius = co->Get_Radius();
 	if (sdata->Update(entry, pos, Scene)) {
 		Unknown_7C1280(pos, radius);
@@ -866,7 +866,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 		ClientObjectClass *co = node->Get_Record();
 		FAIL_IF(!co) continue;
 		if (co == avatar || Get_Navigation_Data(co, false)) {
-			Unknown_7C1280(co->Unknown_24(), co->Get_Radius());
+			Unknown_7C1280(co->Get_World_Position(), co->Get_Radius());
 			found = true;
 		}
 		node = node->Next_Valid();
@@ -885,7 +885,7 @@ bool StarmapPIPClass::Unknown_7C1350()
 		if (ScaleMult == 1.0f) {
 			Set_Center(MapRange_ws.X * 0.5f + MapMin.X, MapRange_ws.Y * 0.5f + MapMin.Y);
 		} else if (avatar) {
-			Vector3 pos = avatar->Unknown_24();
+			Vector3 pos = avatar->Get_World_Position();	// NAME 2 builder
 			Set_Center(pos.X, pos.Y);
 		}
 	}
@@ -1138,10 +1138,10 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 	bool inside = Is_Visible();
 	bool show = true;
 	if (inside && hover) {
-		pos = hover->Unknown_24();
+		pos = hover->Get_World_Position();
 		color = &HoverObjectPositionColor;
 	} else if (inside && target && MouseTarget && MouseTarget->Get_Self_Priority()) {
-		pos = target->Unknown_24();
+		pos = target->Get_World_Position();
 		color = &TargetPositionColor;
 	} else if (inside && ShowCoords == 2) {
 		Vector2 p = Screen_To_Map(ViewportGadget->Position);
@@ -1152,7 +1152,7 @@ void StarmapPIPClass::Unknown_7C1C50(ClientObjectClass *target, ClientObjectClas
 	} else {
 		ClientObjectClass *co;
 		if (Unknown60 && (co = Client->Find_Object(Unknown60)) != NULL) {
-			pos = co->Unknown_24();
+			pos = co->Get_World_Position();
 		} else if (ShowCoords == 2) {
 			FAIL_IF(CurMult < WWMATH_EPSILON) {
 				CurMult = 1.0f;
@@ -1225,7 +1225,7 @@ static void Delete_Label(Unknown_7C3220Class *label)
 	delete label;
 }
 
-static void Delete_Labels(StarmapPIPClass *pip)	// device (D302): inline-helper, holds 0x7C2850 0x7C2D00 0x42D050 (written out at both sites in 0x7C2850, DV1)	// NAME 2 builder [pip 2]: deletes the view's labels and clears the list
+static void Delete_Labels(StarmapPIPClass *pip)	// needed by 0x7C2850: written out its calls fit budgets of 1000-1182 only, the caller's is at least 1410  // NAME 2 builder [pip 2]: deletes the view's labels and clears the list
 {
 	for (std::vector<Unknown_7C3220Class *>::iterator it = pip->Labels.begin(); it != pip->Labels.end(); it++) {
 		Delete_Label(*it);
@@ -1274,7 +1274,7 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 // @0x7C2760
 bool StarmapPIPClass::Is_Group_Member(ClientObjectClass *co)
 {
-	if (co->Unknown_6F5A40()) {
+	if (co->Is_PC()) {
 		AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 		if (aux) {
 			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");  // NAME 2 builder
@@ -1320,7 +1320,7 @@ void StarmapPIPClass::Update_Labels(bool force)
 		}
 		bool flag = false;
 		bool grouped = Is_Group_Member(co);	// NAME 2 builder: the object is in the avatar's group
-		bool player = co->Unknown_6F5A40();
+		bool player = co->Is_PC();	// NAME 2 builder
 		bool avatar = Client->Get_Avatar_ID() == co->Get_Game_ID();
 		std::string name("");
 		co->Get_Display_Name(name);

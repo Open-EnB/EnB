@@ -168,19 +168,19 @@ void RefineryInterface::Activate()
 			Unknown0F4[i]->Set_Sort_Level(RowButtons[i]->Peek_Render_Obj()->Get_Sort_Level() - 1);
 			Unknown0F4[i]->Change_Text("", 0);
 		}
-		StarbaseView->Unknown_69DC40();
+		StarbaseView->Show_Backdrop();
 		Unknown0B4->Activate();
 		ResultStrip->Activate();
 		MeshInterfaceClass::Activate();
 		Unknown_5EDCC0();
-		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
+		ClientObjectClass *target = Client->As_Space_Client()->Get_Manufacturing_Object();	// NAME 2 builder
 		if (target) {
 			TargetAuxData = target->AuxData;
 		}
 		Request_Refresh();
 		Update_Buttons();
 		Update_Slots();
-		sclient->Unknown_744560(0x1D);
+		sclient->Send_UI_Trigger(0x1D);
 	}
 }
 
@@ -188,7 +188,7 @@ void RefineryInterface::Activate()
 void RefineryInterface::Deactivate()
 {
 	State = UI_CLOSED;
-	StarbaseView->Unknown_69DC60();
+	StarbaseView->Hide_Backdrop();
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Client->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
 	Client->Send_Packet(&ManufactureSetModePacketClass(sclient->Get_Player_ID(), 0));
@@ -200,7 +200,7 @@ void RefineryInterface::Deactivate()
 	TargetAuxData = 0;
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	MeshInterfaceClass::Deactivate();
-	sclient->Unknown_744560(0x1E);
+	sclient->Send_UI_Trigger(0x1E);
 }
 
 #include "shared/auxdata/formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
@@ -293,7 +293,7 @@ bool RefineryInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			StarbaseView->Unknown_69F440();
+			StarbaseView->Request_Close();
 			return(true);
 		case 5:
 		case 6:
@@ -426,7 +426,7 @@ void RefineryInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5E
 				text[0] = '\0';
 			}
 			Unknown0F4[i]->Change_Text(text, 0);
-			Unknown0F4[i]->Unknown4E4 = true;
+			Unknown0F4[i]->IsMouseEnabled = true;
 			Unknown_5ECDD0(i);
 		}
 	}
@@ -646,7 +646,7 @@ void RefineryInterface::Unknown_5EDFD0()
 			} else {
 				ClientClass *client = Client; std::string item = Get_Selected_Item_Name(TargetAuxData, client);	// NAME 2 builder [client, item]
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
-				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
+				Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 			}
 		}
 	}
