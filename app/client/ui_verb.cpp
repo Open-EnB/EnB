@@ -184,7 +184,7 @@ bool VerbInterface::Process_Input(int event)
 				if (client->Get_Avatar_ID() == Get_Object()->Get_Game_ID()) {
 					client->Show_Message(CHAT_TYPE_ERROR_CONTEXT, "Cannot trade with yourself.", 0);
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
-				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
+				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->PlayerTrade != NULL && !client->MainView->PlayerTrade->Is_Active()) {
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Object()->Get_Game_ID(), 0));
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				}

@@ -622,7 +622,7 @@ bool ObjectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(true);
 }
 
@@ -650,7 +650,7 @@ bool PointEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(true);
 }
 
@@ -688,7 +688,7 @@ bool ObjectToObjectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(true);
 }
 
@@ -737,7 +737,7 @@ bool ObjectToEffectEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(true);
 }
 
@@ -777,7 +777,7 @@ bool ObjectToObjectDurationLinkedEffectPacketClass::Process_Packet(void *instanc
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(true);
 }
 
@@ -813,7 +813,7 @@ bool ObjectToPointEffectPacketClass::Process_Packet(void *instance)
 		G_ASSERT(0);
 	}
 	MainViewClass *view = sclient->MainView;
-	sclient->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	sclient->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(true);
 }
 
@@ -977,7 +977,7 @@ bool GroupPacketClass::Process_Packet(void *instance)
 	}
 	switch (Type) {
 		case 1:
-			view->Get_Unknown34()->Unknown_588A70("GROUP_INVITE", 0, String, 0x140, 0, 0);
+			view->Get_Dialog()->Show_Message("GROUP_INVITE", 0, String, 0x140, 0, 0);
 			break;
 	}
 	return(true);
@@ -1054,16 +1054,16 @@ bool DialogPacketClass::Process_Packet(void *instance)
 	}
 	switch (Type) {
 		case 0:
-			view->Get_Unknown34()->Unknown_588A70("OK", 0, String, 0x140, 1, 0);
+			view->Get_Dialog()->Show_Message("OK", 0, String, 0x140, 1, 0);
 			break;
 		case 1:
-			view->Get_Unknown34()->Unknown_588A70("YES_NO", 0, String, 0x140, 0, 0);
+			view->Get_Dialog()->Show_Message("YES_NO", 0, String, 0x140, 0, 0);
 			break;
 		case 2:
-			view->Get_Unknown34()->Unknown_588A70("OK_CANCEL", 0, String, 0x140, 0, 0);
+			view->Get_Dialog()->Show_Message("OK_CANCEL", 0, String, 0x140, 0, 0);
 			break;
 		default:
-			view->Get_Unknown34()->Unknown_588A70("server_message", 0, String, 0x140, 1, 0);
+			view->Get_Dialog()->Show_Message("server_message", 0, String, 0x140, 1, 0);
 			break;
 	}
 	return(true);
@@ -1398,7 +1398,7 @@ bool ServerHandoffPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *client = (SpaceClientClass *)instance;
 	G_ASSERT(client);
 	client->Reset_For_Handoff();
-	client->MainView->Unknown_513FC0();
+	client->MainView->Remove_Land();
 	client->HeightMap = 0;
 	client->LagAccumulator = 0;
 	client->IsInitializing = true;
@@ -1406,7 +1406,7 @@ bool ServerHandoffPacketClass::Process_Packet(void *instance)
 	client->Unknown10D0 = 0;
 	client->ExitCode = 4;
 	client->Ticket = Ticket;
-	client->LoadingView->Unknown_691830(Source_Sector, Source_System, Name, System);
+	client->LoadingView->Show_Map(Source_Sector, Source_System, Name, System);
 	return(true);
 }
 
@@ -1470,15 +1470,15 @@ bool ServerParametersPacketClass::Process_Packet(void *instance)
 	sclient->DecayRates.X = DecayVelocity;
 	sclient->DecayRates.Y = DecaySpin;
 	sclient->Set_Backdrop_Base_Asset(BackdropBaseAsset);
-	sclient->MainView->Unknown_513700(SectorNum);
+	sclient->MainView->Load_Sector_Sky(SectorNum);
 	sclient->Set_Sector(SectorNum);
 	switch (sclient->ViewMode) {
 		case 1:
-			sclient->MainView->Unknown_5137F0(SectorNum);
-			sclient->HeightMap = sclient->MainView->Get_Unknown13C()->Get_Unknown90();
+			sclient->MainView->Load_Land(SectorNum);
+			sclient->HeightMap = sclient->MainView->Get_Unknown13C()->Get_Field();
 			break;
 		case 5:
-			sclient->MainView->Unknown_513B90(SectorNum);
+			sclient->MainView->Load_Wind(SectorNum);
 			break;
 	}
 	return(true);
@@ -2082,17 +2082,17 @@ bool TradePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: t
 		trade = sclient->StarbaseView->PTrade.Peek();
 		starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();
 	} else if (!sclient->Is_In_Space() && sclient->MainView) {
-		trade = sclient->MainView->Unknown1E4;
+		trade = sclient->MainView->PlayerTrade;
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
 			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Set_Action_Flags(8); break;  // NAME 2 builder
 			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
-			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
-			case 3: trade->Unknown_5E2F70(true); break;
-			case 4: trade->Unknown_5E2F70(false); break;
-			case 5: trade->Unknown_5E3050(true); break;
-			case 6: trade->Unknown_5E3050(false); break;
+			case 2: trade->Show_Trade_Completed(); client->TradePartnerID = 0; if (starbase) starbase->Set_Action_Flags(0); break;
+			case 3: trade->Set_Awaiting_Confirmation(true); break;
+			case 4: trade->Set_Awaiting_Confirmation(false); break;
+			case 5: trade->Set_Trade_Confirmed(true); break;
+			case 6: trade->Set_Trade_Confirmed(false); break;
 		}
 	}
 	return(true);

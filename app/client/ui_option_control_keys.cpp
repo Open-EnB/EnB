@@ -428,7 +428,7 @@ void OptionControlKeysInterface::Update_Render()
 	if (DialogBoxUI) {
 		FAIL_IF(!DialogBoxID) return;
 		DialogBoxUI->Update_Browser();
-		int button = DialogBoxUI->Unknown_5890B0(DialogBoxID);	// NAME 1: tsk_login.h's
+		int button = DialogBoxUI->Get_Button(DialogBoxID);	// NAME 1: tsk_login.h's
 		if (button) {
 			if (button == 1 && EditKey) {
 				ControlKeysManager *key_manager = ControlKeysRegistry::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysRegistry::Get(Client->As_Space_Client())
@@ -592,10 +592,10 @@ bool OptionControlKeysInterface::Show_Dialog_Box(const char *dialog_name, const 
 	UIViewClass *uiview = sclient->CurrentView->Unknown_1C();
 	FAIL_IF(!uiview) return(false);
 
-	DialogBoxUI = Create_Peek(uiview->Get_Unknown34());
+	DialogBoxUI = Create_Peek(uiview->Get_Dialog());
 	FAIL_IF(!DialogBoxUI) return(false);
 	DialogBoxID = dialog_name;
-	DialogBoxUI->Unknown_588A70(dialog_name, false, text, 320, false, false);
+	DialogBoxUI->Show_Message(dialog_name, false, text, 320, false, false);
 	return(true);
 }
 

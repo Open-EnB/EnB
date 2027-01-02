@@ -351,7 +351,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 		RegisterAccountMode = false;
 	}
 	CharacterView = Get_View()->Unknown_28();
-	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
+	LoginTask = CharacterView->Get_Task()->As_Login_Task();
 	InterfaceSortScopeClass scope(this);
 	CharacterView->Unknown_67AB20(3, "comp00a");
 	CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
@@ -530,7 +530,7 @@ bool RegistrationInterface::Process_Input(int key)
 			} else if (State != 0x16 && State != 0x15 && !Flags.WaitForNarrator && !Flags.NextStepPending) {
 				Flags.MessageBoxUp = false;
 				ExitBoxUp = true;
-				CharacterView->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "You will not be able to play\nEarth & Beyond\nuntil you complete the\nregistration process.\n\nAre you sure you want to quit the registration process?", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("YES_NO", 0, "You will not be able to play\nEarth & Beyond\nuntil you complete the\nregistration process.\n\nAre you sure you want to quit the registration process?", 0x140, 0, 0);
 				return true;
 			}
 			return true;
@@ -672,42 +672,42 @@ void RegistrationInterface::Update_State()
 		}
 	}
 	if (ExitBoxUp) {
-		int button = CharacterView->Get_Unknown34()->Unknown_5890B0("YES_NO");	// NAME 2 builder
+		int button = CharacterView->Get_Dialog()->Get_Button("YES_NO");	// NAME 2 builder
 		if (button != 0) {
 			if (button == 1) {
-				CharacterView->Get_Unknown34()->Deactivate();
+				CharacterView->Get_Dialog()->Deactivate();
 				ExitBoxUp = false;
 				Shut_Down();
 				LoginTask->Quit();
 			} else {
-				CharacterView->Get_Unknown34()->Deactivate();
+				CharacterView->Get_Dialog()->Deactivate();
 				ExitBoxUp = false;
 			}
 		}
-		button = CharacterView->Get_Unknown34()->Unknown_5890B0("OK");
+		button = CharacterView->Get_Dialog()->Get_Button("OK");
 		if (button != 0) {
-			CharacterView->Get_Unknown34()->Deactivate();
+			CharacterView->Get_Dialog()->Deactivate();
 			ExitBoxUp = false;
 			Shut_Down();
 			LoginTask->Quit();
 		}
 	}
 	if (AccountSiteBoxUp) {
-		int button = CharacterView->Get_Unknown34()->Unknown_5890B0("YES_NO");	// NAME 2 builder
+		int button = CharacterView->Get_Dialog()->Get_Button("YES_NO");	// NAME 2 builder
 		if (button != 0) {
 			if (button == 1) {
-				CharacterView->Get_Unknown34()->Deactivate();
+				CharacterView->Get_Dialog()->Deactivate();
 				Settings_Accessor()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
 				AccountSiteBoxUp = false;
 				LoginTask->Quit();
 			} else {
-				CharacterView->Get_Unknown34()->Deactivate();
+				CharacterView->Get_Dialog()->Deactivate();
 				AccountSiteBoxUp = false;
 			}
 		}
 	}
-	bool shown = CharacterView->Get_Unknown34()->Is_Active();	// NAME 2 builder
-	if (CharacterView->Get_Unknown34()->Is_Active() && !Flags.MessageBoxUp) {
+	bool shown = CharacterView->Get_Dialog()->Is_Active();	// NAME 2 builder
+	if (CharacterView->Get_Dialog()->Is_Active() && !Flags.MessageBoxUp) {
 		Flags.MessageBoxUp = true;
 		Enable_Buttons(false);
 		Enable_Combos(false, NULL);
@@ -2886,10 +2886,10 @@ void __cdecl Show_Message_Box(RegistrationInterface *self, const char *format, .
 		va_start(args, format);
 		vsprintf(buffer, format, args);
 		va_end(args);
-		self->CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
+		self->CharacterView->Get_Dialog()->Show_Message("OK", 0, buffer, 0x140, 0, 0);
 	} else {
 		_snprintf(buffer, 1024, "%s\n(%d)", self->ReplyError.Unknown14.c_str(), self->ReplyError.Unknown10);
-		self->CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
+		self->CharacterView->Get_Dialog()->Show_Message("OK", 0, buffer, 0x140, 0, 0);
 	}
 }
 
@@ -2902,7 +2902,7 @@ void RegistrationInterface::Show_Server_Error()
 	} else {
 		_snprintf(buffer, 1024, "%s", RegistrationServerError);
 	}
-	CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
+	CharacterView->Get_Dialog()->Show_Message("OK", 0, buffer, 0x140, 0, 0);
 }
 
 // @0x5FB950
@@ -2922,7 +2922,7 @@ void RegistrationInterface::On_Error()
 	if (ReplyError.Unknown10 == -1) {
 		Show_Server_Error();
 	} else {
-		CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+		CharacterView->Get_Dialog()->Show_Message("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
 	}
 	Go_Back();
 }
@@ -3039,7 +3039,7 @@ void RegistrationInterface::Go_Next()
 			ForgotEmail = email;
 			delete email;
 			if (!Is_Valid_Email(ForgotEmail.c_str())) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 				break;
 			}
 			StatusIndex = 0xD;
@@ -3110,7 +3110,7 @@ void RegistrationInterface::Go_Next()
 			}
 			if (Contains_Comma(Password.c_str())) {
 				AccountSiteBoxUp = true;
-				CharacterView->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "EA.COM Accounts may no longer have commas within them.  If your password contains a comma, clicking 'Yes' will take you to the EA.COM Account page where you can change your password.  If you entered a comma by mistake, Clicking 'No' will let you reenter your password.\n\nDoes your password contain a comma?", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("YES_NO", 0, "EA.COM Accounts may no longer have commas within them.  If your password contains a comma, clicking 'Yes' will take you to the EA.COM Account page where you can change your password.  If you entered a comma by mistake, Clicking 'No' will let you reenter your password.\n\nDoes your password contain a comma?", 0x140, 0, 0);
 				return;
 			}
 			Push_State();
@@ -3316,11 +3316,11 @@ void RegistrationInterface::Go_Next()
 			int this_year = (Today.tm_year - year) + 1900;  // NAME 2 builder: calendar year minus birth year
 			std::string country(Combos[0x19].Combo->Get_Selected_Text());	// NAME 2 builder
 			if (this_year == 0 || !Is_Valid_Date(month, day, year)) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid birth date.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid birth date.", 0x140, 0, 0);
 			} else if (country.size() == 0) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please select a country.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please select a country.", 0x140, 0, 0);
 			} else if (!Is_Valid_Email(email)) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 			} else {
 				AccountInfo.BirthDay = day;
 				AccountInfo.BirthMonth = month;
@@ -3341,7 +3341,7 @@ void RegistrationInterface::Go_Next()
 							CharacterView->Get_Unknown198()->Start_Tutorial("REG18", false);
 							TutorialManagerClass::Get_Instance()->Set_Completed("REG18");
 						}
-						CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "This registration is not intended for your age group.", 0x140, 0, 0);
+						CharacterView->Get_Dialog()->Show_Message("OK", 0, "This registration is not intended for your age group.", 0x140, 0, 0);
 					}
 				} else if (!Submit_Registration()) {
 					Show_Server_Error();
@@ -3404,23 +3404,23 @@ void RegistrationInterface::Go_Next()
 			std::string country(Combos[0x19].Combo->Get_Selected_Text());	// NAME 2 builder
 			int type = CardTypes[Combos[0x22].Combo->Get_Selected()].Unknown00;	// NAME 2 builder
 			if (strlen(first_name) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
 			else if (strlen(last_name) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
 			else if (strlen(address) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
 			else if (strlen(city) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
 			else if (strlen(state) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid State.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid State.", 0x140, 0, 0);
 			else if (strlen(zip) < 3 && country.substr(0, 2) == "US")
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Zip Code.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Zip Code.", 0x140, 0, 0);
 			else if (strlen(phone) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
 			else if (!Is_Valid_Card_Number(number))
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
 			else if (year < Today.tm_year + 1900 || (month <= Today.tm_mon && year == Today.tm_year + 1900))
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
 			else {
 				BillingInfo.Unknown04 = first_name;
 				BillingInfo.Unknown14 = last_name;
@@ -3493,25 +3493,25 @@ void RegistrationInterface::Go_Next()
 			std::string country(Combos[0x19].Combo->Get_Selected_Text());	// NAME 2 builder
 			int type = CardTypes[Combos[0x22].Combo->Get_Selected()].Unknown00;	// NAME 2 builder
 			if (strlen(first_name) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
 			else if (strlen(last_name) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
 			else if (strlen(address) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
 			else if (strlen(city) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
 			else if (strlen(province) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid State or Province.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid State or Province.", 0x140, 0, 0);
 			else if (strlen(phone) == 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
 			else if (!Is_Valid_Card_Number(number))
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
 			else if ((start_month < 1 || start_month > 12) && start_month != 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Start Month or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Credit Card Start Month or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
 			else if ((start_year > 2020 || start_year < 1900) && start_year != 0)
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Start Year or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Credit Card Start Year or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
 			else if (year < Today.tm_year + 1900 || (month <= Today.tm_mon && year == Today.tm_year + 1900))
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
 			else {
 				BillingInfo.Unknown04 = first_name;
 				BillingInfo.Unknown14 = last_name;
@@ -3555,7 +3555,7 @@ void RegistrationInterface::Go_Next()
 			RegistrationCode = code;
 			delete code;
 			if (RegistrationCode.size() != 0xE && RegistrationCode.size() != 0x13) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Registration Code.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid Registration Code.", 0x140, 0, 0);
 				return;
 			}
 			if (!AccountSubmitted) {
@@ -3579,7 +3579,7 @@ void RegistrationInterface::Go_Next()
 			GameTimeCode = code;
 			delete code;
 			if (GameTimeCode.size() != 0x13) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid GameTime Code.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid GameTime Code.", 0x140, 0, 0);
 				return;
 			}
 			if (!AccountSubmitted) {
@@ -3631,7 +3631,7 @@ void RegistrationInterface::Go_Next()
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG19");
 					}
 					char message[1024]; _snprintf(message, 1024, "To use your checking account for\npayment please call %s\nand speak to a Customer Service Representative.", CsrPhone);	// NAME 2 builder
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, message, 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, message, 0x140, 0, 0);
 					break;
 				default:
 					G_ASSERT(0);
@@ -3649,7 +3649,7 @@ void RegistrationInterface::Go_Next()
 		{
 			char *email = TextFields[0x13].Gadget->Get_String();  // NAME 2 builder
 			if (!Is_Valid_Email(email)) {
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 				delete email;
 			} else {
 				AccountInfo.ParentalEmail = email;
@@ -3697,14 +3697,14 @@ void RegistrationInterface::On_Complete()
 				case 0:
 					Load_Page(0x18);
 					ExitBoxUp = true;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Member Names and Passwords have been sent.  Earth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Your Member Names and Passwords have been sent.  Earth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
 					break;
 				case 0x6B:
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
 					Go_Back();
 					break;
 				case 0x6C:
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, no Member Names were found for the E-Mail address.  Please double-check the E-Mail address you entered.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, no Member Names were found for the E-Mail address.  Please double-check the E-Mail address you entered.", 0x140, 0, 0);
 					Go_Back();
 					break;
 				default:
@@ -3718,14 +3718,14 @@ void RegistrationInterface::On_Complete()
 				case 0:
 					Load_Page(0x18);
 					ExitBoxUp = true;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Passwords have been sent.\nEarth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Your Passwords have been sent.\nEarth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
 					break;
 				case 0x67:
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Member Name was not found.  Please double-check the Member Name you entered.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, that Member Name was not found.  Please double-check the Member Name you entered.", 0x140, 0, 0);
 					Go_Back();
 					break;
 				case 0x6A:
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
 					Go_Back();
 					break;
 				case 0x6D:
@@ -3757,7 +3757,7 @@ void RegistrationInterface::On_Complete()
 			}
 			IsExistingAccount = false;
 			CharacterView->Get_Unknown198()->Start_Tutorial("REG20", false);
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Username/Password\ncombination is not valid.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, that Username/Password\ncombination is not valid.", 0x140, 0, 0);
 			Go_Back();
 			return;
 		case 2:
@@ -3875,7 +3875,7 @@ request_7D8D60:
 				Filter_Pricing_Plans();
 				if (PaymentTypes.size() == 0) {
 					if (!IsTrial) {
-						CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+						CharacterView->Get_Dialog()->Show_Message("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
 						Go_Back();
 						return;
 					}
@@ -3902,7 +3902,7 @@ request_7D8D60:
 				}
 				return;
 			}
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
 			Go_Back();
 			return;
 		case 6:
@@ -3917,7 +3917,7 @@ request_7D8D60:
 				}
 				return;
 			}
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
 			Go_Back();
 			return;
 		case 7:
@@ -3941,11 +3941,11 @@ request_7D8D60:
 						return;
 					}
 				}
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
 				Go_Back();
 				return;
 			}
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
 			Go_Back();
 			return;
 		case 0xC:
@@ -3955,7 +3955,7 @@ request_7D8D60:
 			}
 			CharacterView->Get_Unknown198()->Stop_Tutorial();
 			CharacterView->Get_Unknown198()->Start_Tutorial("REG20", false);
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that username/password combination is incorrect.\nPlease try again.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, that username/password combination is incorrect.\nPlease try again.", 0x140, 0, 0);
 			Go_Back();
 			return;
 		case 8:
@@ -4015,7 +4015,7 @@ request_7D8D60:
 				return;
 			}
 			default:
-				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+				CharacterView->Get_Dialog()->Show_Message("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
 				Go_Back();
 				return;
 			}
@@ -4042,22 +4042,22 @@ request_7D8D60:
 					return;
 				case 10:
 					CodeApplySent = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Billing Information was invalid.\nPlease check your information and try again.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Billing Information was invalid.\nPlease check your information and try again.", 0x140, 0, 0);
 					Show_Billing_Page();
 					return;
 				case 0x73:
 					CodeApplySent = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Credit Card number was invalid.\nPlease check the number and try again.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Credit Card number was invalid.\nPlease check the number and try again.", 0x140, 0, 0);
 					Show_Billing_Page();
 					return;
 				case 0x133:
 					CodeApplySent = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Could not authorize Credit Card.\nPlease check the number or try another card.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "Could not authorize Credit Card.\nPlease check the number or try another card.", 0x140, 0, 0);
 					Show_Billing_Page();
 					return;
 				default:
 					CodeApplySent = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
 					Show_Billing_Page();
 					return;
 			}
@@ -4069,17 +4069,17 @@ request_7D8D60:
 					break;
 				case 0xCA:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That Registration code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "That Registration code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
 					Load_Page(0x11);
 					break;
 				case 0x135:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That Registration code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "That Registration code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
 					Load_Page(0x11);
 					break;
 				default:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
 					if (AccountExpired) {
 						Load_Page(0xB);
 					} else {
@@ -4096,22 +4096,22 @@ request_7D8D60:
 					break;
 				case 0xCA:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That GameTime code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "That GameTime code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
 					Load_Page(0x14);
 					break;
 				case 0x135:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That GameTime code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "That GameTime code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
 					Load_Page(0x14);
 					break;
 				case 0x13E:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "A GameTime card can only be applied to a fully registered account.  Please upgrade your demo account to the full version.", 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, "A GameTime card can only be applied to a fully registered account.  Please upgrade your demo account to the full version.", 0x140, 0, 0);
 					Go_Back();
 					break;
 				default:
 					HasGameAccess = false;
-					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+					CharacterView->Get_Dialog()->Show_Message("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
 					Load_Page(0x14);
 					break;
 			}
@@ -4131,7 +4131,7 @@ request_7D8D60:
 					return;
 				}
 			}
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
 			Go_Back();
 			return;
 		case 0x10:
@@ -4140,7 +4140,7 @@ request_7D8D60:
 				Load_Page(0xB);
 				return;
 			}
-			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
+			CharacterView->Get_Dialog()->Show_Message("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
 			Go_Back();
 			break;
 	}

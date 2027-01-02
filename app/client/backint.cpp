@@ -123,7 +123,7 @@ void BackgroundInt::Unknown_8C(RenderObjClass *robj)  // NAME 1 neutral
 void BackgroundInt::Update_Render()
 {
 	FAIL_IF(!Get_View()) return;
-	CameraClass *camera = Get_View()->Unknown_58();
+	CameraClass *camera = Get_View()->Get_Main_Camera();	// NAME 2 builder
 	FAIL_IF(!camera) return;
 	if (Override) {
 		Override->Set_Position(camera->Get_Position());

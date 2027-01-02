@@ -515,7 +515,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->As_Login_Task();
+	LoginTask = CharacterView->Task->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);

@@ -112,7 +112,7 @@ void TakeoffCameraControllerClass::Start()
 		G_ASSERT(0);
 	}
 	MainViewClass *view = Client->MainView;
-	Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	Client->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 }
 
 // @0x796440
@@ -247,7 +247,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 		rotation.Set_Translation(Unknown18);
 		OBBoxClass::Transform(rotation, local_box, &end_box);
 		CastResultStruct result;
-		((ENBSceneClass *)Client->MainView->Unknown_64())->Cast_Box(start_box, end_box, dir * 1000000.0f, &result, ship_ro, false);
+		((ENBSceneClass *)Client->MainView->Get_Scene())->Cast_Box(start_box, end_box, dir * 1000000.0f, &result, ship_ro, false);
 		if (result.Fraction < 1.0f) {
 			goto retry;
 		}

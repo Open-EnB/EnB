@@ -72,9 +72,9 @@ public:
 CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *client) :
 	View(view),
 	Client(client),
-	Unknown14(false),
+	CameraMoved(false),
 	Unknown15(true),
-	Unknown24(false)
+	HasShake(false)
 {
 }
 
@@ -83,11 +83,11 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 // 0x6E2CC0: the ship's 'Shake.Force*' and 'Shake.Damage' fields start a shake and a jitter; every effect adds to
 // +0x18 (the finished ones deleted), the camera moved by it (each axis wrapped into +-12, X / Y snapped to pixels)
 // and the bridge told of the hit
-void CameraEffectsClass::Unknown_34()
+void CameraEffectsClass::Process()
 {
-	if (Unknown14) {
-		View->Unknown_40();
-		Unknown14 = false;
+	if (CameraMoved) {
+		View->Set_Up_Cameras();
+		CameraMoved = false;
 	}
 	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client && client->Get_Ship()) {
@@ -116,9 +116,9 @@ void CameraEffectsClass::Unknown_34()
 	}
 	SLNode<CameraEffectsBase> *node = Head();	// NAME 2 builder
 	if (node) {
-		float *move = &Unknown18.X;
-		Unknown18.Set(0.0f, 0.0f, 0.0f);
-		Unknown24 = false;
+		float *move = &ShakeOffset.X;	// NAME 2 builder
+		ShakeOffset.Set(0.0f, 0.0f, 0.0f);
+		HasShake = false;
 		do {
 			if (!node->Data()->Unknown_00()) {
 				SLNode<CameraEffectsBase> *done = node;	// NAME 2 builder
@@ -129,24 +129,24 @@ void CameraEffectsClass::Unknown_34()
 			}
 		} while (node);
 		CameraClass *camera = View->Unknown_54();	// NAME 2 builder: the view's camera (slot +0x54)
-		if (Unknown24) {
+		if (HasShake) {
 			while (*move > 12.0f) *move -= 12.0f;
 			while (*move < -12.0f) *move += 12.0f;
-			while (Unknown18.Y > 12.0f) Unknown18.Y -= 12.0f;
-			while (Unknown18.Y < -12.0f) Unknown18.Y += 12.0f;
-			while (Unknown18.Z > 12.0f) Unknown18.Z -= 12.0f;
-			while (Unknown18.Z < -12.0f) Unknown18.Z += 12.0f;
+			while (ShakeOffset.Y > 12.0f) ShakeOffset.Y -= 12.0f;
+			while (ShakeOffset.Y < -12.0f) ShakeOffset.Y += 12.0f;
+			while (ShakeOffset.Z > 12.0f) ShakeOffset.Z -= 12.0f;
+			while (ShakeOffset.Z < -12.0f) ShakeOffset.Z += 12.0f;
 			Unknown_491550(move, move + 1);
 			Matrix3D tm = camera->Get_Transform();
-			Vector3 d = Unknown18;
+			Vector3 d = ShakeOffset;	// NAME 2 builder
 			d.Z = 0.0f;
 			tm.Adjust_Translation(d);
 			camera->Set_Transform(tm);
-			Unknown14 = true;
+			CameraMoved = true;
 		}
 		BridgeInterface *bridge;
 		if (client && (bridge = client->Bridge) != NULL) {
-			Vector3 hit = Unknown18;
+			Vector3 hit = ShakeOffset;	// NAME 2 builder
 			float z = camera->Get_Transform().Get_Z_Translation();
 			if (z > 0.0001f) {
 				hit /= z;
@@ -295,10 +295,10 @@ bool UnknownAFFE64Class::Unknown_00()
 		value = 1.0 - (value - 0.33f) * 1.4925374f;
 	}
 	value = value * 10.0f;
-	Owner->Unknown18.X += value * Unknown08.X;
-	Owner->Unknown18.Y += value * Unknown08.Y;
-	Owner->Unknown18.Z += value * Unknown08.Z;
-	Owner->Unknown24 = true;
+	Owner->ShakeOffset.X += value * Unknown08.X;
+	Owner->ShakeOffset.Y += value * Unknown08.Y;
+	Owner->ShakeOffset.Z += value * Unknown08.Z;
+	Owner->HasShake = true;
 	return(true);
 }
 
@@ -354,10 +354,10 @@ bool UnknownAFFE84Class::Unknown_00()
 		return(false);
 	}
 	float amount = value * Unknown08;
-	Owner->Unknown18.X += ShakeRandom(0, 100) * amount;
-	Owner->Unknown18.Y += ShakeRandom(0, 100) * amount;
-	Owner->Unknown18.Z += ShakeRandom(0, 100) * amount;
-	Owner->Unknown24 = true;
+	Owner->ShakeOffset.X += ShakeRandom(0, 100) * amount;
+	Owner->ShakeOffset.Y += ShakeRandom(0, 100) * amount;
+	Owner->ShakeOffset.Z += ShakeRandom(0, 100) * amount;
+	Owner->HasShake = true;
 	return(true);
 }
 
@@ -381,9 +381,9 @@ bool UnknownAFFE70Class::Unknown_00()
 		value = 1.0 - (value - 0.33f) * 1.4925374f;
 	}
 	float amount = value * Unknown08;
-	Owner->Unknown18.X += ShakeRandom(0, 25) * amount;
-	Owner->Unknown18.Y += ShakeRandom(0, 25) * amount;
-	Owner->Unknown24 = true;
+	Owner->ShakeOffset.X += ShakeRandom(0, 25) * amount;
+	Owner->ShakeOffset.Y += ShakeRandom(0, 25) * amount;
+	Owner->HasShake = true;
 	return(true);
 }
 
@@ -400,9 +400,9 @@ bool TimedShakeEffectClass::Unknown_00()
 	if (Get_Milliseconds() >= Unknown0C) {
 		return(false);
 	}
-	Owner->Unknown18.X += ShakeRandom(-100, 100) * Unknown08;
-	Owner->Unknown18.Y += ShakeRandom(-100, 100) * Unknown08;
-	Owner->Unknown24 = true;
+	Owner->ShakeOffset.X += ShakeRandom(-100, 100) * Unknown08;
+	Owner->ShakeOffset.Y += ShakeRandom(-100, 100) * Unknown08;
+	Owner->HasShake = true;
 	return(true);
 }
 

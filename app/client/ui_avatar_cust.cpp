@@ -872,14 +872,14 @@ void StarbaseAvatarCreationInterface::Update_Held_Buttons()
 void StarbaseAvatarCreationInterface::Update_Dialog_State()
 {
 	Update_Held_Buttons();
-	if (StarbaseView->Get_Unknown34()->Is_Active()) {
+	if (StarbaseView->Get_Dialog()->Is_Active()) {
 		if (!GadgetsHidden) {
 			GadgetsHidden = true;
 			Show_All_Gadgets(false);
 			return;
 		}
 	}
-	if (!StarbaseView->Get_Unknown34()->Is_Active() && GadgetsHidden) {
+	if (!StarbaseView->Get_Dialog()->Is_Active() && GadgetsHidden) {
 		GadgetsHidden = false;
 		Show_All_Gadgets(true);
 		Update_Buttons();
@@ -2263,33 +2263,33 @@ void StarbaseAvatarCreationInterface::Update_Cost_Text(bool any)
 void StarbaseAvatarCreationInterface::Display_Confirmation()
 {
 	if (TotalCost == MoneyType()) {
-		View->Get_Unknown34()->Unknown_588A70("NO_CHANGES", 0, NULL, 0x140, 0, 0);
+		View->Get_Dialog()->Show_Message("NO_CHANGES", 0, NULL, 0x140, 0, 0);
 	} else if (Credits >= TotalCost) {
 		char text[128];
 		_snprintf(text, sizeof(text), "Total changes cost %s credits. Proceed with update?", TotalCost.Amount_As_Text(false).c_str());
-		View->Get_Unknown34()->Unknown_588A70("AVATAR_CONFIRMATION", 0, text, 0x140, 0, 0);
+		View->Get_Dialog()->Show_Message("AVATAR_CONFIRMATION", 0, text, 0x140, 0, 0);
 	} else {
-		View->Get_Unknown34()->Unknown_588A70("NEED_FUNDS", 0, NULL, 0x140, 0, 0);
+		View->Get_Dialog()->Show_Message("NEED_FUNDS", 0, NULL, 0x140, 0, 0);
 	}
 }
 
 // 0x551A80
 void StarbaseAvatarCreationInterface::Update_Confirmation()
 {
-	if (View->Get_Unknown34()->Is_Active()) {
-		int button = View->Get_Unknown34()->Unknown_5890B0("AVATAR_CONFIRMATION");
+	if (View->Get_Dialog()->Is_Active()) {
+		int button = View->Get_Dialog()->Get_Button("AVATAR_CONFIRMATION");	// NAME 2 builder
 		if (button) {
 			if (button == 1) {
 				Apply_Recustomization();
 				StarbaseView->Request_Close();
 			}
-			View->Get_Unknown34()->Deactivate();
+			View->Get_Dialog()->Deactivate();
 		}
-		if (View->Get_Unknown34()->Unknown_5890B0("NEED_FUNDS")) {
-			View->Get_Unknown34()->Deactivate();
+		if (View->Get_Dialog()->Get_Button("NEED_FUNDS")) {
+			View->Get_Dialog()->Deactivate();
 		}
-		if (View->Get_Unknown34()->Unknown_5890B0("NO_CHANGES")) {
-			View->Get_Unknown34()->Deactivate();
+		if (View->Get_Dialog()->Get_Button("NO_CHANGES")) {
+			View->Get_Dialog()->Deactivate();
 		}
 	}
 }

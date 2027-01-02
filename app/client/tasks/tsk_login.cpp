@@ -224,7 +224,7 @@ void LoginTaskClass::Process_Input()  // NAME 2 builder
 		FAIL_IF(!CharacterView) return;
 		Update_Pointer();
 		KernelEventClass event;
-		void *unknown = CharacterView->Unknown2C; if (unknown) {
+		void *unknown = CharacterView->Gadgets; if (unknown) {	// NAME 2 builder
 			event = GadgetClass::Process_Input((GadgetListManager *)unknown);
 		} else if (Peek_Event(&event)) {
 			Get_Event(&event);
@@ -297,19 +297,19 @@ void LoginTaskClass::Run()
 		if (CharacterView->Unknown34->Is_HTML() && !Mouse->Unknown24) {
 			Mouse->Unknown_5153B0();
 		}
-		if (CharacterView->Unknown34->Unknown_5890B0("OK") || CharacterView->Unknown34->Unknown_5890B0("OK_SMALL")) {
+		if (CharacterView->Unknown34->Get_Button("OK") || CharacterView->Unknown34->Get_Button("OK_SMALL")) {
 			CharacterView->Unknown34->Deactivate();
 			if (Step == 15) {
 				Step = 17;
 			}
 		}
-		if (CharacterView->Unknown34->Unknown_5890B0("CANCEL")) {
+		if (CharacterView->Unknown34->Get_Button("CANCEL")) {
 			CharacterView->Unknown34->Deactivate();
 			if (Step == 1) {
 				Step = 17;
 			}
 		}
-		if (CharacterView->Unknown34->Unknown_5890B0("HTML")) {
+		if (CharacterView->Unknown34->Get_Button("HTML")) {
 			CharacterView->Unknown34->Deactivate();
 			if (Mouse->Unknown24) {
 				Mouse->Unknown_515400();
@@ -810,7 +810,7 @@ void LoginTaskClass::Show_Message(const char *text)
 {
 	if (CharacterView) {
 		CharacterView->Unknown34->Deactivate();
-		CharacterView->Unknown34->Unknown_588A70("OK", 0, text, 320, 0, 0);
+		CharacterView->Unknown34->Show_Message("OK", 0, text, 320, 0, 0);
 	}
 	Step = 15;
 }
@@ -821,7 +821,7 @@ void LoginTaskClass::Show_Message(const char *text, const char *button)
 	if (CharacterView) {
 		CharacterView->Unknown34->Deactivate();
 		if (text && strlen(text) > 0) {
-			CharacterView->Get_Message_Box()->Unknown_588A70(button, 0, text, 320, 0, 0);
+			CharacterView->Get_Message_Box()->Show_Message(button, 0, text, 320, 0, 0);
 		}
 	}
 }
@@ -1055,7 +1055,7 @@ void LoginTaskClass::Unknown_76A370()
 				Unknown_Debug_Print("LoginTask: Error creating temporary character.");
 				if (CharacterView) {
 					CharacterView->Get_Message_Box()->Deactivate();
-					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Couldn't create character for fast start.", 320, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Couldn't create character for fast start.", 320, 0, 0);
 				}
 				Step = 15;
 			}

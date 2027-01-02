@@ -152,11 +152,11 @@ int Movie3DViewClass::Render(bool on)
 {
 	WW3D::Begin_Render(on, true, Vector3(Settings->BackgroundColor));
 	Scene->Visibility_Check(Camera);
-	Unknown1C->Visibility_Check(Unknown20.Peek());
-	Unknown24->Visibility_Check(Unknown28);
+	InterfaceScene->Visibility_Check(InterfaceCamera.Peek());
+	WorldScene->Visibility_Check(WorldCamera);
 	WW3D::Render(Scene, Camera);
-	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
-	WW3D::Render(Unknown24, Unknown28);
+	((InterfaceSceneClass *)InterfaceScene)->Render_With_PIP_Scenes(InterfaceCamera);
+	WW3D::Render(WorldScene, WorldCamera);
 	WW3D::End_Render();
 	if (Frames++ == 4) {
 		int i = Meshes.Count();

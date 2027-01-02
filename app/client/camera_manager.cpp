@@ -191,7 +191,7 @@ void CameraManagerClass::Unknown_7998B0(int id)
 		Matrix3D tm = Build_Matrix3D(Orientation);
 		tm.Set_Translation(Position);
 		cam->Set_Transform(tm);
-		ENBSceneClass *scene = (ENBSceneClass *)Client->MainView->Unknown_64();
+		ENBSceneClass *scene = (ENBSceneClass *)Client->MainView->Get_Scene();	// NAME 2 builder
 		OBBoxClass box = cam->Get_Near_Clip_Bounding_Box();
 		OBBoxClass moved;
 		Vector3 delta = Position - object->Get_World_Position();	// NAME 2 builder

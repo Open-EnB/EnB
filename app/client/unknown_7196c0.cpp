@@ -33,7 +33,7 @@ int __cdecl Compare_Angle(const void *a, const void *b)
 **	control_keys_manager's 0x7197A0); 0x7196A0 is Info's initialiser (a bare ret: the array's Vector3 has an
 **	empty constructor); and the .bss order: Info 0xBE71E0 and InfoCount 0xBE79E0 lie after postate.cpp's
 **	0xBE71D4 and before control_keys_manager.cpp's 0xBE7B80, so they are this object's, not mainview.cpp's
-**	(whose own statics lie at 0xBE59E4). MainViewClass::Unknown_60 0x512BB0 fills them and sorts with the two
+**	(whose own statics lie at 0xBE59E4). MainViewClass::Get_Object_At 0x512BB0 fills them and sorts with the two
 **	comparators. The file and header names are PROVISIONAL (D137): no string names them. 0x719670 (two ids
 **	numbered from 0xBE3B44) is a header's initialiser, not rebuilt (the zero entry before 0x7196A0 suggests it
 **	is postate.cpp's).

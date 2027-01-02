@@ -213,8 +213,8 @@ void CharacterViewClass::Init()
 	SceneCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
 	SceneCamera->Set_Clip_Planes(1.0f, 1000.0f);
 
-	Unknown074 = new LayerClass(Unknown1C, Unknown20.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
-	Unknown1C->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
+	Unknown074 = new LayerClass(InterfaceScene, InterfaceCamera.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
+	InterfaceScene->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
 
 	BackdropScene = new SimpleSceneClass;
 	BackdropScene->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
@@ -295,8 +295,8 @@ void CharacterViewClass::Init_Interface()
 	}
 	CurrentInterface->One_Time();
 	Unknown_6B4940(CurrentInterface);
-	(Unknown14->As_Login_Task())->Mouse->Unknown_515400();
-	LoginTaskClass *task = Unknown14->As_Login_Task(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
+	(Task->As_Login_Task())->Mouse->Unknown_515400();
+	LoginTaskClass *task = Task->As_Login_Task(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
 }
 
 // 0x679510: Shutdown, as calls to the file's own helpers (inlined; the client calls the deque's pop_front
@@ -437,15 +437,15 @@ int CharacterViewClass::Render(bool on)
 	BackdropScene->Visibility_Check(BackdropCamera);
 	Unknown06C->Visibility_Check(SceneCamera);
 	Unknown084->Visibility_Check(Unknown080);
-	Unknown1C->Visibility_Check(Unknown20.Peek());
-	Unknown24->Visibility_Check(Unknown28);
+	InterfaceScene->Visibility_Check(InterfaceCamera.Peek());
+	WorldScene->Visibility_Check(WorldCamera);
 	DazzleRenderObjClass::Set_Current_Dazzle_Layer(Unknown230);
 	WW3D::Render(BackdropScene, BackdropCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	WW3D::Render(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	Unknown230->Render(SceneCamera);
 	WW3D::Render(Unknown084, Unknown080, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
-	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	((InterfaceSceneClass *)InterfaceScene)->Render_With_PIP_Scenes(InterfaceCamera);
+	WW3D::Render(WorldScene, WorldCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	WW3D::End_Render(true);
 	return(0);
 }
@@ -645,7 +645,7 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 
 	switch (type) {
 		case 0:
-			Unknown1C->Remove_Render_Object(ViewRObjs[type]);
+			InterfaceScene->Remove_Render_Object(ViewRObjs[type]);
 			break;
 		case 3:
 			BackdropScene->Remove_Render_Object(ViewRObjs[type]);
@@ -694,7 +694,7 @@ void CharacterViewClass::Unknown_67AB20(int type, const char *name)
 		if (ViewRObjs[type]) {
 			switch (type) {
 				case 0:
-					Unknown1C->Add_Render_Object(ViewRObjs[type]);
+					InterfaceScene->Add_Render_Object(ViewRObjs[type]);
 					break;
 				case 3:
 					BackdropScene->Add_Render_Object(ViewRObjs[type]);
@@ -891,7 +891,7 @@ void CharacterViewClass::Stop_Music()
 // 0x67B270
 void CharacterViewClass::Unknown_67B270()
 {
-	Unknown34->Unknown_588A70("YES_NO", 0, "Are you sure you want to quit?", 320, 0, 0);
+	Unknown34->Show_Message("YES_NO", 0, "Are you sure you want to quit?", 320, 0, 0);
 	Unknown228 = true;
 }
 
@@ -899,10 +899,10 @@ void CharacterViewClass::Unknown_67B270()
 bool CharacterViewClass::Unknown_67B2B0()
 {
 	if (Unknown228) {
-		int button = Unknown34->Unknown_5890B0("YES_NO");
+		int button = Unknown34->Get_Button("YES_NO");	// NAME 2 builder
 		if (button == 1) {
 			Unknown34->Deactivate();
-			(Unknown14->As_Login_Task())->Quit();
+			(Task->As_Login_Task())->Quit();
 		} else if (button > 1) {
 			Unknown34->Deactivate();
 			Unknown228 = false;

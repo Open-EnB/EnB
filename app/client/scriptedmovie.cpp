@@ -757,7 +757,7 @@ void ScriptedMovieViewClass::Process()
 	}
 	UIViewClass::Process();
 	Unknown_802420();
-	CameraEffects->Unknown_34();
+	CameraEffects->Process();
 	Unknown_802AD0(frame_time);
 	Unknown_7FF3D0();
 	float time = frame_time / 1000.0f;	// NAME 2 builder

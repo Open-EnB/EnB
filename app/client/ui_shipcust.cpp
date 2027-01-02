@@ -554,7 +554,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	DecalLibrary(NULL)
 {
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
+	LoginTask = CharacterView->Get_Task()->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	ShipCustomizationDesc &d = Desc;	// NAME 2 builder: 0x6225EC reads the assigned description at +0x44
 	d = CharacterView->ShipDesc;

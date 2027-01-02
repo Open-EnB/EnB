@@ -393,9 +393,9 @@ bool NebulaInfluenceClass::Unknown_08(const Vector3 &position)
 	}
 	if (CurrentRoom != DefaultRoom) {
 		MainViewClass *view = Client->As_Space_Client()->MainView;	// NAME 2 builder: the space client's MainView
-		view->Unknown_513600(SkyBox);
+		view->Set_Skybox(SkyBox);
 		view->Set_Render_Stars(false);
-		SimpleSceneClass *scene = view->Unknown_64();
+		SimpleSceneClass *scene = view->Get_Scene();	// NAME 2 builder
 		scene->Set_Fog_Enable(true);
 		if (CurrentRoom) {
 			scene->Set_Fog_Range(RoomFogNearRange, RoomFogFarRange);

@@ -313,7 +313,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 
 	SettingsStoreClass *settings = Settings_Accessor(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = View->Unknown_28();
-	Task = Get_Character_View()->Unknown14->As_Login_Task();
+	Task = Get_Character_View()->Task->As_Login_Task();
 	Get_Task()->Disconnect_Global();
 	Get_Task()->Unknown_64();
 
@@ -488,7 +488,7 @@ bool LoginInterface::Process_Input(int key)
 			return(false);
 		case 1:
 			Unknown0D8 = true;
-			CharacterView->Unknown34->Unknown_588A70("YES_NO", 0, "This will exit Earth & Beyond and take you to the EA.COM Account Management Website.\nDo you wish to proceed?", 320, 0, 0);
+			CharacterView->Unknown34->Show_Message("YES_NO", 0, "This will exit Earth & Beyond and take you to the EA.COM Account Management Website.\nDo you wish to proceed?", 320, 0, 0);
 			return(false);
 		case 2:
 			if (Is_Registration_Enabled()) {
@@ -505,7 +505,7 @@ bool LoginInterface::Process_Input(int key)
 				Unknown_5AE320();
 				InputFlags.Unknown0CB = true;
 			} else {
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
+				CharacterView->Unknown34->Show_Message("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
 			}
 			break;
 		case 3:
@@ -523,7 +523,7 @@ bool LoginInterface::Process_Input(int key)
 				Unknown_5AE320();
 				InputFlags.Unknown0CB = true;
 			} else {
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
+				CharacterView->Unknown34->Show_Message("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
 			}
 			break;
 	}
@@ -622,7 +622,7 @@ void LoginInterface::Unknown_5ADA50()
 		Enable_Buttons();
 	}
 	if (Unknown0D8) {
-		int button = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");
+		int button = CharacterView->Get_Message_Box()->Get_Button("YES_NO");	// NAME 2 builder
 		if (button) {
 			if (button == 1) {
 				CharacterView->Get_Message_Box()->Deactivate();
@@ -909,7 +909,7 @@ void LoginInterface::Unknown_5AEA60()
 					_snprintf(text, 1024, "Your Trial of Earth & Beyond will expire %s. If you like Earth & Beyond and wish to continue your adventures, you can buy an Earth & Beyond Upgrade Registration Code at www.eabuddystore.com <http://www.eabuddystore.com>. Enter your new Registration Code by using the \"Account Management\" menu on the login screen and you'll be back in the galaxy in just minutes.\n\nThank you for playing Earth & Beyond!", when);
 				}
 				DialogBoxInterface *box = CharacterView->Unknown34;  // NAME 2 builder [box 2]
-				box->Unknown_588A70("OK_SMALL", 0, text, 320, 0, 0);
+				box->Show_Message("OK_SMALL", 0, text, 320, 0, 0);
 			}
 		}
 	}

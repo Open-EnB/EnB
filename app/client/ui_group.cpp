@@ -843,10 +843,10 @@ bool GroupInterface::Process_Input(int key)
 		case 3:
 			if (!modifier) {
 				if (Client->As_Space_Client()->Is_Group_Leader()) {
-					View->Get_Unknown34()->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 0x140, 0, 0);
+					View->Get_Dialog()->Show_Message("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 0x140, 0, 0);
 					return(true);
 				}
-				View->Get_Unknown34()->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to leave this group?", 0x140, 0, 0);
+				View->Get_Dialog()->Show_Message("GROUP_LEAVE", 0, "Are you sure you want to leave this group?", 0x140, 0, 0);
 			}
 			return(true);
 		case 6:
@@ -1516,9 +1516,9 @@ void GroupInterface::Set_Bar_Sort_Levels(RefCountPtr<RenderObjClass> model, bool
 void GroupInterface::Ask_Leave_Group()
 {
 	if (Client->As_Space_Client()->Is_Group_Leader()) {
-		View->Unknown34->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 320, 0, 0);
+		View->Unknown34->Show_Message("GROUP_LEAVE", 0, "Are you sure you want to disband this group?", 320, 0, 0);
 	} else {
-		View->Unknown34->Unknown_588A70("GROUP_LEAVE", 0, "Are you sure you want to leave this group?", 320, 0, 0);
+		View->Unknown34->Show_Message("GROUP_LEAVE", 0, "Are you sure you want to leave this group?", 320, 0, 0);
 	}
 }
 
@@ -1529,8 +1529,8 @@ void GroupInterface::Ask_Leave_Group()
 // (the view through InterfaceMemberClass::Get_View() at each read: the client's Active test in cl and the pointer read again)
 void GroupInterface::Process_Message_Boxes()
 {
-	if (!Get_View()->Get_Unknown34()->Is_Active()) return;
-	int button = Get_View()->Get_Unknown34()->Unknown_5890B0("GROUP_INVITE");
+	if (!Get_View()->Get_Dialog()->Is_Active()) return;
+	int button = Get_View()->Get_Dialog()->Get_Button("GROUP_INVITE");	// NAME 2 builder
 	if (button) {
 		if (button == 1) {
 			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 11, Client->AvatarID, 0));
@@ -1539,7 +1539,7 @@ void GroupInterface::Process_Message_Boxes()
 		}
 		Get_View()->Unknown34->Deactivate();
 	}
-	button = Get_View()->Get_Unknown34()->Unknown_5890B0("GROUP_LEAVE");
+	button = Get_View()->Get_Dialog()->Get_Button("GROUP_LEAVE");
 	if (button) {
 		if (button == 1) {
 			if (Client->As_Space_Client()->Is_Group_Leader()) {

@@ -623,12 +623,12 @@ bool TextEditorGadget::Unknown_6735A0(float x, float y)
 	if (Client) {
 		if (Client->Is_In_Space()) {
 			StarbaseViewClass *view = Client->StarbaseView;	// NAME 2 builder: what it holds
-			if (view != NULL && view->Get_Unknown34() != NULL && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+			if (view != NULL && view->Get_Dialog() != NULL && view->Get_Dialog()->Is_Over_Option(x, y)) {
 				return true;
 			}
 		} else {
 			UIViewClass *view = Client->MainView;	// NAME 2 builder: what it holds
-			if (view != NULL && view->Get_Unknown34() != NULL && view->Get_Unknown34()->Unknown_5898F0(x, y)) {
+			if (view != NULL && view->Get_Dialog() != NULL && view->Get_Dialog()->Is_Over_Option(x, y)) {
 				return true;
 			}
 		}

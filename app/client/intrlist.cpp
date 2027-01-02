@@ -85,7 +85,7 @@ InterfaceGadgetClass::~InterfaceGadgetClass()	// NAME 2 builder
 
 
 void InterfaceGadgetClass::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent)  // NAME 2 builder [dispatcher 2, handler 2, parent 2]
-{ FAIL_IF(!View) return; if (Active) { Gadget->Add_To_Manager(View->Unknown2C, parent); if (Data != 0) { KernelEventClass event((unsigned short)Gadget->Get_ID()); dispatcher->Unknown_429AF0(&event, (InputActionClass *)handler, Data, parent); } } }  // NAME 2 builder [event]: the event carrying the gadget's id
+{ FAIL_IF(!View) return; if (Active) { Gadget->Add_To_Manager(View->Gadgets, parent); if (Data != 0) { KernelEventClass event((unsigned short)Gadget->Get_ID()); dispatcher->Unknown_429AF0(&event, (InputActionClass *)handler, Data, parent); } } }  // NAME 2 builder [event]: the event carrying the gadget's id
 
 
 
@@ -98,7 +98,7 @@ void InterfaceGadgetClass::Deactivate(InputDispatcherClass *dispatcher, Interfac
 {
 	FAIL_IF(!View) return;
 	if (Active) {
-		Gadget->Remove(View->Unknown2C);
+		Gadget->Remove(View->Gadgets);
 		if (Data != 0) {
 			KernelEventClass event((unsigned short)Gadget->Get_ID());  // NAME 2 builder: the event carrying the gadget's id
 			dispatcher->Unknown_429D90(&event, parent);

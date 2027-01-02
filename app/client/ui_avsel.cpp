@@ -312,7 +312,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		SlotUsed[i] = false;
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->As_Login_Task();
+	LoginTask = CharacterView->Task->As_Login_Task();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67AB20(0, "FE12A");
@@ -469,7 +469,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				SoundLibrary::Play_2D_Sound("Avatar_Delete_Character", 2);
 				if (SelectedSlot >= 0) {
 					Avatars[SelectedSlot]->Play_Chat_Command("/angry please no", 1, 0);
-					CharacterView->Get_Message_Box()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
 					Unknown097 = true;
 					Unknown0F9 = true;
 					Disable_Buttons();
@@ -551,11 +551,11 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					delete text;
 				}
 				if (strcmp(ReferralName, "") == 0) {
-					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
 					return false;
 				}
 				if (stricmp(ReferralName, LoginTask->Ticket_Info.EA_Customer.c_str()) == 0) {
-					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 					return false;
 				}
 				Close_Referral_Dialog();
@@ -573,22 +573,22 @@ void AvatarSelectionInterface::Update_Referral_Result()
 	if (ReferralPending && LoginTask->Referrer_Result) {
 		switch (LoginTask->Referrer_Result) {
 			case REFERRAL_ALREADY_REFERRED:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
 				break;
 			case REFERRAL_NO_SUCH_ACCOUNT:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SYSTEM_ERROR:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
 				break;
 			case REFERRAL_EXPIRING:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SELF:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SUCCESS:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
 				break;
 		}
 		if (!LoginTask->ReferralAvailable) {
@@ -686,7 +686,7 @@ void AvatarSelectionInterface::Update_Referral_Result()
 		}
 	}
 	if (Unknown097) {
-		int answer = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");	// NAME 1: neutral (D10)
+		int answer = CharacterView->Get_Message_Box()->Get_Button("YES_NO");	// NAME 1: neutral (D10)
 		if (answer) {
 			CharacterView->Get_Message_Box()->Deactivate();
 			Unknown0F9 = false;
