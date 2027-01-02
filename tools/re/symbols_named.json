@@ -42829,5 +42829,23 @@
   "symbol": "?Get_Flash_Model@DynamicWindowGadgetClass@@UAEPAVRenderObjClass@@PAVVector3@@PAM_N@Z",
   "evidence": "name by description (2027-01-02, nam4): Get_Flash_Model for 0x668970; was Unknown_24",
   "replaces": "?Unknown_24@DynamicWindowGadgetClass@@UAEPAVRenderObjClass@@PAVVector3@@PAM_N@Z"
+ },
+ {
+  "address": "0x6F2D00",
+  "symbol": "?As_Proximity_Object@ClientObjectClass@@UAEHXZ",
+  "evidence": "name by description (2027-01-01, nam3): As_Proximity_Object for 0x6F2D00; was Unknown_40",
+  "replaces": "?Unknown_40@ClientObjectClass@@UAEHXZ"
+ },
+ {
+  "address": "0x70DCB0",
+  "symbol": "?As_Proximity_Object@ClientProximityObjectClass@@UAEHXZ",
+  "evidence": "name by description (2027-01-01, nam3): As_Proximity_Object for 0x70DCB0; was Unknown_40",
+  "replaces": "?Unknown_40@ClientProximityObjectClass@@UAEHXZ"
+ },
+ {
+  "address": "0x70E2C0",
+  "symbol": "?Get_World_Position@ClientProximityObjectClass@@WBII@AE?AVVector3@@XZ",
+  "evidence": "name by description (2027-01-01, nam3): Get_World_Position for 0x70E2C0; was Unknown_24",
+  "replaces": "?Unknown_24@ClientProximityObjectClass@@WBII@AE?AVVector3@@XZ"
  }
 ]
