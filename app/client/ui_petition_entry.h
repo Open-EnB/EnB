@@ -12,7 +12,7 @@ class FontSysEditGadget;
 class TextEditorGadget;
 class DialogBoxInterface;
 
-// The dialog's answers (DialogBoxInterface::Unknown_5890B0; 0 none yet): the asserts 'choice == USER_SELECT_NO' (0x5D4CDA
+// The dialog's answers (DialogBoxInterface::Get_Button; 0 none yet): the asserts 'choice == USER_SELECT_NO' (0x5D4CDA
 // compares 2) and 'choice == USER_SELECT_OK' (0x5D64C0 compares 1). inv_transaction.cpp's drop dialog gives NO 1.
 enum { USER_SELECT_YES = 1, USER_SELECT_OK = 1, USER_SELECT_NO = 2 };	// NAME 2 builder [USER_SELECT_NO, USER_SELECT_OK]: the asserts'; NAME 1 [USER_SELECT_YES]: neutral
 

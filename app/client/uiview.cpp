@@ -9,12 +9,12 @@
 #include "..\shared\auth_product.h"
 // 0x65A6C0 (the destructor 0x65A760, deleting 0x65A730)
 UIViewClass::UIViewClass(ClientTaskClass *task, int arg) :
-	Unknown14(task),
-	Unknown18(arg),
-	Unknown1C(NULL),
-	Unknown24(NULL),
-	Unknown28(NULL),
-	Unknown2C(NULL),
+	Task(task),
+	ViewKind(arg),
+	InterfaceScene(NULL),
+	WorldScene(NULL),
+	WorldCamera(NULL),
+	Gadgets(NULL),
 	ToolTip(NULL),
 	Unknown34(NULL),
 	CameraEffects(NULL)
@@ -23,85 +23,85 @@ UIViewClass::UIViewClass(ClientTaskClass *task, int arg) :
 
 UIViewClass::~UIViewClass()
 {
-	delete Unknown2C;
-	Unknown2C = NULL;
+	delete Gadgets;
+	Gadgets = NULL;
 }
 
 // 0x65A820: slot +0x04: the gadget list, the scenes and cameras, the cameras set up (+0x40), the +0x30 object and the
 // interface object over a layer of the 2-D scene and camera
 void UIViewClass::Init()
 {
-	Unknown2C = new GadgetListManager;
-	Unknown24 = new SimpleSceneClass;
-	Unknown24->Set_Fog_Enable(false);
-	Unknown1C = new InterfaceSceneClass;
-	Unknown1C->Set_Fog_Enable(false);
-	Unknown28 = new CameraClass;
-	Unknown20 = Create_NEW(new CameraClass);
-	Unknown_40();
+	Gadgets = new GadgetListManager;
+	WorldScene = new SimpleSceneClass;
+	WorldScene->Set_Fog_Enable(false);
+	InterfaceScene = new InterfaceSceneClass;
+	InterfaceScene->Set_Fog_Enable(false);
+	WorldCamera = new CameraClass;
+	InterfaceCamera = Create_NEW(new CameraClass);
+	Set_Up_Cameras();
 	ToolTip = new ToolTipClass(this);
-	Unknown34 = new DialogBoxInterface(this, LayerClass(Unknown1C, Unknown20.Peek()));
+	Unknown34 = new DialogBoxInterface(this, LayerClass(InterfaceScene, InterfaceCamera.Peek()));
 	Unknown34->One_Time();
 	Unknown_6B4940(Unknown34);
 }
 
 // 0x65AB10: slot +0x40: the cameras by the view's kind (+0x18): +0x28 the 3-D one, +0x20 the 2-D one (its z
 // scales the view plane, 0x65B570)
-void UIViewClass::Unknown_40()
+void UIViewClass::Set_Up_Cameras()
 {
-	switch (Unknown18) {
+	switch (ViewKind) {
 		case 0:
-			Unknown28->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown28->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown28->Set_Clip_Planes(0.1f, 10.0f);
-			Unknown20->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
-			Unknown20->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
-			Unknown20->Set_Clip_Planes(300.0f, 1000.0f);
+			WorldCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			WorldCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			WorldCamera->Set_Clip_Planes(0.1f, 10.0f);
+			InterfaceCamera->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
+			InterfaceCamera->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
+			InterfaceCamera->Set_Clip_Planes(300.0f, 1000.0f);
 			break;
 		case 5:
-			Unknown28->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown28->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown28->Set_Clip_Planes(1.0f, 3000.0f);
-			Unknown20->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
-			Unknown20->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
-			Unknown20->Set_Clip_Planes(1.0f, 800.0f);
+			WorldCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			WorldCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			WorldCamera->Set_Clip_Planes(1.0f, 3000.0f);
+			InterfaceCamera->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
+			InterfaceCamera->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
+			InterfaceCamera->Set_Clip_Planes(1.0f, 800.0f);
 			break;
 		case 3:
 		case 4:
-			Unknown28->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown28->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown28->Set_Clip_Planes(0.1f, 10.0f);
-			Unknown20->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
-			Unknown20->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
-			Unknown20->Set_Clip_Planes(1.0f, 800.0f);
+			WorldCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			WorldCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			WorldCamera->Set_Clip_Planes(0.1f, 10.0f);
+			InterfaceCamera->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
+			InterfaceCamera->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
+			InterfaceCamera->Set_Clip_Planes(1.0f, 800.0f);
 			break;
 		case 1:
-			Unknown28->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown28->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown28->Set_Clip_Planes(0.1f, 10.0f);
-			Unknown20->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown20->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown20->Set_Clip_Planes(0.1f, 10.0f);
+			WorldCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			WorldCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			WorldCamera->Set_Clip_Planes(0.1f, 10.0f);
+			InterfaceCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			InterfaceCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			InterfaceCamera->Set_Clip_Planes(0.1f, 10.0f);
 			break;
 		case 2:
-			Unknown28->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown28->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown28->Set_Clip_Planes(0.1f, 10.0f);
-			Unknown20->Set_View_Plane(Vector2(-0.5f, -0.375f), Vector2(0.5f, 0.375f));
-			Unknown20->Set_Position(Vector3(0.0f, 0.0f, 640.0f));
-			Unknown20->Set_Clip_Planes(100.0f, 2000.0f);
-			Unknown20->Set_Depth_Range(0.0f, 0.5f);
+			WorldCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			WorldCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			WorldCamera->Set_Clip_Planes(0.1f, 10.0f);
+			InterfaceCamera->Set_View_Plane(Vector2(-0.5f, -0.375f), Vector2(0.5f, 0.375f));
+			InterfaceCamera->Set_Position(Vector3(0.0f, 0.0f, 640.0f));
+			InterfaceCamera->Set_Clip_Planes(100.0f, 2000.0f);
+			InterfaceCamera->Set_Depth_Range(0.0f, 0.5f);
 			break;
 		case 6:
-			Unknown28->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
-			Unknown28->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
-			Unknown28->Set_Clip_Planes(0.1f, 10.0f);
-			Unknown20->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
-			Unknown20->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
-			Unknown20->Set_Clip_Planes(1.0f, 800.0f);
+			WorldCamera->Set_View_Plane(Vector2(-1.0f, -1.0f), Vector2(1.0f, 1.0f));
+			WorldCamera->Set_Position(Vector3(0.0f, 0.0f, 1.0f));
+			WorldCamera->Set_Clip_Planes(0.1f, 10.0f);
+			InterfaceCamera->Set_View_Plane(Vector2(-1.0f, -0.75f), Vector2(1.0f, 0.75f));
+			InterfaceCamera->Set_Position(Vector3(0.0f, 0.0f, 320.0f));
+			InterfaceCamera->Set_Clip_Planes(1.0f, 800.0f);
 			break;
 	}
-	Unknown_65B570();
+	Update_View_Plane();
 }
 
 // 0x65B330: slot +0x0C: both scenes, the 2-D one over the 3-D one
@@ -109,10 +109,10 @@ int UIViewClass::Render(bool on)
 {
 	WWPROFILE("UIViewClass::Render");
 	WW3D::Begin_Render(on);
-	Unknown1C->Visibility_Check(Unknown20.Peek());
-	Unknown24->Visibility_Check(Unknown28);
-	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
-	WW3D::Render(Unknown24, Unknown28);
+	InterfaceScene->Visibility_Check(InterfaceCamera.Peek());
+	WorldScene->Visibility_Check(WorldCamera);
+	((InterfaceSceneClass *)InterfaceScene)->Render_With_PIP_Scenes(InterfaceCamera);
+	WW3D::Render(WorldScene, WorldCamera);
 	WW3D::End_Render();
 	return(0);
 }
@@ -133,17 +133,17 @@ void UIViewClass::Shutdown()
 	REF_PTR_RELEASE(Unknown34);
 	delete ToolTip;
 	ToolTip = NULL;
-	if (Unknown24) {
-		Unknown24->Release_Ref();
-		Unknown24 = NULL;
+	if (WorldScene) {
+		WorldScene->Release_Ref();
+		WorldScene = NULL;
 	}
-	if (Unknown1C) {
-		Unknown1C->Release_Ref();
-		Unknown1C = NULL;
+	if (InterfaceScene) {
+		InterfaceScene->Release_Ref();
+		InterfaceScene = NULL;
 	}
-	if (Unknown28) {
-		Unknown28->Release_Ref();
-		Unknown28 = NULL;
+	if (WorldCamera) {
+		WorldCamera->Release_Ref();
+		WorldCamera = NULL;
 	}
 }
 
@@ -228,7 +228,7 @@ void UIViewClass::Shutdown()
 
 
 // 0x65B570: the view plane from the 2-D camera (slot +0x54), scaled by the camera's z
-bool UIViewClass::Unknown_65B570()
+bool UIViewClass::Update_View_Plane()
 {
 	CameraClass *camera = Unknown_54();	// NAME 2 builder: the view's camera (slot +0x54)
 	FAIL_IF(!camera) {
@@ -244,7 +244,7 @@ bool UIViewClass::Unknown_65B570()
 }
 
 // 0x65B610: the view plane
-void UIViewClass::Unknown_65B610(Vector2 &min, Vector2 &max)
+void UIViewClass::Get_View_Plane(Vector2 &min, Vector2 &max)
 {
 	min = ViewPlaneMin;
 	max = ViewPlaneMax;
@@ -252,7 +252,7 @@ void UIViewClass::Unknown_65B610(Vector2 &min, Vector2 &max)
 
 
 // 0x65B650: a point in 0..1 to the view plane (y down)
-void UIViewClass::Unknown_65B650(const Vector2 &norm, Vector2 *coords)
+void UIViewClass::Normalized_To_View_Plane(const Vector2 &norm, Vector2 *coords)
 {
 	FAIL_IF(!coords) {return;}
 	coords->X = (ViewPlaneMax.X - ViewPlaneMin.X) * norm.X;
@@ -263,7 +263,7 @@ void UIViewClass::Unknown_65B650(const Vector2 &norm, Vector2 *coords)
 
 
 // 0x65B6C0: a point of the view plane to 0..1, 0x65B650's inverse
-void UIViewClass::Unknown_65B6C0(const Vector2 &coords, Vector2 *norm)
+void UIViewClass::View_Plane_To_Normalized(const Vector2 &coords, Vector2 *norm)
 {
 	FAIL_IF(!norm) {return;}
 
@@ -279,8 +279,8 @@ void UIViewClass::Unknown_65B6C0(const Vector2 &coords, Vector2 *norm)
 // 0x65B7A0
 bool UIViewClass::Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level)
 {
-	if (Unknown1C) {
-		return(((InterfaceSceneClass *)Unknown1C)->Add_PIP_Scene(scene, camera, poly_budget, sort_level));
+	if (InterfaceScene) {
+		return(((InterfaceSceneClass *)InterfaceScene)->Add_PIP_Scene(scene, camera, poly_budget, sort_level));
 	}
 	return(false);
 }
@@ -288,8 +288,8 @@ bool UIViewClass::Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, cons
 // 0x65B7E0
 bool UIViewClass::Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 {
-	if (Unknown1C) {
-		return(((InterfaceSceneClass *)Unknown1C)->Remove_PIP_Scene(scene));
+	if (InterfaceScene) {
+		return(((InterfaceSceneClass *)InterfaceScene)->Remove_PIP_Scene(scene));
 	}
 	return(false);
 }

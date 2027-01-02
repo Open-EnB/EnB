@@ -60,25 +60,25 @@ LoadingViewClass::~LoadingViewClass()
 void LoadingViewClass::Init()
 {
 	UIViewClass::Init();
-	Unknown1C->Set_Fog_Enable(false);
-	Unknown24->Set_Fog_Enable(false);
+	InterfaceScene->Set_Fog_Enable(false);
+	WorldScene->Set_Fog_Enable(false);
 }
 
 // 0x6917A0: slot +0x10: UIViewClass's Shutdown (past the second view's 0x65B8B0), then the loading screen's objects
 void LoadingViewClass::Shutdown()
 {
 	UIViewClass::Shutdown();
-	Unknown58 = NULL;
-	Unknown5C = NULL;
-	Unknown60 = NULL;
-	Unknown64 = NULL;
+	Map = NULL;
+	SelectMarker = NULL;
+	FromMarker = NULL;
+	SectorLine = NULL;
 }
 
 // 0x691830: SERVER_HANDOFF's loading screen: START's teardown of the previous one, Miles' mixing up for the load,
 // the asset manager's 'map_load00' with its fonts (fc_map_load00.INI); with no names its two text lines hidden,
 // else 'map_select' on the destination system's bone, 'map_from' on the source system's, the three texts and,
 // between two systems, galaxy_map_c.ini's 'SectorLoadLine' from one to the other
-void LoadingViewClass::Unknown_691830(const std::string &source_sector, const std::string &source_system, const std::string &name, const std::string &system)
+void LoadingViewClass::Show_Map(const std::string &source_sector, const std::string &source_system, const std::string &name, const std::string &system)
 {
 	Stop_Loading();
 	WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
@@ -91,27 +91,27 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 	} else {
 		IsBlank = false;
 	}
-	Unknown58 = NULL;
-	Unknown5C = NULL;
-	Unknown60 = NULL;
-	Unknown64 = NULL;
+	Map = NULL;
+	SelectMarker = NULL;
+	FromMarker = NULL;
+	SectorLine = NULL;
 
 	WW3DAssetManager::Get_Instance()->Set_WW3D_Load_On_Demand(true);
 	WW3D::Enable_Overbright_Modify_On_Load(false);
-	Unknown58 = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_load00"));
+	Map = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_load00"));
 	Unknown_BE67BC->Load("fc_map_load00.INI");
-	TheFontManager->Add(Unknown58);
+	TheFontManager->Add(Map);
 
 	if (IsBlank) {
-		RenderObjClass *text = Unknown58->Get_Sub_Object_By_Name("text00");
+		RenderObjClass *text = Map->Get_Sub_Object_By_Name("text00");	// NAME 2 builder
 		text->Set_Hidden(true);
 		text->Release_Ref();
-		text = Unknown58->Get_Sub_Object_By_Name("text01");
+		text = Map->Get_Sub_Object_By_Name("text01");
 		text->Set_Hidden(true);
 		text->Release_Ref();
 	} else {
-		Unknown5C = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_select"));
-		Unknown60 = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_from"));
+		SelectMarker = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_select"));
+		FromMarker = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("map_from"));
 
 		char bone[256];
 		int from = 0;
@@ -123,9 +123,9 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 					bone[i] = '_';
 				}
 			}
-			to = Unknown58->Get_Bone_Index(bone);
+			to = Map->Get_Bone_Index(bone);
 			if (to != 0) {
-				Unknown58->Add_Sub_Object_To_Bone(Unknown5C.Peek(), to);
+				Map->Add_Sub_Object_To_Bone(SelectMarker.Peek(), to);
 			}
 		}
 		if (!source_system.empty()) {
@@ -135,14 +135,14 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 					bone[i] = '_';
 				}
 			}
-			from = Unknown58->Get_Bone_Index(bone);
+			from = Map->Get_Bone_Index(bone);
 			if (from != 0 && from != to) {
-				Unknown58->Add_Sub_Object_To_Bone(Unknown60.Peek(), from);
+				Map->Add_Sub_Object_To_Bone(FromMarker.Peek(), from);
 			}
 		}
 
 		char buffer[1024];
-		FontSys *text = TheFontManager->Get_Style("Source_Text_map_load00", Unknown58.Peek());
+		FontSys *text = TheFontManager->Get_Style("Source_Text_map_load00", Map.Peek());	// NAME 2 builder
 		if (source_sector.empty() && source_system.empty()) {
 			buffer[0] = '\0';
 		} else {
@@ -150,7 +150,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 		text->Change_Text(buffer, 0);
 
-		text = TheFontManager->Get_Style("Dest_Text_map_load00", Unknown58.Peek());
+		text = TheFontManager->Get_Style("Dest_Text_map_load00", Map.Peek());
 		if (name.empty() && system.empty()) {
 			buffer[0] = '\0';
 		} else if (system.empty()) {
@@ -160,16 +160,16 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 		}
 		text->Change_Text(buffer, 0);
 
-		TheFontManager->Get_Style("Loading_Text_map_load00", Unknown58.Peek())->Set_Sort_Level(1);
+		TheFontManager->Get_Style("Loading_Text_map_load00", Map.Peek())->Set_Sort_Level(1);
 
 		if (from != to && from != 0 && to != 0) {
-			Unknown64 = Create_NEW(new GalaxyMapLineRObj);
+			SectorLine = Create_NEW(new GalaxyMapLineRObj);
 			INIClass ini("galaxy_map_c.ini");
-			Unknown64->Unknown_7B3F00(ini, "SectorLoadLine", Vector3(1.0f, 0.0f, 0.0f), Unknown60, Unknown5C);
-			Unknown64->Add(Unknown1C);
+			SectorLine->Unknown_7B3F00(ini, "SectorLoadLine", Vector3(1.0f, 0.0f, 0.0f), FromMarker, SelectMarker);
+			SectorLine->Add(InterfaceScene);
 		}
 	}
-	Unknown58->Add(Unknown1C);
+	Map->Add(InterfaceScene);
 	IsLoading = true;
 }
 
@@ -177,22 +177,22 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 void LoadingViewClass::Start_Loading()
 {
 	std::string a, b, c, d;
-	Unknown_691830(a, b, c, d);
+	Show_Map(a, b, c, d);
 }
 
 // 0x692330: START 5: the loading screen's objects and fonts away, then Miles' mixing back
 void LoadingViewClass::Stop_Loading()
 {
 	if (IsLoading) {
-		if (GalaxyMapLineRObj *line = Unknown64.Peek())	// NAME 2 builder: the SectorLoadLine between the two systems
+		if (GalaxyMapLineRObj *line = SectorLine.Peek())	// NAME 2 builder: the SectorLoadLine between the two systems
 			line->Remove();
-		Unknown58->Remove();
-		TheFontManager->Remove_Fonts(Unknown58);
+		Map->Remove();
+		TheFontManager->Remove_Fonts(Map);
 		Unknown_BE67BC->Unload("fc_map_load00.ini");
-		Unknown58 = NULL;
-		Unknown5C = NULL;
-		Unknown60 = NULL;
-		Unknown64 = NULL;
+		Map = NULL;
+		SelectMarker = NULL;
+		FromMarker = NULL;
+		SectorLine = NULL;
 		IsLoading = false;
 	}
 	AIL_set_preference(DIG_DS_MIX_FRAGMENT_CNT, 8);
@@ -208,7 +208,7 @@ int LoadingViewClass::Render(bool on)
 	unsigned int now = Get_Milliseconds();
 	WW3D::Sync(now);
 	if (now - last > 1000) {
-		FontSys *text = TheFontManager->Get_Style("Loading_Text_map_load00", Unknown58.Peek());
+		FontSys *text = TheFontManager->Get_Style("Loading_Text_map_load00", Map.Peek());	// NAME 2 builder
 		if (++dot_count > 5) {
 			dot_count = 1;
 		}

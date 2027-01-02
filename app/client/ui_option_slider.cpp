@@ -133,7 +133,7 @@ bool OptionSliderInterface::Process_Input(int key)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Apply_Sound_Options(true);
-			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Load_Graphics_Options();
 			Client->As_Space_Client()->MainView->Update_Settings();
 			Close();
 
@@ -144,7 +144,7 @@ bool OptionSliderInterface::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Unknown_5CF7E0();
-			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Load_Graphics_Options();
 			Client->As_Space_Client()->MainView->Update_Settings();
 			Close();
 
@@ -155,7 +155,7 @@ bool OptionSliderInterface::Process_Input(int key)
 				chat->Unknown_565F30(1);
 			}
 			Apply_Sound_Options(true);
-			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Load_Graphics_Options();
 			Client->As_Space_Client()->MainView->Update_Settings();
 			Close();
 
@@ -169,7 +169,7 @@ bool OptionSliderInterface::Process_Input(int key)
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Unknown_5CF580();
-			Client->As_Space_Client()->MainView->Unknown_514480();
+			Client->As_Space_Client()->MainView->Load_Graphics_Options();
 			Client->As_Space_Client()->MainView->Update_Settings();
 			return(true);
 	}

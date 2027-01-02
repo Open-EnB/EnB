@@ -45,7 +45,7 @@
 
 #include "..\shared\message.h"	// Message_Info (D198)
 
-// ui_registration.h: Unknown_5FAD50, Unknown_5FADE0
+// ui_registration.h: Is_Registered, Is_Trial_Account
 // dialogs (optdlg.cpp's neighbours)
 #include "..\common\unknown_847d20.h"					// NAME 1 [Unknown_847D20]: the text file in a dialog (EULA, ROC); false when declined  // NAME 1 [filename]: what WinMain passes
 #include "..\common\optdlg.h"	// Unknown_846C90: the -MENU dialog; false ends the program
@@ -393,7 +393,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		exit(-1);
 	}
 
-	if (Unknown_5FADE0() && !Unknown_847D20("..\\data\\client\\text\\demoEULA.txt")) {
+	if (Is_Trial_Account() && !Unknown_847D20("..\\data\\client\\text\\demoEULA.txt")) {
 		return 0;
 	}
 	if (!purchase && !Unknown_847D20("..\\data\\client\\text\\roc.txt")) {
@@ -506,7 +506,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	if (Display_Window != 0) {
 		Splash *splash;				// NAME 3 agree qwen+sonnet: 0x6A9E40's 'Splash::Render'
-		if (Unknown_5FADE0() || !Unknown_5FAD50()) {
+		if (Is_Trial_Account() || !Is_Registered()) {
 			splash = new Splash(2);
 		} else {
 			splash = new Splash(0);

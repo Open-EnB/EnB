@@ -6,7 +6,7 @@
 
 class ClientObjectClass;
 
-// a picking candidate of MainViewClass::Unknown_60 (0x512BB0): 0x20 bytes
+// a picking candidate of MainViewClass::Get_Object_At (0x512BB0): 0x20 bytes
 struct PickInfoStruct	// NAME 1: neutral (D10)
 {
 	Vector3 Dir;									// +0x00 towards the object, normalised

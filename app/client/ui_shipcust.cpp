@@ -554,15 +554,15 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	DecalLibrary(NULL)
 {
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
+	LoginTask = CharacterView->Get_Task()->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	ShipCustomizationDesc &d = Desc;	// NAME 2 builder: 0x6225EC reads the assigned description at +0x44
 	d = CharacterView->ShipDesc;
 	if (unknown == 0) {
 		if (!unknown2) {
-			d.Set_Race(CharacterView->Unknown088.Race);
+			d.Set_Race(CharacterView->AvatarDesc.Race);
 			d.Reset_Parts();
-			d.Set_Profession(CharacterView->Unknown088.Profession);
+			d.Set_Profession(CharacterView->AvatarDesc.Profession);
 		}
 		CharacterView->Stop_Speech();
 		if (!TutorialManagerClass::Get_Instance()->Is_Completed("ShipCreationGeometry")) {
@@ -588,7 +588,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 		ShipPreview->Unknown_80C540(size, pos, 0x1C);
 	}
 	Unknown64.Unknown_6870E0(ShipPreview, 0x34, View, 1, 0);
-	CharacterView->Unknown_67A8D0(true);
+	CharacterView->Walk_Narrator(true);
 	DecalLibrary = new DecalLibraryClass;
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	KeyList.Add(ControlKeyStruct(0x1B), (void *)0x1C);
@@ -637,7 +637,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 		delete DecalLibrary;
 	}
 	DecalLibrary = NULL;
-	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Remove_Model(0);
 	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900, FlashingGadgetEvent(NULL));
 
 
@@ -717,7 +717,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 		case 0x1C:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			QuitBoxUp = false;
-			CharacterView->Unknown_67B270();
+			CharacterView->Ask_Quit();
 			CharacterView->Stop_Speech();
 			return(true);
 		case 8:
@@ -1234,7 +1234,7 @@ void ShipCustomizeInterface::Unknown_624270()
 			LoginTask->Go_Back_Step();
 		}
 	}
-	if (CharacterView->Unknown_67B2B0()) {
+	if (CharacterView->Check_Quit()) {
 		Enable_Buttons(true);
 		Unknown_6277A0();
 	}
@@ -1698,8 +1698,8 @@ void ShipCustomizeInterface::Set_Page(int page)
 	}
 
 
-	CharacterView->Unknown_67A9B0(0);
-	CharacterView->Unknown_67AB20(0, Page_Files[page].Mesh);
+	CharacterView->Remove_Model(0);
+	CharacterView->Load_Model(0, Page_Files[page].Mesh);
 	RenderObjClass *model = CharacterView->Peek_Model();
 	Unknown_BE67BC->Load(Page_Files[page].Strings);
 	TheFontManager->Add(model);

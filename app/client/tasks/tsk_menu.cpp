@@ -64,7 +64,7 @@ void MainMenuTaskClass::Handle_Input(KernelEventClass *event)
 			KernelClass *kernel = Kernel;
 			Done = true;
 			int mode = 1;
-			if (Unknown_5FAE70() && !Unknown_5FAD50()) {
+			if (Is_Registration_Enabled() && !Is_Registered()) {
 				mode = 9;
 			}
 			LoginTaskClass *task = new LoginTaskClass(mode);

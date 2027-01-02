@@ -105,7 +105,7 @@ void GutterRadarClass::Set_Targets(ClientObjectClass *first, ClientObjectClass *
 	MouseTarget = mouse_target;
 	if (MouseTarget) {
 		MouseTarget->Set(Client->Mouse->Get_X(), Client->Mouse->Get_Y(), 0.01875f, 0.025f,
-			LayerClass(Client->MainView->Unknown_64(), Client->MainView->Unknown_7C()));
+			LayerClass(Client->MainView->Get_Scene(), Client->MainView->Unknown_7C()));
 	}
 	Reticle08->Set_Client_Object(first);
 	SecondaryReticle->Set_Client_Object(second);

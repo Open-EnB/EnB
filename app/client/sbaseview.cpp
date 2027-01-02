@@ -142,10 +142,10 @@ void StarbaseViewClass::Init()
 	BackdropCamera->Set_Position(Vector3(0.0f, 0.0f, 640.0f));
 	BackdropCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
 	BackdropCamera->Set_Clip_Planes(1.0f, 10000.0f);
-	InterfaceLayer = new LayerClass(Unknown1C, Unknown20.Peek());
+	InterfaceLayer = new LayerClass(InterfaceScene, InterfaceCamera.Peek());
 	RoomLayer = new LayerClass(RoomScene.Peek(), RoomCamera.Peek());
 	MouseText = Create_NEW(new FontSys("MouseText_SBASE", 0, ""));
-	MouseText->Add(Unknown1C);
+	MouseText->Add(InterfaceScene);
 	PTrade = Create_NEW(new PlayerTradeInterface(Get_Client()));
 	PTrade->One_Time();
 	PTrade->Change_View(this, 0);
@@ -153,7 +153,7 @@ void StarbaseViewClass::Init()
 	GroupUI->IsStarbaseView = true;
 	GroupUI->One_Time();
 	GroupUI->Change_View(this, 0);
-	BuffUI = Create_NEW(new BuffInterface(this, LayerClass(Unknown1C, Unknown20.Peek())));
+	BuffUI = Create_NEW(new BuffInterface(this, LayerClass(InterfaceScene, InterfaceCamera.Peek())));
 	BuffUI->One_Time();
 	Unknown_6B4940(BuffUI.Peek());
 	Vector3 black(0.0f, 0.0f, 0.0f);
@@ -265,8 +265,8 @@ int StarbaseViewClass::Render(bool on)
 	WW3D::Begin_Render(on, true, Vector3(0.0f, 0.0f, 0.0f));
 	PredictiveLODOptimizerClass::Clear();
 	RoomScene->Visibility_Check(RoomCamera.Peek());
-	Unknown1C->Visibility_Check(Unknown20.Peek());
-	Unknown24->Visibility_Check(Unknown28);
+	InterfaceScene->Visibility_Check(InterfaceCamera.Peek());
+	WorldScene->Visibility_Check(WorldCamera);
 	int budget;
 	if (OptionManagerClass::Instance->Get_Bool("Graphics_Default")) {
 		budget = Client->PolyBudget;
@@ -279,8 +279,8 @@ int StarbaseViewClass::Render(bool on)
 	} else {
 		WW3D::Render(RoomScene.Peek(), RoomCamera.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
 	}
-	((InterfaceSceneClass *)Unknown1C)->Render_With_PIP_Scenes(Unknown20);
-	WW3D::Render(Unknown24, Unknown28, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	((InterfaceSceneClass *)InterfaceScene)->Render_With_PIP_Scenes(InterfaceCamera);
+	WW3D::Render(WorldScene, WorldCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	Render_Debug_Text();
 	WW3D::End_Render(true);
 	return(0);
@@ -490,7 +490,7 @@ void StarbaseViewClass::Remove_View_Object(int type)
 		RenderObjClass *model = ViewRObjs[type].Peek();	// NAME 2 builder: the model taken out of its scene
 		switch (type) {
 			case 0:
-				Unknown1C->Remove_Render_Object(ViewRObjs[0].Peek());
+				InterfaceScene->Remove_Render_Object(ViewRObjs[0].Peek());
 				break;
 			case 1:
 				RoomScene->Remove_Render_Object(ViewRObjs[1].Peek());
@@ -741,7 +741,7 @@ void StarbaseViewClass::Load_View_Object(int type, const char *name)
 		}
 		switch (type) {
 			case 0:
-				Unknown1C->Add_Render_Object(ViewRObjs[0].Peek());
+				InterfaceScene->Add_Render_Object(ViewRObjs[0].Peek());
 				break;
 			case 1:
 				RoomScene->Add_Render_Object(ViewRObjs[1].Peek());
@@ -1476,14 +1476,14 @@ void StarbaseViewClass::Create_Text(RefCountPtr<FontSys> &text, int kind)
 			text = Create_NEW(new FontSys("GuildText_SBASE", 0, ""));
 			break;
 	}
-	text->Add(Unknown1C);
+	text->Add(InterfaceScene);
 }
 
 // 0x6A1B80: the GROUP_INVITE box's answer (1 accept, 2 decline) sent, the box closed
 void StarbaseViewClass::Check_Group_Invite()
 {
-	if (!Get_Unknown34()->Is_Active()) return;
-	int button = Get_Unknown34()->Unknown_5890B0("GROUP_INVITE");
+	if (!Get_Dialog()->Is_Active()) return;
+	int button = Get_Dialog()->Get_Button("GROUP_INVITE");	// NAME 2 builder
 	if (button) {
 		if (button == 1) {
 			Client->Send_Packet(&ActionPacketClass(Client->AvatarID, 11, Client->AvatarID, 0));

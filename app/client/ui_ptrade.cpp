@@ -178,7 +178,7 @@ void PlayerTradeInterface::Activate()
 		PlayerPIP->Init(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object("AVATAR_YOU")), 0);
 		OtherPIP->Init(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object("AVATAR_THEM")), 0);
 		MeshInterfaceClass::Activate();
-		Unknown_5E3340();
+		Update_Credits_Text();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_Get(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
 		if (avatar && font) {
@@ -191,8 +191,8 @@ void PlayerTradeInterface::Activate()
 		font = Create_Peek(TheFontManager->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 		if (font) font->Change_Text("", 0);
 		Enable_Buttons(true);
-		Unknown_5E2F70(false);
-		Unknown0E0 = MoneyType();
+		Set_Awaiting_Confirmation(false);
+		OfferedCredits = MoneyType();
 		CloseTimer = 0;
 	}
 }
@@ -209,8 +209,8 @@ void PlayerTradeInterface::Deactivate()
 		if (PDAWasOpen) {
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
-		Unknown_5E2F70(false);
-		Unknown_5E3050(false);
+		Set_Awaiting_Confirmation(false);
+		Set_Trade_Confirmed(false);
 		MeshInterfaceClass::Deactivate();
 		PlayerPIP->Remove_Avatar();
 		OtherPIP->Remove_Avatar();
@@ -220,9 +220,9 @@ void PlayerTradeInterface::Deactivate()
 // 0x5E2BF0
 void PlayerTradeInterface::Update_Render()
 {
-	Unknown_5E3C90();
-	Unknown_5E39F0();
-	Unknown_5E37F0();
+	Update_Recipient_Name();
+	Process_Credits_Entry();
+	Update_Offer();
 	PlayerPIP->Update_Avatar(0, Client->AvatarID, 0);
 	OtherPIP->Update_Avatar(0, Client->Get_Trade_Partner_ID(), 0);
 	MeshInterfaceClass::Update_Render();
@@ -255,8 +255,8 @@ bool PlayerTradeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			CreditsEntry->Activate();
 			char text[0x14];
-			if (Unknown0E0 > MoneyType()) {
-				_snprintf(text, sizeof(text), "%d", Unknown0E0.Amount);
+			if (OfferedCredits > MoneyType()) {
+				_snprintf(text, sizeof(text), "%d", OfferedCredits.Amount);
 				CreditsEntry->Unknown_64A2B0(text);
 			} else {
 				CreditsEntry->Unknown_64A2B0("");
@@ -278,7 +278,7 @@ void PlayerTradeInterface::Change_View(UIViewClass *view, bool arg)
 }
 
 // 0x5E2F70
-void PlayerTradeInterface::Unknown_5E2F70(bool on)
+void PlayerTradeInterface::Set_Awaiting_Confirmation(bool on)
 {
 	AwaitingConfirmation = on;
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
@@ -289,7 +289,7 @@ void PlayerTradeInterface::Unknown_5E2F70(bool on)
 }
 
 // 0x5E3050
-void PlayerTradeInterface::Unknown_5E3050(bool on)
+void PlayerTradeInterface::Set_Trade_Confirmed(bool on)	// NAME 2 builder [on 2]
 {
 	TradeConfirmed = on;
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
@@ -300,7 +300,7 @@ void PlayerTradeInterface::Unknown_5E3050(bool on)
 }
 
 // 0x5E3130
-void PlayerTradeInterface::Unknown_5E3130()
+void PlayerTradeInterface::Show_Trade_Completed()
 {
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
 	if (font) font->Change_Text("Trading has successfully completed.", 0);
@@ -386,7 +386,7 @@ void PlayerTradeInterface::Unknown_5E3130()
 
 
 // 0x5E3210
-void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const char *text)
+void PlayerTradeInterface::Set_Text(const char *name, bool visible, const char *text)
 {
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
@@ -399,20 +399,20 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 
 
 // 0x5E3340
-void PlayerTradeInterface::Unknown_5E3340()
+void PlayerTradeInterface::Update_Credits_Text()
 {
 	MoneyType money;	// NAME 2 builder
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
 	const DeltaMoney *t = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 1 neutral: a filler name
 	if (t) money.Set(t->Get_Value());
-	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
-	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
+	Set_Text("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
+	Set_Text("CRED1_TRADE00", true, OfferedCredits.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
 		AuxDataClass *other = Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData
 		t = Find_Valid<DeltaMoney>(other, "TradeMoney");
 		if (t) money.Set(t->Get_Value());
-		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
+		Set_Text("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
 }
 
@@ -433,18 +433,18 @@ void PlayerTradeInterface::Enable_Buttons(bool on)
 }
 
 // 0x5E37F0: the avatar's trade fields changed (its lookup's test), else the partner's TradeMoney (the client reads the partner's root before it builds the name)
-void PlayerTradeInterface::Unknown_5E37F0()
+void PlayerTradeInterface::Update_Offer()
 {
 	ClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->AuxData) {
 		if (avatar->AuxData->Get_Lookup()->Is_Changed("Inventory.PlayerTrade") || avatar->AuxData->Get_Lookup()->Is_Changed("TradeMoney")) {
 			int id = Client->TradePartnerID; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));	// NAME 2 builder: the client's TradePartnerID
-			Unknown_5E3340();
+			Update_Credits_Text();
 		} else if (Client->Find_Object(Client->TradePartnerID)) {
-			AuxDataClass *other = Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
+			AuxDataClass *other = Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Update_Credits_Text
 			if (Find_Changed<DeltaMoney>(other, "TradeMoney")) {
-				Unknown_5E3340();
+				Update_Credits_Text();
 			}
 		}
 	}
@@ -452,7 +452,7 @@ void PlayerTradeInterface::Unknown_5E37F0()
 
 
 // 0x5E39F0
-void PlayerTradeInterface::Unknown_5E39F0()
+void PlayerTradeInterface::Process_Credits_Entry()
 {
 	if (CreditsEntry && CreditsEntry->Active) {
 		int result = CreditsEntry->Unknown_64A220();
@@ -463,11 +463,11 @@ void PlayerTradeInterface::Unknown_5E39F0()
 				AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
 				const DeltaMoney *t = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 1 neutral: a filler name
 				if (t) money = t->Get_Value();
-				if (money + Unknown0E0 >= MoneyType(amount)) {
-					Unknown0E0.Amount = amount;
+				if (money + OfferedCredits >= MoneyType(amount)) {
+					OfferedCredits.Amount = amount;
 					SpaceClientClass *sclient = Client->As_Space_Client();
-					__int64 offered = Unknown0E0.Amount; int id = Client->TradePartnerID; int avatar = sclient->AvatarID; sclient->Send_Packet(&ActionPacketClass(avatar, 0x18, id, (int)offered));	// NAME 2 builder [offered, id, avatar]: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID
-					Unknown_5E3340();
+					__int64 offered = OfferedCredits.Amount; int id = Client->TradePartnerID; int avatar = sclient->AvatarID; sclient->Send_Packet(&ActionPacketClass(avatar, 0x18, id, (int)offered));	// NAME 2 builder [offered, id, avatar]: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID
+					Update_Credits_Text();
 				} else {
 					std::string text("Insufficient credits.");
 					Client->As_Space_Client()->Show_Message(CHAT_TYPE_ERROR_CONTEXT, (char *)text.c_str(), 0);
@@ -481,7 +481,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 
 
 // 0x5E3C90
-void PlayerTradeInterface::Unknown_5E3C90()
+void PlayerTradeInterface::Update_Recipient_Name()
 {
 	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("RECIPIENT_NAME_TRADE00", InterfaceMesh->Peek_Object()));
 	const char *text = font->Peek_Text();	// NAME 2 builder [text 2]

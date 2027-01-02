@@ -209,7 +209,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 
 
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (0x760770)
-#include "ui_registration.h"	// Unknown_5FAE70 (0x5FAE70)
+#include "ui_registration.h"	// Is_Registration_Enabled (0x5FAE70)
 
 
 
@@ -313,20 +313,20 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 
 	SettingsStoreClass *settings = Settings_Accessor(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = View->Unknown_28();
-	Task = Get_Character_View()->Unknown14->As_Login_Task();
+	Task = Get_Character_View()->Task->As_Login_Task();
 	Get_Task()->Disconnect_Global();
 	Get_Task()->Unknown_64();
 
 	InterfaceSortScopeClass scope(this);
-	Get_Character_View()->Unknown_67A250();
-	Get_Character_View()->Unknown_67AB20(0, "FE01A");
+	Get_Character_View()->Remove_Marked_Models();
+	Get_Character_View()->Load_Model(0, "FE01A");
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
 	CharacterView->SceneCamera->Set_Clip_Planes(1.0f, 1000.0f);
-	Get_Character_View()->Unknown_67AB20(3, "comp00a");
-	CharacterView->Unknown_67C440(0, 1);
-	CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
+	Get_Character_View()->Load_Model(3, "comp00a");
+	CharacterView->Set_Glow(0, 1);
+	CharacterView->Load_Model(4, "FE_NAR_AGG");
 	CharacterView->Create_Narrator();
-	CharacterView->Unknown_67B4F0(0);
+	CharacterView->Show_Platform(0);
 	Unknown_BE67BC->Load("fa_fe01a.ini");
 	TheFontManager->Add(model);
 
@@ -352,15 +352,15 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 	KeyList.Add(KernelEventClass(0x09), (void *)9);
 	RefCountPtr<FontSys> banner = TheFontManager->Unknown_6D2700("Banner_fe01a", model);
 	RefCountPtr<FontSys> demo = TheFontManager->Unknown_6D2700("DemoBanner_fe01a", model);
-	if (Unknown_5FADE0()) {
+	if (Is_Trial_Account()) {
 		if (banner) banner->Set_Hidden(true);
 		if (demo) demo->Set_Hidden(false);
 	} else {
 		if (banner) banner->Set_Hidden(false);
 		if (demo) demo->Set_Hidden(true);
 	}
-	if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-1")) {
-		CharacterView->Unknown_67AE20(0);
+	if (CharacterView->Load_Animation(0, "FE01A.FE01A-1")) {
+		CharacterView->Play_Animation(0);
 	}
 	InputFlags.Unknown0CA = true;
 	Disable_Buttons();
@@ -391,7 +391,7 @@ LoginInterface::~LoginInterface()
 	PasswordGadget = NULL;
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe01a.ini");
-	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Remove_Model(0);
 	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0, FlashingGadgetEvent(NULL));
 }
 
@@ -462,7 +462,7 @@ bool LoginInterface::Process_Input(int key)
 				break;
 			case 5:
 				Disable_Buttons();
-				CharacterView->Unknown_67B270();
+				CharacterView->Ask_Quit();
 				break;
 			case 4:
 				NameGadget->Activate(false);
@@ -488,42 +488,42 @@ bool LoginInterface::Process_Input(int key)
 			return(false);
 		case 1:
 			Unknown0D8 = true;
-			CharacterView->Unknown34->Unknown_588A70("YES_NO", 0, "This will exit Earth & Beyond and take you to the EA.COM Account Management Website.\nDo you wish to proceed?", 320, 0, 0);
+			CharacterView->Unknown34->Show_Message("YES_NO", 0, "This will exit Earth & Beyond and take you to the EA.COM Account Management Website.\nDo you wish to proceed?", 320, 0, 0);
 			return(false);
 		case 2:
-			if (Unknown_5FAE70()) {
+			if (Is_Registration_Enabled()) {
 				CharacterView->NarratorRObj->Stop_Tutorial();
 				Unknown_5AE7F0();
 				AccountMenuStep = 12;
-				CharacterView->Unknown_67A8D0(1);
+				CharacterView->Walk_Narrator(1);
 				NarratorSpeaking = true;
-				if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-2")) {
-					CharacterView->Unknown_67AE20(0);
+				if (CharacterView->Load_Animation(0, "FE01A.FE01A-2")) {
+					CharacterView->Play_Animation(0);
 				} else {
-					CharacterView->Unknown_67AE60(0);
+					CharacterView->Play_Animation_Reverse(0);
 				}
 				Unknown_5AE320();
 				InputFlags.Unknown0CB = true;
 			} else {
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
+				CharacterView->Unknown34->Show_Message("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
 			}
 			break;
 		case 3:
-			if (Unknown_5FAE70()) {
+			if (Is_Registration_Enabled()) {
 				CharacterView->NarratorRObj->Stop_Tutorial();
 				Unknown_5AE7F0();
 				AccountMenuStep = 11;
-				CharacterView->Unknown_67A8D0(1);
+				CharacterView->Walk_Narrator(1);
 				NarratorSpeaking = true;
-				if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-2")) {
-					CharacterView->Unknown_67AE20(0);
+				if (CharacterView->Load_Animation(0, "FE01A.FE01A-2")) {
+					CharacterView->Play_Animation(0);
 				} else {
-					CharacterView->Unknown_67AE60(0);
+					CharacterView->Play_Animation_Reverse(0);
 				}
 				Unknown_5AE320();
 				InputFlags.Unknown0CB = true;
 			} else {
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
+				CharacterView->Unknown34->Show_Message("OK", 0, "Sorry, This feature is not implemented yet.", 320, 0, 0);
 			}
 			break;
 	}
@@ -534,7 +534,7 @@ bool LoginInterface::Process_Input(int key)
 // 0x5ADA50
 void LoginInterface::Unknown_5ADA50()
 {
-	if (CharacterView->Get_Unknown198()->Is_Idle() && InputFlags.Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
+	if (CharacterView->Get_Narrator()->Is_Idle() && InputFlags.Unknown0CA && CharacterView->Check_Animation_Done(0)) {
 		InputFlags.Unknown0CA = false;
 		InputFlags.Unknown0C9 = false;
 		Enable_Buttons();
@@ -545,14 +545,14 @@ void LoginInterface::Unknown_5ADA50()
 			speech = "Welcome";
 		}
 		if (!TutorialManagerClass::TheTutorialManager->Is_Completed(speech.c_str())) {
-			CharacterView->Get_Unknown198()->Start_Tutorial(speech.c_str(), 0);
+			CharacterView->Get_Narrator()->Start_Tutorial(speech.c_str(), 0);
 			TutorialManagerClass::TheTutorialManager->Set_Completed("Welcome");
 			TutorialManagerClass::TheTutorialManager->Set_Completed("WelcomeReg");
 		} else {
 			char name[64];
 			_snprintf(name, 64, "ReturningUser%d", time(NULL) % 3);
 			if (!TutorialManagerClass::TheTutorialManager->Is_Completed(name)) {
-				CharacterView->Get_Unknown198()->Start_Tutorial(name, 1);
+				CharacterView->Get_Narrator()->Start_Tutorial(name, 1);
 				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser0");
 				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser1");
 			}
@@ -563,12 +563,12 @@ void LoginInterface::Unknown_5ADA50()
 		}
 	}
 	if (NarratorSpeaking) {
-		if (CharacterView->Get_Unknown198()->Is_Avatar_Hidden()) {
+		if (CharacterView->Get_Narrator()->Is_Avatar_Hidden()) {
 			NarratorSpeaking = false;
 		}
 	}
-	if (!NarratorSpeaking && InputFlags.Unknown0CB && CharacterView->Unknown_67AEA0(0)) {
-		CharacterView->Get_Unknown198()->Stop_Tutorial();
+	if (!NarratorSpeaking && InputFlags.Unknown0CB && CharacterView->Check_Animation_Done(0)) {
+		CharacterView->Get_Narrator()->Stop_Tutorial();
 		if (AccountMenuStep == 10) {
 			Get_Task()->Set_Step(3, false);
 		} else if (AccountMenuStep == 11) {
@@ -576,12 +576,12 @@ void LoginInterface::Unknown_5ADA50()
 		} else if (AccountMenuStep == 12) {
 			Get_Task()->Set_Step(11, false);
 		} else {
-			CharacterView->Unknown1CC[3] = true;
-			CharacterView->Unknown1CC[4] = true;
+			CharacterView->RemoveModel[3] = true;
+			CharacterView->RemoveModel[4] = true;
 			Get_Task()->Go_Next_Step();
 			CharacterView->Stop_Speech();
 		}
-		CharacterView->Unknown_67ACE0(4);
+		CharacterView->Release_Animation(4);
 		CharacterView->Remove_Narrator();
 	}
 	if (Get_Task()->Unknown001D) {
@@ -597,18 +597,18 @@ void LoginInterface::Unknown_5ADA50()
 			} else {
 				AccountMenuStep = 13;
 			}
-			CharacterView->Unknown_67A8D0(1);
+			CharacterView->Walk_Narrator(1);
 			NarratorSpeaking = true;
-			if (CharacterView->Unknown_67AD30(0, "FE01A.FE01A-2")) {
-				CharacterView->Unknown_67AE20(0);
+			if (CharacterView->Load_Animation(0, "FE01A.FE01A-2")) {
+				CharacterView->Play_Animation(0);
 			} else {
-				CharacterView->Unknown_67AE60(0);
+				CharacterView->Play_Animation_Reverse(0);
 			}
 			Unknown_5AE320();
 			InputFlags.Unknown0CB = true;
 		}
 	}
-	if (CharacterView->Unknown_67B2B0()) {
+	if (CharacterView->Check_Quit()) {
 		Enable_Buttons();
 	}
 	if (CharacterView->Get_Message_Box()->Active && !AccountExpiryShown) {
@@ -622,7 +622,7 @@ void LoginInterface::Unknown_5ADA50()
 		Enable_Buttons();
 	}
 	if (Unknown0D8) {
-		int button = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");
+		int button = CharacterView->Get_Message_Box()->Get_Button("YES_NO");	// NAME 2 builder
 		if (button) {
 			if (button == 1) {
 				CharacterView->Get_Message_Box()->Deactivate();
@@ -843,7 +843,7 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 			}
 		}
 	}
-	if (Unknown_5FADE0()) {
+	if (Is_Trial_Account()) {
 		AccountButtons[2]->Enable(false);
 		FontSys *text = TheFontManager->Get_Style("BUTTON03_FE13A", AccountMenu.Peek());
 		if (text) {
@@ -897,7 +897,7 @@ void LoginInterface::Unknown_5AEA60()
 			}
 			if (days <= 7) {
 				char text[1024];
-				if (!Unknown_5FADE0()) {
+				if (!Is_Trial_Account()) {
 					_snprintf(text, 1024, "It appears your Earth & Beyond account will expire on %s. Please use the \"Account Management\" menu to update your billing information or add a Game Time code.", info.Entitlement_Expiry.c_str());
 				} else {
 					char when[20];
@@ -909,7 +909,7 @@ void LoginInterface::Unknown_5AEA60()
 					_snprintf(text, 1024, "Your Trial of Earth & Beyond will expire %s. If you like Earth & Beyond and wish to continue your adventures, you can buy an Earth & Beyond Upgrade Registration Code at www.eabuddystore.com <http://www.eabuddystore.com>. Enter your new Registration Code by using the \"Account Management\" menu on the login screen and you'll be back in the galaxy in just minutes.\n\nThank you for playing Earth & Beyond!", when);
 				}
 				DialogBoxInterface *box = CharacterView->Unknown34;  // NAME 2 builder [box 2]
-				box->Unknown_588A70("OK_SMALL", 0, text, 320, 0, 0);
+				box->Show_Message("OK_SMALL", 0, text, 320, 0, 0);
 			}
 		}
 	}

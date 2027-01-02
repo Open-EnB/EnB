@@ -149,8 +149,8 @@ void Unknown_509EB0() {}
 void Unknown_Debug_Print(const char *text) { fprintf(Out, "log: %s\n", text); }
 void Unknown_Debug_Begin_Step(const char *text) { fprintf(Out, "step: %s\n", text); }
 void Debug_End_Step(const char *text) { fprintf(Out, "step end: %s\n", text); }
-bool Unknown_5FAE70() { return false; }
-bool Unknown_5FAD50() { return false; }
+bool Is_Registration_Enabled() { return false; }
+bool Is_Registered() { return false; }
 void Fail_If_Report(const char *expr, const char *, int line) { fprintf(Out, "fail_if %s (line %d)\n", expr, line); }
 // client_lego_impl.cpp's bone maps (tsk_smovie.cpp calls them; declared as far as these stand-ins need)
 void ClientLegoImplClass::Initialize(const std::string &ini) { fprintf(Out, "load assets %s\n", ini.c_str()); }

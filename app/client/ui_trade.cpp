@@ -274,8 +274,8 @@ void TradeInterface::Update_Render()
 	if (cargo) {
 		int selected = cargo->SelectedSlot;
 		if (LastCargoSlot != selected) {
-			if (Get_View() && Get_View()->Get_Unknown34()) {
-				Get_View()->Get_Unknown34()->Unknown_5896C0("BUY_CONFIRMATION");
+			if (Get_View() && Get_View()->Get_Dialog()) {
+				Get_View()->Get_Dialog()->Close_Message("BUY_CONFIRMATION");
 			}
 			Unknown174 = 0;
 			int current = cargo->SelectedSlot;
@@ -742,7 +742,7 @@ void TradeInterface::Unknown_652890()
 		MoneyType total = (float)count * price;	// NAME 2 builder
 		char text[128];
 		_snprintf(text, sizeof(text), "Confirm purchase of %d %s for %s credits?", count, name.c_str(), total.Amount_As_Text(true).c_str());
-		Get_View()->Get_Unknown34()->Unknown_588A70("BUY_CONFIRMATION", false, text, 320, false, false);
+		Get_View()->Get_Dialog()->Show_Message("BUY_CONFIRMATION", false, text, 320, false, false);
 		Unknown174 = 1;
 	}
 }
@@ -771,7 +771,7 @@ void TradeInterface::Show_Loss_Warning(bool arg, bool significant)
 	} else {
 		Unknown174 = 2;
 	}
-	Get_View()->Get_Unknown34()->Unknown_588A70("BUY_CONFIRMATION", false, text, 320, false, false);
+	Get_View()->Get_Dialog()->Show_Message("BUY_CONFIRMATION", false, text, 320, false, false);
 }
 
 
@@ -793,7 +793,7 @@ void TradeInterface::Ask_Sell_Stack_Confirmation()
 	}
 	char text[128];
 	_snprintf(text, sizeof(text), "Are you sure you want to sell the whole stack for %s credits?", total.Amount_As_Text(true).c_str());
-	Get_View()->Get_Unknown34()->Unknown_588A70("BUY_CONFIRMATION", false, text, 320, false, false);
+	Get_View()->Get_Dialog()->Show_Message("BUY_CONFIRMATION", false, text, 320, false, false);
 }
 
 
@@ -812,8 +812,8 @@ void TradeInterface::Ask_Sell_Stack_Confirmation()
 // @0x652E70
 void TradeInterface::Close_Box()
 {
-	if (Get_View() && Get_View()->Get_Unknown34()) {
-		Get_View()->Get_Unknown34()->Unknown_5896C0("BUY_CONFIRMATION");
+	if (Get_View() && Get_View()->Get_Dialog()) {
+		Get_View()->Get_Dialog()->Close_Message("BUY_CONFIRMATION");
 	}
 	Unknown174 = 0;
 }
@@ -842,12 +842,12 @@ bool TradeInterface::Unknown_652EB0()
 // @0x652FF0
 void TradeInterface::Unknown_652FF0()
 {
-	if (!Get_View()->Get_Unknown34()->Is_Active()) return;
+	if (!Get_View()->Get_Dialog()->Is_Active()) return;
 	if (!Unknown_652EB0()) {
 		Close_Box();
 		return;
 	}
-	int button = Get_View()->Get_Unknown34()->Unknown_5890B0("BUY_CONFIRMATION");
+	int button = Get_View()->Get_Dialog()->Get_Button("BUY_CONFIRMATION");	// NAME 2 builder
 	if (button == 0) return;
 	if (button == 1) {
 		switch (Unknown174) {

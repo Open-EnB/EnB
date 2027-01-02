@@ -2153,7 +2153,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the client calls 0x69CBE0 itself (0x63FDF8): a statement that emits code, not a dead read"),
     ('app/client/co.cpp', 'ClientObjectClass::Update_Damage_Decals', 'dead-read'): ('not a device',
         "the comment's 'dead' says there is none: the loops' Is_Changed calls are real statements"),
-    ('app/client/ui_registration.cpp', 'RegistrationInterface::Unknown_5F89F0'): ('client bytes',
+    ('app/client/ui_registration.cpp', 'RegistrationInterface::Pop_State'): ('client bytes',
         "the test before pop_back() is a statement that emits code in 0x5F89F0 (exact); EA's 2002 client has the same "
         "body at 0x5D0CE0 but for member offsets (match2002.py diff)"),
     ('app/client/tasks/settings_store.h', ''): ('not a device',

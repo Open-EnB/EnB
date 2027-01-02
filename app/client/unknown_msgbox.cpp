@@ -91,7 +91,7 @@ DialogBoxInterface::~DialogBoxInterface()  // NAME 5 thunk confirmed
 {
 	Flush_Queue();
 	Deactivate();
-	Unknown_588340();
+	Remove_Options();
 	if (Gadget) {
 		Unknown64.Remove_Gadget(Gadget);
 		GadgetClass::Destroy(Gadget);
@@ -111,7 +111,7 @@ DialogBoxInterface::~DialogBoxInterface()  // NAME 5 thunk confirmed
 }
 
 // 0x587D50
-void DialogBoxInterface::Unknown_587D50()  // NAME 1 neutral
+void DialogBoxInterface::Load_Section()  // NAME 2 builder
 {
 	char name[32];
 	char info[32];
@@ -168,7 +168,7 @@ void DialogBoxInterface::Unknown_587D50()  // NAME 1 neutral
 }
 
 // 0x588340
-void DialogBoxInterface::Unknown_588340()  // NAME 1 neutral
+void DialogBoxInterface::Remove_Options()  // NAME 2 builder
 {
 	int i;
 	for (i = 0; i < OptionCount; i++) {
@@ -247,7 +247,7 @@ void DialogBoxInterface::Deactivate()
 		HideOnKey = false;
 		ViewUnknown34MessageStruct *message = Pop_Message();	// NAME 2 builder [message 2]: the next queued box
 		if (message) {
-			Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
+			Show_Message(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
 			delete message;
 			return;
 
@@ -295,7 +295,7 @@ bool DialogBoxInterface::Process_Input(int key)
 }
 
 // 0x588A70
-void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush)  // NAME 1 neutral
+void DialogBoxInterface::Show_Message(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush)  // NAME 2 builder
 {
 	if (stricmp(type, "HTML") == 0) {	// the OLDNAMES spelling: LIBCMT pulls stricmp.obj at its first direct reference (client 0xA2A9A0: after ctime.obj)
 		HTML = true;
@@ -317,9 +317,9 @@ void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, con
 		Queue_Message(type, follow_mouse, text, width, hide_on_key);
 		return;
 	}
-	Unknown_588340();
+	Remove_Options();
 	strcpy(Type, type);
-	Unknown_587D50();
+	Load_Section();
 	if (text && width) {
 		Set_Message_Text(text, width);
 	}
@@ -368,7 +368,7 @@ void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 }
 
 // 0x5890B0
-int DialogBoxInterface::Unknown_5890B0(const char *button)  // NAME 1 neutral
+int DialogBoxInterface::Get_Button(const char *button)  // NAME 2 builder
 {
 	if (button && strcmp(Type, button) != 0) {
 		return(0);
@@ -413,7 +413,7 @@ void DialogBoxInterface::Flush_Queue()
 }
 
 // 0x5896C0
-void DialogBoxInterface::Unknown_5896C0(const char *type)  // NAME 1 neutral
+void DialogBoxInterface::Close_Message(const char *type)  // NAME 2 builder
 {
 	if (type && strcmp(Type, type) == 0) {
 		Deactivate();
@@ -440,7 +440,7 @@ const char *DialogBoxInterface::Get_Font_Name(INIClass &ini)
 }
 
 // 0x5898F0
-bool DialogBoxInterface::Unknown_5898F0(float x, float y)  // NAME 1 neutral
+bool DialogBoxInterface::Is_Over_Option(float x, float y)  // NAME 2 builder
 {
 	if (Active) {
 		for (int i = 0; i < OptionCount; i++) {

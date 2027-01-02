@@ -13,15 +13,15 @@ MenuViewClass::MenuViewClass(ClientTaskClass *task) :
 // 0x514DE0
 MenuViewClass::~MenuViewClass()
 {
-	REF_PTR_RELEASE(Unknown4C);
+	REF_PTR_RELEASE(MenuInterface);
 }
 
 // 0x514E70: slot +0x08: its interface object over a layer of the base's scene and camera
 void MenuViewClass::Init_Interface()
 {
-	Unknown4C = new MenuInterfaceClass(this, LayerClass(Unknown1C, Unknown20.Peek()));
-	Unknown4C->One_Time();
-	Unknown_6B4940(Unknown4C);
+	MenuInterface = new MenuInterfaceClass(this, LayerClass(InterfaceScene, InterfaceCamera.Peek()));
+	MenuInterface->One_Time();
+	Unknown_6B4940(MenuInterface);
 }
 
 /*

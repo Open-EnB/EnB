@@ -273,7 +273,7 @@ bool MissionInterface::Process_Input(int key)
 		case 4:
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 			if (UnknownC0 && UnknownC4) {
-				UnknownC4->Unknown_588A70("UI_MISSN", true, NULL, 0, false, false);
+				UnknownC4->Show_Message("UI_MISSN", true, NULL, 0, false, false);
 				return(true);
 			}
 			Unknown_5C66D0();
@@ -666,7 +666,7 @@ void MissionInterface::Unknown_5C6610()
 			UnknownC4->Deactivate();
 			return;
 		}
-		switch (UnknownC4->Unknown_5890B0("UI_MISSN")) {
+		switch (UnknownC4->Get_Button("UI_MISSN")) {
 			case 0:
 				break;
 			case 1:

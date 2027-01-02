@@ -682,8 +682,8 @@ float ShipPIPClass::Unknown_80E7A0()
 // @0x80E7D0
 LoginUnknown18Class *ShipPIPClass::Unknown_80E7D0()
 {
-	if (PIPView->Get_Unknown14()->As_Login_Task()) {
-		return((PIPView->Get_Unknown14()->As_Login_Task())->Get_Mouse());
+	if (PIPView->Get_Task()->As_Login_Task()) {
+		return((PIPView->Get_Task()->As_Login_Task())->Get_Mouse());
 	}
 	if (PIPView->Unknown_30()) {
 		return(PIPView->Unknown_30()->Get_Client()->Get_Mouse());

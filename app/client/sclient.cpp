@@ -483,9 +483,9 @@ void SpaceClientClass::Init()
 	PxProcessList::Pop();
 	IsHUDHidden = 0;
 	if (Unknown137C) {
-		MainView->Unknown_514220();
+		MainView->Close_Interfaces();
 	} else {
-		MainView->Unknown_5141A0();
+		MainView->Activate_Interfaces();
 	}
 	Suppress_Drawing();
 
@@ -635,7 +635,7 @@ UIViewClass *SpaceClientClass::Set_Current_View(UIViewClass *view)
 	UIViewClass *inner = NULL;
 	if (view) {
 		inner = view->Unknown_1C();
-		if (inner) GadgetList = inner->Unknown2C; else GadgetList = 0;
+		if (inner) GadgetList = inner->Gadgets; else GadgetList = 0;
 		Mouse->Set_Scene(view->Unknown_3C());
 		CurrentView->On_Focus(true);
 		if (CurrentView == MainView || CurrentView == StarbaseView) {
@@ -644,7 +644,7 @@ UIViewClass *SpaceClientClass::Set_Current_View(UIViewClass *view)
 			if (MainView) MainView->Unknown34->Deactivate();
 			if (StarbaseView) StarbaseView->Unknown34->Deactivate();
 			IsConnectionLost = false; CurrentTalkTree->Unknown_64EED0();
-			if (MainView && MainView->Unknown1E4 && MainView->Unknown1E4->Active) MainView->Unknown1E4->Deactivate();
+			if (MainView && MainView->PlayerTrade && MainView->PlayerTrade->Active) MainView->PlayerTrade->Deactivate();
 			if (StarbaseView && StarbaseView->PTrade.Peek() && StarbaseView->PTrade.Peek()->Active) StarbaseView->PTrade.Peek()->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
@@ -750,10 +750,10 @@ void SpaceClientClass::Check_Reset_Ship_Dialog()
 		UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 		FAIL_IF(!ui_view) return;
-		DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+		DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 		FAIL_IF(!dialog) return;
-		int button = dialog->Unknown_5890B0("YES_NO");
+		int button = dialog->Get_Button("YES_NO");	// NAME 2 builder
 		if (button == 1) {
 			dialog->Deactivate();
 			IsResetShipPending = 0;
@@ -798,9 +798,9 @@ int SpaceClientClass::Do_Frame(bool focused)
 		}
 		SoundLibrary::Play_2D_Sound("Lost_Connection", 2);
 		if (CurrentView && CurrentView == StarbaseView) {
-			StarbaseView->Get_Unknown34()->Unknown_588A70("OK", 0, "Lost connection to server.", 0x140, 0, 0);
+			StarbaseView->Get_Dialog()->Show_Message("OK", 0, "Lost connection to server.", 0x140, 0, 0);
 		} else {
-			MainView->Get_Unknown34()->Unknown_588A70("OK", 0, "Lost connection to server.", 0x140, 0, 0);
+			MainView->Get_Dialog()->Show_Message("OK", 0, "Lost connection to server.", 0x140, 0, 0);
 		}
 		IsConnectionLost = true;
 		Show_Message(CHAT_TYPE_ERROR_SYSTEM, "Lost connection to server.", 0);
@@ -894,9 +894,9 @@ int SpaceClientClass::Do_Frame(bool focused)
 	// the lost-connection box answered
 	if (IsConnectionLost) {
 		UIViewClass *view = (CurrentView && CurrentView == StarbaseView) ? (UIViewClass *)StarbaseView : MainView;	// NAME 2 builder: what it holds
-		if (view->Get_Unknown34()->Unknown_5890B0(NULL) > 0) {
+		if (view->Get_Dialog()->Get_Button(NULL) > 0) {
 			ExitCode = 1;
-			MainView->Get_Unknown34()->Deactivate();
+			MainView->Get_Dialog()->Deactivate();
 			IsConnectionLost = false;
 		}
 	}
@@ -2058,7 +2058,7 @@ ClientObjectClass *SpaceClientClass::Remove_Object(unsigned id)	// NAME 2 builde
 
 
 
-// (0x744C10 reads the chase flag through ChaseCameraModuleClass::Get_Unknown34, inlined: the chase module kept in ecx, the main view moved from edx)
+// (0x744C10 reads the chase flag through ChaseCameraModuleClass::Get_Dialog, inlined: the chase module kept in ecx, the main view moved from edx)
 
 // 0x744C10
 void SpaceClientClass::Update_Bridge_Scene()
@@ -2068,7 +2068,7 @@ void SpaceClientClass::Update_Bridge_Scene()
 	FAIL_IF(!CameraManager) return;
 	FAIL_IF(!CameraManager->Get_Player_Chase_Camera_Module()) return;
 	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && CameraManager->Get_Player_Chase_Camera_Module()->Get_Unknown34()) {
-		scene = MainView->Unknown_78();
+		scene = MainView->Get_Bridge_Scene();
 	}
 	Bridge->Set_Scene(Create_Peek((SceneClass *)scene));
 }
@@ -2129,7 +2129,7 @@ ClientObjectClass *SpaceClientClass::Get_Target() { return(MainView->Get_Target_
 void SpaceClientClass::Set_Backdrop_Base_Asset(int base_asset)
 {
 	BackdropBaseAsset = base_asset;
-	MainView->Unknown_513540(base_asset);
+	MainView->Set_Backdrop(base_asset);
 	EnvironmentMapManager->Unknown_760770(base_asset, Unknown1320);
 }
 
@@ -2298,9 +2298,9 @@ void SpaceClientClass::Reset_Main_View_Effects()
 {
 	MainView->Set_Debris_Mode(DebrisMode);
 	MainView->Set_Debris_Density(1.0f);
-	MainView->Unknown_513600(0);
+	MainView->Set_Skybox(0);
 	MainView->Set_Render_Stars(true);
-	MainView->Unknown_64()->Set_Fog_Enable(false);
+	MainView->Get_Scene()->Set_Fog_Enable(false);
 }
 
 // 0x745730
@@ -2432,7 +2432,7 @@ void SpaceClientClass::Dump(FileClass *file, int indent)
 	file->Printf_Indented(indent, "Client %x\n", this);
 	file->Printf_Indented(indent, "--------------------\n");
 	if (MainView) {
-		MainView->Unknown_513F60(file, indent + 2);
+		MainView->Dump(file, indent + 2);
 	}
 }
 
@@ -3487,9 +3487,9 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		if (CurrentView && IsResetShipPending == 0) {
 			UIViewClass *ui_view = CurrentView->Unknown_1C();	// NAME 2 builder
 			DialogBoxInterface *dialog;	// NAME 2 builder
-			if (ui_view && (dialog = ui_view->Get_Unknown34()) != NULL) {
+			if (ui_view && (dialog = ui_view->Get_Dialog()) != NULL) {
 				IsResetShipPending = 1;
-				dialog->Unknown_588A70("YES_NO", 0, "This will reset all ship systems, leaving you vulnerable to attack.  Are you sure you want to continue?", 0x140, 0, 0);
+				dialog->Show_Message("YES_NO", 0, "This will reset all ship systems, leaving you vulnerable to attack.  Are you sure you want to continue?", 0x140, 0, 0);
 			}
 		}
 		return(true);
@@ -3587,9 +3587,9 @@ void SpaceClientClass::Show_HUD()
 {
 	IsHUDHidden = 0;
 	if (Unknown137C) {
-		MainView->Unknown_514220();
+		MainView->Close_Interfaces();
 	} else {
-		MainView->Unknown_5141A0();
+		MainView->Activate_Interfaces();
 	}
 }
 
@@ -3598,9 +3598,9 @@ void SpaceClientClass::Hide_HUD()
 {
 	IsHUDHidden = 1;
 	if (Unknown137C) {
-		MainView->Unknown_514220();
+		MainView->Close_Interfaces();
 	} else {
-		MainView->Unknown_5141E0();
+		MainView->Deactivate_Interfaces();
 	}
 }
 
@@ -4742,10 +4742,10 @@ void SpaceClientClass::Show_Guild_Confirmation(const char *text, const char *typ
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+	DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
-	dialog->Unknown_588A70(type, 0, text, 0x140, 0, 0);
+	dialog->Show_Message(type, 0, text, 0x140, 0, 0);
 	PendingGuildName = value;
 }
 
@@ -4762,12 +4762,12 @@ void SpaceClientClass::Offer_Confirmed_Action(const std::string &message, unsign
 	switch (type) {
 		case 0:
 		{
-			DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+			DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 
 			FAIL_IF(!dialog) return;
 			Unknown11AC[0].push_back(id);
-			dialog->Unknown_588A70("CONFIRMED_ACTION_DIALOG", 0, message.c_str(), 0x140, 0, 0);
+			dialog->Show_Message("CONFIRMED_ACTION_DIALOG", 0, message.c_str(), 0x140, 0, 0);
 			break;
 		}
 		case 1:
@@ -4805,12 +4805,12 @@ void SpaceClientClass::Check_Guild_Dialogs()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+	DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	bool changed = false;
 	int button;
-	button = dialog->Unknown_5890B0("GUILD_LEADER_CONFIRM");
+	button = dialog->Get_Button("GUILD_LEADER_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Player_ID(), PendingGuildName.c_str(), true));
@@ -4819,7 +4819,7 @@ void SpaceClientClass::Check_Guild_Dialogs()
 		dialog->Deactivate();
 		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Player_ID(), PendingGuildName.c_str(), false));
 	}
-	button = dialog->Unknown_5890B0("GUILD_PROMOTE_CONFIRM");
+	button = dialog->Get_Button("GUILD_PROMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(2, Get_Player_ID(), PendingGuildName.c_str()));
@@ -4827,7 +4827,7 @@ void SpaceClientClass::Check_Guild_Dialogs()
 	} else if (button > 0) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_NEWLEADER_CONFIRM");
+	button = dialog->Get_Button("GUILD_NEWLEADER_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(4, Get_Player_ID(), PendingGuildName.c_str()));
@@ -4835,7 +4835,7 @@ void SpaceClientClass::Check_Guild_Dialogs()
 	} else if (button > 0) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_DEMOTE_CONFIRM");
+	button = dialog->Get_Button("GUILD_DEMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(6, Get_Player_ID(), PendingGuildName.c_str()));
@@ -4843,7 +4843,7 @@ void SpaceClientClass::Check_Guild_Dialogs()
 	} else if (button > 0) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_REMOVE_CONFIRM");
+	button = dialog->Get_Button("GUILD_REMOVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(8, Get_Player_ID(), PendingGuildName.c_str()));
@@ -4851,21 +4851,21 @@ void SpaceClientClass::Check_Guild_Dialogs()
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_LEAVE_CONFIRM");
+	button = dialog->Get_Button("GUILD_LEAVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(10, Get_Player_ID(), PendingGuildName.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_DISBAND_CONFIRM");
+	button = dialog->Get_Button("GUILD_DISBAND_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(12, Get_Player_ID(), PendingGuildName.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_RECRUIT_CONFIRM");
+	button = dialog->Get_Button("GUILD_RECRUIT_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Player_ID(), true));
@@ -4874,35 +4874,35 @@ void SpaceClientClass::Check_Guild_Dialogs()
 		dialog->Deactivate();
 		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Player_ID(), false));
 	}
-	button = dialog->Unknown_5890B0("GUILD_GM_DISBAND_CONFIRM");
+	button = dialog->Get_Button("GUILD_GM_DISBAND_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(14, Get_Player_ID(), PendingGuildName.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_GM_REMOVE_CONFIRM");
+	button = dialog->Get_Button("GUILD_GM_REMOVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(17, Get_Player_ID(), PendingGuildName.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_GM_PROMOTE_CONFIRM");
+	button = dialog->Get_Button("GUILD_GM_PROMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(19, Get_Player_ID(), PendingGuildName.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_GM_DEMOTE_CONFIRM");
+	button = dialog->Get_Button("GUILD_GM_DEMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(21, Get_Player_ID(), PendingGuildName.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
-	button = dialog->Unknown_5890B0("GUILD_GM_RENAME_CONFIRM");
+	button = dialog->Get_Button("GUILD_GM_RENAME_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&GuildSimpleClientSectorPacket(15, Get_Player_ID(), ""));
@@ -4979,11 +4979,11 @@ void SpaceClientClass::Check_Confirmed_Action_Dialog()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+	DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	if (strcmp(dialog->Type, "CONFIRMED_ACTION_DIALOG") == 0) {
-		int button = dialog->Unknown_5890B0("CONFIRMED_ACTION_DIALOG");
+		int button = dialog->Get_Button("CONFIRMED_ACTION_DIALOG");	// NAME 2 builder
 		if (button <= 0) {
 			Update_Expired_Actions();
 		} else {
@@ -5029,7 +5029,7 @@ void SpaceClientClass::Expire_Confirmed_Dialog()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+	DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	std::deque<unsigned int> &confirmedlist = Unknown11AC[0]; std::deque<unsigned int> &timedlist = Unknown120C[0];	// NAME 2 builder [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
@@ -5284,7 +5284,7 @@ void SpaceClientClass::Play_Test_Effect(int index)
 					}
 				}
 			}
-			Add_Effect(effect, MainView->Unknown_64(), MainView->Unknown_7C());
+			Add_Effect(effect, MainView->Get_Scene(), MainView->Unknown_7C());
 		}
 	}
 	if (count > 1) {
@@ -5364,7 +5364,7 @@ void SpaceClientClass::Show_Referral_Points(int points_total, int points_spent)
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+	DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	UnspentReferralPoints = points_total - points_spent;
@@ -5378,7 +5378,7 @@ void SpaceClientClass::Show_Referral_Points(int points_total, int points_spent)
 	char text[1024];
 	_snprintf(text, sizeof(text), "You have %d Bonus %s to spend!\nSpending %s now will earn you:\n\n+%d Skill Points & +%d Credits\n\nDo you wish to spend %s now?",
 		UnspentReferralPoints, (UnspentReferralPoints > 1) ? "Points" : "Point", (UnspentReferralPoints > 1) ? "them" : "it", skill_points, credits, (UnspentReferralPoints > 1) ? "them" : "it");
-	dialog->Unknown_588A70("SPEND_BUDDY_POINTS", 0, text, 0x140, 0, 0);
+	dialog->Show_Message("SPEND_BUDDY_POINTS", 0, text, 0x140, 0, 0);
 }
 
 
@@ -5408,10 +5408,10 @@ void SpaceClientClass::Check_Referral_Points_Dialog()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
+	DialogBoxInterface *dialog = ui_view->Get_Dialog();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
-	int button = dialog->Unknown_5890B0("SPEND_BUDDY_POINTS");
+	int button = dialog->Get_Button("SPEND_BUDDY_POINTS");	// NAME 2 builder
 	if (button == 1) {
 		dialog->Deactivate();
 		Send_Packet(&SpendReferralPointPacketClass(UnspentReferralPoints));

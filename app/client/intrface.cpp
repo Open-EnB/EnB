@@ -320,7 +320,7 @@ void InterfaceMemberClass::Partial_Deactivate()
 	FAIL_IF(PartialDeactivatedGadget) return;
 	FAIL_IF(!Active) return;
 	PartialDeactivatedGadget = new Gadget2DClass(0, 0, 0, 0, 0);
-	PartialDeactivatedGadget->Add_To_Manager(View->Unknown2C, Unknown78);
+	PartialDeactivatedGadget->Add_To_Manager(View->Gadgets, Unknown78);
 	Unknown64.Unknown_6872A0(View->Get_Unknown04(), Unknown78);
 	Unknown58.Deactivate();
 }
@@ -335,7 +335,7 @@ void InterfaceMemberClass::Unknown_84()
 	Unknown58.Activate();
 	Unknown64.Activate(View->Get_Unknown04(), Unknown70, Unknown78);
 	UIViewClass *view = View;
-	PartialDeactivatedGadget->Remove(view->Unknown2C);
+	PartialDeactivatedGadget->Remove(view->Gadgets);
 	GadgetClass *gadget = PartialDeactivatedGadget;
 	GadgetClass::Destroy(gadget);
 	PartialDeactivatedGadget = NULL;

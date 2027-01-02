@@ -260,7 +260,7 @@ void SlotDataInterface::Change_View(UIViewClass *view, bool arg)
 		if (ShortcutUI) {
 			if (!view) return;
 			if (view == main_view) {
-				ShortcutUI->Set_UI(Create_Peek((ShortcutInterface *)main_view->Unknown_514400()));
+				ShortcutUI->Set_UI(Create_Peek((ShortcutInterface *)main_view->Get_Shortcut_Interface()));
 			}
 		}
 		if (view) {

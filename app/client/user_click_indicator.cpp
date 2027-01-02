@@ -109,7 +109,7 @@ bool UserClickIndicatorClass::Initialize(UIViewClass *view)
 	FAIL_IF(!view) return(false);
 	Vector2 min;
 	Vector2 max;
-	view->Unknown_65B610(min, max);
+	view->Get_View_Plane(min, max);
 	Size = ((max.X > max.Y) ? max.X : max.Y) * 1.5f;
 	Unknown38 = true;
 	RefCountPtr<SceneClass> scene = Create_Peek((SceneClass *)view->Unknown_50());

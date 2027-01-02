@@ -922,7 +922,7 @@ int Add_Looping_Sound_Effect(const char *sound, ClientClass *client, unsigned ob
 		return(effect_id);
 	}
 	MainViewClass *view = client->As_Space_Client()->MainView;	// NAME 2 builder: the space client's MainView
-	client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
+	client->Add_Effect(effect, view->Get_Scene(), view->Unknown_7C());
 	return(effect_id);
 }
 

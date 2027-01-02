@@ -84,22 +84,22 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	Arrows[0] = NULL;
 	Arrows[1] = NULL;
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->As_Login_Task();
+	LoginTask = CharacterView->Task->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
-	CharacterView->Unknown_67A250();
-	CharacterView->Unknown_67AB20(0, "FE02A");
+	CharacterView->Remove_Marked_Models();
+	CharacterView->Load_Model(0, "FE02A");
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
 	CharacterView->Peek_Camera()->Set_Clip_Planes(1.0f, 1000.0f);
 	int step = LoginTask->Previous_Step;
 	if (step == 2) {
-		CharacterView->Unknown_67AB20(3, "comp00a");
-		CharacterView->Unknown_67C440(CharacterView->Unknown088.Race, 1);
-		CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
-		CharacterView->Unknown_67B4F0(0);
+		CharacterView->Load_Model(3, "comp00a");
+		CharacterView->Set_Glow(CharacterView->AvatarDesc.Race, 1);
+		CharacterView->Load_Model(4, "FE_NAR_AGG");
+		CharacterView->Show_Platform(0);
 	}
 	CharacterView->Create_Narrator();
 	if (CharacterView->NarratorRObj->Is_Avatar_Hidden()) {
-		CharacterView->Unknown_67A8D0(0);
+		CharacterView->Walk_Narrator(0);
 	}
 	Unknown_BE67BC->Load("fa_fe02a.ini");
 	TheFontManager->Add(model);
@@ -124,8 +124,8 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	KeyList.Add(KernelEventClass(0x1B), (void *)12);
 	KeyList.Add(KernelEventClass(0x0D), (void *)9);
 	Unknown_6176F0();
-	if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
-		CharacterView->Unknown_67AE20(0);
+	if (CharacterView->Load_Animation(0, "FE02A.FE02A-1")) {
+		CharacterView->Play_Animation(0);
 	}
 	SoundLibrary::Play_2D_Sound("fontshoosh.wav", 2);
 	NarratorIntroRunning = true;
@@ -160,7 +160,7 @@ ShardInterface::~ShardInterface()
 	}
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe02a.ini");
-	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Remove_Model(0);
 }
 
 
@@ -234,26 +234,26 @@ bool ShardInterface::Process_Input(int key)
 				Disable_Buttons();
 				char name[0x14];
 				NameGadget->Unknown_6AA340(name, sizeof(name), NULL, NULL, NULL, false);
-				CharacterView->Unknown088.Set_First_Name(name, true);
-				LoginTask->Unknown_48(&CharacterView->Unknown088, &CharacterView->ShipDesc, Unknown_617A10(), SkipTutorial);
+				CharacterView->AvatarDesc.Set_First_Name(name, true);
+				LoginTask->Unknown_48(&CharacterView->AvatarDesc, &CharacterView->ShipDesc, Unknown_617A10(), SkipTutorial);
 				UnknownE8 = true;
 			}
 			return true;
 
 		case 10:
 			ExitMode = 10;
-			if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
-				CharacterView->Unknown_67AE60(0);
+			if (CharacterView->Load_Animation(0, "FE02A.FE02A-1")) {
+				CharacterView->Play_Animation_Reverse(0);
 			}
 			NameGadget->Activate(false);
 			NarratorOutroRunning = true;
 			CharacterView->NarratorRObj->Stop_Tutorial();
-			CharacterView->Unknown_67A8D0(1);
+			CharacterView->Walk_Narrator(1);
 			Disable_Buttons();
 			return true;
 
 		case 12:
-			CharacterView->Unknown_67B270();
+			CharacterView->Ask_Quit();
 			QuitBoxUp = true;
 			return true;
 
@@ -268,20 +268,20 @@ bool ShardInterface::Process_Input(int key)
 // @0x616A10
 void ShardInterface::Unknown_616A10()
 {
-	if (NarratorIntroRunning && CharacterView->Unknown_67AEA0(0)) {
+	if (NarratorIntroRunning && CharacterView->Check_Animation_Done(0)) {
 		NarratorIntroRunning = false;
 		Enable_Buttons();
 		CharacterView->NarratorRObj->Start_Tutorial("ChooseShard", false);
 	}
 	if (CharacterView->NarratorRObj->Is_Tutorial_Done("AllGood")) {
-		if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-2")) {
-			CharacterView->Unknown_67AE20(0);
+		if (CharacterView->Load_Animation(0, "FE02A.FE02A-2")) {
+			CharacterView->Play_Animation(0);
 		}
 		SoundLibrary::Play_2D_Sound("fontshoosh.wav", 2);
 		NarratorOutroRunning = true;
-		CharacterView->Unknown_67A8D0(1);
+		CharacterView->Walk_Narrator(1);
 	}
-	if (NarratorOutroRunning && CharacterView->Unknown_67AEA0(0)) {
+	if (NarratorOutroRunning && CharacterView->Check_Animation_Done(0)) {
 		NarratorOutroRunning = false;
 		if (ExitMode == 10) {
 			if (LoginTask->Previous_Step == 2) {
@@ -319,7 +319,7 @@ void ShardInterface::Unknown_616A10()
 			CharacterView->NarratorRObj->Start_Tutorial("AllGood", true);
 		}
 	}
-	if (CharacterView->Unknown_67B2B0()) {
+	if (CharacterView->Check_Quit()) {
 		UnknownE8 = false;
 	}
 	if (CharacterView->Unknown34->Active && !QuitBoxUp) {

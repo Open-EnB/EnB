@@ -113,7 +113,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 	float cosa = WWMath::Sqrt(cos2);
 	dir.Normalize();
 
-	SceneClass *scene = view->Unknown_64();
+	SceneClass *scene = view->Get_Scene();	// NAME 2 builder
 	SceneIterator *it = scene->Create_Iterator();
 	static std::vector<ObjectTrackerStruct> occluders;	// NAME 2 builder
 	occluders.clear();

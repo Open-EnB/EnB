@@ -312,15 +312,15 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		SlotUsed[i] = false;
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->As_Login_Task();
-	CharacterView->Unknown_67A250();
-	CharacterView->Unknown_67ACE0(0);
-	CharacterView->Unknown_67AB20(0, "FE12A");
+	LoginTask = CharacterView->Task->As_Login_Task();
+	CharacterView->Remove_Marked_Models();
+	CharacterView->Release_Animation(0);
+	CharacterView->Load_Model(0, "FE12A");
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
-	CharacterView->Unknown_67AB20(1, "FE01C");
-	CharacterView->Unknown_67AB20(2, "FE_ROOM");
-	CharacterView->Unknown_67B7A0(1);
-	CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
+	CharacterView->Load_Model(1, "FE01C");
+	CharacterView->Load_Model(2, "FE_ROOM");
+	CharacterView->Create_Scene_Lights(1);
+	CharacterView->Set_Camera(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 45.0f);
 	CharacterView->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	Unknown_BE67BC->Load("FA_FE12A.ini");
 	TheFontManager->Add(model);
@@ -347,8 +347,8 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		Show_Referral_Button(false);
 	}
 	Update_Avatars(1);
-	if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-		CharacterView->Unknown_67AE20(1);
+	if (CharacterView->Load_Animation(1, "FE01C.FE01C-1")) {
+		CharacterView->Play_Animation(1);
 	}
 	Unknown0FC = true;
 	Disable_Buttons();
@@ -386,7 +386,7 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 	}
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("FA_FE12A.ini");
-	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Remove_Model(0);
 	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
 
 
@@ -469,7 +469,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				SoundLibrary::Play_2D_Sound("Avatar_Delete_Character", 2);
 				if (SelectedSlot >= 0) {
 					Avatars[SelectedSlot]->Play_Chat_Command("/angry please no", 1, 0);
-					CharacterView->Get_Message_Box()->Unknown_588A70("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("YES_NO", 0, "Confirm deletion of the character?", 0x140, 0, 0);
 					Unknown097 = true;
 					Unknown0F9 = true;
 					Disable_Buttons();
@@ -488,9 +488,9 @@ bool AvatarSelectionInterface::Process_Input(int key)
 						} else {
 							CharacterView->Set_Avatar_Description(LoginTask->Get_Avatar_Descs()[LoginTask->Get_Selected()]);
 							CharacterView->Set_Ship_Desc(LoginTask->ShipDescs[LoginTask->Selected]);
-							CharacterView->Unknown_67ACE0(1);
-							CharacterView->Unknown1CC[1] = true;
-							CharacterView->Unknown1CC[2] = true;
+							CharacterView->Release_Animation(1);
+							CharacterView->RemoveModel[1] = true;
+							CharacterView->RemoveModel[2] = true;
 							LoginTask->Go_Next_Step();
 						}
 					} else {
@@ -522,7 +522,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 
 			case AVSEL_BTN_QUIT:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-				CharacterView->Unknown_67B270();
+				CharacterView->Ask_Quit();
 				Unknown0F9 = true;
 				Disable_Buttons();
 				return true;
@@ -551,11 +551,11 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					delete text;
 				}
 				if (strcmp(ReferralName, "") == 0) {
-					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Please enter a valid EA Member Name.", 0x140, 0, 0);
 					return false;
 				}
 				if (stricmp(ReferralName, LoginTask->Ticket_Info.EA_Customer.c_str()) == 0) {
-					CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+					CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 					return false;
 				}
 				Close_Referral_Dialog();
@@ -573,22 +573,22 @@ void AvatarSelectionInterface::Update_Referral_Result()
 	if (ReferralPending && LoginTask->Referrer_Result) {
 		switch (LoginTask->Referrer_Result) {
 			case REFERRAL_ALREADY_REFERRED:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
 				break;
 			case REFERRAL_NO_SUCH_ACCOUNT:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SYSTEM_ERROR:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
 				break;
 			case REFERRAL_EXPIRING:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SELF:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SUCCESS:
-				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Show_Message("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
 				break;
 		}
 		if (!LoginTask->ReferralAvailable) {
@@ -606,17 +606,17 @@ void AvatarSelectionInterface::Update_Referral_Result()
 			Avatars[i]->Update_Avatar();
 		}
 	}
-	if (Unknown095 && CharacterView->Unknown_67AEA0(1)) {
+	if (Unknown095 && CharacterView->Check_Animation_Done(1)) {
 		Unknown095 = false;
 		Unknown096 = true;
 		Avatars[SelectedSlot]->Play_Chat_Command("/happy at your service", 1, 0);
 		Enable_Buttons();
 	}
-	if (Unknown094 && CharacterView->Unknown_67AEA0(1)) {
+	if (Unknown094 && CharacterView->Check_Animation_Done(1)) {
 		Unknown094 = false;
 		Show_Referral_Button(true);
-		if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-10")) {
-			CharacterView->Unknown_67ADD0(1);
+		if (CharacterView->Load_Animation(1, "FE01C.FE01C-10")) {
+			CharacterView->Loop_Animation(1);
 		}
 		if (SelectedSlot < 0) {
 			Enable_Buttons();
@@ -651,23 +651,23 @@ void AvatarSelectionInterface::Update_Referral_Result()
 		Disable_Buttons();
 		CooldownTimer = 3.0f;
 	}
-	if (Unknown0FA && CharacterView->Unknown_67AEA0(0)) {
+	if (Unknown0FA && CharacterView->Check_Animation_Done(0)) {
 		Unknown0FA = false;
 	}
-	if (Unknown0FB && CharacterView->Unknown_67AEA0(0)) {
+	if (Unknown0FB && CharacterView->Check_Animation_Done(0)) {
 		Unknown0FB = false;
 	}
-	if (!Unknown0FA && Unknown0FC && CharacterView->Unknown_67AEA0(1)) {
+	if (!Unknown0FA && Unknown0FC && CharacterView->Check_Animation_Done(1)) {
 		Unknown0FC = false;
 		Enable_Buttons();
-		if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-10")) {
-			CharacterView->Unknown_67ADD0(1);
+		if (CharacterView->Load_Animation(1, "FE01C.FE01C-10")) {
+			CharacterView->Loop_Animation(1);
 		}
 	}
-	if (!Unknown0FB && Unknown0FD && CharacterView->Unknown_67AEA0(1)) {
-		CharacterView->Unknown_67ACE0(1);
-		CharacterView->Unknown1CC[1] = true;
-		CharacterView->Unknown1CC[2] = true;
+	if (!Unknown0FB && Unknown0FD && CharacterView->Check_Animation_Done(1)) {
+		CharacterView->Release_Animation(1);
+		CharacterView->RemoveModel[1] = true;
+		CharacterView->RemoveModel[2] = true;
 		if (DeletingSlot > -1) {
 			LoginTask->Selected = DeletingSlot;
 			LoginTask->Unknown_50();
@@ -679,14 +679,14 @@ void AvatarSelectionInterface::Update_Referral_Result()
 			LoginTask->Go_Back_Step();
 		}
 	}
-	if (CharacterView->Unknown_67B2B0()) {
+	if (CharacterView->Check_Quit()) {
 		Unknown0F9 = false;
 		if (!Unknown095 && !Unknown094) {
 			Enable_Buttons();
 		}
 	}
 	if (Unknown097) {
-		int answer = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");	// NAME 1: neutral (D10)
+		int answer = CharacterView->Get_Message_Box()->Get_Button("YES_NO");	// NAME 1: neutral (D10)
 		if (answer) {
 			CharacterView->Get_Message_Box()->Deactivate();
 			Unknown0F9 = false;
@@ -865,13 +865,13 @@ void AvatarSelectionInterface::Zoom_In()
 		Show_Referral_Button(false);
 		char name[32];
 		sprintf(name, "FE01C.FE01C-%d", SelectedSlot + 5);
-		if (CharacterView->Unknown_67AD30(1, name)) {
-			CharacterView->Unknown_67AE20(1);
+		if (CharacterView->Load_Animation(1, name)) {
+			CharacterView->Play_Animation(1);
 			Unknown095 = true;
 			Disable_Buttons();
 			Unknown0F9 = true;
-			CharacterView->Unknown_67AD30(0, "FE12A.FE12A-1");
-			CharacterView->Unknown_67AE20(0);
+			CharacterView->Load_Animation(0, "FE12A.FE12A-1");
+			CharacterView->Play_Animation(0);
 		}
 		Update_Character_Info();
 	}
@@ -881,12 +881,12 @@ void AvatarSelectionInterface::Zoom_In()
 void AvatarSelectionInterface::Zoom_Out()
 {
 	if (CharacterView->Animations[1].Anim) {
-		CharacterView->Unknown_67AE60(1);
+		CharacterView->Play_Animation_Reverse(1);
 		Unknown094 = true;
 		Unknown096 = false;
 		Disable_Buttons();
 		Unknown0F9 = true;
-		CharacterView->Unknown_67AE60(0);
+		CharacterView->Play_Animation_Reverse(0);
 	}
 }
 
@@ -1118,8 +1118,8 @@ void AvatarSelectionInterface::Update_Character_Info()
 // 0x55F680
 void AvatarSelectionInterface::Start_Exit_Animation()
 {
-	if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-		CharacterView->Unknown_67AE60(1);
+	if (CharacterView->Load_Animation(1, "FE01C.FE01C-1")) {
+		CharacterView->Play_Animation_Reverse(1);
 	}
 	Unknown0FD = true;
 	Disable_Buttons();

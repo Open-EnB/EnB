@@ -176,7 +176,7 @@ void PetitionPlayerEntryInterface::Deactivate()
 void PetitionPlayerEntryInterface::Update_Render()
 {
 	if (Confirm) {
-		int choice = Confirm->Unknown_5890B0("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 2 builder: the assert's
+		int choice = Confirm->Get_Button("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 2 builder: the assert's
 		if (choice) {
 			G_ASSERT(choice == USER_SELECT_OK);
 			Close_Dialog();

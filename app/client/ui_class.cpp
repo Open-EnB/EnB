@@ -168,24 +168,24 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		Models[i] = NULL;
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
-	CharacterView->Unknown_67A250();
-	CharacterView->Unknown_67ACE0(0);
-	CharacterView->Unknown_67ACE0(1);
-	CharacterView->Unknown_67AB20(0, "fe_class00");
+	LoginTask = CharacterView->Get_Task()->As_Login_Task();
+	CharacterView->Remove_Marked_Models();
+	CharacterView->Release_Animation(0);
+	CharacterView->Release_Animation(1);
+	CharacterView->Load_Model(0, "fe_class00");
 	RenderObjClass *model = CharacterView->ViewRObjs[0];
 	CharacterView->Peek_Camera()->Set_Clip_Planes(10.0f, 10000.0f);
 	if (CharacterView->ViewRObjs[1] == NULL) {
-		CharacterView->Unknown_67AB20(1, "fe_class01");
-		CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 90.0f);
-		CharacterView->Unknown_67B7A0(0);
+		CharacterView->Load_Model(1, "fe_class01");
+		CharacterView->Set_Camera(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 90.0f);
+		CharacterView->Create_Scene_Lights(0);
 		Unknown_577B80();
 	}
 	if (CharacterView->ViewRObjs[3] == NULL) {
-		CharacterView->Unknown_67AB20(3, "comp00a");
-		CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
+		CharacterView->Load_Model(3, "comp00a");
+		CharacterView->Load_Model(4, "FE_NAR_AGG");
 	}
-	CharacterView->Unknown_67B4F0(1);
+	CharacterView->Show_Platform(1);
 	INI.Load("fa_fe_class00.ini");
 	Unknown_BE67BC->Load("fa_fe_class00.ini");
 	TheFontManager->Add(model);
@@ -221,15 +221,15 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	Enable_Buttons(true);
 
 	for (i = 0; i < 9; i++) {
-		if (ClassSelectClasses[i][0] == CharacterView->Unknown088.Race &&
-		    ClassSelectClasses[i][1] == CharacterView->Unknown088.Profession) {
+		if (ClassSelectClasses[i][0] == CharacterView->AvatarDesc.Race &&
+		    ClassSelectClasses[i][1] == CharacterView->AvatarDesc.Profession) {
 			CurrentClassIndex = i;
 			break;
 		}
 	}
 
 	TargetPlanetAngle = CurrentPlanetAngle = (float)ClassSelectClasses[CurrentClassIndex][2];
-	CharacterView->Unknown_67C440(ClassSelectClasses[CurrentClassIndex][0], 1);
+	CharacterView->Set_Glow(ClassSelectClasses[CurrentClassIndex][0], 1);
 	Unknown_5779D0();
 	Unknown_576A80();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100000, 1);
@@ -264,7 +264,7 @@ ClassSelectInterface::~ClassSelectInterface()
 	SkillDescriptions.clear();
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_class00.ini");
-	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Remove_Model(0);
 
 	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
 
@@ -293,7 +293,7 @@ bool ClassSelectInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			CharacterView->Unknown1CC[1] = true;
+			CharacterView->RemoveModel[1] = true;
 			Unknown_575D50();
 			LoginTask->Go_Next_Step();
 			CharacterView->Stop_Speech();
@@ -305,10 +305,10 @@ bool ClassSelectInterface::Process_Input(int key)
 			} else {
 				LoginTask->Go_Back_Step();
 			}
-			CharacterView->Unknown_67ACE0(1);
-			CharacterView->Unknown1CC[1] = true;
-			CharacterView->Unknown1CC[3] = true;
-			CharacterView->Unknown1CC[4] = true;
+			CharacterView->Release_Animation(1);
+			CharacterView->RemoveModel[1] = true;
+			CharacterView->RemoveModel[3] = true;
+			CharacterView->RemoveModel[4] = true;
 			CharacterView->Stop_Speech();
 			return(true);
 		case 3: {
@@ -327,7 +327,7 @@ bool ClassSelectInterface::Process_Input(int key)
 			break;
 		case 16:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			CharacterView->Unknown_67B270();
+			CharacterView->Ask_Quit();
 			Flags.Unknown13D = true;
 			CharacterView->Stop_Speech();
 			return(true);
@@ -448,7 +448,7 @@ bool ClassSelectInterface::Process_Input(int key)
 // @0x575CD0
 void ClassSelectInterface::Unknown_575CD0()
 {
-	if (CharacterView->Unknown_67B2B0()) {
+	if (CharacterView->Check_Quit()) {
 		Flags.Unknown13D = false;
 	}
 
@@ -466,8 +466,8 @@ void ClassSelectInterface::Unknown_575CD0()
 // @0x575D50
 void ClassSelectInterface::Unknown_575D50()
 {
-	AvatarDescriptionClass *desc = &CharacterView->Unknown088;
-	CharacterView->Unknown088 = AvatarDescriptionClass(ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1], desc->Gender);
+	AvatarDescriptionClass *desc = &CharacterView->AvatarDesc;	// NAME 2 builder
+	CharacterView->AvatarDesc = AvatarDescriptionClass(ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1], desc->Gender);
 }
 
 // @0x5760C0
@@ -600,14 +600,14 @@ void ClassSelectInterface::Unknown_576A40()
 // @0x576A60
 void ClassSelectInterface::Unknown_576A60()
 {
-	CharacterView->Unknown_67B320();
+	CharacterView->Remove_Platform_Avatars();
 }
 
 // the constructor inlines it
 // @0x576A80
 void ClassSelectInterface::Unknown_576A80()
 {
-	CharacterView->Unknown_67B390(ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1]);
+	CharacterView->Set_Platform_Avatars(ClassSelectClasses[CurrentClassIndex][0], ClassSelectClasses[CurrentClassIndex][1]);
 }
 
 // @0x576AC0
@@ -632,7 +632,7 @@ void ClassSelectInterface::Update_Planet_Rotation()
 				CurrentPlanetAngle += 360.0f;
 			}
 			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
-			CharacterView->Unknown_67B390(ClassSelectClasses[idx][0], ClassSelectClasses[idx][1]);
+			CharacterView->Set_Platform_Avatars(ClassSelectClasses[idx][0], ClassSelectClasses[idx][1]);
 			CharacterView->Stop_Speech();
 			switch (CurrentClassIndex) {
 				case 0:
@@ -696,7 +696,7 @@ void ClassSelectInterface::Unknown_5779D0()
 	Unknown_5761D0();
 	Update_Skill_Info();
 	Unknown_5767F0();
-	CharacterView->Unknown_67C440(ClassSelectClasses[CurrentClassIndex][0], false);
+	CharacterView->Set_Glow(ClassSelectClasses[CurrentClassIndex][0], false);
 	int angle = ClassSelectClasses[CurrentClassIndex][2];  // NAME 2 builder
 	if ((float)angle != CurrentPlanetAngle) {
 		int delta = (int)((float)angle - CurrentPlanetAngle);

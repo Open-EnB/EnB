@@ -93,12 +93,12 @@ ToolTipClass::~ToolTipClass()
 
 
 void ToolTipClass::Update() {
-	if (Hides != 0 || View == NULL || View->Unknown2C == NULL) {
+	if (Hides != 0 || View == NULL || View->Gadgets == NULL) {
 		return; }
-	GadgetClass *gadget = GadgetClass::Find_Under_Pointer(View->Unknown2C, false, true);	// NAME 3 agree qwen+sonnet
+	GadgetClass *gadget = GadgetClass::Find_Under_Pointer(View->Gadgets, false, true);	// NAME 3 agree qwen+sonnet
 	if (gadget == NULL) {
 		UIViewClass *view = View;
-		gadget = GadgetClass::Find_Under_Pointer(view->Unknown2C, false, false);
+		gadget = GadgetClass::Find_Under_Pointer(view->Gadgets, false, false);
 	}
 	if (gadget != NULL) {
 		const char *text = Unknown0E ? gadget->TooltipName : gadget->Get_Tooltip_Text();  // NAME 2 builder
@@ -359,7 +359,7 @@ void ToolTipClass::Update_Position()
 	LoginUnknown18Class *mouse = View->Unknown_44();	// NAME 2 builder: the view's mouse (slot +0x44 returns the client's Mouse)
 	if (mouse) {
 		Vector2 coords;
-		View->Unknown_65B650(Vector2(mouse->Unknown14, mouse->Y), &coords);
+		View->Normalized_To_View_Plane(Vector2(mouse->Unknown14, mouse->Y), &coords);
 		Vector2 size = Window->Get_Min_Size();
 		Window->Layout_Size(size);
 		coords.X = size.X * 0.5f + coords.X;

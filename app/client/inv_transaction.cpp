@@ -57,9 +57,9 @@ void InvTransactionClass::Unknown_6908E0(UIViewClass *view)	// NAME 1 neutral [v
 		SpaceClientClass *sclient = View->Client->As_Space_Client();	// NAME 1 [sclient, layer]: neutral
 		if (sclient) {
 			if (sclient->Is_In_Space()) {
-				DropQuery = sclient->StarbaseView->Get_Unknown34();
+				DropQuery = sclient->StarbaseView->Get_Dialog();
 			} else {
-				DropQuery = sclient->MainView->Get_Unknown34();
+				DropQuery = sclient->MainView->Get_Dialog();
 			}
 		}
 	}
@@ -140,7 +140,7 @@ bool InvTransactionClass::Unknown_690AA0(int from_inv, int from_slot, int num, b
 		LocalInterfaceSort sort(View, true);	// NAME 3 agree qwen+sonnet: neutral
 		State = 1;
 		QuantityGadget->Set_Max(Num);
-		GadgetListManager *manager = View->Unknown2C;	QuantityGadget->Add_To_Manager(manager, 0);	// NAME 3 agree qwen+sonnet: the slot's parameter
+		GadgetListManager *manager = View->Gadgets;	QuantityGadget->Add_To_Manager(manager, 0);	// NAME 3 agree qwen+sonnet: the slot's parameter
 		QuantityGadget->Enable(true);
 	}
 
@@ -177,7 +177,7 @@ void InvTransactionClass::Unknown_690D20()
 		Num = QuantityGadget->Value;
 		if (!QuantityGadget->Finished) return;
 		QuantityGadget->Enable(false);
-		GadgetListManager *manager = View->Unknown2C;	QuantityGadget->Remove(manager);	// NAME 3 agree qwen+sonnet: the slot's parameter
+		GadgetListManager *manager = View->Gadgets;	QuantityGadget->Remove(manager);	// NAME 3 agree qwen+sonnet: the slot's parameter
 		if (Num == 0) {
 			State = 0;
 			return;
@@ -187,7 +187,7 @@ void InvTransactionClass::Unknown_690D20()
 	if (State == 2) {
 		bool active = DropQuery->Active;	// NAME 3 agree qwen+sonnet: neutral
 		if (active && !strcmp(DropQuery->Type, "UI_TRANSACTION_DUMP_ITEM")) {
-			int choice = DropQuery->Unknown_5890B0("UI_TRANSACTION_DUMP_ITEM");	// NAME 2 builder [choice]: the assert's
+			int choice = DropQuery->Get_Button("UI_TRANSACTION_DUMP_ITEM");	// NAME 2 builder [choice]: the assert's
 			switch (choice) {
 				case 0:
 					return;
@@ -226,7 +226,7 @@ void InvTransactionClass::Unknown_690D20()
 		} else if (ToInv == 11) {
 			if (FromInv != 12 && FromInv != 14) {
 				if (!active) {
-					DropQuery->Unknown_588A70("UI_TRANSACTION_DUMP_ITEM", true, 0, 0, false, false); return;
+					DropQuery->Show_Message("UI_TRANSACTION_DUMP_ITEM", true, 0, 0, false, false); return;
 				}
 				State = 0; return;
 			}
@@ -268,7 +268,7 @@ void InvTransactionClass::Unknown_690FA0()
 		case 1:
 			FAIL_IF(!QuantityGadget) return;
 			QuantityGadget->Enable(false);
-			QuantityGadget->Remove(View->Unknown2C);
+			QuantityGadget->Remove(View->Gadgets);
 			break;
 		case 2:
 
