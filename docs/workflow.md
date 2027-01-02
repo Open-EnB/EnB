@@ -2517,6 +2517,7 @@ are in 3.0.
 
 Builds and links (every program: clienttest, udpreplay, kerneltest, VIDTEST, the POC):
 
+* **The test bed's scenarios depend on their order (2027-01-01):** sorted by name, `options_combo` fails on both clients, EA's too, and the session's 17 scenarios print DIFF though they are only NOT COMPARABLE (`baseline.py compare-runs A B` says which). Keep the order of the last 26/26 run (`scenarios=` near the top of its log).
 * **`e2e.py --det retail` is not deterministic (2027-01-01):** `retail` starts its two runs without `--det`, so shots and a packet or two differ by the real clock. Compare with `detrun.py`, or
   run each side with `e2e.py run SCN --det` and use `e2e.py compare OURS RETAIL`.
 * **Build app.lib before linking.** `build.py link`, `clienttest.py build`, `udpreplay.py build` and the client's
