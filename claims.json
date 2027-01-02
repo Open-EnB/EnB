@@ -1,0 +1,69 @@
+{
+ "claims": [
+  {
+   "funcs": [
+    "0x128EB7E9A"
+   ],
+   "granted": "2027-01-01T18:37:08Z",
+   "head": "50055d787b90f051c39801a6d5435a388fc1c632",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2027-01-02T18:23:20Z",
+   "nopr_used": 7613.0,
+   "number": 873,
+   "pr": 877,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 7613.0,
+   "unit": "name DynamicWindowTextClass",
+   "updated_at": "2027-01-02T11:28:59Z",
+   "v": 1
+  },
+  {
+   "funcs": [
+    "0x183BD692D"
+   ],
+   "granted": "2027-01-01T18:37:08Z",
+   "head": "e7021635501fd30ab30537285dc380777b236485",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2027-01-02T18:23:20Z",
+   "nopr_used": 12519.0,
+   "number": 874,
+   "pr": 878,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 12519.0,
+   "unit": "name ClientItemPropertySpecialSkillRequirementClass",
+   "updated_at": "2027-01-02T11:29:01Z",
+   "v": 1
+  },
+  {
+   "funcs": [
+    "0x1356A0AA1"
+   ],
+   "granted": "2027-01-01T18:37:29Z",
+   "head": "5fac84a35a9ca42f7752792b6e3433998c4b1ed7",
+   "holder": "vessellaj",
+   "inactive_used": 0.0,
+   "kind": "issue",
+   "last_tick": "2027-01-02T18:23:20Z",
+   "nopr_used": 12529.0,
+   "number": 875,
+   "pr": 879,
+   "renewals": 0,
+   "seen": 0,
+   "state": "granted",
+   "total_used": 12529.0,
+   "unit": "name ClientItemPropertySpecialLevelRequirementClass",
+   "updated_at": "2027-01-02T11:29:03Z",
+   "v": 1
+  }
+ ],
+ "generated": "2027-01-02T18:23:20Z",
+ "v": 1
+}
