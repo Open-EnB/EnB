@@ -1,0 +1,403 @@
+file	address	kind	checked_by	result	note
+app/client/sclient.cpp	0x741180	field-offset	SC 2026-11-25	codegen only	field offset (explain.py; 103 masked rows): the client keeps the options base (+0x1150) in a register from the Bridge_Mode branch and reads the camera mode thro
+app/client/sclient.cpp	0x750C20	field-offset	SC 2026-11-25	codegen only	field offset (explain.py; really stack slots and registers, 137 masked rows of 209): the client keeps the effect in ebp and the binary end in esi (ours the othe
+app/client/sclient.cpp	0x745750	call-count	SC 2026-11-25	codegen only	shape (explain.py: 25 calls, the client 20; 283 instructions, 234): the client inlines the first two lists' First_Valid and Remove's next-valid helper for the o
+app/client/sclient.cpp	0x74BFB0	call-count	SC 2026-11-25	codegen only	inline budget (explain.py: 23 calls, the client 26): the client calls the const_iterator conversion 0x755BD0 twice, the first Unknown_Find_Field and the other t
+app/client/sclient.cpp	0x750F70	call-count	SC 2026-11-25	codegen only	shape (explain.py: 144 instructions, the client 159; 36 masked rows, 35 of them registers; 10 calls, the client 11): the client sends the empty sender, a NULL s
+app/client/ui_starbase.cpp	0x640F50	functional	SB 2026-11-25	codegen only	0x640F50, functional (the avatar dropped onto the room's model: a 0.5 box swept 50 down from its position at its height; the client copies the position through 
+app/client/ui_starbase.cpp	0x63E930	functional	SB 2026-11-25	bug fixed (x87 order)	0x63E930, functional (shape: the client builds the box and matrices through ??_H temporaries and keeps other x87 copies; as 0x640F50; O4) 0x63E930 (0x63B310: th
+app/client/ui_starbase.cpp	0x63E770	functional	SB 2026-11-25	codegen only	0x63E770, functional (order: end() through the const_iterator conversion 0x6439B0 as the client's; order-only since end() builds through the iterator constructo
+app/client/ui_starbase.cpp	0x63F490	functional	SB 2026-11-25	bug fixed (x87 order, NaN clamp)	0x63F490, functional (shape: the client's Matrix3D temporaries through ??_H and its x87 copies, as 0x63E930; O4) 0x63F490 (0x63AC60: an avatar's name tags put o
+app/client/camctrl_tractor.cpp	0x797570	functional	CM 2026-11-25	codegen only	the register choice (edx / ebp for 3) and the duplicated !ship test differ; functional
+app/client/camctrl_tractor.cpp	0x797770	functional	CM 2026-11-25	codegen only	a few operand loads and slots differ (16 rows); functional
+app/client/debrsint.cpp	0x53D250	functional	R6/G1 2026-11-25	codegen only	functional (D64), register-only (ebx / edi / ebp swapped; two rounds: the fade clamps' temporaries) 0x53D250; exact since #299 / #305 (contributor), checked 2026-11-26
+app/client/debrsint.cpp	0x53D9F0	functional	R6 2026-11-25	codegen only	functional (D64), order-only (key 10's colour: the red's spill after the blue's multiply) 0x53D9F0; exact since #299 / #305 (contributor), checked 2026-11-26
+app/client/html/image/gifload.cpp	0x76D4A0	functional	R2 2026-11-25	codegen only	0x76D4A0, functional (D64): the client keeps i / c / count in registers and the result in the dead data argument's slot (frame 0x10 vs 0x20, the header and desc
+app/client/html/image/gifload.cpp	0x76D990	functional	R2 2026-11-25	codegen only	0x76D990, functional (D64): Bennett's structure and the client's branch order, but the register allocation differs throughout (the client keeps 0 in edi and buf
+app/client/mainview.cpp	0x50E6E0	functional	R2 2026-11-25	codegen only	similarity 0.67 (functional from the pseudocode; the inline choices differ); attempts.csv 0x50E6E0
+app/client/mainview.cpp	0x512400	functional	R2 2026-11-25	codegen only	functional (MV2, from the disassembly)
+app/client/mclient.cpp	0x7EC7C0	functional	R2 2026-11-25	codegen only	functional (M1): register allocation, the client keeps the next effect node in ebx where this keeps the flag constant 1 (two forms; attempts.py show 0x7EC7C0) 0
+app/client/mclient.cpp	0x7ECDC0	functional	R2 2026-11-25	codegen only	functional (M1): register and stack allocation, the client holds this in esi and lays the matrix over the saved flags (two forms; attempts.py show 0x7ECDC0) 0x7
+app/client/mv3dsnd.cpp	0x7EDCB0	functional	R2 2026-11-25	codegen only	functional (M1): inline budget (attempts.py show 0x7EDCB0): the client calls GenericList's constructor, HashListClass::Find (0x7EEBD0), the node's constructor (
+app/client/mv3dsnd.cpp	0x7EE340	functional	R2 2026-11-25	codegen only	functional (M1): exception states, the client's inlined ~HashListClass sets none for the list's two nodes (base and member forms of the hash list give the same;
+app/client/starmap_pip.cpp	0x7C2060	functional	R2 2026-11-25	codegen only	written from the pseudocode (D64), functional @0x7C2060
+app/client/starmap_pip.cpp	0x7C2D30	functional	R2 2026-11-25	codegen only	(D64, functional; attempts.csv): 0x7C0260 (MapPipClass's slot +0x20 takes an int, the client tests a byte), 0x7C0440 (the gadget's Position.X load, the else blo
+app/client/ui_avatr.cpp	0x5594B0	functional	P1 2026-11-25	codegen only (exact)	functional (D64), from the client's 0x5594B0 (AvatarDescClass's assignment) 0x5594B0
+app/client/ui_avatr.cpp	0x557290	functional	P1 2026-11-25	bug fixed (Random Appearance)	functional (D64), from the client's 0x557290 (Random Appearance: the head and face on tabs 0 / 1, the body and clothes on tabs 0 / 2, each choice from 0 to its 
+app/client/ui_registration.cpp	0x5FBD30	functional	R1 2026-11-25	codegen only	inline-budget (functional; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890 as the client inline
+app/client/ui_registration.cpp	0x5F00C0	functional	R1 2026-11-25	codegen only	inline-budget (functional; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per branch; its cases in jump ta
+app/client/ui_ship_cust.cpp	0x61A4D0	functional	R1 2026-11-25	codegen only	functional (D64) @0x61A4D0
+app/client/ui_ship_cust.cpp	0x61F250	functional	R1 2026-11-25	codegen only	functional (D64) @0x61F250
+app/client/unknown_75b7b0.cpp	0x75B8F0	functional	R2 2026-11-25	codegen only	functional (D64), 0.83: the x87 order of the cross product's length and the dot product (WE5) @0x75B8F0
+app/client/unknown_75b7b0.cpp	0x75BB50	functional	R2 2026-11-25	codegen only	functional (D64), 0.37: ours calls StringClass::operator= where the client inlines it, so the registers differ (WE5) @0x75BB50
+app/client/unknown_phoneme.cpp	0x7917B0	functional	R2 2026-11-25	codegen only	functional for POC (D64), register (First and Count loaded into the other registers; 6 index forms tried)
+app/client/unknown_phoneme.cpp	0x791880	functional	R2 2026-11-25	codegen only	functional for POC (D64), shape (the client merges the 'g' case's tail with the second-letter vowel's; switch and if-chain forms tried)
+app/shared/land.cpp	0x46BF70	field-offset	LD 2026-11-25	codegen only (stale row; 0x46AA40)	register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second neighbour ecx / edx are swapped, in the third th
+app/shared/land.cpp	0x479D00	functional	LD 2026-11-25	codegen only	, marked); VIDTEST draws its land with this class since 2026-10-28 (D101), and its trees: Create_Decorations 0x479D00 (VIDTEST 0x415C40) and Build_Decorations 0
+app/client/avatar.cpp	0x782200	functional	CM 2026-11-25	codegen only (now exact)	functional for POC (D64)
+app/client/bar2d.cpp	?	call-count	R2 2026-11-25	codegen only (0x6B6900, no caller)	0.76, shape (inline budget): the client inlines Rotate_Z only in case 1 (2 and 3 call 0x577940) and Set_Dirty, and calls the last vertex's UV (0x6B71E0); ours i
+app/client/camctrl_entersector.cpp	0x793740	functional	CM 2026-11-25	codegen only	one operand order (offset.Z *= scale.Z: ours loads scale.Z first); functional
+app/client/cameraeffects.cpp	0x6E2CC0	functional	CM 2026-11-25	codegen only	functional (D64), shape (camera move r26: client keeps U.X on x87 fadd st(2) popped dead and copies U.Y via [ebx+4] to [esp+0x20]; r24 exact, residue 38 -> 23 r
+app/client/dynamic_window_multi_line_text.cpp		functional	R2 2026-11-25	codegen only (stale note: file exact)	(D64): the functions marked, written from the pseudocode, functional.
+app/client/frameint.cpp	0x53EB00	functional	R5 2026-11-25	codegen only (read only: #293)	functional (D64), register-only and order-only (the three subtractions call their right operand first in the client) 0x53EB00
+app/client/html/htmlview.cpp	0x7784D0	functional	R2 2026-11-25	codegen only	(functional, D64, from the pseudocode): an if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN, body, hr, ul, 
+app/client/html/image/image.cpp	0x76E610	functional	R2 2026-11-25	codegen only	0x76E610, functional (D64): the client builds dest at x, y and subtracts the clip origin in place after the second Get_Width / Get_Height pair (frame order); no
+app/client/inv_data.cpp	0x688B90	functional	R1 2026-11-25	codegen only	functional from the pseudocode (D64) 0x688B90
+app/client/item/client_item_property_builder.cpp	0x522860	functional	R2 2026-11-25	codegen only	0x522860 (functional, masked residue 56 rows, frame 0x66C as the client's: 25 dead Data.Peek() reads in the gap above FAIL_IF (D272) and a copy-initialised RefC
+app/client/nav_list_line_draw.cpp	0x7B9DC0	functional	R2 2026-11-25	codegen only	written from the pseudocode (D64), functional (0.72, attempts.py 0x7B9DC0): the client lays the object_list assert block before the shared clear tail and stores
+app/client/nlp.cpp	0x78F050	functional	R2 2026-11-25	codegen only	functional for POC (D64), shape (a merged or split tail)
+app/client/ship_equip_pip.cpp	0x542A10	functional	R1 2026-11-25	codegen only	functional from the pseudocode (D64); the translations' products are summed in another order 0x542A10
+app/client/ship_stats_display.cpp	0x6A34E0	functional	R1 2026-11-25	codegen only	functional from the pseudocode (D64); the arrow's texture pick takes eax / ecx the other way round 0x6A34E0
+app/client/shortcut_range_gauge.cpp	0x6A4020	functional	R1 2026-11-25	codegen only	functional from the pseudocode (D64); the hidden case and the turn's factors are laid out in another order 0x6A4020
+app/client/ui_groupopt.cpp	0x59B220	call-count	R1 2026-11-25	codegen only	inline budget (explain.py: relocation first, the draft's auxdata.h path, then 12 calls vs 13: the client calls rtti.h's cast 0x598D80 out of line in the GroupIn
+app/client/ui_scan.cpp	0x60D8D0	functional	R1 2026-11-25	codegen only	functional (WE9; similarity 0.59): the verb window's and the fonts' set-up order and registers @0x60D8D0
+app/client/ui_shard.cpp	0x616220	functional	R1 2026-11-25	codegen only	functional (D64) @0x616220
+app/client/ui_skills.cpp	0x62D730	functional	R1 2026-11-25	codegen only	functional (D64), from the pseudocode
+app/client/ui_slot_data.cpp		functional	R1 2026-11-25	codegen only (0x62DE80)	functional (D64), from the pseudocode
+app/client/ui_slot_info.cpp	0x630070	functional	R1 2026-11-25	codegen only	functional (D64), from the pseudocode
+app/shared/landdmap.cpp	0x468760	functional	LD 2026-11-25	codegen only (now exact)	functional, from the disassembly and pseudocode of 0x468760
+app/shared/rs_list.cpp	0x45AB20	functional	LD 2026-11-25	codegen only (stale row; 0x45AD90)	(functional, D64): 0x45AB20 (the float DURATION's store is scheduled before the next push in the client), 0x45AD90 (register allocation: the client keeps 0 in e
+app/shared/unknown_46c730.cpp	0x470F80	field-offset	LD 2026-11-25	bug fixed (1/255)	field-offset (293 masked rows: the corners' zero-offset byte sums load j2 j0 j3 j1, the client j1 j2 j0 j3; the inner rows run on the k1 set with k2 as partner 
+app/wwudp/cordcon.cpp		functional	R2 2026-11-25	codegen only	(functional, 0.14: inline budget): member by member in the client's order (the lists through wlib's operator=, the vectors emptied and refilled one record at a 
+app/client/camctrl_pland.cpp	0x794A90	functional	F1 2026-11-24	bug fixed	bug fixed in the run (see progress.md); register-only: one moved copy and five tail registers; every call, literal and member offset is the client's; functional
+app/client/camctrl_stargate.cpp	0x795C80	functional	F1 2026-11-24	codegen only	register-only: registers and one spill slot; every call, literal and member offset is the client's; functional
+app/client/camctrl_takeoff.cpp	0x796440	field-offset	F1 2026-11-24	bug fixed	bug fixed in the run (see progress.md); field-offset (registers only): the prologue's push edi and a matrix copy's registers; 17 calls as the client; functional
+app/client/camctrl_takeoff.cpp	0x796920	functional	F1 2026-11-24	bug fixed	bug fixed in the run (see progress.md); shape: the retry counter's slot, loop entry and scheduling; every call, literal and member offset is the client's; functional
+app/client/chatgadg.cpp	0x65DE90	functional	D6 2026-11-24	codegen only	functional (D64)
+app/client/chatgadg.cpp	0x65E250	functional	D6 2026-11-24	codegen only	functional (D64)
+app/client/enbscene.cpp	0x75F8B0	field-offset	F2 2026-11-24	codegen only	field-offset (explain.py; 0.78): the client addresses the projector lists' heads from the manager (+0x60 / +0x64, +0x48 / +0x4C), ours from the list (add 0x5C, 
+app/client/enbscene.cpp	0x75FB00	field-offset	F2 2026-11-24	codegen only	field-offset (explain.py; 0.84): FP operand order only: the client evaluates the inlined Matrix3::Rotate_Vector rows (Compute_Point) and Matrix3D::Inverse_Trans
+app/client/ui_pda_cargo.cpp	0x5CFE40	functional	D8 2026-11-24	codegen only	functional from the pseudocode (D64) 0x5CFE40
+app/client/ui_shipcust.cpp	0x621390	functional	D1 2026-11-24	codegen only	functional (D64) @0x621390
+app/client/ui_shipcust.cpp	0x622180	functional	D1 2026-11-24	bug fixed	bug fixed in the run (see progress.md); functional (D64) @0x622180
+app/client/ui_shipcust.cpp	0x624E50	functional	D1 2026-11-24	codegen only	functional (D64) @0x624E50
+app/client/ui_shipcust.cpp	0x627200	functional	D1 2026-11-24	codegen only	functional (D64) @0x627200
+app/client/ui_starbase.cpp	0x634140	functional	D4 2026-11-24	codegen only	0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen gadget, the +0x1F8 interface, the player's avatar entry w
+app/client/ui_starbase.cpp	0x6366A0	functional	D4 2026-11-24	codegen only	0x6366A0, functional (order: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load
+app/client/ui_starbase.cpp	0x639630	functional	D4 2026-11-24	codegen only	0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB) 0x639630 (0x6383
+app/client/ui_starbase.cpp	0x63AC60	functional	D4 2026-11-24	codegen only	"0x63AC60, functional (register: the loop's inlined Unknown24 = """" stores _Eos through [eax + ecx], the client [ecx + eax]; FontSys::Set_Color per colour with fo"
+app/client/ui_starbase.cpp	0x63DFE0	functional	D4 2026-11-24	codegen only	0x63DFE0, functional (frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end;
+app/client/ui_vault.cpp	0x657430	functional	D7 2026-11-24	codegen only	functional from the pseudocode (D64) 0x657430
+app/shared/unknown_499180.cpp	0x4991F0	field-offset	F2 2026-11-24	codegen only	scheduling/FPU order (explain.py field-offset; 217 vs 219 insns, 17 rows differ, 694 vs 698 bytes, similarity 0.87) in inlined Normalize (fld st(0) vs fld [esp+
+app/client/fontsys.cpp	0x6D64C0	parked	B3 S1 2026-11-25	bug fixed	line height (Scale * 480) * U / H as the client; B-20
+app/client/sclient.cpp	0x749ED0	parked	FB3 S1 2026-11-25	bug fixed	channel name in the chat request +0x24 as the client; B-21
+app/client/ui_faction.cpp	0x58E6F0	retail-diff	FA S1 2026-11-25	codegen only (now exact)	pda_faction HIGHLIGHT: fixed earlier (a40056d6b)
+	0x5F3770	parked / partial	B3 S1 2026-11-25	codegen only	session 1 round
+	0x634140	parked / partial	B3 S1 2026-11-25	codegen only	session 1 round
+	0x47A2F0	parked / partial	B3 S1 2026-11-25	codegen only	session 1 round
+	0x73B150	parked / partial	B3 S1 2026-11-25	codegen only	session 1 round
+	0x470F80	parked / partial	B4 S1 2026-11-25	codegen only	session 1 round
+	0x65CCD0	parked / partial	B4 S1 2026-11-25	codegen only	session 1 round
+	0x853A30	parked / partial	B4 S1 2026-11-25	codegen only	session 1 round
+	0x639630	parked / partial	B4 S1 2026-11-25	codegen only	session 1 round
+	0x7BCA70	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x4F45A0	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x741180	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x7C5690	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x68CCC0	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x53BD40	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x7436A0	parked / partial	B5 S1 2026-11-25	codegen only	session 1 round
+	0x5646A0	parked / partial	B6 S1 2026-11-25	codegen only	session 1 round
+	0x5C5DB0	parked / partial	B6 S1 2026-11-25	codegen only	session 1 round
+	0x6CDBC0	parked / partial	B6 S1 2026-11-25	codegen only	session 1 round
+	0x65F780	parked / partial	B6 S1 2026-11-25	codegen only	session 1 round
+	0x542250	parked / partial	B6 S1 2026-11-25	codegen only	session 1 round
+	0x43A1F0	parked / partial	B6 S1 2026-11-25	codegen only	session 1 round
+	0x50E6E0	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x5E5360	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x5ECEF0	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x453F10	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x46B3C0	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x713670	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x737960	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x500760	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x750C20	parked / partial	SD S1 2026-11-25	codegen only	session 1 round
+	0x70B450	parked / partial	SE S1 2026-11-25	codegen only	session 1 round
+	0x6FF4B0	parked / partial	SE S1 2026-11-25	codegen only	session 1 round
+	0x487F00	parked / partial	SE S1 2026-11-25	codegen only	session 1 round
+	0x799E40	parked / partial	GN1 S1 2026-11-25	codegen only	session 1 round
+	0x8099B0	parked / partial	GN2 S1 2026-11-25	codegen only	session 1 round
+	0x46CAE0	parked / partial	GN2 S1 2026-11-25	codegen only	session 1 round
+app/client/env_map_manager.cpp	0x760770	functional	A2 2026-11-25	codegen only	D64 loop note value-identical; src fold, preheader strength reduction
+app/shared/enbassetmgr.cpp	0x48CB40	functional	A2 2026-11-25	codegen only	mip count load timing, registers
+app/client/dynamic_window_background.cpp	0x515AB0	functional	A2 2026-11-25	codegen only	exact (stale note removed)
+app/client/tasks/settings_store.cpp	0x7CB8F0	functional	A2 2026-11-25	codegen only	exact (stale note removed)
+app/client/font32bit.cpp	0x6BC120	functional	A1 2026-11-25	codegen only	registers (this / x0 in memory)
+app/client/font32bit.cpp	0x6BCC70	functional	A1 2026-11-25	codegen only	already exact; comment removed
+app/client/unknown_6cce60.cpp	0x6CD950	functional	A1 2026-11-25	codegen only	edi / ebp swap
+app/client/unknown_6cce60.cpp	0x6CDBC0	functional	A1 2026-11-25	codegen only	inline budget
+app/client/unknown_fontsound.cpp	0x6BCFB0	functional	A1 2026-11-25	codegen only	now exact
+app/client/unknown_fontsound.cpp	0x6BD060	functional	A1 2026-11-25	codegen only	already exact; comment removed
+app/client/shiputils.cpp	0x812390	functional	A3 2026-11-25	codegen only	RefCountPtr release repeated per exit
+app/client/camctrl_takeoff.cpp	0x796440	functional	A3 2026-11-25	codegen only	residue after the earlier fix: prologue push edi, registers
+app/wwudp/cordcon.cpp	0x84E260	functional	A3 2026-11-25	codegen only	members in the client order
+app/wwudp/cordcon.cpp	0x853A30	functional	A3 2026-11-25	codegen only	
+app/wwudp/cordcon.cpp	0x84FF70	functional	A3 2026-11-25	codegen only	
+app/wwudp/cordcon.cpp	0x8514D0	functional	A3 2026-11-25	codegen only	
+app/wwudp/cordcon.cpp	0x854C90	functional	A3 2026-11-25	codegen only	
+app/client/chatgadg.cpp	0x65CCD0	parked / partial	GN6 2026-11-25	codegen only	now exact
+app/client/gadget.cpp	0x65F780	parked / partial	GN6 2026-11-25	codegen only	22 -> 13
+app/client/cpacket.cpp	0x73B150	parked / partial	GN6 2026-11-25	codegen only	28/28 switch entries equal
+app/common/item_state.cpp	0x842A60	partial	B7 2026-11-25	codegen only	now exact
+app/shared/unknown_445740.cpp	0x446000	partial	B7 2026-11-25	codegen only	32 -> 14
+app/shared/unknown_445740.cpp	0x447E20	partial	B7 2026-11-25	codegen only	39 -> 16
+app/client/gd_buffgadg.cpp	0x665F20	partial	B7 2026-11-25	codegen only	
+app/client/radar_system.cpp	0x7BCA70	parked / partial	GN7 2026-11-25	codegen only	18 frame slots equal
+app/client/ship_equip_pip.cpp	0x542250	parked / partial	GN7 2026-11-25	codegen only	residue 3
+app/shared/unknown_46c730.cpp	0x470F80	parked / partial	GN7 2026-11-25	codegen only	
+app/client/inv_render.cpp	0x68CCC0	parked / partial	FB4 2026-11-25	codegen only	now exact
+app/client/ui_starbase.cpp	0x634140	parked / partial	FB4 2026-11-25	codegen only	ambient assign order made the client's (no visible effect)
+app/client/ui_class.cpp	0x576AC0	partial	B8 2026-11-25	codegen only	register 80 -> 10
+app/client/ui_class.cpp	0x574710	partial	B8 2026-11-25	codegen only	register 24 -> 15
+app/client/ui_manu.cpp	0x5B5320	partial	B8 2026-11-25	codegen only	frame (text[64] scope)
+app/client/unknown_7cef30.cpp	0x7D4E30	partial	B8 2026-11-25	codegen only	inline budget; the client's _Ptr[-1] read kept
+app/client/ui_ship_cust.cpp	0x61DF80	partial	B8 2026-11-25	codegen only	frame
+app/client/ui_ship_cust.cpp	0x61A4D0	partial	B8 2026-11-25	codegen only	residue 24
+app/client/client.cpp	0x726100	partial	B8 2026-11-25	codegen only	inline budget 82 -> 61
+app/client/ui_group.cpp	0x596770	partial	B8 2026-11-25	codegen only	inline budget 116 -> 75
+app/client/cameraeffects.cpp	0x6E2CC0	partial	B8 2026-11-25	codegen only	x87 order
+app/client/co.cpp	0x6FDBD0	partial	B8 2026-11-25	codegen only	ICF naming
+app/client/ui_symbolchat.cpp	0x64A9B0	partial	B8 2026-11-25	codegen only	register 93
+app/client/ui_buff.cpp	0x561030	partial	B8 2026-11-25	codegen only	zero register 110 -> 106
+app/client/ui_starbase.cpp	0x63F490	partial	GN8 2026-11-25	codegen only	now exact (literal class: temporaries order)
+app/client/ui_starbase.cpp	0x640F50	partial	GN8 2026-11-25	codegen only	now exact
+app/client/ui_starbase.cpp	0x63E930	partial	GN8 2026-11-25	codegen only	now exact
+app/shared/unknown_445740.cpp	0x446000	partial	B9 2026-11-25	codegen only	masked 0, order-only
+app/shared/unknown_445740.cpp	0x447E20	partial	B9 2026-11-25	codegen only	shape 12
+app/client/gd_buffgadg.cpp	0x665F20	partial	B9 2026-11-25	codegen only	frame 11
+app/client/unknown_6ca0c0.cpp	0x6CA0C0	partial	B9 2026-11-25	codegen only	inline budget 134; Store_Length in the client's shared tail 0x6CA9B1
+app/client/ui_mount.cpp	0x5C77A0	partial	B9 2026-11-25	codegen only	dead intermediate store
+app/client/item/client_item_property_builder.cpp	0x521C10	partial	B9 2026-11-25	codegen only	register 8
+app/client/influence.cpp	0x7E87C0	partial	B9 2026-11-25	codegen only	order 8
+app/shared/fp_tt.cpp	0x449EA0	partial	B9 2026-11-25	codegen only	Inv_Sqrt argument X2+Z2+Y2 as the client
+app/client/radar_system.cpp	0x7BCA70	parked / partial	FB5 2026-11-25	codegen only	27: third advance shared (same behaviour)
+app/client/cpacket.cpp	0x73B150	parked / partial	FB5 2026-11-25	codegen only	218: tail merges, source shape of case 4
+app/shared/unknown_46c730.cpp	0x470F80	parked / partial	FB5 2026-11-25	codegen only	293: reloads / register moves; 41720.875 constants and 0x472F80 calls equal
+app/client/ui_class.cpp	0x576AC0	partial	GN9 2026-11-25	codegen only	now exact
+app/client/ui_manu.cpp	0x5B5320	partial	GN9 2026-11-25	codegen only	now exact
+app/client/ui_ship_cust.cpp	0x61DF80	partial	GN9 2026-11-25	codegen only	now exact
+app/client/ui_buff.cpp	0x561030	partial	GN9 2026-11-25	codegen only	now exact
+app/client/client.cpp	0x726100	partial	B10 2026-11-26	codegen only	inline budget 61
+app/client/ui_group.cpp	0x596770	partial	B10 2026-11-26	codegen only	75 -> 69
+app/client/unknown_7cef30.cpp	0x7D4E30	partial	B10 2026-11-26	codegen only	now exact; _Ptr[-1] read kept
+app/client/co.cpp	0x6FDBD0	partial	B10 2026-11-26	codegen only	shape 23
+app/shared/unknown_474530.cpp	0x474B30	partial	B10 2026-11-26	codegen only	221 -> 139
+app/client/item/client_item_property_builder.cpp	0x522860	functional	B11 2026-11-26	codegen only	behaudit's 4 rel 'inconsistent' rows are its misalignment: every property's Create class matches the client's call by name (Integer 0x520790: Damage, Rounds Fired, Capacity, Thrust, Warp; Float 0x5203D0 the rest); rows 4724/4743 = the client's inlined separator and 4th push
+app/client/ui_registration.cpp	0x5FBD30	functional	B11 2026-11-26	codegen only	explain.py's field-offset row: the day / month stores (+0x440 / +0x441) scheduled in the other order, same values ([esp+0x18] day, month in its own slot); r269 the country text's inline profile
+app/client/ui_registration.cpp	0x600000	functional	B11 2026-11-26	codegen only	explain.py's relocation row: __ehvec_dtor's pushed ~basic_string through its incremental thunk 0x4134FD; call sequences align; r92 / r98 the case-4 back-out block's placement (the client cross-jumps it)
+app/shared/unknown_46c730.cpp	0x46F120	frame	B11 2026-11-26	codegen only	every pushed neighbour index equal: the client computes x - 1 / y - 1 as (x + 1) - 2 / (y + 1) - 2 (yp reloaded from its slot), ours folds; rows 1403/1413 are those adds
+app/client/ui_ship_cust.cpp	0x61BD80	functional	B11 2026-11-26	codegen only	r43 / r77: map operator[] and the pair copy inlined on one side, called on the other; same element, same +0x2C bit 11 and Selected stores
+app/shared/land.cpp	0x4691D0	frame	B11 2026-11-26	codegen only	--slots: three clean slot swaps (color_map / name, width / height, i / detail_v), each symbol on one client slot
+app/client/pdaint.cpp	0x693E70	shape	B11 2026-11-26	codegen only	r79 is ours' second copy of the 42-sound play tail (same calls); r27 / r28 the client keeps Character in ecx across a cross-jump
+app/client/avatar.cpp	0x783B50	field-offset	B11 2026-11-26	codegen only	the client spills accel to [esp+0x14] at its definition, ours keeps it on the x87 stack (no value difference under D3D8's single-precision control word); the flags & 2 path's X add has the operands the other way (commutative); same fields
+app/client/sclient.cpp	0x74CA90	functional	B11 2026-11-26	codegen only	r25 / r26 / r49 / r50: the knob string temporary's and the fill-insert's inline profiles; same strings, INI keys, defaults, LegoIdentifierClass::operator=
+app/client/ui_cpit.cpp	0x5821C0	register	B11 2026-11-26	codegen only	masked 0: the client puts two NameClass temporaries in two slots (-0xB8, -0x84) where ours reuses -0x50 (disp8: the 12-byte BRANCH length difference)
+app/client/ui_group.cpp	0x5946D0	register	B11 2026-11-26	codegen only	ours keeps the client object [esi+0x40] in ebp across calls where the client reloads it (a global pointer that does not change there)
+app/shared/unknown_445740.cpp	0x447E20	partial	GN10 2026-11-26	codegen only	now exact
+app/client/ui_mount.cpp	0x5C77A0	partial	GN10 2026-11-26	codegen only	now exact
+app/client/gd_buffgadg.cpp	0x665F20	partial	GN10 2026-11-26	codegen only	now exact
+app/client/item/client_item_property_builder.cpp	0x521C10	partial	GN10 2026-11-26	codegen only	now exact
+app/client/influence.cpp	0x7E87C0	partial	GN10 2026-11-26	codegen only	order 8
+app/client/ship_equip_pip.cpp	0x542250	parked / partial	FB6 2026-11-26	codegen only	now exact
+app/client/gadget.cpp	0x65F780	parked / partial	FB6 2026-11-26	codegen only	residue 13
+app/shared/land.cpp	0x4691D0	partial	B12 2026-11-26	codegen only	whole-frame slot packing, masked 0
+app/client/avatar.cpp	0x783B50	partial	B12 2026-11-26	codegen only	memory homes vs x87 forwarding; equal under single precision
+app/client/sclient.cpp	0x74CA90	partial	B12 2026-11-26	codegen only	knob _Tidy / assign profile
+app/client/ui_registration.cpp	0x600000	partial	B12 2026-11-26	codegen only	341 -> 302; block placement
+app/client/ui_registration.cpp	0x5FBD30	partial	B12 2026-11-26	codegen only	day / month store order, inline profile
+app/client/ship_equip_pip.cpp	0x542A10	functional	FB6 2026-11-26	bug fixed	Translate rows' sum association (last-bit rounding of the pip orbit camera); now exact
+app/client/gadget.cpp	0x65F780	parked / partial	FB6 2026-11-26	codegen only	residue 13, parked for good
+app/client/co.cpp	0x6FDBD0	partial	GN11 2026-11-26	codegen only	now exact
+app/client/html/htmlview.cpp	0x7710D0	partial	GN11 2026-11-26	codegen only	218 -> 205
+app/client/ui_cpit.cpp	0x5821C0	partial	GN12 2026-11-26	codegen only	now exact
+app/client/ui_group.cpp	0x5946D0	partial	GN12 2026-11-26	codegen only	10 -> 5
+app/client/emote_data.cpp	0x7E6860	order	B13 2026-11-26	codegen only	block placement of the stop block (switch default and t > 1 share it); every statement present (319/319 rows); exact now. The queue's element type is not int (the file's own deque copies), same bytes
+app/client/fontsys.cpp	0x6D5170	order	B13 2026-11-26	codegen only	same stores (Width..Scale through a sub-object pointer edi = this + 0x2B4 in the client, through esi here); same constants and offsets
+app/client/ui_mfd.cpp	0x5BCE50	shape	B13 2026-11-26	codegen only	421/431 rows: the client duplicates the string destructor's epilogue (6 rows) and orders the minutes blocks minutes != 0 first; same formats, same stores to line.Text, same delete of an allocated string; line in ebx vs esi
+app/client/ui_slot_scut.cpp	0x6309F0	shape	B13 2026-11-26	codegen only	the extra call is _Tree::begin() out of line for erase's unused return value (no side effect), the client dead-inlines it
+app/client/linebox.cpp	0x6E0350	order	B13 2026-11-26	codegen only	scheduling of the -extent.Z integer copies and of the NumLines load before the loop counter is cleared; same corners, lines and widths
+app/client/ui_faction.cpp	0x58DC20	register	B13 2026-11-26	codegen only	a consistent permutation of registers and frame slots (reputation esi/+0x28 vs ebx/+0x14, the others shifted); same reads, calls and arguments
+app/client/inv_trade_render.cpp	0x68FE10	order	B13 2026-11-26	codegen only	the item->Unknown14 arm of the name ?: is placed after the function end in the client; register choice in the owned / slots and string-allocator rows; same arguments
+app/client/ui_guild.cpp	0x81AEB0	order	B13 2026-11-26	codegen only	one register-order row left ([ecx+eax] for the cleared selection name's terminator); note the client itself sorts members with wcscoll on narrow strings (kept as the client has it)
+app/client/influence.cpp	0x7E87C0	order	FB7 2026-11-26	codegen only	raw 33 -> 10, every frame slot the client's; left r61 only: the three FogColorR pushes and lea ecx sit 5 rows later than the client's among sky_color's fild / fmul / fstp (an 80-unit scheduling chunk boundary 4 units off); same nine INI reads into the same members, sky_color = (r, g, b) / 255, same call arguments; exact with 4 unreferenced labels (diagnostic, not landed)
+app/client/ui_class.cpp	0x574710	register	FB7 2026-11-26	codegen only	register 15 -> 5; left: the first dialog string's inline _Eos loads _Ptr after storing _Len where the client loads it before (no aliasing: the same string); the four literals reach CharacterViewClass::Unknown_67C920 in the client's order through the inline Unknown_Dialog; 31 dead size reads removed
+app/client/client.cpp	0x726100	inline-budget	FB8 2026-11-26	codegen only	residue 61 unchanged (3 batches, 87 forms); client 0x726444..0x7266B0 re-read: 0x831340 called with (-1, -1, -1, a null RefCountPtr, -1, -1, -1, 0, 0, 1, 0, 0, Null Item, empty, empty), HashNodeClass(obj, -1), the node flag 0x20, Add, then the four temporaries destroyed in the client order; every form differs only in which std::string helper is inline (assign(ptr,n) / _Tidy(1) of the Null Item temporary called in the client, inline or both-out in ours)
+app/client/ui_group.cpp	0x596770	register	FB8 2026-11-26	codegen only	residue 69 -> 11, 382 / 382 rows, the client call set in both std::string temporaries with no dead read (the i-th group member read through one inline accessor in the second loop); left r8: the first loop compare(0, _Len, name, strlen(name)) has the same four arguments, the client loads _Len after pushing the length and pushes the strlen eax for the 0 (9 rows); r16: group pointer in eax / ecx (2 rows)
+app/client/sbaseview.cpp	0x69D030	literal	A1 2026-11-26	codegen only (stale: exact)	session 3
+app/client/sbaseview.cpp	0x6A0590	frame	A1 2026-11-26	codegen only	session 3
+app/client/sbaseview.cpp	0x6A1180	register	A1 2026-11-26	codegen only	session 3
+app/client/ui_avatar_cust.cpp	0x54EC30	register	A1 2026-11-26	codegen only	session 3
+app/client/ui_avatar_cust.cpp	0x54F390	shape	A1 2026-11-26	codegen only	session 3
+app/client/ui_avatar_cust.cpp	0x550A10	register	A1 2026-11-26	codegen only	session 3
+app/client/ui_avatar_cust.cpp	0x54E690 0x54E7F0 0x54E950 0x54EAD0 0x54DFE0 0x54F6F0	register	A1 2026-11-26	codegen only (stale: exact)	session 3
+app/client/ui_avatr.cpp	0x55BAC0	inline-budget	A1 2026-11-26	codegen only	session 3
+app/client/unknown_62a7c0.cpp	0x62AA20	shape	A1 2026-11-26	codegen only	session 3
+app/client/ui_registration.cpp	0xB85F08	data	A2 2026-11-26	bug fixed (RegistrationPages end NULLs)	session 3
+app/client/co.cpp	0x6FD7A0	rel	A2 2026-11-26	codegen only (matches 0xBDADC0)	session 3
+app/client/../packets/pkmessageline.cpp	0x89D760	lit	A2 2026-11-26	open (placement: duration.h __FILE__)	session 3
+app/client/lookuptable.cpp	0x489370	rel	A2 2026-11-26	codegen only	session 3
+app/client/co.cpp	0x7058C0	rel	A2 2026-11-26	false (misplaced ??_G credit)	session 3
+app/client/fontdatabase.cpp	0x6C1500	frame	A3 2026-11-26	codegen only	session 3
+app/client/fontdatabase.cpp	0x6C2A10	register	A3 2026-11-26	codegen only	session 3
+app/client/fontdatabase.cpp	0x6C3030	inline-budget	A3 2026-11-26	codegen only	session 3
+app/client/fontdatabase.cpp	0x6C38F0	register	A3 2026-11-26	codegen only	session 3
+app/client/fontdatabase.cpp	0x6BE520 0x6C1AA0 0x6C1EC0 0x6BFD00 0x6C3D40 0x6C55B0 0x6C4F50	mention	A3 2026-11-26	codegen only (stale: exact)	session 3
+app/client/eff_line.cpp	0x6E6030	stack slots	A3 2026-11-26	codegen only	session 3
+app/client/ui_radio_admin.cpp	0x5E5360	inline-budget	A3 2026-11-26	codegen only	session 3
+app/client/unknown_7979a0.cpp	0x7987F0	float order	A3 2026-11-26	bug fixed (x87 order)	session 3
+app/client/unknown_7979a0.cpp	0x7981B0	float order	A3 2026-11-26	open (rows 1-2) -> closed by a later row (session 5, c1)	session 3
+app/client/ui_ship_cust.cpp	0x61A4D0	inline-budget	B15 2026-11-26	codegen only	session 3
+app/client/cameraeffects.cpp	0x6E2CC0	order	B15 2026-11-26	codegen only	session 3
+app/client/cammod_chase.cpp	0x79BFC0	order	B15 2026-11-26	codegen only	session 3
+app/client/ui_mfd_extended_context_harvestable.cpp	0x5C0350	shape	B15 2026-11-26	codegen only	session 3
+app/client/ship_pip.cpp	0x80CA30	frame	B15 2026-11-26	codegen only	session 3
+app/client/ui_analyze.cpp	0x5443F0	inline-budget	B14 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_analyze.cpp	0x5439F0	order	B14 2026-11-26	codegen only	session 3
+app/client/ui_analyze.cpp	0x5458B0	order	B14 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_analyze.cpp	0x545190	shape	B14 2026-11-26	codegen only (now exact; case table permutation)	session 3
+app/client/ui_analyze.cpp	0x544D80	inline-budget	B14 2026-11-26	codegen only	session 3
+app/client/ui_analyze.cpp	0x545610	inline-budget	B14 2026-11-26	codegen only	session 3
+app/client/client.cpp	0x726100	inline-budget	FB9 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_group.cpp	0x5946D0	register	FB9 2026-11-26	codegen only (now exact)	session 3
+app/client/html/htmlview.cpp	0x7710D0	shape	FB9 2026-11-26	codegen only	session 3
+app/client/ambientsoundmanager.cpp	0x435610 0x434C60 0x435390 0x435E50 0x435F80	test-plan diff	A6 2026-11-26	codegen only (exact; the dwell time, not code)	session 3
+app/client/avatar.cpp	0x7854B0	test-plan diff	A6 2026-11-26	codegen only (exact; head look RNG timing)	session 3
+app/client/ui_starbase.cpp	0x634140	test-plan diff	A6 2026-11-26	codegen only (Load_Section call sites)	session 3
+app/client/ui_combobox.cpp	0x5789E0	args	A4 2026-11-26	bug fixed (Init got the owner, the client passes the SClient)	session 3
+app/client/fp_tt.cpp	0x449EA0	args	A4 2026-11-26	codegen only	session 3
+app/client/mainview.cpp	0x50DB20	args	A4 2026-11-26	codegen only	session 3
+app/client/expr_math_builder.h	0x4CFB00	args	A4 2026-11-26	codegen only	session 3
+app/client/ui_inv.cpp	0x59FE30	args	A4 2026-11-26	codegen only	session 3
+app/client/co_player_relationship.cpp	0x70B450	args	A4 2026-11-26	codegen only	session 3
+app/client/ui_registration.cpp	0x5FBD30	args	A4 2026-11-26	codegen only	session 3
+app/client/unknown_474530.cpp	0x474B30	args	A4 2026-11-26	codegen only	session 3
+app/client/cpacket.cpp	0x73B150	args	A4 2026-11-26	codegen only	session 3
+app/client/unknown_7979a0.cpp	0x7981B0	float order	A5 2026-11-26	bug fixed (rows 1-2 x87 order; raw 4 codegen left)	session 3
+app/client/avatar.cpp	0x783B50	register	FB11 2026-11-26	codegen only (now exact)	session 3
+app/client/sclient.cpp	0x74CA90	inline-budget	FB11 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_space_lights.cpp	0x586F60	order	B16 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_item_examination_description.cpp	0x534CA0	inline-budget	B16 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_mfdm.cpp	0x5C25C0	order	B16 2026-11-26	codegen only	session 3
+app/client/ui_friends.cpp	0x5913E0	inline-budget	B16 2026-11-26	codegen only	session 3
+app/client/unknown_58ae90	0x58AE90	inline-budget	B16 2026-11-26	codegen only	session 3
+app/client/unknown_75b7b0.cpp	0x75BB50	inline-budget	B16 2026-11-26	codegen only	session 3
+app/client/ui_registration.cpp	0x5FBD30	inline-budget	FB10 2026-11-26	codegen only	session 3
+app/client/ui_registration.cpp	0x600000	inline-budget	FB10 2026-11-26	codegen only	session 3
+app/client/ui_friends.cpp	0x58FBA0	inline-budget	B17 2026-11-26	bug fixed (the 0x18 packet destroyed after Send_Packet, as the client; no visible effect)	session 3
+app/client/ui_friends.cpp	0x5913E0	inline-budget	B17 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_analyze.cpp	0x544D80	inline-budget	B17 2026-11-26	codegen only	session 3
+app/client/ui_friends.cpp	0x5908B0	register	B17 2026-11-26	codegen only	session 3
+app/client/ui_line_display.cpp	0x5AA540 0x5AADA0	rel data	AT1 2026-11-26	open (delta-type ID numbering order differs from the client; IDs stay unique) -> closed by a later row (session 5, c1)	session 3
+app/client/ui_line_display.cpp	0x5AA540 0x5AADA0	rel data	A8 2026-11-26	bug fixed on wt/A8 (unlanded: needs tools/re/auxroots.py)	session 3
+app/client/ui_cpit.cpp	0x585090	rel data	A8 2026-11-26	bug fixed (Delta ID order)	session 3
+app/client/ui_cpit.cpp	0x5821C0	register	A8 2026-11-26	codegen only (stays exact)	session 3
+app/client/gd_buffgadg.cpp	0x6661F0	register	B18 2026-11-26	codegen only	session 3
+app/client/../shared/unknown_445740.cpp	0x446E60	shape	B18 2026-11-26	codegen only (now exact)	session 3
+app/client/target_generator_summary.cpp	0x84BE60	register	B18 2026-11-26	codegen only	session 3
+app/client/sbase_info.cpp	0x6974F0	register	B18 2026-11-26	codegen only	session 3
+app/client/galaxy_map_pip.cpp	0x5404E0	inline-budget	B18 2026-11-26	codegen only	session 3
+app/client/ui_attrb.cpp	0x547FD0	inline-budget	B18 2026-11-26	codegen only	session 3
+app/client/galaxy_map_pip.cpp	0x5404E0	inline-budget	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_attrb.cpp	0x547FD0	inline-budget	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/gd_buffgadg.cpp	0x6661F0	register	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_ship_cust.cpp	0x61A4D0	inline-budget	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_mfdm.cpp	0x5C25C0	order	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_analyze.cpp	0x544D80	inline-budget	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/ui_dynamicwindow.cpp	0x58AE90	inline-budget	GN 2026-11-26	codegen only (now exact)	session 3
+app/client/shiputils.cpp	0x812390	-	FB14 2026-11-27	codegen only (now exact)	session 4
+app/client/cameraeffects.cpp	0x6E2CC0	shape	FB12 2026-11-27	codegen only (now exact)	session 4
+app/client/unknown_6cce60.cpp	0x6CDBC0	inline-budget	FB12 2026-11-27	codegen only (now exact)	session 4
+app/client/env_map_manager.cpp	0x760770	-	FB15 2026-11-27	codegen only (now exact)	session 4
+app/client/pdaint.cpp	0x693E70	shape	FB15 2026-11-27	codegen only (open, parked)	session 4
+app/shared/unknown_46c730.cpp	0x46F120	shape	FB13 2026-11-27	open (length-sum association at 3 of 9 sites; codegen otherwise) -> closed by a later row (session 5, c1)	session 4
+app/shared/proj_man.cpp	0x493620	shape	B19 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_option_control_keys.cpp	0x5CA9F0	register	B19 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_symbolchat.cpp	0x64A9B0	register	B19 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_avsel.cpp	0x55F140	register	B19 2026-11-27	codegen only (open, parked)	session 4
+app/shared/enbassetmgr.cpp	0x48CB40	register	B19 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_scut.cpp	0x6120E0	register	B19 2026-11-27	codegen only (open, parked)	session 4
+app/shared/split_string.cpp	0x4F9D90	inline-budget	B20 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_radio_admin.cpp	0x5E5360	inline-budget	B20 2026-11-27	codegen only (open, parked)	session 4
+app/client/nav_list_line_draw.cpp	0x7B9DC0	inline-budget	B20 2026-11-27	codegen only (open, parked)	session 4
+app/shared/unknown_499180.cpp	0x4991F0	order	B20 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_talkt.cpp	0x64C8D0	inline-budget	B20 2026-11-27	codegen only (open, parked)	session 4
+app/client/ui_talkt.cpp	0x64CC90	inline-budget	B20 2026-11-27	codegen only (open, parked)	session 4
+app/client/fontsys.cpp	0x6D5170	order	B21 2026-11-27	codegen only (open, 2 rows)	session 4
+app/client/sbaseview.cpp	0x6A0590	-	FB16 2026-11-27	codegen only (now exact)	session 4
+app/client/ui_avatar_cust.cpp	0x550A10	-	FB16 2026-11-27	codegen only (now exact)	session 4
+app/shared/unknown_46c730.cpp	0x46F120	shape	B22 2026-11-27	bug fixed (length-sum association, 3 of 9 sites; B-29)	session 4
+app/client/ui_avsel.cpp	0x55D060	-	FB17 2026-11-27	codegen only (now exact)	session 4
+app/shared/px.cpp	0x44C900	register	FB17 2026-11-27	codegen only (open, 3 rows)	session 4
+-	0x4733C0	-	A11 2026-11-27	faithful client bug kept (B-30: unmasked x = i + 1 reads heights[Count])	session 4
+app/shared/land.cpp	0x473290	-	A11 2026-11-27	codegen only (exact)	session 4
+app/shared/unknown_46c730.cpp	0x470F80	field-offset	A11 2026-11-27	no behaviour difference (indices in range)	session 4
+app/client/ui_starbase.cpp	0x63AC60	-	FB18 2026-11-27	codegen only (now exact)	session 4
+app/client/ui_starbase.cpp	0x6366A0	order	FB18 2026-11-27	codegen only (open, parked)	session 4
+app/common/stredit.cpp	0x84AAD0	shape	FB19 2026-11-27	codegen only (now exact)	session 4
+app/client/galaxy_map_render.cpp	0x7AD850	inline-budget	FB19 2026-11-27	codegen only (now exact)	session 4
+app/shared/unknown_46c730.cpp	0x470F80	field-offset	A12 2026-11-27	codegen only (proved by execution)	session 4
+app/client/camctrl_takeoff.cpp	0x796440	field-offset	A12 2026-11-27	codegen only (proved by execution)	session 4
+app/client/fontdatabase.cpp	0x6C1500	frame	FB20 2026-11-27	codegen only (now exact)	session 4
+app/client/ui_chat_panel.cpp	0x565390	inline-budget	FB20 2026-11-27	codegen only (now exact)	session 4
+-	0x6FF7A0	frame	FB21 2026-11-27	codegen only	session 5
+-	0x6C3030	inline budget	FB21 B34 2026-11-27	codegen only	session 5
+-	0x713670	register	FB21 2026-11-27	codegen only	session 5
+-	0x767F50	register	B23 2026-11-27	codegen only	session 5
+-	0x611300	register	B23 2026-11-27	codegen only	session 5
+app/starmap_pip.cpp	0x7C2850	register	B23 FB23 2026-11-27	codegen only (exact)	session 5
+-	0x6FF4B0	inline budget	B26 2026-11-27	codegen only	session 5
+app/ui_avatar_cust.cpp	0x54F390	shape	B24 2026-11-27	codegen only (exact)	session 5
+-	0x437C30	inline budget	B24 2026-11-27	codegen only	session 5
+-	0x75FB00	order	B24 2026-11-27	codegen only	session 5
+app/ui_scut.cpp	0x6129C0	inline budget	B25 2026-11-27	codegen only (exact)	session 5
+-	0x6C38F0	register	B25 FB23 2026-11-27	codegen only	session 5
+-	0x611710	register	B25 2026-11-27	codegen only	session 5
+app/rs_list.cpp	0x45AD90	register	FB22 2026-11-27	codegen only (exact)	session 5
+-	0x4991F0	float order	FB22 2026-11-27	bug fixed (plane divisor / Range sums associated as the client: a last-bit difference in the slope test at 24-bit x87; 1 commuted product left, codegen)	session 5
+app/stars.cpp	0x4829E0	register	B27 2026-11-27	codegen only (exact)	session 5
+app/ui_friends.cpp	0x5908B0	register	B27 2026-11-27	faithful client quirk kept (narrow strings to wcscoll: friends sorted by wide collation of byte pairs; B-33) (exact)	session 5
+app/galaxy_map_render.cpp	0x7A83D0	register	B27 2026-11-27	codegen only (exact)	session 5
+app/scriptedmovie.cpp	0x805420	frame	B28 2026-11-27	codegen only (exact)	session 5
+-	0x6A4020	order	B28 FB23 2026-11-27	codegen only	session 5
+app/cpacket.cpp	0x73CC90	shape	B29 2026-11-27	codegen only (exact)	session 5
+app/ui_vault.cpp	0x657430	order	B29 2026-11-27	codegen only (exact)	session 5
+app/ui_pda_cargo.cpp	0x5CFE40	inline budget	B29 2026-11-27	codegen only (exact)	session 5
+app/sbaseview.cpp	0x6A1180	register	B30 2026-11-27	codegen only (exact)	session 5
+app/ui_option_control_keys.cpp	0x5CA9F0	register	B30 2026-11-27	codegen only (exact)	session 5
+-	0x55F140	register	B30 2026-11-27	codegen only	session 5
+app/ui_radio_admin.cpp	0x5E5360	inline budget	B31 2026-11-27	codegen only (exact)	session 5
+app/nav_list_line_draw.cpp	0x7B9DC0	inline budget	B31 2026-11-27	codegen only (exact)	session 5
+-	0x64A9B0	register	B31 2026-11-27	codegen only	session 5
+app/enbassetmgr.cpp	0x48CB40	register	B32 2026-11-27	codegen only (exact)	session 5
+-	0x794A90	register	B32 2026-11-27	codegen only	session 5
+-	0x493620	shape	B32 2026-11-27	faithful client leak kept (a SpecialRenderInfoClass allocated, never used or freed)	session 5
+app/ui_scut.cpp	0x6120E0	register	B33 2026-11-27	codegen only (exact)	session 5
+-	0x64CC90	inline budget	B33 FB25 2026-11-27	codegen only	session 5
+-	0x4F9D90	inline budget	B33 2026-11-27	codegen only	session 5
+app/client_item_property_builder.cpp	0x522860	inline budget	B34 2026-11-27	codegen only (exact)	session 5
+-	0x7AD090	inline budget	B34 2026-11-27	codegen only	session 5
+-	0x76A7B0	shape	B35 2026-11-27	codegen only (exact)	session 5
+-	0x4DC310	shape	B35 2026-11-27	codegen only (exact)	session 5
+-	0x473780 0x473BC0	shape	B35 2026-11-27	codegen only	session 5
+app/ui_avatr.cpp	0x55BAC0	inline budget	FB24 2026-11-27	codegen only (exact)	session 5
+app/camctrl_takeoff.cpp	0x796440	field-offset	FB24 2026-11-27	codegen only (exact)	session 5
+app/ui_avatr.cpp	0x557290	functional	B36 2026-11-27	codegen only (exact: the D64 entry proved)	session 5
+app/client/unknown_7e3a20.cpp	0x7E3A20 0x5ACB80 0x574710 0x6366A0	register / order	B36 2026-11-27	codegen only	session 5
+-	0x5ECEF0	shape	B37 2026-11-27	codegen only (exact)	session 5
+-	0x744260	shape	B37 2026-11-27	codegen only	session 5
+-	0x56B700	register	B37 2026-11-27	bug fixed (the channel rejoin request wrote the name at +0x14 / " " at +0x24, the client +0x24 / +0x34: saved channels did not rejoin; B-32, UI-08)	session 5
+-	0x81C380	inline budget	B38 2026-11-27	codegen only (exact)	session 5
+-	0x488500	inline budget	B38 2026-11-27	codegen only (exact)	session 5
+-	0x4B8A20	inline budget	B38 2026-11-27	codegen only	session 5
+-	0x5D6EE0	inline budget	B38 2026-11-27	codegen only	session 5
+-	0x64D770 0x64C8D0	inline budget	FB25 2026-11-27	codegen only (exact)	session 5
+-	0x734130	B-31 path	A15 2026-11-27	codegen only (B-31 not ours: Net-7 position error)	session 5
+app/client/unknown_75b7b0.cpp	0x75B8F0	fpu	FN 2026-12-04	bug fixed	the cross length summed (Y2+X2)+Z2 and the dot (Z+Y)+X, the client (Z2+Y2)+X2 and (Y+X)+Z: another rounding of the planet phase's sine / cosine; statement sums give the client's x87 code (residue 11 -> 4, the cosine through a float slot left)
+app/wwudp/cordcon.cpp	0x850C70	frame	FN 2026-12-04	codegen only	CordCon::write against the pseudocode: State / 0xC800 / IsClosed / mode-4 unsent purge, 200-byte records, Seq / flags (1 fragmented, 2 first) / priority, push_back, LastWrite, QueuedMessageCount: the client's; frame 0x38 vs 0x3C
+app/wwudp/cordcon.cpp	0x8551F0	inline-budget	FN 2026-12-04	codegen only	CordCon::buildHeader against the pseudocode: type 4/5, session / counter / zero, kind-2 run acks to Expected-2, kind 0 / 1 entries (8 acks, 32 resends), flags 2 for State 2/4 and 1 for entries, count, quality, list: the client's
+app/wwudp/cordcon.cpp	0x851AE0	register	FN 2026-12-04	codegen only	behaudit lit/rel/imm/fpu/args on the run head: no open row; statement-level check in the file's notes (kinds 0/1/2, dup ack), residue 19 register
+app/client/camctrl_takeoff.cpp	0x796920	order	FN 2026-12-04	codegen only	the tail's row-0 sum takes c*M01 before s*M02 (the client the other way): two products then the translation, commutative, the same value
+app/client/camctrl_tractor.cpp	0x797570	shape	FN 2026-12-04	codegen only	re-read against the pseudocode: phases 2/3, 15000 ms, the radius test (r2 + d2 <= len2 returns), !ship -> 3, +1000, TargetID: the client's
+app/client/ui_shipcust.cpp	0x621390	register-only	FN 2026-12-04	codegen only	re-read against the pseudocode: the assert, decal-1 / 0x7FFFFFF, two DecalStructs (1, 2) with white, Unknown_80E8C0: the client's
+app/client/unknown_phoneme.cpp	0x7917B0	shape	FN 2026-12-04	codegen only	re-read: the letter's group scanned last to first with strnicmp, Shapes as signed chars: the client's
+app/client/shortcut_range_gauge.cpp	0x6A4020	order-only	FN 2026-12-04	codegen only	the turn's product (t * 0.002) * (1 - d / r): two factors commute, the client's grouping
