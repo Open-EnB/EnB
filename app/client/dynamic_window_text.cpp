@@ -20,28 +20,28 @@
 
 
 
-RefCountPtr<DynamicWindowTextClass> DynamicWindowTextClass::Create(const std::string &font_name, const std::string &text, unsigned int flags)
+RefCountPtr<TextDynamicWindow> TextDynamicWindow::Create(const std::string &font_name, const std::string &text, unsigned int flags)  // NAME 2 builder [font_name 5 assert, text 2, flags 2]: FAIL_IF font_name.empty(), FontSys initial text and window flags
 {
 	FAIL_IF(font_name.empty()) return NULL;
 
 	RefCountPtr<FontSys> font = Create_NEW(new FontSys(font_name.c_str(), 0, text.c_str()));
 	FAIL_IF(!font) return NULL;
 
-	return Create_NEW(new DynamicWindowTextClass(font, flags));
+	return Create_NEW(new TextDynamicWindow(font, flags));
 }
 
-DynamicWindowTextClass::DynamicWindowTextClass(const RefCountPtr<FontSys> &font, unsigned int flags) :
+TextDynamicWindow::TextDynamicWindow(const RefCountPtr<FontSys> &font, unsigned int flags) :
 	RenderObjectDynamicWindow(flags),
 	Font(font)
 {
 	Set_Render_Object(font);
 }
 
-DynamicWindowTextClass::~DynamicWindowTextClass()
+TextDynamicWindow::~TextDynamicWindow()
 {
 }
 
-void DynamicWindowTextClass::Set_Text(const std::string &text)
+void TextDynamicWindow::Set_Text(const std::string &text)  // NAME 5 thunk confirmed [text 2]: 0x51D690, FontSys::Change_Text
 {
 	FAIL_IF(!Font) return;
 	Font->Change_Text(text.c_str(), 0);
@@ -53,6 +53,6 @@ void DynamicWindowTextClass::Set_Text(const std::string &text)
 **
 **	Client 0x51D290-0x51D74D: Create 0x51D290 (FAIL_IF 'font_name.empty()' on line 25, '!font' on 28; the
 **	constructor inlined), the constructor 0x51D500, deleting destructor 0x51D5D0, destructor 0x51D600,
-**	Set_Text 0x51D690 (FAIL_IF '!Font' on 46), then the template instances Create_NEW<DynamicWindowTextClass>
+**	Set_Text 0x51D690 (FAIL_IF '!Font' on 46), then the template instances Create_NEW<TextDynamicWindow>
 **	0x51D700 and ~RefCountPtr<FontSys> 0x51D730.
 */

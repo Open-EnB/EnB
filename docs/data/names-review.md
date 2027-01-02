@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5415 | 211 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5421 | 211 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 5840 | 25 |
-| 2 | one namer's description of what it is or does | 16551 | 2870 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15785 | 3990 |
+| 3 | two models agree, and the name follows the conventions | 5839 | 25 |
+| 2 | one namer's description of what it is or does | 16570 | 2870 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 15783 | 3988 |
 
 ## For review (score 3 and below)
 
@@ -1630,8 +1630,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Add_Object` | `app/client/dynamic_window_class.h:34` | neutral: the overload's type, the same code |
 | 1 | `Remove_Object` | `app/client/dynamic_window_class.h:37` | neutral: the overload's type |
 | 1 | `flags` | `app/client/dynamic_window_icon.h:28` | neutral: parameter of IconDynamicWindow |
-| 1 | `Create` | `app/client/dynamic_window_icon.h:31` | as DynamicWindowTextClass's |
-| 1 | `flags` | `app/client/dynamic_window_icon.h:31` | as DynamicWindowTextClass's |
+| 1 | `Create` | `app/client/dynamic_window_icon.h:31` | as TextDynamicWindow's |
+| 1 | `flags` | `app/client/dynamic_window_icon.h:31` | as TextDynamicWindow's |
 | 1 | `Unknown_51A9C0` | `app/client/dynamic_window_move.cpp:30` | neutral |
 | 1 | `Unknown_AFB794Class` | `app/client/dynamic_window_move.cpp:33` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/dynamic_window_move.cpp:67` | untagged neutral name |
@@ -1672,15 +1672,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `robj` | `app/client/dynamic_window_render_object.h:102` | neutral: parameter of Replace_Render_Object |
 | 1 | `Update_Bounds` | `app/client/dynamic_window_render_object.h:103` | neutral: thunk miss |
 | 1 | `robj` | `app/client/dynamic_window_render_object.h:103` | neutral: parameter of Update_Bounds |
-| 1 | `font` | `app/client/dynamic_window_text.h:26` | neutral: parameter of DynamicWindowTextClass |
-| 1 | `flags` | `app/client/dynamic_window_text.h:26` | neutral: parameter of DynamicWindowTextClass |
-| 1 | `Create` | `app/client/dynamic_window_text.h:29` | font_name the FAIL_IF's |
-| 1 | `text` | `app/client/dynamic_window_text.h:29` | font_name the FAIL_IF's |
+| 1 | `font` | `app/client/dynamic_window_text.h:26` | neutral: parameter of TextDynamicWindow |
+| 1 | `flags` | `app/client/dynamic_window_text.h:26` | neutral: parameter of TextDynamicWindow |
 | 1 | `Unknown84_0C` | `app/client/dynamic_window_toggle.cpp:94` | untagged neutral name |
 | 1 | `State` | `app/client/dynamic_window_toggle.h:33` | what it holds |
-| 1 | `Create` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
-| 1 | `collection` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
-| 1 | `flags` | `app/client/dynamic_window_toggle.h:39` | as DynamicWindowTextClass's |
+| 1 | `Create` | `app/client/dynamic_window_toggle.h:39` | as TextDynamicWindow's |
+| 1 | `collection` | `app/client/dynamic_window_toggle.h:39` | as TextDynamicWindow's |
+| 1 | `flags` | `app/client/dynamic_window_toggle.h:39` | as TextDynamicWindow's |
 | 1 | `Unknown_18` | `app/client/eff_attach.cpp:41` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_attach.cpp:56` | untagged neutral name |
 | 1 | `robj` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
@@ -17748,6 +17746,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MultiLineTextDynamicWindow::Split_Lines` | `app/client/dynamic_window_multi_line_text.cpp:309` | builder |
 | 2 | `width` | `app/client/dynamic_window_multi_line_text.cpp:309` | builder: parameter of MultiLineTextDynamicWindow::Split_Lines |
 | 2 | `split` | `app/client/dynamic_window_multi_line_text.cpp:329` | builder |
+| 2 | `line_element` | `app/client/dynamic_window_multi_line_text.cpp:344` | builder: the text window for one visible line |
 | 2 | `MultiLineTextDynamicWindow::Scroll_Up` | `app/client/dynamic_window_multi_line_text.cpp:377` | builder |
 | 2 | `MultiLineTextDynamicWindow::Scroll_Down` | `app/client/dynamic_window_multi_line_text.cpp:396` | builder |
 | 2 | `MultiLineTextDynamicWindow::Position_Lines` | `app/client/dynamic_window_multi_line_text.cpp:405` | builder |
@@ -17804,7 +17803,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `position` | `app/client/dynamic_window_render_object.h:98` | builder: parameter of Set_Position |
 | 2 | `position` | `app/client/dynamic_window_render_object.h:100` | builder: parameter of Fit_Size |
 | 2 | `size` | `app/client/dynamic_window_render_object.h:100` | builder: parameter of Fit_Size |
+| 2 | `TextDynamicWindow::Create` | `app/client/dynamic_window_text.cpp:23` | builder: FAIL_IF font_name.empty(), FontSys initial text and window flags |
+| 2 | `text` | `app/client/dynamic_window_text.cpp:23` | builder: parameter of TextDynamicWindow::Create |
+| 2 | `flags` | `app/client/dynamic_window_text.cpp:23` | builder: parameter of TextDynamicWindow::Create |
+| 2 | `text` | `app/client/dynamic_window_text.cpp:44` | builder: parameter of TextDynamicWindow::Set_Text |
 | 2 | `dynamic_window_text.h` | `app/client/dynamic_window_text.h:15` | d24: header name assumed from the client's dynamic_window_text.cpp |
+| 2 | `Create` | `app/client/dynamic_window_text.h:29` | builder: FAIL_IF font_name.empty(), FontSys initial text and window flags |
+| 2 | `text` | `app/client/dynamic_window_text.h:29` | builder: parameter of Create |
+| 2 | `flags` | `app/client/dynamic_window_text.h:29` | builder: parameter of Create |
+| 2 | `text` | `app/client/dynamic_window_text.h:30` | builder: parameter of Set_Text |
 | 2 | `texture` | `app/client/dynamic_window_toggle.cpp:113` | builder |
 | 2 | `dynamic_window_toggle.h` | `app/client/dynamic_window_toggle.h:16` | d24: header name assumed from the client's dynamic_window_toggle.cpp |
 | 2 | `texture_names` | `app/client/dynamic_window_toggle.h:39` | the FAIL_IFs' |
@@ -22660,6 +22667,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `arg2` | `app/client/ui_dynamicwindow.cpp:302` | builder: parameter of DynamicWindowInterface::Add_Gadget |
 | 2 | `DynamicWindowInterface::Unknown84_0C` | `app/client/ui_dynamicwindow.cpp:313` | builder |
 | 2 | `gadget` | `app/client/ui_dynamicwindow.cpp:313` | builder: parameter of DynamicWindowInterface::Unknown84_0C |
+| 2 | `element` | `app/client/ui_dynamicwindow.cpp:364` | builder: the text element added to the window |
 | 2 | `layout` | `app/client/ui_dynamicwindow.cpp:382` | builder: FillX and FillY use 2 and 4 in HorizontalDynamicWindow::On_Child_Modified |
 | 2 | `element` | `app/client/ui_dynamicwindow.cpp:383` | builder: the text element created |
 | 2 | `DynamicWindowInterface` | `app/client/ui_dynamicwindow.h:27` | builder: client and name what it passes on; level Set_Level's |
@@ -22961,16 +22969,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CloseButton` | `app/client/ui_item_examination.h:45` | builder: the assert's |
 | 2 | `ItemExaminationInterfaceAttributesWindow::ItemExaminationInterfaceAttributesWindow` | `app/client/ui_item_examination_attributes.cpp:9` | builder: what they hold |
 | 2 | `listener` | `app/client/ui_item_examination_attributes.cpp:9` | builder: parameter of ItemExaminationInterfaceAttributesWindow::ItemExaminationInterfaceAttributesWindow |
+| 2 | `title` | `app/client/ui_item_examination_attributes.cpp:16` | builder: the section heading |
 | 2 | `ptr` | `app/client/ui_item_examination_attributes.cpp:33` | builder: what it holds |
 | 2 | `for` | `app/client/ui_item_examination_attributes.cpp:40` | builder: what it holds |
 | 2 | `row` | `app/client/ui_item_examination_attributes.cpp:41` | builder: what it holds |
+| 2 | `label` | `app/client/ui_item_examination_attributes.cpp:57` | builder: the attribute label |
 | 2 | `value_size` | `app/client/ui_item_examination_attributes.cpp:59` | builder: order-fit, provisional (.bss key after the guard); was value_column_size |
+| 2 | `amount` | `app/client/ui_item_examination_attributes.cpp:62` | builder: the displayed attribute value |
+| 2 | `units` | `app/client/ui_item_examination_attributes.cpp:64` | builder: the units next to the value |
 | 2 | `tooltip` | `app/client/ui_item_examination_attributes.cpp:67` | builder |
 | 2 | `ui_item_examination_attributes.h` | `app/client/ui_item_examination_attributes.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_ATTRIBUTES' (interim, D137) |
 | 2 | `Attributes` | `app/client/ui_item_examination_attributes.h:54` | builder: the attributes it shows |
 | 2 | `flags` | `app/client/ui_item_examination_description.cpp:7` | builder: fill both axes, then add the text alignment |
 | 2 | `ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow` | `app/client/ui_item_examination_options.cpp:12` | builder: what they hold |
 | 2 | `listener` | `app/client/ui_item_examination_options.cpp:12` | builder: parameter of ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow |
+| 2 | `title` | `app/client/ui_item_examination_options.cpp:18` | builder: the section heading |
 | 2 | `ptr` | `app/client/ui_item_examination_options.cpp:35` | builder: what it holds |
 | 2 | `for` | `app/client/ui_item_examination_options.cpp:45` | builder: what it holds |
 | 2 | `option` | `app/client/ui_item_examination_options.cpp:46` | builder: the row made for it |
@@ -22978,6 +22991,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `minimum_size` | `app/client/ui_item_examination_options.cpp:66` | builder: order-fit, provisional (.bss key before icon_size, 0x535CB0 passes this to Set_Desired_Size); was min_size |
 | 2 | `button` | `app/client/ui_item_examination_options.cpp:67` | builder: bounds of the toggle passed to Create |
 | 2 | `toggle_icon_size` | `app/client/ui_item_examination_options.cpp:68` | builder: order-fit, provisional (.bss key between minimum_size and the guard); was icon_size |
+| 2 | `label` | `app/client/ui_item_examination_options.cpp:78` | builder: the attribute label |
 | 2 | `tooltip` | `app/client/ui_item_examination_options.cpp:80` | builder |
 | 2 | `ui_item_examination_options.h` | `app/client/ui_item_examination_options.h:16` | d24: header name assumed from the client's ui_item_examination_options.cpp |
 | 2 | `Options` | `app/client/ui_item_examination_options.h:45` | builder: the options it shows |
@@ -23028,11 +23042,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `property` | `app/client/ui_item_examination_property_router.h:76` | builder: parameter of Visit |
 | 2 | `ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow` | `app/client/ui_item_examination_specials.cpp:9` | builder: what they hold |
 | 2 | `listener` | `app/client/ui_item_examination_specials.cpp:9` | builder: parameter of ItemExaminationInterfaceSpecialsWindow::ItemExaminationInterfaceSpecialsWindow |
+| 2 | `title` | `app/client/ui_item_examination_specials.cpp:14` | builder: the section heading |
 | 2 | `ptr` | `app/client/ui_item_examination_specials.cpp:31` | builder |
 | 2 | `for` | `app/client/ui_item_examination_specials.cpp:38` | builder |
 | 2 | `UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass` | `app/client/ui_item_examination_specials.cpp:50` | builder |
 | 2 | `special` | `app/client/ui_item_examination_specials.cpp:50` | builder: parameter of UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass |
 | 2 | `listener` | `app/client/ui_item_examination_specials.cpp:50` | builder: parameter of UIItemExaminationSpecialRowClass::UIItemExaminationSpecialRowClass |
+| 2 | `text` | `app/client/ui_item_examination_specials.cpp:65` | builder: the special property line |
 | 2 | `tooltip` | `app/client/ui_item_examination_specials.cpp:68` | builder |
 | 2 | `ui_item_examination_specials.h` | `app/client/ui_item_examination_specials.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_SPECIALS' (interim, D137) |
 | 2 | `UIItemExaminationSpecialRowClass` | `app/client/ui_item_examination_specials.h:34` | builder |
@@ -23040,6 +23056,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `listener` | `app/client/ui_item_examination_specials.h:34` | builder: parameter of UIItemExaminationSpecialRowClass |
 | 2 | `Specials` | `app/client/ui_item_examination_specials.h:54` | builder |
 | 2 | `ItemExaminationInterfaceTitleWindow::~ItemExaminationInterfaceTitleWindow` | `app/client/ui_item_examination_title.cpp:22` | builder |
+| 2 | `text` | `app/client/ui_item_examination_title.cpp:86` | builder: the tech level subtitle |
 | 2 | `ui_item_examination_title.h` | `app/client/ui_item_examination_title.h:6` | d24: header name assumed from the client's ui_item_examination_title.cpp |
 | 2 | `ItemExaminationInterfaceTitleWindow` | `app/client/ui_item_examination_title.h:24` | builder |
 | 2 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | builder: the assert's |
@@ -32927,8 +32944,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Size` | `app/client/dynamic_window_render_object.h:110` | agree qwen+sonnet: Get_Size's |
 | 3 | `Offset` | `app/client/dynamic_window_render_object.h:111` | agree qwen+sonnet: Set_Position adds it (the model's top-left corner, 0x51D0D0) |
 | 3 | `LayoutOffset` | `app/client/dynamic_window_render_object.h:112` | agree qwen+sonnet: Layout's Fit_Size result |
-| 3 | `DynamicWindowTextClass` | `app/client/dynamic_window_text.h:23` | agree qwen+sonnet: class from file (D24) |
-| 3 | `DynamicWindowTextClass` | `app/client/dynamic_window_text.h:26` | agree qwen+sonnet: 'Font'; the base's |
+| 3 | `TextDynamicWindow` | `app/client/dynamic_window_text.h:26` | agree qwen+sonnet: 'Font'; the base's |
 | 3 | `render_objects` | `app/client/dynamic_window_toggle.cpp:36` | agree qwen+sonnet |
 | 3 | `render_objects` | `app/client/dynamic_window_toggle.cpp:57` | agree qwen+sonnet |
 | 3 | `textures` | `app/client/dynamic_window_toggle.h:40` | agree qwen+sonnet: the FAIL_IF's 'texture' |
@@ -38202,7 +38218,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 467 |
+| assert | 469 |
 | kind not stated (old form) | 211 |
 | rtti | 5 |
 | string | 335 |
@@ -38210,7 +38226,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 170 |
 | thunk B | 3 |
 | thunk C | 21 |
-| thunk confirmed | 3045 |
+| thunk confirmed | 3049 |
 | thunk confirmed (its functions 0x491680-0x491830) | 1 |
 | thunk confirmed (permstr.h) | 2 |
 | thunk confirmed 0x4A4420 and 0x4A4480 | 1 |

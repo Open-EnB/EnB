@@ -46,7 +46,7 @@ public:
 	void Get_Center(Vector2 &center);														// 0x58A640 (MainWindow's; ui_slot_info.cpp's 0x630070)  // NAME 2 [Get_Center, center]: DynamicWindowClass's
 	void Unknown_58ADA0();																	// 0x58ADA0 (FAIL_IF 'Is_Active()'; the gadgets of Unknown94 destroyed)  // NAME 1: neutral (D10)
 	void Update_Layout();																	// 0x58AE70 (MainWindow's)  // NAME 3 agree qwen+sonnet: DynamicWindowClass's
-	static void Add_Text(DynamicWindowClass *window, const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58AE90 (FAIL_IF '!window'; DynamicWindowTextClass::Create(font_name, text, flags | 6))  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [window, font_name]: the FAIL_IF's, Create's
+	static void Add_Text(DynamicWindowClass *window, const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58AE90 (FAIL_IF '!window'; TextDynamicWindow::Create(font_name, text, flags | 6))  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [window, font_name]: the FAIL_IF's, Create's
 	void Add_Text(const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58B160 (FAIL_IF '!MainWindow'; cdecl; ui_starmap.cpp's 'STARMAP_HOW_TO' lines)  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [font_name]: Create's
 
 	RefCountPtr<DynamicWindowClass> MainWindow;												// +0x88 (FAIL_IF '!MainWindow')  // NAME 5 assert: ui_dynamicwindow.cpp l.278

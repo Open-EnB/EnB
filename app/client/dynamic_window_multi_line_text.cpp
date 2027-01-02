@@ -341,7 +341,7 @@ void MultiLineTextDynamicWindow::Split_Lines(float width)  // NAME 2 builder [wi
 	unsigned int shown = 0;
 	for (int i = 0; i < count; i++) {
 		std::string line(split.Get(i));
-		RefCountPtr<DynamicWindowElement> line_element = DynamicWindowTextClass::Create(FontName, line, Flags);
+		RefCountPtr<DynamicWindowElement> line_element = TextDynamicWindow::Create(FontName, line, Flags);  // NAME 2 builder: the text window for one visible line
 
 
 

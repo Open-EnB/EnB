@@ -20,14 +20,14 @@
 
 class FontSys;
 
-class DynamicWindowTextClass : public RenderObjectDynamicWindow  // NAME 3 agree qwen+sonnet: class from file (D24)
+class TextDynamicWindow : public RenderObjectDynamicWindow  // NAME 5 thunk confirmed; was DynamicWindowTextClass
 {
 public:
-	DynamicWindowTextClass(const RefCountPtr<FontSys> &font, unsigned int flags);			// 0x51D500  // NAME 3 agree qwen+sonnet [font 1 neutral, flags 1 neutral]: 'Font'; the base's
-	virtual ~DynamicWindowTextClass();																// +0x04 0x51D600 (deleting 0x51D5D0)
+	TextDynamicWindow(const RefCountPtr<FontSys> &font, unsigned int flags);			// 0x51D500  // NAME 3 agree qwen+sonnet [font 1 neutral, flags 1 neutral]: 'Font'; the base's
+	virtual ~TextDynamicWindow();																// +0x04 0x51D600 (deleting 0x51D5D0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 
-	static RefCountPtr<DynamicWindowTextClass> Create(const std::string &font_name, const std::string &text, unsigned int flags);	// 0x51D290 (FAIL_IF 'font_name.empty()', '!font')  // NAME 1 [Create, text]: font_name the FAIL_IF's
-	void Set_Text(const std::string &text);															// 0x51D690 (FAIL_IF '!Font'; FontSys::Change_Text)  // NAME 1 [Set_Text, text]
+	static RefCountPtr<TextDynamicWindow> Create(const std::string &font_name, const std::string &text, unsigned int flags);	// 0x51D290 (FAIL_IF 'font_name.empty()', '!font')  // NAME 2 builder [font_name 5 assert, text 2, flags 2]: FAIL_IF font_name.empty(), FontSys initial text and window flags
+	void Set_Text(const std::string &text);															// 0x51D690 (FAIL_IF '!Font'; FontSys::Change_Text)  // NAME 5 thunk confirmed [text 2]: 0x51D690
 
 protected:
 	RefCountPtr<FontSys> Font;																// +0x4C (FAIL_IF '!Font')

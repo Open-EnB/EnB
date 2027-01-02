@@ -13,7 +13,7 @@ ItemExaminationInterfaceAttributesWindow::ItemExaminationInterfaceAttributesWind
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
 	Vector2 min_size(120.0f, 40.0f);
 	contents->Set_Desired_Size(min_size);
-	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("ATTRIBUTES_IEI00", "Attributes", 6);
+	RefCountPtr<TextDynamicWindow> title = TextDynamicWindow::Create("ATTRIBUTES_IEI00", "Attributes", 6);  // NAME 2 builder: the section heading
 	contents->Add_Element(title);
 	List = Create_NEW(new VerticalDynamicWindow(6));
 	contents->Add_Element(List);
@@ -54,14 +54,14 @@ ItemAttributeObject::ItemAttributeObject(const RefCountPtr<ClientItemAttributePr
 	Listener(&listener),
 	Gadget(NULL)
 {
-	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("ATTRIBUTE00_IEI00", attribute->Label, 0x12);
+	RefCountPtr<TextDynamicWindow> label = TextDynamicWindow::Create("ATTRIBUTE00_IEI00", attribute->Label, 0x12);  // NAME 2 builder: the attribute label
 	Add_Element(label);
 	static Vector2 value_size(65.0f, 0.0f);	// NAME 2 builder: order-fit, provisional (.bss key after the guard); was value_column_size
 	RefCountPtr<HorizontalDynamicWindow> value = Create_NEW(new HorizontalDynamicWindow(0));
 	value->Set_Desired_Size(value_size);
-	RefCountPtr<DynamicWindowTextClass> amount = DynamicWindowTextClass::Create("ATTRIBUTE00_VAR_IEI00", attribute->Unknown_14() + " ", 0x10);
+	RefCountPtr<TextDynamicWindow> amount = TextDynamicWindow::Create("ATTRIBUTE00_VAR_IEI00", attribute->Unknown_14() + " ", 0x10);  // NAME 2 builder: the displayed attribute value
 	value->Add_Element(amount);
-	RefCountPtr<DynamicWindowTextClass> units = DynamicWindowTextClass::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);
+	RefCountPtr<TextDynamicWindow> units = TextDynamicWindow::Create("ATT00_UNIT_IEI00", attribute->Units, 0x10);  // NAME 2 builder: the units next to the value
 	value->Add_Element(units);
 	Add_Element(value);
 	std::string tooltip = attribute->Get_Tooltip_Text();  // NAME 2 builder

@@ -350,7 +350,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401802	0x4F7EF0	?Get_Signal_Map_Instance@@YAAAVSignalMap@@XZ		5867	off	nested GalaxyMap classes, unsigned keys 2026-12-22	
 0x401807	0x7085D0	?Clone@?$KVTemplatePairClass@W4MfgSubCategoryEnum@@@@UBEPAVKVPairClass@@XZ	?Clone@?$KVPairTemplateClass@W4UnknownB0122CEnum@@@@UBEPAVKVPairClass@@XZ	333	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x40180C	0x48A0E0	?Unlink@GenericNode@@QAEXXZ		333	on		confirmed
-0x401811	0x51D690	?Set_Text@DynamicWindowTextClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z		1135	off		
+0x401811	0x51D690	?Set_Text@TextDynamicWindow@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?Set_Text@DynamicWindowTextClass@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	334	on	t2-class DynamicWindowTextClass->TextDynamicWindow (#873)	confirmed
 0x401816	0x4A4480	??1IncludeRuleSet@@UAE@XZ	??1PolicyIncludeAllClass@@UAE@XZ	335	on	tree-1221 proven class name landed in the source	probable: weak class rename (rescore)
 0x40181B	0x5B8B00	?Peek_Object@UIMeshClass@@QAEPAVRenderObjClass@@XZ		335	on		confirmed
 0x401820	0x884050	?Get_Size@ObjectToObjectEffectPacketClass@@QAEHI@Z		7161	off		
@@ -6408,7 +6408,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40A560	0x755E30	??_G?$DeltaTemplate@W4FormationState@@@@UAEPAXI@Z	??_G?$DeltaTemplateClass@W4FormationState@@@@UAEPAXI@Z	6356	on	class-AX DeltaTemplateClass->DeltaTemplate	confirmed
 0x40A565	0x584A20	?Unknown_584A20@CockpitInterface@@QAEXXZ	?Unknown_584A20@UICpitClass@@QAEXXZ	11765	off	prop	
 0x40A56A	0x8C12C0	??_G?$KVTemplatePairClass@_J@@UAEPAXI@Z	??_G?$KVPairTemplateClass@_J@@UAEPAXI@Z	6359	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
-0x40A56F	0x51D600	??1DynamicWindowTextClass@@UAE@XZ		8795	off		
+0x40A56F	0x51D600	??1TextDynamicWindow@@UAE@XZ	??1DynamicWindowTextClass@@UAE@XZ	6360	on	t2-class DynamicWindowTextClass->TextDynamicWindow (#873)	confirmed
 0x40A574	0x6B35F0	?Remove_Item@GMViewMissionsInterfaceClass@@AAEXXZ	?Remove_Item@Unknown6B2460Class@@AAEXXZ	6361	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x40A579	0x709450	??1?$KVTemplatePairClass@W4ManufacturingValidityEnum@@@@UAE@XZ	??1?$KVPairTemplateClass@W4UnknownB01394Enum@@@@UAE@XZ	6362	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x40A57E	0x88B100	?insert@?$vector@UGroupMemberInfo@@V?$allocator@UGroupMemberInfo@@@std@@@std@@QAEPAUGroupMemberInfo@@PAU3@ABU3@@Z	?insert@?$vector@UGroupServerEntryStruct@@V?$allocator@UGroupServerEntryStruct@@@std@@@std@@QAEPAUGroupServerEntryStruct@@PAU3@ABU3@@Z	6364	on	t2-class GroupServerEntryStruct->GroupMemberInfo; typesearch n6 (thunk order) 13 of 22 prefix groups, expected false 2e-30	confirmed
@@ -10481,6 +10481,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41050A	0x53F4F0	?Unknown_20@GalaxyMapPIPClass@@UAEXH@Z	?Unknown_20@GalaxyMapPipClass@@UAEXH@Z	13844	off	prop	
 0x410514	0x4487A0	?Get_Value@?$KVTemplatePairClass@_N@@UBEPADPADH@Z	?Get_Value_String@?$KVPairTemplateClass@_N@@UBEPADPADH@Z	9016	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x410519	0x536610	?Create_NEW@@YA?AV?$RefCountPtr@VItemOptionObject@@@@PAVItemOptionObject@@@Z	?Create_NEW@@YA?AV?$RefCountPtr@VUIItemExaminationOptionClass@@@@PAVUIItemExaminationOptionClass@@@Z	9017	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
+0x410523	0x51D700	?Create_NEW@@YA?AV?$RefCountPtr@VTextDynamicWindow@@@@PAVTextDynamicWindow@@@Z		9021	on	t2-class DynamicWindowTextClass->TextDynamicWindow (#873)	confirmed
 0x410528	0x42F250	??_H@YGXPAXIHP6EX0@Z@Z		9021	on		probable: untested name outside its near part
 0x41052D	0x70E5A0	??0ClientTurretClass@@QAE@PAVClientClass@@I@Z	??0Unknown70E5A0Class@@QAE@PAVClientClass@@I@Z	9029	on	prop	probable: untested name outside its near part
 0x410532	0x4CB910	?Expr_Math_Sqrt@@YAMABM@Z		8530	off		
@@ -11205,7 +11206,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x411617	0x8A68B0	??0StartAckPacketClass@@QAE@PAVPacketClass@@@Z	??0StartAckPacketClass@@QAE@PAVRawPacketClass@@@Z	9725	on	prop	confirmed
 0x41161C	0x8A3E20	?Encode@StarbaseAvatarRoomChangePacketClass@@UAEPAVPacketClass@@XZ	?Build@Starbase_Room_ChangePacketClass@@UAEPAVRawPacketClass@@XZ	9727	on	prop; prop; sigaudit Build -> Encode	confirmed
 0x41162B	0x8AAF40	?Get_Data_Size@RequestTimePacketClass@@UAEHXZ		9728	on		confirmed
-0x411635	0x51D5D0	??_GDynamicWindowTextClass@@UAEPAXI@Z		14099	off		
+0x411635	0x51D5D0	??_ETextDynamicWindow@@UAEPAXI@Z	??_GDynamicWindowTextClass@@UAEPAXI@Z	9729	on	t2-class DynamicWindowTextClass->TextDynamicWindow (#873)	confirmed
 0x41163A	0x89ED30	??1NavDeletePacketClass@@UAE@XZ		9731	on		confirmed
 0x41163F	0x73A710	?Process_Packet@NavDeletePacketClass@@UAE_NPAX@Z		9731	on		confirmed
 0x411644	0x71E3A0	?find@?$hashtable@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAUControlKeyDefStruct@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@IU?$hash@I@2@U?$select1st@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@@2@U?$equal_to@I@2@V?$allocator@PAUControlKeyDefStruct@@@2@@2@ABI@Z		7932	off	stl30 respell	
@@ -11444,7 +11445,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x411B85	0x89AAC0	?Get_Debug_String@LoginPacketClass@@UAEHPADH@Z	?Print@LoginPacketClass@@UAEHPADH@Z	9943	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x411B8A	0x676C60	??_G?$VectorClass@PAVActionIconClass@@@@UAEPAXI@Z		9943	on	symbols run 2026-12-08: current name in near part	confirmed
 0x411B8F	0x5AA9A0	?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayFont@@@std@@@1@ABQAU21@@Z	?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAULineDisplayStringStruct@@@std@@@1@ABQAU21@@Z	14353	off	stl30 respell; prop	
-0x411B94	0x51D730	??1?$RefCountPtr@VDynamicWindowTextClass@@@@QAE@XZ		7662	off		
+0x411B94	0x51D730	??1?$RefCountPtr@VTextDynamicWindow@@@@QAE@XZ	??1?$RefCountPtr@VDynamicWindowTextClass@@@@QAE@XZ	9944	on	t2-class DynamicWindowTextClass->TextDynamicWindow (#873)	confirmed
 0x411B99	0x43ED30	?Play_2D_Sound@SoundLibrary@@SAPAVAudibleSoundClass@@PBDH@Z	?Play_2D_Sound@SoundLibraryClass@@SAPAVAudibleSoundClass@@PBDH@Z	13671	off	prop	
 0x411B9E	0x864C90	??0GlobalErrorPacketClass@@QAE@PAVPacketClass@@@Z	??0GlobalErrorPacketClass@@QAE@PAVRawPacketClass@@@Z	9945	on	prop	confirmed
 0x411BA3	0x8A2DC0	??_GStarbaseReqPacketClass@@UAEPAXI@Z	??_GStarbaseRequestPacketClass@@UAEPAXI@Z	9946	on	t2-class StarbaseRequestPacketClass->StarbaseReqPacketClass chance 5.1e-12 S15	confirmed
@@ -14607,7 +14608,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4165E5	0x6F2DF0	?Unknown_28@PositionalStateClass@@UAEPAV1@XZ		5611	off		
 0x4165EA	0x7F7E10	??0OptionBoolClass@@QAE@PBD_N@Z	??0BoolOptionStruct@@QAE@PBD_N@Z	12975	on	prop	confirmed
 0x4165F9	0x620A80	?_Buynode@?$_Tree@HU?$pair@$$CBHUStarbaseShipCustGadgetStruct@@@std@@U_Kfn@?$map@HUStarbaseShipCustGadgetStruct@@U?$less@H@std@@V?$allocator@UStarbaseShipCustGadgetStruct@@@3@@2@U?$less@H@2@V?$allocator@UStarbaseShipCustGadgetStruct@@@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z		9923	off		
-0x4165FE	0x51D5D0	??_GDynamicWindowTextClass@@UAEPAXI@Z		14099	off		
+0x4165FE	0x51D5D0	??_GTextDynamicWindow@@UAEPAXI@Z	??_GDynamicWindowTextClass@@UAEPAXI@Z	12976	on	t2-class DynamicWindowTextClass->TextDynamicWindow (#873)	confirmed
 0x416603	0x75F700	?Unknown_75F700@ENBSceneClass@@QAEXABVVector3@@@Z	?Unknown_75F700@MainViewSceneClass@@QAEXABVVector3@@@Z	6141	off	prop	
 0x416608	0x5F2A80	?Unknown_5F2A80@RegistrationInterface@@QAEX_NPAVUIComboBoxClass@@@Z		3941	off		
 0x41660D	0x4E67B0	?Clear@?$VectorClass@VStringClass@@@@UAEXXZ		12977	on		confirmed

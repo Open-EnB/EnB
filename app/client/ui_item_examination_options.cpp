@@ -15,7 +15,7 @@ ItemExaminationInterfaceOptionsWindow::ItemExaminationInterfaceOptionsWindow(Gad
 {
 	Frame = Create_NEW(new BackgroundDynamicWindow("ITEM_EXAMINATION_OPTIONS", 2));
 	RefCountPtr<VerticalDynamicWindow> contents = Create_NEW(new VerticalDynamicWindow(6));
-	RefCountPtr<DynamicWindowTextClass> title = DynamicWindowTextClass::Create("OPTIONS_IEI00", "Options", 0);
+	RefCountPtr<TextDynamicWindow> title = TextDynamicWindow::Create("OPTIONS_IEI00", "Options", 0);  // NAME 2 builder: the section heading
 	contents->Add_Element(title);
 	List = Create_NEW(new VerticalDynamicWindow(6));
 	contents->Add_Element(List);
@@ -75,7 +75,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemOptionProperty> &
 	Toggle->Set_State(option->Unknown_14() ? 1 : 0);
 	Get_Signal_Map_Instance().Add(Toggle.Peek(), this, &ItemOptionObject::On_Toggle_State, ToggleButtonStateEvent());
 	Add_Element(Toggle);
-	RefCountPtr<DynamicWindowTextClass> label = DynamicWindowTextClass::Create("OPTION00_IEI00", option->Label, 0x12);
+	RefCountPtr<TextDynamicWindow> label = TextDynamicWindow::Create("OPTION00_IEI00", option->Label, 0x12);  // NAME 2 builder: the attribute label
 	Add_Element(label);
 	std::string tooltip = option->Get_Tooltip_Text();  // NAME 2 builder
 	if (!tooltip.empty()) {
