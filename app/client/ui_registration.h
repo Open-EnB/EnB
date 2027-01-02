@@ -131,7 +131,7 @@ public:
 	bool GameTimeMode;			// +0x11B (0x5FB9F0: with state 1)	// NAME 2 builder: opened with mode 0x14 (GameTime); was Unknown11B
 	bool Unknown11C;			// +0x11C	// NAME 1 neutral: only cleared
 	bool RegisterAccountMode;			// +0x11D (0x5FB9F0: with state 0; the constructor sets it with state 0x17)	// NAME 2 builder: opened with mode 3; provisional; was Unknown11D
-	bool AccountExpired;			// +0x11E	// NAME 2 builder: set on the expired-account pricing request; was Unknown11E
+	bool AccountExpired;			// +0x11E	// NAME 2 builder: set with status 0xF, "Your Account has expired..."; was Unknown11E
 	RefCountPtr<RenderObjClass> DialogRenderObj;  // NAME 1 [DialogRenderObj]: +0x120 (the page's model, the font manager's key; destructor 0x4740B0)
 	struct tm Today;		// +0x124: today (the constructor's gmtime)	// NAME 2 builder: gmtime at construction; was Unknown124
 	int FocusedField;				// +0x148: the text field with the focus (0x5F8CD0)	// NAME 2 builder: the text field id with the focus; was Unknown148

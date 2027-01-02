@@ -22697,7 +22697,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AccountSiteBoxUp` | `app/client/ui_registration.h:130` | builder: the EA account page question is up; was Unknown11A |
 | 2 | `GameTimeMode` | `app/client/ui_registration.h:131` | builder: opened with mode 0x14 (GameTime); was Unknown11B |
 | 2 | `RegisterAccountMode` | `app/client/ui_registration.h:133` | builder: opened with mode 3; provisional; was Unknown11D |
-| 2 | `AccountExpired` | `app/client/ui_registration.h:134` | builder: set on the expired-account pricing request; was Unknown11E |
+| 2 | `AccountExpired` | `app/client/ui_registration.h:134` | builder: set with status 0xF, "Your Account has expired..."; was Unknown11E |
 | 2 | `tm` | `app/client/ui_registration.h:136` | builder: gmtime at construction; was Unknown124 |
 | 2 | `FocusedField` | `app/client/ui_registration.h:137` | builder: the text field id with the focus; was Unknown148 |
 | 2 | `Subs` | `app/client/ui_registration.h:139` | builder: the SubsInterfaceClass; was Unknown1AC |
