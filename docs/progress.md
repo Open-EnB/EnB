@@ -21,6 +21,7 @@ Newest first within each section. Dates are when the entry was written.
   that verify and pairs_cmp did not show; `Read_Mount_Points` keeps the client's order. sclient's `Is_PVP_Flagged` was wrong and is `Is_PVP_Changed`. `slotrename.py` lists the calls it used to skip in silence.
 - **gadget, input and fontsys named** (nam4, Sonnet medium): `GadgetClass::Remove` (base and override) and `FontSys::Peek_Text` are thunk hits; 3,125 names open in 435 units. ui_registration's stand-in follows `Set_Layer` on the local branch
   stage1/2027-01-01: push it as build/2004-02-05 once #876 is on master, not before (until then the PR check's image part has no comparable image; measured here: 136 bytes left, 0 worse).
+- **Test bed at e8a1b85d1:** the default set 26 / 26 SAME (`detrun.py`); a first run with the scenarios sorted by name stopped at `options_combo` on both clients (workflow.md §3).
 - **Not done:** pad-held.json was not measured again (from 5eb9dbf90a, earlier the same day; the source changes since are renames and the few budget forms above).
 - **Short functions' names:** a renamed short virtual keeps its pair but drops off `short_known` without a `symbols_named.json` row; three of nam3's had. `pairs_cmp.py` now prints them (`lost the short name`).
 - **ww3d2's ten thunks, not pursued further:** they give about five yes/no facts, and 2 of 12 senseless include lists met them all, so tracing the order cannot single out a list.
