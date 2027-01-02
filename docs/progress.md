@@ -4,6 +4,19 @@ Newest first within each section. Dates are when the entry was written.
 
 ## 1. Log
 
+### 2027-01-01 (night; coordinator session on run/2027-01-02-naming, follows #876, the user at hand): ui_registration, sclient_views and charview named; 0 pairs lost, image unchanged
+
+- **Named** (nam5, Sonnet medium): the three units with the most open placeholders have none left; 2,840 names open in 432 units (from 3,125 in 435). Five names are thunk hits (`tryname.py`, score 5 `thunk probable`): `Enable_Privacy_Button`,
+  `Fill_Pricing_Combo`, `Fill_Payment_Combo`, `PlayerTradeInterface::Set_Text`, `Render_Orbitals`. No candidate for charview hit: its names are descriptions. `Contains_Comma` keeps the parameter `test`, which its FAIL_IF text spells.
+- **Checked again by the coordinator:** the status text behind `AccountExpired` ("Your Account has expired...", StatusStrings 0xF). Least certain: `RegisterAccountMode`, `HasGameAccess`, `HasFullBundle`, `IsEntitled`, `CodePlan` (read from how the page branches),
+  `OrbitalsFrozen` (nothing sets it), `NarratorGesturing`.
+- **Still neutral, and why:** UIViewClass's slots +0x3C, +0x48, +0x4C, +0x50, +0x54 return WorldScene, WorldScene, WorldCamera, InterfaceScene and InterfaceCamera, but `Get_World_Scene`, `Get_World_Camera`, `Get_Interface_Scene`, `Get_Interface_Camera` and their `3D` / `2D`
+  forms miss in testable slots, as `On_Progress` and `On_Status` do for 0x5FB950 (registration_callback.h's `Unknown_5F00E0`). Do not try these again.
+- **Stage 1:** ui_registration's stand-in follows the new names on the local branch stage1/2027-01-02 (strings and padding unchanged, line for line). Push it as build/2004-02-05 once this run is on master, not before; until then an exact link of this source needs
+  `ENB_STAGE1_REF=stage1/2027-01-02`, and the PR check's image part has no comparable image.
+- **Not done:** pad-held.json was not measured again (from 5eb9dbf90a, 40 commits to app/ since, past the tool's limit of 20; those since this run's base are renames and tags).
+- **Image:** 8,047,287 of 8,053,720, 136 bytes left, 0 functions worse or better than at #876; clienttest's trace equal.
+
 ### 2027-01-01 (afternoon; coordinator session on run/2027-01-02, follows #872, the user at hand): the order of VC6's adjustor thunks is read; the 2002 build judges names and forms; 0 pairs lost, image unchanged
 
 - **Adjustor thunks:** C1XX walks a unit's classes in the order of `address & 0x3FFF` (workflow.md §3.4): 9 of 9 traced compiles, five wrong masks 0 of 9. This is why longer names move the image,
@@ -393,7 +406,7 @@ the thunk table. Beside it (D331): 10,646 of 19,983 thunk slots confirmed. `imag
    chance; a hit still needs D319). Weak leads: LoungeNPCRoomStruct, ShipRecustomizationCostClass, NLPClass, SubsGameFeatureStruct. DurationClass (61 slots) resists:
    test forms on RecycleTime and LastActivation (0x6A5520, 0x6A55B0).
 4. **Budget devices** ([data/budget-devices.md](data/budget-devices.md)): two marked rows are left: cordcon.cpp:185 (five natural loop forms cost about 190 rows each) and `ContextMapStruct` (not tried).
-5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 3,125 open names in 435 units, open to contributors and to runs alike. A name of another length can move image bytes
+5. **Describing the placeholders** ([data/describe.md](data/describe.md), [naming-guide.md](naming-guide.md)): 2,840 open names in 432 units, open to contributors and to runs alike. A name of another length can move image bytes
    (workflow.md §3.4, "The length of a member's"): link the exact image after each naming landing. Regenerate
    the board (`describeboard.py write`) at every handoff.
 6. **Small source leftovers:** soundlib.h's `Get_Type` and `Unknown_Hex_String` (unused pads); rs_proj_sup 0x45E3E0 (order); frameint.cpp:324's comment on key
