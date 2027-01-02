@@ -102,7 +102,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 	InterfaceSortScopeClass scope(this);
 	CharacterView = View->Unknown_28();
 	Task = CharacterView->Task->As_Login_Task();
-	CharacterView->Unknown_67A250();
+	CharacterView->Remove_Marked_Models();
 	Model = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("end_screen00"));
 	Model->Add(Layer.Peek_Scene());
 	Unknown_BE67BC->Load("end_screen00.ini");

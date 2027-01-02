@@ -279,9 +279,9 @@ void LoginTaskClass::Run()
 	Unknown_64();
 	if (Unknown0014) {
 		FAIL_IF(!CharacterView) return;
-		CharacterView->Unknown_67A300();
+		CharacterView->Remove_Interface();
 		if (Step < 16) {
-			CharacterView->Unknown_67A370(Step);
+			CharacterView->Set_Mode(Step);
 			Mouse->Set_Scene((SceneClass *)CharacterView->Unknown_3C());
 		}
 		Unknown0014 = false;
@@ -593,10 +593,10 @@ void LoginTaskClass::Unknown_7692A0()
 void LoginTaskClass::Quit()
 {
 	if (CharacterView && Settings_Accessor()->Unknown24.length() == 0 && Is_Trial_Account()) {
-		CharacterView->Unknown1CC[1] = true;
-		CharacterView->Unknown1CC[2] = true;
-		CharacterView->Unknown1CC[3] = true;
-		CharacterView->Unknown1CC[4] = true;
+		CharacterView->RemoveModel[1] = true;
+		CharacterView->RemoveModel[2] = true;
+		CharacterView->RemoveModel[3] = true;
+		CharacterView->RemoveModel[4] = true;
 		Step = 0;
 		Unknown0014 = true;
 		return;
@@ -945,7 +945,7 @@ void LoginTaskClass::Create_Character_View()
 	if (CharacterView == NULL) {
 		CharacterView = new CharacterViewClass(this, Step);
 		FAIL_IF(!CharacterView) return;
-		CharacterView->Unknown_67A370(Step);
+		CharacterView->Set_Mode(Step);
 		Mouse->Set_Scene((SceneClass *)CharacterView->Unknown_3C());
 	}
 }

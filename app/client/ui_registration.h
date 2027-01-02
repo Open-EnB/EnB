@@ -104,7 +104,7 @@ public:
 	StringClass DefaultCountry;		// +0xA4: [Settings] defaultcountry, then that entry of [Countries]	// NAME 2 builder: the INI key defaultcountry; was UnknownA4
 	StringClass CsrPhone;		// +0xA8: [Settings] csrphone	// NAME 2 builder: the INI key csrphone; was UnknownA8
 	std::vector<StringClass> Countries;	// +0xAC: the countries (0x5F8FD0 reads them from RG_REGDATA.INI; 0x5F9700 fills the combo box 0x19)	// NAME 2 builder: the [Countries] list; was UnknownAC
-	CharacterViewClass *CharacterView;	// +0xBC: the constructor's +0x48 slot +0x28 (0x5FB9F0 calls CharacterViewClass::Unknown_67A8D0 on it); the message box +0x34	// NAME 2 builder: its type; was UnknownBC
+	CharacterViewClass *CharacterView;	// +0xBC: the constructor's +0x48 slot +0x28 (0x5FB9F0 calls CharacterViewClass::Walk_Narrator on it); the message box +0x34	// NAME 2 builder: its type; was UnknownBC
 	LoginTaskClass *LoginTask;	// +0xC0: the constructor's view +0xBC's task +0x14, slot +0x08 (LoginTaskClass's returns this)	// NAME 2 builder: its type; was UnknownC0
 	struct RegistrationFlagsStruct {	// +0xC4: the seven flags, a member with its own inline constructor: 0x5EF0B0 loads +0xD0 / +0xD4 / +0xD8's values before
 		// +0xBC's store and stores these after +0xC0 (the inlined constructor's stores follow the plain ones, as sbaseview.h's UnknownC0Struct)  // NAME 1 [RegistrationFlagsStruct, Flags]: neutral (D10)

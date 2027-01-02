@@ -353,8 +353,8 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	CharacterView = Get_View()->Unknown_28();
 	LoginTask = CharacterView->Get_Task()->As_Login_Task();
 	InterfaceSortScopeClass scope(this);
-	CharacterView->Unknown_67AB20(3, "comp00a");
-	CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
+	CharacterView->Load_Model(3, "comp00a");
+	CharacterView->Load_Model(4, "FE_NAR_AGG");
 	CharacterView->Create_Narrator();
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x2D);
 	KeyList.Add(KernelEventClass(0x0D), (void *)6);
@@ -371,8 +371,8 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	AccountInfo.BirthDay = (char)Today.tm_mday;
 	AccountInfo.BirthMonth = (char)(Today.tm_mon + 1);
 	AccountInfo.BirthYear = (short)(Today.tm_year + 1900);
-	CharacterView->Unknown_67AB20(0, "RG_FRAME");
-	CharacterView->Unknown_67B4F0(0);
+	CharacterView->Load_Model(0, "RG_FRAME");
+	CharacterView->Show_Platform(0);
 	StateHistory.push_back(State);
 	Load_Page(State);
 	TheDX8MeshRenderer.Invalidate();
@@ -404,8 +404,8 @@ void RegistrationInterface::Shut_Down()
 	InterfaceMemberClass::Deactivate();
 	Unload_Page();
 	CharacterView->Remove_Narrator();
-	CharacterView->Unknown_67A9B0(0);
-	CharacterView->Unknown_67A9B0(3);
+	CharacterView->Remove_Model(0);
+	CharacterView->Remove_Model(3);
 	WW3DAssetManager::Get_Instance()->Free_Assets();
 	LoginTask->Mouse->Unknown_515400();
 }
@@ -658,13 +658,13 @@ void RegistrationInterface::Update_State()
 			gadget->Dirty = true;
 		}
 	}
-	if (CharacterView->Get_Unknown198()->Is_Idle() && Flags.WaitForNarrator) {
+	if (CharacterView->Get_Narrator()->Is_Idle() && Flags.WaitForNarrator) {
 		Flags.WaitForNarrator = false;
 		Flags.MessageBoxUp = false;
 		Enable_Buttons(true);
 		Enable_Combos(true, NULL);
 	}
-	if (Flags.WaitForAvatarHidden && CharacterView->Get_Unknown198()->Is_Avatar_Hidden()) {
+	if (Flags.WaitForAvatarHidden && CharacterView->Get_Narrator()->Is_Avatar_Hidden()) {
 		Flags.WaitForAvatarHidden = false;
 		if (Flags.NextStepPending) {
 			Flags.NextStepPending = false;
@@ -1289,14 +1289,14 @@ void RegistrationInterface::Load_Page(int state)
 	if (state == 0x15 || state == 0x16) Enable_Privacy_Button(false); else Enable_Privacy_Button(true);
 	Unknown_Debug_Printf("meshname: %s   fontini: %s \n", RegistrationPages[state].Name, RegistrationPages[state].Ini);
 	State = state;
-	CharacterView->Get_Unknown198()->Stop_Tutorial();
+	CharacterView->Get_Narrator()->Stop_Tutorial();
 	switch (State) {
 		case 0:
 			Add_Button(1,"RADIO_YES",0,0,1,0); Add_Button(2,"RADIO_NO",0,0,1,0);
 			Add_Button(5,"RADIO_FORGOT",0,0,1,0); Select_Radio(AccountChoice);
 			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A1",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A1",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG1")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG1", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG1");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG1", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG1");
 			}
 			break;
 		case 6:
@@ -1323,7 +1323,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A2",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A2",0,0,0);
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG2")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG2", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG2");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG2", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG2");
 			}
 			if (Username.empty()) {
 				Set_Focus(10, true);
@@ -1334,7 +1334,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Text_Field(0xc,"Entry_Retype","Entry_Retype_RG_A5",0x10,RetypedPassword.c_str(),10,1, PasswordFlags,0); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A5",0,0,0);
 			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A5",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A5",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG3")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
 			}
 			if (Username.empty()) {
 				Set_Focus(10, true);
@@ -1345,7 +1345,7 @@ void RegistrationInterface::Load_Page(int state)
 			Select_Radio(UsesAolLogin ? 1 : 2); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A3",0,0,0);
 			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A3",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A3",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG4")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG4", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG4");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG4", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG4");
 			}
 			break;
 		case 4:
@@ -1353,7 +1353,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A6",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A6",0,0,0);
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A6",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG5")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG5", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG5");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG5", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG5");
 			}
 			if (Username.empty()) {
 				Set_Focus(10, true);
@@ -1364,7 +1364,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A7",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A7",0,0,0);
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A7",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG6")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG6", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG6");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG6", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG6");
 			}
 			if (Password.empty()) {
 				Set_Focus(0xb, true);
@@ -1379,7 +1379,7 @@ void RegistrationInterface::Load_Page(int state)
 			Set_Label_Text("LABEL_SUGGEST02_RG_B1", AccountInfo.Unknown00[1].c_str()); Set_Label_Text("LABEL_SUGGEST03_RG_B1", AccountInfo.Unknown00[2].c_str());
 			Set_Label_Text("LABEL_SUGGEST04_RG_B1", AccountInfo.Unknown00[3].c_str()); Set_Label_Text("LABEL_SUGGEST05_RG_B1", AccountInfo.Unknown00[4].c_str());
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG7")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG7", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG7");
+				CharacterView->Get_Narrator()->Start_Tutorial("REG7", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG7");
 			}
 			break;
 		case 10:
@@ -1409,7 +1409,7 @@ void RegistrationInterface::Load_Page(int state)
 				Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C1",0,0,0);
 				Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C1",0,0,0);
 				if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG8")) {
-					CharacterView->Get_Unknown198()->Start_Tutorial("REG8", false);
+					CharacterView->Get_Narrator()->Start_Tutorial("REG8", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG8");
 				}
 				if (AccountInfo.Email.empty()) {
@@ -1428,7 +1428,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C2",0,0,0);
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG9")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG9", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG9", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG9");
 			}
 			break;
@@ -1438,7 +1438,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C3",0,0,0);
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG10")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG10", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG10", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG10");
 			}
 			if (AccountInfo.ParentalEmail.empty()) {
@@ -1455,7 +1455,7 @@ void RegistrationInterface::Load_Page(int state)
 				Set_Focus(0x2B, true);
 			}
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG11")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG11", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG11", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG11");
 			}
 			break;
@@ -1468,7 +1468,7 @@ void RegistrationInterface::Load_Page(int state)
 				Set_Focus(0x2B, true);
 			}
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG12")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG12", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG12", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG12");
 			}
 			break;
@@ -1530,7 +1530,7 @@ void RegistrationInterface::Load_Page(int state)
 				Set_Button_Hidden(7, AccountSubmitted);
 				if (!IsTrial) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
-						CharacterView->Get_Unknown198()->Start_Tutorial("REG13", false);
+						CharacterView->Get_Narrator()->Start_Tutorial("REG13", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG13");
 					}
 				}
@@ -1733,7 +1733,7 @@ void RegistrationInterface::Load_Page(int state)
 				Set_Button_Hidden(7, AccountSubmitted);
 				if (!IsTrial) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
-						CharacterView->Get_Unknown198()->Start_Tutorial("REG13", false);
+						CharacterView->Get_Narrator()->Start_Tutorial("REG13", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG13");
 					}
 				}
@@ -1752,7 +1752,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D1",0,0,0);
 			Set_Wrap_Text("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[PaymentType]);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG14")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG14", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG14", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG14");
 			}
 			break;
@@ -1766,7 +1766,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_F1",0,0,0);
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_F1",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG15")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG15", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG15", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG15");
 			}
 			break;
@@ -1776,7 +1776,7 @@ void RegistrationInterface::Load_Page(int state)
 			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_G1",0,0,0);
 			if (!IsTrial) {
 				if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG16")) {
-					CharacterView->Get_Unknown198()->Start_Tutorial("REG16", false);
+					CharacterView->Get_Narrator()->Start_Tutorial("REG16", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG16");
 				}
 			} else {
@@ -1790,7 +1790,7 @@ void RegistrationInterface::Load_Page(int state)
 			}
 			Add_Button(6, "MIDDLE_BUTTON", "MIDDLE_BUTTON_RG_I1", 0, 0, false);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG17")) {
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG17", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG17", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG17");
 			}
 			break;
@@ -1908,8 +1908,8 @@ void RegistrationInterface::Leave_Registration()
 	Enable_Combos(false, NULL);
 	Flags.WaitForAvatarHidden = true;
 	Flags.NextStepPending = true;
-	CharacterView->Get_Unknown198()->Stop_Tutorial();
-	CharacterView->Unknown_67A8D0(true);
+	CharacterView->Get_Narrator()->Stop_Tutorial();
+	CharacterView->Walk_Narrator(true);
 	LoginTask->Go_Next_Step();
 }
 
@@ -2405,7 +2405,7 @@ bool RegistrationInterface::Submit_Registration()
 			Show_Wait_Page("Registering GameTime...");
 
 
-			CharacterView->Get_Unknown198()->Stop_Tutorial();
+			CharacterView->Get_Narrator()->Stop_Tutorial();
 			return true;
 		}
 	} else {
@@ -2416,7 +2416,7 @@ bool RegistrationInterface::Submit_Registration()
 				Show_Wait_Page("Creating EA Account...");
 
 
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG21", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG21", false);
 				return true;
 			}
 		} else {
@@ -2427,7 +2427,7 @@ bool RegistrationInterface::Submit_Registration()
 				Show_Wait_Page("Updating EA Account...");
 
 
-				CharacterView->Get_Unknown198()->Start_Tutorial("REG21", false);
+				CharacterView->Get_Narrator()->Start_Tutorial("REG21", false);
 				return true;
 			}
 		}
@@ -3336,9 +3336,9 @@ void RegistrationInterface::Go_Next()
 						Load_Page(0x10);
 					} else {
 						ExitBoxUp = true;
-						CharacterView->Get_Unknown198()->Stop_Tutorial();
+						CharacterView->Get_Narrator()->Stop_Tutorial();
 						if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG18")) {
-							CharacterView->Get_Unknown198()->Start_Tutorial("REG18", false);
+							CharacterView->Get_Narrator()->Start_Tutorial("REG18", false);
 							TutorialManagerClass::Get_Instance()->Set_Completed("REG18");
 						}
 						CharacterView->Get_Dialog()->Show_Message("OK", 0, "This registration is not intended for your age group.", 0x140, 0, 0);
@@ -3625,9 +3625,9 @@ void RegistrationInterface::Go_Next()
 					Load_Page(0x14);
 					break;
 				case 5:
-					CharacterView->Get_Unknown198()->Stop_Tutorial();
+					CharacterView->Get_Narrator()->Stop_Tutorial();
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG19")) {
-						CharacterView->Get_Unknown198()->Start_Tutorial("REG19", false);
+						CharacterView->Get_Narrator()->Start_Tutorial("REG19", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG19");
 					}
 					char message[1024]; _snprintf(message, 1024, "To use your checking account for\npayment please call %s\nand speak to a Customer Service Representative.", CsrPhone);	// NAME 2 builder
@@ -3669,8 +3669,8 @@ void RegistrationInterface::Go_Next()
 			Enable_Combos(false, NULL);
 			Flags.WaitForAvatarHidden = true;
 			Flags.NextStepPending = true;
-			CharacterView->Get_Unknown198()->Stop_Tutorial();
-			CharacterView->Unknown_67A8D0(true);
+			CharacterView->Get_Narrator()->Stop_Tutorial();
+			CharacterView->Walk_Narrator(true);
 			break;
 	}
 }
@@ -3756,7 +3756,7 @@ void RegistrationInterface::On_Complete()
 				return;
 			}
 			IsExistingAccount = false;
-			CharacterView->Get_Unknown198()->Start_Tutorial("REG20", false);
+			CharacterView->Get_Narrator()->Start_Tutorial("REG20", false);
 			CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, that Username/Password\ncombination is not valid.", 0x140, 0, 0);
 			Go_Back();
 			return;
@@ -3953,8 +3953,8 @@ request_7D8D60:
 				Load_Page(5);
 				return;
 			}
-			CharacterView->Get_Unknown198()->Stop_Tutorial();
-			CharacterView->Get_Unknown198()->Start_Tutorial("REG20", false);
+			CharacterView->Get_Narrator()->Stop_Tutorial();
+			CharacterView->Get_Narrator()->Start_Tutorial("REG20", false);
 			CharacterView->Get_Dialog()->Show_Message("OK", 0, "Sorry, that username/password combination is incorrect.\nPlease try again.", 0x140, 0, 0);
 			Go_Back();
 			return;

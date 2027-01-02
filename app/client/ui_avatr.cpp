@@ -517,18 +517,18 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	CharacterView = View->Unknown_28();
 	LoginTask = CharacterView->Task->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
-	CharacterView->Unknown_67A250();
-	CharacterView->Unknown_67ACE0(0);
-	CharacterView->Unknown_67AB20(0, "fe_avatar00");
+	CharacterView->Remove_Marked_Models();
+	CharacterView->Release_Animation(0);
+	CharacterView->Load_Model(0, "fe_avatar00");
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
 	CharacterView->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	if (CharacterView->ViewRObjs[1] == NULL) {
-		CharacterView->Unknown_67AB20(1, "FE01C");
-		CharacterView->Unknown_67A290(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);
-		CharacterView->Unknown_67A440(&CharacterView->Unknown088, false);
-		CharacterView->Peek_Unknown194()->IsFidgetDisabled = true;
+		CharacterView->Load_Model(1, "FE01C");
+		CharacterView->Set_Camera(Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, -90.0f, -90.0f), 60.0f);
+		CharacterView->Create_Avatar(&CharacterView->AvatarDesc, false);
+		CharacterView->Peek_Avatar()->IsFidgetDisabled = true;
 	}
-	CharacterView->Unknown_67B4F0(false);
+	CharacterView->Show_Platform(false);
 	Unknown_BE67BC->Load("fa_fe_avatar00.ini");
 	TheFontManager->Add(model.Peek());
 
@@ -562,14 +562,14 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	}
 
 
-		RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+		RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 		ShipPip = new ShipPIPClass(1);
 		ShipPip->Unknown_74(desc->Desc.Race);
 		ShipPip->Unknown_80C220(CharacterView);
 		ShipPip->Set_Relative_Sort_Order(1, NULL);
 		ShipPip->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 		Unknown64.Unknown_6870E0(ShipPip, 0x36, View, 1, 0);
-		ShipPip->Unknown_7C(Create_Peek(CharacterView->Peek_Unknown194()));
+		ShipPip->Unknown_7C(Create_Peek(CharacterView->Peek_Avatar()));
 
 
 	Create_Choosers();
@@ -579,9 +579,9 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	Create_Color_Pull();
 	bool back = (LoginTask->Previous_Step == 6);	// NAME 2 builder
 	if (back) {
-		CharacterView->Unknown_67C200(ColorOffsets, 7, CharacterView->Peek_Unknown194()->Desc.Gender);
-		CharacterView->Unknown_67C2E0(&BodyMorphPoint, CharacterView->Peek_Unknown194()->Desc.Gender);
-		CharacterView->Unknown_67C340(&TattooOffset, CharacterView->Peek_Unknown194()->Desc.Gender);
+		CharacterView->Get_Color_Offsets(ColorOffsets, 7, CharacterView->Peek_Avatar()->Desc.Gender);
+		CharacterView->Get_Body_Morph_Point(&BodyMorphPoint, CharacterView->Peek_Avatar()->Desc.Gender);
+		CharacterView->Get_Tattoo_Offset(&TattooOffset, CharacterView->Peek_Avatar()->Desc.Gender);
 	}
 	if (!keep && !back) {
 		Set_Palette("fa_skin_color.tga");
@@ -597,9 +597,9 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 
 
 		CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Get_Desc()->Race], 1);
-		CharacterView->Peek_Unknown194()->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
-		CharacterView->Peek_Unknown194()->IsFidgetDisabled = true;
-		ShipPip->Unknown_84(Create_Peek(CharacterView->Peek_Unknown194()));
+		CharacterView->Peek_Avatar()->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
+		CharacterView->Peek_Avatar()->IsFidgetDisabled = true;
+		ShipPip->Unknown_84(Create_Peek(CharacterView->Peek_Avatar()));
 	Show_Tab_Gadgets(0, true);
 	if (ShipPip) {
 		ShipPip->Enable(true);
@@ -638,7 +638,7 @@ AvatarCreationInterface::~AvatarCreationInterface()
 	Destroy_Choosers();
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_avatar00.ini");
-	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Remove_Model(0);
 	GadgetClass::Get_Gadget_Signals().disconnect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
 
 
@@ -686,7 +686,7 @@ bool AvatarCreationInterface::Process_Input(int key)
 	if (Unknown1C4 || Unknown1C5 || Unknown1C6 || Unknown1C7 || Unknown1C8 || Unknown1C9) {
 		return(false);
 	}
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	switch (key) {
 		case AVATR_BTN_RANDOM:
 			Randomize_Avatar();
@@ -724,25 +724,25 @@ bool AvatarCreationInterface::Process_Input(int key)
 			return(true);
 		case AVATR_BTN_CONFIRM:
 			Save_Description();
-			CharacterView->Unknown_67A3F0();
-			CharacterView->Unknown_67ACE0(1);
-			CharacterView->Set_Unknown1CD(true);
+			CharacterView->Remove_Avatar();
+			CharacterView->Release_Animation(1);
+			CharacterView->Set_Remove_Scene_Model(true);
 			LoginTask->Go_Next_Step();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Stop_Speech();
 			return(true);
 		case AVATR_BTN_EXIT:
-			CharacterView->Unknown_67A3F0();
-			CharacterView->Unknown_67ACE0(1);
-			CharacterView->Unknown_67ACE0(4);
+			CharacterView->Remove_Avatar();
+			CharacterView->Release_Animation(1);
+			CharacterView->Release_Animation(4);
 			CharacterView->Remove_Narrator();
-			CharacterView->Set_Unknown1CD(true);
+			CharacterView->Set_Remove_Scene_Model(true);
 			LoginTask->Go_Back_Step();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Stop_Speech();
 			return(true);
 		case AVATR_BTN_OPTION:
-			CharacterView->Unknown_67B270();
+			CharacterView->Ask_Quit();
 			Unknown1C5 = true;
 			CharacterView->Stop_Speech();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
@@ -946,7 +946,7 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 					BodyPull->Gadget->Unknown_8C(true);
 					BodyPull->Pull->Set_Hidden(true);
 				}
-				RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+				RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 				if (desc->Desc.Gender == 1) {
 					Buttons[18]->Enable(false);
 					Buttons[18]->Unknown_8C(true);
@@ -1086,7 +1086,7 @@ void AvatarCreationInterface::Update_Held_Buttons()
 void AvatarCreationInterface::Update_Dialog_State()
 {
 	Update_Held_Buttons();
-	if (CharacterView->Unknown_67B2B0()) {
+	if (CharacterView->Check_Quit()) {
 		Unknown1C5 = false;
 	}
 	if (CharacterView->Get_Message_Box()->Is_Active() && !Unknown1C5) {
@@ -1105,7 +1105,7 @@ void AvatarCreationInterface::Update_Dialog_State()
 // 0x557290
 void AvatarCreationInterface::Randomize_Avatar()
 {
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	int gender = desc->Desc.Gender;
 	if (CurrentTab == 0 || CurrentTab == 1) {
 		desc->Load_Head(GlobalRandom(0, HeadChooser->Get_Unknown20()));
@@ -1154,7 +1154,7 @@ void AvatarCreationInterface::Randomize_Avatar()
 void AvatarCreationInterface::Apply_Part_Color(int which, bool keep, bool stored)
 {
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
-	RefCountPtr<AvatarClass> avatar = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> avatar = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	if (avatar.Peek() != NULL) {
 
 
@@ -1200,8 +1200,8 @@ void AvatarCreationInterface::Randomize_Body()
 	uv.Y = GlobalRandom(0, 100) / 100.0f;
 	float body[5]; Unknown_5860B0(body, uv);
 	float face[5]; Unknown_5860B0(face, uv);
-	CharacterView->Peek_Unknown194()->Set_Head_Morph(body);
-	CharacterView->Peek_Unknown194()->Set_Body_Morph(face);
+	CharacterView->Peek_Avatar()->Set_Head_Morph(body);
+	CharacterView->Peek_Avatar()->Set_Body_Morph(face);
 	BodyMorphPoint = uv;
 }
 
@@ -1210,7 +1210,7 @@ void AvatarCreationInterface::Randomize_Head()
 {
 	int count = TattooChooser->Get_Unknown20();	// NAME 2 builder
 	int type = GlobalRandom(0, count);  // NAME 2 builder
-	CharacterView->Peek_Unknown194()->Set_Tattoo_Texture(type);
+	CharacterView->Peek_Avatar()->Set_Tattoo_Texture(type);
 	Update_Facial_Feature();
 	if (type == 3) {
 		TattooOffset.X = 0.5f;
@@ -1232,26 +1232,26 @@ void AvatarCreationInterface::Randomize_Head()
 void AvatarCreationInterface::Switch_Gender()
 {
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	AvatarDescriptionClass old(*desc->Get_Desc());	// NAME 2 builder: the description before the switch
-	CharacterView->Unknown_67C270(ColorOffsets, 7, old.Gender);
+	CharacterView->Set_Color_Offsets(ColorOffsets, 7, old.Gender);
 	Vector2 *v164 = &BodyMorphPoint;	// NAME 2 builder
-	CharacterView->Unknown_67C310(v164, old.Gender);
+	CharacterView->Set_Body_Morph_Point(v164, old.Gender);
 	Vector3 *v170 = &TattooOffset;	// NAME 2 builder
-	CharacterView->Unknown_67C380(v170, old.Gender);
+	CharacterView->Set_Tattoo_Offset(v170, old.Gender);
 	desc->Get_Desc()->Gender = (desc->Get_Desc()->Gender == 0);
 	Update_Gender_Text();
 	if (HasSavedOtherGender) {
-		CharacterView->Unknown_67A3F0();
-		CharacterView->Unknown_67A440(&SavedOtherGenderDesc, false);
+		CharacterView->Remove_Avatar();
+		CharacterView->Create_Avatar(&SavedOtherGenderDesc, false);
 		Create_Choosers();
-		CharacterView->Unknown_67C200(ColorOffsets, 7, SavedOtherGenderDesc.Gender);
-		CharacterView->Unknown_67C2E0(v164, SavedOtherGenderDesc.Gender);
-		CharacterView->Unknown_67C340(v170, SavedOtherGenderDesc.Gender);
+		CharacterView->Get_Color_Offsets(ColorOffsets, 7, SavedOtherGenderDesc.Gender);
+		CharacterView->Get_Body_Morph_Point(v164, SavedOtherGenderDesc.Gender);
+		CharacterView->Get_Tattoo_Offset(v170, SavedOtherGenderDesc.Gender);
 	} else {
 		AvatarDescriptionClass copy(*desc->Get_Desc());	// NAME 2 builder: the description in the other gender
-		CharacterView->Unknown_67A3F0();
-		CharacterView->Unknown_67A440(&copy, true);
+		CharacterView->Remove_Avatar();
+		CharacterView->Create_Avatar(&copy, true);
 		Create_Choosers();
 		Set_Palette("fa_skin_color.tga");
 		Apply_Part_Color(2, 1, 0);
@@ -1271,7 +1271,7 @@ void AvatarCreationInterface::Switch_Gender()
 	SavedOtherGenderDesc = old;
 	HasSavedOtherGender = true;
 	Save_Description();
-	RefCountPtr<AvatarClass> avatar = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> avatar = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	avatar->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
 	avatar->IsFidgetDisabled = true;
 	ShipPip->Unknown_84(avatar);
@@ -1287,7 +1287,7 @@ void AvatarCreationInterface::Switch_Gender()
 // 0x558D30
 void AvatarCreationInterface::Cycle_Body_Type(int dir)
 {
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	int body = desc->Desc.Body_Type;
 	int pants = desc->Desc.Pants_Type;
 	if (dir == 2) {
@@ -1306,7 +1306,7 @@ void AvatarCreationInterface::Cycle_Body_Type(int dir)
 // 0x558EA0
 void AvatarCreationInterface::Cycle_Pants_Type(int dir)
 {
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	int body = desc->Desc.Body_Type;
 	int pants = desc->Desc.Pants_Type;
 	if (dir == 2) {
@@ -1330,12 +1330,12 @@ void AvatarCreationInterface::Cycle_Hair(int dir)
 	} else {
 		HairChooser->Unknown_585C90();
 	}
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	if (desc->Desc.Gender == 1 && HairChooser->Get_Value() == 0) {
 		Cycle_Hair(dir);
 		return;
 	}
-	CharacterView->Peek_Unknown194()->Set_Hair(HairChooser->Get_Value(), true);
+	CharacterView->Peek_Avatar()->Set_Hair(HairChooser->Get_Value(), true);
 	desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
 	ShipPip->Unknown_84(desc);
 }
@@ -1349,8 +1349,8 @@ void AvatarCreationInterface::Cycle_Beard(int dir)
 	} else {
 		BeardChooser->Unknown_585C90();
 	}
-	CharacterView->Peek_Unknown194()->Set_Beard(BeardChooser->Get_Value(), true);
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	CharacterView->Peek_Avatar()->Set_Beard(BeardChooser->Get_Value(), true);
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
 	ShipPip->Unknown_84(desc);
 }
@@ -1359,18 +1359,18 @@ void AvatarCreationInterface::Cycle_Beard(int dir)
 // 0x559350
 void AvatarCreationInterface::Save_Description()
 {
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	CharacterView->Set_Avatar_Description(*desc->Get_Desc());
-	CharacterView->Unknown_67C270(ColorOffsets, 7, desc->Desc.Gender);
-	CharacterView->Unknown_67C310(&BodyMorphPoint, desc->Desc.Gender);
-	CharacterView->Unknown_67C380(&TattooOffset, desc->Desc.Gender);
+	CharacterView->Set_Color_Offsets(ColorOffsets, 7, desc->Desc.Gender);
+	CharacterView->Set_Body_Morph_Point(&BodyMorphPoint, desc->Desc.Gender);
+	CharacterView->Set_Tattoo_Offset(&TattooOffset, desc->Desc.Gender);
 }
 
 // From the client's 0x5594B0 (AvatarDescriptionClass's assignment)
 // 0x5594B0
 void CharacterViewClass::Set_Avatar_Description(AvatarDescriptionClass desc)
 {
-	Unknown088 = desc;
+	AvatarDesc = desc;
 }
 
 // 0x5598A0
@@ -1395,7 +1395,7 @@ void AvatarCreationInterface::Create_Choosers()
 	char texture[64];
 	Destroy_Choosers();
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 
 
 	_snprintf(name, sizeof(name), "%s%shead", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
@@ -1465,7 +1465,7 @@ void AvatarCreationInterface::Destroy_Choosers()
 // 0x55A060
 void AvatarCreationInterface::Apply_Body_Morph(Vector2 uv)
 {
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	float body[5]; Unknown_5860B0(body, uv);
 	desc->Set_Head_Morph(body);
 	float face[5]; Unknown_5860B0(face, uv);
@@ -1575,7 +1575,7 @@ void AvatarCreationInterface::Move_Pull(int which, bool random, float dx, float 
 	} else {
 		TattooOffset.X = point.X;
 		TattooOffset.Y = point.Y;
-		CharacterView->Peek_Unknown194()->Set_Tattoo_Offset(Vector3(TattooOffset.X, 1.0f - TattooOffset.Y, TattooOffset.Z));
+		CharacterView->Peek_Avatar()->Set_Tattoo_Offset(Vector3(TattooOffset.X, 1.0f - TattooOffset.Y, TattooOffset.Z));
 	}
 }
 
@@ -1615,7 +1615,7 @@ void AvatarCreationInterface::Update_Color()
 		RenderObjGadgetClass *area = ColorPull->Gadget->As_RObjGadget(); Unknown_496C00(area->RObj, u, 1.0f - v, &color);	// NAME 2 builder
 		ColorOffsets[PartSelection.Part].Set(u, v);
 
-		AvatarClass *avatar = CharacterView->Peek_Unknown194();	// NAME 2 builder
+		AvatarClass *avatar = CharacterView->Peek_Avatar();	// NAME 2 builder
 		switch (PartSelection.Part) {
 			case 0: avatar->Set_Hair_Color(color, true); break;
 			case 1: avatar->Set_Eye_Color(color); break;
@@ -1654,9 +1654,9 @@ void AvatarCreationInterface::Update_Color_Pull()
 void AvatarCreationInterface::Update_Gender_Text()
 {
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	FontSys *text = TheFontManager->Get_Style("male_fe_avatar00", model.Peek());
-	if (CharacterView->Peek_Unknown194()->Desc.Gender == 1) {
+	if (CharacterView->Peek_Avatar()->Desc.Gender == 1) {
 		text->Change_Text("Gender: Female", 0);
 	} else {
 		text->Change_Text("Gender: Male", 0);
@@ -1666,7 +1666,7 @@ void AvatarCreationInterface::Update_Gender_Text()
 // 0x55B110
 void AvatarCreationInterface::Select_Color_Part(int id)
 {
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	switch (id) {
 		case AVATR_BTN_HAIR_COLOR:
 			PartSelection.Part = PART_HAIR;
@@ -1702,7 +1702,7 @@ void AvatarCreationInterface::Select_Color_Part(int id)
 // 0x55B2D0
 void AvatarCreationInterface::Update_Facial_Feature()
 {
-	AvatarDescriptionClass desc(CharacterView->Peek_Unknown194()->Desc);	// NAME 2 builder
+	AvatarDescriptionClass desc(CharacterView->Peek_Avatar()->Desc);	// NAME 2 builder
 	bool movable;
 	int scale;
 	desc.Get_Facial_Feature(movable, scale);
@@ -1776,7 +1776,7 @@ void AvatarCreationInterface::Set_Metal(int metal)
 	if (CurrentTab != 2) {
 		return;
 	}
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	PartSelection.Metal = metal;
 	switch (PartSelection.Part) {
 		case 3: desc->Set_Part_Metal(1, metal); break;
@@ -1915,7 +1915,7 @@ void AvatarCreationInterface::Update_Morph_Text()
 	if (CurrentTab != 2) {
 		return;
 	}
-	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
+	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Avatar());	// NAME 2 builder
 	RefCountPtr<RenderObjClass> model = Create_Peek(CharacterView->Peek_Model());	// NAME 2 builder: the render object it peeks
 	int base = UIAvatrWeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int range = UIAvatrWeightRange[desc->Desc.Race * 2 + desc->Desc.Gender];
 	int lbs = (int)((range * BodyMorphPoint.X) + (range * BodyMorphPoint.Y) + base);	// NAME 2 builder

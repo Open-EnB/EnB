@@ -29,7 +29,7 @@
 #include "..\shared\auth_product.h"
 // The frame's platform turn (0x679930): a file inline the frame expands (as its own code, the client's Matrix3D's
 // Vector4 constructor goes through ??_H and Rotate_Z is called out of line, ViewRObjs[4] and +0x1A0 read again)
-inline void CharacterViewClass::Unknown_Inline_Platform()
+inline void CharacterViewClass::Rotate_Platform_Inline()
 {
 	Matrix3D platform(true);
 	int bone = ViewRObjs[4]->Get_Bone_Index("platform");
@@ -117,7 +117,7 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 #include "ui_registration.h"	// RegistrationInterface (0x5EF0B0): modes 9-12
 
 
-// (Glow_Colors: a class static, defined behind Unknown_67C380 where the client has its initialiser 0x67C3C0)
+// (Glow_Colors: a class static, defined behind Set_Tattoo_Offset where the client has its initialiser 0x67C3C0)
 
 
 
@@ -140,38 +140,38 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 
 
 	SceneCamera(NULL),
-	Unknown06C(NULL),
-	Unknown070(NULL),
-	Unknown074(NULL),
+	RoomScene(NULL),
+	RoomLayer(NULL),
+	ScreenLayer(NULL),
 	BackdropCamera(NULL),
 	BackdropScene(NULL),
-	Unknown080(NULL),
-	Unknown084(NULL),
+	PlatformCamera(NULL),
+	PlatformScene(NULL),
 	AvatarRObj(NULL),
 	NarratorRObj(NULL),
-	Unknown19C(false),
-	Unknown19D(false),
-	Unknown19E(false),
+	NarratorOff(false),
+	NarratorOffTarget(false),
+	NarratorGesturing(false),
 	PlatformAngle(0.0f),
 	Mode(mode),
 	PreviousMode(mode),
 	CurrentInterface(NULL),
 	MusicSound(NULL),
-	Unknown228(false),
-	Unknown22C(0),
-	Unknown230(NULL),
+	QuitBoxUp(false),
+	NarratorShowDelay(0),
+	DazzleLayer(NULL),
 	Unknown234(0),
 	Unknown238(0),
 	Unknown23C(0),
 	Unknown240(0),
 	EnvironmentMapManager(NULL),
-	Unknown4C8(0.0f, 0.0f, 0.0f),
+	GlowColor(0.0f, 0.0f, 0.0f),
 	TargetGlowColor(0.0f, 0.0f, 0.0f)
 {
 	int i;
 	for (i = 0; i < 5; i++) {
 		ViewRObjs[i] = NULL;
-		Unknown1CC[i] = false;
+		RemoveModel[i] = false;
 	}
 	for (i = 0; i < 2; i++) {
 		PlatformAvatars[i] = NULL;
@@ -188,8 +188,8 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 		TextureOffsets[i][0].Set(0.5f, 0.5f); TextureOffsets[i][1].Set(0.5f, 0.5f);
 	}
 	for (i = 0; i < 2; i++) {
-		Unknown4A0[i].Set(0.5f, 0.5f);
-		Unknown4B0[i].Set(0.5f, 0.5f, 1.0f);
+		BodyMorphPoints[i].Set(0.5f, 0.5f);
+		TattooOffsets[i].Set(0.5f, 0.5f, 1.0f);
 	}
 	Init();
 }
@@ -205,15 +205,15 @@ void CharacterViewClass::Init()
 {
 	UIViewClass::Init();
 
-	Unknown06C = new SimpleSceneClass;
-	Unknown06C->Set_Ambient_Light(Vector3(0.0f, 0.0f, 0.0f));
+	RoomScene = new SimpleSceneClass;
+	RoomScene->Set_Ambient_Light(Vector3(0.0f, 0.0f, 0.0f));
 	SceneCamera = new CameraClass;
-	Unknown070 = new LayerClass(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	RoomLayer = new LayerClass(RoomScene, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	SceneCamera->Set_Depth_Range(0.5f, 1.0f);
 	SceneCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
 	SceneCamera->Set_Clip_Planes(1.0f, 1000.0f);
 
-	Unknown074 = new LayerClass(InterfaceScene, InterfaceCamera.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
+	ScreenLayer = new LayerClass(InterfaceScene, InterfaceCamera.Peek(), false, false, Vector3(0.0f, 0.0f, 0.0f));
 	InterfaceScene->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
 
 	BackdropScene = new SimpleSceneClass;
@@ -223,15 +223,15 @@ void CharacterViewClass::Init()
 	BackdropCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
 	BackdropCamera->Set_Clip_Planes(1.0f, 10000.0f);
 
-	Unknown084 = new SimpleSceneClass;
-	Unknown084->Set_Ambient_Light(Vector3(0.0f, 0.0f, 0.0f));
-	Unknown080 = new CameraClass;
-	Unknown080->Set_Position(Vector3(0.0f, 0.0f, 640.0f));
-	Unknown080->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
-	Unknown080->Set_Clip_Planes(1.0f, 1000.0f);
-	Unknown080->Set_Depth_Range(0.25f, 0.5f);
+	PlatformScene = new SimpleSceneClass;
+	PlatformScene->Set_Ambient_Light(Vector3(0.0f, 0.0f, 0.0f));
+	PlatformCamera = new CameraClass;
+	PlatformCamera->Set_Position(Vector3(0.0f, 0.0f, 640.0f));
+	PlatformCamera->Set_View_Plane(DEG_TO_RADF(45.0f), -1.0f);
+	PlatformCamera->Set_Clip_Planes(1.0f, 1000.0f);
+	PlatformCamera->Set_Depth_Range(0.25f, 0.5f);
 
-	Unknown230 = new DazzleLayerClass;
+	DazzleLayer = new DazzleLayerClass;
 	DazzleRenderObjClass::Install_Dazzle_Visibility_Handler(NULL);
 
 	if (MusicSound) {
@@ -246,9 +246,9 @@ void CharacterViewClass::Init()
 	EnvironmentMapManager = new EnvironmentMapManagerClass;
 	EnvironmentMapManager->Init("envmaps.ini");
 	EnvironmentMapManager->Unknown_760770(100000, true);
-	Unknown_67BF20();
+	Create_Avatar_Cache();
 	TargetGlowColor = Glow_Colors[0];
-	Unknown4C8 = Glow_Colors[0];
+	GlowColor = Glow_Colors[0];
 }
 
 
@@ -257,40 +257,40 @@ void CharacterViewClass::Init_Interface()
 {
 	switch (Mode) {
 		case 0:
-			CurrentInterface = new Unknown5DB670InterfaceClass(this, Unknown074);
+			CurrentInterface = new Unknown5DB670InterfaceClass(this, ScreenLayer);
 			break;
 		case 1:
-			CurrentInterface = new LoginInterface(this, *Unknown074);
+			CurrentInterface = new LoginInterface(this, *ScreenLayer);
 			break;
 		case 2:
-			CurrentInterface = new AvatarSelectionInterface(this, *Unknown074);
+			CurrentInterface = new AvatarSelectionInterface(this, *ScreenLayer);
 			break;
 		case 3:
-			CurrentInterface = new Unknown574710InterfaceClass(this, *Unknown074);
+			CurrentInterface = new Unknown574710InterfaceClass(this, *ScreenLayer);
 			break;
 		case 4:
-			CurrentInterface = new AvatarCreationInterface(this, *Unknown074, 0);
+			CurrentInterface = new AvatarCreationInterface(this, *ScreenLayer, 0);
 			break;
 		case 5:
-			CurrentInterface = new ShardInterface(this, *Unknown074);
+			CurrentInterface = new ShardInterface(this, *ScreenLayer);
 			break;
 		case 6:
-			CurrentInterface = new Unknown622180InterfaceClass(this, Unknown074, PreviousMode == 5, 0);
+			CurrentInterface = new Unknown622180InterfaceClass(this, ScreenLayer, PreviousMode == 5, 0);
 			break;
 		case 7:
 		case 8:
 			return;
 		case 12:
-			CurrentInterface = new RegistrationInterface(this, Unknown074, 0);
+			CurrentInterface = new RegistrationInterface(this, ScreenLayer, 0);
 			break;
 		case 10:
-			CurrentInterface = new RegistrationInterface(this, Unknown074, 20);
+			CurrentInterface = new RegistrationInterface(this, ScreenLayer, 20);
 			break;
 		case 11:
-			CurrentInterface = new RegistrationInterface(this, Unknown074, 3);
+			CurrentInterface = new RegistrationInterface(this, ScreenLayer, 3);
 			break;
 		case 9:
-			CurrentInterface = new RegistrationInterface(this, Unknown074, 3);
+			CurrentInterface = new RegistrationInterface(this, ScreenLayer, 3);
 			break;
 	}
 	CurrentInterface->One_Time();
@@ -305,37 +305,37 @@ void CharacterViewClass::Shutdown()
 {
 	int i;
 	for (i = 0; i < 5; i++) {
-		Unknown_67ACE0(i);
-		Unknown_67A9B0(i);
+		Release_Animation(i);
+		Remove_Model(i);
 	}
 	Stop_Speech();
 	if (EnvironmentMapManager) {
 		delete EnvironmentMapManager;
 		EnvironmentMapManager = NULL;
 	}
-	Unknown_67BEB0();
+	Release_Avatar_Cache();
 	Stop_Music();
-	Unknown_67A3F0();
+	Remove_Avatar();
 	Remove_Narrator();
-	Unknown_67B320();
-	Unknown_67A300();
+	Remove_Platform_Avatars();
+	Remove_Interface();
 	UIViewClass::Shutdown();
-	if (Unknown06C) { Unknown06C->Release_Ref(); Unknown06C = NULL; }
+	if (RoomScene) { RoomScene->Release_Ref(); RoomScene = NULL; }
 	if (SceneCamera) { SceneCamera->Release_Ref(); SceneCamera = NULL; }
 	if (BackdropScene) { BackdropScene->Release_Ref(); BackdropScene = NULL; }
 	if (BackdropCamera) { BackdropCamera->Release_Ref(); BackdropCamera = NULL; }
-	if (Unknown084) { Unknown084->Release_Ref(); Unknown084 = NULL; }
-	if (Unknown080) { Unknown080->Release_Ref(); Unknown080 = NULL; }
-	if (Unknown070) {
-		delete Unknown070;
-		Unknown070 = NULL;
+	if (PlatformScene) { PlatformScene->Release_Ref(); PlatformScene = NULL; }
+	if (PlatformCamera) { PlatformCamera->Release_Ref(); PlatformCamera = NULL; }
+	if (RoomLayer) {
+		delete RoomLayer;
+		RoomLayer = NULL;
 	}
-	if (Unknown074) {
-		delete Unknown074;
-		Unknown074 = NULL;
+	if (ScreenLayer) {
+		delete ScreenLayer;
+		ScreenLayer = NULL;
 	}
-	delete Unknown230;
-	Unknown230 = NULL;
+	delete DazzleLayer;
+	DazzleLayer = NULL;
 }
 
 
@@ -374,22 +374,22 @@ int CharacterViewClass::Render(bool on)
 	float time = (float)WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 	PlatformAngle += time / 5.0f;
 	if (ViewRObjs[4]) {
-		Unknown_Inline_Platform();
+		Rotate_Platform_Inline();
 	}
 
 
 
 
-	Unknown_67AF70(time);
-	Unknown_67C530();
+	Update_Animations(time);
+	Update_Glow();
 
 	if (AvatarRObj) {
 		AvatarRObj->Update_Avatar();
 	}
 	if (NarratorRObj) {
 		NarratorRObj->Update_Avatar();
-		Unknown_67B090();
-		Unknown_67B120();
+		Update_Narrator_Walk();
+		Update_Narrator_Idle();
 
 
 
@@ -435,15 +435,15 @@ int CharacterViewClass::Render(bool on)
 	WW3D::Begin_Render(on, true, Vector3(0.0f, 0.0f, 0.0f));
 	PredictiveLODOptimizerClass::Clear();
 	BackdropScene->Visibility_Check(BackdropCamera);
-	Unknown06C->Visibility_Check(SceneCamera);
-	Unknown084->Visibility_Check(Unknown080);
+	RoomScene->Visibility_Check(SceneCamera);
+	PlatformScene->Visibility_Check(PlatformCamera);
 	InterfaceScene->Visibility_Check(InterfaceCamera.Peek());
 	WorldScene->Visibility_Check(WorldCamera);
-	DazzleRenderObjClass::Set_Current_Dazzle_Layer(Unknown230);
+	DazzleRenderObjClass::Set_Current_Dazzle_Layer(DazzleLayer);
 	WW3D::Render(BackdropScene, BackdropCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	WW3D::Render(Unknown06C, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
-	Unknown230->Render(SceneCamera);
-	WW3D::Render(Unknown084, Unknown080, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	WW3D::Render(RoomScene, SceneCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
+	DazzleLayer->Render(SceneCamera);
+	WW3D::Render(PlatformScene, PlatformCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	((InterfaceSceneClass *)InterfaceScene)->Render_With_PIP_Scenes(InterfaceCamera);
 	WW3D::Render(WorldScene, WorldCamera, false, false, Vector3(0.0f, 0.0f, 0.0f));
 	WW3D::End_Render(true);
@@ -463,18 +463,18 @@ void CharacterViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 }
 
 // 0x67A250
-void CharacterViewClass::Unknown_67A250()
+void CharacterViewClass::Remove_Marked_Models()
 {
 	for (int i = 0; i < 5; i++) {
-		if (Unknown1CC[i]) {
-			Unknown_67A9B0(i);
+		if (RemoveModel[i]) {
+			Remove_Model(i);
 		}
-		Unknown1CC[i] = false;
+		RemoveModel[i] = false;
 	}
 }
 
 // 0x67A290
-void CharacterViewClass::Unknown_67A290(const Vector3 &position, const Vector3 &rotation, float fov)
+void CharacterViewClass::Set_Camera(const Vector3 &position, const Vector3 &rotation, float fov)
 {
 	Camera.Position = position;
 	Camera.Rotation = rotation;
@@ -483,7 +483,7 @@ void CharacterViewClass::Unknown_67A290(const Vector3 &position, const Vector3 &
 }
 
 // 0x67A300
-void CharacterViewClass::Unknown_67A300()
+void CharacterViewClass::Remove_Interface()
 {
 	if (CurrentInterface) {
 		On_Focus(false);
@@ -500,7 +500,7 @@ void CharacterViewClass::Unknown_67A300()
 
 
 // 0x67A370
-void CharacterViewClass::Unknown_67A370(int mode)
+void CharacterViewClass::Set_Mode(int mode)
 {
 	FAIL_IF(mode < CHARACTER_POPUP_MESSAGE || mode >= CHARACTER_LASTVIEWMODE) return;
 	PreviousMode = Mode;
@@ -510,7 +510,7 @@ void CharacterViewClass::Unknown_67A370(int mode)
 }
 
 // 0x67A3F0
-void CharacterViewClass::Unknown_67A3F0()
+void CharacterViewClass::Remove_Avatar()
 {
 	if (AvatarRObj) {
 		AvatarRObj->Remove();
@@ -535,7 +535,7 @@ void CharacterViewClass::Unknown_67A3F0()
 
 // 0x67A440 (the environment maps read through Peek_Environment_Map_Manager: this in esi, the copy in edi, as the
 // client has them; CV2)
-void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
+void CharacterViewClass::Create_Avatar(AvatarDescriptionClass *desc, bool copy)
 {
 	if (AvatarRObj == NULL) {
 		if (copy) {
@@ -590,40 +590,40 @@ void CharacterViewClass::Create_Narrator()
 			ViewRObjs[4]->Add_Sub_Object_To_Bone(NarratorRObj, "NARRATOR");
 			NarratorRObj->Set_Update_Mode(1);
 		}
-		Unknown19C = true;
-		Unknown19D = true;
+		NarratorOff = true;
+		NarratorOffTarget = true;
 		NarratorRObj->Hide_Avatar(true);
-		if (NarratorRObj && Unknown19C && Unknown19C == Unknown19D) {
+		if (NarratorRObj && NarratorOff && NarratorOff == NarratorOffTarget) {
 			NarratorRObj->Play_Chat_Command("/walk_on", 1, 1);
-			Unknown22C = 3;
-			Unknown19D = false;
+			NarratorShowDelay = 3;
+			NarratorOffTarget = false;
 		}
 	}
 }
 
 
 // 0x67A8D0
-void CharacterViewClass::Unknown_67A8D0(bool off)
+void CharacterViewClass::Walk_Narrator(bool off)
 {
-	if (NarratorRObj && Unknown19C != off && Unknown19C == Unknown19D) {
+	if (NarratorRObj && NarratorOff != off && NarratorOff == NarratorOffTarget) {
 		if (off) {
 			NarratorRObj->Play_Chat_Command("/walk_off", 1, 0);
 		} else {
 			NarratorRObj->Play_Chat_Command("/walk_on", 1, 1);
-			Unknown22C = 3;
+			NarratorShowDelay = 3;
 		}
-		Unknown19D = off;
+		NarratorOffTarget = off;
 	}
 }
 
 
 // 0x67A960
-void CharacterViewClass::Unknown_67A960()
+void CharacterViewClass::Start_Narrator_Idle()
 {
-	if (NarratorRObj && Unknown19C == true) {
+	if (NarratorRObj && NarratorOff == true) {
 		NarratorRObj->Start_Tutorial("Idle0", 1);
-		Unknown22C = 3;
-		Unknown19E = true;
+		NarratorShowDelay = 3;
+		NarratorGesturing = true;
 	}
 }
 
@@ -637,7 +637,7 @@ void CharacterViewClass::Unknown_67A960()
 
 
 // 0x67A9B0
-void CharacterViewClass::Unknown_67A9B0(int type)
+void CharacterViewClass::Remove_Model(int type)
 {
 	if (ViewRObjs[type] == NULL) {
 		return;
@@ -658,7 +658,7 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 
 
 
-			Unknown084->Remove_Render_Object(ViewRObjs[type]);
+			PlatformScene->Remove_Render_Object(ViewRObjs[type]);
 			break;
 		case 1:
 		case 2:
@@ -669,7 +669,7 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 
 
 
-			Unknown06C->Remove_Render_Object(ViewRObjs[type]);
+			RoomScene->Remove_Render_Object(ViewRObjs[type]);
 			break;
 	}
 	ViewRObjs[type]->Release_Ref();
@@ -682,9 +682,9 @@ void CharacterViewClass::Unknown_67A9B0(int type)
 
 
 // 0x67AB20
-void CharacterViewClass::Unknown_67AB20(int type, const char *name)
+void CharacterViewClass::Load_Model(int type, const char *name)
 {
-	Unknown_67A9B0(type);
+	Remove_Model(type);
 	if (type == 2) {
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 	}
@@ -700,12 +700,12 @@ void CharacterViewClass::Unknown_67AB20(int type, const char *name)
 					BackdropScene->Add_Render_Object(ViewRObjs[type]);
 					break;
 				case 4:
-					Unknown084->Add_Render_Object(ViewRObjs[type]);
-					Unknown_67BBE0();
+					PlatformScene->Add_Render_Object(ViewRObjs[type]);
+					Create_Platform_Lights();
 					break;
 				case 1:
 				case 2: {
-					Unknown06C->Add_Render_Object(ViewRObjs[type]);
+					RoomScene->Add_Render_Object(ViewRObjs[type]);
 					for (int i = 0; i < ViewRObjs[type]->Get_Num_Sub_Objects(); i++) {
 						RenderObjClass *sub = ViewRObjs[type]->Get_Sub_Object(i);
 						sub->Set_LOD_Level(sub->Get_LOD_Count() - 1);
@@ -720,7 +720,7 @@ void CharacterViewClass::Unknown_67AB20(int type, const char *name)
 }
 
 // 0x67ACE0
-void CharacterViewClass::Unknown_67ACE0(int type)
+void CharacterViewClass::Release_Animation(int type)
 {
 	if (Animations[type].Anim) {
 		Animations[type].Anim->Release_Ref();
@@ -729,7 +729,7 @@ void CharacterViewClass::Unknown_67ACE0(int type)
 }
 
 // 0x67AD30
-bool CharacterViewClass::Unknown_67AD30(int type, const char *name)
+bool CharacterViewClass::Load_Animation(int type, const char *name)
 {
 	bool found = false;
 	HAnimClass *anim = WW3DAssetManager::Get_Instance()->Get_HAnim(name);
@@ -742,12 +742,12 @@ bool CharacterViewClass::Unknown_67AD30(int type, const char *name)
 		found = true;
 	}
 	Animations[type].Frame = -1.0f;
-	Animations[type].Unknown0C = false;
+	Animations[type].Finished = false;
 	return(found);
 }
 
 // 0x67ADD0
-void CharacterViewClass::Unknown_67ADD0(int type)
+void CharacterViewClass::Loop_Animation(int type)
 {
 	if (Animations[type].Anim) {
 		Animations[type].Mode = 1;
@@ -756,7 +756,7 @@ void CharacterViewClass::Unknown_67ADD0(int type)
 }
 
 // 0x67AE20
-void CharacterViewClass::Unknown_67AE20(int type)
+void CharacterViewClass::Play_Animation(int type)
 {
 	if (Animations[type].Anim) {
 		Animations[type].Mode = 0;
@@ -766,7 +766,7 @@ void CharacterViewClass::Unknown_67AE20(int type)
 }
 
 // 0x67AE60
-void CharacterViewClass::Unknown_67AE60(int type)
+void CharacterViewClass::Play_Animation_Reverse(int type)
 {
 	if (Animations[type].Anim) {
 		Animations[type].Mode = 0;
@@ -776,17 +776,17 @@ void CharacterViewClass::Unknown_67AE60(int type)
 }
 
 // 0x67AEA0
-bool CharacterViewClass::Unknown_67AEA0(int type)
+bool CharacterViewClass::Check_Animation_Done(int type)
 {
-	if (Animations[type].Unknown0C) {
-		Animations[type].Unknown0C = false;
+	if (Animations[type].Finished) {
+		Animations[type].Finished = false;
 		return(true);
 	}
 	return(false);
 }
 
 // 0x67AED0
-void CharacterViewClass::Unknown_67AED0(int type, bool first)
+void CharacterViewClass::Pose_Animation(int type, bool first)
 {
 	if (ViewRObjs[type]) {
 		if (Animations[type].Anim) {
@@ -801,7 +801,7 @@ void CharacterViewClass::Unknown_67AED0(int type, bool first)
 
 
 // 0x67AF70
-void CharacterViewClass::Unknown_67AF70(float time)
+void CharacterViewClass::Update_Animations(float time)
 {
 	for (int i = 0; i < 5; i++) {
 		CharacterViewUnknown1D4Struct &anim = Animations[i];
@@ -816,7 +816,7 @@ void CharacterViewClass::Unknown_67AF70(float time)
 				}
 				if (anim.Frame >= last) {
 					anim.Frame = last;
-					anim.Unknown0C = true;
+					anim.Finished = true;
 				}
 			}
 			if (anim.Reverse) {
@@ -829,31 +829,31 @@ void CharacterViewClass::Unknown_67AF70(float time)
 }
 
 // 0x67B090
-void CharacterViewClass::Unknown_67B090()
+void CharacterViewClass::Update_Narrator_Walk()
 {
-	if (Unknown19C != Unknown19D) {
-		if (Unknown19D == true && NarratorRObj->IsIdle) {
+	if (NarratorOff != NarratorOffTarget) {
+		if (NarratorOffTarget == true && NarratorRObj->IsIdle) {
 			NarratorRObj->Hide_Avatar(true);
-			Unknown19C = Unknown19D;
+			NarratorOff = NarratorOffTarget;
 		}
-		if (Unknown19D == false) {
-			if (Unknown22C) {
-				Unknown22C--;
+		if (NarratorOffTarget == false) {
+			if (NarratorShowDelay) {
+				NarratorShowDelay--;
 				return;
 			}
 			NarratorRObj->Hide_Avatar(false);
-			Unknown19C = Unknown19D;
+			NarratorOff = NarratorOffTarget;
 		}
 	}
 }
 
 // 0x67B120
-void CharacterViewClass::Unknown_67B120()
+void CharacterViewClass::Update_Narrator_Idle()
 {
-	if (Unknown19E) {
+	if (NarratorGesturing) {
 		if (NarratorRObj->Is_Avatar_Hidden()) {
-			if (Unknown22C) {
-				Unknown22C--;
+			if (NarratorShowDelay) {
+				NarratorShowDelay--;
 				return;
 			}
 			NarratorRObj->Hide_Avatar(false);
@@ -861,7 +861,7 @@ void CharacterViewClass::Unknown_67B120()
 		}
 		if (NarratorRObj->IsIdle) {
 			NarratorRObj->Hide_Avatar(true);
-			Unknown19E = false;
+			NarratorGesturing = false;
 		}
 	}
 }
@@ -889,23 +889,23 @@ void CharacterViewClass::Stop_Music()
 }
 
 // 0x67B270
-void CharacterViewClass::Unknown_67B270()
+void CharacterViewClass::Ask_Quit()
 {
 	Unknown34->Show_Message("YES_NO", 0, "Are you sure you want to quit?", 320, 0, 0);
-	Unknown228 = true;
+	QuitBoxUp = true;
 }
 
 // 0x67B2B0
-bool CharacterViewClass::Unknown_67B2B0()
+bool CharacterViewClass::Check_Quit()
 {
-	if (Unknown228) {
+	if (QuitBoxUp) {
 		int button = Unknown34->Get_Button("YES_NO");	// NAME 2 builder
 		if (button == 1) {
 			Unknown34->Deactivate();
 			(Task->As_Login_Task())->Quit();
 		} else if (button > 1) {
 			Unknown34->Deactivate();
-			Unknown228 = false;
+			QuitBoxUp = false;
 			return(true);
 		}
 	}
@@ -916,7 +916,7 @@ bool CharacterViewClass::Unknown_67B2B0()
 
 
 // 0x67B320
-void CharacterViewClass::Unknown_67B320()
+void CharacterViewClass::Remove_Platform_Avatars()
 {
 	for (int i = 0; i < 2; i++) {
 		if (PlatformAvatars[i]) {
@@ -931,7 +931,7 @@ void CharacterViewClass::Unknown_67B320()
 }
 
 // 0x67B390
-void CharacterViewClass::Unknown_67B390(int race, int profession)
+void CharacterViewClass::Set_Platform_Avatars(int race, int profession)
 {
 	const char *bones[2] = { "male", "female" };
 	if (ViewRObjs[4]) {
@@ -962,7 +962,7 @@ void CharacterViewClass::Unknown_67B390(int race, int profession)
 
 
 // 0x67B4F0
-void CharacterViewClass::Unknown_67B4F0(bool on)
+void CharacterViewClass::Show_Platform(bool on)
 {
 	if (ViewRObjs[4]) {
 		RefCountPtr<RenderObjClass> platform = Create_Get(ViewRObjs[4]->Get_Sub_Object_By_Name("platform"));
@@ -973,7 +973,7 @@ void CharacterViewClass::Unknown_67B4F0(bool on)
 }
 
 // 0x67B5C0 (no caller in the client: the frame's platform turn as a member of its own, ViewRObjs[4] tested)
-void CharacterViewClass::Unknown_67B5C0()
+void CharacterViewClass::Rotate_Platform()
 {
 	if (ViewRObjs[4]) {
 		Matrix3D platform(true);
@@ -1138,14 +1138,14 @@ void CharacterViewClass::Remove_Scene_Lights()
 }
 
 // 0x67B7A0
-void CharacterViewClass::Unknown_67B7A0(int set)
+void CharacterViewClass::Create_Scene_Lights(int set)
 {
 	Vector3 direction[2] = { Vector3(-0.66f, -1.0f, 1.0f), Vector3(-1.0f, -0.4f, 0.0f) };
 	Vector3 diffuse[2] = { Vector3(1.0f, 1.0f, 1.0f), Vector3(1.0f, 1.0f, 1.0f) };
 	Vector3 back[2] = { Vector3(0.0f, 0.0f, 0.0f), Vector3(0.8f, 0.3f, 0.3f) };
 	float intensity[2] = { 3.0f, 1.0f };
 	float back_intensity[2] = { 1.0f, 1.0f };
-	if (Unknown06C) {
+	if (RoomScene) {
 		Remove_Scene_Lights();
 
 
@@ -1171,8 +1171,8 @@ void CharacterViewClass::Unknown_67B7A0(int set)
 		SceneLights[1]->Set_Diffuse(back[set]);
 		SceneLights[1]->Set_Transform(Matrix3D::Identity);
 		SceneLights[1]->Set_Spot_Direction(-direction[set]);
-		SceneLights[0]->Add(Unknown06C);
-		SceneLights[1]->Add(Unknown06C);
+		SceneLights[0]->Add(RoomScene);
+		SceneLights[1]->Add(RoomScene);
 	}
 }
 
@@ -1189,9 +1189,9 @@ void CharacterViewClass::Remove_Platform_Lights()
 }
 
 // 0x67BBE0
-void CharacterViewClass::Unknown_67BBE0()
+void CharacterViewClass::Create_Platform_Lights()
 {
-	if (Unknown084) {
+	if (PlatformScene) {
 		Remove_Platform_Lights();
 
 
@@ -1217,13 +1217,13 @@ void CharacterViewClass::Unknown_67BBE0()
 		PlatformLights[1]->Set_Diffuse(Vector3(0.8f, 0.3f, 0.3f));
 		PlatformLights[1]->Set_Transform(Matrix3D::Identity);
 		PlatformLights[1]->Set_Spot_Direction(Vector3(-1.0f, 0.0f, 0.75f));
-		PlatformLights[0]->Add(Unknown084);
-		PlatformLights[1]->Add(Unknown084);
+		PlatformLights[0]->Add(PlatformScene);
+		PlatformLights[1]->Add(PlatformScene);
 	}
 }
 
 // 0x67BEB0
-void CharacterViewClass::Unknown_67BEB0()
+void CharacterViewClass::Release_Avatar_Cache()
 {
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
@@ -1240,7 +1240,7 @@ void CharacterViewClass::Unknown_67BEB0()
 }
 
 // 0x67BF20 (Unknown_04: an avatar of each race, profession and gender, the body weights set)
-void CharacterViewClass::Unknown_67BF20()
+void CharacterViewClass::Create_Avatar_Cache()
 {
 	for (int i = 0; i < 3; i++) {
 		for (int j = 0; j < 3; j++) {
@@ -1269,7 +1269,7 @@ void CharacterViewClass::Unknown_67C1E0()
 #define MAX_OFFSET 10	// the offset pairs at +0x400 (0x67C200 / 0x67C270)  // NAME 2 builder [MAX_OFFSET]: the FAIL_IFs'
 
 // 0x67C200
-void CharacterViewClass::Unknown_67C200(Vector2 *offsets, int size, int which)
+void CharacterViewClass::Get_Color_Offsets(Vector2 *offsets, int size, int which)
 {
 	FAIL_IF(size > MAX_OFFSET) return;
 	for (int i = 0; i < size; i++) {
@@ -1280,7 +1280,7 @@ void CharacterViewClass::Unknown_67C200(Vector2 *offsets, int size, int which)
 
 
 // 0x67C270
-void CharacterViewClass::Unknown_67C270(const Vector2 *offsets, int size, int which)
+void CharacterViewClass::Set_Color_Offsets(const Vector2 *offsets, int size, int which)
 {
 	FAIL_IF(size > MAX_OFFSET) return;
 	for (int i = 0; i < size; i++) {
@@ -1289,63 +1289,63 @@ void CharacterViewClass::Unknown_67C270(const Vector2 *offsets, int size, int wh
 }
 
 // 0x67C2E0
-void CharacterViewClass::Unknown_67C2E0(Vector2 *out, int index)
+void CharacterViewClass::Get_Body_Morph_Point(Vector2 *out, int index)
 {
-	*out = Unknown4A0[index];
+	*out = BodyMorphPoints[index];
 }
 
 // 0x67C310
-void CharacterViewClass::Unknown_67C310(const Vector2 *in, int index)
+void CharacterViewClass::Set_Body_Morph_Point(const Vector2 *in, int index)
 {
-	Unknown4A0[index] = *in;
+	BodyMorphPoints[index] = *in;
 }
 
 // 0x67C340
-void CharacterViewClass::Unknown_67C340(Vector3 *out, int index)
+void CharacterViewClass::Get_Tattoo_Offset(Vector3 *out, int index)
 {
-	*out = Unknown4B0[index];
+	*out = TattooOffsets[index];
 }
 
 // 0x67C380
-void CharacterViewClass::Unknown_67C380(const Vector3 *in, int index)
+void CharacterViewClass::Set_Tattoo_Offset(const Vector3 *in, int index)
 {
-	Unknown4B0[index] = *in;
+	TattooOffsets[index] = *in;
 }
 Vector3 CharacterViewClass::Glow_Colors[3] = { Vector3(0.8f, 0.1f, 0.05f), Vector3(0.95f, 0.51f, 0.13f), Vector3(0.0f, 0.52f, 0.45f) };	// 0xBE6018, its initialiser 0x67C3C0 here (behind 0x67C380, before 0x67C440)
 // 0x67C440
-void CharacterViewClass::Unknown_67C440(int index, bool now)
+void CharacterViewClass::Set_Glow(int index, bool now)
 {
 	TargetGlowColor = Glow_Colors[index];
 	if (now) {
-		Unknown4C8 = Glow_Colors[index];
+		GlowColor = Glow_Colors[index];
 	}
 }
 
 // 0x67C4C0 (no caller in the client: 0x67C440 with the colour given)
-void CharacterViewClass::Unknown_67C4C0(const Vector3 &color, bool now)
+void CharacterViewClass::Set_Glow_Color(const Vector3 &color, bool now)
 {
 	TargetGlowColor = color;
 	if (now) {
-		Unknown4C8 = color;
+		GlowColor = color;
 	}
 }
 
 // 0x67C530
-void CharacterViewClass::Unknown_67C530()
+void CharacterViewClass::Update_Glow()
 {
 	if (ViewRObjs[3]) {
-		Unknown4C8 = TargetGlowColor * 0.05f + Unknown4C8 * 0.95f;
+		GlowColor = TargetGlowColor * 0.05f + GlowColor * 0.95f;
 		RefCountPtr<RenderObjClass> box = Create_Get(ViewRObjs[3]->Get_Sub_Object_By_Name("box02"));
 		if (box.Peek() != NULL) {
 			RefCountPtr<MaterialInfoClass> info = Create_Get(box->Get_Material_Info());
 			if (info.Peek() != NULL && info->Peek_Vertex_Material(0) != NULL) {
-				info->Peek_Vertex_Material(0)->Set_Emissive(Unknown4C8);
+				info->Peek_Vertex_Material(0)->Set_Emissive(GlowColor);
 			}
 			if (ViewRObjs[4] && PlatformLights[1]) {
 				Vector3 color;	// NAME 2 builder: the platform light's diffuse colour, the glow lifted toward 0.5
-				color.X = (Unknown4C8.X < 0.5f) ? (Unknown4C8.X + 0.5f) * 0.5f : Unknown4C8.X;
-				color.Y = (Unknown4C8.Y < 0.5f) ? (Unknown4C8.Y + 0.5f) * 0.5f : Unknown4C8.Y;
-				color.Z = (Unknown4C8.Z < 0.5f) ? (Unknown4C8.Z + 0.5f) * 0.5f : Unknown4C8.Z; PlatformLights[1]->Set_Diffuse(color);
+				color.X = (GlowColor.X < 0.5f) ? (GlowColor.X + 0.5f) * 0.5f : GlowColor.X;
+				color.Y = (GlowColor.Y < 0.5f) ? (GlowColor.Y + 0.5f) * 0.5f : GlowColor.Y;
+				color.Z = (GlowColor.Z < 0.5f) ? (GlowColor.Z + 0.5f) * 0.5f : GlowColor.Z; PlatformLights[1]->Set_Diffuse(color);
 			}
 		}
 	}
@@ -1399,7 +1399,7 @@ void CharacterViewClass::Process_Speech()
 }
 
 // 0x67CD40 (no caller in the client: 0x67C7B0's loop without the dialog stop)
-void CharacterViewClass::Unknown_67CD40()
+void CharacterViewClass::Clear_Speech()
 {
 	while (DialogQueue.size() != 0) {
 		DialogQueue.pop();
