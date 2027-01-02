@@ -85,7 +85,7 @@ class CItemTemplateClass;
 // ClientItemPropertySpecialLevelRequirementClass: client_item_property_special_level_requirement.h (one line for two here and the #include)
 // ClientItemProfessionRequirementProperty: client_item_property_special_profession_requirement.h (one line for two here and the #include)
 // ClientItemRaceRequirementProperty: client_item_property_special_race_requirement.h (one line for two here and the #include)
-// ClientItemPropertySpecialSkillRequirementClass: client_item_property_special_skill_requirement.h (one line for two here and the #include)
+// ClientItemSkillRequirementProperty: client_item_property_special_skill_requirement.h (one line for two here and the #include)
 #include "..\..\shared\unknown_4fac20.h"
 
 // What hands an item's properties to a router (16 bytes on the caller's stack: the item examination window's slot +0x94

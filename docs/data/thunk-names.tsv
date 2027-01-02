@@ -8,6 +8,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x401028	0x6AD0A0	?Set_Completed@TutorialManagerClass@@QAEXPBD@Z		1636	off		
 0x401032	0x8C0620	?_Construct@std@@YAXPAUsockaddr_in@@ABU2@@Z		6	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x401037	0x58AA40	?Peek_Main_Gadget@DynamicWindowInterface@@UAEPAVGadgetClass@@XZ	?Unknown84_04@UIDynamicWindowClass@@UAEPAVGadgetClass@@XZ	6	on	symbols run 2026-12-04 FR: symbols.json name in near part	probable: weak class rename (rescore)
+0x40103C	0x52F1C0	??1?$RefCountPtr@VClientItemSkillRequirementProperty@@@@QAE@XZ		6	on	t2-class ClientItemPropertySpecialSkillRequirementClass->ClientItemSkillRequirementProperty (#874)	confirmed
 0x401041	0x6DB010	??1InterfaceStaticSortListClass@@UAE@XZ		7	on		confirmed
 0x40104B	0x845910	?Value_To_String@@YAPADPADHW4UnknownB013ECEnum@@@Z		7980	off		
 0x401050	0x514FE0	??0LoginUnknown18Class@@QAE@H@Z		1980	off		
@@ -5902,6 +5903,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40998A	0x7AC9D0	??_EGateRender@GalaxyMapRender@@UAEPAXI@Z	??_GGalaxyMapRenderGateClass@@UAEPAXI@Z	5854	on	nested GalaxyMap classes, unsigned keys 2026-12-22; t1c-gE ours ??_GGateRender@GalaxyMapRender@@UAEPAXI@Z	confirmed
 0x40998F	0x886070	??_ETriggerEmotePacketClass@@UAEPAXI@Z		5856	on		confirmed
 0x409999	0x5BE540	??_GUnknown5BE4F0Class@@UAEPAXI@Z		7972	off		
+0x4099A3	0x52EBB0	??_EClientItemSkillRequirementProperty@@UAEPAXI@Z		5857	on	t2-class ClientItemPropertySpecialSkillRequirementClass->ClientItemSkillRequirementProperty (#874)	confirmed
 0x4099A8	0x5469C0	?safe_cast@@YAPAVDeltaString@@PAVDeltaItem@@@Z	?Cast@?$UnknownRTTIClass@VDeltaStringClass@@@@SAPAVDeltaStringClass@@PAVDeltaClass@@@Z	5858	on	prop; prop; symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x4099AD	0x7992F0	?Do_Dock@CameraManagerClass@@IAEXXZ	?Unknown_7992F0@CameraManagerClass@@QAEXXZ	5859	on	t2-lmethod ?Unknown_7992F0@CameraManagerClass@@QAEXXZ -> Do_Dock; chance 0.022 n5m3	probable: single-slot t2-lmethod
 0x4099B2	0x4558B0	??_GPxProcessNode@@UAEPAXI@Z		5859	on		confirmed
@@ -12170,6 +12172,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x412C8D	0x5524F0	?One_Time@AvatarDialogInterface@@UAEXXZ	?One_Time@AvatarDialogClass@@UAEXXZ	10612	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x412C92	0x5B3B90	?Unknown_5B3B90@ManufacturingInterface@@QAE_NPAVUIManuNodeClass@@H@Z	?Unknown_5B3B90@UIManuClass@@QAE_NPAVUIManuNodeClass@@H@Z	10374	off	prop	
 0x412C97	0x5BF4F0	?Create@UIMFDExtendedContextClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextClass@@@@PAVClientObjectClass@@0PAVMFDInterface@@@Z	?Create@UIMFDExtendedContextClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextClass@@@@PAVClientObjectClass@@0PAVUIMFDClass@@@Z	14999	off	prop	
+0x412C9C	0x52F190	?Create_NEW@@YA?AV?$RefCountPtr@VClientItemSkillRequirementProperty@@@@PAVClientItemSkillRequirementProperty@@@Z		10616	on	t2-class ClientItemPropertySpecialSkillRequirementClass->ClientItemSkillRequirementProperty (#874)	confirmed
 0x412CA1	0x4487D0	?Is_Changed@?$KVTemplatePairClass@_N@@UBE_NXZ	?Is_Changed@?$KVPairTemplateClass@_N@@UBE_NXZ	10616	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
 0x412CA6	0x650080	?Process_Input@TestInterfaceClass@@UAE_NH@Z	?Process_Input@UITestClass@@UAE_NH@Z	10617	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x412CAB	0x4C42E0	?Set_Value@?$KVTemplatePairClass@D@@UAE_NPBD@Z	?Set_Value_String@?$KVPairTemplateClass@D@@UAE_NPBD@Z	10617	on	t2-class KVPairTemplateClass->KVTemplatePairClass; stateenum + meet-in-the-middle n6: ??1 19/20 and ??_G 14/20 states, two 30-bit constraints; methods: Update_Saved->Update 28/30, Get_Type_Name->Get_Type 29/30	confirmed
@@ -13470,6 +13473,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x414B23	0x4A0E20	?Process@TimerManagerClass@@QAEXXZ	?Process@TimerManager@@QAEXXZ	11860	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x414B2D	0x502ED0	?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@ABU32@@Z		14013	off	stl30 respell	
 0x414B32	0x5D9410	?Activate@PlayerOptionsInterface@@UAEXXZ	?Unknown_58@UIPlayerOptClass@@UAEXXZ	11863	on	prop; t2-lmethod ?Unknown_58@PlayerOptionsInterface@@UAEXXZ -> Activate; chance 0.0092 n2m1	probable: single-slot t2-lmethod
+0x414B37	0x52EBE0	??1ClientItemSkillRequirementProperty@@UAE@XZ		11864	on	t2-class ClientItemPropertySpecialSkillRequirementClass->ClientItemSkillRequirementProperty (#874)	confirmed
 0x414B3C	0x7B3100	??1GalaxyMapSystemRObj@@UAE@XZ	??1GalaxyMapRObjClass@@UAE@XZ	11865	on	cs2-dict GalaxyMapRObjClass->GalaxyMapSystemRObj chance 8.3e-15	confirmed
 0x414B41	0x75A4E0	??1SpaceClientOptionsClass@@QAE@XZ	??1SOptionsClass@@QAE@XZ	11865	on	t2-class SOptionsClass->SpaceClientOptionsClass chance 6e-05 R03	confirmed
 0x414B46	0x4D55D0	?Recalculate@AttributeDirectory@@QAE_NPBD@Z	?Recalculate@AttribDir@@QAE_NPBD@Z	11865	on	t2-class AttribDir->AttributeDirectory chance 9.5e-14 S11	confirmed
@@ -14624,6 +14628,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x41664E	0x71F030	?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBIPAUControlKeyDefStruct@@@std@@@2@0@Z		8422	off	stl30 respell	
 0x416653	0x4A0B20	?erase@?$vector@HV?$allocator@H@std@@@std@@QAEPAHPAH0@Z		12989	on	symbols run 2026-12-13: current name in near part	confirmed
 0x416658	0x62A640	?Is_Equal@?$MemberCallback@VGadgetClass@@VShipCustomizeInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UBE_NABVCallbackClass@2@@Z		12511	off		
+0x41665D	0x52EBB0	??_GClientItemSkillRequirementProperty@@UAEPAXI@Z		12991	on	t2-class ClientItemPropertySpecialSkillRequirementClass->ClientItemSkillRequirementProperty (#874)	confirmed
 0x416667	0x7E5C40	?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@@1@ABQAU21@@Z		1586	off	stl30 respell	
 0x41666C	0x60D420	?_Unguarded_partition@std@@YAPAURegistrationUnknown578Struct@@PAU2@0U2@@Z		5970	off		
 0x416676	0x67A670	?Remove_Narrator@CharacterViewClass@@QAEXXZ	?Unknown_67A670@CharacterViewClass@@QAEXXZ	12993	on	t2-lmethod namevote 2026-11-29 Unknown_67A670 -> Remove_Narrator (probable)	probable: single-slot t2-lmethod

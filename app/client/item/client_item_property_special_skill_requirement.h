@@ -23,7 +23,7 @@
 
 class SpaceClientClass;
 
-class ClientItemPropertySpecialSkillRequirementClass : public ClientItemSpecialProperty  // NAME 3 agree qwen+sonnet: class-from-file (D24) for client_item_property_special_skill_requirement.cpp (__FILE__ 0xB78430); table 0xAEE104, 0x3C bytes
+class ClientItemSkillRequirementProperty : public ClientItemSpecialProperty  // NAME 5 thunk confirmed; was ClientItemPropertySpecialSkillRequirementClass
 {
 public:
 	enum RequirementType {																	// NAME 1 [RequirementType, REQUIRED_TO_EQUIP, REQUIRED_TO_ACTIVATE]: the tooltips they select
@@ -31,10 +31,10 @@ public:
 		REQUIRED_TO_ACTIVATE = 1															// 'You must have this skill level to activate this item.' (attributes 27, 28)
 	};
 
-	static RefCountPtr<ClientItemPropertySpecialSkillRequirementClass> Create(SpaceClientClass *space_client, const std::string &skill, int level, RequirementType type);	// 0x52E760 (the sort order is the type; G_ASSERT(0) on another, line 48)  // NAME 3 agree qwen+sonnet [skill 1 neutral, level 1 neutral, type 1 neutral]: as the effect's / what they hold
+	static RefCountPtr<ClientItemSkillRequirementProperty> Create(SpaceClientClass *space_client, const std::string &skill, int level, RequirementType type);	// 0x52E760 (the sort order is the type; G_ASSERT(0) on another, line 48)  // NAME 3 agree qwen+sonnet [space_client 2, skill 1 neutral, level 1 neutral, type 1 neutral]: as the effect's / what they hold
 
-	ClientItemPropertySpecialSkillRequirementClass(SpaceClientClass *space_client, int sort_order, const std::string &tooltip, const std::string &skill, int level);	// 0x52E9E0  // NAME 3 agree qwen+sonnet [space_client 1 neutral, sort_order 1 neutral, tooltip 1 neutral, skill 1 neutral, level 1 neutral]: the members they fill
-	virtual ~ClientItemPropertySpecialSkillRequirementClass();								// 0x52EBE0 (deleting 0x52EBB0)
+	ClientItemSkillRequirementProperty(SpaceClientClass *space_client, int sort_order, const std::string &tooltip, const std::string &skill, int level);	// 0x52E9E0  // NAME 3 agree qwen+sonnet [space_client 1 neutral, sort_order 1 neutral, tooltip 1 neutral, skill 1 neutral, level 1 neutral]: the members they fill
+	virtual ~ClientItemSkillRequirementProperty();								// 0x52EBE0 (deleting 0x52EBB0)  // NAME 5 thunk confirmed: the class, name-bounties-tried.tsv
 	virtual std::vector<ClientItemPropertySpecialLineStruct> Get_Lines();					// +0x14 0x52EC50 ('Requires ', Skill in bold, ' level ', Level in bold)
 	virtual bool Is_Usable();																// +0x18 0x52F010 (the player's RPGInfo.Skills entry has Level or more; FAIL_IFs '!aux_data', '!skills_aux_data', 'skill_index < 0', 'skill_index >= (int)skills_aux_data->Get_Size()')
 

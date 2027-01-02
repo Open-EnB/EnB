@@ -141,7 +141,7 @@ GalaxyMapClientClass	GalaxyMapClient	14	8	1	0.0002	t1c	A	0	8	4	4.7e-21	keep
 GalaxyMapFocalPointClass	GalaxyMapFocalPoint	9	4	1	6.6e-05	t1c	A	0	4	4	2.7e-10	keep
 GalaxyMapLineRObjClass	GalaxyMapLineRObj	8	7	1	0.00027	t1c	A	0	7	4	1.1e-20	keep
 GalaxyMapPipClass	GalaxyMapPIPClass	18	5	1	0.00013	r3	A	0	5	20	8.5e-12	keep
-GalaxyMapRObjClass	GalaxyMapSystemRObj	15	10	1	0.00027	cs2fix	A	0	10	1860000	2.6e-21	keep
+GalaxyMapRObjClass	GalaxyMapSystemRObj	15	10	1	0.00027	cs2fix	A	0	10	1860000	1.3e-21	keep
 GalaxyMapRenderClass	GalaxyMapRender	13	3	1	0.00012	t1222lc1	A	0	3	4	6.7e-07	keep
 GalaxyMapRequestPacketClass	GalaxyMapInitPacketClass	9	7	1	6.1e-05	n5c3	A	0	7	332	1.9e-17	keep
 GameActionValidityClass	GameActionValidity	2	2	1		prop	C	0	2	1	8e-07	keep
@@ -381,7 +381,7 @@ UIComboBoxClass	ComboboxInterface	1	1	0		prop	C	0	1	557	0.82	weak
 UICommandsClass	CommandsInterface	16	16	1		prop	A	0	16	1	1.7e-49	keep
 UICpitClass	CockpitInterface	28	13	1	0.00024	t2fix	A	0	13	9	6.5e-30	keep
 UICpitInvClass	CockpitInventoryInterface	9	9	1		prop	A	0	9	1	7.7e-28	keep
-UIDynamicWindowClass	DynamicWindowInterface	2	2	0		prop	C	0	2	347	0.00028	weak
+UIDynamicWindowClass	DynamicWindowInterface	2	2	0		prop	C	0	2	347	0.00014	weak
 UIFactionClass	FactionInterface	13	12	1	0.00024	t2fix	A	0	12	15	5.4e-34	keep
 UIFactionPanelClass	FactionPanelInterface	2	2	1	0.00031	n3c1	C	0	2	49	1.1e-06	keep
 UIFriendsClass	FriendsInterface	11	11	0		prop	A	0	11	392	5.4e-31	keep
@@ -426,7 +426,7 @@ UIPetitionPlayerClass	PetitionPlayerInterface	11	11	1		prop	A	0	11	1	1.3e-34	kee
 UIPetitionPlayerEntryClass	PetitionPlayerEntryInterface	9	9	1		prop	A	0	9	1	4.3e-28	keep
 UIPetitionStuckClass	PetitionStuckInterface	3	3	1		prop	A	0	3	1	3.9e-10	keep
 UIPingClass	PingInterface	12	11	1	0.00012	t2fix	A	0	11	13	6.6e-33	keep
-UIPlayerOptClass	PlayerOptionsInterface	29	22	1	6.1e-05	t2fix	A	0	22	10	3.5e-59	keep
+UIPlayerOptClass	PlayerOptionsInterface	29	22	1	6.1e-05	t2fix	A	0	22	10	2.9e-59	keep
 UIPopupBrowserClass	PopupBrowserInterface	10	10	1	0.00027	t2fix	A	0	10	15	2.3e-29	keep
 UIPowerGaugeClass	PowerGaugeClass	3	3	1		prop	A	0	3	1	2e-10	keep
 UIProc5DCD20Class	UIAnimProcessClass	9	4	1	0.00027	t2fix	A	0	4	15	2e-09	keep

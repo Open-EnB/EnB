@@ -329,7 +329,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			std::string skill;
 			int tech_level = Item->TechLevel;	// NAME 2 builder: the field it reads; was unknown
 			template_info->Get_String(ITEM_INFO_EQUIP_SKILL, skill);
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, tech_level, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_EQUIP));	// NAME 2 builder
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemSkillRequirementProperty::Create(SpaceClient, skill, tech_level, ClientItemSkillRequirementProperty::REQUIRED_TO_EQUIP));	// NAME 2 builder
 			router.Route(property);
 			break;
 		}
@@ -603,7 +603,7 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			int unknown = 1;
 			template_info->Get_String(ITEM_INFO_ACTIVATE_SKILL, skill);
 			template_info->Get_Int(ITEM_INFO_ACTIVATE_SKILL_LEVEL, &unknown);
-			RefCountPtr<ClientItemPropertyClass> property(ClientItemPropertySpecialSkillRequirementClass::Create(SpaceClient, skill, unknown, ClientItemPropertySpecialSkillRequirementClass::REQUIRED_TO_ACTIVATE));  // NAME 2 builder: Route argument
+			RefCountPtr<ClientItemPropertyClass> property(ClientItemSkillRequirementProperty::Create(SpaceClient, skill, unknown, ClientItemSkillRequirementProperty::REQUIRED_TO_ACTIVATE));  // NAME 2 builder: Route argument
 			router.Route(property);
 			break;
 		}
