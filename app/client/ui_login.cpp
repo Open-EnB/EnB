@@ -209,7 +209,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 
 
 #include "env_map_manager.h"	// EnvironmentMapManagerClass (0x760770)
-#include "ui_registration.h"	// Unknown_5FAE70 (0x5FAE70)
+#include "ui_registration.h"	// Is_Registration_Enabled (0x5FAE70)
 
 
 
@@ -352,7 +352,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass &layer) :
 	KeyList.Add(KernelEventClass(0x09), (void *)9);
 	RefCountPtr<FontSys> banner = TheFontManager->Unknown_6D2700("Banner_fe01a", model);
 	RefCountPtr<FontSys> demo = TheFontManager->Unknown_6D2700("DemoBanner_fe01a", model);
-	if (Unknown_5FADE0()) {
+	if (Is_Trial_Account()) {
 		if (banner) banner->Set_Hidden(true);
 		if (demo) demo->Set_Hidden(false);
 	} else {
@@ -491,7 +491,7 @@ bool LoginInterface::Process_Input(int key)
 			CharacterView->Unknown34->Unknown_588A70("YES_NO", 0, "This will exit Earth & Beyond and take you to the EA.COM Account Management Website.\nDo you wish to proceed?", 320, 0, 0);
 			return(false);
 		case 2:
-			if (Unknown_5FAE70()) {
+			if (Is_Registration_Enabled()) {
 				CharacterView->NarratorRObj->Stop_Tutorial();
 				Unknown_5AE7F0();
 				AccountMenuStep = 12;
@@ -509,7 +509,7 @@ bool LoginInterface::Process_Input(int key)
 			}
 			break;
 		case 3:
-			if (Unknown_5FAE70()) {
+			if (Is_Registration_Enabled()) {
 				CharacterView->NarratorRObj->Stop_Tutorial();
 				Unknown_5AE7F0();
 				AccountMenuStep = 11;
@@ -843,7 +843,7 @@ void LoginInterface::Unknown_5AE8E0(bool on)
 			}
 		}
 	}
-	if (Unknown_5FADE0()) {
+	if (Is_Trial_Account()) {
 		AccountButtons[2]->Enable(false);
 		FontSys *text = TheFontManager->Get_Style("BUTTON03_FE13A", AccountMenu.Peek());
 		if (text) {
@@ -897,7 +897,7 @@ void LoginInterface::Unknown_5AEA60()
 			}
 			if (days <= 7) {
 				char text[1024];
-				if (!Unknown_5FADE0()) {
+				if (!Is_Trial_Account()) {
 					_snprintf(text, 1024, "It appears your Earth & Beyond account will expire on %s. Please use the \"Account Management\" menu to update your billing information or add a Game Time code.", info.Entitlement_Expiry.c_str());
 				} else {
 					char when[20];

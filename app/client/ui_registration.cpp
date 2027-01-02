@@ -153,7 +153,7 @@ extern const int Unknown_AF6ED8[32] = { 16, 16, 40, 2, 2, 4, 50, 4, 4, 14, 19, 1
 static const int DaysInMonth[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };  // NAME 1 [DaysInMonth]: client .rdata 0xAF6F58 (0x5F9460)
 
 #include "..\shared\ro_funcs.h"
-void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...);
+void __cdecl Show_Wait_Text(RegistrationInterface *self, const char *format, ...);	// NAME 2 builder [self 2, format 2]
 #include "..\dbgmgr\dbgmgr.h"
 
 
@@ -282,14 +282,14 @@ static const int CardDoubled[10] = { 0, 2, 4, 6, 8, 1, 3, 5, 7, 9 };  // NAME 1 
 
 
 
-// @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); a dead UnknownD8 read, D272, and the view read through intrface.h's inline Get_View(): NX7, it stands for the second dead read)
+// @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); a dead StateHistory read, D272, and the view read through intrface.h's inline Get_View(): NX7, it stands for the second dead read)
 RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode) :
 	InterfaceMemberClass(view, layer->Peek_Scene()),
-	Unknown98(""),
-	Unknown9C(""),
-	UnknownA0(""),
-	UnknownBC(NULL),
-	UnknownC0(NULL),
+	RegServerUrl(""),
+	RegServerPage(""),
+	RegServerVersion(""),
+	CharacterView(NULL),
+	LoginTask(NULL),
 	Flags(),
 
 
@@ -299,89 +299,89 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 
 	UnknownCC(0),
 	Layer(layer),
-	UnknownD4(mode),
-	Unknown118(false),
-	Unknown119(false),
-	Unknown11A(false),
-	Unknown11B(false),
-	Unknown11D(false),
-	Unknown11E(false),
-	Unknown148(0),
-	Unknown1AC(SubsInterfaceClass::Get_Instance()),
+	State(mode),
+	PageLoaded(false),
+	ExitBoxUp(false),
+	AccountSiteBoxUp(false),
+	GameTimeMode(false),
+	RegisterAccountMode(false),
+	AccountExpired(false),
+	FocusedField(0),
+	Subs(SubsInterfaceClass::Get_Instance()),
 	StatusIndex(0),
-	Unknown1C4(0),
-	Unknown1C8(true),
-	Unknown1C9(false),
-	Unknown1CA(false),
-	Unknown1CB(false),
-	Unknown1CC(false),
-	Unknown1CD(false),
-	Unknown1CE(false),
-	Unknown1CF(false),
-	Unknown1D0(false),
-	Unknown1D1(false),
-	Unknown1D2(false),
-	Unknown1D3(false),
-	Unknown1D4(false),
-	Unknown1D5(false),
-	Unknown1D8(""),
-	Unknown1E8(""),
-	Unknown208(""),
-	Unknown228(""),
-	Unknown268(2),
-	Unknown26C(8),
-	Unknown384(0),
-	Unknown388(0),
-	Unknown38C(2)
-	// +0x560 / +0x564 are Unknown478.UnknownE8 / UnknownEC: its constructor zeroes them
+	BrowserDelayFrames(0),
+	IsNewAccount(true),
+	UsesAolLogin(false),
+	IsBetaAccount(false),
+	IsSuspended(false),
+	HasActiveCoupon(false),
+	IsTrial(false),
+	HasFullBundle(false),
+	IsEntitled(false),
+	AccountSubmitted(false),
+	IsExistingAccount(false),
+	BillingInfoReceived(false),
+	AccountCreated(false),
+	CodeApplySent(false),
+	HasGameAccess(false),
+	Username(""),
+	Password(""),
+	AolPassword(""),
+	RegistrationCode(""),
+	AccountChoice(2),
+	ForgotChoice(8),
+	PlanIndex(0),
+	PaymentIndex(0),
+	PaymentType(2)
+	// +0x560 / +0x564 are BillingInfo.UnknownE8 / UnknownEC: its constructor zeroes them
 
 {
 	switch (mode) {
-		case 3: UnknownD4 = 0x17;
-		Unknown11D = true;
-		Unknown1C8 = false;
-		Unknown1C9 = false;
+		case 3: State = 0x17;
+		RegisterAccountMode = true;
+		IsNewAccount = false;
+		UsesAolLogin = false;
 		break;
-		case 0x14: UnknownD4 = 1;
-		Unknown11B = true;
+		case 0x14: State = 1;
+		GameTimeMode = true;
 		break;
-		default: UnknownD4 = 0x17;
-		Unknown11B = false;
+		default: State = 0x17;
+		GameTimeMode = false;
 		Unknown11C = false;
-		Unknown11D = false;
+		RegisterAccountMode = false;
 	}
-	UnknownBC = Get_View()->Unknown_28();
-	UnknownC0 = UnknownBC->Get_Unknown14()->As_Login_Task();
+	CharacterView = Get_View()->Unknown_28();
+	LoginTask = CharacterView->Get_Unknown14()->As_Login_Task();
 	InterfaceSortScopeClass scope(this);
-	UnknownBC->Unknown_67AB20(3, "comp00a");
-	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
-	UnknownBC->Create_Narrator();
+	CharacterView->Unknown_67AB20(3, "comp00a");
+	CharacterView->Unknown_67AB20(4, "FE_NAR_AGG");
+	CharacterView->Create_Narrator();
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x2D);
 	KeyList.Add(KernelEventClass(0x0D), (void *)6);
-	Unknown_5F8FD0();
-	Unknown1AC->Initialize(&Sub14C, Unknown98, Unknown9C, UnknownA0, this);
-	Unknown1B8 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_off.tga", (MipCountType)0, (WW3DFormat)0, true));
-	Unknown1B4 = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_on.tga", (MipCountType)0, (WW3DFormat)0, true));
-	Unknown3C4.EaEmailFlag = true;
-	Unknown3C4.ThirdPartyShareFlag = true;
+	Load_Reg_Data();
+	Subs->Initialize(&Sub14C, RegServerUrl, RegServerPage, RegServerVersion, this);
+	RadioOffTexture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_off.tga", (MipCountType)0, (WW3DFormat)0, true));
+	RadioOnTexture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("RG_Radio_on.tga", (MipCountType)0, (WW3DFormat)0, true));
+	AccountInfo.EaEmailFlag = true;
+	AccountInfo.ThirdPartyShareFlag = true;
 	time_t now = time(NULL);
 	struct tm *today = gmtime(&now);
 	G_ASSERT(today);
-	Unknown124 = *today;
-	Unknown3C4.BirthDay = (char)Unknown124.tm_mday;
-	Unknown3C4.BirthMonth = (char)(Unknown124.tm_mon + 1);
-	Unknown3C4.BirthYear = (short)(Unknown124.tm_year + 1900);
-	UnknownBC->Unknown_67AB20(0, "RG_FRAME");
-	UnknownBC->Unknown_67B4F0(0);
-	UnknownD8.push_back(UnknownD4);
-	Unknown_5F3770(UnknownD4);
+	Today = *today;
+	AccountInfo.BirthDay = (char)Today.tm_mday;
+	AccountInfo.BirthMonth = (char)(Today.tm_mon + 1);
+	AccountInfo.BirthYear = (short)(Today.tm_year + 1900);
+	CharacterView->Unknown_67AB20(0, "RG_FRAME");
+	CharacterView->Unknown_67B4F0(0);
+	StateHistory.push_back(State);
+	Load_Page(State);
 	TheDX8MeshRenderer.Invalidate();
 }
 
 // @0x5F0F10 (through the uncalled 0x5F1660: the client inlines it here as its layer)
 RegistrationInterface::~RegistrationInterface()
 {
-	Unknown_5F1660();
+	Shut_Down();
 }
 
 
@@ -395,34 +395,34 @@ RegistrationInterface::~RegistrationInterface()
 
 
 // @0x5F1660
-void RegistrationInterface::Unknown_5F1660()
+void RegistrationInterface::Shut_Down()
 {
-	Unknown1B8 = NULL;
-	Unknown1B4 = NULL;
+	RadioOffTexture = NULL;
+	RadioOnTexture = NULL;
 	SubsInterfaceClass::Unknown_7CF190();
 	Deactivate();
 	InterfaceMemberClass::Deactivate();
-	Unknown_5F3600();
-	UnknownBC->Remove_Narrator();
-	UnknownBC->Unknown_67A9B0(0);
-	UnknownBC->Unknown_67A9B0(3);
+	Unload_Page();
+	CharacterView->Remove_Narrator();
+	CharacterView->Unknown_67A9B0(0);
+	CharacterView->Unknown_67A9B0(3);
 	WW3DAssetManager::Get_Instance()->Free_Assets();
-	UnknownC0->Mouse->Unknown_515400();
+	LoginTask->Mouse->Unknown_515400();
 }
 
 // @0x5F1730 (the uncalled 0x5F1940 and 0x5FB030 inlined as the client's layers)
 void RegistrationInterface::Update_Render()
 {
-	Unknown_5F2280();
-	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); ++text) {  // NAME 2 builder
+	Update_State();
+	for (std::map<int, RegistrationTextStruct>::iterator text = TextFields.begin(); text != TextFields.end(); ++text) {  // NAME 2 builder
 		(*text).second.Gadget->Update();
 	}
-	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
-	while (combo != Unknown108.end()) {
+	std::map<int, RegistrationComboStruct>::iterator combo = Combos.begin();	// NAME 2 builder
+	while (combo != Combos.end()) {
 		(*combo).second.Combo->Update_Render();
 		combo++;
 	}
-	Unknown_5F1940();
+	Update_Wait_Animation();
 
 
 
@@ -433,8 +433,8 @@ void RegistrationInterface::Update_Render()
 
 
 
-	if (Unknown1C4 != 0 && --Unknown1C4 == 0) {
-		Unknown_5FB030();
+	if (BrowserDelayFrames != 0 && --BrowserDelayFrames == 0) {
+		Open_Web_Page();
 	}
 
 
@@ -447,17 +447,17 @@ void RegistrationInterface::Update_Render()
 }
 
 // @0x5F1940
-void RegistrationInterface::Unknown_5F1940()
+void RegistrationInterface::Update_Wait_Animation()
 {
-	if (UnknownD4 == 0x16) {
-		float frames = (float)Unknown1C0->Get_Num_Frames();
-		float frame = Unknown1BC->Get_Frame(0);
+	if (State == 0x16) {
+		float frames = (float)WaitMotion->Get_Num_Frames();	// NAME 2 builder
+		float frame = WaitAnimation->Get_Frame(0);	// NAME 2 builder
 		float seconds = WW3D::Get_Frame_Time() / 1000.0f;	// NAME 2 builder
 		frame = seconds * 30.0f + frame;
 		if (frame > frames) {
 			frame = 0.0f;
 		}
-		Unknown1BC->Set_Frame(0, frame);
+		WaitAnimation->Set_Frame(0, frame);
 		DialogRenderObj->Update_Sub_Object_Transforms();
 	}
 }
@@ -465,19 +465,19 @@ void RegistrationInterface::Unknown_5F1940()
 // @0x5F1A10 (the cases in the jump table's layout order, each through the file's own members as the client inlines them; key 0x30 reads 0xBE5BC4 in the case)
 bool RegistrationInterface::Process_Input(int key)
 {
-	if (Flags.UnknownC5 || !Active) {
+	if (Flags.MessageBoxUp || !Active) {
 		return false;
 	}
 	switch (key) {
 		case 0x2E:
-			Unknown_5F87D0();
-			Unknown_5F3770(0x15);
+			Push_State();
+			Load_Page(0x15);
 			return false;
 		case 6:
-			Unknown_5FBD30();
+			Go_Next();
 			return true;
 		case 7:
-			Unknown_5F8560();
+			Go_Back();
 			return true;
 		case 10:
 		case 0xB:
@@ -496,7 +496,7 @@ bool RegistrationInterface::Process_Input(int key)
 		case 0x25:
 		case 0x26:
 		case 0x2B:
-			Unknown_5F8CD0(key, true);
+			Set_Focus(key, true);
 			return true;
 		case 1:
 		case 2:
@@ -513,44 +513,44 @@ bool RegistrationInterface::Process_Input(int key)
 		case 0x12:
 		case 0x17:
 		case 0x18:
-			Unknown_5F3250(key);
+			Select_Radio(key);
 			return false;
 		case 0x2F:
-			if (!UnknownF8[Unknown148].Gadget->Active) {
-				TextGadgetClass *gadget = UnknownF8[Unknown148].Gadget;
+			if (!TextFields[FocusedField].Gadget->Active) {
+				TextGadgetClass *gadget = TextFields[FocusedField].Gadget;	// NAME 2 builder
 				if (gadget->EnterPressed) {
 					gadget->EnterPressed = false;
-					Unknown_5F8AD0();
+					Focus_Next_Field();
 				}
 			}
 			return true;
 		case 0x2D:
-			if (Unknown11B || Unknown11D) {
-				Unknown_5F86F0();
-			} else if (UnknownD4 != 0x16 && UnknownD4 != 0x15 && !Flags.UnknownC6 && !Flags.UnknownC7) {
-				Flags.UnknownC5 = false;
-				Unknown119 = true;
-				UnknownBC->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "You will not be able to play\nEarth & Beyond\nuntil you complete the\nregistration process.\n\nAre you sure you want to quit the registration process?", 0x140, 0, 0);
+			if (GameTimeMode || RegisterAccountMode) {
+				Leave_Registration();
+			} else if (State != 0x16 && State != 0x15 && !Flags.WaitForNarrator && !Flags.NextStepPending) {
+				Flags.MessageBoxUp = false;
+				ExitBoxUp = true;
+				CharacterView->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "You will not be able to play\nEarth & Beyond\nuntil you complete the\nregistration process.\n\nAre you sure you want to quit the registration process?", 0x140, 0, 0);
 				return true;
 			}
 			return true;
 		case 0x14:
 		case 0x16:
-			if (UnknownD4 == 10) {
-				Unknown_5F9460();
+			if (State == 10) {
+				Fill_Day_Combo();
 				return InterfaceMemberClass::Process_Input(key);
 			}
 			break;
 		case 0x2A:
-			Unknown388 = Unknown108[0x2A].Combo->Get_Selected();
-			Unknown38C = Unknown598[Unknown388];
-			Unknown_5F84E0("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[Unknown38C]);
+			PaymentIndex = Combos[0x2A].Combo->Get_Selected();
+			PaymentType = PaymentTypes[PaymentIndex];
+			Set_Wrap_Text("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[PaymentType]);
 			break;
 		case 0x29:
 			{
-				Unknown384 = Unknown108[0x29].Combo->Get_Selected();
-				Unknown270 = Unknown578[Unknown384];
-				Unknown_5F84E0("WRAP_LABEL_DESC_RG_F1", Unknown578[Unknown384].Unknown34.c_str());
+				PlanIndex = Combos[0x29].Combo->Get_Selected();
+				SelectedPlan = Plans[PlanIndex];
+				Set_Wrap_Text("WRAP_LABEL_DESC_RG_F1", Plans[PlanIndex].Unknown34.c_str());
 
 
 
@@ -563,11 +563,11 @@ bool RegistrationInterface::Process_Input(int key)
 				ComboboxInterface *open = TheOpenComboBox;  // NAME 2 builder [open 2]
 				if (open == NULL) {
 					Enable_Buttons(true);
-					Unknown_5F2A80(true, NULL);
+					Enable_Combos(true, NULL);
 				} else {
-					Unknown_5F8CD0(0, true);
+					Set_Focus(0, true);
 					Enable_Buttons(false);
-					Unknown_5F2A80(false, open);
+					Enable_Combos(false, open);
 				}
 			}
 			break;
@@ -629,28 +629,28 @@ bool RegistrationInterface::Process_Input(int key)
 
 // @0x5F2280 inlines the prefix search at 0x6039E0 but calls its comparison out of line at 0x5F2324.
 // 0x5F1660 inlines twice. The first two combo loops inline 0x5F2A80.
-void RegistrationInterface::Unknown_5F2280()
+void RegistrationInterface::Update_State()
 {
-	Unknown_5FB0C0();
-	const bool card_page = UnknownD4 == 0xC || UnknownD4 == 0xD;  // NAME 2 builder: states checking the card number
+	Format_Code_Field();
+	const bool card_page = State == 0xC || State == 0xD;  // NAME 2 builder: states checking the card number
 	if (card_page) {
-		TextGadgetClass *gadget = UnknownF8[0x23].Gadget;
+		TextGadgetClass *gadget = TextFields[0x23].Gadget;	// NAME 2 builder
 		bool changed = gadget->Dirty;
 		gadget->Dirty = false;
 		if (changed) {
 			if (gadget->Active) {
 				char *text = gadget->Get_String();  // NAME 2 builder
-				int id = Unknown_6039E0(text);  // NAME 2 builder: ID of the matching card prefix
+				int id = Find_Card_Prefix_Id(text);  // NAME 2 builder: ID of the matching card prefix
 				if (id != 0) {
-					std::vector<RegistrationUnknown5A8Struct>::iterator entry = Unknown5A8.begin();
-					for (; entry != Unknown5A8.end(); entry++) {
+					std::vector<RegistrationUnknown5A8Struct>::iterator entry = CardTypes.begin();	// NAME 2 builder
+					for (; entry != CardTypes.end(); entry++) {
 						if ((*entry).Unknown00 == id) {
 							break;
 						}
 					}
-					if (entry != Unknown5A8.end()) {
-						int index = entry - Unknown5A8.begin();  // NAME 2 builder: selected list index
-						Unknown108[0x22].Combo->Select(index);
+					if (entry != CardTypes.end()) {
+						int index = entry - CardTypes.begin();  // NAME 2 builder: selected list index
+						Combos[0x22].Combo->Select(index);
 					}
 				}
 				delete[] text;
@@ -658,63 +658,63 @@ void RegistrationInterface::Unknown_5F2280()
 			gadget->Dirty = true;
 		}
 	}
-	if (UnknownBC->Get_Unknown198()->Is_Idle() && Flags.UnknownC6) {
-		Flags.UnknownC6 = false;
-		Flags.UnknownC5 = false;
+	if (CharacterView->Get_Unknown198()->Is_Idle() && Flags.WaitForNarrator) {
+		Flags.WaitForNarrator = false;
+		Flags.MessageBoxUp = false;
 		Enable_Buttons(true);
-		Unknown_5F2A80(true, NULL);
+		Enable_Combos(true, NULL);
 	}
-	if (Flags.UnknownCA && UnknownBC->Get_Unknown198()->Is_Avatar_Hidden()) {
-		Flags.UnknownCA = false;
-		if (Flags.UnknownC7) {
-			Flags.UnknownC7 = false;
-			UnknownC0->Go_Next_Step();
+	if (Flags.WaitForAvatarHidden && CharacterView->Get_Unknown198()->Is_Avatar_Hidden()) {
+		Flags.WaitForAvatarHidden = false;
+		if (Flags.NextStepPending) {
+			Flags.NextStepPending = false;
+			LoginTask->Go_Next_Step();
 		}
 	}
-	if (Unknown119) {
-		int button = UnknownBC->Get_Unknown34()->Unknown_5890B0("YES_NO");
+	if (ExitBoxUp) {
+		int button = CharacterView->Get_Unknown34()->Unknown_5890B0("YES_NO");	// NAME 2 builder
 		if (button != 0) {
 			if (button == 1) {
-				UnknownBC->Get_Unknown34()->Deactivate();
-				Unknown119 = false;
-				Unknown_5F1660();
-				UnknownC0->Quit();
+				CharacterView->Get_Unknown34()->Deactivate();
+				ExitBoxUp = false;
+				Shut_Down();
+				LoginTask->Quit();
 			} else {
-				UnknownBC->Get_Unknown34()->Deactivate();
-				Unknown119 = false;
+				CharacterView->Get_Unknown34()->Deactivate();
+				ExitBoxUp = false;
 			}
 		}
-		button = UnknownBC->Get_Unknown34()->Unknown_5890B0("OK");
+		button = CharacterView->Get_Unknown34()->Unknown_5890B0("OK");
 		if (button != 0) {
-			UnknownBC->Get_Unknown34()->Deactivate();
-			Unknown119 = false;
-			Unknown_5F1660();
-			UnknownC0->Quit();
+			CharacterView->Get_Unknown34()->Deactivate();
+			ExitBoxUp = false;
+			Shut_Down();
+			LoginTask->Quit();
 		}
 	}
-	if (Unknown11A) {
-		int button = UnknownBC->Get_Unknown34()->Unknown_5890B0("YES_NO");
+	if (AccountSiteBoxUp) {
+		int button = CharacterView->Get_Unknown34()->Unknown_5890B0("YES_NO");	// NAME 2 builder
 		if (button != 0) {
 			if (button == 1) {
-				UnknownBC->Get_Unknown34()->Deactivate();
+				CharacterView->Get_Unknown34()->Deactivate();
 				Settings_Accessor()->Unknown_7CB2E0("https://jump-subs.ea.com/SubscribeEntry.jsp?prodID=REG-EB&iPath=3&CancelURL=http%3A%2F%2Fwww.earthandbeyond.ea.com%2F", 1);
-				Unknown11A = false;
-				UnknownC0->Quit();
+				AccountSiteBoxUp = false;
+				LoginTask->Quit();
 			} else {
-				UnknownBC->Get_Unknown34()->Deactivate();
-				Unknown11A = false;
+				CharacterView->Get_Unknown34()->Deactivate();
+				AccountSiteBoxUp = false;
 			}
 		}
 	}
-	bool shown = UnknownBC->Get_Unknown34()->Is_Active();
-	if (UnknownBC->Get_Unknown34()->Is_Active() && !Flags.UnknownC5) {
-		Flags.UnknownC5 = true;
+	bool shown = CharacterView->Get_Unknown34()->Is_Active();	// NAME 2 builder
+	if (CharacterView->Get_Unknown34()->Is_Active() && !Flags.MessageBoxUp) {
+		Flags.MessageBoxUp = true;
 		Enable_Buttons(false);
-		Unknown_5F2A80(false, NULL);
-	} else if (!shown && Flags.UnknownC5) {
-		Flags.UnknownC5 = false;
+		Enable_Combos(false, NULL);
+	} else if (!shown && Flags.MessageBoxUp) {
+		Flags.MessageBoxUp = false;
 		Enable_Buttons(true);
-		for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); ++combo) {
+		for (std::map<int, RegistrationComboStruct>::iterator combo = Combos.begin(); combo != Combos.end(); ++combo) {	// NAME 2 builder
 			ComboboxInterface *box = (*combo).second.Combo;  // NAME 2 builder: combo to enable
 			if (box) {
 				box->Enable(1);
@@ -743,11 +743,11 @@ bool RegistrationCardPrefixStruct::Is_Prefix_Of(const char *text) const
 // @0x5F2990
 void RegistrationInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5F2990
 {
-	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
-	while (button != UnknownE8.end()) {
+	std::map<int, RegistrationButtonStruct>::iterator button = Buttons.begin();	// NAME 2 builder
+	while (button != Buttons.end()) {
 		(*button).second.Gadget->Enable(on);
 		if ((*button).second.Style) {
-			RenderObjClass *model = !(*button).second.InFrame ? DialogRenderObj.Peek() : UnknownBC->Peek_Model();
+			RenderObjClass *model = !(*button).second.InFrame ? DialogRenderObj.Peek() : CharacterView->Peek_Model();	// NAME 2 builder
 			FontSys *style = TheFontManager->Get_Style((*button).second.Style, model);
 			if (style) {
 				style->Set_Alpha(on ? 1.0f : 0.33f);
@@ -758,10 +758,10 @@ void RegistrationInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; w
 }
 
 // @0x5F2A80
-void RegistrationInterface::Unknown_5F2A80(bool on, ComboboxInterface *except)  // NAME 1 neutral
+void RegistrationInterface::Enable_Combos(bool on, ComboboxInterface *except)  // NAME 2 builder [on 2, except 2]; was Unknown_5F2A80
 {
-	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
-	while (combo != Unknown108.end()) {
+	std::map<int, RegistrationComboStruct>::iterator combo = Combos.begin();	// NAME 2 builder
+	while (combo != Combos.end()) {
 		if ((*combo).second.Combo != except) {
 			(*combo).second.Combo->Enable(on);
 		}
@@ -886,9 +886,9 @@ void RegistrationInterface::Unknown_5F2A80(bool on, ComboboxInterface *except)  
 
 
 // @0x5F2B20
-void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char *style, unsigned short key, unsigned short group, bool in_frame)
+void RegistrationInterface::Add_Button(int id, const char *name, const char *style, unsigned short key, unsigned short group, bool in_frame)
 {
-	RenderObjClass *robj = !in_frame ? DialogRenderObj->Get_Sub_Object_By_Name(name) : UnknownBC->Peek_Model()->Get_Sub_Object_By_Name(name);
+	RenderObjClass *robj = !in_frame ? DialogRenderObj->Get_Sub_Object_By_Name(name) : CharacterView->Peek_Model()->Get_Sub_Object_By_Name(name);	// NAME 2 builder
 	G_ASSERT(robj);
 	Unknown_496AE0(robj, false);
 	UIMeshBttnClass *gadget = new UIMeshBttnClass(robj, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
@@ -902,9 +902,9 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	button.Selected = false;
 	button.InFrame = in_frame;
 	if (group != 0) {
-		gadget->Set_Texture(Unknown1B8.Peek());
+		gadget->Set_Texture(RadioOffTexture.Peek());
 	}
-	UnknownE8.insert(std::map<int, RegistrationButtonStruct>::value_type(id, button));
+	Buttons.insert(std::map<int, RegistrationButtonStruct>::value_type(id, button));
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (key != 0) {
 		KeyList.Add(KernelEventClass(key), (void *)id);
@@ -913,13 +913,13 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 }
 
 // @0x5F2D30
-void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char *style, int length, const char *text, int next, bool password, unsigned int flags, const char *chars)
+void RegistrationInterface::Add_Text_Field(int id, const char *name, const char *style, int length, const char *text, int next, bool password, unsigned int flags, const char *chars)
 {
 	RegistrationTextStruct value;
-	value.Unknown04 = id;
-	value.Unknown08 = (int)style;
-	value.Unknown0C = (int)name;
-	value.Unknown10 = next;
+	value.Id = id;
+	value.Style = (int)style;
+	value.Name = (int)name;
+	value.NextId = next;
 	FontSysEditGadget *gadget = new FontSysEditGadget(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);  // NAME 2 builder [gadget 2]
 	value.Gadget = gadget;
 	gadget->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -927,50 +927,50 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	gadget->Set_String(text, 0);
 	gadget->Unknown5C = password;
 	gadget->TextChanged = true;
-	UnknownF8.insert(std::map<int, RegistrationTextStruct>::value_type(id, value));
+	TextFields.insert(std::map<int, RegistrationTextStruct>::value_type(id, value));
 	Unknown64.Unknown_6870E0(gadget, 0x2F, View, true, false);
-	Unknown_5F2B20(id, name, NULL, 0, 0, false);
+	Add_Button(id, name, NULL, 0, 0, false);
 }
 
 // @0x5F2F90
-void RegistrationInterface::Unknown_5F2F90(int id, const char *name, int a, int b)
+void RegistrationInterface::Add_Combo(int id, const char *name, int width, int max_rows)
 {
 	RegistrationComboStruct value;
-	value.Unknown04 = id;
-	value.Unknown08 = (int)name;
-	value.Combo = new ComboboxInterface(this, Layer, DialogRenderObj.Peek(), name, id, 0x30, a, b, 0);
-	Unknown108.insert(std::pair<int, RegistrationComboStruct>(id, value));
+	value.Id = id;
+	value.Name = (int)name;
+	value.Combo = new ComboboxInterface(this, Layer, DialogRenderObj.Peek(), name, id, 0x30, width, max_rows, 0);
+	Combos.insert(std::pair<int, RegistrationComboStruct>(id, value));
 }
 
 // @0x5F3110
-void RegistrationInterface::Unknown_5F3110()
+void RegistrationInterface::Remove_Gadgets()
 {
-	for (std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin(); button != UnknownE8.end(); button = UnknownE8.begin()) {
+	for (std::map<int, RegistrationButtonStruct>::iterator button = Buttons.begin(); button != Buttons.end(); button = Buttons.begin()) {	// NAME 2 builder
 		Unknown64.Remove_Gadget((*button).second.Gadget);
-		UnknownE8.erase(UnknownE8.begin());
+		Buttons.erase(Buttons.begin());
 	}
-	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text = UnknownF8.begin()) {
+	for (std::map<int, RegistrationTextStruct>::iterator text = TextFields.begin(); text != TextFields.end(); text = TextFields.begin()) {	// NAME 2 builder
 		(*text).second.Gadget->Activate(false);
-		Unknown64.Remove_Gadget((*UnknownF8.begin()).second.Gadget);
-		UnknownF8.erase(UnknownF8.begin());
+		Unknown64.Remove_Gadget((*TextFields.begin()).second.Gadget);
+		TextFields.erase(TextFields.begin());
 	}
-	for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); combo = Unknown108.begin()) {
+	for (std::map<int, RegistrationComboStruct>::iterator combo = Combos.begin(); combo != Combos.end(); combo = Combos.begin()) {	// NAME 2 builder
 		ComboboxInterface *box = (*combo).second.Combo;  // NAME 2 builder [box 2]
 		box->Change_View(NULL, false);
 		if (box) {
 			box->Release_Ref();
 		}
-		Unknown108.erase(Unknown108.begin());
+		Combos.erase(Combos.begin());
 	}
-	Unknown148 = 0;
+	FocusedField = 0;
 }
 
 // @0x5F3250 (0x5F3470 inlined: the client calls its begin 0x605970 and _Min 0x608450; 0x5F1A10 / 0x5F3770 inline this)
-void RegistrationInterface::Unknown_5F3250(int id)
+void RegistrationInterface::Select_Radio(int id)
 {
-	Unknown_5F3470(UnknownE8[id].Group);
-	UnknownE8[id].Gadget->Set_Texture(Unknown1B4.Peek());
-	UnknownE8[id].Selected = true;
+	Clear_Radio_Group(Buttons[id].Group);
+	Buttons[id].Gadget->Set_Texture(RadioOnTexture.Peek());
+	Buttons[id].Selected = true;
 }
 
 
@@ -981,10 +981,10 @@ void RegistrationInterface::Unknown_5F3250(int id)
 
 
 // @0x5F33E0
-int RegistrationInterface::Unknown_5F33E0(unsigned short group)
+int RegistrationInterface::Get_Selected_Radio(unsigned short group)
 {
-	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
-	while (button != UnknownE8.end()) {
+	std::map<int, RegistrationButtonStruct>::iterator button = Buttons.begin();	// NAME 2 builder
+	while (button != Buttons.end()) {
 		if ((*button).second.Group == group) {
 			if (button->second.Selected) { return(button->second.Id); }
 		}
@@ -994,12 +994,12 @@ int RegistrationInterface::Unknown_5F33E0(unsigned short group)
 }
 
 // @0x5F3470
-void RegistrationInterface::Unknown_5F3470(unsigned short group)
+void RegistrationInterface::Clear_Radio_Group(unsigned short group)
 {
-	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
-	while (button != UnknownE8.end()) {
+	std::map<int, RegistrationButtonStruct>::iterator button = Buttons.begin();	// NAME 2 builder
+	while (button != Buttons.end()) {
 		if ((*button).second.Group == group) {
-			(*button).second.Gadget->Set_Texture(Unknown1B8.Peek());
+			(*button).second.Gadget->Set_Texture(RadioOffTexture.Peek());
 			(*button).second.Selected = false;
 		}
 		button++;
@@ -1007,10 +1007,10 @@ void RegistrationInterface::Unknown_5F3470(unsigned short group)
 }
 
 // @0x5F3510
-void RegistrationInterface::Unknown_5F3510(int id, bool on)
+void RegistrationInterface::Set_Button_Hidden(int id, bool on)
 {
-	UIMeshBttnClass *gadget = UnknownE8[id].Gadget;  // NAME 2 builder
-	const char *style = UnknownE8[id].Style;
+	UIMeshBttnClass *gadget = Buttons[id].Gadget;  // NAME 2 builder
+	const char *style = Buttons[id].Style;	// NAME 2 builder
 	gadget->Unknown_8C(on);
 	if (style) {
 		FontSys *font = TheFontManager->Get_Style(style, DialogRenderObj.Peek());
@@ -1021,28 +1021,28 @@ void RegistrationInterface::Unknown_5F3510(int id, bool on)
 }
 
 // @0x5F3600
-void RegistrationInterface::Unknown_5F3600()
+void RegistrationInterface::Unload_Page()
 {
-	Unknown_5F3110();
-	switch (UnknownD4) {
+	Remove_Gadgets();
+	switch (State) {
 		case 0x16:
-			Unknown1C0 = NULL;
-			delete Unknown1BC;
-			Unknown1BC = NULL;
+			WaitMotion = NULL;
+			delete WaitAnimation;
+			WaitAnimation = NULL;
 			break;
 		case 0x15:
 			Settings_Accessor()->Unknown_7CB240(4);
-			UnknownC0->Mouse->Unknown_515400();
+			LoginTask->Mouse->Unknown_515400();
 			break;
 	}
-	if (Unknown118) {
-		TheFontManager->Remove(UnknownBC->Peek_Model());
+	if (PageLoaded) {
+		TheFontManager->Remove(CharacterView->Peek_Model());
 		Unknown_BE67BC->Unload("RG_FRAME.INI");
 		TheFontManager->Remove(DialogRenderObj.Peek());
-		Unknown_BE67BC->Unload(RegistrationPages[UnknownD4].Ini);
-		Unknown118 = false;
+		Unknown_BE67BC->Unload(RegistrationPages[State].Ini);
+		PageLoaded = false;
 	}
-	RenderObjClass *frame = UnknownBC->Peek_Model();
+	RenderObjClass *frame = CharacterView->Peek_Model();	// NAME 2 builder
 	if (frame) {
 		frame->Remove_Sub_Object(DialogRenderObj.Peek());
 		DialogRenderObj = NULL;
@@ -1264,19 +1264,19 @@ struct RegistrationCardTypeMatchStruct  // NAME 2 builder: order-fit, provisiona
 };
 
 // @0x5F3770 (cases in jump table 0x5F7214's layout order; case 0xC country block in client order; the card type search is std::find_if, whose inline sites make the client's out-of-line calls without a device)
-void RegistrationInterface::Unknown_5F3770(int state)
+void RegistrationInterface::Load_Page(int state)
 {
 	Deactivate();
 	InterfaceMemberClass::Deactivate();
-	Unknown_5F3600();
+	Unload_Page();
 	if (state == 0x18) {
-		UnknownD4 = 0x18;
+		State = 0x18;
 		InterfaceMemberClass::Activate();
 		Activate();
 		TheDX8MeshRenderer.Invalidate();
 		return;
 	}
-	RenderObjClass *frame = UnknownBC->Peek_Model();
+	RenderObjClass *frame = CharacterView->Peek_Model();	// NAME 2 builder
 	DialogRenderObj = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(RegistrationPages[state].Name));
 	G_ASSERT(DialogRenderObj);
 	frame->Add_Sub_Object(DialogRenderObj.Peek());
@@ -1284,226 +1284,226 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	TheFontManager->Add(frame);
 	Unknown_BE67BC->Load(RegistrationPages[state].Ini);
 	TheFontManager->Add(DialogRenderObj.Peek());
-	Unknown118 = true;
-	Unknown_5F2B20(0x2E, "Button_Privacy", "BUTTON_PRIVACY_RG_FRAME", 0, 0, true);
-	if (state == 0x15 || state == 0x16) Unknown_5F8DB0(false); else Unknown_5F8DB0(true);
+	PageLoaded = true;
+	Add_Button(0x2E, "Button_Privacy", "BUTTON_PRIVACY_RG_FRAME", 0, 0, true);
+	if (state == 0x15 || state == 0x16) Enable_Privacy_Button(false); else Enable_Privacy_Button(true);
 	Unknown_Debug_Printf("meshname: %s   fontini: %s \n", RegistrationPages[state].Name, RegistrationPages[state].Ini);
-	UnknownD4 = state;
-	UnknownBC->Get_Unknown198()->Stop_Tutorial();
-	switch (UnknownD4) {
+	State = state;
+	CharacterView->Get_Unknown198()->Stop_Tutorial();
+	switch (State) {
 		case 0:
-			Unknown_5F2B20(1,"RADIO_YES",0,0,1,0); Unknown_5F2B20(2,"RADIO_NO",0,0,1,0);
-			Unknown_5F2B20(5,"RADIO_FORGOT",0,0,1,0); Unknown_5F3250(Unknown268);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A1",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A1",0,0,0);
+			Add_Button(1,"RADIO_YES",0,0,1,0); Add_Button(2,"RADIO_NO",0,0,1,0);
+			Add_Button(5,"RADIO_FORGOT",0,0,1,0); Select_Radio(AccountChoice);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A1",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A1",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG1")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG1", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG1");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG1", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG1");
 			}
 			break;
 		case 6:
-			Unknown_5F2B20(8,"RADIO_NAME",0,0,1,0); Unknown_5F2B20(9,"RADIO_PASSWORD",0,0,1,0);
-			Unknown_5F3250(Unknown26C); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A10",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A10",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A10",0,0,0);
+			Add_Button(8,"RADIO_NAME",0,0,1,0); Add_Button(9,"RADIO_PASSWORD",0,0,1,0);
+			Select_Radio(ForgotChoice); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A10",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A10",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A10",0,0,0);
 			break;
 		case 7:
-			Unknown_5F2D30(0x13,"ENTRY_EMAIL","ENTRY_EMAIL_RG_A8",0x28,Unknown258.c_str(),0,0,RecoveryEmailFlags, Unknown_B85ED0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A8",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A8",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A8",0,0,0);
-			if (Unknown258.empty()) {
-				Unknown_5F8CD0(0x13, true);
+			Add_Text_Field(0x13,"ENTRY_EMAIL","ENTRY_EMAIL_RG_A8",0x28,ForgotEmail.c_str(),0,0,RecoveryEmailFlags, Unknown_B85ED0); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A8",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A8",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A8",0,0,0);
+			if (ForgotEmail.empty()) {
+				Set_Focus(0x13, true);
 			}
 			break;
 		case 8:
-			Unknown_5F2D30(10,"ENTRY_USERNAME","ENTRY_NAME_RG_A9",0x10,Unknown248.c_str(),0,0,ForgotUsernameFlags, 0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A9",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A9",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A9",0,0,0);
-			if (Unknown248.empty()) {
-				Unknown_5F8CD0(10, true);
+			Add_Text_Field(10,"ENTRY_USERNAME","ENTRY_NAME_RG_A9",0x10,ForgotUsername.c_str(),0,0,ForgotUsernameFlags, 0); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A9",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A9",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A9",0,0,0);
+			if (ForgotUsername.empty()) {
+				Set_Focus(10, true);
 			}
 			break;
 		case 1:
-			Unknown_5F2D30(10,"Entry_Username","Entry_Username_RG_A2",0x10,Unknown1D8.c_str(),0xb,0, UsernameFieldFlags,0); Unknown_5F2D30(0xb,"Entry_Password","Entry_Password_RG_A2",0x10,Unknown1E8.c_str(),10,1, PasswordFlags,Unknown_B85EDC);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A2",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A2",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A2",0,0,0);
+			Add_Text_Field(10,"Entry_Username","Entry_Username_RG_A2",0x10,Username.c_str(),0xb,0, UsernameFieldFlags,0); Add_Text_Field(0xb,"Entry_Password","Entry_Password_RG_A2",0x10,Password.c_str(),10,1, PasswordFlags,Unknown_B85EDC);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A2",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A2",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG2")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG2", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG2");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG2", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG2");
 			}
-			if (Unknown1D8.empty()) {
-				Unknown_5F8CD0(10, true);
+			if (Username.empty()) {
+				Set_Focus(10, true);
 			}
 			break;
 		case 3:
-			Unknown_5F2D30(10,"Entry_Username","Entry_Username_RG_A5",0x10,Unknown1D8.c_str(),0xb,0, UsernameFieldFlags,0); Unknown_5F2D30(0xb,"Entry_Password","Entry_Password_RG_A5",0x10,Unknown1E8.c_str(),0xc,1, PasswordFlags,0);
-			Unknown_5F2D30(0xc,"Entry_Retype","Entry_Retype_RG_A5",0x10,Unknown1F8.c_str(),10,1, PasswordFlags,0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A5",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A5",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A5",0,0,0);
+			Add_Text_Field(10,"Entry_Username","Entry_Username_RG_A5",0x10,Username.c_str(),0xb,0, UsernameFieldFlags,0); Add_Text_Field(0xb,"Entry_Password","Entry_Password_RG_A5",0x10,Password.c_str(),0xc,1, PasswordFlags,0);
+			Add_Text_Field(0xc,"Entry_Retype","Entry_Retype_RG_A5",0x10,RetypedPassword.c_str(),10,1, PasswordFlags,0); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A5",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A5",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A5",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG3")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
 			}
-			if (Unknown1D8.empty()) {
-				Unknown_5F8CD0(10, true);
+			if (Username.empty()) {
+				Set_Focus(10, true);
 			}
 			break;
 		case 2:
-			Unknown_5F2B20(1,"RADIO_YES",0,0,1,0); Unknown_5F2B20(2,"RADIO_NO",0,0,1,0);
-			Unknown_5F3250(Unknown1C9 ? 1 : 2); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A3",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A3",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A3",0,0,0);
+			Add_Button(1,"RADIO_YES",0,0,1,0); Add_Button(2,"RADIO_NO",0,0,1,0);
+			Select_Radio(UsesAolLogin ? 1 : 2); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A3",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A3",0,0,0); Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A3",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG4")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG4", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG4");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG4", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG4");
 			}
 			break;
 		case 4:
-			Unknown_5F2D30(10,"Entry_Username","ENTRY_USERNAME_RG_A6",0x10,Unknown1D8.c_str(),0xb,0, UsernameFieldFlags,0); Unknown_5F2D30(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A6",0x10,Unknown208.c_str(),10,1, PasswordFlags,0);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A6",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A6",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A6",0,0,0);
+			Add_Text_Field(10,"Entry_Username","ENTRY_USERNAME_RG_A6",0x10,Username.c_str(),0xb,0, UsernameFieldFlags,0); Add_Text_Field(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A6",0x10,AolPassword.c_str(),10,1, PasswordFlags,0);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A6",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A6",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A6",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG5")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG5", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG5");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG5", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG5");
 			}
-			if (Unknown1D8.empty()) {
-				Unknown_5F8CD0(10, true);
+			if (Username.empty()) {
+				Set_Focus(10, true);
 			}
 			break;
 		case 5:
-			Unknown_5F2D30(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A7",0x10,Unknown1E8.c_str(),0xc,1, PasswordFlags,0); Unknown_5F2D30(0xc,"Entry_Retype","ENTRY_RETYPE_RG_A7",0x10,Unknown1F8.c_str(),0xb,1, PasswordFlags,0);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A7",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A7",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A7",0,0,0);
+			Add_Text_Field(0xb,"Entry_Password","ENTRY_PASSWORD_RG_A7",0x10,Password.c_str(),0xc,1, PasswordFlags,0); Add_Text_Field(0xc,"Entry_Retype","ENTRY_RETYPE_RG_A7",0x10,RetypedPassword.c_str(),0xb,1, PasswordFlags,0);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A7",0,0,0); Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A7",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A7",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG6")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG6", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG6");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG6", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG6");
 			}
-			if (Unknown1E8.empty()) {
-				Unknown_5F8CD0(0xb, true);
+			if (Password.empty()) {
+				Set_Focus(0xb, true);
 			}
 			break;
 		case 9:
-			Unknown_5F2B20(0xd,"Radio_01",0,0,1,0); Unknown_5F2B20(0xe,"Radio_02",0,0,1,0);
-			Unknown_5F2B20(0xf,"Radio_03",0,0,1,0); Unknown_5F2B20(0x10,"Radio_04",0,0,1,0);
-			Unknown_5F2B20(0x11,"Radio_05",0,0,1,0); Unknown_5F2B20(0x12,"Radio_06",0,0,1,0);
-			Unknown_5F3250(0x12); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_B1",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_B1",0,0,0); Unknown_5F8520("LABEL_SUGGEST01_RG_B1", Unknown3C4.Unknown00[0].c_str());
-			Unknown_5F8520("LABEL_SUGGEST02_RG_B1", Unknown3C4.Unknown00[1].c_str()); Unknown_5F8520("LABEL_SUGGEST03_RG_B1", Unknown3C4.Unknown00[2].c_str());
-			Unknown_5F8520("LABEL_SUGGEST04_RG_B1", Unknown3C4.Unknown00[3].c_str()); Unknown_5F8520("LABEL_SUGGEST05_RG_B1", Unknown3C4.Unknown00[4].c_str());
+			Add_Button(0xd,"Radio_01",0,0,1,0); Add_Button(0xe,"Radio_02",0,0,1,0);
+			Add_Button(0xf,"Radio_03",0,0,1,0); Add_Button(0x10,"Radio_04",0,0,1,0);
+			Add_Button(0x11,"Radio_05",0,0,1,0); Add_Button(0x12,"Radio_06",0,0,1,0);
+			Select_Radio(0x12); Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_B1",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_B1",0,0,0); Set_Label_Text("LABEL_SUGGEST01_RG_B1", AccountInfo.Unknown00[0].c_str());
+			Set_Label_Text("LABEL_SUGGEST02_RG_B1", AccountInfo.Unknown00[1].c_str()); Set_Label_Text("LABEL_SUGGEST03_RG_B1", AccountInfo.Unknown00[2].c_str());
+			Set_Label_Text("LABEL_SUGGEST04_RG_B1", AccountInfo.Unknown00[3].c_str()); Set_Label_Text("LABEL_SUGGEST05_RG_B1", AccountInfo.Unknown00[4].c_str());
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG7")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG7", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG7");
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG7", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG7");
 			}
 			break;
 		case 10:
 			{
-				Unknown_5F2D30(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, Unknown3C4.Email.c_str(), 0, 0, EmailFlags, Unknown_B85ED0);
-				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5); Fill_Year_Combo(1900, Unknown124.tm_year + 1900);
-				if (Unknown3C4.BirthYear > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", (int)Unknown3C4.BirthYear); Unknown108[0x16].Combo->Select_By_Text(buffer);
+				Add_Text_Field(0x13, "ENTRY_E-MAIL", "ENTRY_EMAILADDRESS_RG_C1", 0x28, AccountInfo.Email.c_str(), 0, 0, EmailFlags, Unknown_B85ED0);
+				Add_Combo(0x16, "COMBO_YEAR", 5, 5); Fill_Year_Combo(1900, Today.tm_year + 1900);
+				if (AccountInfo.BirthYear > 0) { char buffer[6];	// NAME 2 builder
+					_snprintf(buffer, 5, "%d", (int)AccountInfo.BirthYear); Combos[0x16].Combo->Select_By_Text(buffer);
 				} else {
-					Unknown108[0x16].Combo->Select(0);
+					Combos[0x16].Combo->Select(0);
 				}
-				Unknown_5F2F90(0x14, "COMBO_MONTH", 4, 5); Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
-				if (Unknown3C4.BirthMonth > 0) { Unknown108[0x14].Combo->Select(Unknown3C4.BirthMonth - 1); } else { Unknown108[0x14].Combo->Select(0); } Unknown_5F2F90(0x15, "COMBO_DAY", 2, 5);
-				Unknown_5F9460();
-				if (Unknown3C4.BirthDay > 0) { Unknown108[0x15].Combo->Select(Unknown3C4.BirthDay - 1); } else { Unknown108[0x15].Combo->Select(0); }
-				Unknown_5F2B20(0x17, "RADIO_MALE", 0, 0, 1, false);
-				Unknown_5F2B20(0x18, "RADIO_FEMALE", 0, 0, 1, false);
-				Unknown_5F3250((Unknown3C4.Gender != 0) + 0x17);
-				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
+				Add_Combo(0x14, "COMBO_MONTH", 4, 5); Combos[0x14].Combo->Add_Items(RegistrationMonths);
+				if (AccountInfo.BirthMonth > 0) { Combos[0x14].Combo->Select(AccountInfo.BirthMonth - 1); } else { Combos[0x14].Combo->Select(0); } Add_Combo(0x15, "COMBO_DAY", 2, 5);
+				Fill_Day_Combo();
+				if (AccountInfo.BirthDay > 0) { Combos[0x15].Combo->Select(AccountInfo.BirthDay - 1); } else { Combos[0x15].Combo->Select(0); }
+				Add_Button(0x17, "RADIO_MALE", 0, 0, 1, false);
+				Add_Button(0x18, "RADIO_FEMALE", 0, 0, 1, false);
+				Select_Radio((AccountInfo.Gender != 0) + 0x17);
+				Add_Combo(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (Unknown3C4.Country.size() != 0) {
-					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Country.c_str());
+				if (AccountInfo.Country.size() != 0) {
+					Combos[0x19].Combo->Select_By_Text(AccountInfo.Country.c_str());
 				} else {
-					Unknown108[0x19].Combo->Select_By_Text(UnknownA4);
+					Combos[0x19].Combo->Select_By_Text(DefaultCountry);
 				}
-				Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C1",0,0,0);
-				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C1",0,0,0);
-				Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C1",0,0,0);
+				Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C1",0,0,0);
+				Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C1",0,0,0);
+				Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C1",0,0,0);
 				if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG8")) {
-					UnknownBC->Get_Unknown198()->Start_Tutorial("REG8", false);
+					CharacterView->Get_Unknown198()->Start_Tutorial("REG8", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG8");
 				}
-				if (Unknown3C4.Email.empty()) {
-					Unknown_5F8CD0(0x13, true);
+				if (AccountInfo.Email.empty()) {
+					Set_Focus(0x13, true);
 				}
 			}
 			break;
 		case 0xF:
-			Unknown_5F2B20(1, "RADIO_YES1", 0, 0, 1, false);
-			Unknown_5F2B20(2, "RADIO_NO1", 0, 0, 1, false);
-			Unknown_5F3250(Unknown3C4.EaEmailFlag ? 1 : 2);
-			Unknown_5F2B20(3, "RADIO_YES2", 0, 0, 2, false);
-			Unknown_5F2B20(4, "RADIO_NO2", 0, 0, 2, false);
-			Unknown_5F3250(Unknown3C4.ThirdPartyShareFlag ? 3 : 4);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C2",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C2",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C2",0,0,0);
+			Add_Button(1, "RADIO_YES1", 0, 0, 1, false);
+			Add_Button(2, "RADIO_NO1", 0, 0, 1, false);
+			Select_Radio(AccountInfo.EaEmailFlag ? 1 : 2);
+			Add_Button(3, "RADIO_YES2", 0, 0, 2, false);
+			Add_Button(4, "RADIO_NO2", 0, 0, 2, false);
+			Select_Radio(AccountInfo.ThirdPartyShareFlag ? 3 : 4);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C2",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C2",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG9")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG9", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG9", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG9");
 			}
 			break;
 		case 16:
-			Unknown_5F2D30(0x13,"ENTRY_PARENT","ENTRY_PARENT_RG_C3",0x28,Unknown3C4.ParentalEmail.c_str(),0,0, EmailFlags,Unknown_B85ED0);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C3",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C3",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
+			Add_Text_Field(0x13,"ENTRY_PARENT","ENTRY_PARENT_RG_C3",0x28,AccountInfo.ParentalEmail.c_str(),0,0, EmailFlags,Unknown_B85ED0);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_C3",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C3",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG10")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG10", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG10", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG10");
 			}
-			if (Unknown3C4.ParentalEmail.empty()) {
-				Unknown_5F8CD0(0x13, true);
+			if (AccountInfo.ParentalEmail.empty()) {
+				Set_Focus(0x13, true);
 			}
 			break;
 		case 0x11:
-			Unknown_5F2D30(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_E1", 0x13, Unknown228.c_str(), 0x2B, 0, SerialCodeFlags, 0);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_E1",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_E1",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_E1",0,0,0);
-			Unknown_5F3510(7, Unknown1D0);
-			if (Unknown228.size() == 0 || Unknown1D0) {
-				Unknown_5F8CD0(0x2B, true);
+			Add_Text_Field(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_E1", 0x13, RegistrationCode.c_str(), 0x2B, 0, SerialCodeFlags, 0);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_E1",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_E1",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_E1",0,0,0);
+			Set_Button_Hidden(7, AccountSubmitted);
+			if (RegistrationCode.size() == 0 || AccountSubmitted) {
+				Set_Focus(0x2B, true);
 			}
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG11")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG11", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG11", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG11");
 			}
 			break;
 		case 0x14:
-			Unknown_5F2D30(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_K1", 0x13, Unknown238.c_str(), 0x2B, 0, SerialCodeFlags, 0);
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_K1",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_K1",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_K1",0,0,0);
-			if (Unknown238.size() == 0 || Unknown1D0) {
-				Unknown_5F8CD0(0x2B, true);
+			Add_Text_Field(0x2B, "ENTRY_CODE", "ENTRY_CODE_RG_K1", 0x13, GameTimeCode.c_str(), 0x2B, 0, SerialCodeFlags, 0);
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_K1",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_K1",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_K1",0,0,0);
+			if (GameTimeCode.size() == 0 || AccountSubmitted) {
+				Set_Focus(0x2B, true);
 			}
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG12")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG12", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG12", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG12");
 			}
 			break;
 		case 0xC:
 			{
 
-				Unknown_5F2D30(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D3",0x32,Unknown478.Unknown04.c_str(),0x1b,0, FullNameEditFlags,0);
-				Unknown_5F2D30(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D3",0x32,Unknown478.Unknown14.c_str(),0x1c,0, FullNameEditFlags,0);
-				Unknown_5F2D30(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D3",0x32,Unknown478.Unknown24.c_str(),0x1d,0, AddressEntryFlags,Unknown_B85ED4);
-				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D3",0x32,Unknown478.Unknown34.c_str(),0x1e,0, AddressEntryFlags,Unknown_B85ED4);
-				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D3",0x32,Unknown478.Unknown44.c_str(),0x1f,0, CityEditFlags,0);
-				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D3",2,Unknown478.Unknown54.c_str(),0x20,0,StateCodeFlags, 0);
-				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D3",10,Unknown478.PostalCode.c_str(),0x21,0,ZipCodeEntryFlags, Unknown_B85ED8);
-				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,Unknown478.Phone.c_str(),0x23,0, PhoneEntryFlags,Unknown_B85ECC);
-				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D3",0x10,Unknown478.UnknownA8.c_str(),0,0, CardNumberFlags,0);
-				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
+				Add_Text_Field(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D3",0x32,BillingInfo.Unknown04.c_str(),0x1b,0, FullNameEditFlags,0);
+				Add_Text_Field(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D3",0x32,BillingInfo.Unknown14.c_str(),0x1c,0, FullNameEditFlags,0);
+				Add_Text_Field(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D3",0x32,BillingInfo.Unknown24.c_str(),0x1d,0, AddressEntryFlags,Unknown_B85ED4);
+				Add_Text_Field(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D3",0x32,BillingInfo.Unknown34.c_str(),0x1e,0, AddressEntryFlags,Unknown_B85ED4);
+				Add_Text_Field(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D3",0x32,BillingInfo.Unknown44.c_str(),0x1f,0, CityEditFlags,0);
+				Add_Text_Field(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D3",2,BillingInfo.Unknown54.c_str(),0x20,0,StateCodeFlags, 0);
+				Add_Text_Field(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D3",10,BillingInfo.PostalCode.c_str(),0x21,0,ZipCodeEntryFlags, Unknown_B85ED8);
+				Add_Text_Field(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D3",0xf,BillingInfo.Phone.c_str(),0x23,0, PhoneEntryFlags,Unknown_B85ECC);
+				Add_Text_Field(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D3",0x10,BillingInfo.UnknownA8.c_str(),0,0, CardNumberFlags,0);
+				Add_Combo(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (!Unknown478.Country.empty()) {
-					Unknown108[0x19].Combo->Select_By_Text(Unknown478.Country.c_str());
-					Unknown108[0x19].Combo->Enable(0);
-				} else if (Unknown3C4.Country.size() != 0) {
-					Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Country.c_str());
-					Unknown108[0x19].Combo->Enable(0);
+				if (!BillingInfo.Country.empty()) {
+					Combos[0x19].Combo->Select_By_Text(BillingInfo.Country.c_str());
+					Combos[0x19].Combo->Enable(0);
+				} else if (AccountInfo.Country.size() != 0) {
+					Combos[0x19].Combo->Select_By_Text(AccountInfo.Country.c_str());
+					Combos[0x19].Combo->Enable(0);
 				} else {
-					Unknown108[0x19].Combo->Select_By_Text(UnknownA4);
+					Combos[0x19].Combo->Select_By_Text(DefaultCountry);
 				}
 
 
-				Unknown_5F2F90(0x22, "COMBO_CARDTYPE", 0x13, 4);
-				Unknown_5F9A90();
-				Unknown108[0x22].Combo->Select(0);
+				Add_Combo(0x22, "COMBO_CARDTYPE", 0x13, 4);
+				Fill_Card_Type_Combo();
+				Combos[0x22].Combo->Select(0);
 				{
-					std::vector<RegistrationUnknown5A8Struct>::iterator entry = std::find_if(Unknown5A8.begin(), Unknown5A8.end(), RegistrationCardTypeMatchStruct(Unknown478.Unknown94));  // NAME 2 builder [entry]: the chosen type in the card type list
-					if (entry != Unknown5A8.end()) {
-						Unknown108[0x22].Combo->Select(entry - Unknown5A8.begin());
+					std::vector<RegistrationUnknown5A8Struct>::iterator entry = std::find_if(CardTypes.begin(), CardTypes.end(), RegistrationCardTypeMatchStruct(BillingInfo.Unknown94));  // NAME 2 builder [entry]: the chosen type in the card type list
+					if (entry != CardTypes.end()) {
+						Combos[0x22].Combo->Select(entry - CardTypes.begin());
 					}
 				}
 
@@ -1512,30 +1512,30 @@ void RegistrationInterface::Unknown_5F3770(int state)
 
 
 
-				Unknown_5F2F90(0x14, "COMBO_MONTH", 4, 5);
-				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
-				if (Unknown478.ExpireMonth > 0) { Unknown108[0x14].Combo->Select(Unknown478.ExpireMonth - 1); } else { Unknown108[0x14].Combo->Select(0); }
-				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5);
-				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
-				if (Unknown478.ExpireYear > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", Unknown478.ExpireYear);
-					Unknown108[0x16].Combo->Select_By_Text(buffer);
+				Add_Combo(0x14, "COMBO_MONTH", 4, 5);
+				Combos[0x14].Combo->Add_Items(RegistrationMonths);
+				if (BillingInfo.ExpireMonth > 0) { Combos[0x14].Combo->Select(BillingInfo.ExpireMonth - 1); } else { Combos[0x14].Combo->Select(0); }
+				Add_Combo(0x16, "COMBO_YEAR", 5, 5);
+				Fill_Year_Combo(Today.tm_year + 1900, Today.tm_year + 1910);
+				if (BillingInfo.ExpireYear > 0) { char buffer[6];	// NAME 2 builder
+					_snprintf(buffer, 5, "%d", BillingInfo.ExpireYear);
+					Combos[0x16].Combo->Select_By_Text(buffer);
 				} else {
-					Unknown108[0x16].Combo->Select(0);
+					Combos[0x16].Combo->Select(0);
 				}
-				if (Unknown1CD) Unknown_5F84E0("WRAP_LABEL_TEXT_RG_D3", "The information below is for Identification/Age verification purposes only.  YOU WILL NOT BE BILLED!"); else Unknown_5F84E0("WRAP_LABEL_TEXT_RG_D3", "\nPlease enter your billing information below.");
-				Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D3",0,0,0);
-				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D3",0,0,0);
-				Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D3",0,0,0);
-				Unknown_5F3510(7, Unknown1D0);
-				if (!Unknown1CD) {
+				if (IsTrial) Set_Wrap_Text("WRAP_LABEL_TEXT_RG_D3", "The information below is for Identification/Age verification purposes only.  YOU WILL NOT BE BILLED!"); else Set_Wrap_Text("WRAP_LABEL_TEXT_RG_D3", "\nPlease enter your billing information below.");
+				Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D3",0,0,0);
+				Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D3",0,0,0);
+				Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D3",0,0,0);
+				Set_Button_Hidden(7, AccountSubmitted);
+				if (!IsTrial) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
-						UnknownBC->Get_Unknown198()->Start_Tutorial("REG13", false);
+						CharacterView->Get_Unknown198()->Start_Tutorial("REG13", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG13");
 					}
 				}
-				if (Unknown478.Unknown04.empty()) {
-					Unknown_5F8CD0(0x1A, true);
+				if (BillingInfo.Unknown04.empty()) {
+					Set_Focus(0x1A, true);
 				}
 			}
 			break;
@@ -1674,24 +1674,24 @@ void RegistrationInterface::Unknown_5F3770(int state)
 		case 0xD:
 			{
 
-				Unknown_5F2D30(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D4",0x32,Unknown478.Unknown04.c_str(),0x1b,0, FullNameEditFlags,0);
-				Unknown_5F2D30(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D4",0x32,Unknown478.Unknown14.c_str(),0x1c,0, FullNameEditFlags,0);
-				Unknown_5F2D30(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D4",0x32,Unknown478.Unknown24.c_str(),0x1d,0, AddressEntryFlags,Unknown_B85ED4);
-				Unknown_5F2D30(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D4",0x32,Unknown478.Unknown34.c_str(),0x1e,0, AddressEntryFlags,Unknown_B85ED4);
-				Unknown_5F2D30(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D4",0x32,Unknown478.Unknown44.c_str(),0x1f,0, CityEditFlags,0);
-				Unknown_5F2D30(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D4",0x14,Unknown478.Unknown54.c_str(),0x20,0, ProvinceFlags,0);
-				Unknown_5F2D30(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D4",10,Unknown478.PostalCode.c_str(),0x21,0,PostalCodeFieldFlags, Unknown_B85ED8);
-				Unknown_5F2D30(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D4",0xf,Unknown478.Phone.c_str(),0x23,0, PhoneEntryFlags,Unknown_B85ECC);
-				Unknown_5F2D30(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D4",0x14,Unknown478.UnknownA8.c_str(),0x25,0, CardNumberFlags,0);
-				Unknown_5F2D30(0x25,"ENTRY_MONTH","ENTRY_MONTH_RG_D4",2,Unknown478.StartMonth.c_str(),0x26,0,ExpiryDateFlags, 0);
-				Unknown_5F2D30(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,Unknown478.StartYear.c_str(),0x24,0,ExpiryDateFlags,0);
-				Unknown_5F2D30(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,Unknown478.Issuer.c_str(),0,0,IssueNumberInputFlags, 0);
-				Unknown_5F2F90(0x19, "COMBO_COUNTRY", 0x2C, 7);
+				Add_Text_Field(0x1a,"ENTRY_NAME","ENTRY_FIRSTNAME_RG_D4",0x32,BillingInfo.Unknown04.c_str(),0x1b,0, FullNameEditFlags,0);
+				Add_Text_Field(0x1b,"ENTRY_LASTNAME","ENTRY_LASTNAME_RG_D4",0x32,BillingInfo.Unknown14.c_str(),0x1c,0, FullNameEditFlags,0);
+				Add_Text_Field(0x1c,"ENTRY_ADDRESS1","ENTRY_ADDRESS1_RG_D4",0x32,BillingInfo.Unknown24.c_str(),0x1d,0, AddressEntryFlags,Unknown_B85ED4);
+				Add_Text_Field(0x1d,"ENTRY_ADDRESS2","ENTRY_ADDRESS2_RG_D4",0x32,BillingInfo.Unknown34.c_str(),0x1e,0, AddressEntryFlags,Unknown_B85ED4);
+				Add_Text_Field(0x1e,"ENTRY_CITY","ENTRY_CITY_RG_D4",0x32,BillingInfo.Unknown44.c_str(),0x1f,0, CityEditFlags,0);
+				Add_Text_Field(0x1f,"ENTRY_STATE","ENTRY_STATE_RG_D4",0x14,BillingInfo.Unknown54.c_str(),0x20,0, ProvinceFlags,0);
+				Add_Text_Field(0x20,"ENTRY_ZIP","ENTRY_ZIP_RG_D4",10,BillingInfo.PostalCode.c_str(),0x21,0,PostalCodeFieldFlags, Unknown_B85ED8);
+				Add_Text_Field(0x21,"ENTRY_PHONE","ENTRY_PHONE_RG_D4",0xf,BillingInfo.Phone.c_str(),0x23,0, PhoneEntryFlags,Unknown_B85ECC);
+				Add_Text_Field(0x23,"ENTRY_CARDNUMBE","ENTRY_CARD_RG_D4",0x14,BillingInfo.UnknownA8.c_str(),0x25,0, CardNumberFlags,0);
+				Add_Text_Field(0x25,"ENTRY_MONTH","ENTRY_MONTH_RG_D4",2,BillingInfo.StartMonth.c_str(),0x26,0,ExpiryDateFlags, 0);
+				Add_Text_Field(0x26,"ENTRY_YEAR","ENTRY_YEAR_RG_D4",4,BillingInfo.StartYear.c_str(),0x24,0,ExpiryDateFlags,0);
+				Add_Text_Field(0x24,"ENTRY_ISSUER","ENTRY_ISSUER_RG_D4",2,BillingInfo.Issuer.c_str(),0,0,IssueNumberInputFlags, 0);
+				Add_Combo(0x19, "COMBO_COUNTRY", 0x2C, 7);
 				Fill_Country_Combo();
-				if (!Unknown478.Country.empty()) { Unknown108[0x19].Combo->Select_By_Text(Unknown478.Country.c_str()); Unknown108[0x19].Combo->Enable(0); }
-				else if (Unknown3C4.Country.size() != 0) { Unknown108[0x19].Combo->Select_By_Text(Unknown3C4.Country.c_str()); Unknown108[0x19].Combo->Enable(0); }
+				if (!BillingInfo.Country.empty()) { Combos[0x19].Combo->Select_By_Text(BillingInfo.Country.c_str()); Combos[0x19].Combo->Enable(0); }
+				else if (AccountInfo.Country.size() != 0) { Combos[0x19].Combo->Select_By_Text(AccountInfo.Country.c_str()); Combos[0x19].Combo->Enable(0); }
 				else { G_ASSERT(0);
-					Unknown108[0x19].Combo->Select_By_Text(UnknownA4); Unknown108[0x19].Combo->Enable(0); }
+					Combos[0x19].Combo->Select_By_Text(DefaultCountry); Combos[0x19].Combo->Enable(0); }
 
 
 
@@ -1700,13 +1700,13 @@ void RegistrationInterface::Unknown_5F3770(int state)
 
 
 
-				Unknown_5F2F90(0x22, "COMBO_CARDTYPE", 0x13, 4);
-				Unknown_5F9A90();
-				Unknown108[0x22].Combo->Select(0);
+				Add_Combo(0x22, "COMBO_CARDTYPE", 0x13, 4);
+				Fill_Card_Type_Combo();
+				Combos[0x22].Combo->Select(0);
 				{
-					std::vector<RegistrationUnknown5A8Struct>::iterator entry = std::find_if(Unknown5A8.begin(), Unknown5A8.end(), RegistrationCardTypeMatchStruct(Unknown478.Unknown94));  // NAME 2 builder [entry]: the chosen type in the card type list
-					if (entry != Unknown5A8.end()) {
-						Unknown108[0x22].Combo->Select(entry - Unknown5A8.begin());
+					std::vector<RegistrationUnknown5A8Struct>::iterator entry = std::find_if(CardTypes.begin(), CardTypes.end(), RegistrationCardTypeMatchStruct(BillingInfo.Unknown94));  // NAME 2 builder [entry]: the chosen type in the card type list
+					if (entry != CardTypes.end()) {
+						Combos[0x22].Combo->Select(entry - CardTypes.begin());
 					}
 				}
 
@@ -1715,99 +1715,99 @@ void RegistrationInterface::Unknown_5F3770(int state)
 
 
 
-				Unknown_5F2F90(0x14, "COMBO_MONTH", 4, 5);
-				Unknown108[0x14].Combo->Add_Items(RegistrationMonths);
-				if (Unknown478.ExpireMonth > 0) { Unknown108[0x14].Combo->Select(Unknown478.ExpireMonth - 1); } else { Unknown108[0x14].Combo->Select(0); }
-				Unknown_5F2F90(0x16, "COMBO_YEAR", 5, 5);
-				Fill_Year_Combo(Unknown124.tm_year + 1900, Unknown124.tm_year + 1910);
-				if (Unknown478.ExpireYear > 0) { char buffer[6];
-					_snprintf(buffer, 5, "%d", Unknown478.ExpireYear);
-					Unknown108[0x16].Combo->Select_By_Text(buffer);
+				Add_Combo(0x14, "COMBO_MONTH", 4, 5);
+				Combos[0x14].Combo->Add_Items(RegistrationMonths);
+				if (BillingInfo.ExpireMonth > 0) { Combos[0x14].Combo->Select(BillingInfo.ExpireMonth - 1); } else { Combos[0x14].Combo->Select(0); }
+				Add_Combo(0x16, "COMBO_YEAR", 5, 5);
+				Fill_Year_Combo(Today.tm_year + 1900, Today.tm_year + 1910);
+				if (BillingInfo.ExpireYear > 0) { char buffer[6];	// NAME 2 builder
+					_snprintf(buffer, 5, "%d", BillingInfo.ExpireYear);
+					Combos[0x16].Combo->Select_By_Text(buffer);
 				} else {
-					Unknown108[0x16].Combo->Select(0);
+					Combos[0x16].Combo->Select(0);
 				}
-				if (Unknown1CD) Unknown_5F84E0("WRAP_LABEL_TEXT_RG_D4", "The information below is for Identification/Age verification purposes only.  YOU WILL NOT BE BILLED!"); else Unknown_5F84E0("WRAP_LABEL_TEXT_RG_D4", "\nPlease enter your billing information below.");
-				Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D4",0,0,0);
-				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D4",0,0,0);
-				Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D4",0,0,0);
-				Unknown_5F3510(7, Unknown1D0);
-				if (!Unknown1CD) {
+				if (IsTrial) Set_Wrap_Text("WRAP_LABEL_TEXT_RG_D4", "The information below is for Identification/Age verification purposes only.  YOU WILL NOT BE BILLED!"); else Set_Wrap_Text("WRAP_LABEL_TEXT_RG_D4", "\nPlease enter your billing information below.");
+				Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D4",0,0,0);
+				Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D4",0,0,0);
+				Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D4",0,0,0);
+				Set_Button_Hidden(7, AccountSubmitted);
+				if (!IsTrial) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
-						UnknownBC->Get_Unknown198()->Start_Tutorial("REG13", false);
+						CharacterView->Get_Unknown198()->Start_Tutorial("REG13", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG13");
 					}
 				}
-				if (Unknown478.Unknown04.empty()) {
-					Unknown_5F8CD0(0x1A, true);
+				if (BillingInfo.Unknown04.empty()) {
+					Set_Focus(0x1A, true);
 				}
 			}
 			break;
 		case 0xB:
-			Unknown_5F2F90(0x2A, "COMBO_OPTION", 0x14, min(5, (int)Unknown578.size()));
-			Unknown_5F9EB0();
-			Unknown108[0x2A].Combo->Select(Unknown388);
-			Unknown38C = Unknown598[Unknown388];
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D1",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D1",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D1",0,0,0);
-			Unknown_5F84E0("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[Unknown38C]);
+			Add_Combo(0x2A, "COMBO_OPTION", 0x14, min(5, (int)Plans.size()));
+			Fill_Payment_Combo();
+			Combos[0x2A].Combo->Select(PaymentIndex);
+			PaymentType = PaymentTypes[PaymentIndex];
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D1",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D1",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D1",0,0,0);
+			Set_Wrap_Text("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[PaymentType]);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG14")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG14", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG14", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG14");
 			}
 			break;
 		case 0xE:
-			Unknown_5F2F90(0x29, "COMBO_OPTION", 0x2D, min(5, (int)Unknown578.size()));
-			Unknown_5F9C90();
-			Unknown108[0x29].Combo->Select(Unknown384);
-			Unknown270 = Unknown578[Unknown384];
-			Unknown_5F84E0("WRAP_LABEL_DESC_RG_F1", Unknown270.Unknown34.c_str());
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_F1",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_F1",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_F1",0,0,0);
+			Add_Combo(0x29, "COMBO_OPTION", 0x2D, min(5, (int)Plans.size()));
+			Fill_Pricing_Combo();
+			Combos[0x29].Combo->Select(PlanIndex);
+			SelectedPlan = Plans[PlanIndex];
+			Set_Wrap_Text("WRAP_LABEL_DESC_RG_F1", SelectedPlan.Unknown34.c_str());
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_F1",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_F1",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_F1",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG15")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG15", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG15", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG15");
 			}
 			break;
 		case 0x12:
-			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_G1",0,0,0);
-			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_G1",0,0,0);
-			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_G1",0,0,0);
-			if (!Unknown1CD) {
+			Add_Button(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_G1",0,0,0);
+			Add_Button(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_G1",0,0,0);
+			Add_Button(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_G1",0,0,0);
+			if (!IsTrial) {
 				if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG16")) {
-					UnknownBC->Get_Unknown198()->Start_Tutorial("REG16", false);
+					CharacterView->Get_Unknown198()->Start_Tutorial("REG16", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG16");
 				}
 			} else {
-				Unknown_5F84E0("WRAP_LABEL_RG_G1", "We are ready to activate your Trial Subscription.\n\nClick the NEXT button to proceed.");
+				Set_Wrap_Text("WRAP_LABEL_RG_G1", "We are ready to activate your Trial Subscription.\n\nClick the NEXT button to proceed.");
 			}
 			break;
 		case 0x13:
-			Unknown_5FAC90();
-			if (Unknown11B) {
-				Unknown_5F84E0("WRAP_LABEL_TEXT_RG_I1", "Your GameTime Code has been applied to your Account.\n\nClick \"Go Play!\" to log into Earth & Beyond!");
+			Save_Registration();
+			if (GameTimeMode) {
+				Set_Wrap_Text("WRAP_LABEL_TEXT_RG_I1", "Your GameTime Code has been applied to your Account.\n\nClick \"Go Play!\" to log into Earth & Beyond!");
 			}
-			Unknown_5F2B20(6, "MIDDLE_BUTTON", "MIDDLE_BUTTON_RG_I1", 0, 0, false);
+			Add_Button(6, "MIDDLE_BUTTON", "MIDDLE_BUTTON_RG_I1", 0, 0, false);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG17")) {
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG17", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG17", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG17");
 			}
 			break;
 		case 0x15:
-			Unknown1C4 = 10;
-			Unknown_5F2B20(7, "MIDDLE_BUTTON", "MIDDLE_BUTTON_RG_X2", 0, 0, false);
+			BrowserDelayFrames = 10;
+			Add_Button(7, "MIDDLE_BUTTON", "MIDDLE_BUTTON_RG_X2", 0, 0, false);
 			break;
 		case 0x16:
-			Unknown1BC = new HAnimComboClass(1);
-			Unknown1C0 = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("RG_X1.RG_X1a"));
-			Unknown1BC->Set_Motion(0, Unknown1C0.Peek());
-			Unknown1BC->Set_Weight(0, 1.0f);
-			DialogRenderObj->Set_Animation(Unknown1BC);
+			WaitAnimation = new HAnimComboClass(1);
+			WaitMotion = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("RG_X1.RG_X1a"));
+			WaitAnimation->Set_Motion(0, WaitMotion.Peek());
+			WaitAnimation->Set_Weight(0, 1.0f);
+			DialogRenderObj->Set_Animation(WaitAnimation);
 			break;
 		case 0x17:
-			Unknown_5F2B20(0x2D, "LEFT_BUTTON", "LEFT_BUTTON_RG_X3", 0, 0, false);
-			Unknown_5F2B20(6, "RIGHT_BUTTON", "RIGHT_BUTTON_RG_X3", 0, 0, false);
+			Add_Button(0x2D, "LEFT_BUTTON", "LEFT_BUTTON_RG_X3", 0, 0, false);
+			Add_Button(6, "RIGHT_BUTTON", "RIGHT_BUTTON_RG_X3", 0, 0, false);
 			break;
 	}
 	InterfaceMemberClass::Activate();
@@ -1857,7 +1857,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 
 
 // @0x5F84E0
-void RegistrationInterface::Unknown_5F84E0(const char *name, const char *text)
+void RegistrationInterface::Set_Wrap_Text(const char *name, const char *text)
 {
 	FontGroup *font = TheFontManager->Find(DialogRenderObj.Peek());  // NAME 2 builder
 	if (font) {
@@ -1866,7 +1866,7 @@ void RegistrationInterface::Unknown_5F84E0(const char *name, const char *text)
 }
 
 // @0x5F8520
-void RegistrationInterface::Unknown_5F8520(const char *name, const char *text)
+void RegistrationInterface::Set_Label_Text(const char *name, const char *text)
 {
 	FontSys *style = TheFontManager->Get_Style(name, DialogRenderObj.Peek());
 	if (style) {
@@ -1875,13 +1875,13 @@ void RegistrationInterface::Unknown_5F8520(const char *name, const char *text)
 }
 
 // @0x5F8560 (0x5F86F0, 0x5F89F0 inlined; 0x5F1A10's case 7 inlines this)
-void RegistrationInterface::Unknown_5F8560()
+void RegistrationInterface::Go_Back()
 {
-	if ((UnknownD4 == 1 && Unknown11B != false) || (UnknownD4 == 0 && Unknown11D != false)
-			|| UnknownD4 == 0x17)
-		Unknown_5F86F0();
+	if ((State == 1 && GameTimeMode != false) || (State == 0 && RegisterAccountMode != false)
+			|| State == 0x17)
+		Leave_Registration();
 	else {
-		Unknown_5F3770(Unknown_5F89F0());
+		Load_Page(Pop_State());
 	}
 }
 
@@ -1902,15 +1902,15 @@ void RegistrationInterface::Unknown_5F8560()
 
 
 // @0x5F86F0 (0x5F8560 and 0x5F1A10's key 0x2D inline it; its 0x5F2A80 inlined here, a call there)
-void RegistrationInterface::Unknown_5F86F0()
+void RegistrationInterface::Leave_Registration()
 {
 	Enable_Buttons(false);
-	Unknown_5F2A80(false, NULL);
-	Flags.UnknownCA = true;
-	Flags.UnknownC7 = true;
-	UnknownBC->Get_Unknown198()->Stop_Tutorial();
-	UnknownBC->Unknown_67A8D0(true);
-	UnknownC0->Go_Next_Step();
+	Enable_Combos(false, NULL);
+	Flags.WaitForAvatarHidden = true;
+	Flags.NextStepPending = true;
+	CharacterView->Get_Unknown198()->Stop_Tutorial();
+	CharacterView->Unknown_67A8D0(true);
+	LoginTask->Go_Next_Step();
 }
 
 
@@ -1920,38 +1920,38 @@ void RegistrationInterface::Unknown_5F86F0()
 
 
 // @0x5F87D0
-void RegistrationInterface::Unknown_5F87D0()
+void RegistrationInterface::Push_State()
 {
-	UnknownD8.push_back(UnknownD4);
+	StateHistory.push_back(State);
 }
 
 // @0x5F89F0
-int RegistrationInterface::Unknown_5F89F0()
+int RegistrationInterface::Pop_State()
 {
-	int state = Unknown_5F8A90();
-	if (!UnknownD8.empty())	// unbraced !empty() matches the client's 0x5F89F0 inlining depth and budget in 0x5FBD30 and 0x600000
-		UnknownD8.pop_back();
+	int state = Peek_Previous_State();	// NAME 2 builder
+	if (!StateHistory.empty())	// unbraced !empty() matches the client's 0x5F89F0 inlining depth and budget in 0x5FBD30 and 0x600000
+		StateHistory.pop_back();
 	return(state);
 }
 
 
 // @0x5F8A90
-int RegistrationInterface::Unknown_5F8A90()
+int RegistrationInterface::Peek_Previous_State()
 {
-	return(UnknownD8.size() ? UnknownD8.back() : 0);
+	return(StateHistory.size() ? StateHistory.back() : 0);
 }
 
 
 
 
 // @0x5F8AD0 (0x5F8CD0 inlined twice: six operator[]; 0x5F1A10's key 0x2F inlines this)
-void RegistrationInterface::Unknown_5F8AD0()
+void RegistrationInterface::Focus_Next_Field()
 {
-	if (UnknownF8[Unknown148].Unknown10 != 0) {
-		UnknownF8[Unknown148].Gadget->Activate(false);
-		Unknown_5F8CD0(UnknownF8[Unknown148].Unknown10, true);
+	if (TextFields[FocusedField].NextId != 0) {
+		TextFields[FocusedField].Gadget->Activate(false);
+		Set_Focus(TextFields[FocusedField].NextId, true);
 	} else {
-		Unknown_5F8CD0(Unknown148, false);
+		Set_Focus(FocusedField, false);
 	}
 }
 
@@ -1968,26 +1968,26 @@ void RegistrationInterface::Unknown_5F8AD0()
 
 
 // @0x5F8CD0 (0x5F1A10's focus keys and key 0x30 inline it with on = true)
-void RegistrationInterface::Unknown_5F8CD0(int id, bool on)
+void RegistrationInterface::Set_Focus(int id, bool on)
 {
-	if (Unknown148 != id && Unknown148 != 0) {
-		UnknownF8[Unknown148].Gadget->Activate(false);
+	if (FocusedField != id && FocusedField != 0) {
+		TextFields[FocusedField].Gadget->Activate(false);
 	}
 	if (id != 0) {
-		UnknownF8[id].Gadget->Activate(on);
+		TextFields[id].Gadget->Activate(on);
 	}
-	Unknown148 = on ? id : 0;
+	FocusedField = on ? id : 0;
 }
 
 
 
 // @0x5F8DB0
-void RegistrationInterface::Unknown_5F8DB0(bool arg)
+void RegistrationInterface::Enable_Privacy_Button(bool enable)
 {
-	RenderObjClass *frame = UnknownBC->Peek_Model();
+	RenderObjClass *frame = CharacterView->Peek_Model();	// NAME 2 builder
 	RenderObjClass *button = frame->Get_Sub_Object_By_Name("Button_Privacy");
 	FontSys *style = TheFontManager->Get_Style("BUTTON_PRIVACY_RG_FRAME", frame);
-	if (arg) {
+	if (enable) {
 		button->Set_Hidden(0);
 		if (style) {
 			style->IsMouseEnabled = true;
@@ -2008,7 +2008,7 @@ void RegistrationInterface::Unknown_5F8DB0(bool arg)
 }
 
 // @0x5F8EA0
-bool RegistrationInterface::Unknown_5F8EA0(int month, int day, int year)
+bool RegistrationInterface::Is_Valid_Date(int month, int day, int year)
 {
 	if (year < 1900) {
 		return(false);
@@ -2033,7 +2033,7 @@ bool RegistrationInterface::Unknown_5F8EA0(int month, int day, int year)
 	return(valid);
 }
 // @0x5F8F60
-bool RegistrationInterface::Unknown_5F8F60(const char *text)
+bool RegistrationInterface::Is_Valid_Email(const char *text)
 {
 	if (text && strlen(text) != 0) {
 		if (strchr(text, '@') && strchr(text, '.')) {
@@ -2044,15 +2044,15 @@ bool RegistrationInterface::Unknown_5F8F60(const char *text)
 }
 
 // @0x5F8FD0
-void RegistrationInterface::Unknown_5F8FD0()
+void RegistrationInterface::Load_Reg_Data()
 {
 	INIClass ini(RegDataFile);
-	ini.Get_String(Unknown98, "Connection", "regserverurl", "");
-	ini.Get_String(Unknown9C, "Connection", "regserverpage", "");
-	ini.Get_String(UnknownA0, "Connection", "regserverver", "");
-	ini.Get_String(UnknownA4, "Settings", "defaultcountry", "");
-	ini.Get_String(UnknownA4, "Countries", UnknownA4, "");
-	ini.Get_String(UnknownA8, "Settings", "csrphone", "");
+	ini.Get_String(RegServerUrl, "Connection", "regserverurl", "");
+	ini.Get_String(RegServerPage, "Connection", "regserverpage", "");
+	ini.Get_String(RegServerVersion, "Connection", "regserverver", "");
+	ini.Get_String(DefaultCountry, "Settings", "defaultcountry", "");
+	ini.Get_String(DefaultCountry, "Countries", DefaultCountry, "");
+	ini.Get_String(CsrPhone, "Settings", "csrphone", "");
 	int count = ini.Entry_Count("Countries");
 	int i;
 	for (i = 0; i < count; i++) {
@@ -2060,10 +2060,10 @@ void RegistrationInterface::Unknown_5F8FD0()
 		char key[15];
 		_snprintf(key, 15, "country%03d", i);
 		ini.Get_String(country, "Countries", key, "");
-		UnknownAC.push_back(country);
+		Countries.push_back(country);
 	}
 	int numprefixes = ini.Get_Int("CardPrefixes", "numprefixes", 0);
-	Unknown88.clear();
+	CardPrefixes.clear();
 	for (i = 0; i < numprefixes; i++) {
 		StringClass prefix;
 		char key[15];
@@ -2073,37 +2073,37 @@ void RegistrationInterface::Unknown_5F8FD0()
 		entry.Prefix = prefix;
 		_snprintf(key, 15, "card%02did", i);
 		entry.Id = ini.Get_Int("CardPrefixes", key, 0);
-		Unknown88.push_back(entry);
+		CardPrefixes.push_back(entry);
 	}
 }
 
 // Inferred from five registration reads. An out-of-range index returns zero. A valid empty item still goes through atoi.
 static inline int Selected_Number(ComboboxInterface *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// NAME 2 builder [box 2]; was Selected_Year
 // @0x5F9460
-void RegistrationInterface::Unknown_5F9460()
+void RegistrationInterface::Fill_Day_Combo()
 {
-	int month = Unknown108[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
-	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
+	int month = Combos[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
+	int day = Combos[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
-	int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the selected year
-	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
+	int year = Selected_Number(Combos[0x16].Combo);	// NAME 2 builder: the selected year
+	if (month == 1 && Is_Valid_Date(2, 29, year)) {
 		days = 29;
 	}
-	ComboboxInterface *days_box = Unknown108[0x15].Combo;  // NAME 2 builder [days_box 2]
+	ComboboxInterface *days_box = Combos[0x15].Combo;  // NAME 2 builder [days_box 2]
 	days_box->Clear_Items();
 	char text[5];
 	for (int i = 1; i <= days; i++) {
 		_snprintf(text, sizeof(text), "%02d", i);
 		days_box->Add_Item(text);
 	}
-	Unknown108[0x15].Combo->Select(day);
+	Combos[0x15].Combo->Select(day);
 }
 
 // @0x5F9700
 void RegistrationInterface::Fill_Country_Combo()
 {
-	for (std::vector<StringClass>::iterator it = UnknownAC.begin(); it != UnknownAC.end(); it++) {
-		Unknown108[0x19].Combo->Add_Item(*it);
+	for (std::vector<StringClass>::iterator it = Countries.begin(); it != Countries.end(); it++) {	// NAME 2 builder
+		Combos[0x19].Combo->Add_Item(*it);
 	}
 }
 
@@ -2113,24 +2113,24 @@ void RegistrationInterface::Fill_Year_Combo(int from, int to)
 	for (int i = from; i <= to; i++) {
 		char text[6];
 		_snprintf(text, sizeof(text), "%d", i);
-		Unknown108[0x16].Combo->Add_Item(text);
+		Combos[0x16].Combo->Add_Item(text);
 	}
 }
 
 // @0x5F9A90
-void RegistrationInterface::Unknown_5F9A90()
+void RegistrationInterface::Fill_Card_Type_Combo()
 {
-	for (std::vector<RegistrationUnknown5A8Struct>::iterator it = Unknown5A8.begin(); it != Unknown5A8.end(); it++) {
-		Unknown108[0x22].Combo->Add_Item((*it).Unknown04.c_str());
+	for (std::vector<RegistrationUnknown5A8Struct>::iterator it = CardTypes.begin(); it != CardTypes.end(); it++) {	// NAME 2 builder
+		Combos[0x22].Combo->Add_Item((*it).Unknown04.c_str());
 	}
 }
 
 // @0x5F9C90
-void RegistrationInterface::Unknown_5F9C90()
+void RegistrationInterface::Fill_Pricing_Combo()
 {
-	for (std::vector<RegistrationUnknown578Struct>::iterator it = Unknown578.begin(); it != Unknown578.end(); it++) {
-		if (std::find((*it).PaymentTypes.begin(), (*it).PaymentTypes.end(), Unknown38C) != (*it).PaymentTypes.end()) {
-			Unknown108[0x29].Combo->Add_Item((*it).Unknown24.c_str());
+	for (std::vector<RegistrationUnknown578Struct>::iterator it = Plans.begin(); it != Plans.end(); it++) {	// NAME 2 builder
+		if (std::find((*it).PaymentTypes.begin(), (*it).PaymentTypes.end(), PaymentType) != (*it).PaymentTypes.end()) {
+			Combos[0x29].Combo->Add_Item((*it).Unknown24.c_str());
 		}
 	}
 }
@@ -2335,99 +2335,99 @@ void RegistrationInterface::Unknown_5F9C90()
 
 
 // @0x5F9EB0
-void RegistrationInterface::Unknown_5F9EB0()
+void RegistrationInterface::Fill_Payment_Combo()
 {
-	for (std::vector<PaymentTypeEnum>::iterator it = Unknown598.begin(); it != Unknown598.end(); it++) {  // NAME 1 neutral
+	for (std::vector<PaymentTypeEnum>::iterator it = PaymentTypes.begin(); it != PaymentTypes.end(); it++) {  // NAME 1 neutral
 		const char *typetext = PaymentTypeNames[*it];
 		G_ASSERT(typetext);
-		Unknown108[0x2A].Combo->Add_Item(typetext);
+		Combos[0x2A].Combo->Add_Item(typetext);
 	}
 }
 
 
 // @0x5FA0B0
-void RegistrationInterface::Unknown_5FA0B0()
+void RegistrationInterface::Filter_Pricing_Plans()
 {
-	Unknown578 = Unknown1AC->Unknown_7D3570();
-	Unknown598.clear();
-	std::sort(Unknown578.begin(), Unknown578.end());
-	std::vector<RegistrationUnknown578Struct>::iterator it = Unknown578.begin();
-	Unknown1CD = false;
-	while (it != Unknown578.end()) {
+	Plans = Subs->Unknown_7D3570();
+	PaymentTypes.clear();
+	std::sort(Plans.begin(), Plans.end());
+	std::vector<RegistrationUnknown578Struct>::iterator it = Plans.begin();	// NAME 2 builder
+	IsTrial = false;
+	while (it != Plans.end()) {
 		bool found = false;
-		if ((*it).Unknown10 == ProductTrial && (!Unknown1CF || Unknown11D)) {
-			Unknown1CD = true;
-			Unknown270 = *it;
-			Unknown38C = 1;
+		if ((*it).Unknown10 == ProductTrial && (!IsEntitled || RegisterAccountMode)) {
+			IsTrial = true;
+			SelectedPlan = *it;
+			PaymentType = 1;
 			return;
 		}
 		if ((*it).Unknown10 == ProductEB) {
 			for (std::vector<PaymentTypeEnum>::iterator type = (*it).PaymentTypes.begin(); type != (*it).PaymentTypes.end(); type++) {  // NAME 2 builder
 				if (PaymentTypeNames[*type]) {
-					if (std::find(Unknown598.begin(), Unknown598.end(), *type) == Unknown598.end()) {
+					if (std::find(PaymentTypes.begin(), PaymentTypes.end(), *type) == PaymentTypes.end()) {
 						if (*type == 3) {
-							Unknown2CC = *it;
+							GameTimePlan = *it;
 						}
-						Unknown598.push_back(*type);
+						PaymentTypes.push_back(*type);
 					}
 					found = true;
 				}
 			}
 		}
 		if (!found) {
-			it = Unknown578.erase(it);
+			it = Plans.erase(it);
 		} else {
 			it++;
 		}
 	}
-	if (Unknown598.size() != 0) {
-		Unknown598.push_back(PAYMENT_CHECK);
+	if (PaymentTypes.size() != 0) {
+		PaymentTypes.push_back(PAYMENT_CHECK);
 	}
 }
 
 // @0x5FA5F0
-void RegistrationInterface::Unknown_5FA5F0()
+void RegistrationInterface::Select_Code_Plan()
 {
-	Unknown588 = Unknown1AC->Unknown_7D3570();
-	std::sort(Unknown588.begin(), Unknown588.end());
-	Unknown328 = Unknown588[0];
+	CodePlans = Subs->Unknown_7D3570();
+	std::sort(CodePlans.begin(), CodePlans.end());
+	CodePlan = CodePlans[0];
 }
 
 // @0x5FA900 (0x5FAFF0 inlined at its three wait texts, the bytes of its body)
-bool RegistrationInterface::Unknown_5FA900()
+bool RegistrationInterface::Submit_Registration()
 {
-	Unknown1D0 = true;
-	if (Unknown11B) {
+	AccountSubmitted = true;
+	if (GameTimeMode) {
 		StatusIndex = 0xB;
-		Unknown_5FAE90(this, 0);
-		if (Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown328.Unknown00.c_str(), Unknown328.PaymentTypes[0],
-				Strip_Dashes(Unknown238).c_str(), 0, 0, true, Unknown_BE8AD4)) {
-			Unknown_5FAFF0("Registering GameTime...");
+		Show_Wait_Text(this, 0);
+		if (Subs->Apply_Pricing_Selection(Username.c_str(), Password.c_str(), CodePlan.Unknown00.c_str(), CodePlan.PaymentTypes[0],
+				Strip_Dashes(GameTimeCode).c_str(), 0, 0, true, Unknown_BE8AD4)) {
+			Show_Wait_Page("Registering GameTime...");
 
 
-			UnknownBC->Get_Unknown198()->Stop_Tutorial();
+			CharacterView->Get_Unknown198()->Stop_Tutorial();
 			return true;
 		}
 	} else {
 		StatusIndex = 8;
-		if (!Unknown1D1 && !Unknown1D3) {
-			if (Unknown1AC->Unknown_7D4E30(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown3C4,
-					Unknown1C9 ? Unknown208.c_str() : 0, true, 0, Unknown_BE8AD4)) {
-				Unknown_5FAFF0("Creating EA Account...");
+		if (!IsExistingAccount && !AccountCreated) {
+			if (Subs->Unknown_7D4E30(Username.c_str(), Password.c_str(), &AccountInfo,
+					UsesAolLogin ? AolPassword.c_str() : 0, true, 0, Unknown_BE8AD4)) {
+				Show_Wait_Page("Creating EA Account...");
 
 
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG21", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG21", false);
 				return true;
 			}
 		} else {
-			if (Unknown3C4.Country.length() == 0) {
-				Unknown3C4.Country = "US";
+			if (AccountInfo.Country.length() == 0) {
+				AccountInfo.Country = "US";
 			}
-			if (Unknown1AC->Unknown_7D5600(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown3C4, false, Unknown_BE8AD4)) {
-				Unknown_5FAFF0("Updating EA Account...");
+			if (Subs->Unknown_7D5600(Username.c_str(), Password.c_str(), &AccountInfo, false, Unknown_BE8AD4)) {
+				Show_Wait_Page("Updating EA Account...");
 
 
-				UnknownBC->Get_Unknown198()->Start_Tutorial("REG21", false);
+				CharacterView->Get_Unknown198()->Start_Tutorial("REG21", false);
 				return true;
 			}
 		}
@@ -2436,38 +2436,38 @@ bool RegistrationInterface::Unknown_5FA900()
 }
 
 // @0x5FAC90
-void RegistrationInterface::Unknown_5FAC90()
+void RegistrationInterface::Save_Registration()
 {
 	{
 		RegistryClass reg(RegistrationKey, true);
 		reg.Set_Bool("Registered", true);
-		reg.Set_Bool("Trial", Unknown1CD);
+		reg.Set_Bool("Trial", IsTrial);
 	}
 	RegFlushKey(HKEY_LOCAL_MACHINE);
 }
 
 // @0x5FAD50
-bool Unknown_5FAD50()
+bool Is_Registered()	// NAME 2 builder
 {
 	RegistryClass reg(RegistrationKey, true);
 	return reg.Get_Bool("Registered", false);
 }
 
 // @0x5FADE0
-bool Unknown_5FADE0()
+bool Is_Trial_Account()	// NAME 2 builder
 {
 	RegistryClass reg(RegistrationKey, true);
 	return reg.Get_Bool("Trial", false);
 }
 
 // @0x5FAE70
-bool Unknown_5FAE70()
+bool Is_Registration_Enabled()	// NAME 2 builder
 {
 	return true;
 }
 
 // @0x5FAE90
-void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...)
+void __cdecl Show_Wait_Text(RegistrationInterface *self, const char *format, ...)	// NAME 2 builder [self 2, format 2]
 {
 	char buffer[1024];
 	if (format) {
@@ -2492,10 +2492,10 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 }
 
 // @0x5FAF60
-void RegistrationInterface::Unknown_5FAF60(int arg)
+void RegistrationInterface::Set_Progress_Text(int status)
 {
 	char buffer[1024];
-	const char *str = Sub14C.Get_Status_Text(arg);
+	const char *str = Sub14C.Get_Status_Text(status);	// NAME 2 builder
 	_snprintf(buffer, 1024, "%s...", str);
 	RenderObjClass *font_id = DialogRenderObj.Peek();
 	FontGroup *font = TheFontManager->Find(font_id);  // NAME 2 builder
@@ -2505,15 +2505,15 @@ void RegistrationInterface::Unknown_5FAF60(int arg)
 }
 
 // @0x5FAFF0
-void RegistrationInterface::Unknown_5FAFF0(const char *text)
+void RegistrationInterface::Show_Wait_Page(const char *text)
 {
-	Unknown_5F8DB0(0);
-	Unknown_5F3770(0x16);
-	Unknown_5FAE90(this, text);
+	Enable_Privacy_Button(0);
+	Load_Page(0x16);
+	Show_Wait_Text(this, text);
 }
 
 // @0x5FB030
-void RegistrationInterface::Unknown_5FB030()
+void RegistrationInterface::Open_Web_Page()
 {
 	int width;
 	int height;
@@ -2522,18 +2522,18 @@ void RegistrationInterface::Unknown_5FB030()
 	WW3D::Get_Device_Resolution(width, height, bits, windowed);
 	RenderObjClass *label = DialogRenderObj->Get_Sub_Object_By_Name("LABEL_TEXT");
 	Settings_Accessor()->Open_Browser(4, label, NULL);
-	UnknownC0->Mouse->Unknown_5153B0();
+	LoginTask->Mouse->Unknown_5153B0();
 	label->Release_Ref();
 }
 
 // 0x5FB1EA checks the last character. 0x5FB22E takes its address from the new end for erase at 0x5FB245.
 // @0x5FB0C0
-void RegistrationInterface::Unknown_5FB0C0()
+void RegistrationInterface::Format_Code_Field()
 {
-	if (UnknownD4 != 0x11 && UnknownD4 != 0x14) {
+	if (State != 0x11 && State != 0x14) {
 		return;
 	}
-	TextGadgetClass *gadget = UnknownF8[0x2B].Gadget;
+	TextGadgetClass *gadget = TextFields[0x2B].Gadget;	// NAME 2 builder
 	bool changed = gadget->Dirty;
 	gadget->Dirty = false;
 	if (!changed) {
@@ -2863,14 +2863,14 @@ std::string RegistrationInterface::Strip_Spaces(std::string str)
 
 
 // @0x5FB750
-bool RegistrationInterface::Unknown_5FB750(const char *test)
+bool RegistrationInterface::Contains_Comma(const char *text)
 {
-	FAIL_IF(!test || *test == '\0') return false;
+	FAIL_IF(!text || *text == '\0') return false;
 	for (;;) {
-		if (*test == ',') {
+		if (*text == ',') {
 			return true;
 		}
-		if (*test++ == '\0') {
+		if (*text++ == '\0') {
 			break;
 		}
 	}
@@ -2878,7 +2878,7 @@ bool RegistrationInterface::Unknown_5FB750(const char *test)
 }
 
 // @0x5FB7A0
-void __cdecl Unknown_5FB7A0(RegistrationInterface *self, const char *format, ...)
+void __cdecl Show_Message_Box(RegistrationInterface *self, const char *format, ...)	// NAME 2 builder [self 2, format 2]
 {
 	char buffer[1024];
 	if (format) {
@@ -2886,30 +2886,30 @@ void __cdecl Unknown_5FB7A0(RegistrationInterface *self, const char *format, ...
 		va_start(args, format);
 		vsprintf(buffer, format, args);
 		va_end(args);
-		self->UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
+		self->CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
 	} else {
-		_snprintf(buffer, 1024, "%s\n(%d)", self->Unknown390.Unknown14.c_str(), self->Unknown390.Unknown10);
-		self->UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
+		_snprintf(buffer, 1024, "%s\n(%d)", self->ReplyError.Unknown14.c_str(), self->ReplyError.Unknown10);
+		self->CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
 	}
 }
 
 // @0x5FB890
-void RegistrationInterface::Unknown_5FB890()
+void RegistrationInterface::Show_Server_Error()
 {
 	char buffer[1024];
-	if (Unknown390.Unknown10 != -1) {
-		_snprintf(buffer, 1024, "%s\n(%d)", RegistrationServerError, Unknown390.Unknown10);
+	if (ReplyError.Unknown10 != -1) {
+		_snprintf(buffer, 1024, "%s\n(%d)", RegistrationServerError, ReplyError.Unknown10);
 	} else {
 		_snprintf(buffer, 1024, "%s", RegistrationServerError);
 	}
-	UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
+	CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, buffer, 0x140, 0, 0);
 }
 
 // @0x5FB950
 void RegistrationInterface::Unknown_5F00E0()
 {
-	if (UnknownD4 == 0x16) {
-		Unknown_5FAF60(Sub14C.Slot11());
+	if (State == 0x16) {
+		Set_Progress_Text(Sub14C.Slot11());
 	}
 }
 
@@ -2918,13 +2918,13 @@ void RegistrationInterface::Unknown_5F00E0()
 // @0x5FB9F0
 void RegistrationInterface::On_Error()
 {
-	Unknown390 = Unknown1AC->Unknown_7D1AC0();
-	if (Unknown390.Unknown10 == -1) {
-		Unknown_5FB890();
+	ReplyError = Subs->Unknown_7D1AC0();
+	if (ReplyError.Unknown10 == -1) {
+		Show_Server_Error();
 	} else {
-		UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
+		CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
 	}
-	Unknown_5F8560();
+	Go_Back();
 }
 
 
@@ -2971,62 +2971,62 @@ void RegistrationInterface::On_Error()
 
 
 // @0x5FBD30
-void RegistrationInterface::Unknown_5FBD30()
+void RegistrationInterface::Go_Next()
 {
 
 
 	char *password;
 	char *retype;
-	switch (UnknownD4) {
+	switch (State) {
 		case 0x17:
-			Unknown_5F3770(0);
+			Load_Page(0);
 			break;
 		case 0:
 		{
-			int selected = Unknown_5F33E0(1);
+			int selected = Get_Selected_Radio(1);	// NAME 2 builder
 
 
 
 
 
 
-			Unknown268 = selected;
-			Unknown1D1 = false;
-			Unknown1CF = false;
-			Unknown1CD = false;
-			Unknown1CB = false;
-			Unknown1CC = false;
-			Unknown1CA = false;
-			Unknown1CE = false;
-			switch (Unknown268) {
+			AccountChoice = selected;
+			IsExistingAccount = false;
+			IsEntitled = false;
+			IsTrial = false;
+			IsSuspended = false;
+			HasActiveCoupon = false;
+			IsBetaAccount = false;
+			HasFullBundle = false;
+			switch (AccountChoice) {
 				case 1:
-					Unknown1C8 = false;
-					Unknown_5F3770(1);
+					IsNewAccount = false;
+					Load_Page(1);
 					break;
 				case 2:
-					Unknown1C8 = true;
-					Unknown_5F3770(2);
+					IsNewAccount = true;
+					Load_Page(2);
 					break;
 				case 5:
-					Unknown1C8 = true;
-					Unknown_5F3770(6);
+					IsNewAccount = true;
+					Load_Page(6);
 					break;
 			}
 			break;
 		}
 		case 6:
 		{
-			int selected = Unknown_5F33E0(1);
+			int selected = Get_Selected_Radio(1);	// NAME 2 builder
 
 
 
 
 
 
-			Unknown26C = selected;
-			switch (Unknown26C) {
-				case 8: Unknown_5F87D0(); Unknown_5F3770(7); break;
-				case 9: Unknown_5F87D0(); Unknown_5F3770(8); break;
+			ForgotChoice = selected;
+			switch (ForgotChoice) {
+				case 8: Push_State(); Load_Page(7); break;
+				case 9: Push_State(); Load_Page(8); break;
 			}
 
 
@@ -3035,28 +3035,28 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 7:
 		{
-			char *email = UnknownF8[0x13].Gadget->Get_String();  // NAME 2 builder
-			Unknown258 = email;
+			char *email = TextFields[0x13].Gadget->Get_String();  // NAME 2 builder
+			ForgotEmail = email;
 			delete email;
-			if (!Unknown_5F8F60(Unknown258.c_str())) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
+			if (!Is_Valid_Email(ForgotEmail.c_str())) {
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 				break;
 			}
 			StatusIndex = 0xD;
-			Unknown_5FAFF0("Requesting Member Names...");
+			Show_Wait_Page("Requesting Member Names...");
 
 
-			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Send_Screenname(Unknown258.c_str(), Unknown_BE8AD4)) {
+			Show_Wait_Text(this, NULL);
+			if (Subs->Send_Screenname(ForgotEmail.c_str(), Unknown_BE8AD4)) {
 				return;
 			}
-			Unknown_5FB890();
+			Show_Server_Error();
 
 
 
 
 
-			Unknown_5F8560();
+			Go_Back();
 
 
 
@@ -3066,29 +3066,29 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 8:
 		{
-			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
-			Unknown248 = username;
+			char *username = TextFields[10].Gadget->Get_String();  // NAME 2 builder
+			ForgotUsername = username;
 			delete username;
-			Unknown248 = Strip_Spaces(Unknown248);
-			if (Unknown248.size() < 4) {
-				Unknown_5FB7A0(this, "Please enter a valid Username.\nUsernames must be at least %d characters long.", 4);
+			ForgotUsername = Strip_Spaces(ForgotUsername);
+			if (ForgotUsername.size() < 4) {
+				Show_Message_Box(this, "Please enter a valid Username.\nUsernames must be at least %d characters long.", 4);
 				return;
 			}
 			StatusIndex = 0xE;
-			Unknown_5FAFF0("Requesting Member Password...");
+			Show_Wait_Page("Requesting Member Password...");
 
 
-			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Send_Password(Unknown248.c_str(), Unknown_BE8AD4)) {
+			Show_Wait_Text(this, NULL);
+			if (Subs->Send_Password(ForgotUsername.c_str(), Unknown_BE8AD4)) {
 				return;
 			}
-			Unknown_5FB890();
+			Show_Server_Error();
 
 
 
 
 
-			Unknown_5F8560();
+			Go_Back();
 
 
 
@@ -3097,42 +3097,42 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 1:
 		{
-			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
-			char *password = UnknownF8[0xB].Gadget->Get_String();  // NAME 2 builder
-			Unknown1D8 = username;
-			Unknown1E8 = password;
+			char *username = TextFields[10].Gadget->Get_String();  // NAME 2 builder
+			char *password = TextFields[0xB].Gadget->Get_String();  // NAME 2 builder
+			Username = username;
+			Password = password;
 			delete username;
 			delete password;
-			Unknown1D8 = Strip_Spaces(Unknown1D8);
-			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
-				Unknown_5FB7A0(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
+			Username = Strip_Spaces(Username);
+			if (Username.size() < 4 || Password.size() < 4) {
+				Show_Message_Box(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
 				break;
 			}
-			if (Unknown_5FB750(Unknown1E8.c_str())) {
-				Unknown11A = true;
-				UnknownBC->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "EA.COM Accounts may no longer have commas within them.  If your password contains a comma, clicking 'Yes' will take you to the EA.COM Account page where you can change your password.  If you entered a comma by mistake, Clicking 'No' will let you reenter your password.\n\nDoes your password contain a comma?", 0x140, 0, 0);
+			if (Contains_Comma(Password.c_str())) {
+				AccountSiteBoxUp = true;
+				CharacterView->Get_Unknown34()->Unknown_588A70("YES_NO", 0, "EA.COM Accounts may no longer have commas within them.  If your password contains a comma, clicking 'Yes' will take you to the EA.COM Account page where you can change your password.  If you entered a comma by mistake, Clicking 'No' will let you reenter your password.\n\nDoes your password contain a comma?", 0x140, 0, 0);
 				return;
 			}
-			Unknown_5F87D0();
-			Unknown1CF = false;
-			Unknown1CD = false;
-			Unknown1CB = false;
-			Unknown1D5 = false;
-			Unknown1CC = false;
+			Push_State();
+			IsEntitled = false;
+			IsTrial = false;
+			IsSuspended = false;
+			HasGameAccess = false;
+			HasActiveCoupon = false;
 			StatusIndex = 1;
-			Unknown_5FAFF0("Validating login information...");
+			Show_Wait_Page("Validating login information...");
 
 
-			Unknown_5FAE90(this, NULL);
-			if (Unknown1AC->Unknown_7D47F0(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, Unknown_BE8AD4)) {
+			Show_Wait_Text(this, NULL);
+			if (Subs->Unknown_7D47F0(Username.c_str(), Password.c_str(), NULL, Unknown_BE8AD4)) {
 				return;
 			}
-			Unknown_5FB890();
+			Show_Server_Error();
 
 
 
 
-			Unknown_5F8560();
+			Go_Back();
 
 
 
@@ -3145,36 +3145,36 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 3:
 		{
-			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
-			char *password = UnknownF8[0xB].Gadget->Get_String();  // NAME 2 builder
-			char *retype = UnknownF8[0xC].Gadget->Get_String();  // NAME 2 builder
-			Unknown1D8 = username;
-			Unknown1E8 = password;
-			Unknown1F8 = retype;
+			char *username = TextFields[10].Gadget->Get_String();  // NAME 2 builder
+			char *password = TextFields[0xB].Gadget->Get_String();  // NAME 2 builder
+			char *retype = TextFields[0xC].Gadget->Get_String();  // NAME 2 builder
+			Username = username;
+			Password = password;
+			RetypedPassword = retype;
 			delete username;
 			delete password;
 			delete retype;
-			Unknown1D8 = Strip_Spaces(Unknown1D8);
-			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
-				Unknown_5FB7A0(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
+			Username = Strip_Spaces(Username);
+			if (Username.size() < 4 || Password.size() < 4) {
+				Show_Message_Box(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
 				break;
 			}
-			if (Unknown1E8 != Unknown1F8) {
-				Unknown_5FB7A0(this, "The Passwords you entered do not match.");
+			if (Password != RetypedPassword) {
+				Show_Message_Box(this, "The Passwords you entered do not match.");
 				return;
 			}
-			Unknown_5F87D0();
-			if (Unknown1D0) {
-				if (Unknown_5FA900()) {
+			Push_State();
+			if (AccountSubmitted) {
+				if (Submit_Registration()) {
 					return;
 				}
-				Unknown_5FB890();
+				Show_Server_Error();
 
 
 
 
 
-				Unknown_5F8560();
+				Go_Back();
 
 
 
@@ -3183,36 +3183,36 @@ void RegistrationInterface::Unknown_5FBD30()
 
 				return;
 			}
-			Unknown_5F3770(10);
+			Load_Page(10);
 			return;
 		}
 		case 4:
 		{
-			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
-			char *password = UnknownF8[0xB].Gadget->Get_String();  // NAME 2 builder
-			Unknown1D8 = username;
-			Unknown208 = password;
+			char *username = TextFields[10].Gadget->Get_String();  // NAME 2 builder
+			char *password = TextFields[0xB].Gadget->Get_String();  // NAME 2 builder
+			Username = username;
+			AolPassword = password;
 			delete username;
 			delete password;
-			Unknown1D8 = Strip_Spaces(Unknown1D8);
-			if (Unknown1D8.size() < 4 || Unknown208.size() < 4) {
-				Unknown_5FB7A0(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
+			Username = Strip_Spaces(Username);
+			if (Username.size() < 4 || AolPassword.size() < 4) {
+				Show_Message_Box(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
 				break;
 			}
 			StatusIndex = 0xC;
-			if (Unknown1AC->Auth_AOL_Screen_Name(Unknown1D8.c_str(), Unknown208.c_str(), Unknown_BE8AD4)) {
-				Unknown_5F87D0();
-				Unknown_5FAFF0("Validating AOL Login Information...");
+			if (Subs->Auth_AOL_Screen_Name(Username.c_str(), AolPassword.c_str(), Unknown_BE8AD4)) {
+				Push_State();
+				Show_Wait_Page("Validating AOL Login Information...");
 
 
 				return;
 			}
-			Unknown_5FB890();
+			Show_Server_Error();
 
 
 
 
-			Unknown_5F8560();
+			Go_Back();
 
 
 
@@ -3224,49 +3224,49 @@ void RegistrationInterface::Unknown_5FBD30()
 			return;
 		}
 		case 5:
-			password = UnknownF8[0xB].Gadget->Get_String();
-			retype = UnknownF8[0xC].Gadget->Get_String();
-			Unknown1E8 = password;
-			Unknown1F8 = retype;
+			password = TextFields[0xB].Gadget->Get_String();
+			retype = TextFields[0xC].Gadget->Get_String();
+			Password = password;
+			RetypedPassword = retype;
 			delete password;
 			delete retype;
-			if (Unknown1D8.size() < 4 || Unknown1E8.size() < 4) {
-				Unknown_5FB7A0(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
+			if (Username.size() < 4 || Password.size() < 4) {
+				Show_Message_Box(this, "Please enter a valid Username and Password.\nUsernames must be at least %d characters long.\nPasswords must be at least %d characters long.", 4, 4);
 				break;
 			}
-			if (Unknown1E8 != Unknown1F8) {
-				Unknown_5FB7A0(this, "The Passwords you entered do not match.");
+			if (Password != RetypedPassword) {
+				Show_Message_Box(this, "The Passwords you entered do not match.");
 				return;
 			}
-			Unknown1D1 = false;
+			IsExistingAccount = false;
 
-			Unknown_5F3770(10);
+			Load_Page(10);
 			return;
 
 
 		case 2:
 		{
-			Unknown_5F87D0();
-			int selected = Unknown_5F33E0(1);  // NAME 2 builder: selected button in group 1
+			Push_State();
+			int selected = Get_Selected_Radio(1);  // NAME 2 builder: selected button in group 1
 			if (selected == 1) {
-				Unknown1C9 = true;
-				Unknown_5F3770(4);
+				UsesAolLogin = true;
+				Load_Page(4);
 				return;
 			}
 
 
 
-			Unknown1C9 = false;
-			Unknown_5F3770(3);
+			UsesAolLogin = false;
+			Load_Page(3);
 			break;
 		}
 		case 9:
 		{
-			Unknown1C9 = false;
-			int selected = Unknown_5F33E0(1);
+			UsesAolLogin = false;
+			int selected = Get_Selected_Radio(1);	// NAME 2 builder
 			if (selected == 0x12) {
-				Unknown_5F87D0();
-				Unknown_5F3770(3);
+				Push_State();
+				Load_Page(3);
 				return;
 			}
 
@@ -3275,18 +3275,18 @@ void RegistrationInterface::Unknown_5FBD30()
 
 
 
-			Unknown1D8 = Unknown3C4.Unknown00[selected - 0xD];
-			Unknown1D8 = Strip_Spaces(Unknown1D8);
-			if (Unknown_5FA900()) {
+			Username = AccountInfo.Unknown00[selected - 0xD];
+			Username = Strip_Spaces(Username);
+			if (Submit_Registration()) {
 				return;
 			}
-			Unknown_5FB890();
+			Show_Server_Error();
 
 
 
 
 
-			Unknown_5F8560();
+			Go_Back();
 
 
 
@@ -3299,13 +3299,13 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 10:
 		{
-			char *email = UnknownF8[0x13].Gadget->Get_String();  // NAME 2 builder
-			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
-			int day = Selected_Number(Unknown108[0x15].Combo);	// NAME 2 builder: the day combo's number
+			char *email = TextFields[0x13].Gadget->Get_String();  // NAME 2 builder
+			int month = Combos[0x14].Combo->Get_Selected() + 1;	// NAME 2 builder
+			int day = Selected_Number(Combos[0x15].Combo);	// NAME 2 builder: the day combo's number
 
-			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
+			int year = Selected_Number(Combos[0x16].Combo);	// NAME 2 builder: the year combo's number
 
-			int selected = Unknown_5F33E0(1);
+			int selected = Get_Selected_Radio(1);	// NAME 2 builder
 
 
 
@@ -3313,44 +3313,44 @@ void RegistrationInterface::Unknown_5FBD30()
 
 
 			int flag = (selected == 0x18);  // NAME 2 builder: choice from group 1
-			int this_year = (Unknown124.tm_year - year) + 1900;  // NAME 2 builder: calendar year minus birth year
-			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
-			if (this_year == 0 || !Unknown_5F8EA0(month, day, year)) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid birth date.", 0x140, 0, 0);
+			int this_year = (Today.tm_year - year) + 1900;  // NAME 2 builder: calendar year minus birth year
+			std::string country(Combos[0x19].Combo->Get_Selected_Text());	// NAME 2 builder
+			if (this_year == 0 || !Is_Valid_Date(month, day, year)) {
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid birth date.", 0x140, 0, 0);
 			} else if (country.size() == 0) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please select a country.", 0x140, 0, 0);
-			} else if (!Unknown_5F8F60(email)) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please select a country.", 0x140, 0, 0);
+			} else if (!Is_Valid_Email(email)) {
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 			} else {
-				Unknown3C4.BirthDay = day;
-				Unknown3C4.BirthMonth = month;
-				Unknown3C4.BirthYear = year;
-				Unknown3C4.Country = country.substr(0, 2);
-				Unknown3C4.Email = email;
-				Unknown3C4.Gender = flag;
-				Unknown_5F87D0();
-				if (!Unknown1D0) {
-					if (Unknown_603A60(month, day, year, 0x12)) {
-						Unknown_5F3770(0xF);
-					} else if (Unknown_603A60(month, day, year, 0xD)) {
-						Unknown_5F3770(0x10);
+				AccountInfo.BirthDay = day;
+				AccountInfo.BirthMonth = month;
+				AccountInfo.BirthYear = year;
+				AccountInfo.Country = country.substr(0, 2);
+				AccountInfo.Email = email;
+				AccountInfo.Gender = flag;
+				Push_State();
+				if (!AccountSubmitted) {
+					if (Is_At_Least_Age(month, day, year, 0x12)) {
+						Load_Page(0xF);
+					} else if (Is_At_Least_Age(month, day, year, 0xD)) {
+						Load_Page(0x10);
 					} else {
-						Unknown119 = true;
-						UnknownBC->Get_Unknown198()->Stop_Tutorial();
+						ExitBoxUp = true;
+						CharacterView->Get_Unknown198()->Stop_Tutorial();
 						if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG18")) {
-							UnknownBC->Get_Unknown198()->Start_Tutorial("REG18", false);
+							CharacterView->Get_Unknown198()->Start_Tutorial("REG18", false);
 							TutorialManagerClass::Get_Instance()->Set_Completed("REG18");
 						}
-						UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "This registration is not intended for your age group.", 0x140, 0, 0);
+						CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "This registration is not intended for your age group.", 0x140, 0, 0);
 					}
-				} else if (!Unknown_5FA900()) {
-					Unknown_5FB890();
+				} else if (!Submit_Registration()) {
+					Show_Server_Error();
 
 
 
 
 
-					Unknown_5F8560();
+					Go_Back();
 
 
 
@@ -3366,7 +3366,7 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 0xF:
 		{
-			int selected = Unknown_5F33E0(1);
+			int selected = Get_Selected_Radio(1);	// NAME 2 builder
 
 
 
@@ -3374,78 +3374,78 @@ void RegistrationInterface::Unknown_5FBD30()
 
 
 
-			Unknown3C4.EaEmailFlag = selected == 1;
-			selected = Unknown_5F33E0(2);
+			AccountInfo.EaEmailFlag = selected == 1;
+			selected = Get_Selected_Radio(2);
 
 
 
 
 
 
-			Unknown3C4.ThirdPartyShareFlag = selected == 3;
-			Unknown_5F87D0();
-			Unknown_5F3770(0x11);
+			AccountInfo.ThirdPartyShareFlag = selected == 3;
+			Push_State();
+			Load_Page(0x11);
 			break;
 		}
 		case 0xC:
 		{
-			char *first_name = UnknownF8[0x1A].Gadget->Get_String();  // NAME 2 builder
-			char *last_name = UnknownF8[0x1B].Gadget->Get_String();  // NAME 2 builder
-			char *address = UnknownF8[0x1C].Gadget->Get_String();  // NAME 2 builder
-			char *address2 = UnknownF8[0x1D].Gadget->Get_String();  // NAME 2 builder
-			char *city = UnknownF8[0x1E].Gadget->Get_String();  // NAME 2 builder
-			char *state = UnknownF8[0x1F].Gadget->Get_String();  // NAME 2 builder
-			char *zip = UnknownF8[0x20].Gadget->Get_String();  // NAME 2 builder
-			char *phone = UnknownF8[0x21].Gadget->Get_String();  // NAME 2 builder
-			char *number = UnknownF8[0x23].Gadget->Get_String();  // NAME 2 builder
-			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
-			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
+			char *first_name = TextFields[0x1A].Gadget->Get_String();  // NAME 2 builder
+			char *last_name = TextFields[0x1B].Gadget->Get_String();  // NAME 2 builder
+			char *address = TextFields[0x1C].Gadget->Get_String();  // NAME 2 builder
+			char *address2 = TextFields[0x1D].Gadget->Get_String();  // NAME 2 builder
+			char *city = TextFields[0x1E].Gadget->Get_String();  // NAME 2 builder
+			char *state = TextFields[0x1F].Gadget->Get_String();  // NAME 2 builder
+			char *zip = TextFields[0x20].Gadget->Get_String();  // NAME 2 builder
+			char *phone = TextFields[0x21].Gadget->Get_String();  // NAME 2 builder
+			char *number = TextFields[0x23].Gadget->Get_String();  // NAME 2 builder
+			int month = Combos[0x14].Combo->Get_Selected() + 1;	// NAME 2 builder
+			int year = Selected_Number(Combos[0x16].Combo);	// NAME 2 builder: the year combo's number
 
-			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
-			int type = Unknown5A8[Unknown108[0x22].Combo->Get_Selected()].Unknown00;
+			std::string country(Combos[0x19].Combo->Get_Selected_Text());	// NAME 2 builder
+			int type = CardTypes[Combos[0x22].Combo->Get_Selected()].Unknown00;	// NAME 2 builder
 			if (strlen(first_name) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
 			else if (strlen(last_name) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
 			else if (strlen(address) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
 			else if (strlen(city) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
 			else if (strlen(state) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid State.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid State.", 0x140, 0, 0);
 			else if (strlen(zip) < 3 && country.substr(0, 2) == "US")
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Zip Code.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Zip Code.", 0x140, 0, 0);
 			else if (strlen(phone) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
-			else if (!Unknown_603820(number))
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
-			else if (year < Unknown124.tm_year + 1900 || (month <= Unknown124.tm_mon && year == Unknown124.tm_year + 1900))
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
+			else if (!Is_Valid_Card_Number(number))
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
+			else if (year < Today.tm_year + 1900 || (month <= Today.tm_mon && year == Today.tm_year + 1900))
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
 			else {
-				Unknown478.Unknown04 = first_name;
-				Unknown478.Unknown14 = last_name;
-				Unknown478.Unknown24 = address;
-				Unknown478.Unknown34 = address2;
-				Unknown478.Unknown44 = city;
-				Unknown478.Unknown54 = state;
-				Unknown478.PostalCode = zip;
-				Unknown478.Phone = phone;
-				Unknown478.UnknownA8 = number;
-				Unknown478.ExpireMonth = month;
-				Unknown478.ExpireYear = year;
-				Unknown478.Country = country.substr(0, 2);
-				Unknown478.Unknown94.Unknown00 = type;
-				Unknown_5F87D0();
-				if (!Unknown1D0) {
-					Unknown_5F3770(0x12);
-				} else if (!Unknown_5FA900()) {
-					Unknown_5FB890();
+				BillingInfo.Unknown04 = first_name;
+				BillingInfo.Unknown14 = last_name;
+				BillingInfo.Unknown24 = address;
+				BillingInfo.Unknown34 = address2;
+				BillingInfo.Unknown44 = city;
+				BillingInfo.Unknown54 = state;
+				BillingInfo.PostalCode = zip;
+				BillingInfo.Phone = phone;
+				BillingInfo.UnknownA8 = number;
+				BillingInfo.ExpireMonth = month;
+				BillingInfo.ExpireYear = year;
+				BillingInfo.Country = country.substr(0, 2);
+				BillingInfo.Unknown94.Unknown00 = type;
+				Push_State();
+				if (!AccountSubmitted) {
+					Load_Page(0x12);
+				} else if (!Submit_Registration()) {
+					Show_Server_Error();
 
 
 
 
 
-					Unknown_5F8560();
+					Go_Back();
 
 
 
@@ -3469,72 +3469,72 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 0xD:
 		{
-			char *first_name = UnknownF8[0x1A].Gadget->Get_String();  // NAME 2 builder
-			char *last_name = UnknownF8[0x1B].Gadget->Get_String();  // NAME 2 builder
-			char *address = UnknownF8[0x1C].Gadget->Get_String();  // NAME 2 builder
-			char *address2 = UnknownF8[0x1D].Gadget->Get_String();  // NAME 2 builder
-			char *city = UnknownF8[0x1E].Gadget->Get_String();  // NAME 2 builder
-			char *province = UnknownF8[0x1F].Gadget->Get_String();  // NAME 2 builder
-			char *zip = UnknownF8[0x20].Gadget->Get_String();  // NAME 2 builder
-			char *phone = UnknownF8[0x21].Gadget->Get_String();  // NAME 2 builder
-			char *number = UnknownF8[0x23].Gadget->Get_String();  // NAME 2 builder
-			char *issuer = UnknownF8[0x24].Gadget->Get_String();  // NAME 2 builder
+			char *first_name = TextFields[0x1A].Gadget->Get_String();  // NAME 2 builder
+			char *last_name = TextFields[0x1B].Gadget->Get_String();  // NAME 2 builder
+			char *address = TextFields[0x1C].Gadget->Get_String();  // NAME 2 builder
+			char *address2 = TextFields[0x1D].Gadget->Get_String();  // NAME 2 builder
+			char *city = TextFields[0x1E].Gadget->Get_String();  // NAME 2 builder
+			char *province = TextFields[0x1F].Gadget->Get_String();  // NAME 2 builder
+			char *zip = TextFields[0x20].Gadget->Get_String();  // NAME 2 builder
+			char *phone = TextFields[0x21].Gadget->Get_String();  // NAME 2 builder
+			char *number = TextFields[0x23].Gadget->Get_String();  // NAME 2 builder
+			char *issuer = TextFields[0x24].Gadget->Get_String();  // NAME 2 builder
 			int start_month = 0;
 			int start_year = 0;
-			if (UnknownF8[0x25].Gadget->Get_String() != "") {
-				start_month = atoi(UnknownF8[0x25].Gadget->Get_String());
+			if (TextFields[0x25].Gadget->Get_String() != "") {
+				start_month = atoi(TextFields[0x25].Gadget->Get_String());
 			}
-			if (UnknownF8[0x26].Gadget->Get_String() != "") {
-				start_year = atoi(UnknownF8[0x26].Gadget->Get_String());
+			if (TextFields[0x26].Gadget->Get_String() != "") {
+				start_year = atoi(TextFields[0x26].Gadget->Get_String());
 			}
-			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
-			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
+			int month = Combos[0x14].Combo->Get_Selected() + 1;	// NAME 2 builder
+			int year = Selected_Number(Combos[0x16].Combo);	// NAME 2 builder: the year combo's number
 
-			std::string country(Unknown108[0x19].Combo->Get_Selected_Text());
-			int type = Unknown5A8[Unknown108[0x22].Combo->Get_Selected()].Unknown00;
+			std::string country(Combos[0x19].Combo->Get_Selected_Text());	// NAME 2 builder
+			int type = CardTypes[Combos[0x22].Combo->Get_Selected()].Unknown00;	// NAME 2 builder
 			if (strlen(first_name) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid First Name.", 0x140, 0, 0);
 			else if (strlen(last_name) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Last Name.", 0x140, 0, 0);
 			else if (strlen(address) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Address.", 0x140, 0, 0);
 			else if (strlen(city) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid City name.", 0x140, 0, 0);
 			else if (strlen(province) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid State or Province.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid State or Province.", 0x140, 0, 0);
 			else if (strlen(phone) == 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
-			else if (!Unknown_603820(number))
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Phone Number.", 0x140, 0, 0);
+			else if (!Is_Valid_Card_Number(number))
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Number.", 0x140, 0, 0);
 			else if ((start_month < 1 || start_month > 12) && start_month != 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Start Month or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Start Month or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
 			else if ((start_year > 2020 || start_year < 1900) && start_year != 0)
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Start Year or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
-			else if (year < Unknown124.tm_year + 1900 || (month <= Unknown124.tm_mon && year == Unknown124.tm_year + 1900))
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Credit Card Start Year or do not enter anything at all if your credit card does not contain a start date.", 0x140, 0, 0);
+			else if (year < Today.tm_year + 1900 || (month <= Today.tm_mon && year == Today.tm_year + 1900))
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Expiry Date.", 0x140, 0, 0);
 			else {
-				Unknown478.Unknown04 = first_name;
-				Unknown478.Unknown14 = last_name;
-				Unknown478.Unknown24 = address;
-				Unknown478.Unknown34 = address2;
-				Unknown478.Unknown44 = city;
-				Unknown478.Unknown54 = province;
-				Unknown478.PostalCode = zip;
-				Unknown478.Phone = phone;
-				Unknown478.UnknownA8 = number;
-				Unknown478.ExpireMonth = month;
-				Unknown478.ExpireYear = year;
-				Unknown478.Country = country.substr(0, 2);
-				Unknown478.Unknown94.Unknown00 = type;
-				Unknown478.Issuer = issuer;
-				Unknown478.StartMonth = UnknownF8[0x25].Gadget->Get_String();
-				Unknown478.StartYear = UnknownF8[0x26].Gadget->Get_String();
-				Unknown_5F87D0();
-				if (!Unknown1D0) {
-					Unknown_5F3770(0x12);
-				} else if (!Unknown_5FA900()) {
-					Unknown_5FB890();
-					Unknown_5F8560();
+				BillingInfo.Unknown04 = first_name;
+				BillingInfo.Unknown14 = last_name;
+				BillingInfo.Unknown24 = address;
+				BillingInfo.Unknown34 = address2;
+				BillingInfo.Unknown44 = city;
+				BillingInfo.Unknown54 = province;
+				BillingInfo.PostalCode = zip;
+				BillingInfo.Phone = phone;
+				BillingInfo.UnknownA8 = number;
+				BillingInfo.ExpireMonth = month;
+				BillingInfo.ExpireYear = year;
+				BillingInfo.Country = country.substr(0, 2);
+				BillingInfo.Unknown94.Unknown00 = type;
+				BillingInfo.Issuer = issuer;
+				BillingInfo.StartMonth = TextFields[0x25].Gadget->Get_String();
+				BillingInfo.StartYear = TextFields[0x26].Gadget->Get_String();
+				Push_State();
+				if (!AccountSubmitted) {
+					Load_Page(0x12);
+				} else if (!Submit_Registration()) {
+					Show_Server_Error();
+					Go_Back();
 				}
 			}
 			delete first_name;
@@ -3551,87 +3551,87 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 0x11:
 		{
-			char *code = UnknownF8[0x2B].Gadget->Get_String();  // NAME 2 builder
-			Unknown228 = code;
+			char *code = TextFields[0x2B].Gadget->Get_String();  // NAME 2 builder
+			RegistrationCode = code;
 			delete code;
-			if (Unknown228.size() != 0xE && Unknown228.size() != 0x13) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Registration Code.", 0x140, 0, 0);
+			if (RegistrationCode.size() != 0xE && RegistrationCode.size() != 0x13) {
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid Registration Code.", 0x140, 0, 0);
 				return;
 			}
-			if (!Unknown1D0) {
+			if (!AccountSubmitted) {
 				StatusIndex = 5;
-				if (Unknown3C4.Country.empty()) {
-					Unknown3C4.Country = "US";
+				if (AccountInfo.Country.empty()) {
+					AccountInfo.Country = "US";
 				}
-				if (Unknown1AC->Get_Pricing_Selections_By_Code(Strip_Dashes(Unknown228.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
-					Unknown_5F87D0();
-					Unknown_5FAFF0("Retrieving Pricing Options...");
+				if (Subs->Get_Pricing_Selections_By_Code(Strip_Dashes(RegistrationCode.c_str()).c_str(), AccountInfo.Country.c_str(), Unknown_BE8AD4)) {
+					Push_State();
+					Show_Wait_Page("Retrieving Pricing Options...");
 					return;
 				}
-				Unknown_5FB890(); Unknown_5F8560(); return;
+				Show_Server_Error(); Go_Back(); return;
 			}
-			Unknown_5F87D0();
-			if (Unknown_5FA900()) { return; } Unknown_5FB890(); Unknown_5F8560(); return;
+			Push_State();
+			if (Submit_Registration()) { return; } Show_Server_Error(); Go_Back(); return;
 		}
 		case 0x14:
 		{
-			char *code = UnknownF8[0x2B].Gadget->Get_String();  // NAME 2 builder
-			Unknown238 = code;
+			char *code = TextFields[0x2B].Gadget->Get_String();  // NAME 2 builder
+			GameTimeCode = code;
 			delete code;
-			if (Unknown238.size() != 0x13) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid GameTime Code.", 0x140, 0, 0);
+			if (GameTimeCode.size() != 0x13) {
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid GameTime Code.", 0x140, 0, 0);
 				return;
 			}
-			if (!Unknown1D0) {
+			if (!AccountSubmitted) {
 				StatusIndex = 7;
-				if (Unknown3C4.Country.empty()) {
-					Unknown3C4.Country = "US";
+				if (AccountInfo.Country.empty()) {
+					AccountInfo.Country = "US";
 				}
-				if (Unknown1AC->Get_Pricing_Selections_By_Code(Strip_Dashes(Unknown238.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
-					Unknown_5F87D0();
-					Unknown_5FAFF0("Validating GameTime Code...");
+				if (Subs->Get_Pricing_Selections_By_Code(Strip_Dashes(GameTimeCode.c_str()).c_str(), AccountInfo.Country.c_str(), Unknown_BE8AD4)) {
+					Push_State();
+					Show_Wait_Page("Validating GameTime Code...");
 					return;
 				}
-				Unknown_5FB890(); Unknown_5F8560(); return;
+				Show_Server_Error(); Go_Back(); return;
 			}
-			Unknown_5F87D0();
-			if (!Unknown1D1) {
-				if (Unknown_5FA900()) { return; } Unknown_5FB890(); Unknown_5F8560(); return;
+			Push_State();
+			if (!IsExistingAccount) {
+				if (Submit_Registration()) { return; } Show_Server_Error(); Go_Back(); return;
 			}
-			Unknown_5F3770(0x12);
+			Load_Page(0x12);
 			return;
 		}
 		case 0x12:
 
-			if (Unknown_5FA900()) {
+			if (Submit_Registration()) {
 				return;
 			}
 
-			Unknown_5FB890();
-			Unknown_5F8560();
+			Show_Server_Error();
+			Go_Back();
 			return;
 		case 0xB:
 		{
-			Unknown388 = Unknown108[0x2A].Combo->Get_Selected();
-			Unknown38C = Unknown598[Unknown388];
-			switch (Unknown38C) {
+			PaymentIndex = Combos[0x2A].Combo->Get_Selected();
+			PaymentType = PaymentTypes[PaymentIndex];
+			switch (PaymentType) {
 				case 2:
-					Unknown_5F87D0();
-					Unknown_5F3770(0xE);
+					Push_State();
+					Load_Page(0xE);
 					break;
 				case 3:
-					Unknown270 = Unknown2CC;
-					Unknown_5F87D0();
-					Unknown_5F3770(0x14);
+					SelectedPlan = GameTimePlan;
+					Push_State();
+					Load_Page(0x14);
 					break;
 				case 5:
-					UnknownBC->Get_Unknown198()->Stop_Tutorial();
+					CharacterView->Get_Unknown198()->Stop_Tutorial();
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG19")) {
-						UnknownBC->Get_Unknown198()->Start_Tutorial("REG19", false);
+						CharacterView->Get_Unknown198()->Start_Tutorial("REG19", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG19");
 					}
-					char message[1024]; _snprintf(message, 1024, "To use your checking account for\npayment please call %s\nand speak to a Customer Service Representative.", UnknownA8);
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, message, 0x140, 0, 0);
+					char message[1024]; _snprintf(message, 1024, "To use your checking account for\npayment please call %s\nand speak to a Customer Service Representative.", CsrPhone);	// NAME 2 builder
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, message, 0x140, 0, 0);
 					break;
 				default:
 					G_ASSERT(0);
@@ -3640,25 +3640,25 @@ void RegistrationInterface::Unknown_5FBD30()
 			break;
 		}
 		case 0xE:
-			Unknown384 = Unknown108[0x29].Combo->Get_Selected();
-			Unknown270 = Unknown578[Unknown384];
-			Unknown_5F87D0();
-			Unknown_603B20();
+			PlanIndex = Combos[0x29].Combo->Get_Selected();
+			SelectedPlan = Plans[PlanIndex];
+			Push_State();
+			Show_Billing_Page();
 			break;
 		case 0x10:
 		{
-			char *email = UnknownF8[0x13].Gadget->Get_String();  // NAME 2 builder
-			if (!Unknown_5F8F60(email)) {
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
+			char *email = TextFields[0x13].Gadget->Get_String();  // NAME 2 builder
+			if (!Is_Valid_Email(email)) {
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 				delete email;
 			} else {
-				Unknown3C4.ParentalEmail = email;
-				Unknown_5F87D0();
-				if (Unknown38C == 3 || Unknown1CD) {
-					Unknown_5F3770(0x12);
+				AccountInfo.ParentalEmail = email;
+				Push_State();
+				if (PaymentType == 3 || IsTrial) {
+					Load_Page(0x12);
 					delete email;
 				} else {
-					Unknown_603B20();
+					Show_Billing_Page();
 					delete email;
 				}
 			}
@@ -3666,11 +3666,11 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 0x13:
 			Enable_Buttons(false);
-			Unknown_5F2A80(false, NULL);
-			Flags.UnknownCA = true;
-			Flags.UnknownC7 = true;
-			UnknownBC->Get_Unknown198()->Stop_Tutorial();
-			UnknownBC->Unknown_67A8D0(true);
+			Enable_Combos(false, NULL);
+			Flags.WaitForAvatarHidden = true;
+			Flags.NextStepPending = true;
+			CharacterView->Get_Unknown198()->Stop_Tutorial();
+			CharacterView->Unknown_67A8D0(true);
 			break;
 	}
 }
@@ -3685,463 +3685,463 @@ void RegistrationInterface::On_Complete()
 {
 	RegistrationInterface *registration;	// NAME 2 builder: the complete object in ebp on pricing failure (0x6022A4)
 
-	Unknown390 = Unknown1AC->Unknown_7D1AC0();
-	if (Unknown390.Unknown10 == 99) {
-		Unknown_5FB890();
-		Unknown_5F8560();
+	ReplyError = Subs->Unknown_7D1AC0();
+	if (ReplyError.Unknown10 == 99) {
+		Show_Server_Error();
+		Go_Back();
 		return;
 	}
 	switch (StatusIndex) {
 		case 0xD:
-			switch (Unknown390.Unknown10) {
+			switch (ReplyError.Unknown10) {
 				case 0:
-					Unknown_5F3770(0x18);
-					Unknown119 = true;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Member Names and Passwords have been sent.  Earth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
+					Load_Page(0x18);
+					ExitBoxUp = true;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Member Names and Passwords have been sent.  Earth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
 					break;
 				case 0x6B:
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
-					Unknown_5F8560();
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
+					Go_Back();
 					break;
 				case 0x6C:
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, no Member Names were found for the E-Mail address.  Please double-check the E-Mail address you entered.", 0x140, 0, 0);
-					Unknown_5F8560();
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, no Member Names were found for the E-Mail address.  Please double-check the E-Mail address you entered.", 0x140, 0, 0);
+					Go_Back();
 					break;
 				default:
-					Unknown_5FB890();
-					Unknown_5F8560();
+					Show_Server_Error();
+					Go_Back();
 					break;
 			}
 			break;
 		case 0xE:
-			switch (Unknown390.Unknown10) {
+			switch (ReplyError.Unknown10) {
 				case 0:
-					Unknown_5F3770(0x18);
-					Unknown119 = true;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Passwords have been sent.\nEarth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
+					Load_Page(0x18);
+					ExitBoxUp = true;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Your Passwords have been sent.\nEarth & Beyond will now exit to allow you to check your E-Mail.", 0x140, 0, 0);
 					break;
 				case 0x67:
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Member Name was not found.  Please double-check the Member Name you entered.", 0x140, 0, 0);
-					Unknown_5F8560();
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Member Name was not found.  Please double-check the Member Name you entered.", 0x140, 0, 0);
+					Go_Back();
 					break;
 				case 0x6A:
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
-					Unknown_5F8560();
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, you have tried too many times.  Please try again later.", 0x140, 0, 0);
+					Go_Back();
 					break;
 				case 0x6D:
-					Unknown_5FB890();
-					Unknown_5F8560();
+					Show_Server_Error();
+					Go_Back();
 					break;
 				default:
-					Unknown_5FB890();
-					Unknown_5F8560();
+					Show_Server_Error();
+					Go_Back();
 					break;
 			}
 			break;
 		case 1:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown3C4 = Unknown1AC->Unknown_7D21C0();
-				Unknown1D1 = true;
-				if (!Unknown11B) {
+			if (ReplyError.Unknown10 == 0) {
+				AccountInfo = Subs->Unknown_7D21C0();
+				IsExistingAccount = true;
+				if (!GameTimeMode) {
 					StatusIndex = 2;
-					Unknown_5FAE90(this, NULL);
-					if (!Unknown1AC->Login(Unknown1D8.c_str(), Unknown1E8.c_str(), RegistrationGameId, Unknown_BE8AD4)) {
-						Unknown_5FB890();
-						Unknown_5F8560();
+					Show_Wait_Text(this, NULL);
+					if (!Subs->Login(Username.c_str(), Password.c_str(), RegistrationGameId, Unknown_BE8AD4)) {
+						Show_Server_Error();
+						Go_Back();
 					}
 				} else {
-					Unknown_5F3770(0x14);
+					Load_Page(0x14);
 				}
 
 				return;
 			}
-			Unknown1D1 = false;
-			UnknownBC->Get_Unknown198()->Start_Tutorial("REG20", false);
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Username/Password\ncombination is not valid.", 0x140, 0, 0);
-			Unknown_5F8560();
+			IsExistingAccount = false;
+			CharacterView->Get_Unknown198()->Start_Tutorial("REG20", false);
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Username/Password\ncombination is not valid.", 0x140, 0, 0);
+			Go_Back();
 			return;
 		case 2:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown1CF = true;
-				Unknown1D5 = true;
-				Unknown1CB = false;
-				Unknown1CC = true;
+			if (ReplyError.Unknown10 == 0) {
+				IsEntitled = true;
+				HasGameAccess = true;
+				IsSuspended = false;
+				HasActiveCoupon = true;
 			}
 			StatusIndex = 4;
-			Unknown_5FAE90(this, NULL);
+			Show_Wait_Text(this, NULL);
 			{
-				bool sent = Unknown1AC->Unknown_7DA760(Unknown1D8.c_str(), Unknown1E8.c_str(), NULL, NULL, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+				bool sent = Subs->Unknown_7DA760(Username.c_str(), Password.c_str(), NULL, NULL, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
 				if (sent) {
 					return;
 				}
-				Unknown_5FB890();
-				Unknown_5F8560();
+				Show_Server_Error();
+				Go_Back();
 				return;
 			}
 		case 3:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown478 = Unknown1AC->Unknown_7D28B0();
-				Unknown478.UnknownA8 = "";
-				Unknown478.Unknown94.Unknown00 = 0;
-				Unknown478.ExpireYear = 0;
-				Unknown1D2 = true;
+			if (ReplyError.Unknown10 == 0) {
+				BillingInfo = Subs->Unknown_7D28B0();
+				BillingInfo.UnknownA8 = "";
+				BillingInfo.Unknown94.Unknown00 = 0;
+				BillingInfo.ExpireYear = 0;
+				BillingInfoReceived = true;
 			}
-			if (!Unknown1CE) {
-				if (Unknown1CD && !Unknown11D && Unknown1CF) {
-					Unknown_5F3770(0x13);
+			if (!HasFullBundle) {
+				if (IsTrial && !RegisterAccountMode && IsEntitled) {
+					Load_Page(0x13);
 				} else {
-					Unknown_5F3770(0x11);
+					Load_Page(0x11);
 				}
-			} else if (Unknown1CF) {
-				Unknown_5F3770(0x13);
+			} else if (IsEntitled) {
+				Load_Page(0x13);
 			} else {
-				Unknown_603B20();
+				Show_Billing_Page();
 			}
 			return;
 		case 4:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown1D5 = false;
-				Unknown1CB = false;
-				Unknown1CC = false;
-				Unknown1CE = false;
-				Unknown1CD = false;
-				Unknown568 = Unknown1AC->Unknown_7D3CC0();
-				for (std::vector<RegistrationUnknown568Struct>::iterator info = Unknown568.begin(); info != Unknown568.end(); info++) {
-					if ((*info).Bundle.BundleId == ProductTrial && !Unknown11D && !Unknown1CE) {
-						Unknown1CD = true;
+			if (ReplyError.Unknown10 == 0) {
+				HasGameAccess = false;
+				IsSuspended = false;
+				HasActiveCoupon = false;
+				HasFullBundle = false;
+				IsTrial = false;
+				Subscriptions = Subs->Unknown_7D3CC0();
+				for (std::vector<RegistrationUnknown568Struct>::iterator info = Subscriptions.begin(); info != Subscriptions.end(); info++) {	// NAME 2 builder
+					if ((*info).Bundle.BundleId == ProductTrial && !RegisterAccountMode && !HasFullBundle) {
+						IsTrial = true;
 					}
 					if ((*info).Bundle.BundleId == ProductEB) {
-						Unknown1CE = true;
-						Unknown1CD = false;
+						HasFullBundle = true;
+						IsTrial = false;
 						if ((*info).EntitlementStatus == 1) {
 							if ((*info).EntitlementStatusReason == 0x14 || (*info).EntitlementStatusReason == 1) {
 								goto request_7D8D60;   // the request is written after the loop (case 4's end): its back-out then sees the loops' inline mass and inlines 0x5F89F0 as the client's 0x6011C1 (in the loop it is the last back-out to inline it); VC6 lays the block out here either way
 							}
-							Unknown1CB = true;
+							IsSuspended = true;
 							break;
 						}
 						if ((*info).Bundle.BundleStatus != 0) {
-							Unknown1CB = false;
+							IsSuspended = false;
 							break;
 						}
 						for (std::vector<SubsGameFeatureStruct>::iterator feature = (*info).GameFeatures.begin(); feature != (*info).GameFeatures.end(); feature++) {
 							if ((*feature).GameFeatureId == atoi(RegistrationGameId)) {
-								Unknown1D5 = true;
+								HasGameAccess = true;
 							}
 						}
 						for (std::vector<SubsCouponStruct>::iterator coupon = (*info).Coupons.begin(); coupon != (*info).Coupons.end(); coupon++) {
 							if ((*coupon).Status == 1) {
-								Unknown1CC = true;
+								HasActiveCoupon = true;
 								break;
 							}
 						}
 					}
 					if ((*info).Bundle.BundleId == ProductBeta) {
-						Unknown1CA = true;
+						IsBetaAccount = true;
 					}
 				}
-				if (Unknown1CB) {
-					Unknown_5FB7A0(this, "Your account has been suspended.\nPlease call a Customer Service Representative at %s.", (const char *)UnknownA8);
-					Unknown_5F8560();
+				if (IsSuspended) {
+					Show_Message_Box(this, "Your account has been suspended.\nPlease call a Customer Service Representative at %s.", (const char *)CsrPhone);
+					Go_Back();
 					return;
 				}
 			}
 			StatusIndex = 3;
-			Unknown_5FAE90(this, NULL);
+			Show_Wait_Text(this, NULL);
 			{
-				bool sent = Unknown1AC->Unknown_7D5CE0(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+				bool sent = Subs->Unknown_7D5CE0(Username.c_str(), Password.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
 				if (sent) {
 					return;
 				}
-				Unknown_5FB890();
-				Unknown_5F8560();
+				Show_Server_Error();
+				Go_Back();
 				return;
 			}
 request_7D8D60:
 			StatusIndex = 0xF;
-			Unknown11E = true;
-			Unknown_5FAE90(this, NULL);
+			AccountExpired = true;
+			Show_Wait_Text(this, NULL);
 			{
-				bool sent = Unknown1AC->Get_Pricing_Selections_By_Bundle(Unknown1D8.c_str(), Unknown1E8.c_str(), ProductEB, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+				bool sent = Subs->Get_Pricing_Selections_By_Bundle(Username.c_str(), Password.c_str(), ProductEB, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
 				if (sent) {
 					return;
 				}
-				Unknown_5FB890();
-				Unknown_5F8560();
+				Show_Server_Error();
+				Go_Back();
 				return;
 			}
 		case 5:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown_5FA0B0();
-				if (Unknown598.size() == 0) {
-					if (!Unknown1CD) {
-						UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
-						Unknown_5F8560();
+			if (ReplyError.Unknown10 == 0) {
+				Filter_Pricing_Plans();
+				if (PaymentTypes.size() == 0) {
+					if (!IsTrial) {
+						CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+						Go_Back();
 						return;
 					}
-				} else if (!Unknown1CD) {
+				} else if (!IsTrial) {
 					StatusIndex = 6;
-					Unknown_5FAE90(this, NULL);
+					Show_Wait_Text(this, NULL);
 					{
-						bool sent = Unknown1AC->Unknown_7DB850(Unknown1C8 ? NULL : Unknown1D8.c_str(), Unknown1C8 ? NULL : Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+						bool sent = Subs->Unknown_7DB850(IsNewAccount ? NULL : Username.c_str(), IsNewAccount ? NULL : Password.c_str(), AccountInfo.Country.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
 						if (sent) {
 							return;
 						}
-						Unknown_5FB890();
-						Unknown_5F8560();
+						Show_Server_Error();
+						Go_Back();
 						return;
 					}
 				}
-				if (!Unknown1D1) {
-					if (!Unknown_5FA900()) {
-						Unknown_5FB890();
-						Unknown_5F8560();
+				if (!IsExistingAccount) {
+					if (!Submit_Registration()) {
+						Show_Server_Error();
+						Go_Back();
 					}
 				} else {
-					Unknown_5F3770(0x12);
+					Load_Page(0x12);
 				}
 				return;
 			}
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560();
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+			Go_Back();
 			return;
 		case 6:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown5A8 = Unknown1AC->Unknown_7D4530();
-				if (!Unknown1CD) {
-					Unknown_5F3770(0xB);
-				} else if (!Unknown1D1) {
-					Unknown_5F3770(0xA);
+			if (ReplyError.Unknown10 == 0) {
+				CardTypes = Subs->Unknown_7D4530();
+				if (!IsTrial) {
+					Load_Page(0xB);
+				} else if (!IsExistingAccount) {
+					Load_Page(0xA);
 				} else {
-					Unknown_603B20();
+					Show_Billing_Page();
 				}
 				return;
 			}
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560();
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+			Go_Back();
 			return;
 		case 7:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown_5FA5F0();
-				if (Unknown328.Unknown10 == ProductEB && (Unknown328.Unknown20 == 3 || Unknown328.Unknown20 == 4)) {
-					if (Unknown11E) {
-						Unknown11B = true;
+			if (ReplyError.Unknown10 == 0) {
+				Select_Code_Plan();
+				if (CodePlan.Unknown10 == ProductEB && (CodePlan.Unknown20 == 3 || CodePlan.Unknown20 == 4)) {
+					if (AccountExpired) {
+						GameTimeMode = true;
 					}
-					if (Unknown1D1 || Unknown11B) {
-						Unknown_5F3770(0x12);
+					if (IsExistingAccount || GameTimeMode) {
+						Load_Page(0x12);
 						return;
 					}
 					{
-						bool sent = Unknown_5FA900();  // NAME 2 builder: whether the request started
+						bool sent = Submit_Registration();  // NAME 2 builder: whether the request started
 						if (sent) {
 							return;
 						}
-						Unknown_5FB890();
-						Unknown_5F8560();
+						Show_Server_Error();
+						Go_Back();
 						return;
 					}
 				}
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
-				Unknown_5F8560();
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+				Go_Back();
 				return;
 			}
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560();
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "The code you entered was not valid.  Please try again.", 0x140, 0, 0);
+			Go_Back();
 			return;
 		case 0xC:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown_5F3770(5);
+			if (ReplyError.Unknown10 == 0) {
+				Load_Page(5);
 				return;
 			}
-			UnknownBC->Get_Unknown198()->Stop_Tutorial();
-			UnknownBC->Get_Unknown198()->Start_Tutorial("REG20", false);
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that username/password combination is incorrect.\nPlease try again.", 0x140, 0, 0);
-			Unknown_5F8560();
+			CharacterView->Get_Unknown198()->Stop_Tutorial();
+			CharacterView->Get_Unknown198()->Start_Tutorial("REG20", false);
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that username/password combination is incorrect.\nPlease try again.", 0x140, 0, 0);
+			Go_Back();
 			return;
 		case 8:
-			switch (Unknown390.Unknown10) {
+			switch (ReplyError.Unknown10) {
 			case 0:
-				Unknown1D3 = true;
-				if (Unknown38C == 3) {
+				AccountCreated = true;
+				if (PaymentType == 3) {
 					StatusIndex = 0xA;
-					Unknown_5FAE90(this, NULL);
-					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
-						Strip_Dashes(Unknown228).c_str(), Unknown328.Unknown00.c_str(), Strip_Dashes(Unknown238).c_str(), true, Unknown_BE8AD4)) {
+					Show_Wait_Text(this, NULL);
+					if (!Subs->Apply_Pricing_Selection(Username.c_str(), Password.c_str(), SelectedPlan.Unknown00.c_str(), PaymentType,
+						Strip_Dashes(RegistrationCode).c_str(), CodePlan.Unknown00.c_str(), Strip_Dashes(GameTimeCode).c_str(), true, Unknown_BE8AD4)) {
 						registration = this;
-						registration->Unknown_5FB890();
-						if (registration->Unknown3C4.Country == "US")
-							registration->Unknown_5F3770(0xC);
+						registration->Show_Server_Error();
+						if (registration->AccountInfo.Country == "US")
+							registration->Load_Page(0xC);
 						else
-							registration->Unknown_5F3770(0xD);
+							registration->Load_Page(0xD);
 					}
 
 					return;
 				}
-				if (Unknown3C4.Country.size() == 0) {
-					Unknown3C4.Country = Unknown478.Country;
+				if (AccountInfo.Country.size() == 0) {
+					AccountInfo.Country = BillingInfo.Country;
 				}
-				if (!Unknown1CD) {
+				if (!IsTrial) {
 					StatusIndex = 9;
-					Unknown_5FAE90(this, NULL);
+					Show_Wait_Text(this, NULL);
 					{
-						bool sent = Unknown1AC->Update_Billing_Info(Unknown1D8.c_str(), Unknown1E8.c_str(), &Unknown478, false, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+						bool sent = Subs->Update_Billing_Info(Username.c_str(), Password.c_str(), &BillingInfo, false, Unknown_BE8AD4);  // NAME 2 builder: whether the request started
 						if (sent) {
 							return;
 						}
-						Unknown_5FB890();
-						Unknown_5F8560();
+						Show_Server_Error();
+						Go_Back();
 						return;
 					}
 				}
-				Unknown1D4 = true;
+				CodeApplySent = true;
 				StatusIndex = 0xA;
-				Unknown_5FAE90(this, NULL);
-				if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
-					Strip_Dashes(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
-					Unknown_5FB890();
-					Unknown_5F8560();
+				Show_Wait_Text(this, NULL);
+				if (!Subs->Apply_Pricing_Selection(Username.c_str(), Password.c_str(), SelectedPlan.Unknown00.c_str(), PaymentType,
+					Strip_Dashes(RegistrationCode).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
+					Show_Server_Error();
+					Go_Back();
 				}
 
 				return;
 			case 0x65: {
-				Unknown1D3 = false;
-				RegistrationUnknown3C4Struct info = Unknown1AC->Unknown_7D21C0();
-				Unknown3C4.Unknown00[0] = info.Unknown00[0];
-				Unknown3C4.Unknown00[1] = info.Unknown00[1];
-				Unknown3C4.Unknown00[2] = info.Unknown00[2];
-				Unknown3C4.Unknown00[3] = info.Unknown00[3];
-				Unknown3C4.Unknown00[4] = info.Unknown00[4];
-				Unknown_5F3770(9);
+				AccountCreated = false;
+				RegistrationUnknown3C4Struct info = Subs->Unknown_7D21C0();	// NAME 2 builder
+				AccountInfo.Unknown00[0] = info.Unknown00[0];
+				AccountInfo.Unknown00[1] = info.Unknown00[1];
+				AccountInfo.Unknown00[2] = info.Unknown00[2];
+				AccountInfo.Unknown00[3] = info.Unknown00[3];
+				AccountInfo.Unknown00[4] = info.Unknown00[4];
+				Load_Page(9);
 				return;
 			}
 			default:
-				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
-				Unknown_5F8560();
+				CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+				Go_Back();
 				return;
 			}
 		case 9:
-			switch (Unknown390.Unknown10) {
+			switch (ReplyError.Unknown10) {
 				case 0:
-					if (Unknown1D5) {
-						Unknown_5F3770(0x13);
+					if (HasGameAccess) {
+						Load_Page(0x13);
 						return;
 					}
-					Unknown1D4 = true;
+					CodeApplySent = true;
 					StatusIndex = 0xA;
-					Unknown_5FAE90(this, NULL);
-					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
-						Strip_Dashes(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
+					Show_Wait_Text(this, NULL);
+					if (!Subs->Apply_Pricing_Selection(Username.c_str(), Password.c_str(), SelectedPlan.Unknown00.c_str(), PaymentType,
+						Strip_Dashes(RegistrationCode).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
 						registration = this;
-						registration->Unknown_5FB890();
-						if (registration->Unknown3C4.Country == "US")
-							registration->Unknown_5F3770(0xC);
+						registration->Show_Server_Error();
+						if (registration->AccountInfo.Country == "US")
+							registration->Load_Page(0xC);
 						else
-							registration->Unknown_5F3770(0xD);
+							registration->Load_Page(0xD);
 					}
 
 					return;
 				case 10:
-					Unknown1D4 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Billing Information was invalid.\nPlease check your information and try again.", 0x140, 0, 0);
-					Unknown_603B20();
+					CodeApplySent = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Billing Information was invalid.\nPlease check your information and try again.", 0x140, 0, 0);
+					Show_Billing_Page();
 					return;
 				case 0x73:
-					Unknown1D4 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Credit Card number was invalid.\nPlease check the number and try again.", 0x140, 0, 0);
-					Unknown_603B20();
+					CodeApplySent = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Credit Card number was invalid.\nPlease check the number and try again.", 0x140, 0, 0);
+					Show_Billing_Page();
 					return;
 				case 0x133:
-					Unknown1D4 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Could not authorize Credit Card.\nPlease check the number or try another card.", 0x140, 0, 0);
-					Unknown_603B20();
+					CodeApplySent = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "Could not authorize Credit Card.\nPlease check the number or try another card.", 0x140, 0, 0);
+					Show_Billing_Page();
 					return;
 				default:
-					Unknown1D4 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
-					Unknown_603B20();
+					CodeApplySent = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+					Show_Billing_Page();
 					return;
 			}
 		case 10:
-			switch (Unknown390.Unknown10) {
+			switch (ReplyError.Unknown10) {
 				case 0:
-					Unknown1D5 = true;
-					Unknown_5F3770(0x13);
+					HasGameAccess = true;
+					Load_Page(0x13);
 					break;
 				case 0xCA:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "That Registration code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
-					Unknown_5F3770(0x11);
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That Registration code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					Load_Page(0x11);
 					break;
 				case 0x135:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "That Registration code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
-					Unknown_5F3770(0x11);
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That Registration code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					Load_Page(0x11);
 					break;
 				default:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
-					if (Unknown11E) {
-						Unknown_5F3770(0xB);
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+					if (AccountExpired) {
+						Load_Page(0xB);
 					} else {
-						Unknown_5F3770(0x11);
+						Load_Page(0x11);
 					}
 					break;
 			}
 			return;
 		case 0xB:
-			switch (Unknown390.Unknown10) {
+			switch (ReplyError.Unknown10) {
 				case 0:
-					Unknown1D5 = true;
-					Unknown_5F3770(0x13);
+					HasGameAccess = true;
+					Load_Page(0x13);
 					break;
 				case 0xCA:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "That GameTime code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
-					Unknown_5F3770(0x14);
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That GameTime code is invalid.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					Load_Page(0x14);
 					break;
 				case 0x135:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "That GameTime code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
-					Unknown_5F3770(0x14);
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "That GameTime code is already in use.\nPlease double-check the code and try again.", 0x140, 0, 0);
+					Load_Page(0x14);
 					break;
 				case 0x13E:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "A GameTime card can only be applied to a fully registered account.  Please upgrade your demo account to the full version.", 0x140, 0, 0);
-					Unknown_5F8560();
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "A GameTime card can only be applied to a fully registered account.  Please upgrade your demo account to the full version.", 0x140, 0, 0);
+					Go_Back();
 					break;
 				default:
-					Unknown1D5 = false;
-					UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, Unknown390.Unknown14.c_str(), 0x140, 0, 0);
-					Unknown_5F3770(0x14);
+					HasGameAccess = false;
+					CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, ReplyError.Unknown14.c_str(), 0x140, 0, 0);
+					Load_Page(0x14);
 					break;
 			}
 			return;
 		case 0xF:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown_5FA0B0();
-				Unknown_5FAE90(this, NULL);
+			if (ReplyError.Unknown10 == 0) {
+				Filter_Pricing_Plans();
+				Show_Wait_Text(this, NULL);
 				StatusIndex = 0x10;
 				{
-					bool sent = Unknown1AC->Unknown_7DB850(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
+					bool sent = Subs->Unknown_7DB850(Username.c_str(), Password.c_str(), AccountInfo.Country.c_str(), Unknown_BE8AD4);  // NAME 2 builder: whether the request started
 					if (sent) {
 						return;
 					}
-					Unknown_5FB890();
-					Unknown_5F8560();
+					Show_Server_Error();
+					Go_Back();
 					return;
 				}
 			}
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560();
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
+			Go_Back();
 			return;
 		case 0x10:
-			if (Unknown390.Unknown10 == 0) {
-				Unknown5A8 = Unknown1AC->Unknown_7D4530();
-				Unknown_5F3770(0xB);
+			if (ReplyError.Unknown10 == 0) {
+				CardTypes = Subs->Unknown_7D4530();
+				Load_Page(0xB);
 				return;
 			}
-			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
-			Unknown_5F8560();
+			CharacterView->Get_Unknown34()->Unknown_588A70("OK", 0, "An Internal Error has occured.  Please try again.", 0x140, 0, 0);
+			Go_Back();
 			break;
 	}
 }
@@ -4323,7 +4323,7 @@ request_7D8D60:
 
 
 // @0x603820
-bool RegistrationInterface::Unknown_603820(const char *number)
+bool RegistrationInterface::Is_Valid_Card_Number(const char *number)
 {
 	std::string text(number);
 	if (text.size() > 0x10 || text.size() < 0xF) {
@@ -4343,21 +4343,21 @@ bool RegistrationInterface::Unknown_603820(const char *number)
 }
 
 // @0x6039E0
-int RegistrationInterface::Unknown_6039E0(const char *number)
+int RegistrationInterface::Find_Card_Prefix_Id(const char *number)
 {
-	std::vector<RegistrationCardPrefixStruct>::iterator last = Unknown88.end();
-	std::vector<RegistrationCardPrefixStruct>::iterator prefix = Unknown88.begin();
+	std::vector<RegistrationCardPrefixStruct>::iterator last = CardPrefixes.end();	// NAME 2 builder
+	std::vector<RegistrationCardPrefixStruct>::iterator prefix = CardPrefixes.begin();	// NAME 2 builder
 	while (prefix != last && !prefix->Is_Prefix_Of(number)) {
 		prefix++;
 	}
-	if (prefix != Unknown88.end()) {
+	if (prefix != CardPrefixes.end()) {
 		return((*prefix).Id);
 	}
 	return(0);
 }
 
 // @0x603A60 (one age set in two branches and one bool compare: 0x5FBD30's inlined copies join at cmp eax, 0x12 / 0xD)
-bool RegistrationInterface::Unknown_603A60(int month, int day, int year, int age)
+bool RegistrationInterface::Is_At_Least_Age(int month, int day, int year, int age)
 {
 	time_t now = time(NULL);
 	struct tm today = *gmtime(&now);
@@ -4368,12 +4368,12 @@ bool RegistrationInterface::Unknown_603A60(int month, int day, int year, int age
 }
 
 // @0x603B20
-void RegistrationInterface::Unknown_603B20()
+void RegistrationInterface::Show_Billing_Page()
 {
-	if (Unknown3C4.Country == "US") {
-		Unknown_5F3770(0xC);
+	if (AccountInfo.Country == "US") {
+		Load_Page(0xC);
 	} else {
-		Unknown_5F3770(0xD);
+		Load_Page(0xD);
 	}
 }
 
@@ -4417,7 +4417,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- The combo boxes' fillers, byte-exact: 0x5F9700 (the countries +0xAC into box 0x19), 0x5F98C0 (the numbers
 **	  from..to, '%d', into box 0x16), 0x5F9A90 (+0x5A8's texts into box 0x22), 0x5F9C90 (+0x578's entries whose
 **	  id list holds +0x38C into box 0x29), 0x5F9EB0 (the payment types +0x598 into box 0x2A; G_ASSERT 'typetext'
-**	  line 2342). Unknown108[id] is the map's operator[]: its insert inlined with begin, --, _Insert and pair's
+**	  line 2342). Combos[id] is the map's operator[]: its insert inlined with begin, --, _Insert and pair's
 **	  constructor out of line, as the client has them. The status table ends at 0xB86048, where the payment type
 **	  names and descriptions follow (two 7-entry tables).
 **	- 0x5F9460 (byte-exact): the day box refilled for the month (DaysInMonth 0xAF6F58; 29 when 0x5F8EA0 accepts

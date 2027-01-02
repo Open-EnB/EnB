@@ -49,7 +49,7 @@ static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+so
 // Unknown_7228C0: mousetbl.h, included above
 #include "..\..\audio\soundlib.h"
 static bool Unknown_BE82D4 = false;				// NAME 1 [Unknown_BE82D4]: neutral (D10): set once Unknown_7E5F70 ran
-#include "..\ui_registration.h"	// Unknown_5FADE0
+#include "..\ui_registration.h"	// Is_Trial_Account
 // 0x767240
 LoginTaskClass::LoginTaskClass() :
 	InputDispatcher(NULL), CharacterView(NULL), Unknown0014(false), Mouse(NULL), Done(false), Unknown001D(false),
@@ -592,7 +592,7 @@ void LoginTaskClass::Unknown_7692A0()
 // 0x769360
 void LoginTaskClass::Quit()
 {
-	if (CharacterView && Settings_Accessor()->Unknown24.length() == 0 && Unknown_5FADE0()) {
+	if (CharacterView && Settings_Accessor()->Unknown24.length() == 0 && Is_Trial_Account()) {
 		CharacterView->Unknown1CC[1] = true;
 		CharacterView->Unknown1CC[2] = true;
 		CharacterView->Unknown1CC[3] = true;
@@ -1130,7 +1130,7 @@ bool LoginTaskClass::Fetch_EA_Ticket()
 
 		Message_Warn("", "", __FILE__, __LINE__, "EATicket failure: %s %d", response.Get_Error_Text(), response.Code);
 		int code = response.Code;
-		if (Unknown_5FADE0() && code == 0x89) {
+		if (Is_Trial_Account() && code == 0x89) {
 			Show_Message("Unfortunately, your 5-day demo period has ended.\n\nHowever, your demo characters are waiting for you to resume your experience among the stars.\n\nSimply purchase the retail version of Earth & Beyond, then select \"Register Account\" from the \"Account Management\" menu of this Demo version.\nTHERE IS NO NEED TO INSTALL FROM THE RETAIL VERSION.\n\nInput your EA.com account name from the demo, and the new Registration Code from the back of your Earth & Beyond Retail CD jewelcase.  Upon log-in, all of your demo characters will be waiting for you, so get back in the galaxy now!", "OK_SMALL");
 		} else {
 			Show_Message(response.Get_Message(), "OK_SMALL");
@@ -1244,7 +1244,7 @@ void LoginTaskClass::Handle_Global_Login(GlobalLoginPacketClass *packet)
 	Ticket_Info = packet->Ticket_Info;
 	ReferralAvailable = packet->Is_Referral_Available();
 	ReferralPoints = packet->Get_Referral_Points();
-	if (Unknown_5FADE0()) {
+	if (Is_Trial_Account()) {
 		ReferralAvailable = false;
 	}
 }
