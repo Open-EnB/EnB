@@ -227,7 +227,7 @@ public:
 	void Format_Code_Field();	// NAME 2 builder: regroups the code field with dashes; was Unknown_5FB0C0
 	private: std::string Strip_Dashes(std::string str); public:  // 0x5FB330 (0x5FA900 calls it with ecx = this; private: ?Strip_Dashes@RegistrationInterface@@AAE...)  // NAME 5 thunk probable [str 1] ; was Unknown_5FB330
 	private: std::string Strip_Spaces(std::string str); public:	// NAME 5 thunk probable [str 1] ; was Unknown_5FB540
-	bool Contains_Comma(const char *text);	// NAME 2 builder [text 2]: true if the string has a comma; was Unknown_5FB750
+	bool Contains_Comma(const char *test);	// NAME 2 builder [test 5]: true if the string has a comma; parameter from the FAIL_IF text; was Unknown_5FB750
 	void Show_Server_Error();	// NAME 2 builder: an OK box with the server error; was Unknown_5FB890
 	void Go_Next();	// NAME 2 builder: the Next button: checks the page, sends or advances; was Unknown_5FBD30
 	bool Is_Valid_Card_Number(const char *number);	// NAME 2 builder [number 2]: length and Luhn check; was Unknown_603820

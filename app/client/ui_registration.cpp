@@ -2863,14 +2863,14 @@ std::string RegistrationInterface::Strip_Spaces(std::string str)
 
 
 // @0x5FB750
-bool RegistrationInterface::Contains_Comma(const char *text)
+bool RegistrationInterface::Contains_Comma(const char *test)
 {
-	FAIL_IF(!text || *text == '\0') return false;
+	FAIL_IF(!test || *test == '\0') return false;
 	for (;;) {
-		if (*text == ',') {
+		if (*test == ',') {
 			return true;
 		}
-		if (*text++ == '\0') {
+		if (*test++ == '\0') {
 			break;
 		}
 	}

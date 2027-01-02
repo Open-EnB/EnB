@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5436 | 207 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 5437 | 208 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 5808 | 25 |
-| 2 | one namer's description of what it is or does | 18315 | 2843 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 13364 | 3579 |
+| 2 | one namer's description of what it is or does | 18317 | 2843 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 13363 | 3579 |
 
 ## For review (score 3 and below)
 
@@ -8298,7 +8298,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Unknown198` | `app/client/ui_registration.cpp:661` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_registration.cpp:675` | untagged neutral name |
 | 1 | `Unknown_7CB2E0` | `app/client/ui_registration.cpp:700` | untagged neutral name |
-| 1 | `RegistrationInterface::Enable_Combos` | `app/client/ui_registration.cpp:761` | neutral |
 | 1 | `Unknown_496AE0` | `app/client/ui_registration.cpp:893` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_registration.cpp:908` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_registration.cpp:908` | untagged neutral name |
@@ -8359,7 +8358,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Selected` | `app/client/ui_registration.h:85` | what the on texture goes with |
 | 1 | `InFrame` | `app/client/ui_registration.h:86` | 0x5F2990's model choice |
 | 1 | `mode` | `app/client/ui_registration.h:92` | neutral |
-| 1 | `Unknown_5F00E0` | `app/client/ui_registration.h:97` | untagged neutral name |
+| 1 | `Unknown_5F00E0` | `app/client/ui_registration.h:97` | neutral: registration_callback.h's slot, not this unit's; here the wait page's status line refresh |
 | 1 | `RegistrationFlagsStruct` | `app/client/ui_registration.h:110` | neutral (D10) |
 | 1 | `Flags` | `app/client/ui_registration.h:110` | neutral (D10) |
 | 1 | `UnknownC4` | `app/client/ui_registration.h:113` | neutral: only initialised |
@@ -22697,6 +22696,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `result` | `app/client/ui_registration.cpp:739` | builder: comparison result |
 | 2 | `button` | `app/client/ui_registration.cpp:746` | builder |
 | 2 | `model` | `app/client/ui_registration.cpp:750` | builder |
+| 2 | `RegistrationInterface::Enable_Combos` | `app/client/ui_registration.cpp:761` | builder; was Unknown_5F2A80 |
+| 2 | `on` | `app/client/ui_registration.cpp:761` | builder: parameter of RegistrationInterface::Enable_Combos |
+| 2 | `except` | `app/client/ui_registration.cpp:761` | builder: parameter of RegistrationInterface::Enable_Combos |
 | 2 | `combo` | `app/client/ui_registration.cpp:763` | builder |
 | 2 | `robj` | `app/client/ui_registration.cpp:891` | builder |
 | 2 | `gadget` | `app/client/ui_registration.cpp:894` | builder |
@@ -22982,8 +22984,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/ui_registration.h:225` | builder: parameter of Show_Wait_Page |
 | 2 | `Open_Web_Page` | `app/client/ui_registration.h:226` | builder: opens the browser over LABEL_TEXT; was Unknown_5FB030 |
 | 2 | `Format_Code_Field` | `app/client/ui_registration.h:227` | builder: regroups the code field with dashes; was Unknown_5FB0C0 |
-| 2 | `Contains_Comma` | `app/client/ui_registration.h:230` | builder: true if the string has a comma; was Unknown_5FB750 |
-| 2 | `text` | `app/client/ui_registration.h:230` | builder: parameter of Contains_Comma |
+| 2 | `Contains_Comma` | `app/client/ui_registration.h:230` | builder: true if the string has a comma; parameter from the FAIL_IF text; was Unknown_5FB750 |
 | 2 | `Show_Server_Error` | `app/client/ui_registration.h:231` | builder: an OK box with the server error; was Unknown_5FB890 |
 | 2 | `Go_Next` | `app/client/ui_registration.h:232` | builder: the Next button: checks the page, sends or advances; was Unknown_5FBD30 |
 | 2 | `Is_Valid_Card_Number` | `app/client/ui_registration.h:233` | builder: length and Luhn check; was Unknown_603820 |
@@ -37514,7 +37515,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 479 |
-| kind not stated (old form) | 207 |
+| kind not stated (old form) | 208 |
 | rtti | 5 |
 | string | 335 |
 | thunk | 37 |
@@ -38732,3 +38733,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable agree qwen+sonnet | `line` | `app/client/ui_attrb.h:35` |
 | probable agree qwen+sonnet | `state` | `app/client/ui_radio_list.h:36` |
 | probable agree qwen+sonnet | `twice` | `app/client/ui_manu.h:102` |
+
+## Malformed tags
+
+* `app/client/ui_registration.h:230: entry test: score 5 needs one of thunk / rtti / assert / file / string`
