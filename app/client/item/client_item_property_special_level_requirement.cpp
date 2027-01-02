@@ -31,13 +31,13 @@
 static std::string Kind_Name(int kind)
 {
 	switch (kind) {
-		case ClientItemPropertySpecialLevelRequirementClass::KIND_COMBAT:
+		case ClientItemLevelRequirementProperty::KIND_COMBAT:
 			return("Combat");
-		case ClientItemPropertySpecialLevelRequirementClass::KIND_EXPLORE:
+		case ClientItemLevelRequirementProperty::KIND_EXPLORE:
 			return("Explore");
-		case ClientItemPropertySpecialLevelRequirementClass::KIND_TRADE:
+		case ClientItemLevelRequirementProperty::KIND_TRADE:
 			return("Trade");
-		case ClientItemPropertySpecialLevelRequirementClass::KIND_TOTAL:
+		case ClientItemLevelRequirementProperty::KIND_TOTAL:
 			return("");
 		default:
 			G_ASSERT(0);
@@ -45,7 +45,7 @@ static std::string Kind_Name(int kind)
 	}
 }
 
-RefCountPtr<ClientItemPropertySpecialLevelRequirementClass> ClientItemPropertySpecialLevelRequirementClass::Create(SpaceClientClass *space_client, int kind, int level)
+RefCountPtr<ClientItemLevelRequirementProperty> ClientItemLevelRequirementProperty::Create(SpaceClientClass *space_client, int kind, int level)
 {
 	std::string tooltip;
 	if (kind == KIND_TOTAL) {
@@ -53,10 +53,10 @@ RefCountPtr<ClientItemPropertySpecialLevelRequirementClass> ClientItemPropertySp
 	} else {
 		tooltip = std::string("You must have this level of ") + Kind_Name(kind) + " to use this item.";
 	}
-	return(Create_NEW(new ClientItemPropertySpecialLevelRequirementClass(space_client, tooltip, kind, level)));
+	return(Create_NEW(new ClientItemLevelRequirementProperty(space_client, tooltip, kind, level)));
 }
 
-ClientItemPropertySpecialLevelRequirementClass::ClientItemPropertySpecialLevelRequirementClass(SpaceClientClass *space_client, const std::string &tooltip, int kind, int level) :
+ClientItemLevelRequirementProperty::ClientItemLevelRequirementProperty(SpaceClientClass *space_client, const std::string &tooltip, int kind, int level) :
 	ClientItemSpecialProperty(4, tooltip, 0, 1),
 	SpaceClient(space_client),
 	Kind(kind),
@@ -64,12 +64,12 @@ ClientItemPropertySpecialLevelRequirementClass::ClientItemPropertySpecialLevelRe
 {
 }
 
-ClientItemPropertySpecialLevelRequirementClass::~ClientItemPropertySpecialLevelRequirementClass()
+ClientItemLevelRequirementProperty::~ClientItemLevelRequirementProperty()
 {
 }
 
 // 0x530AA0: one buffer for both kinds; the total level returns from its block, the others' lines at function scope (the client's frame, 0x68: the two vectors in slots of their own)
-std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialLevelRequirementClass::Get_Lines()
+std::vector<ClientItemPropertySpecialLineStruct> ClientItemLevelRequirementProperty::Get_Lines()  // NAME 2 builder: builds the requirement text for display
 {
 	char buffer[32];
 
@@ -89,7 +89,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialLevelR
 }
 
 // 0x531080 (no dead read left; Value through Get_Value() is one inline too many: residue 59)
-bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
+bool ClientItemLevelRequirementProperty::Is_Usable()  // NAME 2 builder: checks the player against the requirement
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
@@ -125,6 +125,6 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 **	0x530820 (static, called directly; G_ASSERT(0) at line 43 for another kind), the constructor 0x530A00, the
 **	destructors 0x530A80 / 0x530A50, the table's slots 0x530AA0 (Get_Lines) and 0x531080 (Is_Usable: FAIL_IFs at
 **	lines 95, 101 and 113; for the total level only RPGInfo is looked for), and what the compiler emits for them:
-**	Create_NEW<ClientItemPropertySpecialLevelRequirementClass> 0x531430, auxdata.h's Find 0x5314D0 and
+**	Create_NEW<ClientItemLevelRequirementProperty> 0x531430, auxdata.h's Find 0x5314D0 and
 **	safe_cast<DeltaTemplate<int> > 0x531590 out of line. NAME 1 [Kind_Name]: what it returns.
 */
