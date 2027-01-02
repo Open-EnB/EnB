@@ -42847,5 +42847,47 @@
   "symbol": "?Get_World_Position@ClientProximityObjectClass@@WBII@AE?AVVector3@@XZ",
   "evidence": "name by description (2027-01-01, nam3): Get_World_Position for 0x70E2C0; was Unknown_24",
   "replaces": "?Unknown_24@ClientProximityObjectClass@@WBII@AE?AVVector3@@XZ"
+ },
+ {
+  "address": "0x514D70",
+  "symbol": "?Get_Main_Camera@UIViewClass@@UAEPAVCameraClass@@XZ",
+  "replaces": "?Unknown_58@UIViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "UIViewClass's +0x58 default (returns 0); named with MainViewClass's override, which returns Camera"
+ },
+ {
+  "address": "0x691630",
+  "symbol": "?As_Loading_View@LoadingViewClass@@UAEPAV1@XZ",
+  "replaces": "?Unknown_5C@LoadingViewClass@@UAEPAV1@XZ",
+  "evidence": "LoadingViewClass's +0x5C returns this"
+ },
+ {
+  "address": "0x50B820",
+  "symbol": "?Get_Backdrop_Scene@MainViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "replaces": "?Unknown_68@MainViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "returns +0x110, the scene Render_Backdrop renders"
+ },
+ {
+  "address": "0x50B880",
+  "symbol": "?Get_Orbital_Scene@MainViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "replaces": "?Unknown_74@MainViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "returns +0x11C; MainViewOrbitalCallbackClass::Get_Orbital_Scene calls the slot"
+ },
+ {
+  "address": "0x50B8A0",
+  "symbol": "?Get_Bridge_Scene@MainViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "replaces": "?Unknown_78@MainViewClass@@UAEPAVSimpleSceneClass@@XZ",
+  "evidence": "returns BridgeScene (+0x120)"
+ },
+ {
+  "address": "0x50B8C0",
+  "symbol": "?Get_Main_Camera@MainViewClass@@UAEPAVCameraClass@@XZ",
+  "replaces": "?Unknown_58@MainViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "returns Camera (+0x12C)"
+ },
+ {
+  "address": "0x800860",
+  "symbol": "?Get_Main_Camera@ScriptedMovieViewClass@@UAEPAVCameraClass@@XZ",
+  "replaces": "?Unknown_58@ScriptedMovieViewClass@@UAEPAVCameraClass@@XZ",
+  "evidence": "ScriptedMovieViewClass's override of +0x58: returns ScriptedCamera"
  }
 ]
