@@ -42,16 +42,6 @@
    "included_by": 32
   },
   {
-   "name": "app/input/input",
-   "functions": 47,
-   "members": 0,
-   "globals": 5,
-   "parameters": 9,
-   "locals": 0,
-   "open": 61,
-   "included_by": 58
-  },
-  {
    "name": "app/client/scriptedmovie",
    "functions": 20,
    "members": 28,
@@ -60,16 +50,6 @@
    "locals": 0,
    "open": 58,
    "included_by": 3
-  },
-  {
-   "name": "app/client/fontsys",
-   "functions": 17,
-   "members": 32,
-   "globals": 0,
-   "parameters": 4,
-   "locals": 0,
-   "open": 53,
-   "included_by": 7
   },
   {
    "name": "app/client/ship_pip",
@@ -140,16 +120,6 @@
    "locals": 0,
    "open": 35,
    "included_by": 16
-  },
-  {
-   "name": "app/client/gadget",
-   "functions": 12,
-   "members": 14,
-   "globals": 6,
-   "parameters": 0,
-   "locals": 0,
-   "open": 32,
-   "included_by": 117
   },
   {
    "name": "app/packets/pkgroupserver",
@@ -312,16 +282,6 @@
    "included_by": 6
   },
   {
-   "name": "app/client/textgadg",
-   "functions": 4,
-   "members": 6,
-   "globals": 11,
-   "parameters": 0,
-   "locals": 0,
-   "open": 21,
-   "included_by": 19
-  },
-  {
    "name": "app/shared/gclass",
    "functions": 15,
    "members": 1,
@@ -330,6 +290,16 @@
    "locals": 0,
    "open": 21,
    "included_by": 2
+  },
+  {
+   "name": "app/client/textgadg",
+   "functions": 3,
+   "members": 6,
+   "globals": 11,
+   "parameters": 0,
+   "locals": 0,
+   "open": 20,
+   "included_by": 19
   },
   {
    "name": "app/client/unknown_authlogin",
@@ -352,16 +322,6 @@
    "included_by": 24
   },
   {
-   "name": "app/client/gd_slider",
-   "functions": 5,
-   "members": 14,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 19,
-   "included_by": 35
-  },
-  {
    "name": "app/client/ui_attrb_skills",
    "functions": 12,
    "members": 7,
@@ -382,14 +342,14 @@
    "included_by": 2
   },
   {
-   "name": "app/client/gd_attrb_skills",
-   "functions": 11,
-   "members": 7,
+   "name": "app/client/gd_slider",
+   "functions": 4,
+   "members": 14,
    "globals": 0,
    "parameters": 0,
    "locals": 0,
    "open": 18,
-   "included_by": 2
+   "included_by": 35
   },
   {
    "name": "app/client/tasks/settings_store",
@@ -477,6 +437,16 @@
    "members": 5,
    "globals": 0,
    "parameters": 3,
+   "locals": 0,
+   "open": 16,
+   "included_by": 2
+  },
+  {
+   "name": "app/client/gd_attrb_skills",
+   "functions": 9,
+   "members": 7,
+   "globals": 0,
+   "parameters": 0,
    "locals": 0,
    "open": 16,
    "included_by": 2
@@ -682,16 +652,6 @@
    "included_by": 5
   },
   {
-   "name": "app/client/viewbttn",
-   "functions": 6,
-   "members": 7,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 13,
-   "included_by": 5
-  },
-  {
    "name": "app/packets/pkglobalcontainer",
    "functions": 0,
    "members": 7,
@@ -722,16 +682,6 @@
    "included_by": 3
   },
   {
-   "name": "app/client/gd_robj",
-   "functions": 11,
-   "members": 1,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 12,
-   "included_by": 41
-  },
-  {
    "name": "app/client/gd_uiback",
    "functions": 1,
    "members": 11,
@@ -740,16 +690,6 @@
    "locals": 0,
    "open": 12,
    "included_by": 23
-  },
-  {
-   "name": "app/client/gd_uisld",
-   "functions": 6,
-   "members": 6,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 12,
-   "included_by": 6
   },
   {
    "name": "app/client/nlp",
@@ -792,6 +732,16 @@
    "included_by": 2
   },
   {
+   "name": "app/client/viewbttn",
+   "functions": 5,
+   "members": 7,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 12,
+   "included_by": 5
+  },
+  {
    "name": "app/packets/pkcreatecharacter",
    "functions": 1,
    "members": 7,
@@ -830,6 +780,16 @@
    "locals": 0,
    "open": 11,
    "included_by": 2
+  },
+  {
+   "name": "app/client/gd_uisld",
+   "functions": 5,
+   "members": 6,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 11,
+   "included_by": 6
   },
   {
    "name": "app/client/ui_avsel",
@@ -1122,6 +1082,16 @@
    "included_by": 10
   },
   {
+   "name": "app/client/gd_robj",
+   "functions": 7,
+   "members": 1,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 8,
+   "included_by": 41
+  },
+  {
    "name": "app/client/inv_data",
    "functions": 6,
    "members": 2,
@@ -1162,16 +1132,6 @@
    "included_by": 5
   },
   {
-   "name": "app/input/w32mouse",
-   "functions": 8,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 8,
-   "included_by": 2
-  },
-  {
    "name": "app/packets/pkguild",
    "functions": 0,
    "members": 4,
@@ -1200,6 +1160,16 @@
    "locals": 0,
    "open": 7,
    "included_by": 3
+  },
+  {
+   "name": "app/client/fontsys",
+   "functions": 0,
+   "members": 7,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 7,
+   "included_by": 7
   },
   {
    "name": "app/client/gd_buffgadg",
@@ -1382,16 +1352,6 @@
    "included_by": 2
   },
   {
-   "name": "app/client/gd_slot_data",
-   "functions": 6,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 6,
-   "included_by": 12
-  },
-  {
    "name": "app/client/html/htmlview",
    "functions": 2,
    "members": 2,
@@ -1502,14 +1462,14 @@
    "included_by": 6
   },
   {
-   "name": "app/input/w32kbd",
-   "functions": 4,
+   "name": "app/input/w32mouse",
+   "functions": 6,
    "members": 0,
    "globals": 0,
-   "parameters": 2,
+   "parameters": 0,
    "locals": 0,
    "open": 6,
-   "included_by": 3
+   "included_by": 2
   },
   {
    "name": "app/kernel/kernel",
@@ -1630,6 +1590,16 @@
    "locals": 0,
    "open": 5,
    "included_by": 2
+  },
+  {
+   "name": "app/client/gd_slot_data",
+   "functions": 5,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 5,
+   "included_by": 12
   },
   {
    "name": "app/client/html/unknown_htmlblock",
@@ -3722,6 +3692,16 @@
    "included_by": 3
   },
   {
+   "name": "app/client/gadget",
+   "functions": 0,
+   "members": 0,
+   "globals": 1,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 117
+  },
+  {
    "name": "app/client/gadget_collection_interface",
    "functions": 1,
    "members": 0,
@@ -3732,26 +3712,6 @@
    "included_by": 6
   },
   {
-   "name": "app/client/gd_dynamicwindow",
-   "functions": 1,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 1,
-   "included_by": 9
-  },
-  {
-   "name": "app/client/gd_gauge",
-   "functions": 1,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 1,
-   "included_by": 5
-  },
-  {
    "name": "app/client/gd_key_press",
    "functions": 0,
    "members": 1,
@@ -3760,16 +3720,6 @@
    "locals": 0,
    "open": 1,
    "included_by": 2
-  },
-  {
-   "name": "app/client/gd_proxy",
-   "functions": 1,
-   "members": 0,
-   "globals": 0,
-   "parameters": 0,
-   "locals": 0,
-   "open": 1,
-   "included_by": 3
   },
   {
    "name": "app/client/gd_scut_proxy",
@@ -4140,6 +4090,16 @@
    "locals": 0,
    "open": 1,
    "included_by": 2
+  },
+  {
+   "name": "app/input/w32kbd",
+   "functions": 1,
+   "members": 0,
+   "globals": 0,
+   "parameters": 0,
+   "locals": 0,
+   "open": 1,
+   "included_by": 3
   },
   {
    "name": "app/input/w32window",

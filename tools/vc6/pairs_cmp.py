@@ -25,6 +25,8 @@ Shared pairs (D183): an address two or more files hold (each file's `shared` lis
 that list existed, any address two files of one library hold) is not placement evidence, so:
 `gained shared [...]`  : gained pairs at a shared address of B (also in `gained`);
 `gained short at a known address [...]` : gained pairs of B's `short_known` lists (D188; also in `gained`);
+`lost the short name [...]` : pairs kept, whose file no longer knows the short function by name (`short_known`): a
+                        renamed virtual without a row in tools/re/symbols_named.json. Not a loss, but add the row.
 `lost shared holder [...]` : lost pairs at an address shared in A or B that another file still holds in B, as
                         (lib, file, [(lib, other_file), ...], addr): one holder of a shared address less, not a
                         move and not lost outright (still in `lost`).
@@ -183,6 +185,7 @@ def compare(da, db, corrections=None, pad_held=None):
         'with_caller': sorted(with_caller),
         'gained_shared': sorted(x for x in pairs(db) - pairs(da) if (x[0], x[2]) in sb),
         'gained_short': sorted(pairs(db, 'short_known') - pairs(da)),
+        'lost_short': sorted((pairs(da, 'short_known') - pairs(db, 'short_known')) & pairs(db)),
         'lost_outright': sorted({x[2] for x in lost if x[2] not in holders}),
         'shared_holders': sorted((lib, f, sorted(holders[addr]), addr) for lib, f, addr in held if (lib, addr) in sa | sb),
         'moves': sorted((lib, f, sorted(holders[addr]), addr) for lib, f, addr in held if (lib, addr) not in sa | sb),
@@ -205,6 +208,7 @@ def main(argv):
     print('lost tie-break with its caller (D66 vii, not a loss)', r['with_caller'])
     print('gained shared', r['gained_shared'])
     print('gained short at a known address (D188; also in gained)', r['gained_short'])
+    print('lost the short name (not in lost: a rename without its symbols_named.json row)', r['lost_short'])
     print('lost outright', r['lost_outright'])
     print('lost shared holder (counted in lost, not a move)', r['shared_holders'])
     print('moves', r['moves'])
